@@ -1,3 +1,6 @@
+<!-- AUTO-GENERATED: DO NOT EDIT -->
+<!-- Source of truth: registry/docs_root_narratives.toml -->
+
 # Claims / Evidence Matrix (Work-in-Progress)
 
 **Purpose:** Make every assertion in this repo testable, sourceable, or explicitly labeled as a
