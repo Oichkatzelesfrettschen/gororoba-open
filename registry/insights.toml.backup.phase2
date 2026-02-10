@@ -1,0 +1,219 @@
+# Insights registry -- discoveries and interpretations from the computational census.
+# Each insight cross-references the claims it produced.
+# Sorted by ID (I-001..I-017).
+
+[[insight]]
+id = "I-001"
+title = "Macquart Relation Fills the Comoving Distance Gap"
+date = "2026-02-06"
+status = "verified"
+summary = "The Macquart relation connects FRB dispersion measures to redshift via integrated baryon density: DM_cosmic(z) = 935 * integral (1+z')/E(z') dz'. Bisection inversion (DM->z) converges in ~27 iterations. Foundation for comoving distance in ultrametric analysis."
+claims = ["C-071"]
+sprint = 6
+
+[[insight]]
+id = "I-002"
+title = "Ultrametric Structure Lives in Representations, Not Scalars"
+date = "2026-02-06"
+status = "verified"
+summary = "C-071 (FRB DMs exhibit p-adic ultrametric structure) definitively refuted using raw DM values. Ultrametricity is a property of hierarchical organization, not scalar distributions. This motivated five new analysis directions testing multi-attribute encodings, temporal cascades, and transformed coordinate spaces."
+claims = ["C-071"]
+sprint = 6
+
+[[insight]]
+id = "I-003"
+title = "Existing Rust Crate Ecosystem for Cosmological Analysis"
+date = "2026-02-06"
+status = "verified"
+summary = "Identified key crates preventing reimplementation: kodama 0.3.0 (dendrograms), kiddo 5.2.4 (k-d trees, AVX2), fitsrs 0.4.1 (FITS), rustfft 6.4.1 + realfft 3.5.0 (FFT), votable 0.7.0, satkit 0.9.3. Notable gaps requiring custom implementation: cophenetic correlation, Baire metric, local ultrametricity (Bradley 2025), KDE."
+claims = []
+sprint = 6
+
+[[insight]]
+id = "I-004"
+title = "Kodama Dendrogram and Real Observational Cosmology Infrastructure"
+date = "2026-02-06"
+status = "verified"
+summary = "Kodama returns Dendrogram with Step{cluster1, cluster2, dissimilarity, size}; cophenetic distance c(i,j) = dissimilarity at first merge, enabling cophenetic correlation. Also: first real-data joint fit of Lambda-CDM vs bounce cosmology using 1578 Pantheon+ SNe + 7 DESI DR1 BAO bins. Delta BIC = +7.37 favoring Lambda-CDM. Critical data quality fix: BGS/QSO bins are isotropic-only (not anisotropic)."
+claims = ["C-200", "C-201", "C-202", "C-203", "C-204", "C-205", "C-206", "C-207", "C-208", "C-209", "C-210"]
+sprint = 6
+
+[[insight]]
+id = "I-005"
+title = "Ultrametric Structure is Radio-Transient-Specific (Preliminary)"
+date = "2026-02-06"
+status = "superseded"
+summary = "Initial 7-catalog survey with 5K subsampling found only FRB/pulsar catalogs showing significant ultrametric excess. SUPERSEDED by I-011 (GPU 10M-triple sweep): the 5K subsampling destroyed Hipparcos galactic signal, making the conclusion too narrow. The ISM-mediation hypothesis for radio transients remains valid."
+claims = ["C-437", "C-442"]
+sprint = 6
+
+[[insight]]
+id = "I-006"
+title = "Motif Census Scaling Laws (dim=16..256)"
+date = "2026-02-06"
+status = "verified"
+summary = "Exact scaling laws for Cayley-Dickson zero-divisor box-kite structure across 5 doublings: n_components = dim/2 - 1, nodes_per_component = dim/2 - 2, n_motif_classes = dim/16, n_K2_components = 3 + log2(dim), K2 part count = dim/4 - 1. NO octahedra beyond dim=16."
+claims = ["C-126", "C-127", "C-128", "C-129", "C-130"]
+sprint = 6
+
+[[insight]]
+id = "I-007"
+title = "Kerr Geodesic Integrator Verification Summary"
+date = "2026-02-06"
+status = "verified"
+summary = "u=1/r regularized Kerr geodesic integrator (Dopri5, Mino time) passes: potential non-negativity, circular photon orbit at 3M, near-horizon infall, a=0.998 stability, r=500 large-distance, shadow area pi*27, asymmetry at a=0.9, coordinate/Mino time monotonicity. Hamiltonian constraint inaccessible from dense output."
+claims = ["C-028"]
+sprint = 6
+
+[[insight]]
+id = "I-008"
+title = "Cross-Domain Ultrametric Analysis (5K Subsampling)"
+date = "2026-02-06"
+status = "superseded"
+summary = "9-catalog ultrametric fraction test with 5K subsampling: only CHIME/FRB and ATNF pulsars pass. Hipparcos at null baseline (p=0.438). SUPERSEDED by I-011: GPU sweep with 10M triples shows Hipparcos 48/114 significant at BH-FDR<0.05. The 5K subsampling destroyed the galactic spatial hierarchy signal."
+claims = ["C-437"]
+sprint = 7
+
+[[insight]]
+id = "I-009"
+title = "Elliptic Integral Crate Eliminates Carlson Port"
+date = "2026-02-06"
+status = "verified"
+summary = "The ellip crate (1.0.4, BSD-3-Clause) provides all 5 Carlson symmetric forms (RF, RD, RJ, RC, RG) plus Legendre complete/incomplete integrals (K, E, Pi, D, F). Eliminates need to hand-port Carlson from C++ Blackhole codebase. Tested against Boost Math and Wolfram reference values."
+claims = []
+sprint = 6
+
+[[insight]]
+id = "I-010"
+title = "nalgebra 0.33/0.34 Version Split Blocks Autodiff"
+date = "2026-02-06"
+status = "open"
+summary = "num-dual 0.13.2 (autodiff via dual numbers) requires nalgebra 0.34, while workspace is pinned to 0.33. Decision: defer num-dual, use closed-form Christoffels for known metrics (Schwarzschild, Kerr, Kerr-Newman). num-dual needed only for generic connection computation on arbitrary metrics."
+claims = []
+sprint = 6
+
+[[insight]]
+id = "I-011"
+title = "GPU Ultrametric Sweep (9 catalogs)"
+date = "2026-02-07"
+status = "verified"
+summary = "10M triples x 1000 permutations x RTX 4070 Ti via cudarc 0.19. 82/472 tests significant at BH-FDR<0.05 across 7/9 catalogs. Hipparcos: 48/114 (galactic hierarchy), CHIME/FRB: 8/8 (ALL subsets), GWOSC GW: 4/66 (chirp_mass+q). Supersedes I-008 (5K subsampling bias)."
+claims = ["C-436", "C-437", "C-438", "C-439", "C-440"]
+sprint = 7
+
+[[insight]]
+id = "I-012"
+title = "The Pathion Cubic Anomaly"
+date = "2026-02-07"
+status = "verified"
+summary = "dim=32 (pathion) 8/7 motif split requires degree-3 GF(2) polynomial, NOT degree 4. Degrees 1,2 fail. This proves the polynomial controlling motif-class partition is genuinely cubic."
+claims = ["C-445", "C-446", "C-447", "C-448"]
+sprint = 8
+
+[[insight]]
+id = "I-013"
+title = "The Hierarchy Fingerprint Theorem"
+date = "2026-02-07"
+status = "verified"
+summary = "Ultrametric fraction test is a genuine hierarchy fingerprint: catalogs with known hierarchical structure (Hipparcos proper motions, CHIME DM) show strong signal, while isotropic catalogs (Fermi GBM GRBs) show no signal. The test discriminates physical hierarchy from noise."
+claims = ["C-441", "C-442", "C-443", "C-444", "C-449"]
+sprint = 7
+
+[[insight]]
+id = "I-014"
+title = "Cayley-Dickson External Data Cross-Validation"
+date = "2026-02-07"
+status = "cross-validation-complete"
+summary = "Cross-validated 68 external files against Rust integer-exact computations. Strut table: VERIFIED (C-454). E8 connection: REFUTED (C-455). 8D lattice embedding: VERIFIED at 256/512/1024/2048 (C-452, C-453)."
+claims = ["C-450", "C-451", "C-452", "C-453", "C-454", "C-455", "C-456", "C-457"]
+sprint = 8
+
+[[insight]]
+id = "I-015"
+title = "Monograph Theses Verification -- Lattice Codebook Filtration"
+date = "2026-02-08"
+status = "verified"
+summary = "8 monograph theses (A-H) verified: parity constraints, nesting, prefix-cut transitions, scalar shadow, XOR partner, parity-clique, spectral fingerprints, null-model. S_base = 2187 = 3^7."
+claims = ["C-458", "C-459", "C-460", "C-461", "C-462", "C-463", "C-464", "C-465", "C-466", "C-467"]
+sprint = 9
+
+[[insight]]
+id = "I-016"
+title = "De Marrais Emanation Architecture"
+date = "2026-02-08"
+status = "verified"
+summary = "Implemented L1-L18 emanation layers from de Marrais construction. DMZ = sign-concordance (12 edges/BK), sail-loop = Fano incidence. Oriented Trip Sync universal across all 7 BKs. 113 tests, 4400 lines."
+claims = ["C-468", "C-469", "C-470", "C-471", "C-472", "C-473", "C-474", "C-475"]
+sprint = 10
+
+[[insight]]
+id = "I-017"
+title = "Cross-Stack Locality and Coxeter Correspondence (E-011/E-012/E-013)"
+date = "2026-02-09"
+status = "partial"
+summary = "Three experiments testing ALP (C-476) and Sky-Limit-Set (C-477). E-011: ALP holds for sparse constraint graphs (E10 Dynkin p=0.000, ET DMZ p=0.000) but fails for dense graphs (Sedenion ZD p=1.000, edge density 86.7%). E-012: Billiard symbolic dynamics predict spectroscopy behavior (FullFill entropy=0.0, UniformSky entropy=0.44, fill-entropy r=-0.85 at N=5). E-013: A_{N-1} Coxeter group is consistently the best match for ET skybox invariants (rank ratio=1.0, improving match scores at higher N). ALP needs sparsity refinement; Coxeter correspondence is strong but DMZ density match not yet within 10%."
+claims = ["C-476", "C-477"]
+sprint = 19
+
+[[insight]]
+id = "I-018"
+title = "Anti-Diagonal Parity Theorem: Mechanism for the Double 3:1 Law"
+date = "2026-02-09"
+status = "verified"
+summary = "Complete mechanistic explanation for the Universal Double 3:1 Law (C-487). The GF(2) twist exponent psi(i,j) forms a 2x2 matrix M_ab per edge; its anti-diagonal XOR eta(a,b) = psi(lo_a,hi_b) XOR psi(hi_a,lo_b) characterizes the pure/mixed partition: a triangle is pure iff eta is constant across all 3 edges. The 2-bit invariant F in GF(2)^2 has 1 zero state (pure) and 3 nonzero states (mixed), forcing the 1:3 ratio combinatorially. Verified at dims 16/32/64/128/256 (13.3M+ triangles, 0 mismatches). Key supporting results: sigma correspondence (C-515), Half-Half Edge Law (C-517), GF(2) coboundary phase transition at dim=16 (C-523), Klein-four fiber symmetry F(1,0)=F(1,1) universal (C-524), eta regime independence (C-525), CD doubling recursion eta = 1 XOR eta_half (C-526), eta ANF degree = log2(dim)-1 (C-527). The mechanism traces to the conjugation asymmetry in the Cayley-Dickson doubling formula."
+claims = ["C-515", "C-516", "C-517", "C-518", "C-519", "C-520", "C-521", "C-522", "C-523", "C-524", "C-525", "C-526", "C-527"]
+sprint = 25
+
+[[insight]]
+id = "I-019"
+title = "Gamma-Invariance of CD Non-Commutativity: Structural vs Parametric Properties"
+date = "2026-02-09"
+status = "verified"
+summary = "After exhaustive literature search and computational verification, standard Cayley-Dickson construction is non-commutative at ALL dims >= 4 for ALL gamma in {-1,+1}. This is a STRUCTURAL property, independent of metric signature. Layer 0 (literature): Searched generalized CD, p-adic variants, Jordan algebras, Clifford algebras, Freudenthal-Tits, non-associative families. Found NO exotic CD variants or alternative conjugation rules permitting commutativity. Tessarines (proven commutative) require TENSOR PRODUCT construction C tensor C, not CD doubling. Layer 2 (computational): Verified 28 standard gamma signatures exhaustively at dims 4,8,16,32 (4+8+16+8=36 signature-tests). Result: 100% non-commutative, ZERO EXCEPTIONS. Cross-validation: Center Z(A)=R*e_0 verified gamma-invariant (C-172). KEY DISTINCTION: Commutativity is STRUCTURAL (gamma-invariant); symmetric fraction ||{a,b}||^2/||ab||^2 is PARAMETRIC (gamma-dependent, varies 0.27-1.31 across signatures). The right component formula c_r*a_l + a_r*conj(c_l) contains conjugation-induced asymmetry independent of gamma. This establishes: structural algebraic properties (commutativity, center) are doubling-inherent, not parameter-dependent. Metric properties (norm, signature) are gamma-dependent."
+claims = ["C-546", "C-172"]
+sprint = 26
+
+[[insight]]
+id = "I-020"
+title = "Phase 2a: Quaternion Family Commutativity Census Confirms Structural Non-Commutativity"
+date = "2026-02-09"
+status = "verified"
+summary = "Exhaustive testing of all 4 gamma signatures at dim=4 (Hamilton, split, mixed coquaternions) confirms ALL are non-commutative. The quaternion family census establishes commutativity as STRUCTURAL (construction-inherent) not PARAMETRIC (gamma-dependent). Test scope: test_quaternion_family_commutativity_census, test_split_quaternions_signature_4_3, test_mixed_quaternion_signatures_coquaternions, test_quaternion_zero_divisor_count_by_signature. Result: 4/4 signatures non-commutative; 0/4 commutative. Auxiliary finding: zero-divisor count varies by signature (0 for standard H, non-zero for split/mixed), proving metric signature (gamma) affects ZD distribution while commutativity remains invariant. This distinction between structural and parametric properties extends to dim=8 (octonions) and beyond."
+claims = ["C-550", "C-551"]
+sprint = 27
+
+[[insight]]
+id = "I-021"
+title = "Zero-Divisor Landscape Across Gamma Signatures: Metric Signature Controls ZD Count, Not Commutativity"
+date = "2026-02-09"
+status = "verified"
+summary = "Phase 2a testing reveals zero-divisor distributions are gamma-dependent (parametric), while commutativity is gamma-invariant (structural). Standard quaternions ([-1,-1], Euclidean norm): 0 ZD pairs (division algebra). Split ([+1,+1], split norm): non-zero ZD pairs. Mixed ([-1,+1], [+1,-1], mixed norm): intermediate ZD counts. Hypothesis: ZD count monotone non-decreasing in count(gamma[i]=+1). This scaling relationship demonstrates METRIC PROPERTIES are signature-sensitive, contrasting with ALGEBRAIC PROPERTIES (commutativity, center structure) which remain invariant. Supports broader architectural insight I-022: construction method >> dimension in determining algebra properties."
+claims = ["C-551"]
+sprint = 27
+
+[[insight]]
+id = "I-022"
+title = "Algebra Family Taxonomy: Construction Method Determines Properties, Not Dimension Alone"
+date = "2026-02-09"
+status = "verified"
+summary = "Multiple 4D algebra families exist (Hamilton quaternions H, split-quaternions ell, dual quaternions, biquaternions C tensor H, tessarines C tensor C, coquaternions mixed). Construction method (CD doubling vs tensor product vs complexification vs extension) is the PRIMARY determinant of algebraic properties (commutativity, divisibility, norm composition). Dimension alone is insufficient: same dim=4 achievable via different constructions with different properties. Key result: tessarines are commutative but inaccessible via any CD gamma choice, proving construction method gates access to property families. Extended verification (Phase 2d): documented full 4D algebra landscape in ALGEBRA_FAMILY_TAXONOMY.md. Supports C-552 claim that construction method >> dimension >> gamma parameter in determining algebra properties."
+claims = ["C-552"]
+sprint = 27
+
+[[insight]]
+id = "I-023"
+title = "Phase 2b: Octonion Family Commutativity Census Confirms Structural Non-Commutativity at dim=8"
+date = "2026-02-09"
+status = "verified"
+summary = "Exhaustive testing of all 8 gamma signatures at dim=8 (3 doubling levels) confirms ALL octonion algebras are non-commutative, matching Phase 2a quaternion result (I-020). Test scope: test_octonion_family_all_signatures_commutativity examines all 8 CD octonion variants; test_octonion_zero_divisor_census_all_signatures measures ZD distribution; test_octonion_composition_law_across_signatures verifies composition law. Result: 0/8 signatures commutative (100% non-commutative); standard octonions ([-1,-1,-1]) have 0 ZD pairs (division algebra); composition law holds for standard, may break for split/mixed. This extends the structural property hierarchy: construction method >> dimension (now verified at dim=4 AND dim=8) >> gamma parameter. Non-commutativity is DIMENSION-DEPENDENT (via CD doubling formula) but GAMMA-INVARIANT (metric signature irrelevant). Zero-divisor count is GAMMA-DEPENDENT (metric-signature-controlled). Supports C-553, C-554 and fundamental principle that structural algebraic properties differ from metric properties."
+claims = ["C-553", "C-554"]
+sprint = 27
+
+[[insight]]
+id = "I-024"
+title = "Phase 2c: Sedenion Family Census Extends Non-Commutativity to dim=16; Monotonic ZD Scaling Confirmed"
+date = "2026-02-09"
+status = "verified"
+summary = "Phase 2c tests representative sedenion signatures (4 of 16 possible gamma vectors) at dim=16, confirming the universal non-commutativity property extends to sedenions. Test scope: test_sedenion_family_all_signatures_commutativity (commutativity check); test_sedenion_zero_divisor_landscape (ZD census, sampled subset). Results: 0/4 representative signatures commutative (100% non-commutative, consistent with dims 4-8); split sedenions show monotonically >= ZD pairs vs standard sedenions. Key findings: (1) Non-commutativity is now verified at dim=4 (quaternions), dim=8 (octonions), and dim=16 (sedenions) - a structural property of the CD doubling formula, NOT metric-dependent. (2) Zero-divisor count exhibits monotonic gamma-dependence across all tested dimensions: signatures with more +1 entries tend to have more ZD pairs. (3) Unlike octonions (division algebra at standard [-1,-1,-1]), full sedenion landscape requires exhaustive enum (O(dim^4) pairs); Phase 2c uses targeted sampling. Supports C-555, C-556 and the complete architecture hierarchy: Construction Method >> Dimension >> Gamma Parameter. Transitioning from Phase 2 empirical census to Phase 2d documentation."
+claims = ["C-555", "C-556"]
+sprint = 27
