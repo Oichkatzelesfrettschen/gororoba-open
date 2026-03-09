@@ -344448,7 +344448,7 @@ kind = "table_row"
 line_start = 38
 line_end = 38
 heading_level = 0
-text_ascii = "C-004 | PSL(2,7) action: construct explicit 168-element action and show it permutes the 7 box-kites as subgraphs. | `docs/external_sources/PSL_2_7_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_psl_2_7_action.py`, `tests/test_boxkite_symmetry_action.py` | DONE"
+text_ascii = "C-004 | PSL(2,7) action: construct explicit 168-element action and show it permutes the 7 box-kites as subgraphs. | `docs/external_sources/PSL_2_7_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_psl_2_7_action.py`, `tests/test_boxkite_symmetry_action.py` | DONE"
 text_sha256 = "d62fc23929b48238b6aa94546ea2318c90e68361598a1699d070f279ec4c654f"
 
 [[chunk]]
@@ -344470,7 +344470,7 @@ kind = "table_row"
 line_start = 40
 line_end = 40
 heading_level = 0
-text_ascii = "C-019 | Wheels->Cayley-Dickson mapping: exploratory totalized-division interpretation created (Phase 3.1.1). | `docs/external_sources/WHEELS_CAYLEY_DICKSON_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)` | PARTIAL"
+text_ascii = "C-019 | Wheels->Cayley-Dickson mapping: exploratory totalized-division interpretation created (Phase 3.1.1). | `docs/external_sources/WHEELS_CAYLEY_DICKSON_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)` | PARTIAL"
 text_sha256 = "a1018bd40cf0ecd675d3e1c7b875cd841c77383726b7058176147d933459b68e"
 
 [[chunk]]
@@ -346362,7 +346362,7 @@ kind = "table_row"
 line_start = 214
 line_end = 214
 heading_level = 0
-text_ascii = "C-425 | Octonionic (8D) field Hamiltonian formulation: Fano-plane multiplication, Stormer-Verlet symplectic integrator, 7 Noether charges, free-field dispersion omega^2=k^2+m^2. Restricts to octonionic subalgebra to bypass C-030 non-associativity obstruction. Phase 6 task A10. | `CURRENT::PATH crates/gororoba_algebra/src/octonion_field.rs (LEGACY::PATH crates/algebra_core/src/octonion_field.rs)`, `tests/test_octonion_field.py` | DONE"
+text_ascii = "C-425 | Octonionic (8D) field Hamiltonian formulation: Fano-plane multiplication, Stormer-Verlet symplectic integrator, 7 Noether charges, free-field dispersion omega^2=k^2+m^2. Restricts to octonionic subalgebra to bypass C-030 non-associativity obstruction. Phase 6 task A10. | `CURRENT::PATH crates/gororoba_algebra/src/physics/octonion_field.rs (LEGACY::PATH crates/algebra_core/src/octonion_field.rs)`, `tests/test_octonion_field.py` | DONE"
 text_sha256 = "443a2119d1427a4bf9b610d8f3426ef7438b6d808bdd349105236207088ece26"
 
 [[chunk]]
@@ -346384,7 +346384,7 @@ kind = "table_row"
 line_start = 216
 line_end = 216
 heading_level = 0
-text_ascii = "C-426 | Add a preregistered fit protocol (null + trial-factor ledger) for mapping ZD eigenvalues to particle masses; keep as toy until it passes robust controls. | `CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`, `src/scripts/analysis/pathion_particle_fit.py`, `tests/test_pathion_zd_diagonalization.py` | TODO"
+text_ascii = "C-426 | Add a preregistered fit protocol (null + trial-factor ledger) for mapping ZD eigenvalues to particle masses; keep as toy until it passes robust controls. | `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`, `src/scripts/analysis/pathion_particle_fit.py`, `tests/test_pathion_zd_diagonalization.py` | TODO"
 text_sha256 = "e24b44f136e4902249bf4cc50f1f713e0a74e28ed1b5ad8d684f7c36aabcc4fa"
 
 [[chunk]]
@@ -346439,7 +346439,7 @@ kind = "table_row"
 line_start = 223
 line_end = 223
 heading_level = 0
-text_ascii = "C-028 | Aut(S) = G2 x S3 verification (Phase 6A). | `CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`, `tests/test_sedenion_automorphism.py` | DONE"
+text_ascii = "C-028 | Aut(S) = G2 x S3 verification (Phase 6A). | `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`, `tests/test_sedenion_automorphism.py` | DONE"
 text_sha256 = "f97d036e5d8db542dba64debca29e5d6d92c1bfd50e888b2e76317eee9df7e19"
 
 [[chunk]]
@@ -346450,7 +346450,7 @@ kind = "table_row"
 line_start = 224
 line_end = 224
 heading_level = 0
-text_ascii = "C-029 | Three-generation literature review (Phase 6B). | `CURRENT::PATH crates/gororoba_algebra/src/clifford.rs (LEGACY::PATH crates/algebra_core/src/clifford.rs)`, `tests/test_sedenion_generations.py` | DONE"
+text_ascii = "C-029 | Three-generation literature review (Phase 6B). | `CURRENT::PATH crates/gororoba_algebra/src/physics/clifford.rs (LEGACY::PATH crates/algebra_core/src/clifford.rs)`, `tests/test_sedenion_generations.py` | DONE"
 text_sha256 = "90ba6b2ede4308e38b7c4598a3c582fec2c17fee2d15c683d4d095e2a0a23e5e"
 
 [[chunk]]
@@ -346505,7 +346505,7 @@ kind = "table_row"
 line_start = 229
 line_end = 229
 heading_level = 0
-text_ascii = "C-033 | SU(5) generator basis verification complete; source does not specify a unique coefficient mapping from sedenion basis to a normalized SU(5) basis (claim demoted accordingly). | `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py` | DONE"
+text_ascii = "C-033 | SU(5) generator basis verification complete; source does not specify a unique coefficient mapping from sedenion basis to a normalized SU(5) basis (claim demoted accordingly). | `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py` | DONE"
 text_sha256 = "605c3e0b377e5a0a0089a2e2db8f5a86e0b00c33574e12353ce97c687eb1c639"
 
 [[chunk]]
@@ -346615,7 +346615,7 @@ kind = "table_row"
 line_start = 239
 line_end = 239
 heading_level = 0
-text_ascii = "C-042 | Kozyrev p-adic wavelets: implement eigenbasis for Vladimirov operator + offline tests. | `docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md`, `CURRENT::PATH crates/gororoba_algebra/src/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`, `tests/test_padic_wavelets.py` | DONE"
+text_ascii = "C-042 | Kozyrev p-adic wavelets: implement eigenbasis for Vladimirov operator + offline tests. | `docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`, `tests/test_padic_wavelets.py` | DONE"
 text_sha256 = "a6ceb59b6b6f07538f48b57615db1ef42ba3ac1c9fe469bd4579ae829eeeacf4"
 
 [[chunk]]
@@ -392111,7 +392111,7 @@ kind = "list_item"
 line_start = 18
 line_end = 18
 heading_level = 0
-text_ascii = "Where stated: `docs/SEDENION_ATLAS.md`, `docs/external_sources/PSL_2_7_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_psl_2_7_action.py`, `tests/test_boxkite_symmetry_action.py`"
+text_ascii = "Where stated: `docs/SEDENION_ATLAS.md`, `docs/external_sources/PSL_2_7_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_psl_2_7_action.py`, `tests/test_boxkite_symmetry_action.py`"
 text_sha256 = "7f7e2c9c0080989dafbfc093460bc2dfe1dc955a05e4183350c6e323b7345dbc"
 
 [[chunk]]
@@ -392243,7 +392243,7 @@ kind = "list_item"
 line_start = 36
 line_end = 36
 heading_level = 0
-text_ascii = "Where stated: `docs/CONVOS_CONCEPTS_STATUS_INDEX.md`, `CURRENT::PATH crates/gororoba_algebra/src/m3.rs (LEGACY::PATH crates/algebra_core/src/m3.rs)`"
+text_ascii = "Where stated: `docs/CONVOS_CONCEPTS_STATUS_INDEX.md`, `CURRENT::PATH crates/gororoba_algebra/src/physics/m3.rs (LEGACY::PATH crates/algebra_core/src/m3.rs)`"
 text_sha256 = "3530fa97f7ce8d8a16d4575b1139fa746f66e49431977a91e4f14cf5bde0e243"
 
 [[chunk]]
@@ -392287,7 +392287,7 @@ kind = "list_item"
 line_start = 42
 line_end = 42
 heading_level = 0
-text_ascii = "Where stated: `docs/external_sources/WHEELS_CAYLEY_DICKSON_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`, `src/scripts/analysis/cd_wheel_roundtrip_test.py`, `data/csv/cd_wheel_roundtrip_results.csv`, `docs/theory/WHEELS_CD_STRUCTURAL_ANALYSIS.md`"
+text_ascii = "Where stated: `docs/external_sources/WHEELS_CAYLEY_DICKSON_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`, `src/scripts/analysis/cd_wheel_roundtrip_test.py`, `data/csv/cd_wheel_roundtrip_results.csv`, `docs/theory/WHEELS_CD_STRUCTURAL_ANALYSIS.md`"
 text_sha256 = "4b93afcca18c32c0f8b3bb911a6271361874a94aab0ffa09a2e12c3de0935c40"
 
 [[chunk]]
@@ -392485,7 +392485,7 @@ kind = "list_item"
 line_start = 69
 line_end = 69
 heading_level = 0
-text_ascii = "Where stated: `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.txt`, `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/BIBLIOGRAPHY.md`, `docs/SEDENION_FIELD_THEORY.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py`"
+text_ascii = "Where stated: `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.txt`, `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/BIBLIOGRAPHY.md`, `docs/SEDENION_FIELD_THEORY.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py`"
 text_sha256 = "c0c77303c0d52aafcf8c12cc1a164aa4cd5c1bf978e138a13ff0c263395e93b3"
 
 [[chunk]]
@@ -392551,7 +392551,7 @@ kind = "list_item"
 line_start = 78
 line_end = 78
 heading_level = 0
-text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`"
+text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`"
 text_sha256 = "1e01b20b9f157d3b4ba1e489140ca14fc0293c8304901ea02c2b549d607d02c8"
 
 [[chunk]]
@@ -393431,7 +393431,7 @@ kind = "list_item"
 line_start = 198
 line_end = 198
 heading_level = 0
-text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
+text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
 text_sha256 = "8a1c21250cfc9c579beb210fc296a7635abdd02edb4a440c6a623ef77cdae24b"
 
 [[chunk]]
@@ -394069,7 +394069,7 @@ kind = "list_item"
 line_start = 18
 line_end = 18
 heading_level = 0
-text_ascii = "Where stated: `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.txt`, `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/BIBLIOGRAPHY.md`, `docs/SEDENION_FIELD_THEORY.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py`"
+text_ascii = "Where stated: `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.pdf`, `data/papers/corpus/arxiv_2308.14768_tang_tang_2023_sedenion_su5_generations.txt`, `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/external_sources/SEDENION_FIELD_THEORY_SOURCES.md`, `docs/BIBLIOGRAPHY.md`, `docs/SEDENION_FIELD_THEORY.md`, `docs/C033_SU5_MAPPING_CLOSURE.md`, `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`, `src/scripts/analysis/c033_su5_generator_summary.py`, `data/csv/c033_su5_generator_summary.csv`, `tests/test_su5_generators.py`"
 text_sha256 = "c0c77303c0d52aafcf8c12cc1a164aa4cd5c1bf978e138a13ff0c263395e93b3"
 
 [[chunk]]
@@ -397798,7 +397798,7 @@ kind = "list_item"
 line_start = 387
 line_end = 387
 heading_level = 0
-text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
+text_ascii = "Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
 text_sha256 = "8a1c21250cfc9c579beb210fc296a7635abdd02edb4a440c6a623ef77cdae24b"
 
 [[chunk]]
@@ -397820,7 +397820,7 @@ kind = "list_item"
 line_start = 390
 line_end = 390
 heading_level = 0
-text_ascii = "Where stated: `docs/external_sources/OPEN_CLAIMS_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
+text_ascii = "Where stated: `docs/external_sources/OPEN_CLAIMS_SOURCES.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
 text_sha256 = "bce229d7aec27d43f1fe39b6324191559daac02ec8e5bbb257948982d3b2060e"
 
 [[chunk]]
@@ -398667,7 +398667,7 @@ kind = "list_item"
 line_start = 12
 line_end = 12
 heading_level = 0
-text_ascii = "Where stated: `docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md`, `CURRENT::PATH crates/gororoba_algebra/src/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`"
+text_ascii = "Where stated: `docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`"
 text_sha256 = "396ddc50f613fea3dc690841019b1f258ca96ccc585515e2ac42eb4cba9c1c32"
 
 [[chunk]]
@@ -427157,7 +427157,7 @@ kind = "paragraph"
 line_start = 15
 line_end = 18
 heading_level = 0
-text_ascii = "The conversation uses \"wheel algebra\" to denote a family of NON-ASSOCIATIVE, NON-COMMUTATIVE algebras with cyclic multiplication structure. This is COMPLETELY DIFFERENT from the Carlstrom/Setzer \"wheel\" that totalizes division (implemented in CURRENT::PATH crates/gororoba_algebra/src/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs) as WheelQ)."
+text_ascii = "The conversation uses \"wheel algebra\" to denote a family of NON-ASSOCIATIVE, NON-COMMUTATIVE algebras with cyclic multiplication structure. This is COMPLETELY DIFFERENT from the Carlstrom/Setzer \"wheel\" that totalizes division (implemented in CURRENT::PATH crates/gororoba_algebra/src/construction/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs) as WheelQ)."
 text_sha256 = "f1f6b32a9a913c8fcf1a3cc4d322dccedf7577187c8d7b52e8324188001bfcf4"
 
 [[chunk]]
@@ -509877,7 +509877,7 @@ kind = "list_item"
 line_start = 353
 line_end = 353
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`"
 text_sha256 = "05b503eca1974db766d65b27f0fa2f46ee45508ee6f2b67e912d54e4f586eeca"
 
 [[chunk]]
@@ -510097,7 +510097,7 @@ kind = "list_item"
 line_start = 381
 line_end = 381
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/construction/wheels.rs (LEGACY::PATH crates/algebra_core/src/wheels.rs)`"
 text_sha256 = "afbc7077fbce39e954a0409e9bb777e50f5d81ba5993bfbd06ef803597f38139"
 
 [[chunk]]
@@ -526080,7 +526080,7 @@ kind = "list_item"
 line_start = 2506
 line_end = 2506
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/octonion_field.rs (LEGACY::PATH crates/algebra_core/src/octonion_field.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/physics/octonion_field.rs (LEGACY::PATH crates/algebra_core/src/octonion_field.rs)`"
 text_sha256 = "d373363307041b7f661df52492361fa778bdff76fe67813eed1f314d42919ca7"
 
 [[chunk]]
@@ -526278,7 +526278,7 @@ kind = "list_item"
 line_start = 2532
 line_end = 2532
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
 text_sha256 = "65d6a4c670053043b633cb6bbe98efe4d8ba01c8aa8a89770960796236f864be"
 
 [[chunk]]
@@ -526487,7 +526487,7 @@ kind = "list_item"
 line_start = 2559
 line_end = 2559
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/hypercomplex.rs)`"
 text_sha256 = "65d6a4c670053043b633cb6bbe98efe4d8ba01c8aa8a89770960796236f864be"
 
 [[chunk]]
@@ -526586,7 +526586,7 @@ kind = "list_item"
 line_start = 2572
 line_end = 2572
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/clifford.rs (LEGACY::PATH crates/algebra_core/src/clifford.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/physics/clifford.rs (LEGACY::PATH crates/algebra_core/src/clifford.rs)`"
 text_sha256 = "9fde38f43de343632b9b05fe1c70ca5fd3f888ea217e9b98cf5b0db1f4d5e8b4"
 
 [[chunk]]
@@ -527235,7 +527235,7 @@ kind = "list_item"
 line_start = 2651
 line_end = 2651
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/group_theory.rs)`"
 text_sha256 = "05b503eca1974db766d65b27f0fa2f46ee45508ee6f2b67e912d54e4f586eeca"
 
 [[chunk]]
@@ -528368,7 +528368,7 @@ kind = "list_item"
 line_start = 2794
 line_end = 2794
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/padic.rs)`"
 text_sha256 = "9069657e6b2378cc655a05ac3436bb567cc045ba05321949e5781657bcea8313"
 
 [[chunk]]
@@ -630272,7 +630272,7 @@ kind = "list_item"
 line_start = 122
 line_end = 122
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/kernels_tensor_avt.cu (LEGACY::PATH crates/algebra_core/src/gpu/kernels_tensor_avt.cu)` -- WMMA MMA kernel, L_a tile builder, batched kernel, warp/block reduction"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt/kernels.cu (LEGACY::PATH crates/algebra_core/src/gpu/kernels_tensor_avt.cu)` -- WMMA MMA kernel, L_a tile builder, batched kernel, warp/block reduction"
 text_sha256 = "fa36dcf35a5a146f18db2fec61d0c5d1842743a47b7d03c68be5d979d72e818b"
 
 [[chunk]]
@@ -630283,7 +630283,7 @@ kind = "list_item"
 line_start = 123
 line_end = 123
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt.rs (LEGACY::PATH crates/algebra_core/src/gpu/tensor_avt.rs)` -- host-side Tensor Core AVT orchestration, `tensor_compile_opts()`, CPU fallback"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt/mod.rs (LEGACY::PATH crates/algebra_core/src/gpu/tensor_avt.rs)` -- host-side Tensor Core AVT orchestration, `tensor_compile_opts()`, CPU fallback"
 text_sha256 = "6f71537e8d446b3ef733a7774b553f7fee3a3de1bcd56e9621ee99936c94ac4b"
 
 [[chunk]]
@@ -630591,7 +630591,7 @@ kind = "list_item"
 line_start = 171
 line_end = 171
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/kernels_tensor_avt.cu (LEGACY::PATH crates/algebra_core/src/gpu/kernels_tensor_avt.cu)` -- WMMA MMA kernel, L_a tile builder, batched kernel"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt/kernels.cu (LEGACY::PATH crates/algebra_core/src/gpu/kernels_tensor_avt.cu)` -- WMMA MMA kernel, L_a tile builder, batched kernel"
 text_sha256 = "8e312a5d2c00e72677c4c9c1912d440abcfc517449a2429cd7bd8ef6ee836e84"
 
 [[chunk]]
@@ -630602,7 +630602,7 @@ kind = "list_item"
 line_start = 172
 line_end = 172
 heading_level = 0
-text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt.rs (LEGACY::PATH crates/algebra_core/src/gpu/tensor_avt.rs)` -- host-side orchestration, `tensor_compile_opts()`, CPU fallback"
+text_ascii = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/tensor_avt/mod.rs (LEGACY::PATH crates/algebra_core/src/gpu/tensor_avt.rs)` -- host-side orchestration, `tensor_compile_opts()`, CPU fallback"
 text_sha256 = "3391abfc0708715a8215e015dd0b170789f66a3e82706001aa440394e4aed173"
 
 [[chunk]]
