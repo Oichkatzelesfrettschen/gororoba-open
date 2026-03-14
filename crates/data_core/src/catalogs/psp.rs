@@ -5,27 +5,21 @@
 //!   Instruments: SWEAP (Solar Wind Electrons Alphas and Protons),
 //!                FIELDS (electromagnetic fields and waves)
 //!
-//! AMDA HAPI datasets (primary source when SPDF blocked):
-//!   psp-spc-mom: SPC proton moments (density, speed, thermal_speed)
-//!   psp-mag-1min: MAG 1-min cadence (Br, Bt, Bn, |B| in RTN)
-//!   psp-orb-all: full mission orbit (r_au, lat, lon in HCI)
+//! Official source:
+//!   PSP_COHO1HR_MERGED_MAG_PLASMA via CDAWeb HAPI
+//!   <https://cdaweb.gsfc.nasa.gov/hapi/info?id=PSP_COHO1HR_MERGED_MAG_PLASMA>
 //!
-//! The Python fetcher (bin/fetch_psp.py) translates AMDA HAPI CSV to
-//! SPDF-style merged hourly ASCII with per-hour median aggregation.
-//! SPC thermal_speed is converted to temperature via T = m_p * v_th^2 / (2*k_B).
-//!
-//! Fill values match the AMDA-derived output format.
 //! B-field coordinate system: RTN (Radial-Tangential-Normal).
-//!
-//! Source: <https://amda.irap.omp.eu/service/hapi/info?id=psp-spc-mom>
 
 use crate::{
     catalogs::{
         omni::OmniRecord,
         spdf_merged::{SpdfColumnLayout, SpdfMergedRecord, parse_spdf_merged, spdf_to_omni},
     },
-    fetcher::{DatasetProvider, FetchConfig, FetchError},
+    fetcher::{DatasetProvider, FetchConfig, FetchError, download_hapi_csv},
+    parse::{parse_hapi_spacephysics_f64_or_nan, parse_hapi_time_to_ydh},
 };
+use csv::ReaderBuilder;
 use std::path::PathBuf;
 
 /// Column layout for PSP AMDA-derived merged hourly data.
@@ -75,7 +69,11 @@ pub fn parse_psp_merged(content: &str) -> Vec<SpdfMergedRecord> {
 pub fn parse_psp_file(path: &std::path::Path) -> Result<Vec<SpdfMergedRecord>, FetchError> {
     let content = std::fs::read_to_string(path)
         .map_err(|e| FetchError::Validation(format!("read error: {}", e)))?;
-    Ok(parse_psp_merged(&content))
+    if path.extension().and_then(|value| value.to_str()) == Some("csv") {
+        Ok(parse_psp_hapi_csv(&content))
+    } else {
+        Ok(parse_psp_merged(&content))
+    }
 }
 
 /// Convert PSP records to OmniRecord format.
@@ -85,8 +83,38 @@ pub fn psp_to_omni(records: &[SpdfMergedRecord]) -> Vec<OmniRecord> {
     spdf_to_omni(records, false) // RTN coordinates
 }
 
-/// Base URL for PSP merged hourly data at SPDF (blocked from this host).
-const PSP_SPDF_BASE: &str = "https://spdf.gsfc.nasa.gov/pub/data/psp/";
+pub fn parse_psp_hapi_csv(content: &str) -> Vec<SpdfMergedRecord> {
+    let mut reader = ReaderBuilder::new()
+        .has_headers(true)
+        .from_reader(content.as_bytes());
+    let mut rows = Vec::new();
+    for record in reader.records().flatten() {
+        let Some(time) = record.get(0) else {
+            continue;
+        };
+        let Some((year, doy, hour)) = parse_hapi_time_to_ydh(time) else {
+            continue;
+        };
+        rows.push(SpdfMergedRecord {
+            year,
+            doy,
+            hour,
+            distance_au: parse_hapi_spacephysics_f64_or_nan(record.get(1).unwrap_or("")),
+            lat_deg: parse_hapi_spacephysics_f64_or_nan(record.get(2).unwrap_or("")),
+            lon_deg: parse_hapi_spacephysics_f64_or_nan(record.get(3).unwrap_or("")),
+            br: parse_hapi_spacephysics_f64_or_nan(record.get(4).unwrap_or("")),
+            bt: parse_hapi_spacephysics_f64_or_nan(record.get(5).unwrap_or("")),
+            bn: parse_hapi_spacephysics_f64_or_nan(record.get(6).unwrap_or("")),
+            b_magnitude: parse_hapi_spacephysics_f64_or_nan(record.get(7).unwrap_or("")),
+            bulk_speed: parse_hapi_spacephysics_f64_or_nan(record.get(11).unwrap_or("")),
+            proton_density: parse_hapi_spacephysics_f64_or_nan(record.get(14).unwrap_or("")),
+            proton_temperature: parse_hapi_spacephysics_f64_or_nan(record.get(15).unwrap_or("")),
+        });
+    }
+    rows
+}
+
+const PSP_HAPI_DATASET: &str = "PSP_COHO1HR_MERGED_MAG_PLASMA";
 
 /// NASA PSP dataset provider.
 pub struct PspProvider {
@@ -99,8 +127,8 @@ pub struct PspProvider {
 impl Default for PspProvider {
     fn default() -> Self {
         Self {
-            year_start: 2022,
-            year_end: 2023,
+            year_start: 2020,
+            year_end: 2020,
         }
     }
 }
@@ -115,25 +143,59 @@ impl DatasetProvider for PspProvider {
         std::fs::create_dir_all(&dir)?;
 
         for year in self.year_start..=self.year_end {
-            let fname = format!("psp_{}_amda_merged.asc", year);
+            let fname = format!("psp_coho1hr_merged_mag_plasma_{year}.csv");
             let output = dir.join(&fname);
             if config.skip_existing && output.exists() {
                 continue;
             }
-            // SPDF is blocked; log and continue. Data comes via Python AMDA fetcher.
-            let url = format!("{}sweap/spc/l3/{}/", PSP_SPDF_BASE, year);
-            log::warn!(
-                "PSP SPDF blocked ({}). Use bin/fetch_psp.py --source amda for year {}.",
-                url,
-                year,
-            );
+            match download_hapi_csv(
+                PSP_HAPI_DATASET,
+                &format!("{year}-01-01T00:00:00Z"),
+                &format!("{}-01-01T00:00:00Z", year + 1),
+                Some(&[
+                    "Time",
+                    "radialDistance",
+                    "heliographicLatitude",
+                    "heliographicLongitude",
+                    "BR",
+                    "BT",
+                    "BN",
+                    "B",
+                    "VR",
+                    "VT",
+                    "VN",
+                    "ProtonSpeed",
+                    "flow_theta",
+                    "flow_lon",
+                    "protonDensity",
+                    "protonTemp",
+                ]),
+            ) {
+                Ok(data) => {
+                    std::fs::write(&output, data)?;
+                    log::info!("saved {}", fname);
+                }
+                Err(e) => {
+                    log::warn!("failed to download PSP {} via HAPI: {}", year, e);
+                }
+            }
         }
 
         Ok(dir)
     }
 
     fn is_cached(&self, config: &FetchConfig) -> bool {
-        config.output_dir.join("psp").exists()
+        let dir = config.output_dir.join("psp");
+        std::fs::read_dir(&dir)
+            .ok()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| entry.ok())
+            .any(|entry| {
+                let name = entry.file_name();
+                let name = name.to_string_lossy();
+                name.starts_with("psp_coho1hr_merged_mag_plasma_") && name.ends_with(".csv")
+            })
     }
 }
 
@@ -190,5 +252,15 @@ mod tests {
         assert!((o.by_gse - 89.282).abs() < 0.01);
         assert!((o.bz_gse - 20.0).abs() < 0.1);
         assert!((o.r_au - 0.1).abs() < 0.001);
+    }
+
+    #[test]
+    fn test_parse_psp_hapi_csv() {
+        let data = "Time,radialDistance,heliographicLatitude,heliographicLongitude,BR,BT,BN,B,VR,VT,VN,ProtonSpeed,flow_theta,flow_lon,protonDensity,protonTemp\n2020-01-01T00:00:00Z,0.17,1.5,120.0,15.0,-4.0,2.0,15.7,300.0,5.0,1.0,300.0,0.0,0.0,120.0,450000.0\n";
+        let rows = parse_psp_hapi_csv(data);
+        assert_eq!(rows.len(), 1);
+        assert!((rows[0].distance_au - 0.17).abs() < 0.001);
+        assert!((rows[0].proton_density - 120.0).abs() < 0.01);
+        assert!((rows[0].bulk_speed - 300.0).abs() < 0.01);
     }
 }
