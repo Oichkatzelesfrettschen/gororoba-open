@@ -153,4 +153,3 @@ This file is generated from the canonical SQLite control plane and currently ind
 | `C_TraceTracefreeVanishes` | `proofs/verified/C_TraceTracefreeVanishes.v` | kernel_checked | - |
 | `C_WECImpliesNEC` | `proofs/verified/C_WECImpliesNEC.v` | kernel_checked | - |
 | `C_WarpEnergyNonpositive` | `proofs/verified/C_WarpEnergyNonpositive.v` | kernel_checked | - |
-
