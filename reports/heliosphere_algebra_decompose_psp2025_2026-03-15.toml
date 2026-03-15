@@ -1,0 +1,52 @@
+generated_at_utc = "2026-03-15T11:42:46.054478170+00:00"
+cube_csv = "reports/heliosphere_feature_cube_psp2025_2026-03-15.csv"
+feature_dim = 16
+group_count = 4
+
+[[groups]]
+window_name = "psp2025"
+mission = "Parker Solar Probe"
+product = "Merged hourly"
+row_count = 8760
+mean_norm_sq = 36153205476.95334
+mean_signal_energy = 84503.7768897864
+mean_associator_norm = 1411680285.488052
+max_associator_norm = 440383281409.5829
+dominant_channel = "temperature_k"
+dominant_channel_mean_abs = 84319.22945205479
+
+[[groups]]
+window_name = "psp2025"
+mission = "Parker Solar Probe"
+product = "SQTN RFS V1V2"
+row_count = 353
+mean_norm_sq = 164354012013.67294
+mean_signal_energy = 365932.95246041304
+mean_associator_norm = 3481217956.601253
+max_associator_norm = 345768282599.71136
+dominant_channel = "temperature_k"
+dominant_channel_mean_abs = 365930.7136649893
+
+[[groups]]
+window_name = "psp2025"
+mission = "Parker Solar Probe"
+product = "SWEAP SPC L3 ion moments"
+row_count = 635
+mean_norm_sq = 15025686490.987278
+mean_signal_energy = 97509.9629684994
+mean_associator_norm = 463555965.69263715
+max_associator_norm = 55652074757.2406
+dominant_channel = "temperature_k"
+dominant_channel_mean_abs = 97508.13877863727
+
+[[groups]]
+window_name = "psp2025"
+mission = "Parker Solar Probe"
+product = "SWEAP SPI SF00 L3 moments"
+row_count = 2992
+mean_norm_sq = 1867003253972.8037
+mean_signal_energy = 724995.1615610154
+mean_associator_norm = 14973599734.087606
+max_associator_norm = 1200769744381.3748
+dominant_channel = "temperature_k"
+dominant_channel_mean_abs = 724991.6238137982
