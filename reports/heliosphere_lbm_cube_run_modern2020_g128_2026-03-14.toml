@@ -1,4 +1,4 @@
-generated_at_utc = "2026-03-15T03:20:47.561977992+00:00"
+generated_at_utc = "2026-03-15T06:13:19.814443158+00:00"
 cube_csv = "/home/worker/Github/open_gororoba/reports/heliosphere_feature_cube_modern2020_2026-03-14.csv"
 selected_window = "modern2020"
 selected_rows = 34332
@@ -18,8 +18,8 @@ cuda_sparse_tile_preferred = true
 backend = "cpu_dense"
 grid = 128
 steps = 64
-elapsed_seconds = 50.578197661
-mlups = 2.653667671188945
+elapsed_seconds = 50.799664027
+mlups = 2.6420987337369657
 rho_init = 1.5
 ux_init = 0.036507032758980915
 
@@ -27,8 +27,8 @@ ux_init = 0.036507032758980915
 backend = "gpu_dense_fp32"
 grid = 128
 steps = 64
-elapsed_seconds = 0.456689871
-mlups = 293.8925001907914
+elapsed_seconds = 0.446832376
+mlups = 300.3760139350332
 rho_init = 1.5
 ux_init = 0.036507032758980915
 
