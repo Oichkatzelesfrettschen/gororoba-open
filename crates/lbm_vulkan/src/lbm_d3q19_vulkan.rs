@@ -21,6 +21,7 @@
 use std::sync::Arc;
 
 use ash::vk;
+use crate::MacroFields;
 use gororoba_gpu_vulkan::{
     Adapter, ComputePipeline, ComputePipelineBuilder, DescriptorSetLayout,
     DescriptorSetLayoutSpec, Device, DeviceBuilder, DispatchScope, Instance, InstanceBuilder,
@@ -385,18 +386,6 @@ impl Drop for LbmD3Q19Vulkan {
         // fence), then pipeline, then descriptor_set_layouts, then
         // buffers, then device, then adapter, then instance.
     }
-}
-
-/// Macroscopic moment fields returned by `compute_macroscopic`.
-#[derive(Clone, Debug)]
-pub struct MacroFields {
-    pub nx: usize,
-    pub ny: usize,
-    pub nz: usize,
-    pub rho: Vec<f32>,
-    pub ux: Vec<f32>,
-    pub uy: Vec<f32>,
-    pub uz: Vec<f32>,
 }
 
 // ---- helpers ----
