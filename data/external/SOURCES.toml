@@ -1463,9 +1463,8 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-MAJORANA-NATURE-2025"
 path_glob = "data/external/arxiv_2502.12252_microsoft_majorana_2025.pdf"
-canonical_url = "https://doi.org/10.1038/s41586-025-08617-6"
+canonical_url = "https://arxiv.org/abs/2502.12252"
 mirror_urls = [
-  "https://arxiv.org/abs/2502.12252",
   "https://arxiv.org/pdf/2502.12252",
 ]
 access_class = "open"
