@@ -427,7 +427,16 @@ mod tests {
             for _ in 0..1500 {
                 let x0 = basis_pair(dim, 1 + rng.next(dim as u64 - 1) as usize, 0, 1);
                 let y0 = basis_pair(dim, 1 + rng.next(dim as u64 - 1) as usize, 0, 1);
-                let x0 = if rng.next(2) == 0 { x0 } else { basis_pair(dim, 1 + rng.next(dim as u64 - 1) as usize, 1 + rng.next(dim as u64 - 1) as usize, 1 - 2 * rng.next(2) as i128) };
+                let x0 = if rng.next(2) == 0 {
+                    x0
+                } else {
+                    basis_pair(
+                        dim,
+                        1 + rng.next(dim as u64 - 1) as usize,
+                        1 + rng.next(dim as u64 - 1) as usize,
+                        1 - 2 * rng.next(2) as i128,
+                    )
+                };
                 let x = lift(&mut rng, dim, &x0);
                 let y = lift(&mut rng, dim, &y0);
                 let d = valuation_jump(dim, &x, &y);
@@ -515,9 +524,10 @@ mod tests {
         let mut found = None;
         let cands: Vec<Vec<Q>> = (1..dim)
             .flat_map(|i| {
-                std::iter::once(basis_pair(dim, i, 0, 0)).chain((i + 1..dim).flat_map(move |j| {
-                    [basis_pair(dim, i, j, 1), basis_pair(dim, i, j, -1)]
-                }))
+                std::iter::once(basis_pair(dim, i, 0, 0)).chain(
+                    (i + 1..dim)
+                        .flat_map(move |j| [basis_pair(dim, i, j, 1), basis_pair(dim, i, j, -1)]),
+                )
             })
             .collect();
         'outer: for x1 in cands.iter().filter(|c| all_zero(&q_cd(dim, c, &y0))) {
