@@ -15,6 +15,8 @@ use url::Url;
 
 use super::{dedupe, extract_strings, text_helpers::doi_re};
 
+const FUNDER_REGISTRY_PREFIX: &str = "10.13039/";
+
 pub(super) fn normalize_doi(doi: &str) -> String {
     let mut value = doi.trim().to_string();
     let lower = value.to_ascii_lowercase();
@@ -47,6 +49,10 @@ pub(super) fn normalize_doi(doi: &str) -> String {
         }
         break;
     }
+    // Prefix 10.13039 is the Crossref Funder Registry: it names a funding body, never a work.
+    if normalized.to_ascii_lowercase().starts_with(FUNDER_REGISTRY_PREFIX) {
+        return String::new();
+    }
     if doi_re().is_match(&normalized)
         && doi_re().find(&normalized).map(|m| m.as_str()) == Some(normalized.as_str())
     {
@@ -67,7 +73,10 @@ pub(super) fn extract_dois(value: &Value) -> Vec<String> {
             continue;
         }
         for capture in doi_re().find_iter(&text) {
-            out.push(normalize_doi(capture.as_str()));
+            let doi = normalize_doi(capture.as_str());
+            if !doi.is_empty() {
+                out.push(doi);
+            }
         }
     }
     dedupe(out)
@@ -97,4 +106,17 @@ pub(super) fn extract_dois_from_urls(urls: &[String]) -> Vec<String> {
             .filter(|doi| !doi.is_empty())
             .collect(),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn funder_registry_identifiers_are_not_works() {
+        assert_eq!(normalize_doi("10.13039/501100011033"), "");
+        assert_eq!(normalize_doi("https://doi.org/10.13039/501100000780"), "");
+        let text = Value::String("MCIN/AEI/10.13039/501100011033 and 10.1103/PhysRevD.54.5103".into());
+        assert_eq!(extract_dois(&text), vec!["10.1103/PhysRevD.54.5103".to_string()]);
+    }
 }
