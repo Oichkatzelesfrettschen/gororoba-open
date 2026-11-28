@@ -393,8 +393,9 @@
 //!   - *IR phonon oscillator parameters for SrTiO3 (3-mode model); source for soft-mode soft-mode frequency near 11 meV.*
 //! - **Okimoto, Y., Katsufuji, T., Ishikawa, T., Urushibara, A., Arima, T., & Tokura, Y.** (1995). *Anomalous variation of optical spectra with spin polarization in double-exchange ferromagnet: La_{1-x}Sr_xMnO_3*. Physical Review Letters 75(1), 109-112. DOI: 10.1103/PhysRevLett.75.109.
 //!   - *Optical conductivity and Mott gap structure in perovskite titanates; informs LaTiO3 absorption model.*
-//! - **Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. DOI: 10.1103/PhysRevB.51.13401.
+//! - **Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. Unverified: Crossref holds no record of DOI 10.1103/PhysRevB.51.13401 and no such article (checked 2026-11-28).
 //!   - *Band structure and optical properties of TiO (metallic); source for TiO Drude and interband parameters.*
+//!   - Unverified citation: the DOI returns 404 at Crossref and Physical Review B 51 holds no Barman-Sarma TiO/NiO article; the TiO parameters need a verified source.
 //! - **van Mechelen, J. L. M., van der Marel, D., Grimaldi, C., Kuzmenko, A. B., Armitage, N. P., Reyren, N., Hagemann, H., & Baeriswyl, I. H.** (2008). *Electron-phonon interaction and charge carrier mass enhancement in SrTiO3*. Physical Review Letters 100(22), 226403. DOI: 10.1103/PhysRevLett.100.226403.
 //!   - *Extended Drude analysis of doped SrTiO3; demonstrates frequency-dependent scattering and non-Fermi-liquid character.*
 //! - **Granqvist, C. G.** (2000). *Electrochromic tungsten oxide films: Review of progress 1993-1998*. Solar Energy Materials and Solar Cells 60(3), 201-262. DOI: 10.1016/S0927-0248(99)00088-4.
