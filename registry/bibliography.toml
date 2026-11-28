@@ -2712,12 +2712,13 @@ id = "BIB-0204"
 order_index = 204
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-citation_markdown = "**Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. DOI: 10.1103/PhysRevB.51.13401."
+citation_markdown = "**Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. Unverified: Crossref holds no record of DOI 10.1103/PhysRevB.51.13401 and no such article (checked 2026-11-28)."
 notes = [
     "*Band structure and optical properties of TiO (metallic); source for TiO Drude and interband parameters.*",
+    "Unverified citation: the DOI returns 404 at Crossref and Physical Review B 51 holds no Barman-Sarma TiO/NiO article; the TiO parameters need a verified source.",
 ]
 urls = []
-dois = ["10.1103/PhysRevB.51.13401."]
+dois = []
 source_line = 467
 
 [[entry]]
