@@ -33,7 +33,7 @@
 //! | Claim | Result |
 //! |-------|--------|
 //! | C-1520 | ZD persists over F_p for all primes |
-//! | C-1521 | ZD variety stratifies by Archimedean class over No |
+//! | C-1521 | ZD witness survives finite dyadic rescaling (Archimedean class of 1) |
 //! | C-1523 | Friction is field-independent (integer associator) |
 //! | C-1524 | Class ratios sector-dependent (lepton 1.53, quark 1.77) |
 //! | C-1525 | Sign profiles give 21 doublets (generation-blind) |

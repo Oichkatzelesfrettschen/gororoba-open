@@ -21,7 +21,8 @@
 //! - +/-1/2, +/-2 have birthday 2
 //! - In general, k/2^n has birthday max(|k|, n) approximately
 //!
-//! The birthday filtration is used in D4a (surreal valuation).
+//! Every dyadic rational is finite, so this type spans only the Archimedean
+//! class of 1: it carries no non-Archimedean valuation (C-1521).
 
 /// A dyadic rational number: exact representation as numerator / 2^shift.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
