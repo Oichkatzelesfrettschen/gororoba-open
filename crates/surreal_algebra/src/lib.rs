@@ -82,7 +82,11 @@
 
 mod dyadic;
 pub mod finite_field_cd;
+pub mod hahn;
 mod surreal_cd;
 
 pub use dyadic::SurrealDyadic;
+pub use hahn::{
+    HahnSeries, Q, coordinate_valuation, hahn_cd_multiply, leading_residue, valuation_jump,
+};
 pub use surreal_cd::{surreal_cd_multiply, surreal_sedenion_zd_check};
