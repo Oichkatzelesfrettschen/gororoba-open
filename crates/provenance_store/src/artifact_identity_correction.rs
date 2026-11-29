@@ -68,14 +68,34 @@ fn strings(connection: &Connection, sql: &str, id: &str) -> Result<Vec<String>> 
 
 /// Every row the artifact owns, in a stable order, as retained before-and-after evidence.
 fn evidence_row(connection: &Connection, id: &str) -> Result<Value> {
-    let artifact: Option<(String, String, String, Option<String>)> = connection
+    type ArtifactRow = (
+        String,
+        String,
+        String,
+        Option<String>,
+        String,
+        i64,
+        Option<String>,
+    );
+    let artifact: Option<ArtifactRow> = connection
         .query_row(
-            "SELECT key, title, citation, canonical_functional_url FROM artifacts WHERE id = ?1",
+            "SELECT key, title, citation, canonical_functional_url, status, minimum_requirement_met, \
+             canonical_download_path FROM artifacts WHERE id = ?1",
             [id],
-            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
+            |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get(2)?,
+                    row.get(3)?,
+                    row.get(4)?,
+                    row.get(5)?,
+                    row.get(6)?,
+                ))
+            },
         )
         .optional()?;
-    let Some((key, title, citation, url)) = artifact else {
+    let Some((key, title, citation, url, status, minimum, download)) = artifact else {
         return Ok(json!({"id": id, "present": false}));
     };
     let citations = strings(
@@ -86,7 +106,9 @@ fn evidence_row(connection: &Connection, id: &str) -> Result<Value> {
     )?;
     Ok(json!({
         "id": id, "present": true, "key": key, "title": title, "citation": citation,
-        "canonical_functional_url": url, "citations": citations,
+        "canonical_functional_url": url, "status": status, "minimum_requirement_met": minimum,
+        "canonical_download_path": download, "citations": citations,
+        "paths": strings(connection, "SELECT path || ' ' || relation FROM artifact_paths WHERE artifact_id = ?1 ORDER BY 1", id)?,
         "links": strings(connection, "SELECT url || ' ' || relation FROM artifact_links WHERE artifact_id = ?1 ORDER BY 1", id)?,
         "mirrors": strings(connection, "SELECT url || ' ' || mirror_kind FROM mirror_observations WHERE artifact_id = ?1 ORDER BY 1", id)?,
         "lanes": strings(connection, "SELECT lane_name FROM lane_assignments WHERE artifact_id = ?1 ORDER BY 1", id)?,
@@ -213,7 +235,15 @@ impl ProvenanceStore {
                     let id = evidence["id"]
                         .as_str()
                         .context("evidence row lacks an ID")?;
-                    if evidence_row(&transaction, id)? != evidence["after"] {
+                    // A report retains the fields its version recorded; each must still hold.
+                    let live = evidence_row(&transaction, id)?;
+                    let after = evidence["after"]
+                        .as_object()
+                        .context("evidence row lacks its after state")?;
+                    if after
+                        .iter()
+                        .any(|(field, value)| live[field.as_str()] != *value)
+                    {
                         bail!("post-correction state drift for {id}");
                     }
                 }
@@ -273,14 +303,19 @@ impl ProvenanceStore {
                 params![url, host_of(url)?],
             )?;
             if let Some(old) = old_url.filter(|old| old != url) {
-                transaction.execute(
-                    "UPDATE artifact_links SET url = ?3 WHERE artifact_id = ?1 AND url = ?2",
-                    params![entry.id, old, url],
-                )?;
-                transaction.execute(
-                    "UPDATE mirror_observations SET url = ?3 WHERE artifact_id = ?1 AND url = ?2",
-                    params![entry.id, old, url],
-                )?;
+                // A row the artifact already holds under the new URL absorbs its old-URL twin.
+                for table in ["artifact_links", "mirror_observations"] {
+                    transaction.execute(
+                        &format!(
+                            "UPDATE OR IGNORE {table} SET url = ?3 WHERE artifact_id = ?1 AND url = ?2"
+                        ),
+                        params![entry.id, old, url],
+                    )?;
+                    transaction.execute(
+                        &format!("DELETE FROM {table} WHERE artifact_id = ?1 AND url = ?2"),
+                        params![entry.id, old],
+                    )?;
+                }
                 released.insert(old);
             }
             delta.push(format!(
@@ -640,5 +675,57 @@ mod tests {
             2
         );
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 0);
+    }
+
+    #[test]
+    fn rekey_merges_a_link_already_held_under_the_new_url() {
+        let mut fixture = fixture();
+        let new = "https://doi.org/10.3/Real";
+        let c = &fixture.store.conn;
+        c.execute("INSERT INTO links VALUES (?1, 'doi.org')", [new])
+            .unwrap();
+        c.execute(
+            "INSERT INTO artifact_links VALUES ('A', ?1, 'all_links')",
+            [new],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO mirror_observations VALUES ('A', ?1, 'unverified')",
+            [new],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO artifact_paths VALUES ('B', 'data/b.pdf', 'downloaded')",
+            [],
+        )
+        .unwrap();
+        let report = fixture
+            .store
+            .correct_artifact_identities(&spec(), false)
+            .unwrap();
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM artifact_links WHERE artifact_id = 'A'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM mirror_observations WHERE artifact_id = 'A'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                &format!("SELECT count(*) FROM artifact_links WHERE url = '{OLD}'")
+            ),
+            0
+        );
+        let removed = &report["corrections"][1]["before"];
+        assert_eq!(removed["paths"][0], "data/b.pdf downloaded");
+        assert_eq!(removed["status"], "citation_only_no_link");
     }
 }
