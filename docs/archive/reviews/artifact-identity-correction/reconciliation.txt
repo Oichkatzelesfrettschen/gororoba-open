@@ -16,3 +16,14 @@ Advisor findings, each checked against the source.
 5. Rekey skipped the no-action evidence tables, and overwrote every citations
    row. Confirmed; a rekey now refuses retained evidence and needs exactly one
    citations row, with a test (8e3cdd8b).
+
+Hosted Codex review of 86d7e6e2, two findings, both confirmed against the source.
+
+6. A removal deleted artifact_paths rows that evidence_row did not record, nor
+   the status, minimum-requirement flag and download path. Fixed in 7471297f;
+   replay now compares the fields a stored report holds, and the real spec
+   still replays as already applied on the branch database.
+7. A rekey failed on the (artifact_id, url, relation) primary key when the
+   artifact already held the new URL. Fixed in 7471297f with UPDATE OR IGNORE
+   and removal of the old-URL twin, on artifact_links and mirror_observations.
+   Tests after the fixes: 5 passed; clippy -D warnings clean.
