@@ -2765,12 +2765,13 @@ id = "BIB-0208"
 order_index = 208
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-citation_markdown = "**Lynch, D. W., & Hunter, W. R.** (1991). *Comments on the Optical Constants of Metals and an Introduction to the Data for Several Metals*. In E. D. Palik (Ed.), Handbook of Optical Constants of Solids II, 341-419. Academic Press."
+citation_markdown = "**Hussain, A., Gruehn, R., & Ruscher, C. H.** (1997). *Crystal growth of alkali metal tungsten bronzes MxWO3 (M = K, Rb, Cs), and their optical properties*. Journal of Alloys and Compounds 246, 51-61. DOI: 10.1016/S0925-8388(96)02470-X."
 notes = [
-    "*Anisotropic Drude parameters for hexagonal tungsten bronzes (Cs0.33WO3); source for uniaxial parallel/perpendicular optical constants.*",
+    "*Polarized reflectance Drude fits of hexagonal Cs0.3WO3 crystals (Table 5); source for the uniaxial parallel/perpendicular optical constants.*",
+    "Table 5 gives, for Cs0.3WO3, E parallel c: screened omega_p 13561 cm-1, gamma 2713 cm-1, eps_inf 6.3; E perpendicular c: 8927 cm-1, 2163 cm-1, 5.8. In the code's unscreened convention these are omega_p 4.220 and 2.666 eV and gamma 0.336 and 0.268 eV. The code's eps_inf pair matches; its omega_p (4.664, 3.180 eV) and gamma (0.217, 0.335 eV) do not, and replacing them is open work. Lynch and Hunter (Palik II, pp. 341-419), cited here earlier, covers alkali metals, Cr, Fe, Nb and Ta.",
 ]
 urls = []
-dois = []
+dois = ["10.1016/S0925-8388(96)02470-X"]
 source_line = 475
 
 [[entry]]

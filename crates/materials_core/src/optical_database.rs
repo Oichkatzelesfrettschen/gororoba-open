@@ -2219,7 +2219,7 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
             formula: "Cs0.33WO3",
             material_type: MaterialType::ConductiveOxide,
             optical: cs_wo3_optical(),
-            reference: "Lynch & Hunter (1991)",
+            reference: "Hussain, Gruehn & Ruscher J. Alloys Compd. 246 (1997)",
             validity_range_ev: Some((0.1, 6.0)),
             temperature_k: Some(300.0),
             doping_info: Some("Cs0.33 intercalation, hexagonal bronze"),
