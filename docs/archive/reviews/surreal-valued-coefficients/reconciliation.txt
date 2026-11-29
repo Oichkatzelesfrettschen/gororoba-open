@@ -1,0 +1,24 @@
+Review record: surreal_algebra valued coefficients, C-1521 note, PyO3 binding (PR 314)
+
+Rounds, in the order the workspace guide sets (owner choice of local reviewers, 2026-11-29):
+1. Local: agy on gemini-4-neon-medium and codex on gpt-daybreak-blue-latest (high), on one brief, read-only, at
+   head c74340b8.
+2. Fixes: 94c26c74 and 236d123a (Valuation enum Finite/AtLeast/Infinite, checked i128 arithmetic, lib.rs text),
+   b4b7b5e5 (C-1521 note in three evidence layers), the surreal-algebra-py merge (PyO3 binding; pyo3 0.29.3 clears
+   RUSTSEC-2026-0176 and -0177). Each was followed by cargo fmt --check, clippy -D warnings and the crate tests on
+   the compute host.
+3. The Advisor last.
+4. Hosted Codex: requested after the dependency fix (#316) made main pass cargo deny.
+
+Findings and dispositions:
+- valuation_jump conflated a censored product with an infinite jump (agy, codex): fixed in 94c26c74.
+- i128 and shift overflow undocumented (agy, codex): fixed for hahn.rs in 94c26c74 (checked, panics in every
+  profile); boundary for dyadic.rs (doc sentence; checked arithmetic is pool row QPU-131).
+- lib.rs omitted hahn.rs and called SurrealDyadic the No coefficient field (agy): fixed in 94c26c74.
+- C-1521 note cited the weaker theorem, a stale row range, said "settled" and reversed the Hahn field and the
+  residue field (agy, codex): fixed in b4b7b5e5.
+- export splits dotted theorem names into steps (codex): fixed for C-1521 by avoiding dotted names; the generator
+  defect is pool row QPU-130.
+- registry commit carries a bibliography export (codex): boundary; registry/AGENTS.md step 4 keeps the SQLite delta
+  and every regenerated export in one commit; the attribution to #313 is an inference from its date.
+- cargo deny advisories on every pull request: fixed on main by #316 (issue #315).

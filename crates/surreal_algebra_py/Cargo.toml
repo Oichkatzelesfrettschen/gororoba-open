@@ -1,0 +1,18 @@
+[package]
+name = "surreal_algebra_py"
+version = "0.1.0"
+edition = { workspace = true }
+license = "GPL-2.0-or-later"
+repository = "https://github.com/Oichkatzelesfrettschen/gororoba-open"
+description = "Python binding of the surreal_algebra Hahn-series type"
+
+[lib]
+name = "surreal_algebra_py"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { workspace = true }
+surreal_algebra = { path = "../surreal_algebra" }
+
+[lints]
+workspace = true

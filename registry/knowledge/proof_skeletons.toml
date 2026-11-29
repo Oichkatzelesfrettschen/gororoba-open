@@ -10597,8 +10597,8 @@ theorem_label = "C-1521"
 claim_id = "C-1521"
 assumptions = ["For alpha in {2^-100, 2^-10, 1, 1000, 2^50}, exact dyadic arithmetic verifies (alpha*e_1 + alpha*e_10)(e_4 - e_15) = 0. The unequal-coefficient fixture (2^-50*e_1 + 2^30*e_10)(e_4 - e_15) has a nonzero product. Every nonzero input coefficient is a finite dyadic rational in the Archimedean class of 1. These fixtures establish coefficient cancellation against the stated fixed right factor; non-Archimedean stratification remains untested."]
 obligations = ["Establish evidence-backed status for C-1521."]
-derivation_steps = []
-decision_rule = ""
+derivation_steps = ["2026-11-29 review, three layers", "Proved in gororoba-math (draft PR 161: theorem nrm_mul_lt_iff of module CayleyDickson/ValuatedTower, with its instance nrm_mul_lt_iff_hahn on the Hahn series field over Q): over a valued field, a product of nonzero Cayley-Dickson elements loses valuation exactly when the leading residues multiply to zero", "A Hahn series field R((t^Gamma)) inside No is such a valued field, with residue field R, and each fixed-order statement transfers to every real-closed field by Tarski", "Computed on the unmerged gororoba-quantum branch a5-zero-product-jets (ledger rows A5-700 to A5-712): the jet obstructions of the zero-product scheme at the two-term zero pairs of A_5, located on the VB orbit", "Open: the generic VB statement, the reduced variety, higher orders and the compression-pencil bridge", "The dyadic fixtures of this claim stay in the Archimedean class of 1"]
+decision_rule = "2026-11-29 review, three layers. Proved in gororoba-math (draft PR 161: theorem nrm_mul_lt_iff of module CayleyDickson/ValuatedTower, with its instance nrm_mul_lt_iff_hahn on the Hahn series field over Q): over a valued field, a product of nonzero Cayley-Dickson elements loses valuation exactly when the leading residues multiply to zero. A Hahn series field R((t^Gamma)) inside No is such a valued field, with residue field R, and each fixed-order statement transfers to every real-closed field by Tarski. Computed on the unmerged gororoba-quantum branch a5-zero-product-jets (ledger rows A5-700 to A5-712): the jet obstructions of the zero-product scheme at the two-term zero pairs of A_5, located on the VB orbit. Open: the generic VB statement, the reduced variety, higher orders and the compression-pencil bridge. The dyadic fixtures of this claim stay in the Archimedean class of 1."
 conclusion = "VERIFIED: Verified"
 source_uid = "C-1521"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -10606,7 +10606,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1521"]
-evidence_refs = ["crates/surreal_algebra/src/surreal_cd.rs", "surreal_cd.rs"]
+evidence_refs = ["CayleyDickson/ValuatedTower", "crates/surreal_algebra/src/surreal_cd.rs", "surreal_cd.rs"]
 
 [[skeleton]]
 id = "PRS-00590"
