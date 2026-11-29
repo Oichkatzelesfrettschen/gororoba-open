@@ -7,6 +7,7 @@ description = "Surreal number coefficients for Cayley-Dickson algebras"
 
 [dependencies]
 cd_kernel = { workspace = true }
+num-rational = { workspace = true }
 
 [lints]
 workspace = true
