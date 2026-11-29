@@ -105,6 +105,21 @@ fn host_of(url: &str) -> Result<String> {
     Ok(host.to_owned())
 }
 
+/// Refuse an artifact that a no-action evidence table names: its retained rows record the identity as it was.
+fn refuse_retained_evidence(connection: &Connection, id: &str) -> Result<()> {
+    for table in EVIDENCE_TABLES {
+        let held: i64 = connection.query_row(
+            &format!("SELECT count(*) FROM {table} WHERE artifact_id = ?1"),
+            [id],
+            |row| row.get(0),
+        )?;
+        if held != 0 {
+            bail!("artifact {id} is retained evidence in {table}");
+        }
+    }
+    Ok(())
+}
+
 /// Delete each named link no artifact or mirror observation still references.
 fn drop_orphan_links(connection: &Connection, urls: &BTreeSet<String>) -> Result<Vec<String>> {
     let mut dropped = Vec::new();
@@ -218,6 +233,18 @@ impl ProvenanceStore {
                     entry.expected_key
                 );
             }
+            refuse_retained_evidence(&transaction, &entry.id)?;
+            let citation_rows: i64 = transaction.query_row(
+                "SELECT count(*) FROM citations WHERE artifact_id = ?1",
+                [&entry.id],
+                |row| row.get(0),
+            )?;
+            if citation_rows != 1 {
+                bail!(
+                    "rekey of {} expects one citations row, found {citation_rows}",
+                    entry.id
+                );
+            }
             let taken: i64 = transaction.query_row(
                 "SELECT count(*) FROM artifacts WHERE key = ?1",
                 [&entry.key],
@@ -272,16 +299,7 @@ impl ProvenanceStore {
                     entry.expected_key
                 );
             }
-            for table in EVIDENCE_TABLES {
-                let held: i64 = transaction.query_row(
-                    &format!("SELECT count(*) FROM {table} WHERE artifact_id = ?1"),
-                    [&entry.id],
-                    |row| row.get(0),
-                )?;
-                if held != 0 {
-                    bail!("artifact {} is retained evidence in {table}", entry.id);
-                }
-            }
+            refuse_retained_evidence(&transaction, &entry.id)?;
             released.extend(strings(
                 &transaction,
                 "SELECT url FROM artifact_links WHERE artifact_id = ?1 \
@@ -587,6 +605,39 @@ mod tests {
                 "SELECT count(*) FROM artifacts WHERE key = 'doi:10.1/none'"
             ),
             1
+        );
+        assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 0);
+    }
+
+    #[test]
+    fn refuses_artifacts_held_as_retained_evidence() {
+        let mut fixture = fixture();
+        fixture
+            .store
+            .conn
+            .execute(
+                "INSERT INTO source_observations VALUES ('obs', 'src', 'A', 'x', 't', '{}')",
+                [],
+            )
+            .unwrap();
+        let rekey = fixture.store.correct_artifact_identities(&spec(), false);
+        assert!(rekey.is_err_and(|error| error.to_string().contains("retained evidence")));
+        let mut removal = spec();
+        removal.rekey.clear();
+        removal.remove[0].id = "A".into();
+        removal.remove[0].expected_key = "doi:10.1/none".into();
+        assert!(
+            fixture
+                .store
+                .correct_artifact_identities(&removal, false)
+                .is_err()
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM artifacts WHERE id IN ('A', 'B')"
+            ),
+            2
         );
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 0);
     }
