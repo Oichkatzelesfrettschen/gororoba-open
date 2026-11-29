@@ -172,7 +172,7 @@ gamma_ev = 1.0
 [[material]]
 name = "CS_WO3"
 eps_inf = 5.97
-reference = "Hussain, Gruehn & Ruscher, J. Alloys Compd. 246, 51 (1997), Table 5 (eps_inf; omega_p and gamma differ from its fit). Polycrystalline scalar average of anisotropic Cs0.33WO3 tungsten bronze. omega_p_avg^2 = (4.664^2 + 2*3.180^2)/3 -> 3.741 eV; gamma_avg = (0.217 + 2*0.335)/3 = 0.296 eV; eps_inf_avg = (6.3 + 2*5.8)/3 = 5.97."
+reference = "Hussain, Gruehn & Ruscher, J. Alloys Compd. 246, 51 (1997), Table 5: eps_inf is its Cs0.2WO3 column; omega_p and gamma match no column. Polycrystalline scalar average of anisotropic Cs0.33WO3 tungsten bronze. omega_p_avg^2 = (4.664^2 + 2*3.180^2)/3 -> 3.741 eV; gamma_avg = (0.217 + 2*0.335)/3 = 0.296 eV; eps_inf_avg = (6.3 + 2*5.8)/3 = 5.97."
 
 [material.drude]
 omega_p_ev = 3.741
@@ -192,7 +192,7 @@ gamma_ev = 1.5
 [[material]]
 name = "CS_WO3_PARALLEL"
 eps_inf = 6.3
-reference = "Hussain, Gruehn & Ruscher (1997) Table 5 gives eps_inf 6.3 and, unscreened, omega_p 4.220 eV, gamma 0.336 eV. c-axis parallel component of hexagonal Cs0.33WO3 tungsten bronze."
+reference = "Hussain, Gruehn & Ruscher (1997) Table 5: eps_inf 6.3 is Cs0.2WO3; Cs0.3WO3 gives eps_inf 7.6 and, unscreened, omega_p 5.108 eV, gamma 0.242 eV. c-axis parallel component of hexagonal Cs0.33WO3 tungsten bronze."
 
 [material.drude]
 omega_p_ev = 4.664
@@ -207,7 +207,7 @@ gamma_ev = 1.5
 [[material]]
 name = "CS_WO3_PERPENDICULAR"
 eps_inf = 5.8
-reference = "Hussain, Gruehn & Ruscher (1997) Table 5 gives eps_inf 5.8 and, unscreened, omega_p 2.666 eV, gamma 0.268 eV. a-b plane perpendicular component of hexagonal Cs0.33WO3 tungsten bronze."
+reference = "Hussain, Gruehn & Ruscher (1997) Table 5: eps_inf 5.8 is Cs0.2WO3; Cs0.3WO3 gives eps_inf 6.2 and, unscreened, omega_p 3.094 eV, gamma 0.237 eV. a-b plane perpendicular component of hexagonal Cs0.33WO3 tungsten bronze."
 
 [material.drude]
 omega_p_ev = 3.180
@@ -357,7 +357,7 @@ gamma_ev = 0.3
 [[material]]
 name = "TIO"
 eps_inf = 4.0
-reference = "Hand-tuned titanium monoxide bad metal, compared with Gokhale, Barman & Sarma PRB 52, 14526 (1995)."
+reference = "Titanium monoxide bad metal; no recorded source for the parameters; compared with Gokhale, Barman & Sarma PRB 52, 14526 (1995)."
 
 [material.drude]
 omega_p_ev = 2.50

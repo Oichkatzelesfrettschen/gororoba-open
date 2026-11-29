@@ -86,8 +86,8 @@ pub fn tio2_optical() -> DrudeLorentzParams {
     )
 }
 
-/// Titanium Monoxide (TiO) "bad metal" optical model, hand-tuned against the EELS data of
-/// Gokhale, Barman and Sarma, PRB 52, 14526 (1995).
+/// Titanium Monoxide (TiO) "bad metal" optical model. No recorded source gives its parameters;
+/// it is compared with the EELS data of Gokhale, Barman and Sarma, PRB 52, 14526 (1995).
 pub fn tio_optical() -> DrudeLorentzParams {
     from_codegen(
         materials_data::TIO_EPS_INF,
