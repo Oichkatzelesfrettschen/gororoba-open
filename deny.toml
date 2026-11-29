@@ -30,6 +30,13 @@ ignore = [
     # Runtime XML consumers use quick-xml 0.41.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
+    # chrono 0.4.41 and chrono-tz 0.10.4 (unmaintained, no safe upgrade per
+    # RustSec). chrono reaches the graph through arrow-array (parquet IO),
+    # polars-arrow (temporal columns) and one direct workspace dependency;
+    # chrono-tz only through polars-arrow. Neither advisory reports a
+    # vulnerability. Disposition: docs/adr/rustsec-dispositions.md.
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0555",
     #
     # RESOLVED 2026-04-30 by `cargo update -p rustls-webpki --precise 0.103.13`:
     #   RUSTSEC-2026-0098 (rustls-webpki name constraint bug)

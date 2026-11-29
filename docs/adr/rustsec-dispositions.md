@@ -258,3 +258,18 @@ replace the AVIF/AV1 dep chain with another image format.
 - Phase 0 baseline at `data/output/debt_baseline_2026_04_30.toml`.
 - Stage A audit captured the prior state at
   `data/output/audit/2026-04-30/04-gates/deny-check.txt`.
+
+## 2026-11-29 advisory refresh
+
+Four advisories published after the green run of #313 failed `cargo deny check advisories` on every pull request
+(issue #315):
+
+| Advisory | Crate | Status | Action |
+| -------- | ----- | ------ | ------ |
+| RUSTSEC-2026-0592 | url 2.5.8 | RESOLVED | `cargo update -p url --precise 2.5.9` |
+| RUSTSEC-2026-0595 | parquet 58.4.1 | RESOLVED | `cargo update -p parquet --precise 58.4.2` (moves the arrow 58.4 family with it); the workspace builds parquet without the encryption feature, so the plaintext bloom filter path was unreachable before the update |
+| RUSTSEC-2026-0543 | chrono 0.4.41 | IGNORED | unmaintained, no safe upgrade; reached through arrow-array, polars-arrow and one direct dependency; no vulnerability reported |
+| RUSTSEC-2026-0555 | chrono-tz 0.10.4 | IGNORED | unmaintained, no safe upgrade; reached only through polars-arrow; no vulnerability reported |
+
+Remove the two ignores when arrow and polars move off chrono or a maintained release appears.
+
