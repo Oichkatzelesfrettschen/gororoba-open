@@ -32,18 +32,16 @@ fn conv_err(e: ConvError) -> PyErr {
 /// Runs `f`, mapping the i128-overflow panic of the Rust crate to
 /// `OverflowError`.
 fn guarded<T>(f: impl FnOnce() -> T) -> PyResult<T> {
-    catch_unwind(AssertUnwindSafe(f)).map_err(|_| {
-        PyOverflowError::new_err("rational arithmetic left the i128 domain")
-    })
+    catch_unwind(AssertUnwindSafe(f))
+        .map_err(|_| PyOverflowError::new_err("rational arithmetic left the i128 domain"))
 }
 
 fn q_from_py(obj: &Bound<'_, PyAny>) -> PyResult<Q> {
     if let Ok((n, d)) = obj.extract::<(i128, i128)>() {
         return ratio(n, d).map_err(conv_err);
     }
-    let bad = || {
-        PyTypeError::new_err("expected Fraction, int or a (numerator, denominator) int pair")
-    };
+    let bad =
+        || PyTypeError::new_err("expected Fraction, int or a (numerator, denominator) int pair");
     let n = obj.getattr("numerator").map_err(|_| bad())?;
     let d = obj.getattr("denominator").map_err(|_| bad())?;
     ratio(n.extract()?, d.extract()?).map_err(conv_err)
@@ -175,7 +173,10 @@ fn py_hahn_cd_multiply(
     check_dim(dim, xs.len(), ys.len()).map_err(conv_err)?;
     let (x, y) = (series_list(&xs), series_list(&ys));
     let prod = guarded(|| surreal_algebra::hahn_cd_multiply(dim, &x, &y))?;
-    Ok(prod.into_iter().map(|inner| PyHahnSeries { inner }).collect())
+    Ok(prod
+        .into_iter()
+        .map(|inner| PyHahnSeries { inner })
+        .collect())
 }
 
 /// Valuation jump tv(xy) - tv(x) - tv(y) as a tagged tuple.
