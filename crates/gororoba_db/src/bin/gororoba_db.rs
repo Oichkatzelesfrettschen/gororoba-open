@@ -1896,6 +1896,29 @@ fn cmd_artifact_mutation(
                 );
             }
         }
+        ArtifactAction::CorrectIdentities { spec, dry_run } => {
+            let spec = repo_root.join(spec);
+            let specification: provenance_store::ArtifactIdentityCorrectionSpec =
+                toml::from_str(&fs::read_to_string(&spec)?)?;
+            let report = store.correct_artifact_identities(&specification, *dry_run)?;
+            print_delta(&report);
+            if *dry_run {
+                print_dry_run_outcome(
+                    &report,
+                    &specification.correction_key,
+                    &format!(
+                        "{} artifact(s) would change",
+                        specification.rekey.len() + specification.remove.len()
+                    ),
+                );
+            } else {
+                println!(
+                    "Corrected {} artifact identities under key {}.",
+                    specification.rekey.len() + specification.remove.len(),
+                    specification.correction_key
+                );
+            }
+        }
         ArtifactAction::DropRecordSources { spec, dry_run } => {
             let spec = repo_root.join(spec);
             let specification: provenance_store::ArtifactRecordSourceDropSpec =
