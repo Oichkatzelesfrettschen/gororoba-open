@@ -132,7 +132,9 @@ impl ProvenanceStore {
         dry_run: bool,
     ) -> Result<Value> {
         if spec.schema_version != 1 || (spec.rekey.is_empty() && spec.remove.is_empty()) {
-            bail!("identity correction requires schema_version 1 and at least one rekey or removal");
+            bail!(
+                "identity correction requires schema_version 1 and at least one rekey or removal"
+            );
         }
         for (name, value) in [
             ("correction_key", &spec.correction_key),
@@ -153,7 +155,10 @@ impl ProvenanceStore {
                 bail!("rekey of {} must name a new, distinct key", entry.id);
             }
             if entry.key != format!("doi:{}", entry.doi.to_lowercase()) {
-                bail!("rekey of {}: key must be doi: and the lowercase DOI", entry.id);
+                bail!(
+                    "rekey of {}: key must be doi: and the lowercase DOI",
+                    entry.id
+                );
             }
             for (name, value) in [("title", &entry.title), ("citation", &entry.citation)] {
                 if value.trim().is_empty() {
@@ -190,7 +195,9 @@ impl ProvenanceStore {
                     .as_array()
                     .context("correction report lacks row evidence")?;
                 for evidence in retained {
-                    let id = evidence["id"].as_str().context("evidence row lacks an ID")?;
+                    let id = evidence["id"]
+                        .as_str()
+                        .context("evidence row lacks an ID")?;
                     if evidence_row(&transaction, id)? != evidence["after"] {
                         bail!("post-correction state drift for {id}");
                     }
@@ -205,7 +212,11 @@ impl ProvenanceStore {
         for entry in &spec.rekey {
             let before = evidence_row(&transaction, &entry.id)?;
             if before["key"] != entry.expected_key.as_str() {
-                bail!("artifact {} does not hold key {}", entry.id, entry.expected_key);
+                bail!(
+                    "artifact {} does not hold key {}",
+                    entry.id,
+                    entry.expected_key
+                );
             }
             let taken: i64 = transaction.query_row(
                 "SELECT count(*) FROM artifacts WHERE key = ?1",
@@ -245,14 +256,21 @@ impl ProvenanceStore {
                 )?;
                 released.insert(old);
             }
-            delta.push(format!("{}: rekey {} -> {}", entry.id, entry.expected_key, entry.key));
+            delta.push(format!(
+                "{}: rekey {} -> {}",
+                entry.id, entry.expected_key, entry.key
+            ));
             let after = evidence_row(&transaction, &entry.id)?;
             evidence.push(json!({"id": entry.id, "before": before, "after": after}));
         }
         for entry in &spec.remove {
             let before = evidence_row(&transaction, &entry.id)?;
             if before["key"] != entry.expected_key.as_str() {
-                bail!("artifact {} does not hold key {}", entry.id, entry.expected_key);
+                bail!(
+                    "artifact {} does not hold key {}",
+                    entry.id,
+                    entry.expected_key
+                );
             }
             for table in EVIDENCE_TABLES {
                 let held: i64 = transaction.query_row(
@@ -281,7 +299,10 @@ impl ProvenanceStore {
             ] {
                 transaction.execute(sql, [&entry.id])?;
             }
-            delta.push(format!("{}: remove {} ({})", entry.id, entry.expected_key, entry.reason));
+            delta.push(format!(
+                "{}: remove {} ({})",
+                entry.id, entry.expected_key, entry.reason
+            ));
             let after = evidence_row(&transaction, &entry.id)?;
             evidence.push(json!({"id": entry.id, "before": before, "after": after}));
         }
@@ -346,7 +367,11 @@ mod tests {
         let store = ProvenanceStore::open(&directory.join("test.sqlite3")).unwrap();
         for (id, key, url) in [
             ("A", "doi:10.1/none", OLD),
-            ("B", "doi:10.13039/501100011033", "https://doi.org/10.13039/501100011033"),
+            (
+                "B",
+                "doi:10.13039/501100011033",
+                "https://doi.org/10.13039/501100011033",
+            ),
             ("C", "doi:10.2/kept", "https://doi.org/10.2/kept"),
         ] {
             let c = &store.conn;
@@ -355,18 +380,33 @@ mod tests {
                 params![id, key, url],
             )
             .unwrap();
-            c.execute("INSERT INTO links VALUES (?1, 'doi.org')", [url]).unwrap();
-            c.execute("INSERT INTO artifact_links VALUES (?1, ?2, 'all_links')", params![id, url])
+            c.execute("INSERT INTO links VALUES (?1, 'doi.org')", [url])
                 .unwrap();
-            c.execute("INSERT INTO mirror_observations VALUES (?1, ?2, 'unverified')", params![id, url])
-                .unwrap();
-            c.execute("INSERT INTO lane_assignments VALUES (?1, 'web_references')", [id]).unwrap();
+            c.execute(
+                "INSERT INTO artifact_links VALUES (?1, ?2, 'all_links')",
+                params![id, url],
+            )
+            .unwrap();
+            c.execute(
+                "INSERT INTO mirror_observations VALUES (?1, ?2, 'unverified')",
+                params![id, url],
+            )
+            .unwrap();
+            c.execute(
+                "INSERT INTO lane_assignments VALUES (?1, 'web_references')",
+                [id],
+            )
+            .unwrap();
             c.execute(
                 "INSERT INTO citations (artifact_id, citation_text, doi, canonical_url) VALUES (?1, 'cited', ?2, ?3)",
                 params![id, key.trim_start_matches("doi:"), url],
             )
             .unwrap();
-            c.execute("INSERT INTO record_sources VALUES ('artifact', ?1, 'src')", [id]).unwrap();
+            c.execute(
+                "INSERT INTO record_sources VALUES ('artifact', ?1, 'src')",
+                [id],
+            )
+            .unwrap();
         }
         Fixture { directory, store }
     }
@@ -395,34 +435,98 @@ mod tests {
     }
 
     fn count(fixture: &Fixture, sql: &str) -> i64 {
-        fixture.store.conn.query_row(sql, [], |row| row.get(0)).unwrap()
+        fixture
+            .store
+            .conn
+            .query_row(sql, [], |row| row.get(0))
+            .unwrap()
     }
 
     #[test]
     fn rekeys_and_removes_with_every_owned_row() {
         let mut fixture = fixture();
-        let report = fixture.store.correct_artifact_identities(&spec(), false).unwrap();
+        let report = fixture
+            .store
+            .correct_artifact_identities(&spec(), false)
+            .unwrap();
         assert_eq!(report["corrections"].as_array().unwrap().len(), 2);
         let (key, url): (String, String) = fixture
             .store
             .conn
-            .query_row("SELECT key, canonical_functional_url FROM artifacts WHERE id = 'A'", [], |row| {
-                Ok((row.get(0)?, row.get(1)?))
-            })
+            .query_row(
+                "SELECT key, canonical_functional_url FROM artifacts WHERE id = 'A'",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
             .unwrap();
-        assert_eq!((key.as_str(), url.as_str()), ("doi:10.3/real", "https://doi.org/10.3/Real"));
-        assert_eq!(count(&fixture, "SELECT count(*) FROM citations WHERE artifact_id = 'A' AND doi = '10.3/Real'"), 1);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifact_links WHERE url = 'https://doi.org/10.3/Real'"), 1);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM mirror_observations WHERE url = 'https://doi.org/10.3/Real'"), 1);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'B'"), 0);
-        for table in ["citations", "artifact_links", "mirror_observations", "lane_assignments"] {
-            assert_eq!(count(&fixture, &format!("SELECT count(*) FROM {table} WHERE artifact_id = 'B'")), 0);
+        assert_eq!(
+            (key.as_str(), url.as_str()),
+            ("doi:10.3/real", "https://doi.org/10.3/Real")
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM citations WHERE artifact_id = 'A' AND doi = '10.3/Real'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM artifact_links WHERE url = 'https://doi.org/10.3/Real'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM mirror_observations WHERE url = 'https://doi.org/10.3/Real'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'B'"),
+            0
+        );
+        for table in [
+            "citations",
+            "artifact_links",
+            "mirror_observations",
+            "lane_assignments",
+        ] {
+            assert_eq!(
+                count(
+                    &fixture,
+                    &format!("SELECT count(*) FROM {table} WHERE artifact_id = 'B'")
+                ),
+                0
+            );
         }
-        assert_eq!(count(&fixture, "SELECT count(*) FROM record_sources WHERE entity_id = 'B'"), 0);
-        assert_eq!(count(&fixture, &format!("SELECT count(*) FROM links WHERE url IN ('{OLD}', 'https://doi.org/10.13039/501100011033')")), 0);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'C'"), 1);
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM record_sources WHERE entity_id = 'B'"
+            ),
+            0
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                &format!(
+                    "SELECT count(*) FROM links WHERE url IN ('{OLD}', 'https://doi.org/10.13039/501100011033')"
+                )
+            ),
+            0
+        );
+        assert_eq!(
+            count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'C'"),
+            1
+        );
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 1);
-        let replay = fixture.store.correct_artifact_identities(&spec(), false).unwrap();
+        let replay = fixture
+            .store
+            .correct_artifact_identities(&spec(), false)
+            .unwrap();
         assert_eq!(replay["spec_sha256"], report["spec_sha256"]);
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 1);
     }
@@ -430,10 +534,22 @@ mod tests {
     #[test]
     fn dry_run_leaves_the_database_unchanged() {
         let mut fixture = fixture();
-        let report = fixture.store.correct_artifact_identities(&spec(), true).unwrap();
+        let report = fixture
+            .store
+            .correct_artifact_identities(&spec(), true)
+            .unwrap();
         assert_eq!(report["dry_run"], true);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifacts WHERE key = 'doi:10.1/none'"), 1);
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'B'"), 1);
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM artifacts WHERE key = 'doi:10.1/none'"
+            ),
+            1
+        );
+        assert_eq!(
+            count(&fixture, "SELECT count(*) FROM artifacts WHERE id = 'B'"),
+            1
+        );
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 0);
     }
 
@@ -442,15 +558,36 @@ mod tests {
         let mut fixture = fixture();
         let mut stale = spec();
         stale.rekey[0].expected_key = "doi:10.9/other".into();
-        assert!(fixture.store.correct_artifact_identities(&stale, false).is_err());
+        assert!(
+            fixture
+                .store
+                .correct_artifact_identities(&stale, false)
+                .is_err()
+        );
         let mut taken = spec();
         taken.rekey[0].key = "doi:10.2/kept".into();
         taken.rekey[0].doi = "10.2/kept".into();
-        assert!(fixture.store.correct_artifact_identities(&taken, false).is_err());
+        assert!(
+            fixture
+                .store
+                .correct_artifact_identities(&taken, false)
+                .is_err()
+        );
         let mut mismatched = spec();
         mismatched.rekey[0].doi = "10.4/else".into();
-        assert!(fixture.store.correct_artifact_identities(&mismatched, false).is_err());
-        assert_eq!(count(&fixture, "SELECT count(*) FROM artifacts WHERE key = 'doi:10.1/none'"), 1);
+        assert!(
+            fixture
+                .store
+                .correct_artifact_identities(&mismatched, false)
+                .is_err()
+        );
+        assert_eq!(
+            count(
+                &fixture,
+                "SELECT count(*) FROM artifacts WHERE key = 'doi:10.1/none'"
+            ),
+            1
+        );
         assert_eq!(count(&fixture, "SELECT count(*) FROM export_runs"), 0);
     }
 }
