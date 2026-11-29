@@ -87,6 +87,7 @@ members = [
     "crates/spin_tomography_core",
     "crates/stats_core",
     "crates/surreal_algebra",
+    "crates/surreal_algebra_py",
     "crates/tensor_core",
     "crates/verified_core",
     "crates/wilmot_2025",
