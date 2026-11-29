@@ -79,10 +79,11 @@ fn from_parts(op: &str, n: Option<i128>, d: Option<i128>) -> Q {
 }
 
 fn q_add(a: Q, b: Q) -> Q {
-    let n = a
-        .numer()
-        .checked_mul(*b.denom())
-        .and_then(|x| b.numer().checked_mul(*a.denom()).and_then(|y| x.checked_add(y)));
+    let n = a.numer().checked_mul(*b.denom()).and_then(|x| {
+        b.numer()
+            .checked_mul(*a.denom())
+            .and_then(|y| x.checked_add(y))
+    });
     from_parts("add", n, a.denom().checked_mul(*b.denom()))
 }
 
@@ -282,9 +283,10 @@ impl Mul for &HahnSeries {
             add_opt(self.precision, rhs.order_bound()),
             add_opt(rhs.precision, self.order_bound()),
         );
-        let pairs = self
-            .terms()
-            .flat_map(|(e1, c1)| rhs.terms().map(move |(e2, c2)| (q_add(e1, e2), q_mul(c1, c2))));
+        let pairs = self.terms().flat_map(|(e1, c1)| {
+            rhs.terms()
+                .map(move |(e2, c2)| (q_add(e1, e2), q_mul(c1, c2)))
+        });
         HahnSeries::from_terms(pairs, n)
     }
 }
@@ -500,7 +502,11 @@ mod tests {
             for _ in 0..200 {
                 let x = rng.element(dim, Some(q(40, 1)));
                 let y = rng.element(dim, Some(q(40, 1)));
-                assert_eq!(valuation_jump(dim, &x, &y), Valuation::Finite(zero_q()), "dim {dim}");
+                assert_eq!(
+                    valuation_jump(dim, &x, &y),
+                    Valuation::Finite(zero_q()),
+                    "dim {dim}"
+                );
             }
         }
     }
@@ -642,7 +648,7 @@ mod tests {
                 assert!(tv > m);
             } else {
                 assert_eq!(tv, m);
-                assert_eq!(leading_residue(&prod), lead);
+                assert_eq!(leading_residue(&prod), Some(lead));
             }
             assert_eq!(valuation_jump(dim, &x, &y), Valuation::Finite(tv));
         }
