@@ -1,0 +1,20 @@
+Review record: checked SurrealDyadic arithmetic (PR 317, pool row QPU-131)
+
+Rounds, in the order the workspace guide sets (owner choice of local reviewers, 2026-11-29: none):
+1. Local: no command-line reviewer.
+2. The Advisor last, at head 1ec6ead0. It asked for two checks before the hosted round: that a zero operand
+   aligns across any shift without the overflow panic, and that to_f64 keeps a value whose shift exceeds the
+   f64 exponent range.
+3. Hosted Codex at head 1ec6ead0: one finding.
+4. Fix 21f938c5, followed by cargo fmt --check, clippy -D warnings and the 47 crate tests on the compute host.
+
+Findings and dispositions:
+- Zero operand across a large shift (Advisor): refuted. shl_exact returns 0 for a zero numerator before the
+  shift check, and arithmetic_at_the_domain_edge_stays_exact adds zero to 1/2^4000.
+- to_f64 underflows to 0.0 for shifts above 1074 although the value is a normal f64 (Advisor, Codex P2): fixed
+  in 21f938c5. The power of two is applied in steps of at most 2^-1000; the regression test reads
+  (2^126 + 1)/2^1100 as 2^-974, the shift-1074 unit as the smallest subnormal and the shift-1076 unit as 0. On
+  1ec6ead0 the first assertion reads 0.0, since exp2(-1100) underflows before the multiply.
+- Skipped CI jobs (Advisor): no change needed. The seven skipped jobs (benchmark, proofs, paper, unsafe-survey,
+  validation-casimir-audit, certificates, docs-book-check) are gated by validation-policy outputs in
+  .github/workflows/ci.yml, not by draft state.
