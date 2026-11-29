@@ -97,10 +97,19 @@ impl SurrealDyadic {
         self.num == 0
     }
 
-    /// Convert to f64 (lossy for large values; a shift beyond the f64
-    /// exponent range gives 0).
+    /// Convert to f64 (lossy for large values). The power of two is applied
+    /// in steps of at most 2^-1000, each a normal f64, so a value inside the
+    /// f64 range keeps its magnitude whatever the shift; a value below the
+    /// smallest subnormal gives 0.
     pub fn to_f64(&self) -> f64 {
-        self.num as f64 * (-f64::from(self.shift)).exp2()
+        let mut value = self.num as f64;
+        let mut shift = self.shift;
+        while shift > 0 && value != 0.0 {
+            let step = shift.min(1000);
+            value *= (-f64::from(step)).exp2();
+            shift -= step;
+        }
+        value
     }
 
     /// Normalize: remove trailing factors of 2 from numerator.
@@ -261,6 +270,16 @@ mod tests {
         );
         let near = SurrealDyadic::new(1, 126) + SurrealDyadic::one();
         assert_eq!(near.num, (1_i128 << 126) + 1);
+    }
+
+    #[test]
+    fn to_f64_keeps_values_whose_shift_exceeds_the_exponent_range() {
+        // (2^126 + 1) / 2^1100 rounds to 2^-974, a normal f64.
+        let v = SurrealDyadic::new((1_i128 << 126) + 1, 1100);
+        assert_eq!(v.to_f64(), (-974.0_f64).exp2());
+        assert_eq!(SurrealDyadic::new(1, 1074).to_f64(), f64::from_bits(1));
+        assert_eq!(SurrealDyadic::new(-1, 1074).to_f64(), -f64::from_bits(1));
+        assert_eq!(SurrealDyadic::new(1, 1076).to_f64(), 0.0);
     }
 
     #[test]
