@@ -357,7 +357,7 @@ gamma_ev = 0.3
 [[material]]
 name = "TIO"
 eps_inf = 4.0
-reference = "Barman & Sarma PRB 51 (1995). Titanium monoxide bad metal."
+reference = "Hand-tuned titanium monoxide bad metal, compared with Gokhale, Barman & Sarma PRB 52, 14526 (1995)."
 
 [material.drude]
 omega_p_ev = 2.50

@@ -86,7 +86,8 @@ pub fn tio2_optical() -> DrudeLorentzParams {
     )
 }
 
-/// Titanium Monoxide (TiO) "bad metal" optical model (Barman & Sarma 1995).
+/// Titanium Monoxide (TiO) "bad metal" optical model, hand-tuned against the EELS data of
+/// Gokhale, Barman and Sarma, PRB 52, 14526 (1995).
 pub fn tio_optical() -> DrudeLorentzParams {
     from_codegen(
         materials_data::TIO_EPS_INF,
@@ -364,7 +365,7 @@ pub fn tio_metadata() -> MineralMetadata {
         hardness_mohs: 5.0,
         density_g_cm3: 4.93,
         color: "metallic golden-bronze (bulk); thin films opaque",
-        reference: "Barman & Sarma (1995) Phys. Rev. B 51, 4007; Wahila et al. (2019) on TiO defect chemistry.",
+        reference: "Barman & Sarma (1994) Phys. Rev. B 49, 16141; Wahila et al. (2019) on TiO defect chemistry.",
     }
 }
 

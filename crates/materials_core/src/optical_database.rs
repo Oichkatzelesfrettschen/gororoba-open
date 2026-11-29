@@ -2121,7 +2121,7 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
             formula: "TiO",
             material_type: MaterialType::ConductiveOxide,
             optical: tio_optical(),
-            reference: "Barman & Sarma PRB 51 (1995)",
+            reference: "Gokhale, Barman & Sarma PRB 52 (1995), comparison data",
             validity_range_ev: Some((0.1, 6.0)),
             temperature_k: Some(300.0),
             doping_info: None,
