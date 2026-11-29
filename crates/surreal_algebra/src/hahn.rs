@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //! Truncated Hahn-series (Levi-Civita type) coefficients over Q.
 //!
-//! A [`HahnSeries`] is a finite sum of terms c_q t^q with exact rational
-//! exponents q and exact rational coefficients c_q, together with an
+//! A [`HahnSeries`] is a finite sum of terms c_q t^q with rational
+//! exponents q and rational coefficients c_q, together with an
 //! optional truncation order N: terms with exponent >= N are dropped and
 //! the series is known only modulo O(t^N). The truncation order is the
 //! precision; `None` means the series is exact. These series are a finite
 //! window onto the Hahn field Q((t^Q)), an ordered field with the t-adic
 //! valuation v (lowest exponent; infinity for zero) whose value group Q is
 //! non-Archimedean over Q.
+//!
+//! # Bounded domain
+//!
+//! [`Q`] is `Ratio<i128>`: arithmetic is exact while every numerator,
+//! denominator and cross product numer * denom of an operation fits in
+//! `i128`. An operation that leaves this domain panics with a message
+//! naming the operation, in every build profile (see the "# Panics"
+//! sections); it never wraps. Use cases beyond the bound need an
+//! arbitrary-precision rational type.
 //!
 //! The scalar extension theorem (C-1504) makes A_n(K) a Cayley-Dickson
 //! algebra for any commutative ring K, so [`hahn_cd_multiply`] applies the
@@ -31,9 +40,14 @@
 //! Precision rule: for a, b with precisions N_a, N_b and valuations v_a, v_b
 //! (the precision stands in for the valuation of a zero series), the product
 //! has precision min(N_a + v_b, N_b + v_a), and an exact zero factor gives an
-//! exact zero. The jump of a product with no term below its precision is
-//! reported as infinite (`None`); that reading is sound only when the
-//! precision lies above the jump of interest.
+//! exact zero.
+//!
+//! Censoring rule: a vector's precision bound is the least precision over its
+//! coordinates. [`coordinate_valuation`] reports [`Valuation::Finite`] only
+//! when the lowest retained exponent lies below that bound. Otherwise every
+//! retained term may be cancelled or outranked by a hidden term below the
+//! bound, and the report is [`Valuation::AtLeast`] the bound; only an exact
+//! zero (no terms, no precision) reports [`Valuation::Infinite`].
 //!
 //! References: Hahn, "Uber die nichtarchimedischen Groessensysteme" (1907);
 //! Levi-Civita, "Sugli infiniti ed infinitesimi attuali quali elementi
@@ -45,12 +59,52 @@ use std::ops::{Add, Mul, Neg, Sub};
 use cd_kernel::cayley_dickson::cd_basis_mul_sign_iter;
 use num_rational::Ratio;
 
-/// Exact rational scalar used for exponents and coefficients.
+/// Rational scalar used for exponents and coefficients, exact while
+/// numerators, denominators and their cross products fit in `i128`.
 pub type Q = Ratio<i128>;
+
+fn overflow(op: &str) -> ! {
+    panic!(
+        "HahnSeries rational overflow in {op}: numerators, denominators and \
+         cross products must fit in i128"
+    )
+}
+
+/// Lowest-terms rational n/d from checked parts, or a named overflow panic.
+fn from_parts(op: &str, n: Option<i128>, d: Option<i128>) -> Q {
+    match (n, d) {
+        (Some(n), Some(d)) if n != i128::MIN && d != i128::MIN => Q::new(n, d),
+        _ => overflow(op),
+    }
+}
+
+fn q_add(a: Q, b: Q) -> Q {
+    let n = a
+        .numer()
+        .checked_mul(*b.denom())
+        .and_then(|x| b.numer().checked_mul(*a.denom()).and_then(|y| x.checked_add(y)));
+    from_parts("add", n, a.denom().checked_mul(*b.denom()))
+}
+
+fn q_sub(a: Q, b: Q) -> Q {
+    q_add(a, q_neg(b))
+}
+
+fn q_neg(a: Q) -> Q {
+    from_parts("neg", a.numer().checked_neg(), Some(*a.denom()))
+}
+
+fn q_mul(a: Q, b: Q) -> Q {
+    from_parts(
+        "mul",
+        a.numer().checked_mul(*b.numer()),
+        a.denom().checked_mul(*b.denom()),
+    )
+}
 
 /// Sum of two optional orders, where `None` is infinity.
 fn add_opt(a: Option<Q>, b: Option<Q>) -> Option<Q> {
-    Some(a? + b?)
+    Some(q_add(a?, b?))
 }
 
 /// Minimum of two optional orders, where `None` is infinity.
@@ -58,6 +112,38 @@ fn min_opt(a: Option<Q>, b: Option<Q>) -> Option<Q> {
     match (a, b) {
         (None, x) | (x, None) => x,
         (Some(x), Some(y)) => Some(x.min(y)),
+    }
+}
+
+/// A valuation known only as far as the truncation allows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Valuation {
+    /// The exact valuation: a retained term lies below every precision bound.
+    Finite(Q),
+    /// Every retained term is at or above the precision bound, so the true
+    /// valuation of any completion is at least this value.
+    AtLeast(Q),
+    /// An exact zero: no terms and no truncation.
+    Infinite,
+}
+
+impl Valuation {
+    /// True when the true value is certainly >= `bound`.
+    pub fn at_least(&self, bound: &Q) -> bool {
+        match self {
+            Self::Finite(v) => v >= bound,
+            Self::AtLeast(b) => b >= bound,
+            Self::Infinite => true,
+        }
+    }
+
+    /// True when the true value is certainly > `bound`.
+    pub fn exceeds(&self, bound: &Q) -> bool {
+        match self {
+            Self::Finite(v) => v > bound,
+            Self::AtLeast(b) => b > bound,
+            Self::Infinite => true,
+        }
     }
 }
 
@@ -81,6 +167,10 @@ impl HahnSeries {
 
     /// Builds a series from (exponent, coefficient) pairs; equal exponents
     /// add, zero coefficients vanish, and terms at or above `precision` drop.
+    ///
+    /// # Panics
+    ///
+    /// Panics when adding equal-exponent coefficients leaves the `i128` domain.
     pub fn from_terms<I>(pairs: I, precision: Option<Q>) -> Self
     where
         I: IntoIterator<Item = (Q, Q)>,
@@ -90,7 +180,8 @@ impl HahnSeries {
             if precision.is_some_and(|n| exp >= n) {
                 continue;
             }
-            *terms.entry(exp).or_insert_with(|| Q::from_integer(0)) += coeff;
+            let slot = terms.entry(exp).or_insert_with(|| Q::from_integer(0));
+            *slot = q_add(*slot, coeff);
         }
         terms.retain(|_, c| *c != Q::from_integer(0));
         Self { terms, precision }
@@ -128,7 +219,9 @@ impl HahnSeries {
         self.terms.iter().map(|(e, c)| (*e, *c))
     }
 
-    /// Valuation v: the lowest exponent, or `None` (infinity) for zero.
+    /// Lowest retained exponent, or `None` when no term is retained. A
+    /// truncated series with no retained term has valuation at least its
+    /// precision; see [`coordinate_valuation`] for the censored report.
     pub fn valuation(&self) -> Option<Q> {
         self.terms.keys().next().copied()
     }
@@ -146,6 +239,9 @@ impl HahnSeries {
 
 impl Add for &HahnSeries {
     type Output = HahnSeries;
+    /// # Panics
+    ///
+    /// Panics when a coefficient sum leaves the `i128` domain.
     fn add(self, rhs: &HahnSeries) -> HahnSeries {
         let n = min_opt(self.precision, rhs.precision);
         HahnSeries::from_terms(self.terms().chain(rhs.terms()), n)
@@ -154,9 +250,12 @@ impl Add for &HahnSeries {
 
 impl Neg for &HahnSeries {
     type Output = HahnSeries;
+    /// # Panics
+    ///
+    /// Panics when a coefficient numerator is `i128::MIN`.
     fn neg(self) -> HahnSeries {
         HahnSeries {
-            terms: self.terms.iter().map(|(e, c)| (*e, -*c)).collect(),
+            terms: self.terms.iter().map(|(e, c)| (*e, q_neg(*c))).collect(),
             precision: self.precision,
         }
     }
@@ -164,6 +263,9 @@ impl Neg for &HahnSeries {
 
 impl Sub for &HahnSeries {
     type Output = HahnSeries;
+    /// # Panics
+    ///
+    /// Panics when a coefficient difference leaves the `i128` domain.
     fn sub(self, rhs: &HahnSeries) -> HahnSeries {
         self + &(-rhs)
     }
@@ -171,6 +273,10 @@ impl Sub for &HahnSeries {
 
 impl Mul for &HahnSeries {
     type Output = HahnSeries;
+    /// # Panics
+    ///
+    /// Panics when an exponent sum, coefficient product or precision sum
+    /// leaves the `i128` domain.
     fn mul(self, rhs: &HahnSeries) -> HahnSeries {
         let n = min_opt(
             add_opt(self.precision, rhs.order_bound()),
@@ -178,13 +284,19 @@ impl Mul for &HahnSeries {
         );
         let pairs = self
             .terms()
-            .flat_map(|(e1, c1)| rhs.terms().map(move |(e2, c2)| (e1 + e2, c1 * c2)));
+            .flat_map(|(e1, c1)| rhs.terms().map(move |(e2, c2)| (q_add(e1, e2), q_mul(c1, c2))));
         HahnSeries::from_terms(pairs, n)
     }
 }
 
 /// Multiplies two Hahn-coefficient Cayley-Dickson elements of dimension
 /// `dim` (a power of two) with the sign table of `surreal_cd_multiply`.
+///
+/// # Panics
+///
+/// Panics when `dim` is not a power of two, when either slice length differs
+/// from `dim`, or when a coefficient or exponent operation leaves the
+/// `i128` domain.
 pub fn hahn_cd_multiply(dim: usize, a: &[HahnSeries], b: &[HahnSeries]) -> Vec<HahnSeries> {
     assert!(dim.is_power_of_two());
     assert_eq!(a.len(), dim);
@@ -210,29 +322,56 @@ pub fn hahn_cd_multiply(dim: usize, a: &[HahnSeries], b: &[HahnSeries]) -> Vec<H
     result
 }
 
-/// Coordinate valuation tv(x) = min_i v(x_i); `None` when every coordinate is zero.
-pub fn coordinate_valuation(x: &[HahnSeries]) -> Option<Q> {
-    x.iter().filter_map(HahnSeries::valuation).min()
-}
-
-/// Leading residue in(x): the t^tv(x) coefficient of each coordinate.
-/// The zero vector gives the zero residue.
-pub fn leading_residue(x: &[HahnSeries]) -> Vec<Q> {
-    match coordinate_valuation(x) {
-        Some(v) => x.iter().map(|c| c.coeff(v)).collect(),
-        None => vec![Q::from_integer(0); x.len()],
+/// Coordinate valuation tv(x) = min_i v(x_i), censored by the least
+/// coordinate precision.
+///
+/// Returns [`Valuation::Finite`] when the lowest retained exponent lies below
+/// every coordinate precision, [`Valuation::AtLeast`] the least precision when
+/// it does not, and [`Valuation::Infinite`] for an exact zero vector.
+pub fn coordinate_valuation(x: &[HahnSeries]) -> Valuation {
+    let bound = x.iter().filter_map(HahnSeries::precision).min();
+    let lead = x.iter().filter_map(HahnSeries::valuation).min();
+    match (lead, bound) {
+        (Some(l), None) => Valuation::Finite(l),
+        (Some(l), Some(b)) if l < b => Valuation::Finite(l),
+        (_, Some(b)) => Valuation::AtLeast(b),
+        (None, None) => Valuation::Infinite,
     }
 }
 
-/// Valuation jump delta_v(x, y) = tv(xy) - tv(x) - tv(y) for nonzero x, y.
+/// Leading residue in(x): the t^tv(x) coefficient of each coordinate.
 ///
-/// Returns `None` (infinite) when x or y is zero or the product has no
-/// term below its precision.
-pub fn valuation_jump(dim: usize, x: &[HahnSeries], y: &[HahnSeries]) -> Option<Q> {
-    let tx = coordinate_valuation(x)?;
-    let ty = coordinate_valuation(y)?;
-    let txy = coordinate_valuation(&hahn_cd_multiply(dim, x, y))?;
-    Some(txy - tx - ty)
+/// Returns `None` unless [`coordinate_valuation`] is finite, since a
+/// censored or zero vector has no determined leading coefficients.
+pub fn leading_residue(x: &[HahnSeries]) -> Option<Vec<Q>> {
+    match coordinate_valuation(x) {
+        Valuation::Finite(v) => Some(x.iter().map(|c| c.coeff(v)).collect()),
+        _ => None,
+    }
+}
+
+/// Valuation jump delta_v(x, y) = tv(xy) - tv(x) - tv(y).
+///
+/// The jump of a true completion is >= 0. An exact zero factor gives
+/// [`Valuation::Infinite`]; a factor whose own valuation is censored gives
+/// `AtLeast(0)`; a censored product gives `AtLeast` of its bound minus
+/// tv(x) + tv(y).
+///
+/// # Panics
+///
+/// Panics when an exponent operation leaves the `i128` domain.
+pub fn valuation_jump(dim: usize, x: &[HahnSeries], y: &[HahnSeries]) -> Valuation {
+    let (tx, ty) = match (coordinate_valuation(x), coordinate_valuation(y)) {
+        (Valuation::Infinite, _) | (_, Valuation::Infinite) => return Valuation::Infinite,
+        (Valuation::Finite(a), Valuation::Finite(b)) => (a, b),
+        _ => return Valuation::AtLeast(Q::from_integer(0)),
+    };
+    let shift = q_add(tx, ty);
+    match coordinate_valuation(&hahn_cd_multiply(dim, x, y)) {
+        Valuation::Finite(v) => Valuation::Finite(q_sub(v, shift)),
+        Valuation::AtLeast(b) => Valuation::AtLeast(q_sub(b, shift)),
+        Valuation::Infinite => Valuation::Infinite,
+    }
 }
 
 #[cfg(test)]
@@ -318,7 +457,7 @@ mod tests {
                     }
                 }
                 let x = elem(dim, &terms, prec);
-                if coordinate_valuation(&x).is_some() {
+                if matches!(coordinate_valuation(&x), Valuation::Finite(_)) {
                     return x;
                 }
             }
@@ -326,7 +465,11 @@ mod tests {
     }
 
     fn residue_product(dim: usize, x: &[HahnSeries], y: &[HahnSeries]) -> Vec<Q> {
-        q_cd(dim, &leading_residue(x), &leading_residue(y))
+        q_cd(
+            dim,
+            &leading_residue(x).expect("finite residue"),
+            &leading_residue(y).expect("finite residue"),
+        )
     }
 
     #[test]
@@ -357,7 +500,7 @@ mod tests {
             for _ in 0..200 {
                 let x = rng.element(dim, Some(q(40, 1)));
                 let y = rng.element(dim, Some(q(40, 1)));
-                assert_eq!(valuation_jump(dim, &x, &y), Some(zero_q()), "dim {dim}");
+                assert_eq!(valuation_jump(dim, &x, &y), Valuation::Finite(zero_q()), "dim {dim}");
             }
         }
     }
@@ -420,7 +563,7 @@ mod tests {
                 let y = lift(&mut rng, dim, y0);
                 assert!(all_zero(&residue_product(dim, &x, &y)));
                 let d = valuation_jump(dim, &x, &y);
-                assert!(d.is_none_or(|v| v > zero_q()), "dim {dim}: {d:?}");
+                assert!(d.exceeds(&zero_q()), "dim {dim}: {d:?}");
                 zero_cases += 1;
             }
             // Random two-term residues: the equivalence in both directions.
@@ -440,8 +583,8 @@ mod tests {
                 let x = lift(&mut rng, dim, &x0);
                 let y = lift(&mut rng, dim, &y0);
                 let d = valuation_jump(dim, &x, &y);
-                assert!(d.is_none_or(|v| v >= zero_q()));
-                let positive = d.is_none_or(|v| v > zero_q());
+                assert!(d.at_least(&zero_q()));
+                let positive = d.exceeds(&zero_q());
                 let residue_zero = all_zero(&residue_product(dim, &x, &y));
                 assert_eq!(positive, residue_zero, "dim {dim}");
                 if residue_zero {
@@ -492,14 +635,16 @@ mod tests {
             } else {
                 xu.iter().zip(xv.iter()).map(|(p, r)| *p + *r).collect()
             };
-            let tv = coordinate_valuation(&prod).expect("nonzero product");
+            let Valuation::Finite(tv) = coordinate_valuation(&prod) else {
+                panic!("nonzero exact product has a finite valuation");
+            };
             if all_zero(&lead) {
                 assert!(tv > m);
             } else {
                 assert_eq!(tv, m);
                 assert_eq!(leading_residue(&prod), lead);
             }
-            assert_eq!(valuation_jump(dim, &x, &y), Some(tv));
+            assert_eq!(valuation_jump(dim, &x, &y), Valuation::Finite(tv));
         }
     }
 
@@ -510,7 +655,9 @@ mod tests {
         let y = elem(dim, &[(4, 1, q(0, 1)), (15, -1, q(0, 1))], None);
         let p = hahn_cd_multiply(dim, &x, &y);
         assert!(p.iter().all(|c| c.is_zero() && c.precision().is_none()));
-        assert_eq!(valuation_jump(dim, &x, &y), None);
+        assert_eq!(valuation_jump(dim, &x, &y), Valuation::Infinite);
+        assert_eq!(coordinate_valuation(&p), Valuation::Infinite);
+        assert_eq!(leading_residue(&p), None);
     }
 
     #[test]
@@ -555,6 +702,45 @@ mod tests {
             assert_eq!(c.coeff(q(2, 1)), *e);
             assert_eq!(c.terms().count(), usize::from(*e != zero_q()));
         }
-        assert_eq!(valuation_jump(dim, &x, &y), Some(q(2, 1)));
+        assert_eq!(valuation_jump(dim, &x, &y), Valuation::Finite(q(2, 1)));
+
+        // Truncated at order 2 the t^2 term is censored: the jump is only
+        // known to be at least 2. At order 3 the term is retained.
+        let cut = |v: &[HahnSeries], n: i128| -> Vec<HahnSeries> {
+            v.iter().map(|c| c.truncated(q(n, 1))).collect()
+        };
+        let (x2, y2) = (cut(&x, 2), cut(&y, 2));
+        assert_eq!(valuation_jump(dim, &x2, &y2), Valuation::AtLeast(q(2, 1)));
+        assert_eq!(leading_residue(&hahn_cd_multiply(dim, &x2, &y2)), None);
+        let (x3, y3) = (cut(&x, 3), cut(&y, 3));
+        assert_eq!(valuation_jump(dim, &x3, &y3), Valuation::Finite(q(2, 1)));
+    }
+
+    #[test]
+    fn censored_vector_valuation_uses_every_coordinate_precision() {
+        let hidden = HahnSeries::from_terms([], Some(q(5, 1)));
+        let known = HahnSeries::monomial(q(1, 1), q(10, 1));
+        let v = [known.clone(), hidden];
+        assert_eq!(coordinate_valuation(&v), Valuation::AtLeast(q(5, 1)));
+        assert_eq!(leading_residue(&v), None);
+        assert!(!coordinate_valuation(&v).exceeds(&q(5, 1)));
+        assert!(coordinate_valuation(&v).at_least(&q(5, 1)));
+        let w = [known, HahnSeries::from_terms([], Some(q(11, 1)))];
+        assert_eq!(coordinate_valuation(&w), Valuation::Finite(q(10, 1)));
+        assert_eq!(leading_residue(&w), Some(vec![q(1, 1), zero_q()]));
+    }
+
+    #[test]
+    #[should_panic(expected = "HahnSeries rational overflow in mul")]
+    fn overflow_panics_with_named_operation() {
+        let big = HahnSeries::monomial(Q::from_integer(i128::MAX / 2 + 1), q(0, 1));
+        let _ = &big * &big;
+    }
+
+    #[test]
+    #[should_panic(expected = "HahnSeries rational overflow in add")]
+    fn overflow_in_sum_panics() {
+        let big = Q::from_integer(i128::MAX);
+        let _ = HahnSeries::from_terms([(q(0, 1), big), (q(0, 1), big)], None);
     }
 }

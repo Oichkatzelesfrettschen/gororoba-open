@@ -23,6 +23,12 @@
 //!
 //! Every dyadic rational is finite, so this type spans only the Archimedean
 //! class of 1: it carries no non-Archimedean valuation (C-1521).
+//!
+//! # Bounded domain
+//!
+//! The numerator is an `i128` and the shift a `u32`. Alignment shifts of 128
+//! or more, and sums or products whose numerator leaves `i128`, are outside
+//! the exact domain of this type.
 
 /// A dyadic rational number: exact representation as numerator / 2^shift.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
