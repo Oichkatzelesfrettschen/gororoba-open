@@ -26,9 +26,36 @@
 //!
 //! # Bounded domain
 //!
-//! The numerator is an `i128` and the shift a `u32`. Alignment shifts of 128
-//! or more, and sums or products whose numerator leaves `i128`, are outside
-//! the exact domain of this type.
+//! The numerator is an `i128` and the shift a `u32`. Arithmetic is exact while
+//! every aligned numerator, sum, difference, product and negation fits in
+//! `i128` and every product shift fits in `u32`. An operation that leaves this
+//! domain panics with a message naming the operation, in every build profile
+//! (see the "# Panics" sections); it never wraps. Aligning a nonzero numerator
+//! across a shift difference of 128 or more always leaves the domain.
+
+fn overflow(op: &str) -> ! {
+    panic!(
+        "SurrealDyadic overflow in {op}: numerators must fit in i128 and \
+         shifts in u32"
+    )
+}
+
+/// `x * 2^diff` exactly, or a named overflow panic. `checked_shl` rejects
+/// only a shift amount of 128 or more, so the shift is undone with an
+/// arithmetic right shift to detect high bits lost below that amount.
+fn shl_exact(op: &str, x: i128, diff: u32) -> i128 {
+    if x == 0 {
+        return 0;
+    }
+    if diff >= i128::BITS {
+        overflow(op);
+    }
+    let y = x << diff;
+    if y >> diff != x {
+        overflow(op);
+    }
+    y
+}
 
 /// A dyadic rational number: exact representation as numerator / 2^shift.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -70,9 +97,10 @@ impl SurrealDyadic {
         self.num == 0
     }
 
-    /// Convert to f64 (lossy for large values).
+    /// Convert to f64 (lossy for large values; a shift beyond the f64
+    /// exponent range gives 0).
     pub fn to_f64(&self) -> f64 {
-        self.num as f64 / (1_u128 << self.shift) as f64
+        self.num as f64 * (-f64::from(self.shift)).exp2()
     }
 
     /// Normalize: remove trailing factors of 2 from numerator.
@@ -88,13 +116,13 @@ impl SurrealDyadic {
     }
 
     /// Align two dyadic rationals to the same shift (for addition).
-    fn align(a: &Self, b: &Self) -> (i128, i128, u32) {
+    fn align(op: &str, a: &Self, b: &Self) -> (i128, i128, u32) {
         if a.shift >= b.shift {
             let diff = a.shift - b.shift;
-            (a.num, b.num << diff, a.shift)
+            (a.num, shl_exact(op, b.num, diff), a.shift)
         } else {
             let diff = b.shift - a.shift;
-            (a.num << diff, b.num, b.shift)
+            (shl_exact(op, a.num, diff), b.num, b.shift)
         }
     }
 
@@ -109,34 +137,57 @@ impl SurrealDyadic {
     }
 }
 
+/// # Panics
+///
+/// Panics with "SurrealDyadic overflow in add" when the aligned numerators or
+/// their sum leave `i128`.
 impl std::ops::Add for SurrealDyadic {
     type Output = Self;
     fn add(self, rhs: Self) -> Self {
-        let (a, b, shift) = Self::align(&self, &rhs);
-        Self::new(a + b, shift)
+        let (a, b, shift) = Self::align("add", &self, &rhs);
+        Self::new(a.checked_add(b).unwrap_or_else(|| overflow("add")), shift)
     }
 }
 
+/// # Panics
+///
+/// Panics with "SurrealDyadic overflow in sub" when the aligned numerators or
+/// their difference leave `i128`.
 impl std::ops::Sub for SurrealDyadic {
     type Output = Self;
     fn sub(self, rhs: Self) -> Self {
-        let (a, b, shift) = Self::align(&self, &rhs);
-        Self::new(a - b, shift)
+        let (a, b, shift) = Self::align("sub", &self, &rhs);
+        Self::new(a.checked_sub(b).unwrap_or_else(|| overflow("sub")), shift)
     }
 }
 
+/// # Panics
+///
+/// Panics with "SurrealDyadic overflow in mul" when the product numerator
+/// leaves `i128` or the summed shift leaves `u32`.
 impl std::ops::Mul for SurrealDyadic {
     type Output = Self;
     fn mul(self, rhs: Self) -> Self {
-        Self::new(self.num * rhs.num, self.shift + rhs.shift)
+        let num = self
+            .num
+            .checked_mul(rhs.num)
+            .unwrap_or_else(|| overflow("mul"));
+        let shift = self
+            .shift
+            .checked_add(rhs.shift)
+            .unwrap_or_else(|| overflow("mul"));
+        Self::new(num, shift)
     }
 }
 
+/// # Panics
+///
+/// Panics with "SurrealDyadic overflow in neg" on the numerator `i128::MIN`.
 impl std::ops::Neg for SurrealDyadic {
     type Output = Self;
     fn neg(self) -> Self {
         Self {
-            num: -self.num,
+            num: self.num.checked_neg().unwrap_or_else(|| overflow("neg")),
             shift: self.shift,
         }
     }
@@ -146,8 +197,10 @@ impl std::fmt::Display for SurrealDyadic {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.shift == 0 {
             write!(f, "{}", self.num)
-        } else {
+        } else if self.shift < u128::BITS {
             write!(f, "{}/{}", self.num, 1_u128 << self.shift)
+        } else {
+            write!(f, "{}/2^{}", self.num, self.shift)
         }
     }
 }
@@ -188,5 +241,73 @@ mod tests {
 
         let b = SurrealDyadic::new(6, 1); // 6/2 = 3
         assert_eq!(b, SurrealDyadic::from_int(3));
+    }
+
+    #[test]
+    fn arithmetic_at_the_domain_edge_stays_exact() {
+        let max = SurrealDyadic::from_int(i64::MAX);
+        let sq = max * max;
+        assert_eq!(sq.num, i128::from(i64::MAX) * i128::from(i64::MAX));
+        let tiny = SurrealDyadic::new(1, 127);
+        assert_eq!(tiny + SurrealDyadic::zero(), tiny);
+        assert_eq!(
+            SurrealDyadic::zero() + SurrealDyadic::new(1, 4000),
+            SurrealDyadic::new(1, 4000)
+        );
+        assert_eq!(SurrealDyadic::new(1, 4000).to_string(), "1/2^4000");
+        assert_eq!(
+            SurrealDyadic::new(-3, 200).to_f64(),
+            -3.0 * (-200.0_f64).exp2()
+        );
+        let near = SurrealDyadic::new(1, 126) + SurrealDyadic::one();
+        assert_eq!(near.num, (1_i128 << 126) + 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in add")]
+    fn alignment_across_128_bits_panics() {
+        let _ = SurrealDyadic::one() + SurrealDyadic::new(1, 128);
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in add")]
+    fn alignment_losing_high_bits_panics() {
+        // 2^100 aligned to shift 40 needs 141 bits, below the 128-bit
+        // shift amount that checked_shl alone would reject.
+        let big = SurrealDyadic::new(1_i128 << 100, 0);
+        let _ = big + SurrealDyadic::new(1, 40);
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in add")]
+    fn sum_overflow_panics() {
+        let big = SurrealDyadic::new(i128::MAX, 0);
+        let _ = big + big;
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in sub")]
+    fn difference_overflow_panics() {
+        let _ = SurrealDyadic::new(i128::MIN + 1, 0) - SurrealDyadic::new(2, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in mul")]
+    fn product_overflow_panics() {
+        let big = SurrealDyadic::new((1_i128 << 64) | 1, 0);
+        let _ = big * big;
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in mul")]
+    fn product_shift_overflow_panics() {
+        let a = SurrealDyadic::new(1, u32::MAX);
+        let _ = a * SurrealDyadic::new(1, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "SurrealDyadic overflow in neg")]
+    fn negation_of_min_panics() {
+        let _ = -SurrealDyadic::new(i128::MIN, 0);
     }
 }
