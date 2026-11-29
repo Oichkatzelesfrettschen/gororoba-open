@@ -572,16 +572,10 @@ fn build_proof_skeletons(
         if assumptions.is_empty() {
             assumptions.push(atom.statement.clone());
         }
-        let mut derivation_steps = Vec::new();
-        for segment in atom.verification_rule.split(['|', '.', ';']) {
-            let piece = collapse(segment);
-            if !piece.is_empty() {
-                derivation_steps.push(piece);
-            }
-            if derivation_steps.len() >= 8 {
-                break;
-            }
-        }
+        let derivation_steps: Vec<String> = rule_segments(&atom.verification_rule)
+            .into_iter()
+            .take(8)
+            .collect();
         skeletons.push(ProofSkeleton {
             skeleton_kind: "claim_decision_rule".to_string(),
             theorem_label: atom.claim_id.clone(),
@@ -825,6 +819,38 @@ fn load_canonical_claim_ids(
             .collect(),
         claims_path.to_string_lossy().to_string(),
     ))
+}
+
+/// Splits a decision rule into derivation steps at `|`, `;` and at a period
+/// that ends a sentence (followed by whitespace or the end of the text). A
+/// period inside a token, as in a qualified theorem name
+/// `CayleyDickson.Tower.name`, a file name `dyadic.rs` or a decimal `0.5`,
+/// stays in its step.
+fn rule_segments(rule: &str) -> Vec<String> {
+    let mut steps = Vec::new();
+    let mut current = String::new();
+    let mut chars = rule.chars().peekable();
+    while let Some(c) = chars.next() {
+        let boundary = match c {
+            '|' | ';' => true,
+            '.' => chars.peek().is_none_or(|next| next.is_whitespace()),
+            _ => false,
+        };
+        if boundary {
+            let piece = collapse(&current);
+            if !piece.is_empty() {
+                steps.push(piece);
+            }
+            current.clear();
+        } else {
+            current.push(c);
+        }
+    }
+    let piece = collapse(&current);
+    if !piece.is_empty() {
+        steps.push(piece);
+    }
+    steps
 }
 
 fn render_claim_atoms(rows: &[ClaimAtom]) -> String {
@@ -1345,6 +1371,22 @@ fn render_list(values: &[String]) -> String {
 #[cfg(test)]
 mod claim_falsifier_tests {
     use super::*;
+
+    #[test]
+    fn rule_segments_keep_dotted_identifiers_whole() {
+        let rule = "Proved by CayleyDickson.Tower.map_mul_eq_zero_iff. \
+                    Ratio 0.5 holds in dyadic.rs; checked|done.";
+        assert_eq!(
+            rule_segments(rule),
+            vec![
+                "Proved by CayleyDickson.Tower.map_mul_eq_zero_iff",
+                "Ratio 0.5 holds in dyadic.rs",
+                "checked",
+                "done",
+            ]
+        );
+        assert!(rule_segments(" . ;| ").is_empty());
+    }
 
     #[test]
     fn canonical_evidence_precedes_legacy_text_and_preserves_all_reference_categories() -> Result<()>

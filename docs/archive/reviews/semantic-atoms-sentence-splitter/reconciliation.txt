@@ -1,0 +1,14 @@
+Review record: semantic_atoms sentence splitter (PR 318, pool row QPU-130)
+
+Rounds, in the order the workspace guide sets (owner choice of local reviewers, 2026-11-29: none):
+1. Local: no command-line reviewer.
+2. The Advisor last, at head 252cf985. It asked whether a step still ends at an abbreviation followed by a
+   space (e.g., i.e., cf., Thm., Eq., resp.), since rule_segments splits at a period followed by whitespace.
+3. Hosted Codex at head 252cf985: no findings.
+
+Findings and dispositions:
+- Abbreviation splits (Advisor): no step of the regenerated registry/knowledge/derivation_steps.toml ends at
+  e.g., i.e., cf., Thm., Eq., resp., vs., Fig., Sec., et al., approx. or ca. (grep count 0). The splitter
+  would still split there; the residual risk is a future rule text with such an abbreviation.
+- Skipped CI jobs (Advisor): no change needed; the seven skipped jobs are gated by validation-policy outputs in
+  .github/workflows/ci.yml, not by draft state.
