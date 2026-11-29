@@ -394,7 +394,7 @@ tracing-tracy = "0.11.4"
 
 # Python bindings
 numpy = "0.28"
-pyo3 = { version = "0.28", features = ["extension-module"] }
+pyo3 = { version = "0.29", features = ["extension-module"] }
 
 # Testing
 approx = "0.5"
