@@ -4480,20 +4480,20 @@ source_entry_id = "BIB-0204"
 order_index = 204
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-authors = ["Barman, S. R", "Sarma, D. D"]
-author_count = 2
+authors = ["Gokhale, S", "Barman, S. R", "Sarma, D. D"]
+author_count = 3
 publication_year = 1995
-title = "Electronic structures of TiO and NiO within the density functional theory"
-venue = "Physical Review B 51(19), 13401-13404. Unverified: Crossref holds no record of DOI 10.1103/PhysRevB.51.13401 and no such article (checked 2026-11-28)"
+title = "Dielectric function and optical conductivity of TiOx (0.8 < x < 1.3) determined from electron energy-loss spectroscopy"
+venue = "Physical Review B 52(20), 14526-14530. DOI: 10.1103/PhysRevB.52.14526"
 arxiv_id = ""
-doi_list = []
+doi_list = ["10.1103/PhysRevB.52.14526"]
 url_list = []
-document_type = "general_reference"
-evidence_relevance_score = 1
+document_type = "doi_reference"
+evidence_relevance_score = 0
 claim_refs = []
 parse_warnings = []
-raw_citation = "**Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. Unverified: Crossref holds no record of DOI 10.1103/PhysRevB.51.13401 and no such article (checked 2026-11-28)."
-raw_notes = ["*Band structure and optical properties of TiO (metallic); source for TiO Drude and interband parameters.*", "Unverified citation: the DOI returns 404 at Crossref and Physical Review B 51 holds no Barman-Sarma TiO/NiO article; the TiO parameters need a verified source."]
+raw_citation = "**Gokhale, S., Barman, S. R., & Sarma, D. D.** (1995). *Dielectric function and optical conductivity of TiOx (0.8 < x < 1.3) determined from electron energy-loss spectroscopy*. Physical Review B 52(20), 14526-14530. DOI: 10.1103/PhysRevB.52.14526."
+raw_notes = ["*Measured TiOx loss function, dielectric function and optical conductivity; comparison data for the TiO Drude-Lorentz model.*", "The paper reports no Drude-Lorentz parameters. The model (omega_p 2.50 eV, gamma 0.50 eV, eps_inf 4.0, one oscillator at 3.0 eV) is hand-tuned: its loss peak sits at 3.98 eV against the measured plasmon loss at 3.9 eV for TiO0.81, and its conductivity peak at 3.0 eV matches the measured 3 eV feature, but it lacks the measured eps2 feature at 10 eV."]
 source_line = 467
 
 [[entry]]
@@ -4568,20 +4568,20 @@ source_entry_id = "BIB-0208"
 order_index = 208
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-authors = ["Lynch, D. W", "Hunter, W. R"]
-author_count = 2
-publication_year = 1991
-title = "Comments on the Optical Constants of Metals and an Introduction to the Data for Several Metals"
-venue = "In E. D. Palik (Ed.), Handbook of Optical Constants of Solids II, 341-419. Academic Press"
+authors = ["Hussain, A", "Gruehn, R", "Ruscher, C. H"]
+author_count = 3
+publication_year = 1997
+title = "Crystal growth of alkali metal tungsten bronzes MxWO3 (M = K, Rb, Cs), and their optical properties"
+venue = "Journal of Alloys and Compounds 246, 51-61. DOI: 10.1016/S0925-8388(96)02470-X"
 arxiv_id = ""
-doi_list = []
+doi_list = ["10.1016/S0925-8388(96)02470-X"]
 url_list = []
-document_type = "general_reference"
+document_type = "doi_reference"
 evidence_relevance_score = 1
 claim_refs = []
 parse_warnings = []
-raw_citation = "**Lynch, D. W., & Hunter, W. R.** (1991). *Comments on the Optical Constants of Metals and an Introduction to the Data for Several Metals*. In E. D. Palik (Ed.), Handbook of Optical Constants of Solids II, 341-419. Academic Press."
-raw_notes = ["*Anisotropic Drude parameters for hexagonal tungsten bronzes (Cs0.33WO3); source for uniaxial parallel/perpendicular optical constants.*"]
+raw_citation = "**Hussain, A., Gruehn, R., & Ruscher, C. H.** (1997). *Crystal growth of alkali metal tungsten bronzes MxWO3 (M = K, Rb, Cs), and their optical properties*. Journal of Alloys and Compounds 246, 51-61. DOI: 10.1016/S0925-8388(96)02470-X."
+raw_notes = ["*Polarized reflectance Drude fits of hexagonal Cs0.3WO3 crystals (Table 5); source for the uniaxial parallel/perpendicular optical constants.*", "Table 5 gives, for Cs0.3WO3, E parallel c: screened omega_p 13561 cm-1, gamma 2713 cm-1, eps_inf 6.3; E perpendicular c: 8927 cm-1, 2163 cm-1, 5.8. In the code's unscreened convention these are omega_p 4.220 and 2.666 eV and gamma 0.336 and 0.268 eV. The code's eps_inf pair matches; its omega_p (4.664, 3.180 eV) and gamma (0.217, 0.335 eV) do not, and replacing them is open work. Lynch and Hunter (Palik II, pp. 341-419), cited here earlier, covers alkali metals, Cr, Fe, Nb and Ta."]
 source_line = 475
 
 [[entry]]

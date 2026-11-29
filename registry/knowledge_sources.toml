@@ -488,13 +488,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "617a83da85252e1214f812e30dfed0f9a2dd671b21a5b11297f7d433ce2a48d0"
-size_bytes = 11333
-line_count = 260
+sha256 = "9b7e26261cbd8062de5578887c943d1083717ae73c217e925faec4b7ab4a551a"
+size_bytes = 12338
+line_count = 275
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 106
+link_count = 109
 link_sample = ["[advisories].ignore", "data/output/audit/2026-04-30/04-gates/deny-check.txt", "data/output/debt_baseline_2026_04_30.toml", "deny.toml", "plans/elucidate-and-build-out-nested-hollerith.md"]
 
 [[document]]
