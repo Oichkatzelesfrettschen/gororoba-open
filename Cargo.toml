@@ -87,6 +87,7 @@ members = [
     "crates/spin_tomography_core",
     "crates/stats_core",
     "crates/surreal_algebra",
+    "crates/surreal_algebra_py",
     "crates/tensor_core",
     "crates/verified_core",
     "crates/wilmot_2025",
@@ -393,7 +394,7 @@ tracing-tracy = "0.11.4"
 
 # Python bindings
 numpy = "0.28"
-pyo3 = { version = "0.28", features = ["extension-module"] }
+pyo3 = { version = "0.29", features = ["extension-module"] }
 
 # Testing
 approx = "0.5"
