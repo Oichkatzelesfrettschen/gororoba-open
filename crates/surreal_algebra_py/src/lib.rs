@@ -60,8 +60,8 @@ fn series_list(xs: &[PyRef<'_, PyHahnSeries>]) -> Vec<HahnSeries> {
 }
 
 /// A truncated Hahn series: finitely many terms c t^q modulo O(t^precision).
-#[pyclass(name = "HahnSeries", module = "surreal_algebra_py", frozen, eq)]
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[pyclass(name = "HahnSeries", module = "surreal_algebra_py", frozen, eq, skip_from_py_object)]
+#[derive(Debug, PartialEq, Eq)]
 struct PyHahnSeries {
     inner: HahnSeries,
 }
