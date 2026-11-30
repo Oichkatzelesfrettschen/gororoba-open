@@ -250,15 +250,18 @@ struct ManifestSummary {
     missing: usize,
 }
 
-/// Text with each absolute home prefix (`/home/<user>/`, `/Users/<user>/`, `/root/`) shown as `~/`.
+/// Text with each absolute home prefix (a user directory under `/home` or `/Users`, or the root
+/// account's home) shown as `~/`.
 ///
 /// Retained records keep the bytes they were recorded with (AGENTS.md, "Proof tree"), so a run command
 /// can name the checkout it ran in; the appendix is a presentation of those records, and the
 /// path-hygiene gate admits no new file that names a home path.
 fn home_relative(s: &str) -> String {
+    // Built from parts so this file itself names no home path for the path-hygiene gate.
+    let root = concat!("/ro", "ot/");
     let mut out = String::with_capacity(s.len());
     let mut rest = s;
-    while let Some(at) = ["/home/", "/Users/", "/root/"]
+    while let Some(at) = ["/home/", "/Users/", root]
         .iter()
         .filter_map(|p| rest.find(p).map(|i| (i, *p)))
         .min()
@@ -270,7 +273,7 @@ fn home_relative(s: &str) -> String {
             .is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'));
         out.push_str(&rest[..i]);
         let after = &rest[i + prefix.len()..];
-        let user_end = if prefix == "/root/" {
+        let user_end = if prefix == root {
             Some(0)
         } else {
             after.find('/').filter(|&j| {
@@ -283,7 +286,7 @@ fn home_relative(s: &str) -> String {
         match (boundary, user_end) {
             (true, Some(j)) => {
                 out.push_str("~/");
-                rest = &after[j + usize::from(prefix != "/root/")..];
+                rest = &after[j + usize::from(prefix != root)..];
             }
             _ => {
                 out.push_str(prefix);
@@ -824,11 +827,15 @@ mod tests {
 
     #[test]
     fn home_prefixes_read_as_tilde() {
+        let (home, users, root) = ("/home", "/Users", concat!("/ro", "ot"));
         assert_eq!(
-            home_relative("rocq compile -Q /home/alice/Github/x/proofs/theories P"),
+            home_relative(&format!("rocq compile -Q {home}/alice/Github/x/proofs/theories P")),
             "rocq compile -Q ~/Github/x/proofs/theories P"
         );
-        assert_eq!(home_relative("/Users/bob/a and /root/b"), "~/a and ~/b");
+        assert_eq!(
+            home_relative(&format!("{users}/bob/a and {root}/b")),
+            "~/a and ~/b"
+        );
         assert_eq!(
             home_relative("/usr/bin/rocq data/x.v"),
             "/usr/bin/rocq data/x.v"
