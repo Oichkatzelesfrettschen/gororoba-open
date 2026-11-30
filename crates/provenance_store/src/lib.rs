@@ -4128,6 +4128,26 @@ claim_refs = ["C-001"]
         )?;
         assert_eq!(binary_of(&store, "E-001")?, Some(Some(String::new())));
         assert_eq!(binary_revisions(&store)?, revisions_before);
+
+        // A fragment whose second row is refused rolls back the first row's accepted retitle.
+        let mixed = format!(
+            "{}{}",
+            fragment("E-001", "Rolled back"),
+            fragment(&new_id, "Rolled back")
+        );
+        let refused = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &mixed,
+        );
+        assert!(format!("{:#}", refused.unwrap_err()).contains(refusal));
+        let title: String = store.conn.query_row(
+            "SELECT title FROM experiments_cp WHERE id = 'E-001'",
+            [],
+            |row| row.get(0),
+        )?;
+        assert_eq!(title, "Retitled again");
+        assert_eq!(binary_of(&store, &new_id)?, None);
         Ok(())
     }
 
