@@ -7,13 +7,13 @@ updated = "2026-10-22"
 source_markdown = "docs/BIBLIOGRAPHY.md"
 group_count = 1
 section_count = 63
-entry_count = 449
+entry_count = 450
 
 [[group]]
 id = "BGR-001"
 name = "Primary Research & Data Sources"
 section_count = 63
-entry_count = 449
+entry_count = 450
 
 [[section]]
 id = "BSEC-001"
@@ -247,7 +247,7 @@ entry_count = 1
 id = "BSEC-039"
 name = "Materials & Optics"
 groups = ["Primary Research & Data Sources"]
-entry_count = 13
+entry_count = 14
 
 [[section]]
 id = "BSEC-040"
@@ -2768,7 +2768,7 @@ section = "Materials & Optics"
 citation_markdown = "**Hussain, A., Gruehn, R., & Ruscher, C. H.** (1997). *Crystal growth of alkali metal tungsten bronzes MxWO3 (M = K, Rb, Cs), and their optical properties*. Journal of Alloys and Compounds 246, 51-61. DOI: 10.1016/S0925-8388(96)02470-X."
 notes = [
     "*Polarized reflectance Drude fits of hexagonal CsxWO3 crystals, x = 0.2, 0.25 and 0.3 (Table 5); source for the uniaxial parallel/perpendicular optical constants.*",
-    "Table 5 columns run x = 0.2, 0.25, 0.3. The code's eps_inf pair (6.3, 5.8) is the Cs0.2WO3 column, whose E parallel c and E perpendicular c fits are screened omega_p 13561 and 8927 cm-1 and gamma 2713 and 2163 cm-1. The Cs0.3WO3 column, nearest the modeled x = 0.33, gives omega_p 14943 and 10023 cm-1, gamma 1954 and 1915 cm-1, eps_inf 7.6 and 6.2, which in the code's unscreened convention (omega_p times the square root of eps_inf) are omega_p 5.108 and 3.094 eV and gamma 0.242 and 0.237 eV. The code's omega_p (4.664, 3.180 eV) and gamma (0.217, 0.335 eV) match neither column, and replacing them is open work. Lynch and Hunter (Palik II, pp. 341-419), cited here earlier, covers alkali metals, Cr, Fe, Nb and Ta.",
+    "Table 5 columns run x = 0.2, 0.25, 0.3. The model uses the Cs0.3WO3 column, nearest the modeled x = 0.33: E parallel c screened omega_p 14943 cm-1, gamma 1954 cm-1, eps_inf 7.6; E perpendicular c 10023 cm-1, 1915 cm-1, 6.2; in the code's unscreened convention omega_p 5.108 and 3.094 eV, gamma 0.242 and 0.237 eV. The fit covers 600-20000 cm-1 (0.074-2.48 eV) and holds no interband oscillator. Lynch and Hunter (Palik II, pp. 341-419), cited here earlier, covers alkali metals, Cr, Fe, Nb and Ta.",
 ]
 urls = []
 dois = ["10.1016/S0925-8388(96)02470-X"]
@@ -5620,4 +5620,15 @@ citation_markdown = "**Renou, M.-O., Trillo, D., Weilenmann, M., Le, T. P., Tava
 notes = ["Crossref DOI metadata verifies authors, title, venue, year and pagination. The theoretical real-versus-complex discrimination result requires its independent-source assumptions; bibliographic admission supplies neither an experimental realization nor a test of quaternionic scalar fields."]
 urls = ["https://doi.org/10.1038/s41586-021-04160-4"]
 dois = ["10.1038/s41586-021-04160-4"]
+source_line = 0
+
+[[entry]]
+id = "BIB-0450"
+order_index = 450
+group = "Primary Research & Data Sources"
+section = "Materials & Optics"
+citation_markdown = "**Sato, Y. K., Terauchi, M., & Adachi, K.** (2019). *Anisotropic plasmons due to carrier electrons in Cs-doped hexagonal WO3 studied by momentum transfer resolved electron energy-loss spectroscopy*. Journal of Applied Physics 126, 185107."
+notes = ["Measured carrier plasmons of Cs0.33WO3 crystals: 1.2 eV for q in the ab plane (strongly damped) and 1.8 eV for q along the c axis (weakly damped). Independent check of the Cs0.3WO3 Table 5 Drude fit of BIB-0208, whose loss-function peaks fall at 1.237 eV (ab) and 1.849 eV (c); the fit's two damping rates (0.237, 0.242 eV) do not reproduce the measured damping contrast."]
+urls = ["https://doi.org/10.1063/1.5115068"]
+dois = ["10.1063/1.5115068"]
 source_line = 0
