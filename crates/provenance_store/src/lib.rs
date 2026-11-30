@@ -4038,6 +4038,120 @@ claim_refs = ["C-001"]
     }
 
     #[test]
+    fn upsert_experiments_keeps_an_unbound_row_unbound() -> Result<()> {
+        let fixture = make_test_workspace("upsert_experiment_unbound")?;
+        let mut store = ProvenanceStore::open(&fixture.db)?;
+        store.reindex_control_plane_from_registries(
+            &fixture.root,
+            RegistryImportPaths {
+                claims: &fixture.claims,
+                insights: &fixture.insights,
+                experiments: &fixture.experiments,
+                binaries: &fixture.binaries,
+                proof_tree: &fixture.proof_tree,
+            },
+            ReimportOptions::destructive(&fixture.db),
+        )?;
+        let fragment = |id: &str, title: &str| {
+            format!(
+                "[[experiment]]\nid = \"{id}\"\ntitle = \"{title}\"\nstatus = \"active\"\nbinary = \"\"\nclaim_refs = [\"C-001\"]\n"
+            )
+        };
+        let binary_of = |store: &ProvenanceStore, id: &str| -> Result<Option<Option<String>>> {
+            Ok(store
+                .conn
+                .query_row(
+                    "SELECT binary_name FROM experiments_cp WHERE id = ?1",
+                    params![id],
+                    |row| row.get(0),
+                )
+                .optional()?)
+        };
+        let binary_revisions = |store: &ProvenanceStore| -> Result<i64> {
+            Ok(store.conn.query_row(
+                "SELECT COUNT(*) FROM experiment_revisions WHERE field_name = 'binary_name'",
+                [],
+                |row| row.get(0),
+            )?)
+        };
+        let refusal = "experiment requires nonempty string binary";
+
+        // A bound row refuses a blank binary and keeps its producer.
+        let bound = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001", "Retitled"),
+        );
+        assert!(format!("{:#}", bound.unwrap_err()).contains(refusal));
+        assert_eq!(
+            binary_of(&store, "E-001")?,
+            Some(Some("mini-bin".to_owned()))
+        );
+
+        // A new id refuses a blank binary and writes nothing. The id is built at run time so
+        // source scans see no experiment reference.
+        let new_id = format!("E-{}", 900);
+        let added = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment(&new_id, "Retitled"),
+        );
+        assert!(format!("{:#}", added.unwrap_err()).contains(refusal));
+        assert_eq!(binary_of(&store, &new_id)?, None);
+
+        // A stored NULL binary, the state of every unbound canonical row, takes a retitle and
+        // stays NULL with no binary_name revision.
+        store.conn.execute(
+            "UPDATE experiments_cp SET binary_name = NULL WHERE id = 'E-001'",
+            [],
+        )?;
+        let revisions_before = binary_revisions(&store)?;
+        store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001", "Retitled"),
+        )?;
+        assert_eq!(binary_of(&store, "E-001")?, Some(None));
+        assert_eq!(binary_revisions(&store)?, revisions_before);
+        let rendered = store.control_plane_compat_text(ControlPlaneCompatKind::Experiments)?;
+        assert!(rendered.contains("title = \"Retitled\""));
+
+        // A stored blank binary takes a retitle and stays blank.
+        store.conn.execute(
+            "UPDATE experiments_cp SET binary_name = '' WHERE id = 'E-001'",
+            [],
+        )?;
+        store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001", "Retitled again"),
+        )?;
+        assert_eq!(binary_of(&store, "E-001")?, Some(Some(String::new())));
+        assert_eq!(binary_revisions(&store)?, revisions_before);
+
+        // A fragment whose second row is refused rolls back the first row's accepted retitle.
+        let mixed = format!(
+            "{}{}",
+            fragment("E-001", "Rolled back"),
+            fragment(&new_id, "Rolled back")
+        );
+        let refused = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &mixed,
+        );
+        assert!(format!("{:#}", refused.unwrap_err()).contains(refusal));
+        let title: String = store.conn.query_row(
+            "SELECT title FROM experiments_cp WHERE id = 'E-001'",
+            [],
+            |row| row.get(0),
+        )?;
+        assert_eq!(title, "Retitled again");
+        assert_eq!(binary_of(&store, &new_id)?, None);
+        Ok(())
+    }
+
+    #[test]
     fn upsert_experiments_preserves_omitted_status_note() -> Result<()> {
         let fixture = make_test_workspace("upsert_experiment_note")?;
         let mut store = ProvenanceStore::open(&fixture.db)?;
