@@ -158,16 +158,26 @@ fn run_material(name: &str) -> Result<(), Box<dyn std::error::Error>> {
     for &e in &freqs_ev {
         let omega = e * EV_TO_RADS;
         let eps = mat.optical.epsilon(omega);
+        let mark = if mat.within_validity(e) == Some(false) {
+            " *"
+        } else {
+            ""
+        };
         println!(
-            "{:>10.3}  {:>14.4}  {:>14.4}  {:>14.4}",
+            "{:>10.3}  {:>14.4}  {:>14.4}  {:>14.4}{}",
             e,
             eps.re,
             eps.im,
-            eps.norm()
+            eps.norm(),
+            mark
         );
     }
+    if mat.validity_range_ev.is_some() {
+        println!("* outside the model's validity window: extrapolated");
+    }
 
-    // KK check: reconstruct Re[eps] from Im[eps]
+    // KK check: reconstruct Re[eps] from Im[eps]; the 0.1-9.9 eV grid can extend past the validity
+    // window, where the check tests the extrapolated model.
     let eps_vals: Vec<Complex64> = (1..100)
         .map(|i| {
             let omega = i as f64 * 0.1 * EV_TO_RADS;
@@ -212,9 +222,17 @@ fn run_compare(names: &str) -> Result<(), Box<dyn std::error::Error>> {
         print!("{:>10.3}", e);
         for mat in &materials {
             let eps = mat.optical.epsilon(omega);
-            print!("  {:>12.3}  {:>12.3}", eps.re, eps.im);
+            let mark = if mat.within_validity(e) == Some(false) {
+                '*'
+            } else {
+                ' '
+            };
+            print!("  {:>12.3}  {:>12.3}{}", eps.re, eps.im, mark);
         }
         println!();
+    }
+    if materials.iter().any(|m| m.validity_range_ev.is_some()) {
+        println!("* outside that material's validity window: extrapolated");
     }
 
     Ok(())
