@@ -23,8 +23,9 @@ reviewed last, then the hosted Codex round. Findings and their answers:
    paper.yml on eac8b25c (run 46346264340) succeeded. MASTER_SYNTHESIS.tex
    inputs claims_appendix and insights_appendix and builds under latexmk
    -Werror, so both compile; no built paper inputs experiments_appendix.tex,
-   so that file is generated and not compiled. The appendix bytes are
-   unchanged after eac8b25c.
+   so that file is generated and not compiled. claims_appendix.tex and
+   insights_appendix.tex are byte-identical to eac8b25c on the final head;
+   experiments_appendix.tex changed in 1f9205e2 and stays uncompiled.
 
 4. The regenerated head failed experiment-reference-identity (CI,
    validation-governance): E-273's title "(legacy E-243)" names a retired
