@@ -5676,7 +5676,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
-//! - Statement: Cesium tungsten bronze Cs0.33WO3 has anisotropic Drude response: c-axis omega_p=4.664 eV, gamma=0.217 eV, eps_inf=6.3; a-b plane omega_p=3.180 eV, gamma=0.335 eV, eps_inf=5.8 (Lynch & Hunter 1991).
+//! - Statement: Cesium tungsten bronze (Cs0.3WO3 single-crystal fit, the nearest measured composition to nominal Cs0.33WO3) has anisotropic Drude response: c-axis omega_p=5.108 eV, gamma=0.242 eV, eps_inf=7.6; a-b plane omega_p=3.094 eV, gamma=0.237 eV, eps_inf=6.2 (Hussain, Gruehn & Ruscher 1997, Table 5, Cs0.3WO3, unscreened; fit range 0.074-2.48 eV).
 //! - Where stated: `crates/materials_core/src/optical_database.rs` (cs_wo3_uniaxial, test_cs_wo3_uniaxial_anisotropy)
 //! - What would verify/refute it:
 //!
@@ -5724,7 +5724,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
-//! - Statement: UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.33WO3 birefringence = 0.0035 at 0.5 eV confirms measurable anisotropy from Drude weight difference.
+//! - Statement: UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.3WO3 birefringence = 0.835 at 0.5 eV (Table 5 fit; test_cs_wo3_birefringence) confirms measurable anisotropy from Drude weight difference.
 //! - Where stated: `crates/materials_core/src/optical_database.rs` (UniaxialOptical impl, 6 anisotropy tests)
 //! - What would verify/refute it:
 //!
