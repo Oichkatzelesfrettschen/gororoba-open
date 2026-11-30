@@ -3,7 +3,7 @@
 
 \section{Experiments Portfolio}\label{sec:experiments-appendix}
 
-Total experiments: 200.\\[0.5em]
+Total experiments: 285.\\[0.5em]
 
 \subsection{E-001: Cayley-Dickson Motif Census}\label{sec:e001}
 
@@ -47,11 +47,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-005: Zero-Divisor Graph Invariants}\label{sec:e005}
 
-\textbf{Binary:} \texttt{zd-search} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-algebra search} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Build sedenion ZD interaction graph, compute graph-theoretic invariants. Extend to dim=32.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-search -- --dim 16 --max-pairs 5000}
+\textbf{Run:} \texttt{cargo run --release --bin zd-algebra -- search --dim 16 --max-pairs 5000}
 
 \textbf{Claims:} C-050, C-051, C-052, C-053, C-054, C-055, C-056, C-057, C-058, C-059, C-060
 
@@ -277,21 +277,21 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-030: TX-1: Imbalance-Modulated Collision Dynamics (T1 x T4)}\label{sec:e030}
 
-\textbf{Binary:} \texttt{thesis-cross-tx1} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{thesis cross-tx1} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
 
 \textbf{Method:} 3D toroidal random walk with CD product noise, imbalance density modulates local noise amplitude via alpha parameter, return-time shell binning, power-law gamma fitting
 
-\textbf{Run:} \texttt{cargo run --release --bin thesis-cross-tx1 -- --grid\_size 16 --n\_steps 50000}
+\textbf{Run:} \texttt{cargo run --release --bin thesis -- cross-tx1 --grid\_size 16 --n\_steps 50000}
 
 \textbf{Claims:} none
 
 \subsection{E-031: TX-2: Viscosity-to-Filtration Loop (T2 x T4)}\label{sec:e031}
 
-\textbf{Binary:} \texttt{thesis-cross-tx2} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{thesis cross-tx2} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Imbalance -> viscosity -> LBM evolution -> velocity field -> lattice filtration -> latency law classification, lambda sweep for coupling strength
 
-\textbf{Run:} \texttt{cargo run --release --bin thesis-cross-tx2 -- --grid\_size 16 --lbm\_steps 500}
+\textbf{Run:} \texttt{cargo run --release --bin thesis -- cross-tx2 --grid\_size 16 --lbm\_steps 500}
 
 \textbf{Claims:} none
 
@@ -307,11 +307,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-033: Grand Synthesis: All Four Theses Pass Gate Simultaneously}\label{sec:e033}
 
-\textbf{Binary:} \texttt{thesis-synthesis-engine} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{thesis synthesis-engine} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
 
 \textbf{Method:} Orchestrated execution of T1 (spatial correlation), T2 (power-law viscosity), T3 (plateau detection + pentagon optimization), T4 (shell return-time power law). Each thesis evaluated independently with falsification gate.
 
-\textbf{Run:} \texttt{cargo run --release --bin thesis-synthesis-engine -- --thesis all --output-dir data/evidence/synthesis\_final}
+\textbf{Run:} \texttt{cargo run --release --bin thesis -- synthesis-engine --thesis all --output-dir data/evidence/synthesis\_final}
 
 \textbf{Claims:} C-674
 
@@ -327,7 +327,7 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-035: Reynolds Independence: Decaying Turbulence Scaling (Experiment C)}\label{sec:e035}
 
-\textbf{Binary:} \texttt{warp-gpu-experiment} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{warp gpu-experiment} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} Direct Numerical Simulation of decaying turbulence on cubic grids (8\textasciicircum{}3, 16\textasciicircum{}3, 32\textasciicircum{}3, 64\textasciicircum{}3) using GPU LBM (D3Q19). Measures enstrophy decay exponent alpha and Betti-1 topological persistence. Compares decay normalized by initial enstrophy and eddy turnover time to establish resolution-independence threshold.
 
@@ -409,9 +409,9 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Binary:} \texttt{casimir-plate-compare} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} Computes Casimir force for Si/Ge/SiO2 symmetric plate pairs using corrected Lifshitz formula with Gauss-Legendre quadrature over transverse momentum. Verifies Si > Ge > SiO2 force ordering and eta < 1 at T=0.
+\textbf{Method:} Computes finite-temperature Casimir energy and pressure for Si, Ge, and SiO2 symmetric plate pairs using Gauss-Legendre quadrature. The reported eta is relative to zero-temperature ideal-mirror energy and can exceed one in the thermal regime.
 
-\textbf{Run:} \texttt{cargo run --release --bin casimir-plate-compare}
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin casimir-plate-compare -- --output data/output/audit/casimir-optics-discrimination/e043-casimir-plate-compare.txt}
 
 \textbf{Claims:} C-738, C-739
 
@@ -419,11 +419,11 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Binary:} \texttt{casimir-drude-plasma} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} Computes Drude-plasma discrepancy for Au/Ag/Cu metallic plates at separations 100nm-5um. Tests n=0 TE contribution controversy: Drude gives r\_TE=0, plasma gives finite r\_TE from omega\_p. Measures percentage discrepancy growth with distance.
+\textbf{Method:} Computes the finite-temperature Drude-plasma energy discrepancy for Au, Ag, and Cu from 100 nm to 5 um. The TE zero-frequency prescription drives a relative discrepancy that grows as the thermal zero mode becomes dominant.
 
-\textbf{Run:} \texttt{cargo run --release --bin casimir-drude-plasma}
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin casimir-drude-plasma -- --output data/output/audit/casimir-optics-discrimination/e044-casimir-drude-plasma.txt}
 
-\textbf{Claims:} C-740, C-741
+\textbf{Claims:} none
 
 \subsection{E-045: Wow! Signal Transcription Integrity}\label{sec:e045}
 
@@ -487,11 +487,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-051: ZD Resonance Tau Sweep with Control}\label{sec:e051}
 
-\textbf{Binary:} \texttt{zd-resonance-sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} GPU LBM tau sweep at 10 values [0.55..1.00] with ZD modulation amplitude 0.2 (sweep) and 0.0 (control). Each run: 500 steps on 64\textasciicircum{}3 grid, rho\_mean extraction, Hann-windowed FFT, top-5 peak detection with ghost frequency check. Seeding sweep varies pc.lambda at fixed tau. Linear regression of peak\_freq vs tau tests Re-dependence.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-sweep -- sweep \&\& cargo run --release --bin zd-resonance-sweep -- control \&\& cargo run --release --bin zd-resonance-sweep -- analyze}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- sweep sweep \&\& cargo run --release --bin zd-resonance -- sweep control \&\& cargo run --release --bin zd-resonance -- sweep analyze}
 
 \textbf{Claims:} C-792
 
@@ -607,51 +607,51 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-063: CUDA BF16 ZD Resonance 128\textasciicircum{}3 Tau Sweep}\label{sec:e063}
 
-\textbf{Binary:} \texttt{zd-resonance-cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} D3Q19 LBM at 128\textasciicircum{}3 with BF16 precision and per-cell Sedenion imbalance viscosity (Exponential model, lambda=3.0). Sweep tau from 0.55 to 1.00 (10 values). For each tau: nu\_base=(tau-0.5)/3.0, compute per-cell viscosity field, 1000 steps, extract KE every 10 steps, FFT + ghost peak detection. Control run at matching resolution with constant tau (no ZD modulation). Tests C-792 (frequency locking: |slope| < 0.01 in peak\_freq vs tau) and C-793 (production ghost detection: SNR > 3 at phi\textasciicircum{}\{-1/2\}).
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-cuda -- sweep --res 128 \&\& cargo run --release --bin zd-resonance-cuda -- control --res 128}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- cuda sweep --res 128 \&\& cargo run --release --bin zd-resonance -- cuda control --res 128}
 
 \textbf{Claims:} C-792, C-793
 
 \subsection{E-064: CUDA BF16 ZD Resonance 256\textasciicircum{}3 Tau Sweep}\label{sec:e064}
 
-\textbf{Binary:} \texttt{zd-resonance-cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} D3Q19 LBM at 256\textasciicircum{}3 with BF16 precision. Same tau sweep protocol as E-063 but at 4x higher resolution (16.7M cells). Tests whether ghost peak narrows and converges toward 0.2138 with increasing resolution, paralleling real-data Cat1->Cat2 convergence (C-789).
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-cuda -- sweep --res 256 --steps 500 \&\& cargo run --release --bin zd-resonance-cuda -- control --res 256 --steps 500}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- cuda sweep --res 256 --steps 500 \&\& cargo run --release --bin zd-resonance -- cuda control --res 256 --steps 500}
 
 \textbf{Claims:} C-789, C-792, C-793
 
 \subsection{E-065: CUDA BF16 Reynolds Number Threshold Sweep 128\textasciicircum{}3}\label{sec:e065}
 
-\textbf{Binary:} \texttt{zd-resonance-cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance cuda} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} Fix Sedenion coupling, sweep Reynolds number from laminar to turbulent by varying both tau (0.501-0.70) and forcing amplitude (0.001-0.5). Kolmogorov sinusoidal forcing F\_x = A*sin(2*pi*k*z/N). Motivated by real-data finding: Re\_eff=0.16 (laminar) did not produce sharp Ghost resonance. Tests whether Ghost onset requires specific turbulence intensity (L-787).
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-cuda -- reynolds-sweep --res 128}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- cuda reynolds-sweep --res 128}
 
 \textbf{Claims:} C-792
 
 \subsection{E-066: 4D ZD Resonance 32\textasciicircum{}3 x 32 Batch Sweep}\label{sec:e066}
 
-\textbf{Binary:} \texttt{zd-resonance-4d} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance 4d} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} D3Q19 batch LBM at 32\textasciicircum{}3 x 32 (1.05M cells) with BF16 precision. 4th dimension (w) parametrizes Sedenion field phase offsets. Tests whether 4D spatial embedding (16 = 4\textasciicircum{}2) reveals coupling symmetries invisible in 3D. Control run with constant tau for null hypothesis.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-4d -- sweep-32 \&\& cargo run --release --bin zd-resonance-4d -- control --res 32}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- 4d sweep-32 \&\& cargo run --release --bin zd-resonance -- 4d control --res 32}
 
 \textbf{Claims:} C-792, C-793
 
 \subsection{E-067: 4D ZD Resonance 64\textasciicircum{}3 x 16 Batch Sweep}\label{sec:e067}
 
-\textbf{Binary:} \texttt{zd-resonance-4d} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{zd-resonance 4d} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
 \textbf{Method:} D3Q19 batch LBM at 64\textasciicircum{}3 x 16 (4.2M cells, \textasciitilde{}1.4 GB GPU) with BF16 precision. Higher per-slice resolution than E-066, fewer w-slices. Tests resolution dependence of 4D ghost signatures.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-resonance-4d -- sweep-64}
+\textbf{Run:} \texttt{cargo run --release --bin zd-resonance -- 4d sweep-64}
 
 \textbf{Claims:} C-792, C-793
 
@@ -697,11 +697,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-072: TX-2 Viscosity-to-Filtration Loop at 128\textasciicircum{}3 CPU FP64 (C-669 Refutation)}\label{sec:e072}
 
-\textbf{Binary:} \texttt{thesis-cross-tx2} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{thesis cross-tx2} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} TX-2 cross-experiment at 128\textasciicircum{}3 (2M cells) CPU FP64, 500 LBM steps, lambda sweep [0.5, 1.0, 2.0, 5.0, 10.0]. Tests whether turbulent regime at higher resolution resolves Undetermined classification from original 16\textasciicircum{}3 (E-031).
 
-\textbf{Run:} \texttt{cargo run --release --bin thesis-cross-tx2 -- --grid-size 128 --lbm-steps 500 --output-dir data/thesis\_lab/tx2\_128}
+\textbf{Run:} \texttt{cargo run --release --bin thesis -- cross-tx2 --grid-size 128 --lbm-steps 500 --output-dir data/thesis\_lab/tx2\_128}
 
 \textbf{Claims:} C-669
 
@@ -785,15 +785,15 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Claims:} C-869, C-870, C-874
 
-\subsection{E-081: Worldline Casimir numerics: parallel plate validation}\label{sec:e081}
+\subsection{E-081: Real-scalar worldline parallel-plate diagnostic}\label{sec:e081}
 
 \textbf{Binary:} \texttt{worldline-casimir} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} Monte Carlo worldline path integral with Gauss-Legendre quadrature for proper-time integration. 10k loops per T-sample, 500 points per loop.
+\textbf{Method:} Real-scalar Dirichlet two-body worldline diagnostic. The plate-range estimator integrates loop-center position and proper time analytically to estimate energy per area; a separate loop-center effective-action profile uses finite proper-time Gauss-Legendre quadrature. The scalar continuum plate reference is -pi\textasciicircum{}2/(1440*a\textasciicircum{}3) in hbar=c=1 units. Polygon, proper-time and quadrature biases remain outside the reported Monte Carlo standard error.
 
 \textbf{Run:} \texttt{cargo run --release --bin worldline-casimir -- --geometry plates --separation 1.0 --n-loops 10000 --n-profile 20}
 
-\textbf{Claims:} C-871
+\textbf{Claims:} C-1785
 
 \subsection{E-082: Algebraic warp sweep: CD tower vs standard GR energy comparison}\label{sec:e082}
 
@@ -817,11 +817,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-084: ZD graph spectral dimension census}\label{sec:e084}
 
-\textbf{Binary:} \texttt{zd-spectral-dimension} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-spectral dimension} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} For each CD dim: build cross-assessor ZD graph, compute Laplacian, eigendecompose, compute P(t) on geometric t-grid, SG-smooth ln P vs ln t, extract d\_s plateau via central differences.
+\textbf{Method:} For each CD dim: build the cross-assessor ZD graph and take the first component, compute its Laplacian with zero modes included, eigendecompose, evaluate the full finite-graph heat trace P(t) and its exact logarithmic derivative on a geometric t-grid (evaluate\_heat\_trace, no smoothing), and report the longest slope-flat window with its flatness\_score.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-spectral-dimension -- --min-dim 16 --max-dim 512 --t-points 300}
+\textbf{Run:} \texttt{cargo run --release --bin zd-spectral -- dimension --min-dim 16 --max-dim 512 --t-points 300 --output-dir data/output/audit/spectral-full-trace/census}
 
 \textbf{Claims:} C-922, C-923, C-926
 
@@ -837,11 +837,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-086: ZD Quantum Chaos NNSD Census}\label{sec:e086}
 
-\textbf{Binary:} \texttt{zd-quantum-chaos} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-spectral quantum-chaos} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compute Laplacian eigenvalues per ZD graph component, Gaussian KDE unfold (sigma = 0.1*range), build normalized spacing histogram, fit Brody parameter via method-of-moments bisection, compute KS statistics vs Poisson and GOE CDFs.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-quantum-chaos -- --min-dim 64 --max-dim 256 --by-motif}
+\textbf{Run:} \texttt{cargo run --release --bin zd-spectral -- quantum-chaos --min-dim 64 --max-dim 256 --by-motif}
 
 \textbf{Claims:} C-929, C-930
 
@@ -1087,101 +1087,101 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-111: Solar wind MHD simulation with Parker spiral B-field}\label{sec:e111}
 
-\textbf{Binary:} \texttt{solar-wind-mhd-sim} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-mhd-sim} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} lbm\_mhd: D3Q19 LBM coupled with induction equation B-field evolution. Parker spiral initialization, Zou-He velocity inlet, Guo forcing from Lorentz force J x B.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-mhd-sim -- --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.6 --b0 5.0 --v-sw 0.05 --snap-interval 500 --out data/experiments/e111\_solar\_wind}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-mhd-sim --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.6 --b0 5.0 --v-sw 0.05 --snap-interval 500 --out data/experiments/e111\_solar\_wind}
 
 \textbf{Claims:} none
 
 \subsection{E-112: Solar wind MHD + dark matter halo gravitational coupling}\label{sec:e112}
 
-\textbf{Binary:} \texttt{solar-wind-dm-mhd} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-dm-mhd} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} lbm\_dm\_mhd: D3Q19 LBM + MHD (E-111 base) coupled with static NFW DM halo gravitational force field. DM force precomputed from NFW enclosed mass M(<r), combined with Lorentz force via Guo scheme. Quantifies max|F\_DM|/max|F\_Lorentz| ratio as null test.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-dm-mhd -- --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.6 --b0 5.0 --v-sw 0.05 --dm-density 0.3 --dm-m200 1e12 --dm-c200 10 --snap-interval 500 --out data/experiments/e112\_solar\_wind\_dm}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-dm-mhd --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.6 --b0 5.0 --v-sw 0.05 --dm-density 0.3 --dm-m200 1e12 --dm-c200 10 --snap-interval 500 --out data/experiments/e112\_solar\_wind\_dm}
 
 \textbf{Claims:} C-1143, C-1144, C-1145
 
 \subsection{E-113: Multi-spacecraft solar wind MHD + DM null test replication}\label{sec:e113}
 
-\textbf{Binary:} \texttt{solar-wind-dm-mhd} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-dm-mhd} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Multi-spacecraft replication of E-112 DM null test using independent data sources (ACE MAG L2, WIND SWE+MFI, STEREO-A PLASTIC+IMPACT/MAG). Each dataset flows through spacecraft-specific parser -> *\_to\_omni() adapter -> OmniRecord -> generate\_ic\_from\_omni() -> LBM/MHD grid. RTN->GSE coordinate transform applied to STEREO-A data. Cross-validation via Pearson correlation, RMSE, and bias between overlapping hourly measurements. Confirms instrument independence of |F\_DM|/|F\_Lorentz| \textasciitilde{} O(10\textasciicircum{}-12) null result. DM-baryon drag force (sigma\_chi\_b) sweep identifies detection threshold.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-dm-mhd -- --ic-file <wind\_ic.csv> --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.7 --eta 0.01 --dm-density 0.3 --dm-m200 1e12 --dm-c200 10 --snap-interval 500}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-dm-mhd --ic-file <wind\_ic.csv> --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.7 --eta 0.01 --dm-density 0.3 --dm-m200 1e12 --dm-c200 10 --snap-interval 500}
 
 \textbf{Claims:} C-1147, C-1148, C-1149, C-1150, C-1151, C-1152, C-1153, C-1154, C-1155
 
 \subsection{E-114: Voyager radial profile reconstruction (1-157 AU)}\label{sec:e114}
 
-\textbf{Binary:} \texttt{solar-wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Multi-spacecraft radial profile reconstruction using Voyager 1/2, Pioneer 10/11, Ulysses, New Horizons, Juno, Cassini, and L1 (OMNI2) data. Each spacecraft's parser feeds through *\_to\_omni() adapter with heliocentric coordinates (r\_au, lat\_deg, lon\_deg). build\_radial\_profile() groups records by distance, computes median plasma parameters per distance bin. interpolate\_radial() uses log-linear interpolation for density (r\textasciicircum{}-2 scaling) and log-spaced x-grid for distance mapping. Validates Parker spiral B-field scaling: B\_r \textasciitilde{} r\textasciicircum{}-2, B\_phi \textasciitilde{} r\textasciicircum{}-1.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-ic -- --omni-file <staged\_omni\_hourly\_file> --voyager1-file <staged\_voyager\_merged\_file> --radial-mode --nx 128 --ny 32 --nz 32}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-ic --omni-file <staged\_omni\_hourly\_file> --voyager1-file <staged\_voyager\_merged\_file> --radial-mode --nx 128 --ny 32 --nz 32}
 
 \textbf{Claims:} C-1157, C-1162, C-1165
 
 \subsection{E-115: Ulysses latitudinal gradient characterization}\label{sec:e115}
 
-\textbf{Binary:} \texttt{solar-wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Ulysses SWOOPS + VHM/FGM data from the 1994-1995 fast latitude scan (1.3-5.4 AU, -80 to +80 deg heliographic latitude). ulysses\_latitudinal\_fit() extracts tanh transition parameters (fast\_speed, slow\_speed, transition\_lat, width). latitude\_modulation() applies the fitted profile to the LBM z-axis. Validates McComas et al. (2000) fast/slow bimodality: v\_polar > 1.5 * v\_equatorial.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-ic -- --omni-file <staged\_omni\_hourly\_file> --ulysses-swoops-file data/external/ulysses/swoops\_hourly.asc --latitudinal --lat-max-deg 80 --nx 128 --ny 32 --nz 64}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-ic --omni-file <staged\_omni\_hourly\_file> --ulysses-swoops-file data/external/ulysses/swoops\_hourly.asc --latitudinal --lat-max-deg 80 --nx 128 --ny 32 --nz 64}
 
 \textbf{Claims:} C-1163
 
 \subsection{E-116: Multi-distance DM null sweep: r = \{1, 5, 10, 50, 100\} AU}\label{sec:e116}
 
-\textbf{Binary:} \texttt{solar-wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} Radial IC generated by E-114 passed to solar-wind-dm-mhd with per-cell kappa(R) spatial drag coefficient. For each distance bin [r-dr, r+dr], extract the force ratio |F\_DM|/|F\_Lorentz| and report max. kappa\_field varies with NFW enclosed mass M(<r) and local DM number density n\_chi(r). Validates C-1156 (DM null invariance across full heliosphere).
+\textbf{Method:} Radial IC generated by E-114 passed to solar wind-dm-mhd with per-cell kappa(R) spatial drag coefficient. For each distance bin [r-dr, r+dr], extract the force ratio |F\_DM|/|F\_Lorentz| and report max. kappa\_field varies with NFW enclosed mass M(<r) and local DM number density n\_chi(r). Validates C-1156 (DM null invariance across full heliosphere).
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-dm-mhd -- --ic-file data/output/radial\_ic.csv --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.7 --dm-r-min 1 --dm-r-max 100 --snap-interval 500}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-dm-mhd --ic-file data/output/radial\_ic.csv --nx 128 --ny 32 --nz 32 --steps 5000 --tau 0.7 --dm-r-min 1 --dm-r-max 100 --snap-interval 500}
 
 \textbf{Claims:} C-1156, C-1167, C-1168
 
 \subsection{E-117: Pioneer-Voyager radial cross-validation}\label{sec:e117}
 
-\textbf{Binary:} \texttt{solar-wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Cross-validate proton density, speed, and B-field between Pioneer 10/11 and Voyager 1/2 at overlapping heliocentric distances (5-80 AU). Group by distance bins (5 AU width), compute median and IQR for each spacecraft pair. Report Pearson correlation and RMSE. Solar cycle correction via OMNI2 sunspot number proxy.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-ic -- --voyager1-file <v1> --voyager2-file <v2> --pioneer10-file <p10> --pioneer11-file <p11> --radial-mode --nx 128}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-ic --voyager1-file <v1> --voyager2-file <v2> --pioneer10-file <p10> --pioneer11-file <p11> --radial-mode --nx 128}
 
 \textbf{Claims:} C-1165, C-1169
 
 \subsection{E-118: Outer heliosphere LBM validity assessment (Kn regime mapping)}\label{sec:e118}
 
-\textbf{Binary:} \texttt{solar-wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-ic} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compute Knudsen number Kn = lambda\_mfp / L\_cell at each radial distance from 1 to 157 AU using multi-spacecraft density and temperature profiles. Identify the Kn=1 transition radius (LBM -> kinetic boundary). Map Kn regime (Fluid/Transitional/Kinetic) across the heliosphere using classify\_knudsen().
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-ic -- --radial-mode --voyager1-file <v1> --nx 256 --ny 32 --nz 32}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-ic --radial-mode --voyager1-file <v1> --nx 256 --ny 32 --nz 32}
 
 \textbf{Claims:} C-1159, C-1166
 
 \subsection{E-119: Full heliosphere radial IC -> MHD+DM end-to-end pipeline}\label{sec:e119}
 
-\textbf{Binary:} \texttt{solar-wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} End-to-end pipeline: multi-spacecraft data -> radial IC (E-114) -> MHD+DM simulation with distance-parametrized NFW and spatial kappa(R). Validates the complete tomography engine from 1 to 100 AU. Reports force ratios, mass conservation, and stability diagnostics at each distance.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-dm-mhd -- --ic-file data/output/radial\_ic.csv --nx 256 --ny 32 --nz 32 --steps 10000 --tau 0.7 --eta 0.01 --dm-r-min 1 --dm-r-max 100}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-dm-mhd --ic-file data/output/radial\_ic.csv --nx 256 --ny 32 --nz 32 --steps 10000 --tau 0.7 --eta 0.01 --dm-r-min 1 --dm-r-max 100}
 
 \textbf{Claims:} C-1156, C-1157, C-1160, C-1168
 
 \subsection{E-120: Termination shock MHD simulation with Voyager IC}\label{sec:e120}
 
-\textbf{Binary:} \texttt{solar-wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{solar wind-dm-mhd} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} MHD simulation of the solar wind at the termination shock region (80-100 AU) using Voyager 1/2 pre-shock data as IC. Radial IC with fine resolution around the shock region. Look for density jump (compression ratio 2-4x), deceleration, and magnetic field amplification consistent with Voyager 1 (2004) and Voyager 2 (2007) observations.
 
-\textbf{Run:} \texttt{cargo run --release --bin solar-wind-dm-mhd -- --ic-file data/output/ts\_ic.csv --nx 256 --ny 64 --nz 64 --steps 20000 --tau 0.7 --eta 0.01 --dm-r-min 80 --dm-r-max 100}
+\textbf{Run:} \texttt{cargo run --release --bin solar -- wind-dm-mhd --ic-file data/output/ts\_ic.csv --nx 256 --ny 64 --nz 64 --steps 20000 --tau 0.7 --eta 0.01 --dm-r-min 80 --dm-r-max 100}
 
 \textbf{Claims:} C-1164
 
@@ -1257,11 +1257,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-128: Bartol vs AMDA cross-validation for Voyager 2 B-field (1990-1995)}\label{sec:e128}
 
-\textbf{Binary:} \texttt{} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{bartol-spdf-crossval} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compare hourly BR/BT/BN from Bartol 16-col RTN format against AMDA-derived Voyager 2 B-field for the 1990-1995 overlap window. Normalize coordinates (both are RTN). Compute Pearson correlation, RMSE, and systematic offset per component.
 
-\textbf{Run:} \texttt{python3 scripts/cross\_validate\_bartol\_amda.py --start 1990 --end 1995}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin bartol-spdf-crossval -- --start 1990 --end 1995}
 
 \textbf{Claims:} C-1177, C-1181
 
@@ -1271,7 +1271,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch Pioneer 10 MAG-only data from AMDA for 1972-1995. Compute annual median |B| per year. Compare against Parker spiral 1/r\textasciicircum{}2 scaling using Pioneer trajectory positions. Verify consistency without plasma contamination.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_pioneer.py --spacecraft p10 --source amda --start 1972 --end 1995}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --pioneer --spacecraft p10 --source amda --start 1972 --end 1995}
 
 \textbf{Claims:} C-1178
 
@@ -1281,7 +1281,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch PSP AMDA data for 2022. Identify perihelion passes (r\_au < 0.15). Verify B-field magnitude follows r\textasciicircum{}-2 scaling between perihelion and 0.5 AU. Validate density scaling n \textasciitilde{} r\textasciicircum{}-2. Compare against published PSP encounter papers.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_psp.py --source amda --start 2022 --end 2022}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --psp}
 
 \textbf{Claims:} C-1179
 
@@ -1291,7 +1291,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch Helios 1 AMDA data for 1976-1980. Bin by distance (0.3-1.0 AU in 0.1 AU bins). Compute median B, n, V per bin. Compare against Voyager 2 data at matched distances (1977-1978, \textasciitilde{}1 AU). Verify B \textasciitilde{} 1/r\textasciicircum{}2 and n \textasciitilde{} 1/r\textasciicircum{}2 scaling consistency.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_helios.py --spacecraft helios1 --source amda --start 1976 --end 1980}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --helios --spacecraft helios1 --source amda --start 1976 --end 1980}
 
 \textbf{Claims:} C-1180
 
@@ -1301,7 +1301,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch Ulysses AMDA data for 1994-1995 (first fast latitude scan). When SPDF becomes available, compare hourly B-field, density, speed between AMDA-derived and SPDF-original files. Verify agreement within measurement uncertainty.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_ulysses.py --source amda --start 1994 --end 1995}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --ulysses --source amda --start 1994 --end 1995}
 
 \textbf{Claims:} C-1184
 
@@ -1311,7 +1311,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch Juno cruise AMDA data for 2013-2015. Compare mean B-field magnitude at 2-4 AU against published Connerney et al. (2017) FGM calibration values. Verify Parker spiral r\textasciicircum{}-2 scaling between 2 AU and Jupiter approach.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_juno.py --source amda --start 2013 --end 2015}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --juno --source amda --start 2013 --end 2015}
 
 \textbf{Claims:} C-1185
 
@@ -1321,7 +1321,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Method:} Fetch Wind AMDA merged data for 2024. Compare hourly B-field and plasma against OMNI2 hourly dataset for the same period (OMNI2 uses Wind as primary L1 source). Agreement should be within resampling noise.
 
-\textbf{Run:} \texttt{python3 bin/fetch\_wind.py --source amda --start 2024 --end 2024}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin fetch-datasets -- --wind --source amda --start 2024 --end 2024}
 
 \textbf{Claims:} C-1186
 
@@ -1447,31 +1447,31 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-147: ZD crystal band spectra D=16,32,64}\label{sec:e147}
 
-\textbf{Binary:} \texttt{zd-crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-algebra crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compute ZD motif graph adjacency spectra at D=16,32,64 via block-diagonal component eigendecomposition. Verify integer spectrum, flat band fraction, and degeneracy pattern at each dimension.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-crystal-bands -- --dims 16,32,64 --details}
+\textbf{Run:} \texttt{cargo run --release --bin zd-algebra -- crystal-bands --dims 16,32,64 --details}
 
 \textbf{Claims:} C-1255, C-1256
 
 \subsection{E-148: Flat band fraction scaling D=16..256}\label{sec:e148}
 
-\textbf{Binary:} \texttt{zd-crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-algebra crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compute flat band fraction across D=16,32,64,128,256 to test dimension-independence of the 0.5 localization strength. Fit scaling law (constant vs linear vs log).
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-crystal-bands -- --dims 16,32,64,128,256}
+\textbf{Run:} \texttt{cargo run --release --bin zd-algebra -- crystal-bands --dims 16,32,64,128,256}
 
 \textbf{Claims:} C-1257
 
 \subsection{E-149: Reggiani factorization verification}\label{sec:e149}
 
-\textbf{Binary:} \texttt{zd-crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-algebra crystal-bands} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Verify that the D=16 partner graph degeneracy pattern \{7,14,42,14,7\} factors as 7 * \{1,2,6,2,1\} by computing GCD of degeneracies and confirming reduced pattern.
 
-\textbf{Run:} \texttt{cargo run --release --bin zd-crystal-bands -- --dims 16 --reggiani}
+\textbf{Run:} \texttt{cargo run --release --bin zd-algebra -- crystal-bands --dims 16 --reggiani}
 
 \textbf{Claims:} C-1258
 
@@ -1647,7 +1647,7 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-167: MRT vs BGK stability envelope: density contrast sweep at tau=0.7}\label{sec:e167}
 
-\textbf{Binary:} \texttt{mrt-stability-audit} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{mrt-stability-audit} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Systematic BGK vs MRT stability comparison at increasing density contrast (2x-100x) using Gaussian density perturbation on n\textasciicircum{}3 grid. Reports max Mach number, mass conservation error, and crash threshold per collision mode. Uses LbmBackend dispatcher for unified CPU/GPU access.
 
@@ -1657,7 +1657,7 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-168: D=64 flat band fraction verification via block-diagonal eigensolver}\label{sec:e168}
 
-\textbf{Binary:} \texttt{zd-crystal-bands} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{zd-algebra crystal-bands} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Block-diagonal eigendecomposition of D=64 ZD partner graph (16384 vertices, 31 motif components). Verifies that exactly 50\% of eigenvalues are zero, extending the flat\_band\_fraction = 1/2 invariance from D=16 and D=32.
 
@@ -1717,21 +1717,21 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-177: YSU-Inspired CUDA Optimization Suite: MRT ILP + CUDA Graph + Tiled Pull-Scheme + Multi-Stream Pipeline}\label{sec:e177}
 
-\textbf{Binary:} \texttt{euclid-df-sweep} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+\textbf{Binary:} \texttt{euclid-df-sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
-\textbf{Method:} 4-item GPU optimization suite targeting compound 15-50\% speedup at 128\textasciicircum{}3 on Ada Lovelace SM 8.9. Item 1: MRT forward/inverse transform ILP restructure (balanced fmaf trees). Item 2: Multi-stream galaxy pipeline (2-stream event-based overlap). Item 3: CUDA Graph 2-step capture fixing double-buffer bug + step\_n() bulk stepping. Item 4: Shared-memory tiled pull-scheme kernels (8x8x4 tile, 45.6 KB shared, cooperative striped load). Verification: clippy clean, Taylor-Green 6/6 pass, GPU debug init 3/3 pass.
+\textbf{Method:} 4-item GPU optimization suite targeting compound 15-50\% speedup at 128\textasciicircum{}3 on Ada Lovelace SM 8.9. Item 1: MRT forward/inverse transform ILP restructure (balanced fmaf trees). Item 2: Multi-stream galaxy pipeline (2-stream event-based overlap, graph\_disabled flag prevents CUDA Graph/default-stream conflict). Item 3: CUDA Graph 2-step capture fixing double-buffer bug + step\_n() bulk stepping. Item 4: Shared-memory tiled pull-scheme kernels (8x8x4 tile, 45.6 KB shared, cooperative striped load). Result: 100 galaxies at 128\textasciicircum{}3, D\_f=2.741+-0.038, \textasciitilde{}230 ms/galaxy.
 
-\textbf{Run:} \texttt{cargo run --release --bin euclid-df-sweep -- --n-galaxies 100 --resolution 128 --gpu --tiling}
+\textbf{Run:} \texttt{cargo run --release --bin euclid-df-sweep --features euclid-catalog,gpu -- --catalog data/external/euclid/zenodo/15106473/useful\_physical\_measurements.parquet --grid 128 --steps 200 --max-galaxies 100 --mrt --tiling -o data/output/e177\_ysu\_tiled.csv}
 
 \textbf{Claims:} C-1300, C-1301, C-1302, C-1303, C-1304, C-1305, C-1306, C-1307
 
 \subsection{E-178: Harmonic Halo Rotation Curve: 7-mode box-kite modulation sweep}\label{sec:e178}
 
-\textbf{Binary:} \texttt{harmonic-halo-rotation-curve} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo rotation-curve} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Compute NFW rotation curves with harmonic halo modulation at alpha\_zd = \{0.0, 0.01, 0.05, 0.1\} for MW-mass (1e12 Msun) and UDG-mass (1e9 Msun) halos. Compare v\_circ profiles, measure max |delta\_v|, verify alpha\_zd=0 recovery of standard NFW. 7-mode box-kite wavenumbers from strut signatures.
 
-\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo-rotation-curve -- --m200 1e12 --alpha-zd 0.05 --csv harmonic\_halo\_mw.csv}
+\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo -- rotation-curve --m200 1e12 --alpha-zd 0.05 --csv harmonic\_halo\_mw.csv}
 
 \textbf{Claims:} C-1313, C-1314
 
@@ -1747,11 +1747,11 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-180: Harmonic Halo Stacking: SPARC + Gaia MW rotation curve falsification test}\label{sec:e180}
 
-\textbf{Binary:} \texttt{harmonic-halo-stacking} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo stacking} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Download SPARC (175 galaxies) and Gaia DR3 MW rotation curve. For each galaxy: (1) fit NFW to get r\_s, (2) subtract smooth NFW to get residuals delta\_v(r), (3) rescale to r/r\_s coordinates. Stack all residuals. Compute Fourier power at 7 predicted wavenumbers k\_n' = 2*pi*n/7. Compare to null hypothesis (1000 random phase shuffles). Separately analyze MW curve via Gaia DR3 (Jiao et al. 2023). Report alpha\_zd upper limit or detection significance.
 
-\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo-stacking -- --sparc-dir data/external/sparc --nfw-fits data/external/sparc\_nfw/li2020\_nfw\_fits.csv --csv-out harmonic\_stacking\_results.csv}
+\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo -- stacking --sparc-dir data/external/sparc --nfw-fits data/external/sparc\_nfw/li2020\_nfw\_fits.csv --csv-out harmonic\_stacking\_results.csv}
 
 \textbf{Claims:} C-1313, C-1332
 
@@ -1767,21 +1767,21 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-182: Harmonic Halo stacking: multi-CD-dimension sweep (D=16,32,64,128,256)}\label{sec:e182}
 
-\textbf{Binary:} \texttt{harmonic-halo-stacking} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo stacking} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Extend E-180 stacking to higher Cayley-Dickson dimensions. For each D in \{16,32,64,128,256\}: (1) compute ZD count, assessor count, and box-kite equivalent via algebra\_analysis, (2) derive mode count and assessor fraction, (3) run stacking with dimension-specific wavenumbers k\_n = 2*pi*n/(N\_modes * r\_s), (4) compare detection SNR across dimensions. Tests whether the harmonic signature is better described by pathion (D=32), vouton (D=64), or higher structures.
 
-\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo-stacking -- --cd-dim 32 --sparc data/external/sparc/table2\_rotcurves.dat --nfw-fits data/external/sparc\_nfw/table1.dat}
+\textbf{Run:} \texttt{cargo run --release --bin harmonic-halo -- stacking --cd-dim 32 --sparc data/external/sparc/table2\_rotcurves.dat --nfw-fits data/external/sparc\_nfw/table1.dat}
 
 \textbf{Claims:} C-1338
 
 \subsection{E-183: MaNGA N=6992 harmonic halo stacking null result with pseudo-slit rotation curves (D=16,64,256,1024)}\label{sec:e183}
 
-\textbf{Binary:} \texttt{harmonic-halo-stacking-manga} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo stacking-manga} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Two-stage pipeline: (1) DAPall Guillotine -- morphological + quality cuts on MaNGA DR17 DAPall catalog (Sersic n<2.5, 30<i<70 deg, Ha EW>2A, log M*>8.5) to select \textasciitilde{}3000 disk galaxies. (2) MAPS pseudo-slit extraction -- download per-galaxy MAPS FITS files via HTTP from data.sdss.org (6 parallel threads), extract 1D rotation curves from 2D H-alpha EMLINE\_GVEL maps along kinematic PA, deproject by sin(i). Normalize by SMHM-derived NFW (Moster+2013), stack, Fourier-analyze at CD dimensions D=16..1024. NOTE: future reruns should use rsync://data.sdss.org instead of HTTP to avoid Apache QoS token-bucket exhaustion (cwnd=10 per thread at N>2000). The per-galaxy delta\_v(x) = (v\_obs - v\_NFW) / v\_NFW projection at x = r/r\_s is novel: MaNGA DAP provides only 2D EMLINE\_GVEL maps; no pre-existing 1D NFW-normalized rotation curve catalog exists for this dataset.
 
-\textbf{Run:} \texttt{harmonic-halo-stacking-manga --rotcurves data/external/manga/rotcurves/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv}
+\textbf{Run:} \texttt{harmonic-halo stacking-manga --rotcurves data/external/manga/rotcurves/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv}
 
 \textbf{Claims:} C-1346, C-1347, C-1348, C-1365, C-1366, C-1367, C-1368
 
@@ -1797,7 +1797,7 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-185: Harmonic halo falsification replication: alpha\_zd=0 NFW recovery + DM cross-section independence (C-1353, C-1354)}\label{sec:e185}
 
-\textbf{Binary:} \texttt{harmonic-halo-rotation-curve} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo rotation-curve} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Run cargo test -p cosmology\_core --lib -- harmonic (25 unit tests). Verify alpha\_zd=0 recovers NFW exactly (C-1314 replication). Verify modulation < 1\% at alpha\_zd=0.01 (C-1313 bound). Verify detection\_threshold(175) > alpha\_zd\_limit from C-1338. New test: test\_c1353\_dm\_cross\_section\_not\_algebraic in dm\_force.rs asserting sigma\_chi\_b default=0.0 and no algebraic derivation from CD.
 
@@ -1847,31 +1847,31 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-190: Evidence-first thesis 42 support bundle}\label{sec:e190}
 
-\textbf{Binary:} \texttt{thesis-42-support} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{thesis 42-support} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Build one repo-consistent support bundle from three existing lanes: (1) the C-010 non-local metamaterial design-stage benchmark, (2) the algebraic Majorana complex-time friction sweep with inverse-bound residual checks, and (3) harmonic-halo/NFW observable summaries with exact alpha\_zd=0 recovery. Emit one TOML summary plus CSV sidecars.
 
-\textbf{Run:} \texttt{cargo run --release --bin thesis-42-support -- --output-dir data/evidence/thesis\_42\_support}
+\textbf{Run:} \texttt{cargo run --release --bin thesis -- 42-support --output-dir data/evidence/thesis\_42\_support}
 
 \textbf{Claims:} none
 
 \subsection{E-191: CD dimension sweep: harmonic halo stacking at D=16,32,64,128,256,512,1024}\label{sec:e191}
 
-\textbf{Binary:} \texttt{harmonic-halo-stacking} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo stacking} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
-\textbf{Method:} Run harmonic-halo-stacking on 93 SPARC galaxies (chi2<3, c200>=2) with --cd-dim=\{16,32,64,128,256,512,1024\}. At each CD dimension D, the number of Fourier modes is D/2-1 and the assessor fraction is exactly 0.5 (combinatorial identity). Detection SNR and alpha\_zd estimates compared across all 7 dimensions.
+\textbf{Method:} Run harmonic-halo stacking on 93 SPARC galaxies (chi2<3, c200>=2) with --cd-dim=\{16,32,64,128,256,512,1024\}. At each CD dimension D, the number of Fourier modes is D/2-1 and the assessor fraction is exactly 0.5 (combinatorial identity). Detection SNR and alpha\_zd estimates compared across all 7 dimensions.
 
-\textbf{Run:} \texttt{harmonic-halo-stacking --sparc data/external/sparc/table2\_rotcurves.dat --nfw-fits data/external/sparc\_nfw/table1.dat --cd-dim \{16..1024\} --min-c200 2.0 --max-chi2 3.0 --x-min 0.5 --x-max 10.0}
+\textbf{Run:} \texttt{harmonic-halo stacking --sparc data/external/sparc/table2\_rotcurves.dat --nfw-fits data/external/sparc\_nfw/table1.dat --cd-dim \{16..1024\} --min-c200 2.0 --max-chi2 3.0 --x-min 0.5 --x-max 10.0}
 
 \textbf{Claims:} C-1344, C-1345
 
 \subsection{E-192: Non-static MaNGA signal analysis: STFT spectrogram + derivative + Rayleigh phase coherence}\label{sec:e192}
 
-\textbf{Binary:} \texttt{harmonic-halo-signal-analysis} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo signal-analysis} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Apply non-static signal analysis (STFT spectrogram, derivative stacking, jackknife Rayleigh phase coherence) to MaNGA E-183 stacked profiles. STFT uses Gaussian window sigma\_x=1.5 r/r\_s at 32 window centers. Derivative stacking kills the DC baryonic baseline. Rayleigh R test on jackknife drop-one-bin phases at CD-ZD wavenumbers. Expected: STFT power concentrated x<2, derivative DFT red-noise, Rayleigh R<0.3 p>0.3 at all modes. Synthetic pipeline validation: 11 conditions x 3 regimes x 20 seeds = 660 runs on N=6992 galaxies confirm zero false positives and injection anti-correlation.
 
-\textbf{Run:} \texttt{harmonic-halo-signal-analysis --stacked-csv data/results/e183/lie\_jordan\_full.csv --min-per-bin 10 --sigma-x 1.5 --n-windows 32 --stft-csv data/results/e183/stft\_full.csv --deriv-csv data/results/e183/deriv\_full.csv --rayleigh-csv data/results/e183/rayleigh\_full.csv}
+\textbf{Run:} \texttt{harmonic-halo signal-analysis --stacked-csv data/results/e183/lie\_jordan\_full.csv --min-per-bin 10 --sigma-x 1.5 --n-windows 32 --stft-csv data/results/e183/stft\_full.csv --deriv-csv data/results/e183/deriv\_full.csv --rayleigh-csv data/results/e183/rayleigh\_full.csv}
 
 \textbf{Claims:} C-1372, C-1373, C-1411, C-1412, C-1413, C-1414, C-1415, C-1416, C-1417, C-1418
 
@@ -1887,41 +1887,41 @@ Total experiments: 200.\\[0.5em]
 
 \subsection{E-194: Galaxy-Ensemble Rayleigh Phase Coherence}\label{sec:e194}
 
-\textbf{Binary:} \texttt{harmonic-halo-galaxy-phase} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo galaxy-phase} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Run the galaxy-ensemble Rayleigh phase-coherence test on all 6992 MaNGA galaxies at the seven CD-ZD wavenumbers. The goal is to confirm that ensemble phases stay incoherent (target R < 0.024 and p > 0.5 at every mode) and to remove the N=19 jackknife limitation from E-192.
 
-\textbf{Run:} \texttt{harmonic-halo-galaxy-phase --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --output data/external/manga/galaxy\_phase\_coherence.csv}
+\textbf{Run:} \texttt{harmonic-halo galaxy-phase --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --output data/external/manga/galaxy\_phase\_coherence.csv}
 
 \textbf{Claims:} none
 
 \subsection{E-195: Multi-Panel Null Result Visualization}\label{sec:e195}
 
-\textbf{Binary:} \texttt{harmonic-halo-visualize} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo visualize} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Generate the publication-ready PGFPlots panels for the E-183/E-192 null-result lane: the stacked spatial residual profile with systematics, the derivative DFT, and the STFT spectrogram. Emit three .tex fragments that can be dropped directly into the MaNGA manuscript build.
 
-\textbf{Run:} \texttt{harmonic-halo-visualize --stack data/results/e183/manga\_stack\_D16.csv --stft data/results/e183/stft\_full.csv --deriv data/results/e183/deriv\_full.csv --out-dir docs/latex/figs}
+\textbf{Run:} \texttt{harmonic-halo visualize --stack data/results/e183/manga\_stack\_D16.csv --stft data/results/e183/stft\_full.csv --deriv data/results/e183/deriv\_full.csv --out-dir docs/latex/figs}
 
 \textbf{Claims:} none
 
 \subsection{E-196: MaNGA Stacking with PSF Beam-Smearing Correction}\label{sec:e196}
 
-\textbf{Binary:} \texttt{harmonic-halo-stacking-manga} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo stacking-manga} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Re-run the MaNGA stacking lane from E-183 with PSF-flagged inner bins excluded (r < PSF\_FWHM \textasciitilde{}= 2.5 arcsec). The expected outcome is a smaller inner-bin spike near x\textasciitilde{}0.95, a lower RMS residual, and a clean side-by-side SNR comparison with and without the beam-smearing mask.
 
-\textbf{Run:} \texttt{harmonic-halo-stacking-manga --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --exclude-inner-psf --output data/external/manga/manga\_stack\_psf\_corrected.csv}
+\textbf{Run:} \texttt{harmonic-halo stacking-manga --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --exclude-inner-psf --output data/external/manga/manga\_stack\_psf\_corrected.csv}
 
 \textbf{Claims:} none
 
 \subsection{E-197: Signal Injection-Recovery Validation}\label{sec:e197}
 
-\textbf{Binary:} \texttt{harmonic-halo-injection} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{harmonic-halo injection} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
 
 \textbf{Method:} Inject synthetic ZD harmonic signals with alpha\_zd in \{0, 0.001, 0.002, 0.004, 0.008, 0.016\} into the MaNGA rotation-curve lane, then measure SNR and recovery ratio. The planned acceptance target is SNR > 3 with recovery\_ratio in [0.7, 1.3] for alpha\_zd >= 0.004.
 
-\textbf{Run:} \texttt{harmonic-halo-injection --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --alphas 0,0.001,0.002,0.004,0.008,0.016 --output data/external/manga/injection\_recovery.csv}
+\textbf{Run:} \texttt{harmonic-halo injection --rotcurves data/external/manga/manga\_rotcurves\_all.csv --dapall data/external/manga/dapall\_selection.csv --alphas 0,0.001,0.002,0.004,0.008,0.016 --output data/external/manga/injection\_recovery.csv}
 
 \textbf{Claims:} none
 
@@ -1993,7 +1993,7 @@ Total experiments: 200.\\[0.5em]
 
 \textbf{Run:} \texttt{cargo run -p gororoba\_cli\_data --bin particle-numerology-audit -- --output data/output/claims\_falsification/particle\_numerology\_audit.toml}
 
-\textbf{Claims:} C-069, C-077, C-081, C-084, C-587, C-1355
+\textbf{Claims:} C-069, C-077, C-081, C-084, C-1355, C-587
 
 \subsection{E-207: Deterministic audit for Cayley-Dickson spectrum, shape-match, and SO(7) orbit refutations}\label{sec:e207}
 
@@ -2004,4 +2004,880 @@ Total experiments: 200.\\[0.5em]
 \textbf{Run:} \texttt{cargo run -p gororoba\_cli\_data --bin cd-pattern-baseline-audit -- --output data/output/claims\_falsification/cd\_pattern\_baseline\_audit.toml}
 
 \textbf{Claims:} C-068, C-070, C-092
+
+\subsection{E-208: Associator Flux Measurement Around Zero Divisors in 16D, 32D, and 64D}\label{sec:e208}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-209: CKM selector pair scan: 420 combos, Rayon-parallel}\label{sec:e209}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-210: PMNS neutrino mixing selector pair scan}\label{sec:e210}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-211: 3-blade zero-divisor friction scan (455 triples)}\label{sec:e211}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-212: Electroweak mixing angle from associator flux ratio}\label{sec:e212}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-213: G2 stabilizer extraction via thin-SVD with u(3) embedding verification}\label{sec:e213}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-214: Constructive SU(3) realization and standard Gell-Mann alignment from octonionic stabilizer}\label{sec:e214}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-215: Physics bridge: SU(5) SU(3)-sector cross-validation and real-part projection}\label{sec:e215}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-216: PMD CPD 7.12.0 codebase duplication baseline scan}\label{sec:e216}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-217: Materials data architecture decision: optical\_database.rs + crystal\_symmetry.rs migration path}\label{sec:e217}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-218: LBM divergence RCA: per-step positivity sentinel and entropy analysis at BGK/MRT threshold contrasts}\label{sec:e218}
+
+\textbf{Binary:} \texttt{lbm-rca-probe} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Per-step LBM instrumentation: (1) positivity sentinel tracks min(f\_i) and max(Ma) each step to detect first f\_i<0 violation; (2) entropy neighborhood computes H\_rel = sum\_i f\_i ln(f\_i/f\_i\textasciicircum{}eq) in a 3-cell radius around the violation cell to test spatial correlation (center vs boundary). Runs BGK at contrast=23 and MRT at contrast=29 to straddle the catastrophic divergence threshold observed in E-167.
+
+\textbf{Run:} \texttt{cargo run --release --bin lbm-rca-probe -- --n 16 --tau 0.7 --contrast 23.0 --mode bgk --steps 400 --csv-out data/output/e167\_rca\_bgk\_c23.csv}
+
+\textbf{Claims:} C-1549
+
+\subsection{E-219: inv\_tau precomputation: MUFU.RCP elimination in D3Q19 LBM SoA kernels (RTX 4070 Ti, Ada SM 8.9)}\label{sec:e219}
+
+\textbf{Binary:} \texttt{cuda-precision-bench} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
+
+\textbf{Method:} Host-side inv\_tau precomputation: tau array stores 1/tau instead of tau. Kernels read inv\_tau = \_\_ldg(\&tau[idx]) directly, eliminating MUFU.RCP + Newton-Raphson SFU stall (50.6 cycles per cell per step). Smagorinsky and ZD-viscosity kernels invert at write time. Validated by SASS RE on steinmarder reference (MUFU.RCP = 41.55 cycles, Newton-Raphson = \textasciitilde{}9 cycles). MLUPS measured before/after via cuda\_precision\_bench --workloads lbm --grids 64,128.
+
+\textbf{Run:} \texttt{cargo run --release --bin cuda-precision-bench -- --workloads lbm --grids 64,128}
+
+\textbf{Claims:} C-1550
+
+\subsection{E-220: TurboQuant WHT/E8 rotation benchmark and KIVI comparison (d=128, 3-bit)}\label{sec:e220}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin turboquant -- bench --dims 128 --bits 3 --n-vectors 5000 --rotation both --out-json reports/e220\_turboquant\_bench.json}
+
+\textbf{Claims:} none
+
+\subsection{E-221: TurboQuant adaptive bit allocation via CD associator (d=32, 3-bit)}\label{sec:e221}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{cargo test -p cd\_kernel --release -- test\_adaptive\_vs\_uniform --nocapture}
+
+\textbf{Claims:} none
+
+\subsection{E-222: TurboQuant QJL correction crossover analysis (2-4 bit)}\label{sec:e222}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin turboquant -- validate --dim 128 --bits 2,3,4 --seq-lens 512 --n-heads 4 --out-json reports/e222\_turboquant\_qjl.json}
+
+\textbf{Claims:} none
+
+\subsection{E-223: TurboQuant E8 lattice root system and rotation roundtrip validation}\label{sec:e223}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} 
+
+\textbf{Run:} \texttt{cargo test -p cd\_kernel --release -- test\_e8\_root\_count test\_e8\_root\_norms test\_e8\_rotation\_roundtrip test\_f4\_as\_pipeline\_rotation}
+
+\textbf{Claims:} none
+
+\subsection{E-224: LBM BGK divergence RCA: per-step positivity sentinel and entropy neighborhood (contrast 23, 16\textasciicircum{}3, tau=0.7)}\label{sec:e224}
+
+\textbf{Binary:} \texttt{lbm-rca-probe} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Phase 1: per-step min(f\_i) and max(Ma) sentinel; halt on first f\_i<0. Phase 2: re-run to violation step, compute relative entropy H\_rel in radius-3 neighborhood. Result: violation at step 5, r\_norm=0.800 (boundary region), Ma causally precedes f\_i<0.
+
+\textbf{Run:} \texttt{cargo run --release --bin lbm-rca-probe -- --n 16 --contrast 23}
+
+\textbf{Claims:} C-1617
+
+\subsection{E-225: LBM CD spatial associator probe: precursor signal sweep across contrasts 21-25 (C-1617)}\label{sec:e225}
+
+\textbf{Binary:} \texttt{lbm-rca-probe} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Phase 3 CD probe: collect f\_i from violation cell + 6 face neighbors at each step 0..violation\_step; pad 19->32, unit-normalize; compute batch\_sliding\_associator\_norms\_parallel per step (7 spatial vectors -> 5 norms); also collect temporal violation-cell sequence -> temporal associator norms. C-1617 verdict: temporal early-half vs late-half ratio.
+
+\textbf{Run:} \texttt{cargo run --release --bin lbm-rca-probe -- --n 16 --contrast 23 --cd-probe --cd-dim 32}
+
+\textbf{Claims:} C-1617
+
+\subsection{E-226: Cross-domain CD associator survey: LBM/heliosphere/GPU regime boundary (C-1617, C-1618)}\label{sec:e226}
+
+\textbf{Binary:} \texttt{cd-domain-survey} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} 32D Takens embeddings (8-step x 4-channel, unit-normalized); batch\_sliding\_associator\_norms\_parallel; p95 local-maxima peak detection; 12-step early/late (6+6) ratio per peak. GPU: hard-coded wg032/064/128/256 ns values, step-function analysis. Three-domain comparison table.
+
+\textbf{Run:} \texttt{cargo run --release --bin cd-domain-survey -- --embed-dim 32 --steps 8 --peak-percentile 95 --precursor-window 12}
+
+\textbf{Claims:} C-1617, C-1618
+
+\subsection{E-227: THEMIS supervised CD crossing survey: ground-truth early/late ratio at magnetopause (C-1619)}\label{sec:e227}
+
+\textbf{Binary:} \texttt{themis-cd-crossing-survey} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Group crossings by (year, doy); for each group load FGM CSV; binary search for crossing time; extract 120 pre-crossing rows; build 32D Takens embeddings (8-step x 4-ch, unit-norm); batch\_sliding\_associator\_norms\_parallel; last 12 norms = precursor window (6 early + 6 late); ratio = late\_mean / early\_mean.
+
+\textbf{Run:} \texttt{cargo run --release --bin themis-cd-crossing-survey -- --embed-dim 32 --steps 8 --precursor-window 12 --back-rows 120}
+
+\textbf{Claims:} C-1619
+
+\subsection{E-228: Cluster FA attribution: bow shock crossing detection P/R/F1 and per-type analysis (C-1620)}\label{sec:e228}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Load per-day Cluster C1 FGM CSV (HAPI spin-res); minute-level averaging; 32D Takens (8-step x 4-ch, unit-norm); batch\_sliding\_associator\_norms\_parallel; threshold-sweep for PR curve; per-transition type classification (rotation/b\_jump/cv\_bmag); false-negative analysis vs curated crossing list.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- fa-attribution --mission cluster --start-date 2002-01-01 --end-date 2002-01-07 --out-json data/output/heliosphere/ablations/fa\_attribution\_cluster\_2002w01.json --out-pr-curve data/output/heliosphere/ablations/fa\_attribution\_cluster\_pr\_curve.json}
+
+\textbf{Claims:} none
+
+\subsection{E-229: Rosetta 67P normalization ablation: direction vs raw/clipped/current in weak-field cavity (C-1621)}\label{sec:e229}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Four normalization variants (raw/direction/clipped/current) of 32D Takens embedding; batch\_sliding\_associator\_norms\_parallel; detection\_rate/FAR/selectivity/F1 for each variant; rank by F1\_boundary; winner: direction.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- rosetta-ablation-summary --input-dir data/output/heliosphere/ablations}
+
+\textbf{Claims:} none
+
+\subsection{E-230: PSP multi-encounter stability: switchback/quiet CD associator ratio vs perihelion depth (C-1622)}\label{sec:e230}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Read per-encounter JSON; extract ratio\_switchback\_to\_quiet; Spearman rho vs encounter number (perihelion depth proxy); monotonicity check; mean/std across 4 encounters.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- psp-encounter-summary --input-dir data/output/heliosphere/ablations}
+
+\textbf{Claims:} none
+
+\subsection{E-231: THEMIS FA false-negative classification: low-rotation crossings missed by CD associator (C-1623)}\label{sec:e231}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Extract false-negative candidates from FA attribution output; classify by rotation\_deg threshold (low-rotation < 15 deg, partial-grazing criteria); compare mean rotation of FN vs detected events.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- fa-attribution --mission themis --out-json data/output/heliosphere/ablations/fa\_attribution\_themis.json}
+
+\textbf{Claims:} none
+
+\subsection{E-232: MMS rotation-threshold label hardening: gradient-only vs rotation>=30 deg comparison (C-1624)}\label{sec:e232}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Two runs of heliosphere mms-multiday: (1) baseline gradient-only (5 nT threshold), (2) rotation-hardened (5 nT + rotation>=30 deg). Compare n\_crossings\_detected, detection\_rate, false\_alarm\_rate, mean\_offset\_minutes.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- mms-multiday --start-date 2024-01-01 --n-days 7 --rotation-threshold-deg 30 --out-json data/output/heliosphere/ablations/mms\_multiday\_rot30.json}
+
+\textbf{Claims:} none
+
+\subsection{E-233: MAVEN bow shock FA attribution with regime-filter crossing list (C-1625)}\label{sec:e233}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Load MAVEN MAG minute-averaged FGM (SS frame); 32D Takens (8-step x 4-ch, unit-norm); batch\_sliding\_associator\_norms\_parallel; compare CD transitions against regime-filter-derived crossing list (heliosphere maven-crossing-gen SW<4.5nT -> sheath>8nT, 30-min gap); per-transition type classification; PR curve sweep.
+
+\textbf{Run:} \texttt{cargo run --release --bin heliosphere -- fa-attribution --mission maven --start-date 2015-03-01 --end-date 2015-03-13 --crossing-list data/external/crossing\_lists/maven\_bs\_2015\_regime.txt --out-json data/output/heliosphere/ablations/fa\_attribution\_maven\_2015.json --out-pr-curve data/output/heliosphere/ablations/fa\_attribution\_maven\_pr\_curve.json}
+
+\textbf{Claims:} none
+
+\subsection{E-234: PMD-equivalent static analysis gap audit: machete + cpd + cognitive-complexity + miri (C-1626)}\label{sec:e234}
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} (1) cargo machete: scan all crate Cargo.toml for unused dependencies. (2) pmd cpd --language rust --minimum-tokens 80: cross-crate duplicate code detection. (3) CARGO\_TARGET\_DIR=.cache/rca-target RUSTFLAGS='' cargo clippy --workspace -- -W clippy::cognitive\_complexity: function-level complexity. (4) CARGO\_TARGET\_DIR=.cache/miri-target MIRIFLAGS='-Zmiri-permissive-provenance' cargo miri test -p cd\_kernel: UB detection in highest-unsafe crate.
+
+\textbf{Run:} \texttt{cargo machete \&\& pmd cpd --language rust --minimum-tokens 80 -d crates/ --no-fail-on-error -f text \&\& RUSTFLAGS='' cargo clippy --workspace -- -W clippy::cognitive\_complexity \&\& cargo miri test -p cd\_kernel}
+
+\textbf{Claims:} none
+
+\subsection{E-235: Block-bootstrap ROC-AUC uncertainty for the staple-associator magnetopause benchmark}\label{sec:e235}
+
+\textbf{Binary:} \texttt{staples-roc-block-bootstrap} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Moving-block bootstrap (Kunsch 1989) over contiguous 29,000-sample blocks matching the THEMIS-A daily-file autocorrelation scale; 200 paired resamples recompute average-rank Mann-Whitney AUC for the normalized CD staple-associator and the field-rotation-angle baseline on identical resampled index sets; percentile 95\% CIs on each AUC, the paired bulk delta, per-subtype paired deltas (positives split at the median |dB/dt| among positives into compressive/rotational, each vs the full negative class), and the worst-case-AUC (min over subtypes) delta; a 14,500/58,000 block-length sweep checks bulk-delta sensitivity; ChaCha8 stream keyed on (seed 42, block\_len, resample) makes every interval bit-reproducible.
+
+\textbf{Run:} \texttt{CARGO\_TARGET\_DIR=.cache/exp-staples-target cargo run --release -p gororoba\_cli\_physics --bin staples-roc-block-bootstrap -- --scores data/output/benchmark\_scores.csv --out data/output/staples\_roc\_block\_bootstrap.json}
+
+\textbf{Claims:} none
+
+\subsection{E-236: File-level bootstrap CIs for the cross-mission staple-associator log-sigma survey}\label{sec:e236}
+
+\textbf{Binary:} \texttt{selfsim-logsigma-bootstrap} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Ordinary bootstrap over daily files (independent sampling units; within-file autocorrelation is absorbed into the per-file log\_std statistic): 10,000 resamples of the per-mission mean log-sigma, percentile 95\% CIs, ChaCha8 stream keyed on (seed 42, mission index) for bit-reproducible intervals. Decides which cross-mission log-sigma orderings survive the modest per-mission file counts.
+
+\textbf{Run:} \texttt{CARGO\_TARGET\_DIR=.cache/exp-staples-target cargo run --release -p gororoba\_cli\_physics --bin selfsim-logsigma-bootstrap -- --records data/output/agg\_selfsim\_rust.json --out data/output/selfsim\_logsigma\_bootstrap.json}
+
+\textbf{Claims:} none
+
+\subsection{E-237: File-cluster bootstrap with simultaneous dominance margin for the staples benchmark}\label{sec:e237}
+
+\textbf{Binary:} \texttt{staples-roc-cluster-bootstrap} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} File-cluster bootstrap: 2,000 resamples draw whole daily files with replacement and keep every sample within each selected file (intact-cluster resampling gives better interval coverage than contiguous blocks that straddle file boundaries). Per-detector global sort once, then O(n) multiplicity-weighted rank walks compute bulk plus high/low-gradient-positive stratum AUCs per resample. Three estimands: pooled time-point AUC (descriptive), mean daily AUC over two-class files, and cluster-resampled paired deltas. The simultaneous margin M = min(delta\_bulk, delta\_high\_gradient, delta\_low\_gradient) recomputes inside every resample so strict componentwise dominance is one CI-backed proposition. Tail proportions report as < 1/(B+1) when zero nonpositive draws occur. ChaCha8 seed 42.
+
+\textbf{Run:} \texttt{CARGO\_TARGET\_DIR=.cache/exp-staples-target cargo run --release -p gororoba\_cli\_physics --bin staples-roc-cluster-bootstrap -- --scores data/output/benchmark\_scores.csv --out data/output/staples\_roc\_cluster\_bootstrap.json}
+
+\textbf{Claims:} none
+
+\subsection{E-238: Exact coefficient census of the sedenion basis associator tensor}\label{sec:e238}
+
+\textbf{Binary:} \texttt{sedenion-associator-coefficient-census} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Exact enumeration of all 16\textasciicircum{}3 = 4096 ordered basis triples: coefficient of [e\_i,e\_j,e\_k] on e\_(i XOR j XOR k) is s(i,j)s(i\textasciicircum{}j,k) - s(j,k)s(i,j\textasciicircum{}k), read off the multiplication table with both association orders asserted to land on the same component. Census: value histogram over \{-2,0,+2\}, per-output-component nonzero counts, sign balance. Regression tests pin the census; lower-dimension sanity checks confirm the quaternion tensor vanishes identically and the octonion tensor is sign-balanced.
+
+\textbf{Run:} \texttt{CARGO\_TARGET\_DIR=.cache/exp-staples-target cargo run --release -p gororoba\_cli\_physics --bin sedenion-associator-coefficient-census}
+
+\textbf{Claims:} none
+
+\subsection{E-239: Equal-receptive-field control battery on the deduplicated staples benchmark}\label{sec:e239}
+
+\textbf{Binary:} \texttt{staples-roc-cluster-bootstrap} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Nine paired file-cluster bootstraps (E-237 design unchanged: 2,000 intact-daily-file resamples, ChaCha8 seed 42, average-rank Mann-Whitney AUC, per-resample simultaneous margin M = min of the three paired deltas) comparing assoc against each of rot, dbdt, bmag, cumrot6, maxrot6, pvi6, gram6, scram, chperm via --col-a/--col-b column selection. The six-sample controls consume exactly the raw samples B\_t..B\_t+5 spanned by the three overlapping staples, isolating the receptive-field confound in one-step comparisons.
+
+\textbf{Run:} \texttt{for control in rot dbdt bmag cumrot6 maxrot6 pvi6 gram6 scram chperm; do CARGO\_TARGET\_DIR=.cache/exp-staples-target cargo run --release -p gororoba\_cli\_physics --bin staples-roc-cluster-bootstrap -- --scores data/output/benchmark\_scores.csv --col-a assoc --col-b "\$control" --out "data/output/staples\_cluster\_bootstrap\_assoc\_vs\_\$\{control\}.json"; done}
+
+\textbf{Claims:} C-1628, C-1629, C-1631, C-1632, C-1633
+
+\subsection{E-240: Random unital twist ladder against the sedenion associator on the staples benchmark}\label{sec:e240}
+
+\textbf{Binary:} \texttt{staples-twist-ladder} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Preregistered before execution. Hypothesis: the sedenion associator tensor discriminates crossings better than the associator of a random unital XOR-graded twist on the same 16-element basis. Control family: 999 uniformly random unital twists sigma with sigma(0,.) = sigma(.,0) = +1, each turned into its associator tensor by SparseCubicTensor::from\_twist (coefficient sigma(i,j) sigma(i\textasciicircum{}j,k) - sigma(j,k) sigma(i,j\textasciicircum{}k), the formula that reproduces from\_associator on the CD twist) and scored by the identical normalized contraction on the identical subsample; plus 999 exact-support sign scrambles of the CD tensor (seeds 42..1040, so seed 42 reproduces C-1632) as the lower rung. Statistic: pooled average-rank Mann-Whitney AUC. Falsifier: canonical AUC at or below the 97.5th percentile of the random-twist ensemble, tail probability (1 + \#draws >= CD) / 1000 at or above 0.025; that outcome narrows C-1632 from sedenion-specific to XOR-graded-algebra-specific. Seed policy: twist d uses ChaCha8 seed 42 + (d+1) * 0x9E3779B97F4A7C15 wrapping; every draw records its term count, sign counts and twist sha256.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-twist-ladder -- --matched-files data/output/tha\_matched\_files.csv --catalog data/output/cat\_themis\_a.csv --out data/output/staples\_twist\_ladder.json --n-draws 999 --n-scrambles 999 --seed 42 --neg-fraction 0.05}
+
+\textbf{Claims:} C-1632, C-1729
+
+\subsection{E-241: Embedding-layout sweep of the canonical CD tensor over all 144 structured staple layouts}\label{sec:e241}
+
+\textbf{Binary:} \texttt{staples-layout-sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Preregistered before execution. Hypothesis: the canonical staple layout (time-ordered lags in slots 0..3, components Bx By Bz in channel slots 0..2, magnitude fixed in slot 3) is one arbitrary member of the 4! x 3! = 144 structured layouts and its AUC is typical of them. Every layout is scored by the canonical CD tensor on the identical subsample. Declared in advance: the canonical layout is the identity permutation pair; the equivalence margin is 0.005 AUC; under exchangeability the canonical rank r among 144 has selection probability r/144. Falsifier of the hypothesis: the canonical layout ranks in the top 5 percent with no other layout within the margin above it, which makes the lag-to-basis assignment a fitted parameter and raises the detector's declared parameter count by one; the converse finding, layouts exceeding the canonical by more than the margin, makes the reported AUC a lower bound reached without tuning the assignment.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-layout-sweep -- --matched-files data/output/tha\_matched\_files.csv --catalog data/output/cat\_themis\_a.csv --out data/output/staples\_layout\_sweep.json --seed 42 --neg-fraction 0.05 --equivalence-margin 0.005}
+
+\textbf{Claims:} C-1633, C-1730
+
+\subsection{E-242: Incremental information of the staple associator over the six-sample geometric baselines under file-grouped cross-validation}\label{sec:e242}
+
+\textbf{Binary:} \texttt{staples-incremental-information} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Preregistered before execution. Features enter as ln(x + 1e-12). Model B: logistic regression on the six baselines; model B+A adds assoc. Fit by Newton-Raphson with a fixed ridge 1e-6 on standardized coefficients, at most 25 iterations, deviance tolerance 1e-8, no tuning. Outer validation: 5 folds grouped by file\_id, fold assignment by one ChaCha8(seed 42) shuffle of the sorted file ids dealt round-robin; standardization fitted on training folds only; both models fitted on identical rows and predicted on identical held-out rows. Metrics on out-of-fold predictions: average-rank ROC-AUC, average-precision PR-AUC, log loss, Brier score, ten equal-count calibration bins with expected calibration error. Paired bootstrap: 1000 resamples of the 813 files with replacement (ChaCha8 keyed on seed and resample), samples reweighted by file draw count, weighted AUC, PR-AUC and log loss from one pass over a global sort per model, paired deltas B+A minus B with 95 percent percentile intervals. Corrected decision rule: a positive delta ROC-AUC interval excluding zero supports incremental discrimination for the declared fitted model and calibration context; an interval containing zero is inconclusive about incremental discrimination and redundancy. Five-increment numerator support matches six samples, while daily-file RMS extends the PVI calibration context beyond that window. Historical preregistration asserted redundancy at matched receptive field for a zero-containing interval; that assertion is retained in Git history and superseded by this correction. I-212 remains open on a zero-containing interval.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-incremental-information -- --scores data/output/benchmark\_scores.csv --out data/output/staples\_incremental\_information.json --seed 42 --n-boot 1000}
+
+\textbf{Claims:} C-1631, C-1731
+
+\subsection{E-266: MMS magnetopause CD associator evaluation against SITL-curated selections}\label{sec:e266}
+
+Historical identifier: \texttt{EIA-001} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere mms-sitl-labeled} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} 32D Cayley-Dickson associator on Takens-embedded minute-level MMS1 FGM data scored as precision, recall and F1 against SITL-curated magnetopause selections. The cached SITL file in data/external is a 166-byte SDC error page (SRC-MMS-SITL-GLS-SELECTIONS is blocked), so the ground truth this row names was never retrieved. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- mms-sitl-labeled}
+
+\textbf{Claims:} none
+
+\subsection{E-267: THEMIS-A CD associator P/R/F1 against the Staples et al. (2020) catalog over the sudden-commencement window}\label{sec:e267}
+
+Historical identifier: \texttt{EIA-002} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere themis-staples-labeled} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} 32D CD associator on Takens-embedded THEMIS-A FGM data, detections matched to catalog crossings within a fixed tolerance, reported as precision, recall and F1 with a |B|-gradient plus rotation baseline; the JGR draft reports F1 = 0.601. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- themis-staples-labeled}
+
+\textbf{Claims:} none
+
+\subsection{E-268: Multi-day MMS1 crossing analysis: topology-positive rate under the 32D CD associator}\label{sec:e268}
+
+Historical identifier: \texttt{EIA-003} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere mms-multiday} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} |B|-gradient plus rotation crossing detection cross-compared with the 32D CD associator on Takens-embedded minute data; the JGR draft reports 75 of 86 crossings topology-positive (87.2 percent). Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- mms-multiday}
+
+\textbf{Claims:} none
+
+\subsection{E-269: PSP Alfvenic noise control: CD associator fire rates in quiet Alfvenic versus compressive intervals}\label{sec:e269}
+
+Historical identifier: \texttt{EIA-004} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere psp-alfven-control} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Intervals classified as Alfvenic (rotation with constant |B|), compressive, or quiet in a +-5 minute window; CD associator fire rate per class; the JGR draft reports 0.311 fires per hour in quiet solar wind. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- psp-alfven-control}
+
+\textbf{Claims:} none
+
+\subsection{E-270: Takens tau sensitivity sweep over \{1,2,5,10\} minutes on the THEMIS-A Staples window}\label{sec:e270}
+
+Historical identifier: \texttt{EIA-005} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere takens-tau-sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} The E-267 evaluation pipeline repeated at embedding lag tau in \{1,2,5,10\} minutes with the tau-independent |B|-gradient plus rotation baseline as reference; reports P/R/F1 per tau. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- takens-tau-sweep}
+
+\textbf{Claims:} none
+
+\subsection{E-271: PSP E3 micro-switchback enrichment of quiet-interval CD associator fires}\label{sec:e271}
+
+Historical identifier: \texttt{EIA-006} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere psp-switchback-correlation} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Enrichment of quiet-interval CD fires within +-k minutes of consecutive-minute B-vector rotations below the Alfvenic classifier threshold; the JGR draft reports 1.72x enrichment. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- psp-switchback-correlation}
+
+\textbf{Claims:} none
+
+\subsection{E-272: Block-bootstrap 95 percent F1 confidence interval on the THEMIS-A sudden-commencement window}\label{sec:e272}
+
+Historical identifier: \texttt{EIA-007} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere bootstrap-f1} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Block bootstrap with 1800 s blocks, 10000 resamples, seed 42, through boundary\_metrics::bootstrap\_f1\_ci\_seeded; the JGR draft reports CI [0.456, 0.667]. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- bootstrap-f1}
+
+\textbf{Claims:} none
+
+\subsection{E-273: PSP compressive-versus-Alfvenic CD fire count-ratio permutation test}\label{sec:e273}
+
+Historical identifier: \texttt{EIA-008} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere psp-alfven-control} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Permutation of interval class labels against the observed compressive-to-Alfvenic fire count ratio; the JGR draft reports a 2.83x ratio at p < 1e-4. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- psp-alfven-control}
+
+\textbf{Claims:} none
+
+\subsection{E-274: THEMIS-A sudden-commencement window F1 against shuffled event times}\label{sec:e274}
+
+Historical identifier: \texttt{EIA-009} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere themis-staples-labeled} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} F1 of the observed detections against catalog event times shuffled within the window; the JGR draft reports F1 = 0.601 at p < 1e-4. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- themis-staples-labeled}
+
+\textbf{Claims:} none
+
+\subsection{E-275: THEMIS-A general-interval F1, shuffled-event null and bootstrap interval outside the sudden-commencement window}\label{sec:e275}
+
+Historical identifier: \texttt{EIA-010} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere themis-general-benchmark} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} The E-267 pipeline on an unselected interval to remove sudden-commencement survivor bias, with a shuffled-event null and bootstrap interval; the JGR draft reports F1 = 0.415 and CI [0.320, 0.457]. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- themis-general-benchmark}
+
+\textbf{Claims:} none
+
+\subsection{E-276: THEMIS held-out threshold F1 evaluation cited in the JGR draft}\label{sec:e276}
+
+Historical identifier: \texttt{EIA-011} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Producer unidentified at registration; the row exists so the citation resolves and the analysis is bound to a subcommand when it is re-run. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} none
+
+\subsection{E-277: Voyager 1 heliopause crossing CD associator enrichment from MAG48 data}\label{sec:e277}
+
+Historical identifier: \texttt{EIA-012} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{heliosphere voyager-heliopause} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} 4-channel Takens embedding at 48 s lag with relative normalization (local-window median |B|, clamped at 1 percent), CD associator fire enrichment across the crossing; the JGR draft reports 1.44x. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_physics --bin heliosphere -- voyager-heliopause}
+
+\textbf{Claims:} none
+
+\subsection{E-278: LoTSS DR2 MaNGA-overlap ultrametric fraction test with column-shuffled null}\label{sec:e278}
+
+Historical identifier: \texttt{EIA-017} in \texttt{registry/experiment\_id\_aliases.toml}.
+
+\textbf{Binary:} \texttt{lotss-analysis} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Ultrametric fraction over sampled triples of the joined feature coordinates against a shuffled null; the report carries the experiment id in its experiment\_id field. Retained output: none in the tree; the number the JGR draft reports for this analysis is unreproduced until the run is repeated and its output registered. Identity: legacy heliosphere-paper-2026-08 identifier recorded in registry/experiment\_id\_aliases.toml.
+
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --bin lotss-analysis}
+
+\textbf{Claims:} none
+
+\subsection{E-279: 35-line alternative-twist ensemble and algebra-isomorphic relabeling orbit against the sedenion associator}\label{sec:e279}
+
+\textbf{Binary:} \texttt{staples-twist-orbit} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Five declared maps: catalog-time labels on six-sample windows; four-lag B/magnitude packing into 16D; normalized cubic contraction of overlapping staples; seeded per-file negative subsampling; pooled average-rank AUC and ensemble quantiles. Fifty normalized cocycles give zero associators; 250 basis-alternative twists change support and cardinality; 250 GL/sign relabelings preserve 1848-term cardinality and 924/924 balance while moving support indices. Seed additions and multiplications wrap modulo 2\textasciicircum{}64. Retained-score replay reconstructs tensor identities and regenerates summaries without repeating FGM scoring.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-twist-orbit -- --matched-files data/output/tha\_matched\_files.csv --catalog data/output/cat\_themis\_a.csv --out data/output/staples\_twist\_orbit.json --n-cocycles 50 --n-invariant-twists 250 --n-isomorphic-orbits 250 --seed 42 --neg-fraction 0.05}
+
+\textbf{Claims:} C-1732, C-1742
+
+\subsection{E-280: THEMIS-A six-sample PVI calibration-context comparison}\label{sec:e280}
+
+\textbf{Binary:} \texttt{staples-calibration-refits} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Hold five numerator increments over six samples fixed. Compare daily-file RMS, one pooled training-file RMS, and 256-increment RMS from preceding input-row order; equal timestamps preclude strict temporal precedence. Refit baseline and augmented logistic models under five file-grouped five-fold splits. The protocol retains label time k+4 and feature availability k+5.
+
+\textbf{Run:} \texttt{RAYON\_NUM\_THREADS=6 cargo run --profile validation -p gororoba\_cli\_physics --bin staples-calibration-refits -- --input-root . --scores data/output/benchmark\_scores.csv --file-map data/output/benchmark\_scores.files.csv --catalog data/output/cat\_themis\_a.csv --protocol data/output/audit/staples-calibration-grouped-refits/protocol.toml --out-dir data/output/audit/staples-calibration-grouped-refits/results-replay --mode cv}
+
+\textbf{Claims:} C-1738, C-1739, C-1740, C-1741
+
+\subsection{E-281: THEMIS-A paired train-file and test-file bootstrap with logistic refitting}\label{sec:e281}
+
+\textbf{Binary:} \texttt{staples-calibration-refits} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Independently resample whole train files and test files with replacement in 100 paired draws. Refit RMS, standardization and both logistic models per draw and calibration arm. Report conditional linear-percentile intervals for separate global minimum incremental AUC and global minimum standalone associator-minus-PVI AUC across arms and gradient strata. Five repeated grouped splits measure sensitivity rather than independent replication.
+
+\textbf{Run:} \texttt{RAYON\_NUM\_THREADS=6 cargo run --profile validation -p gororoba\_cli\_physics --bin staples-calibration-refits -- --input-root . --scores data/output/benchmark\_scores.csv --file-map data/output/benchmark\_scores.files.csv --catalog data/output/cat\_themis\_a.csv --protocol data/output/audit/staples-calibration-grouped-refits/protocol.toml --out-dir data/output/audit/staples-calibration-grouped-refits/results-replay --mode all}
+
+\textbf{Claims:} C-1738, C-1739, C-1740, C-1741
+
+\subsection{E-282: THEMIS-A timestamp-causal epoch validation with exact-support controls}\label{sec:e282}
+
+\textbf{Binary:} \texttt{staples-causal-validation} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Strict timestamp-causal six-vector features and preceding-window calibration at widths 64, 256 and 1024. Freeze training-only preprocessing and logistic coefficients. Compare canonical associator against 19 exact-support sign scrambles and six geometric predictors. Use paired whole-daily-file bootstrap intervals and preregistered global minimum ROC-AUC increment threshold 0.005.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-causal-validation -- --input-root . --protocol data/output/audit/staples-causal-validation/protocol.toml --out-dir data/output/audit/staples-causal-validation/results-replay --mode all}
+
+\textbf{Claims:} C-1740, C-1741, C-1743
+
+\subsection{E-283: THEMIS-D external validation admission and native-source ordering audit}\label{sec:e283}
+
+\textbf{Binary:} \texttt{staples-causal-validation} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Apply sealed input admission before using frozen THEMIS-A models. Require complete planned-date accounting and monotonic source ordering; retain every failed date.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-causal-validation -- --input-root . --protocol data/output/audit/staples-causal-validation/protocol.toml --out-dir data/output/audit/staples-causal-validation/external-results-replay --mode external --external-manifest data/output/audit/staples-causal-validation/external-intake-manifest.json --file-map data/output/audit/staples-causal-validation/external-file-map.csv --models-dir data/output/audit/staples-causal-validation/results}
+
+\textbf{Claims:} C-1740, C-1741, C-1743
+
+\subsection{E-284: Continuous crossing catalog curation utility and timing accuracy}\label{sec:e284}
+
+\textbf{Binary:} \texttt{crossing-utility-frontier} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Measure review time per validated crossing and exposure hour, crossing-time errors with reference uncertainty, missed events and duplicate burden. Compare strict-catalog and blinded adjudicated labels separately. Apply event utility and cost-ratio frontiers after measurements are admitted.
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} C-1743
+
+\subsection{E-285: Continuous spacecraft shadow alerts utility and arrival latency}\label{sec:e285}
+
+\textbf{Binary:} \texttt{crossing-utility-frontier} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+
+\textbf{Method:} Measure false alert episodes per exposure hour, event recall, first-alert latency, compute latency, outages and interruption costs on continuous streams including quiet intervals. Apply frozen development-only thresholds and exact-support controls.
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} C-1743
+
+\subsection{E-286: Crossing detector dual-unit cost-ratio sensitivity frontier}\label{sec:e286}
+
+\textbf{Binary:} \texttt{crossing-utility-frontier} \quad \textbf{Status:} planned \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Compute a-r*b-k in distinct per-decision or per-exposure-hour units. Render signed breakeven contours and pointwise uncertainty with missing or inadequate uncertainty assigned Manual Review. Keep cost-ratio results conditional until owner valuations exist.
+
+\textbf{Run:} \texttt{}
+
+\textbf{Claims:} C-1743
+
+\subsection{E-287: NuFit release-specific reference membership audit}\label{sec:e287}
+
+\textbf{Binary:} \texttt{cargo-test:algebra\_experimental:nufit\_reference\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Rust integration tests verify source PDF hashes, reference-column identities and fixed-angle membership. Extended fixtures verify all six NuFit6.0 IC24 and IC19 contours, periodic CP-A165 and CP-B93 memberships, preserved historical composite literals, and dm21/dm31 marginal-bound ratio boxes. NuFit6.1 coverage remains theta23 only; historical source attribution and joint ratio confidence remain unresolved.
+
+\textbf{Run:} \texttt{cargo test -p algebra\_experimental --test nufit\_reference\_identity --profile validation}
+
+\textbf{Claims:} C-1719, C-1720, C-1722
+
+\subsection{E-288: Moreno source and Rocq theorem hypothesis comparison}\label{sec:e288}
+
+\textbf{Binary:} \texttt{external:rocq:9.1.1} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Replay the two Moreno theorem bodies with the exact commands in formal\_replay\_commands of the source map, then query their assumptions using the freshly compiled objects. Match Rocq 9.1.1 and OCaml 5.5.0 to retained primary dependency objects; retain the rejected OCaml 5.4.0 attempt. Compare theorem conclusions and hypotheses against literal TeX with conjugate overbars. The separate C1262 arithmetic body belongs to the graph/source audit and establishes no Moreno theorem.
+
+\textbf{Run:} \texttt{/usr/bin/rocq compile -Q \textasciitilde{}/Github/open\_gororoba/proofs/theories OpenGororoba -Q .cache/moreno-proof-check '' -o .cache/moreno-proof-check/moreno\_proof\_assumption\_query.vo data/output/audit/claim-family-evidence-adjudication/moreno\_proof\_assumption\_query.v}
+
+\textbf{Claims:} C-1721
+
+\subsection{E-289: Ruan-Fan retained producer replay and source receipt reconciliation}\label{sec:e289}
+
+\textbf{Binary:} \texttt{p2b-ruan-fan-reproduction} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Replay the unchanged pole/fit producer, retain every numerical field and compare parsed output with historical evidence after excluding only the code\_commit\_sha metadata field. Preserve the original0.01 error gates, fitting freedom and malformed producer TeX-hash metadata. Verify new source receipts separately with Rust SHA256 tests and inspect primary TeX method and rounded landmarks.
+
+\textbf{Run:} \texttt{cargo run -p optics\_core --bin p2b-ruan-fan-reproduction --profile validation -- data/output/audit/claim-family-evidence-adjudication/optics-replay/reproduction.toml 81a4ca6e8e3a2f9b4d00b5e14b0ddd739088a7d9 data/output/audit/2026-08-04/p2b-independent-pole-output.txt}
+
+\textbf{Claims:} C-1705, C-1706, C-1707, C-1709
+
+\subsection{E-290: Independent Ward component contractions and zero-virtuality intercepts}\label{sec:e290}
+
+\textbf{Binary:} \texttt{cargo-test:gr\_core:ward\_independent\_residuals} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Independent reverse-order contraction, lower-point RHS assembly, omission controls and zero-intercept evaluation. Separate electromagnetic, gravitational, tadpole and on-shell predicates.
+
+\textbf{Run:} \texttt{cargo test -p gr\_core --test ward\_independent\_residuals --profile validation -- --nocapture}
+
+\textbf{Claims:} C-1635, C-1637, C-1666
+
+\subsection{E-291: Evolving CPU CUDA population parity and graph dependency reuse}\label{sec:e291}
+
+\textbf{Binary:} \texttt{cargo-test:lbm\_3d\_cuda:test\_gpu\_cpu\_equivalence} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} yes
+
+\textbf{Method:} Compare cell-major distributions and independently summed density at the same evolution stage; compare direct/captured paths while preserving cudarc dependency tracking.
+
+\textbf{Run:} \texttt{cargo test -p lbm\_3d\_cuda --test test\_gpu\_cpu\_equivalence --profile validation -- --include-ignored --nocapture}
+
+\textbf{Claims:} C-1696, C-1700
+
+\subsection{E-294: Magnonic pristine-defect participation and periodic-wall spatial diagnostics}\label{sec:e294}
+
+\textbf{Binary:} \texttt{cargo-test:quantum\_core:magnonic\_localization} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Independently assemble open patches; compare producer gap-selected eigenvalues; retain all normalized participation and center/edge probabilities plus degenerate-group projector weights. Count periodic sign transitions and retain both-wall spatial weights. Preserve historical E-142.
+
+\textbf{Run:} \texttt{cargo test -p quantum\_core --test magnonic\_localization --profile validation -- --nocapture --test-threads=1}
+
+\textbf{Claims:} C-1690, C-1693
+
+\subsection{E-295: Exact finite cross-assessor motif adjacency rank and spectral witnesses}\label{sec:e295}
+
+\textbf{Binary:} \texttt{cargo-test:algebra\_analysis:motif\_exact\_rank} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Compare rational rank upper bounds from repeated columns with modular-rank lower bounds for every component; verify cocktail-party adjacency and exact integer Laplacian eigenvectors; distinguish population and sample spacing variance.
+
+\textbf{Run:} \texttt{MOTIF\_EXACT\_OUTPUT=\$PWD/data/output/audit/claim-family-evidence-adjudication/motif-exact-rank.toml cargo test -p algebra\_analysis --profile validation --test motif\_exact\_rank -- --nocapture}
+
+\textbf{Claims:} C-1715, C-1716, C-1717, C-1718
+
+\subsection{E-296: QGP fit-scoring objective identity and independent bounded minimization}\label{sec:e296}
+
+\textbf{Binary:} \texttt{cargo-test:qgp\_scaling:epsilon\_objective\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Independent20001-point grid plus golden refinement corroborates the fitted objective. Explicit historical plus-shift oracle preserves the differing scored minimum; corrected production curve and scorer must equal the fitted objective at equal weights. Source population and covariance admission remain separate.
+
+\textbf{Run:} \texttt{cargo test -p qgp\_scaling --test epsilon\_objective\_identity --profile validation -- --nocapture}
+
+\textbf{Claims:} C-1710, C-1711
+
+\subsection{E-297: Open-x population transport and independently checked face mass inventory}\label{sec:e297}
+
+\textbf{Binary:} \texttt{cargo-test:lbm\_3d:open\_x\_flux} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Verify analytical packet destinations and fixed-direction face sums independently of the flux ledger; measure streaming, reconstruction and collision mass residuals; retain a zero-budget failure.
+
+\textbf{Run:} \texttt{cargo test -p lbm\_3d --test open\_x\_flux --profile validation -- --nocapture}
+
+\textbf{Claims:} C-1684
+
+\subsection{E-298: Paired direct-step MRT null controls with retained population admission failures}\label{sec:e298}
+
+\textbf{Binary:} \texttt{external:euclid-null-pilot-retained:8e3c3bbe66002936} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} yes
+
+\textbf{Method:} Inspect post-step D3Q19 populations every step; preserve every trial and first failed predicate; compare admitted same-stage host box counts. Independently audit array hashes and demonstrate adaptive-threshold amplitude invariance.
+
+\textbf{Run:} \texttt{From the audit directory, use the retained binary: ./null-pilot-producer-before-mrt-correction.bin --catalog euclid-physical-measurements.parquet --grid 16 --steps 24 --tau 0.8 --dx-kpc 1 --alpha-zd 0.1 --density-floor 0.045 --softening-eps 0.5 --smagorinsky-cs 0 --mrt --null-hypothesis --null-n-trials 10 --seed 42 --max-relative-mass-error 0.00001 --max-mach 0.3 --null-evidence-dir <fresh-backend-directory>; add --cpu for CPU. Each parent directory must exist and each evidence directory must be fresh. Expected historical exit is 1.}
+
+\textbf{Claims:} C-1696, C-1700, C-1702
+
+\subsection{E-299: Magnonic source-table projected spectra and admitted subspace invariants}\label{sec:e299}
+
+\textbf{Binary:} \texttt{cargo-test:quantum\_core:magnonic\_source\_projection} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Construct bonds independently from geometric distances/directional orbital projections; compare complex matrices and rectangular folding; compare rendered spectral support with fixed 0.03 GHz error gate and repository-reference negative control; admit separated subspaces before determinant-link topology; compare embedded-orbital local flux across mass/valley signs and grids. Retain the failed inset-contaminated extraction and its coordinate-bound intake amendment.
+
+\textbf{Run:} \texttt{MAGNONIC\_SOURCE\_WRITE\_RESULTS=1 cargo test -p quantum\_core --test magnonic\_source\_projection --test magnonic\_source\_parameters --profile validation -- --nocapture}
+
+\textbf{Claims:} C-1688, C-1692, C-1694
+
+\subsection{E-300: MRT force-density impulse correction and evolving FP32 population conformance}\label{sec:e300}
+
+\textbf{Binary:} \texttt{cargo-test:lbm\_3d\_cuda:mrt\_population\_conformance} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} yes
+
+\textbf{Method:} Compare post-step populations and independently reduced density/raw momentum across CPU, standard FP32 CUDA push SoA direct, and explicit captured graph pairs. Independently require the prescribed total force-density impulse. Retain the shared pre-correction failure and both producer identities.
+
+\textbf{Run:} \texttt{cargo test -p lbm\_3d\_cuda --test mrt\_population\_conformance --profile validation; on explicitly admitted CUDA hardware run the built test harness with --ignored --nocapture and MRT\_CONFORMANCE\_OUTPUT naming a fresh receipt.}
+
+\textbf{Claims:} C-1282
+
+\subsection{E-301: Photon-graviton counterterm proper-time measure and Ward contraction scope}\label{sec:e301}
+
+\textbf{Binary:} \texttt{cargo-test:gr\_core:ward\_source\_scope} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Isolate renormalized-minus-unrenormalized tensors and compare with independently assembled A.13 tree coefficients times integral exp(-m\textasciicircum{}2*T)/T. Retain the erroneous extra-T-squared failure. Evaluate transverse projected, full-vector and regular-node UV predicates separately with omission controls.
+
+\textbf{Run:} \texttt{cargo test -p gr\_core --profile validation --offline --test ward\_source\_scope --test ward\_independent\_residuals -- --nocapture}
+
+\textbf{Claims:} C-1635, C-1637, C-1666
+
+\subsection{E-302: Ruan-Fan printed-frequency envelope at fixed source geometry}\label{sec:e302}
+
+\textbf{Binary:} \texttt{cargo-test:optics\_core:ruan\_fan\_landmark\_precision} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Evaluate uniform grids of 200 and 2000 intervals with unchanged source-anchor gates. Separate signed-order recurrence roundoff from the historical weighted expression. Report sampled joint matches without claiming continuous exclusion or author-declared uncertainty.
+
+\textbf{Run:} \texttt{cargo test -p optics\_core --test ruan\_fan\_landmark\_precision --profile validation --offline -- --nocapture}
+
+\textbf{Claims:} C-1707
+
+\subsection{E-303: Ruan-Fan Figure 5 source-vector and curve identity extraction}\label{sec:e303}
+
+\textbf{Binary:} \texttt{external:optics-figure5-vector-extractor:e9ae82daed8e9085} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Compile the retained standalone Rust extractor with rustc 1.97.0 and warnings as errors. Extract affine drawing coordinates and curve roles, retain neighboring markers, and evaluate drawn fitted geometry. Replay in a fresh directory and compare exact stdout and CSV bytes.
+
+\textbf{Run:} \texttt{/tmp/optics-figure5-vector-extractor data/output/audit/optics-landmark-identity}
+
+\textbf{Claims:} C-1707
+
+\subsection{E-304: Distributional photon-graviton source identity and finite Ward predicates}\label{sec:e304}
+
+\textbf{Binary:} \texttt{cargo-test:gr\_core:ward\_distributional\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Independently compare unreduced orbital/fermion source tensors and analytic contact distributions with production Eq.4.11; omit B.4/B.36 and endpoint contributions separately. Derive the scalar momentum/counterterm mapping, test the small-field branch and source UV coefficients, and retain each original integrated gate.
+
+\textbf{Run:} \texttt{cargo test -p gr\_core --test ward\_distributional\_identity --test ward\_source\_scope --test ward\_independent\_residuals --profile validation --offline -- --nocapture}
+
+\textbf{Claims:} C-1635, C-1637, C-1666
+
+\subsection{E-305: Source-fitted magnonic exact-coefficient global spectral gap certificate}\label{sec:e305}
+
+\textbf{Binary:} \texttt{cargo-test:quantum\_core:magnonic\_global\_gap\_certificate} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Construct directed enclosures with explicit pi and trigonometric remainders. Bound full-square eigensolver orthogonality and spectral residuals, then subtract the cellwise Hamiltonian variation. Verify prefix-free exact-area torus cover. Invoke the analytic zero-Chern argument only for exactly real hoppings and admitted separated bundles.
+
+\textbf{Run:} \texttt{MAGNONIC\_GAP\_OUTPUT=data/output/audit/magnonic-global-gap-certificate/exclusive-create-replay cargo test -p quantum\_core --test magnonic\_global\_gap\_certificate --profile validation --offline retain\_table\_i\_then\_table\_ii\_global\_certificate -- --ignored --nocapture}
+
+\textbf{Claims:} C-1688, C-1747, C-1751
+
+\subsection{E-306: Corrected MRT paired null replay with retained initial-field Mach failures}\label{sec:e306}
+
+\textbf{Binary:} \texttt{euclid-df-sweep} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} yes
+
+\textbf{Method:} Retain every condition, inspect post-step populations under unchanged gates, compare paired input hashes and independent receipt admission, and isolate zero-force first-step equilibrium streaming.
+
+\textbf{Run:} \texttt{cargo build -p gororoba\_cli\_physics --bin euclid-df-sweep --features euclid-catalog,gpu --profile validation; run euclid-df-sweep --catalog data/output/audit/claim-family-evidence-adjudication/euclid-physical-measurements.parquet --grid 16 --steps 24 --tau 0.8 --dx-kpc 1 --alpha-zd 0.1 --density-floor 0.045 --softening-eps 0.5 --smagorinsky-cs 0 --mrt --null-hypothesis --null-n-trials 10 --seed 42 --max-relative-mass-error 0.00001 --max-mach 0.3 --null-evidence-dir <fresh-directory>; add --cpu for CPU. Both retained producer exits are 1.}
+
+\textbf{Claims:} C-1696, C-1700, C-1702
+
+\subsection{E-307: CUJET source-vector extraction and matched centrality component-box feasibility}\label{sec:e307}
+
+\textbf{Binary:} \texttt{external:qgp-cujet-vector-extractor:4ab62909f190d3c4} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Extract duplicated native polylines, verify axes and styles, compute whole-bin graphical envelopes, exclude the bin containing12.5 GeV and intersect shared normalization feasibility ranges. Preserve source calibration, covariance and acceptance limitations.
+
+\textbf{Run:} \texttt{rustc --edition 2024 -D warnings -O data/output/audit/qgp-cujet-source-curves/extract\_cujet\_vectors.rs -o .cache/qgp-source-curves/extract-cujet-vectors; .cache/qgp-source-curves/extract-cujet-vectors data/output/audit/qgp-cujet-source-curves <fresh-output-directory>}
+
+\textbf{Claims:} C-1711
+
+\subsection{E-308: ALICE participant table identity and historical reporting preservation}\label{sec:e308}
+
+\textbf{Binary:} \texttt{cargo-test:qgp\_scaling:alice\_participant\_reference} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Verify typed reference values and population metadata against retained transcription; separate event RMS and systematic mean uncertainty; preserve historical arrays and strict5 percent diagnostic while correcting CLI source labels.
+
+\textbf{Run:} \texttt{cargo test -p qgp\_scaling --test alice\_participant\_reference --profile validation; cargo test -p gororoba\_cli\_physics --bin arleo-falmagne-scaling --profile validation participant\_}
+
+\textbf{Claims:} C-1714
+
+\subsection{E-309: Directional path estimator identity and fixed-field numerical conformance}\label{sec:e309}
+
+\textbf{Binary:} \texttt{cargo-test:qgp\_scaling:directional\_path\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Compare joint path moments with exact rectangle and independently enumerated ray-cell intersections. Test weighting, units, symmetries and failed support admission; report raw moments and fixed-b grid sensitivity separately from physical fit conformance.
+
+\textbf{Run:} \texttt{cargo test -p qgp\_scaling --test directional\_path\_identity --profile validation -- --nocapture; cargo test -p qgp\_scaling --lib --profile validation directional\_path::tests}
+
+\textbf{Claims:} C-1710, C-1713
+
+\subsection{E-310: Outgoing BDMPS source convolution and independent numerical identity}\label{sec:e310}
+
+\textbf{Binary:} \texttt{cargo-test:qgp\_scaling:bdmps\_quenching\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Full asymptotic outgoing spectrum Laplace functional and exact Gamma-mixture convolution; independent compactified Simpson mean/transform and nested Simpson outer convolution, delta-loss omission control, paired numerical orders and coordinate identity.
+
+\textbf{Run:} \texttt{cargo test -p qgp\_scaling --profile validation --test bdmps\_quenching\_identity -- --nocapture}
+
+\textbf{Claims:} C-1710
+
+\subsection{E-311: ALICE pp spectrum population, measure and exact table admission}\label{sec:e311}
+
+\textbf{Binary:} \texttt{cargo-test:data\_core:hepdata\_pp\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Preserve lexical numerical fields and select explicit group/qualifier spans. Compare all rows to independent provider YAML decoding; reject identity, units, group, uncertainty and decimal-order ambiguity. Declare physical fit freedom and covariance prerequisites before calibration.
+
+\textbf{Run:} \texttt{cargo test -p data\_core --profile validation --test hepdata\_pp\_identity -- --nocapture; cargo test -p data\_core --lib --profile validation catalogs::hepdata\_table::tests}
+
+\textbf{Claims:} C-1710
+
+\subsection{E-312: Magnetic diffusivity units and evolving periodic transport admission}\label{sec:e312}
+
+\textbf{Binary:} \texttt{cargo-test:lbm\_3d:mhd\_diffusivity\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Check finite-grid Laplacian amplification and energy, explicit diffusion admission, SI conversion, rejected-state preservation and retained valid arithmetic; separate centered-induction instability from diffusion conformance.
+
+\textbf{Run:} \texttt{cargo test -p lbm\_3d --profile validation --test mhd\_diffusivity\_identity -- --nocapture}
+
+\textbf{Claims:} C-1685
+
+\subsection{E-313: Centered induction RK3 conformance and prescribed-velocity convergence}\label{sec:e313}
+
+\textbf{Binary:} \texttt{cargo-test:lbm\_3d:mhd\_rk3\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Explicit SSPRK3 selection with independent complex-gain, convergence, physical-stretching and rejected-stage controls; separate scalar uniform-velocity stability from general coupled MHD.
+
+\textbf{Run:} \texttt{cargo test -p lbm\_3d --profile validation --test mhd\_rk3\_identity -- --nocapture}
+
+\textbf{Claims:} C-1685
+
+\subsection{E-314: Pinned charged fragmentation interpolation identity}\label{sec:e314}
+
+\textbf{Binary:} \texttt{cargo-test:qgp\_scaling:dss\_fragmentation\_identity} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Independent Rust immutable-grid interpolation versus separately compiled source with source-real precision, charge and output measure fixed.
+
+\textbf{Run:} \texttt{cargo test -p qgp\_scaling --profile validation --test dss\_fragmentation\_identity -- --nocapture}
+
+\textbf{Claims:} C-1710
+
+\subsection{E-315: THEMIS-D retrospective chronology quarantine and frozen-model replication}\label{sec:e315}
+
+\textbf{Binary:} \texttt{staples-intake-amendment} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Quarantine every occurrence within closed timestamp-reversal intervals with inverse byte provenance. Preserve every planned date and apply the unchanged causal runner and frozen models with zero new fits. Retain the original 2000 paired daily-file bootstrap and 0.005 discrimination requirement. Whole-file timestamp selection makes the result retrospective and conditional on admitted support.
+
+\textbf{Run:} \texttt{cargo run --profile validation -p gororoba\_cli\_physics --bin staples-intake-amendment -- --parent-manifest data/output/audit/staples-causal-validation/external-intake-manifest.json --input-root .cache/staples-external-intake --protocol data/output/audit/external-crossing-intake-amendment/protocol.toml --out-dir .cache/external-crossing-derived-inputs}
+
+\textbf{Claims:} none
+
+\subsection{E-316: Source-defined proton collisional scales and explicit-length admission}\label{sec:e316}
+
+\textbf{Binary:} \texttt{solar} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Check source-rounded electron-volt oracle, temperature/density/length scaling, invalid inputs, record denominator and output metadata.
+
+\textbf{Run:} \texttt{cargo test -p data\_core --lib catalogs::wind\_swe::tests --profile validation \&\& cargo test -p gororoba\_cli\_physics --bin solar collision\_diagnostic --profile validation}
+
+\textbf{Claims:} none
+
+\subsection{E-317: Synthetic Parker SI driver initialization and radial-law conformance}\label{sec:e317}
+
+\textbf{Binary:} \texttt{solar} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Recover SI field and angle at the same physical radii across changed grids and timesteps; independently compare radial and azimuthal component ratios.
+
+\textbf{Run:} \texttt{cargo test -p gororoba\_cli\_physics --bin solar synthetic\_parker --profile validation \&\& cargo test -p lbm\_3d --lib --profile validation}
+
+\textbf{Claims:} none
 
