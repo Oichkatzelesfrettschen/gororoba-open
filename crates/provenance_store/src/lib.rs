@@ -4083,7 +4083,10 @@ claim_refs = ["C-001"]
             &fragment("E-001", "Retitled"),
         );
         assert!(format!("{:#}", bound.unwrap_err()).contains(refusal));
-        assert_eq!(binary_of(&store, "E-001")?, Some(Some("mini-bin".to_owned())));
+        assert_eq!(
+            binary_of(&store, "E-001")?,
+            Some(Some("mini-bin".to_owned()))
+        );
 
         // A new id refuses a blank binary and writes nothing. The id is built at run time so
         // source scans see no experiment reference.

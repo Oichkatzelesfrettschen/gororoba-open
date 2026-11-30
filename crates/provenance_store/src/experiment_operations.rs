@@ -232,7 +232,10 @@ impl ProvenanceStore {
                     // An unbound row keeps its stored binary_name, NULL included.
                     ("binary_name", experiment.binary.as_deref()),
                     ("claim_refs_json", Some(claim_refs_json.as_str())),
-                    ("compat_toml_text", Some(experiment.compat_toml_text.as_str())),
+                    (
+                        "compat_toml_text",
+                        Some(experiment.compat_toml_text.as_str()),
+                    ),
                 ] {
                     let Some(new_value) = new_value else {
                         continue;
