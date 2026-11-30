@@ -274,7 +274,10 @@ fn home_relative(s: &str) -> String {
             Some(0)
         } else {
             after.find('/').filter(|&j| {
-                j > 0 && after[..j].chars().all(|c| c.is_ascii_alphanumeric() || "._-".contains(c))
+                j > 0
+                    && after[..j]
+                        .chars()
+                        .all(|c| c.is_ascii_alphanumeric() || "._-".contains(c))
             })
         };
         match (boundary, user_end) {
