@@ -121,6 +121,10 @@ mod artifact_path_retirement;
 pub use artifact_path_retirement::{
     ArtifactPathRetirement, ArtifactPathRetirementSpec, RetiredArtifactStatus,
 };
+mod artifact_identity_correction;
+pub use artifact_identity_correction::{
+    ArtifactIdentityCorrectionSpec, ArtifactRekey, ArtifactRemoval,
+};
 mod artifact_record_source_drop;
 pub use artifact_record_source_drop::{ArtifactRecordSourceDrop, ArtifactRecordSourceDropSpec};
 mod artifact_path_subset_removal;

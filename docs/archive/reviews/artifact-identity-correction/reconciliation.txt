@@ -1,0 +1,29 @@
+Advisor findings, each checked against the source.
+
+1. Table 5 column order. Rendering the page at 300 dpi shows the Cs columns
+   run x = 0.2, 0.25, 0.3, matching the Rb and K rows; the eps_inf pair 6.3 and
+   5.8 is Cs0.2WO3, not Cs0.3WO3 as first written. Confirmed; fixed in 718b9925
+   (BIB-0208 note and the three lorentz_models.toml references).
+2. The 3.98 eV loss peak. from_codegen (metals_dl.rs:23) stores the material
+   eps_inf in DrudeLorentzParams.eps_inf, and DrudeLorentzParams::epsilon starts
+   from it; the Drude sub-table eps_inf is not read there. The recomputation used
+   eps_inf 4.0, so the figure stands. Refuted as a defect.
+3. "Hand-tuned" wording asserted a provenance no record shows. Confirmed; the
+   three strings now say no recorded source gives the parameters (718b9925).
+4. knowledge_sources.toml changed one record. docs/adr/rustsec-dispositions.md
+   hashes 9b7e2626... at HEAD and on main (changed by #316), so the record was
+   stale on main and the regeneration refreshed it. Kept; stated in the PR body.
+5. Rekey skipped the no-action evidence tables, and overwrote every citations
+   row. Confirmed; a rekey now refuses retained evidence and needs exactly one
+   citations row, with a test (8e3cdd8b).
+
+Hosted Codex review of 86d7e6e2, two findings, both confirmed against the source.
+
+6. A removal deleted artifact_paths rows that evidence_row did not record, nor
+   the status, minimum-requirement flag and download path. Fixed in 7471297f;
+   replay now compares the fields a stored report holds, and the real spec
+   still replays as already applied on the branch database.
+7. A rekey failed on the (artifact_id, url, relation) primary key when the
+   artifact already held the new URL. Fixed in 7471297f with UPDATE OR IGNORE
+   and removal of the old-URL twin, on artifact_links and mirror_observations.
+   Tests after the fixes: 5 passed; clippy -D warnings clean.
