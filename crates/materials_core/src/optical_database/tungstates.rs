@@ -62,7 +62,7 @@ pub fn wo3_x_optical() -> DrudeLorentzParams {
     )
 }
 
-/// Cesium Tungsten Bronze Cs0.33WO3 -- polycrystalline scalar average.
+/// Cesium Tungsten Bronze Cs0.3WO3 -- polycrystalline scalar average of the Table 5 fits.
 pub fn cs_wo3_optical() -> DrudeLorentzParams {
     from_codegen(
         materials_data::CS_WO3_EPS_INF,
@@ -71,7 +71,7 @@ pub fn cs_wo3_optical() -> DrudeLorentzParams {
     )
 }
 
-/// Cesium Tungsten Bronze Cs0.33WO3 -- uniaxial tensor parameters.
+/// Cesium Tungsten Bronze Cs0.3WO3 -- uniaxial tensor parameters (Hussain et al. 1997, Table 5).
 /// c-axis (parallel) has higher Drude weight than the a-b plane.
 pub fn cs_wo3_uniaxial() -> UniaxialOptical {
     UniaxialOptical {

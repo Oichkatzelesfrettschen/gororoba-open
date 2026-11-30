@@ -19106,7 +19106,7 @@ cross_refs = []
 [[atom]]
 id = "CLA-1365"
 claim_id = "C-709"
-statement = "Cesium tungsten bronze Cs0.33WO3 has anisotropic Drude response: c-axis omega_p=4.664 eV, gamma=0.217 eV, eps_inf=6.3; a-b plane omega_p=3.180 eV, gamma=0.335 eV, eps_inf=5.8 (Lynch & Hunter 1991)."
+statement = "Cesium tungsten bronze (Cs0.3WO3 single-crystal fit, the nearest measured composition to nominal Cs0.33WO3) has anisotropic Drude response: c-axis omega_p=5.108 eV, gamma=0.242 eV, eps_inf=7.6; a-b plane omega_p=3.094 eV, gamma=0.237 eV, eps_inf=6.2 (Hussain, Gruehn & Ruscher 1997, Table 5, Cs0.3WO3, unscreened; fit range 0.074-2.48 eV)."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
@@ -19190,7 +19190,7 @@ cross_refs = []
 [[atom]]
 id = "CLA-1371"
 claim_id = "C-715"
-statement = "UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.33WO3 birefringence = 0.0035 at 0.5 eV confirms measurable anisotropy from Drude weight difference."
+statement = "UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.3WO3 birefringence = 0.835 at 0.5 eV (Table 5 fit; test_cs_wo3_birefringence) confirms measurable anisotropy from Drude weight difference."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
