@@ -2712,13 +2712,13 @@ id = "BIB-0204"
 order_index = 204
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-citation_markdown = "**Barman, S. R., & Sarma, D. D.** (1995). *Electronic structures of TiO and NiO within the density functional theory*. Physical Review B 51(19), 13401-13404. Unverified: Crossref holds no record of DOI 10.1103/PhysRevB.51.13401 and no such article (checked 2026-11-28)."
+citation_markdown = "**Gokhale, S., Barman, S. R., & Sarma, D. D.** (1995). *Dielectric function and optical conductivity of TiOx (0.8 < x < 1.3) determined from electron energy-loss spectroscopy*. Physical Review B 52(20), 14526-14530. DOI: 10.1103/PhysRevB.52.14526."
 notes = [
-    "*Band structure and optical properties of TiO (metallic); source for TiO Drude and interband parameters.*",
-    "Unverified citation: the DOI returns 404 at Crossref and Physical Review B 51 holds no Barman-Sarma TiO/NiO article; the TiO parameters need a verified source.",
+    "*Measured TiOx loss function, dielectric function and optical conductivity; comparison data for the TiO Drude-Lorentz model.*",
+    "The paper reports no Drude-Lorentz parameters, and no recorded source gives the model's (omega_p 2.50 eV, gamma 0.50 eV, eps_inf 4.0, one oscillator at 3.0 eV). Compared with the paper: its loss peak sits at 3.98 eV against the measured plasmon loss at 3.9 eV for TiO0.81, and its conductivity peak at 3.0 eV matches the measured 3 eV feature, but it lacks the measured eps2 feature at 10 eV.",
 ]
 urls = []
-dois = []
+dois = ["10.1103/PhysRevB.52.14526"]
 source_line = 467
 
 [[entry]]
@@ -2765,12 +2765,13 @@ id = "BIB-0208"
 order_index = 208
 group = "Primary Research & Data Sources"
 section = "Materials & Optics"
-citation_markdown = "**Lynch, D. W., & Hunter, W. R.** (1991). *Comments on the Optical Constants of Metals and an Introduction to the Data for Several Metals*. In E. D. Palik (Ed.), Handbook of Optical Constants of Solids II, 341-419. Academic Press."
+citation_markdown = "**Hussain, A., Gruehn, R., & Ruscher, C. H.** (1997). *Crystal growth of alkali metal tungsten bronzes MxWO3 (M = K, Rb, Cs), and their optical properties*. Journal of Alloys and Compounds 246, 51-61. DOI: 10.1016/S0925-8388(96)02470-X."
 notes = [
-    "*Anisotropic Drude parameters for hexagonal tungsten bronzes (Cs0.33WO3); source for uniaxial parallel/perpendicular optical constants.*",
+    "*Polarized reflectance Drude fits of hexagonal CsxWO3 crystals, x = 0.2, 0.25 and 0.3 (Table 5); source for the uniaxial parallel/perpendicular optical constants.*",
+    "Table 5 columns run x = 0.2, 0.25, 0.3. The code's eps_inf pair (6.3, 5.8) is the Cs0.2WO3 column, whose E parallel c and E perpendicular c fits are screened omega_p 13561 and 8927 cm-1 and gamma 2713 and 2163 cm-1. The Cs0.3WO3 column, nearest the modeled x = 0.33, gives omega_p 14943 and 10023 cm-1, gamma 1954 and 1915 cm-1, eps_inf 7.6 and 6.2, which in the code's unscreened convention (omega_p times the square root of eps_inf) are omega_p 5.108 and 3.094 eV and gamma 0.242 and 0.237 eV. The code's omega_p (4.664, 3.180 eV) and gamma (0.217, 0.335 eV) match neither column, and replacing them is open work. Lynch and Hunter (Palik II, pp. 341-419), cited here earlier, covers alkali metals, Cr, Fe, Nb and Ta.",
 ]
 urls = []
-dois = []
+dois = ["10.1016/S0925-8388(96)02470-X"]
 source_line = 475
 
 [[entry]]

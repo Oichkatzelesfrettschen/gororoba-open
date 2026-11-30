@@ -618,6 +618,15 @@ pub(crate) enum ArtifactAction {
         #[arg(long)]
         dry_run: bool,
     },
+    /// Rekey artifacts whose identity names no work to the work they cite, or
+    /// remove artifacts that name no work, using a typed transactional specification.
+    CorrectIdentities {
+        #[arg(long)]
+        spec: PathBuf,
+        /// Print the row delta and roll the transaction back.
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Delete named record-source references from artifacts, using a typed
     /// transactional specification.
     DropRecordSources {
