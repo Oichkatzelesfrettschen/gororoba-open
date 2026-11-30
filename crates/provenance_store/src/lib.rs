@@ -4038,6 +4038,52 @@ claim_refs = ["C-001"]
     }
 
     #[test]
+    fn upsert_experiments_keeps_an_unbound_row_unbound() -> Result<()> {
+        let fixture = make_test_workspace("upsert_experiment_unbound")?;
+        let mut store = ProvenanceStore::open(&fixture.db)?;
+        store.reindex_control_plane_from_registries(
+            &fixture.root,
+            RegistryImportPaths {
+                claims: &fixture.claims,
+                insights: &fixture.insights,
+                experiments: &fixture.experiments,
+                binaries: &fixture.binaries,
+                proof_tree: &fixture.proof_tree,
+            },
+            ReimportOptions::destructive(&fixture.db),
+        )?;
+        let fragment = |id: &str| {
+            format!(
+                "[[experiment]]\nid = \"{id}\"\ntitle = \"Retitled\"\nstatus = \"active\"\nbinary = \"\"\nclaim_refs = [\"C-001\"]\n"
+            )
+        };
+        let bound = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001"),
+        );
+        assert!(bound.is_err(), "a bound row keeps its binary");
+        let added = store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-900"),
+        );
+        assert!(added.is_err(), "a new row needs a binary");
+        store.conn.execute(
+            "UPDATE experiments_cp SET binary_name = '' WHERE id = 'E-001'",
+            [],
+        )?;
+        store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001"),
+        )?;
+        let rendered = store.control_plane_compat_text(ControlPlaneCompatKind::Experiments)?;
+        assert!(rendered.contains("title = \"Retitled\""));
+        Ok(())
+    }
+
+    #[test]
     fn upsert_experiments_preserves_omitted_status_note() -> Result<()> {
         let fixture = make_test_workspace("upsert_experiment_note")?;
         let mut store = ProvenanceStore::open(&fixture.db)?;
