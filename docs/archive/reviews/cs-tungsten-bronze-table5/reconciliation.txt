@@ -1,0 +1,47 @@
+Findings of the five reviewers, each checked against the source.
+
+1. C-715 stated a birefringence of 0.0035 at 0.5 eV (all five). Confirmed: the
+   code gives 0.0026 with the retired parameters and 0.835 with the new ones.
+   Fixed: C-715 now states 0.835 (revision 1058) and test_cs_wo3_birefringence
+   pins it within 1e-3 (3db99c0a, d8c56ddf).
+2. The entry labeled the x = 0.3 fit as Cs0.33WO3 (codex, grok, agy Neon,
+   opencode). Confirmed. Fixed: formula Cs0.3WO3, doping text and C-709 name the
+   nearest-measured surrogate (3db99c0a, revision 1056).
+3. The anisotropy test pinned omega_p and gamma only (all five). Confirmed.
+   Fixed: eps_inf, empty oscillator lists, the scalar average and the validity
+   window are pinned (3db99c0a).
+4. Averaging parameters differs from UniaxialOptical::polycrystalline_average,
+   which averages permittivities (codex, grok, agy Hydrogen, agy Neon, opencode).
+   Confirmed, 0.06 to 0.36 percent over the window. Fixed as documentation: the
+   CS_WO3 reference string states the bound (3db99c0a). The scalar entry keeps
+   its form.
+5. Generated LaTeX appendices and the legacy markdown_export mirror carry the
+   old C-709 (all five). Confirmed, but both lanes are stale on main far beyond
+   this change (1300 of 1609 claims; markdown_export 201 claims behind and behind
+   a flag). generate-latex rewrote about 1700 unrelated lines, so it was reverted
+   from this pull request. Boundary: infrastructure ledger DOC-148.
+6. validity_range_ev is unenforced; a demo and test_reflectivity_sum_rule
+   evaluate above 2.48 eV; imaginary-axis use has no high-frequency completion
+   (codex, grok, agy Hydrogen, agy Neon). Confirmed, pre-existing design.
+   Boundary: DOC-145.
+7. cs_wo3_metadata states n 1.90 and 1.95 and positive birefringence citing
+   Takeda 2008, against the model's 1.369 and 2.020 at 2.11 eV (agy Hydrogen,
+   agy Neon). Confirmed, pre-existing and the source unverified. Boundary:
+   DOC-146.
+8. The nested [material.drude] eps_inf = 1.0 is inert on the DrudeLorentzParams
+   path but live through DrudeParams::epsilon (agy Neon, opencode). Confirmed,
+   pre-existing in every material; no caller uses it for this material. Residual
+   risk, stated in the pull-request body.
+9. C-709 keeps last_verified 2026-02-17 (codex, grok, agy Neon). Confirmed;
+   gororoba-db has no command for that field. Boundary.
+10. Claim 5 of the brief (database delta) also changes the full-text-search
+    shadow tables (codex, grok, agy Hydrogen, agy Neon). Confirmed; the record
+    above names them.
+11. A Cs0.33WO3 source measured at the modeled composition (all five named
+    Sato 2012 and 2019, Adachi and Asahi 2012, Machida 2019). Fetched and read
+    (documents-private 4e4b430). Only Hussain gives full anisotropic Drude
+    parameters; Sato 2019's measured plasmons confirm the fit (README above), and
+    a test now holds that agreement (cfb389a8, BIB-0450).
+12. The retired values came from Kim et al. 2016 supplementary Table S2 (grok).
+    Documented by the reviewer from the supplement; consistent with the Kim
+    paper's text read during DOC-144. Recorded in the README.
