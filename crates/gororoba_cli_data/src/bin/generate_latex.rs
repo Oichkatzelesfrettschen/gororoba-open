@@ -829,7 +829,10 @@ mod tests {
             "rocq compile -Q ~/Github/x/proofs/theories P"
         );
         assert_eq!(home_relative("/Users/bob/a and /root/b"), "~/a and ~/b");
-        assert_eq!(home_relative("/usr/bin/rocq data/x.v"), "/usr/bin/rocq data/x.v");
+        assert_eq!(
+            home_relative("/usr/bin/rocq data/x.v"),
+            "/usr/bin/rocq data/x.v"
+        );
         assert_eq!(home_relative("my/home/notes"), "my/home/notes");
         assert_eq!(home_relative("/home/"), "/home/");
     }
