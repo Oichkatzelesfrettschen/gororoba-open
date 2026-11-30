@@ -376,15 +376,26 @@ fn generate_claims_appendix(claims: &[ClaimEntry]) -> String {
 type ExperimentAliases = std::collections::BTreeMap<(String, String), Vec<String>>;
 
 fn load_experiment_aliases(path: &std::path::Path) -> Result<ExperimentAliases> {
-    let text =
-        std::fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = std::fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
     let raw: toml::Value =
         toml::from_str(&text).with_context(|| format!("parse {}", path.display()))?;
     let mut aliases = ExperimentAliases::new();
-    for row in raw.get("alias").and_then(toml::Value::as_array).into_iter().flatten() {
-        let field = |name: &str| row.get(name).and_then(toml::Value::as_str).unwrap_or_default();
+    for row in raw
+        .get("alias")
+        .and_then(toml::Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let field = |name: &str| {
+            row.get(name)
+                .and_then(toml::Value::as_str)
+                .unwrap_or_default()
+        };
         aliases
-            .entry((field("legacy_id").to_owned(), field("canonical_experiment_id").to_owned()))
+            .entry((
+                field("legacy_id").to_owned(),
+                field("canonical_experiment_id").to_owned(),
+            ))
             .or_default()
             .push(field("id").to_owned());
     }
@@ -406,9 +417,7 @@ fn experiment_heading(
     };
     let key = (captures[2].to_owned(), id.to_owned());
     match aliases.get(&key).map(Vec::as_slice) {
-        Some([alias]) if !alias.is_empty() => {
-            Ok((captures[1].to_owned(), Some(alias.clone())))
-        }
+        Some([alias]) if !alias.is_empty() => Ok((captures[1].to_owned(), Some(alias.clone()))),
         _ => anyhow::bail!(
             "experiment {id} title requires one named alias for {}",
             &captures[2]
@@ -805,7 +814,8 @@ fn main() -> Result<()> {
         "experiments.toml",
     )?;
     let aliases = load_experiment_aliases(&args.dir.join("experiment_id_aliases.toml"))?;
-    let experiments_tex = generate_experiments_appendix(&experiments_registry.experiment, &aliases)?;
+    let experiments_tex =
+        generate_experiments_appendix(&experiments_registry.experiment, &aliases)?;
     let experiments_out_path = args.output_dir.join("experiments_appendix.tex");
     std::fs::write(&experiments_out_path, &experiments_tex)
         .with_context(|| format!("write {}", experiments_out_path.display()))?;
