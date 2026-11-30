@@ -158,7 +158,11 @@ fn run_material(name: &str) -> Result<(), Box<dyn std::error::Error>> {
     for &e in &freqs_ev {
         let omega = e * EV_TO_RADS;
         let eps = mat.optical.epsilon(omega);
-        let mark = if mat.within_validity(e) == Some(false) { " *" } else { "" };
+        let mark = if mat.within_validity(e) == Some(false) {
+            " *"
+        } else {
+            ""
+        };
         println!(
             "{:>10.3}  {:>14.4}  {:>14.4}  {:>14.4}{}",
             e,
