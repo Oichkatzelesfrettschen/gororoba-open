@@ -2216,13 +2216,13 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
         }),
         "cs_wo3" | "cswo3" | "cesium_tungsten_bronze" => Some(MaterialEntry {
             name: "Cesium Tungsten Bronze",
-            formula: "Cs0.33WO3",
+            formula: "Cs0.3WO3",
             material_type: MaterialType::ConductiveOxide,
             optical: cs_wo3_optical(),
             reference: "Hussain, Gruehn & Ruscher J. Alloys Compd. 246 (1997)",
             validity_range_ev: Some((0.074, 2.48)),
             temperature_k: Some(300.0),
-            doping_info: Some("Cs0.33 intercalation, hexagonal bronze"),
+            doping_info: Some("Cs0.3 hexagonal bronze crystal; nearest measured to nominal Cs0.33"),
             casimir_model: CasimirModelFlag::Drude,
             uniaxial: Some(cs_wo3_uniaxial()),
         }),
@@ -2301,7 +2301,7 @@ pub fn list_materials() -> Vec<&'static str> {
         // Tungsten oxides
         "Tungsten Trioxide (WO3)",
         "Oxygen-deficient WO3 (WO3-x)",
-        "Cesium Tungsten Bronze (Cs0.33WO3)",
+        "Cesium Tungsten Bronze (Cs0.3WO3)",
         "Calcium Tungstate (CaWO4)",
         "Lead Tungstate (PbWO4)",
     ]
@@ -3056,6 +3056,17 @@ mod tests {
         assert!((perp_drude.omega_p_ev - 3.094).abs() < 1e-10);
         assert!((par_drude.gamma_ev - 0.242).abs() < 1e-10);
         assert!((perp_drude.gamma_ev - 0.237).abs() < 1e-10);
+        // eps_inf and the absent interband term belong to the same Table 5 fit (Cs0.3WO3 column).
+        assert!((uni.parallel.eps_inf - 7.6).abs() < 1e-10);
+        assert!((uni.perpendicular.eps_inf - 6.2).abs() < 1e-10);
+        assert!(uni.parallel.oscillators.is_empty() && uni.perpendicular.oscillators.is_empty());
+        let scalar = cs_wo3_optical();
+        let drude = scalar.drude.as_ref().unwrap();
+        assert!((scalar.eps_inf - 6.667).abs() < 1e-10);
+        assert!((drude.omega_p_ev - 3.883).abs() < 1e-10 && (drude.gamma_ev - 0.239).abs() < 1e-10);
+        assert!(scalar.oscillators.is_empty());
+        let entry = get_material("cs_wo3").unwrap();
+        assert_eq!(entry.validity_range_ev, Some((0.074, 2.48)));
     }
 
     #[test]
@@ -3145,7 +3156,7 @@ mod tests {
         let mat = get_material("cs_wo3").unwrap();
         assert!(
             mat.uniaxial.is_some(),
-            "Cs0.33WO3 should have uniaxial data"
+            "Cs0.3WO3 should have uniaxial data"
         );
         let uni = mat.uniaxial.unwrap();
         assert!(
@@ -3410,10 +3421,11 @@ mod tests {
             "Birefringence must be non-negative, got {}",
             delta_n
         );
-        // With different Drude weights, birefringence should be measurable
+        // Claim C-715 states this value: |Re n_par - Re n_perp| = 0.835 at 0.5 eV
+        // for the Table 5 Cs0.3WO3 fit.
         assert!(
-            delta_n > 0.001,
-            "Cs0.33WO3 should have measurable birefringence, got {}",
+            (delta_n - 0.835).abs() < 1e-3,
+            "Cs0.3WO3 birefringence at 0.5 eV should be 0.835, got {}",
             delta_n
         );
     }
@@ -3777,7 +3789,7 @@ mod tests {
     #[test]
     fn test_cs_wo3_polycrystalline_carrier_density() {
         let uni = cs_wo3_uniaxial();
-        // Cs0.33WO3 with m*=1.0
+        // Cs0.3WO3 with m*=1.0
         let n_avg = uni.polycrystalline_carrier_density(1.0).unwrap();
         let n_par = uni.parallel.carrier_density(1.0).unwrap();
         let n_perp = uni.perpendicular.carrier_density(1.0).unwrap();
