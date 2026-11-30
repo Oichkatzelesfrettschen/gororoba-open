@@ -1856,7 +1856,8 @@ impl MaterialEntry {
     /// Whether a real photon energy (eV) lies inside the model's validity window; `None` when the
     /// entry states no window.
     pub fn within_validity(&self, energy_ev: f64) -> Option<bool> {
-        self.validity_range_ev.map(|(lo, hi)| (lo..=hi).contains(&energy_ev))
+        self.validity_range_ev
+            .map(|(lo, hi)| (lo..=hi).contains(&energy_ev))
     }
 }
 
@@ -3535,8 +3536,16 @@ mod tests {
         let omega = 2.110 * EV_TO_RADS;
         let n_o = uni.perpendicular.refractive_index(omega).re;
         let n_e = uni.parallel.refractive_index(omega).re;
-        assert!((meta.n_omega - n_o).abs() < 1e-3, "n_omega {} vs model {n_o}", meta.n_omega);
-        assert!((meta.n_epsilon - n_e).abs() < 1e-3, "n_epsilon {} vs model {n_e}", meta.n_epsilon);
+        assert!(
+            (meta.n_omega - n_o).abs() < 1e-3,
+            "n_omega {} vs model {n_o}",
+            meta.n_omega
+        );
+        assert!(
+            (meta.n_epsilon - n_e).abs() < 1e-3,
+            "n_epsilon {} vs model {n_e}",
+            meta.n_epsilon
+        );
         assert!((meta.birefringence - (n_o - n_e).abs()).abs() < 1e-3);
         assert!(matches!(meta.optic_sign, OpticSign::Negative));
     }
