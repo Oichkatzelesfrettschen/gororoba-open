@@ -9,7 +9,7 @@
 //! - Updated: 2026-10-22
 //! - Source markdown: `docs/BIBLIOGRAPHY.md`
 //! - Group count: 1
-//! - Entry count: 449
+//! - Entry count: 450
 //!
 //! ## Primary Research & Data Sources
 //!
@@ -888,3 +888,5 @@
 //!   - Crossref DOI metadata verifies authors, title, venue, year and pagination. A numerical coupling limit requires the interferometer model and uncertainty analysis, neither of which bibliographic retrieval verifies.
 //! - **Renou, M.-O., Trillo, D., Weilenmann, M., Le, T. P., Tavakoli, A., Gisin, N., Acin, A., & Navascues, M.** (2021). *Quantum theory based on real numbers can be experimentally falsified*. Nature 600(7890), 625-629.
 //!   - Crossref DOI metadata verifies authors, title, venue, year and pagination. The theoretical real-versus-complex discrimination result requires its independent-source assumptions; bibliographic admission supplies neither an experimental realization nor a test of quaternionic scalar fields.
+//! - **Sato, Y. K., Terauchi, M., & Adachi, K.** (2019). *Anisotropic plasmons due to carrier electrons in Cs-doped hexagonal WO3 studied by momentum transfer resolved electron energy-loss spectroscopy*. Journal of Applied Physics 126, 185107.
+//!   - Measured carrier plasmons of Cs0.33WO3 crystals: 1.2 eV for q in the ab plane (strongly damped) and 1.8 eV for q along the c axis (weakly damped). Independent check of the Cs0.3WO3 Table 5 Drude fit of BIB-0208, whose loss-function peaks fall at 1.237 eV (ab) and 1.849 eV (c); the fit's two damping rates (0.237, 0.242 eV) do not reproduce the measured damping contrast.

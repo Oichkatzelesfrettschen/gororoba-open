@@ -86061,12 +86061,12 @@ claim_id = "C-709"
 claim_refs = ["C-709"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Cesium tungsten bronze Cs0.33WO3 has anisotropic Drude response: c-axis omega_p=5.108 eV, gamma=0.242 eV, eps_inf=7.6; a-b plane omega_p=3.094 eV, gamma=0.237 eV, eps_inf=6.2 (Hussain, Gruehn & Ruscher 1997, Table 5, Cs0.3WO3, unscreened; fit range 0.074-2.48 eV)."
-text_sha256 = "c7c9de67048e3f73efb5fbec9ae10d429a08823eab73b51698614e9bf2af0ab3"
+text = "Cesium tungsten bronze (Cs0.3WO3 single-crystal fit, the nearest measured composition to nominal Cs0.33WO3) has anisotropic Drude response: c-axis omega_p=5.108 eV, gamma=0.242 eV, eps_inf=7.6; a-b plane omega_p=3.094 eV, gamma=0.237 eV, eps_inf=6.2 (Hussain, Gruehn & Ruscher 1997, Table 5, Cs0.3WO3, unscreened; fit range 0.074-2.48 eV)."
+text_sha256 = "531c049277ba0fa8faeee76ca8c7849393c35c73f624e1d496c36e7706ab0f2f"
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.074", "0.237", "0.242", "1997", "2.48", "3.094", "5", "5.108", "6.2", "7.6"]
-key_tokens = ["Cesium", "Cs0", "Drude", "Gruehn", "Hussain", "Ruscher", "Table", "anisotropic", "axis", "bronze", "eV", "eps_inf", "fit", "gamma", "has", "omega_p", "plane", "range", "response", "tungsten"]
+key_tokens = ["Cesium", "Cs0", "Drude", "Gruehn", "Hussain", "Ruscher", "Table", "anisotropic", "axis", "bronze", "composition", "crystal", "eV", "eps_inf", "fit", "gamma", "has", "measured", "nearest", "nominal"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -86421,12 +86421,12 @@ claim_id = "C-715"
 claim_refs = ["C-715"]
 step_index = 1
 step_kind = "derivation_step"
-text = "UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.33WO3 birefringence = 0.0035 at 0.5 eV confirms measurable anisotropy from Drude weight difference."
-text_sha256 = "9ab5cb31606d886f55db99ce79b05a50c7dea81423a72e789d976cab55606cda"
+text = "UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n_par - n_perp|), dichroism (|k_par - k_perp|), anisotropy_ratio (eps_par/eps_perp), reflectivity_anisotropy (R_par - R_perp), polycrystalline_reflectivity ((R_par + 2*R_perp)/3). Cs0.3WO3 birefringence = 0.835 at 0.5 eV (Table 5 fit; test_cs_wo3_birefringence) confirms measurable anisotropy from Drude weight difference."
+text_sha256 = "ee47e35b5d9094d522e6270e54a0a2c33366fec5a6b330b73959a17e093c4b0d"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.0035", "0.5", "2", "3", "5"]
-key_tokens = ["Cs0", "Drude", "R_par", "R_perp", "UniaxialOptical", "anisotropy", "anisotropy_ratio", "birefringence", "confirms", "dichroism", "difference", "eV", "eps_par", "eps_perp", "k_par", "k_perp", "measurable", "methods", "n_par", "n_perp"]
+numeric_constants = ["0.5", "0.835", "2", "3", "5"]
+key_tokens = ["Cs0", "Drude", "R_par", "R_perp", "Table", "UniaxialOptical", "anisotropy", "anisotropy_ratio", "birefringence", "confirms", "dichroism", "difference", "eV", "eps_par", "eps_perp", "fit", "k_par", "k_perp", "measurable", "methods"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
