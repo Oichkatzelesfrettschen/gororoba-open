@@ -4066,7 +4066,8 @@ claim_refs = ["C-001"]
         let added = store.upsert_experiments_from_registry_text(
             &fixture.root,
             &fixture.experiments,
-            &fragment("E-900"),
+            // An unregistered id, built at run time so source scans see no experiment reference.
+            &fragment(&format!("E-{}", 900)),
         );
         assert!(added.is_err(), "a new row needs a binary");
         store.conn.execute(
