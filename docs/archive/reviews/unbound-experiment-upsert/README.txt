@@ -3,14 +3,15 @@ Review record: unbound experiment upsert (DOC-150)
 Change: crates/provenance_store/src/experiment_operations.rs and one
 test in crates/provenance_store/src/lib.rs.
 Head under local review: b5164e52. Fixes: c6923332 (logic), ef382cb3
-(rustfmt).
+(rustfmt), 7f301cfd (rollback test). Final code head: 7f301cfd.
 
 Reviewers chosen by the owner: codex (gpt-6.2-sol, effort high,
 read-only, MCP servers off except arxiv and zbmath), grok (MCP calls
 denied) and agy on gemini-4-neon-medium as red team. One brief, kept
 outside the repository; each reviewer ran read-only and the worktree
-read clean afterwards. The first grok launch failed on its command
-line and was rerun on the same head. The Advisor reviewed last.
+read clean afterwards. The first codex launch failed on its MCP
+override (a command set on a URL server) and the first grok launch on
+its command line; both were rerun on the same head.
 
 Findings and dispositions:
 
@@ -38,5 +39,15 @@ Findings and dispositions:
    is what the ledger row asked for.
 7. Conjecture (agy): claims C-592 and C-630 store an empty statement,
    and gororoba-db claim correct-content requires a nonempty expected
-   statement, so neither can be corrected. Measured by agy with a
-   read-only sqlite3 query; recorded as a new infrastructure ledger row.
+   statement, so neither can be corrected. Reproduced with a read-only
+   sqlite3 query (both rows Verified, statement ''); claim_content.rs
+   ensures expected_statement contains text. Tracked as infrastructure
+   ledger row DOC-152 after this change merges.
+
+Advisor (last, on the fixed head):
+- The rollback claim had no executed check, since every test fragment
+  had one row. Fixed in 7f301cfd: a two-row fragment whose second row is
+  refused leaves the first row's title unchanged.
+- The live gororoba-db experiments list read printed no E-276 line and
+  is not cited; the quote(binary_name) read shows NULL.
+- The hosted Codex round is the first outside read of the fix.
