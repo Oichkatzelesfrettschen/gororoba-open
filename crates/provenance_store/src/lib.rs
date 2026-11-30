@@ -4052,24 +4052,68 @@ claim_refs = ["C-001"]
             },
             ReimportOptions::destructive(&fixture.db),
         )?;
-        let fragment = |id: &str| {
+        let fragment = |id: &str, title: &str| {
             format!(
-                "[[experiment]]\nid = \"{id}\"\ntitle = \"Retitled\"\nstatus = \"active\"\nbinary = \"\"\nclaim_refs = [\"C-001\"]\n"
+                "[[experiment]]\nid = \"{id}\"\ntitle = \"{title}\"\nstatus = \"active\"\nbinary = \"\"\nclaim_refs = [\"C-001\"]\n"
             )
         };
+        let binary_of = |store: &ProvenanceStore, id: &str| -> Result<Option<Option<String>>> {
+            Ok(store
+                .conn
+                .query_row(
+                    "SELECT binary_name FROM experiments_cp WHERE id = ?1",
+                    params![id],
+                    |row| row.get(0),
+                )
+                .optional()?)
+        };
+        let binary_revisions = |store: &ProvenanceStore| -> Result<i64> {
+            Ok(store.conn.query_row(
+                "SELECT COUNT(*) FROM experiment_revisions WHERE field_name = 'binary_name'",
+                [],
+                |row| row.get(0),
+            )?)
+        };
+        let refusal = "experiment requires nonempty string binary";
+
+        // A bound row refuses a blank binary and keeps its producer.
         let bound = store.upsert_experiments_from_registry_text(
             &fixture.root,
             &fixture.experiments,
-            &fragment("E-001"),
+            &fragment("E-001", "Retitled"),
         );
-        assert!(bound.is_err(), "a bound row keeps its binary");
+        assert!(format!("{:#}", bound.unwrap_err()).contains(refusal));
+        assert_eq!(binary_of(&store, "E-001")?, Some(Some("mini-bin".to_owned())));
+
+        // A new id refuses a blank binary and writes nothing. The id is built at run time so
+        // source scans see no experiment reference.
+        let new_id = format!("E-{}", 900);
         let added = store.upsert_experiments_from_registry_text(
             &fixture.root,
             &fixture.experiments,
-            // An unregistered id, built at run time so source scans see no experiment reference.
-            &fragment(&format!("E-{}", 900)),
+            &fragment(&new_id, "Retitled"),
         );
-        assert!(added.is_err(), "a new row needs a binary");
+        assert!(format!("{:#}", added.unwrap_err()).contains(refusal));
+        assert_eq!(binary_of(&store, &new_id)?, None);
+
+        // A stored NULL binary, the state of every unbound canonical row, takes a retitle and
+        // stays NULL with no binary_name revision.
+        store.conn.execute(
+            "UPDATE experiments_cp SET binary_name = NULL WHERE id = 'E-001'",
+            [],
+        )?;
+        let revisions_before = binary_revisions(&store)?;
+        store.upsert_experiments_from_registry_text(
+            &fixture.root,
+            &fixture.experiments,
+            &fragment("E-001", "Retitled"),
+        )?;
+        assert_eq!(binary_of(&store, "E-001")?, Some(None));
+        assert_eq!(binary_revisions(&store)?, revisions_before);
+        let rendered = store.control_plane_compat_text(ControlPlaneCompatKind::Experiments)?;
+        assert!(rendered.contains("title = \"Retitled\""));
+
+        // A stored blank binary takes a retitle and stays blank.
         store.conn.execute(
             "UPDATE experiments_cp SET binary_name = '' WHERE id = 'E-001'",
             [],
@@ -4077,10 +4121,10 @@ claim_refs = ["C-001"]
         store.upsert_experiments_from_registry_text(
             &fixture.root,
             &fixture.experiments,
-            &fragment("E-001"),
+            &fragment("E-001", "Retitled again"),
         )?;
-        let rendered = store.control_plane_compat_text(ControlPlaneCompatKind::Experiments)?;
-        assert!(rendered.contains("title = \"Retitled\""));
+        assert_eq!(binary_of(&store, "E-001")?, Some(Some(String::new())));
+        assert_eq!(binary_revisions(&store)?, revisions_before);
         Ok(())
     }
 

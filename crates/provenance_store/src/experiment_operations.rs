@@ -115,19 +115,6 @@ impl ProvenanceStore {
         Ok(experiments.len())
     }
 
-    /// Whether `id` names a stored experiment whose binary is empty.
-    fn stored_binary_is_empty(&self, id: &str) -> Result<bool> {
-        let stored: Option<Option<String>> = self
-            .conn
-            .query_row(
-                "SELECT binary_name FROM experiments_cp WHERE id = ?1",
-                params![id],
-                |row| row.get(0),
-            )
-            .optional()?;
-        Ok(stored.is_some_and(|binary| binary.is_none_or(|b| b.trim().is_empty())))
-    }
-
     /// Insert or update the `[[experiment]]` rows in `raw` without deleting
     /// any other canonical experiment.
     /// An omitted status note preserves the existing canonical note.
@@ -148,14 +135,8 @@ impl ProvenanceStore {
         for row in rows {
             for field in ["id", "title", "status", "binary"] {
                 let raw_text = row.get(field).and_then(Value::as_str);
-                // A registered row whose producer is unidentified keeps its empty binary; a new
-                // row, or one bound to a binary, still needs a nonempty one.
-                if field == "binary"
-                    && raw_text.is_some_and(|text| text.trim().is_empty())
-                    && self.stored_binary_is_empty(
-                        row.get("id").and_then(Value::as_str).unwrap_or_default(),
-                    )?
-                {
+                // A blank binary is decided against the stored row inside the write transaction.
+                if field == "binary" && raw_text.is_some() {
                     continue;
                 }
                 let text = raw_text
@@ -218,6 +199,18 @@ impl ProvenanceStore {
         };
         for experiment in &experiments {
             let before = read_row(&tx, &experiment.id)?;
+            // A registered row whose producer is unidentified keeps its NULL or blank binary; a
+            // new row, or one bound to a binary, still needs a nonempty one. The read shares the
+            // immediate transaction with the write, so a concurrent bind cannot be overwritten.
+            if experiment.binary.is_none()
+                && !before.as_ref().is_some_and(|row| {
+                    row["binary_name"]
+                        .as_str()
+                        .is_none_or(|binary| binary.trim().is_empty())
+                })
+            {
+                bail!("experiment requires nonempty string binary");
+            }
             let claim_refs_json = serde_json::to_string(&experiment.claim_refs)?;
             tx.execute(
                 "INSERT INTO experiments_cp(id, title, status, binary_name, claim_refs_json, status_note, compat_toml_text)
@@ -234,16 +227,16 @@ impl ProvenanceStore {
             )?;
             if let Some(previous) = &before {
                 for (field, new_value) in [
-                    ("title", experiment.title.as_str()),
-                    ("status", experiment.status.as_str()),
-                    // Validation admits an empty binary only for a stored row that has none.
-                    (
-                        "binary_name",
-                        experiment.binary.as_deref().unwrap_or_default(),
-                    ),
-                    ("claim_refs_json", claim_refs_json.as_str()),
-                    ("compat_toml_text", experiment.compat_toml_text.as_str()),
+                    ("title", Some(experiment.title.as_str())),
+                    ("status", Some(experiment.status.as_str())),
+                    // An unbound row keeps its stored binary_name, NULL included.
+                    ("binary_name", experiment.binary.as_deref()),
+                    ("claim_refs_json", Some(claim_refs_json.as_str())),
+                    ("compat_toml_text", Some(experiment.compat_toml_text.as_str())),
                 ] {
+                    let Some(new_value) = new_value else {
+                        continue;
+                    };
                     if previous[field].as_str() != Some(new_value) {
                         Self::entity_update_field_in_transaction(
                             &tx,
