@@ -237,7 +237,10 @@ impl ProvenanceStore {
                     ("title", experiment.title.as_str()),
                     ("status", experiment.status.as_str()),
                     // Validation admits an empty binary only for a stored row that has none.
-                    ("binary_name", experiment.binary.as_deref().unwrap_or_default()),
+                    (
+                        "binary_name",
+                        experiment.binary.as_deref().unwrap_or_default(),
+                    ),
                     ("claim_refs_json", claim_refs_json.as_str()),
                     ("compat_toml_text", experiment.compat_toml_text.as_str()),
                 ] {
