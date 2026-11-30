@@ -26,8 +26,21 @@ reviewed last, then the hosted Codex round. Findings and their answers:
    so that file is generated and not compiled. The appendix bytes are
    unchanged after eac8b25c.
 
+4. The regenerated head failed experiment-reference-identity (CI,
+   validation-governance): E-273's title "(legacy E-243)" names a retired
+   identifier. Thirteen titles carry such a suffix; for the ones whose legacy
+   number the registry later reassigned (E-236 and others), the rendered
+   heading would cite a different experiment while passing the check. A
+   first attempt retitled the rows through gororoba-db; it dropped the Rust
+   mirror's alias notes, since registry_emit reads the suffix to cite the
+   alias row, so it was discarded and the supporting upsert change reverted
+   (19b37b3f). Fixed in 720ecedd, 8022cf0b and 1f9205e2: generate_latex
+   applies registry_emit's rule, drops the suffix and prints "Historical
+   identifier: EIA-nnn"; a title whose suffix has no single named alias
+   fails the generator. The registry is unchanged.
+
 Validation (a compute host): generate-latex exit 0; cargo clippy
 -p gororoba_cli_data --bin generate-latex --profile validation -- -D warnings
-clean; cargo test -p gororoba_cli_data --bin generate-latex 1 passed; rustfmt
---check clean; repo-utilities path-hygiene OK. Hosted CI is the validation
+clean; cargo test -p gororoba_cli_data --bin generate-latex 2 passed; rustfmt
+--check clean; repo-utilities path-hygiene OK; make validate-registry-governance exit 0. Hosted CI is the validation
 authority.
