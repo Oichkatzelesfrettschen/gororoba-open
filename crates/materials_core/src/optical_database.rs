@@ -2220,7 +2220,7 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
             material_type: MaterialType::ConductiveOxide,
             optical: cs_wo3_optical(),
             reference: "Hussain, Gruehn & Ruscher J. Alloys Compd. 246 (1997)",
-            validity_range_ev: Some((0.1, 6.0)),
+            validity_range_ev: Some((0.074, 2.48)),
             temperature_k: Some(300.0),
             doping_info: Some("Cs0.33 intercalation, hexagonal bronze"),
             casimir_model: CasimirModelFlag::Drude,
@@ -3052,10 +3052,10 @@ mod tests {
             par_drude.omega_p_ev,
             perp_drude.omega_p_ev
         );
-        assert!((par_drude.omega_p_ev - 4.664).abs() < 1e-10);
-        assert!((perp_drude.omega_p_ev - 3.180).abs() < 1e-10);
-        assert!((par_drude.gamma_ev - 0.217).abs() < 1e-10);
-        assert!((perp_drude.gamma_ev - 0.335).abs() < 1e-10);
+        assert!((par_drude.omega_p_ev - 5.108).abs() < 1e-10);
+        assert!((perp_drude.omega_p_ev - 3.094).abs() < 1e-10);
+        assert!((par_drude.gamma_ev - 0.242).abs() < 1e-10);
+        assert!((perp_drude.gamma_ev - 0.237).abs() < 1e-10);
     }
 
     #[test]
