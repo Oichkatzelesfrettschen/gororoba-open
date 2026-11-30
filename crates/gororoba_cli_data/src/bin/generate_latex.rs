@@ -829,7 +829,9 @@ mod tests {
     fn home_prefixes_read_as_tilde() {
         let (home, users, root) = ("/home", "/Users", concat!("/ro", "ot"));
         assert_eq!(
-            home_relative(&format!("rocq compile -Q {home}/alice/Github/x/proofs/theories P")),
+            home_relative(&format!(
+                "rocq compile -Q {home}/alice/Github/x/proofs/theories P"
+            )),
             "rocq compile -Q ~/Github/x/proofs/theories P"
         );
         assert_eq!(
