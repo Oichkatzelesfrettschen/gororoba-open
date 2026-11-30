@@ -1838,7 +1838,9 @@ pub struct MaterialEntry {
     pub optical: DrudeLorentzParams,
     /// Literature reference
     pub reference: &'static str,
-    /// Valid frequency range (eV) for the optical model
+    /// Real-frequency window (eV) over which the model's source measured or fitted it. Evaluating
+    /// outside it, and on the imaginary axis (Matsubara sums, Casimir energies), extrapolates the
+    /// model; `within_validity` marks such points, and no evaluator refuses them.
     pub validity_range_ev: Option<(f64, f64)>,
     /// Measurement temperature (K)
     pub temperature_k: Option<f64>,
@@ -1848,6 +1850,14 @@ pub struct MaterialEntry {
     pub casimir_model: CasimirModelFlag,
     /// Uniaxial tensor permittivity (Some for anisotropic crystals)
     pub uniaxial: Option<UniaxialOptical>,
+}
+
+impl MaterialEntry {
+    /// Whether a real photon energy (eV) lies inside the model's validity window; `None` when the
+    /// entry states no window.
+    pub fn within_validity(&self, energy_ev: f64) -> Option<bool> {
+        self.validity_range_ev.map(|(lo, hi)| (lo..=hi).contains(&energy_ev))
+    }
 }
 
 /// Select a default optical model by material-family alias.
@@ -3501,6 +3511,34 @@ mod tests {
         let r_max = r_par.max(r_perp);
         assert!(r_avg >= r_min - 1e-10, "R_avg should >= min(R_par, R_perp)");
         assert!(r_avg <= r_max + 1e-10, "R_avg should <= max(R_par, R_perp)");
+    }
+
+    #[test]
+    fn test_within_validity_marks_the_window() {
+        let cs = get_material("cs_wo3").unwrap();
+        assert_eq!(cs.within_validity(1.0), Some(true));
+        assert_eq!(cs.within_validity(4.0), Some(false));
+        assert_eq!(cs.within_validity(0.05), Some(false));
+        let unbounded = MaterialEntry {
+            validity_range_ev: None,
+            ..cs
+        };
+        assert_eq!(unbounded.within_validity(4.0), None);
+    }
+
+    #[test]
+    fn test_cs_wo3_metadata_indices_follow_the_model() {
+        // The sodium-D indices are the Table 5 model's Re n at 2.110 eV: ordinary
+        // (perpendicular to c) and extraordinary (parallel to c).
+        let meta = cs_wo3_metadata();
+        let uni = cs_wo3_uniaxial();
+        let omega = 2.110 * EV_TO_RADS;
+        let n_o = uni.perpendicular.refractive_index(omega).re;
+        let n_e = uni.parallel.refractive_index(omega).re;
+        assert!((meta.n_omega - n_o).abs() < 1e-3, "n_omega {} vs model {n_o}", meta.n_omega);
+        assert!((meta.n_epsilon - n_e).abs() < 1e-3, "n_epsilon {} vs model {n_e}", meta.n_epsilon);
+        assert!((meta.birefringence - (n_o - n_e).abs()).abs() < 1e-3);
+        assert!(matches!(meta.optic_sign, OpticSign::Negative));
     }
 
     #[test]
