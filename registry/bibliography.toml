@@ -7,13 +7,13 @@ updated = "2026-10-22"
 source_markdown = "docs/BIBLIOGRAPHY.md"
 group_count = 1
 section_count = 63
-entry_count = 449
+entry_count = 450
 
 [[group]]
 id = "BGR-001"
 name = "Primary Research & Data Sources"
 section_count = 63
-entry_count = 449
+entry_count = 450
 
 [[section]]
 id = "BSEC-001"
@@ -247,7 +247,7 @@ entry_count = 1
 id = "BSEC-039"
 name = "Materials & Optics"
 groups = ["Primary Research & Data Sources"]
-entry_count = 13
+entry_count = 14
 
 [[section]]
 id = "BSEC-040"
@@ -5620,4 +5620,15 @@ citation_markdown = "**Renou, M.-O., Trillo, D., Weilenmann, M., Le, T. P., Tava
 notes = ["Crossref DOI metadata verifies authors, title, venue, year and pagination. The theoretical real-versus-complex discrimination result requires its independent-source assumptions; bibliographic admission supplies neither an experimental realization nor a test of quaternionic scalar fields."]
 urls = ["https://doi.org/10.1038/s41586-021-04160-4"]
 dois = ["10.1038/s41586-021-04160-4"]
+source_line = 0
+
+[[entry]]
+id = "BIB-0450"
+order_index = 450
+group = "Primary Research & Data Sources"
+section = "Materials & Optics"
+citation_markdown = "**Sato, Y. K., Terauchi, M., & Adachi, K.** (2019). *Anisotropic plasmons due to carrier electrons in Cs-doped hexagonal WO3 studied by momentum transfer resolved electron energy-loss spectroscopy*. Journal of Applied Physics 126, 185107."
+notes = ["Measured carrier plasmons of Cs0.33WO3 crystals: 1.2 eV for q in the ab plane (strongly damped) and 1.8 eV for q along the c axis (weakly damped). Independent check of the Cs0.3WO3 Table 5 Drude fit of BIB-0208, whose loss-function peaks fall at 1.237 eV (ab) and 1.849 eV (c); the fit's two damping rates (0.237, 0.242 eV) do not reproduce the measured damping contrast."]
+urls = ["https://doi.org/10.1063/1.5115068"]
+dois = ["10.1063/1.5115068"]
 source_line = 0

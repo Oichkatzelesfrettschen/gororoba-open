@@ -3412,6 +3412,27 @@ mod tests {
     }
 
     #[test]
+    fn test_cs_wo3_loss_peaks_match_measured_plasmons() {
+        // Sato, Terauchi and Adachi (2019, BIB-0450) measured Cs0.33WO3 carrier plasmons by EELS at
+        // 1.2 eV (q in the ab plane) and 1.8 eV (q along c); the Table 5 fit places its loss peaks
+        // within 5 percent of both.
+        let uni = cs_wo3_uniaxial();
+        let peak = |model: &DrudeLorentzParams| {
+            (300..=3000)
+                .map(|i| f64::from(i) * 1e-3)
+                .max_by(|a, b| {
+                    let la = model.loss_function(a * EV_TO_RADS);
+                    let lb = model.loss_function(b * EV_TO_RADS);
+                    la.total_cmp(&lb)
+                })
+                .unwrap()
+        };
+        let (c_axis, ab_plane) = (peak(&uni.parallel), peak(&uni.perpendicular));
+        assert!((c_axis - 1.8).abs() / 1.8 < 0.05, "c-axis loss peak at {c_axis} eV");
+        assert!((ab_plane - 1.2).abs() / 1.2 < 0.05, "ab-plane loss peak at {ab_plane} eV");
+    }
+
+    #[test]
     fn test_cs_wo3_birefringence() {
         let uni = cs_wo3_uniaxial();
         let omega = 0.5 * EV_TO_RADS; // IR: anisotropy is strong
