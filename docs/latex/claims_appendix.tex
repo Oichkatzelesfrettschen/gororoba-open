@@ -3,7 +3,7 @@
 
 \section{Claims Evidence Matrix}\label{sec:claims-appendix}
 
-Total claims: 1300.  Statuses: Closed/Analogy (1), Closed/Methodology-Insufficient (2), Closed/Negative-Result (4), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (3), Closed/Source-Insufficient (1), Closed/Toy (2), Established (6), Provisional (128), Refuted (56), Superseded (11), Theoretical (2), Verified (1080).
+Total claims: 1609.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (129), Refuted (124), Superseded (32), Theoretical (3), Verified (1248).
 
 \begin{longtable}{|l|p{7cm}|l|l|l|}
 \hline
@@ -20,7 +20,7 @@ C-002 & 16D sedenions have zero divisors and lose norm composition. & Verified &
 \hline
 C-003 & "42 assessors" / "7 box-kites" organize primitive sedenion zero divisors. & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
-C-004 & The relevant symmetry group count is `PSL(2,7) has order 168` and an explicit 168-element action is... & Verified & -- & `docs/SEDENION\_ATLAS.md`,... \\
+C-004 & The relevant symmetry group count is `PSL(2,7) has order 168` and an explicit 168-element action is... & Refuted & -- & `docs/SEDENION\_ATLAS.md`,... \\
 \hline
 C-005 & "The geometry of sedenion zero divisors" (Reggiani, 2024) implies specific manifold identifications... & Verified & -- & `crates/algebra\_analysis/src/grassm... \\
 \hline
@@ -62,7 +62,7 @@ C-023 & Toy model: interpret the CD associator as a discrete connection/holonomy
 \hline
 C-024 & C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64... & Verified & -- & `cpp/`,... \\
 \hline
-C-025 & GWTC-3 black hole sky positions cluster around projected sedenion zero-divisor coordinates... & Refuted & -- & `docs/stellar\_cartography/theory/HY... \\
+C-025 & GWTC-3 black hole sky positions cluster around projected sedenion zero-divisor coordinates... & Refuted & -- & `crates/stats\_core/src/ultrametric/... \\
 \hline
 C-026 & Speculative program: if a statistically significant "lower mass gap" (\textasciitilde{}2.5-5 M\_sun) is established,... & Closed/Research-Program & -- & `docs/stellar\_cartography/theory/HY... \\
 \hline
@@ -70,7 +70,7 @@ C-027 & Toy model: define D\_eff(rho) = 3 - k*log10(rho/rho\_vac). With rho\_h(M
 \hline
 C-028 & Aut(S) = G2 x S3; no continuous symmetry beyond G2 emerges from sedenions. The S3 factor permutes... & Verified & -- & `docs/convos/pdf\_extract\_3f6ee1e837... \\
 \hline
-C-029 & Three fermion generations arise from the C tensor S decomposition into three C tensor O subalgebras... & Verified & -- & `docs/BIBLIOGRAPHY.md` (Gillard \&... \\
+C-029 & Three fermion generations arise from the C tensor S decomposition into three C tensor O subalgebras... & Superseded & -- & `docs/BIBLIOGRAPHY.md` (Gillard \&... \\
 \hline
 C-030 & Any sedenion-valued action/Lagrangian with products of 3+ fields must specify a bypass mechanism... & Verified & -- & `docs/convos/pdf\_extract\_3f6ee1e837... \\
 \hline
@@ -152,7 +152,7 @@ C-068 & Sedenion 84-ZD interaction matrix eigenvalue spectrum matches PDG partic
 \hline
 C-069 & Three octonionic subalgebra principal angles reproduce PMNS neutrino mixing angles. & Refuted & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-070 & CD associator power spectrum shape matches NANOGrav GW background. & Closed/Methodology-Insufficient & -- & `docs/external\_sources/C070\_NANOGRA... \\
+C-070 & CD associator power spectrum shape matches NANOGrav GW background. & Closed/Methodology-Insufficient & -- & `crates/gororoba\_cli\_data/src/bin/c... \\
 \hline
 C-071 & FRB dispersion measures exhibit p-adic ultrametric structure. & Refuted & -- & `crates/stats\_core/src/ultrametric/... \\
 \hline
@@ -216,51 +216,51 @@ C-100 & Flexibility identity A(x,y,x)=0 holds exactly at all tested CD dimension
 \hline
 C-101 & Flexibility identity A(x,y,x)=0 holds at ALL Cayley-Dickson dimensions through 2048. & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1010 & At 128D (Routons) and 256D (Voudons), discrete Cayley-Dickson algebraic violations average out into... & Provisional & -- & CURRENT::PATH... \\
+C-1010 & At 128D (Routons) and 256D (Voudons), discrete Cayley-Dickson algebraic violations average out into... & Refuted & -- & CURRENT::PATH... \\
 \hline
 C-102 & Alternativity ratio||A(x,x,y)||\textasciicircum{}2 /||A(x,y,z)||\textasciicircum{}2 converges to approximately 1/2 as dim -> infinity. & Verified & -- & `src/scripts/analysis/c102\_alt\_rati... \\
 \hline
-C-1020 & Physical forces emerge as resonant modes within successive Cayley-Dickson layers: 1D (Gravity), 4D... & Provisional & -- & docs/research/high\_dimensional\_alge... \\
+C-1020 & Physical forces emerge as resonant modes within successive Cayley-Dickson layers: 1D (Gravity), 4D... & Refuted & -- & docs/research/high\_dimensional\_alge... \\
 \hline
 C-103 & ZD manifold topology shows sharp percolation transition at angular distance \textasciitilde{}1.0-1.2 radians. & Verified & -- & `src/scripts/analysis/c103\_zd\_topol... \\
 \hline
-C-1030 & The Riemann Resonance Law: The distribution of Riemann zeros dictates the stable resonance states... & Provisional & -- & docs/research/high\_dimensional\_alge... \\
+C-1030 & The Riemann Resonance Law: The distribution of Riemann zeros dictates the stable resonance states... & Refuted & -- & docs/research/high\_dimensional\_alge... \\
 \hline
 C-104 & Cross-term correlation decay is better modeled by inverse polynomial or log-corrected power law... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1040 & Non-local correlation in the 512D Eriston vacuum models entanglement as a shared zero-divisor path,... & Provisional & -- & crates/algebra\_analysis/src/bell\_in... \\
+C-1040 & Non-local correlation in the 512D Eriston vacuum models entanglement as a shared zero-divisor path,... & Refuted & -- & crates/algebra\_analysis/src/bell\_in... \\
 \hline
 C-105 & Associator tensor SV ratio grows as dim\textasciicircum{}1.65, extending from dim=8 through dim=32. & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1050 & The Higgs Vacuum Expectation Value (VEV) is a topological requirement for the stability of the... & Provisional & -- & crates/algebra\_analysis/src/particl... \\
+C-1050 & The Higgs Vacuum Expectation Value (VEV) is a topological requirement for the stability of the... & Closed/Research-Program & -- & crates/algebra\_analysis/src/particl... \\
 \hline
 C-106 & Non-diagonal zero divisors exist at dim=32 with kernel dimension exactly 4 and 30 nonzero... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1060 & Transitioning from 1D scalar time to 2D Complex Time (tau = t + i*epsilon) enables the engine to... & Provisional & -- & crates/gr\_core/src/nbody\_integratio... \\
+C-1060 & Transitioning from 1D scalar time to 2D Complex Time (tau = t + i*epsilon) enables the engine to... & Superseded & -- & crates/gr\_core/src/nbody\_integratio... \\
 \hline
 C-107 & Flexibility identity A(x,y,x)=0 holds to machine precision through dim=2048, with max deviations... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1070 & The Intention Operator (Phi\_I0) acts as a 'subjective coherence' filter (Maxwell's Demon) that... & Provisional & -- & crates/quantum\_core/src/intention\_o... \\
+C-1070 & The Intention Operator (Phi\_I0) acts as a 'subjective coherence' filter (Maxwell's Demon) that... & Closed/Research-Program & -- & crates/quantum\_core/src/intention\_o... \\
 \hline
 C-108 & Alternativity ratio converges to R\_inf = 0.514 +/- 0.003, consistently above 1/2 at 4.0 sigma,... & Verified & -- & `src/scripts/analysis/c108\_alt\_rati... \\
 \hline
-C-1080 & A scale-invariant fractal spacetime metric with Df \textasciitilde{} 2.7 provides a unified analytic explanation... & Provisional & -- & crates/gr\_core/src/fractal\_metric.r... \\
+C-1080 & A scale-invariant fractal spacetime metric with Df \textasciitilde{} 2.7 provides a unified analytic explanation... & Refuted & -- & crates/gr\_core/src/fractal\_metric.r... \\
 \hline
 C-109 & Random probing fails to find algebraic ZDs; diagonal ZDs lifted via CD doubling exhibit kernel... & Verified & -- & `src/scripts/analysis/c109\_zd\_const... \\
 \hline
-C-1090 & The CMB Axis of Evil alignment emerges from high-order non-associative torques induced by the 1024D... & Provisional & -- & crates/cosmology\_core/src/deka\_voud... \\
+C-1090 & The CMB Axis of Evil alignment emerges from high-order non-associative torques induced by the 1024D... & Refuted & -- & crates/cosmology\_core/src/deka\_voud... \\
 \hline
 C-110 & Associator tensor has multilinear rank (dim-1, dim-1, dim-1) with cubic symmetry, and CP lower... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1100 & Grand Unification: The Cayley-Dickson tower from 1D to 1024D is the hidden source code of physical... & Provisional & -- & crates/gororoba\_engine/src/singular... \\
+C-1100 & Grand Unification: The Cayley-Dickson tower from 1D to 1024D is the hidden source code of physical... & Closed/Research-Program & -- & crates/gororoba\_engine/src/singular... \\
 \hline
-C-1101 & Body-specific 64D embedding with Earth(1-21)/Moon(22-42)/Sun(43-63) triad-per-block structure... & Provisional & -- & crates/gr\_core/src/forces/chingon\_b... \\
+C-1101 & Body-specific 64D embedding with Earth(1-21)/Moon(22-42)/Sun(43-63) triad-per-block structure... & Refuted & -- & crates/gr\_core/src/forces/chingon\_b... \\
 \hline
-C-1102 & Three-body non-associative torques arise from cross-block AVT coupling: violations spanning block... & Provisional & -- & crates/gr\_core/src/forces/chingon\_b... \\
+C-1102 & Three-body non-associative torques arise from cross-block AVT coupling: violations spanning block... & Verified & -- & crates/gr\_core/src/forces/chingon\_b... \\
 \hline
 C-1103 & ETA\_WAKE gravitational focusing wake (cos(theta\_wind) density modulation) reduces Rosetta-I... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1104 & Rosetta-I flyby anomaly sign problem is structural in the 64D cross-coupling block geometry (Solar... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1104 & Rosetta-I flyby anomaly sign problem is structural in the 64D cross-coupling block geometry (Solar... & Superseded & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-1105 & CUDA GPU tensor contraction (FP32) matches CPU (f64) flyby results at 64D within f32 precision... & Verified & -- & crates/lbm\_3d\_cuda/src/chingon\_gpu.... \\
 \hline
@@ -318,7 +318,7 @@ C-1129 & Sedenion zero-divisor graph has at least 1 edge: there exist nonzero a,
 \hline
 C-113 & Moufang ratio||M(a,b,c)||\textasciicircum{}2/||A(a,b,c)||\textasciicircum{}2 converges to M\_inf = 1.561 +/- 0.017, consistent with... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1130 & CHSH classical bound |S| <= 4 for bounded correlations E in [-1,1]. Tsirelson bound 2*sqrt(2) > 2,... & Verified & -- & proofs/theories/BellCHSH.v... \\
+C-1130 & CHSH classical bound |S| <= 4 for bounded correlations E in [-1,1]. Tsirelson bound 2*sqrt(2) > 2,... & Superseded & -- & proofs/theories/BellCHSH.v... \\
 \hline
 C-1131 & Fractal metric scaling factor is positive for D\_f in (2,3): the exponent D\_f-3 is in (-1,0), ratio... & Verified & -- & proofs/theories/FractalMetricPositi... \\
 \hline
@@ -330,19 +330,19 @@ C-1134 & The Cayley-Dickson braid introduces positive topological friction for d
 \hline
 C-1135 & Each of the 7 sedenion box-kites K\_\{2,2,2\} has exactly 2 fusion channels when assessor pairs are... & Verified & -- & proofs/verified/C1135\_BoxKiteFusion... \\
 \hline
-C-1136 & Topological friction scales approximately as F \textasciitilde{} L * (1 - 2/n) * ||AVT||\_rms. Empirical: friction... & Provisional & -- & crates/algebra\_experimental/src/maj... \\
+C-1136 & Topological friction scaling follows a resonant spatial cross-correlation pattern in the... & Verified & -- & reports/nanograv\_falsification\_repo... \\
 \hline
 C-1137 & The 7 missing ZD graph edges (involution pairs i, i XOR 8 for i=1..7) exhibit a QUANTIZED... & Verified & -- & proofs/verified/C1137\_MissingEdgeQu... \\
 \hline
 C-1138 & Wick rotation exponentially damps topological friction: F(theta) = F(0) * exp(-H * sin(theta)) is... & Verified & -- & proofs/verified/C1138\_WickDampingFr... \\
 \hline
-C-1139 & Braid-aligned CHSH test at dim=16: S = -1.536 +/- 0.040. Does not violate classical bound |S| < 2.... & Provisional & -- & crates/algebra\_experimental/src/maj... \\
+C-1139 & Braid-aligned CHSH test at dim=16: S = -1.536 +/- 0.040. Does not violate classical bound |S| < 2.... & Verified & -- & crates/algebra\_experimental/src/maj... \\
 \hline
 C-114 & Full power-associativity x\textasciicircum{}a * x\textasciicircum{}b = x\textasciicircum{}\{a+b\} holds for all (a,b) with a+b <= 8 at all CD dimensions... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-1140 & Quantized gap theorem at dim=32 (Pathion): |[e\_i, e\_k, e\_\{i XOR 16\}]|\textasciicircum{}2 = 4 for all 15 involution... & Verified & -- & proofs/verified/C1140a\_PathionGap\_1... \\
 \hline
-C-1141 & ZD graph general structure: for dim >= 16, the zero-divisor graph has (dim/2 - 1) missing edges and... & Verified & -- & proofs/verified/C1141\_ZDGraphGenera... \\
+C-1141 & ZD graph general structure: for dim >= 16, the zero-divisor graph has (dim/2 - 1) missing edges and... & Superseded & -- & proofs/verified/C1141\_ZDGraphGenera... \\
 \hline
 C-1142 & XOR Scatter/Gather duality: (i XOR j) XOR j = i (involution), j -> i XOR j is injective and... & Verified & -- & proofs/verified/C1142\_XORScatterGat... \\
 \hline
@@ -350,27 +350,27 @@ C-1143 & NFW DM halo gravitational perturbation on solar wind density at 1 AU is
 \hline
 C-1144 & DM wind anisotropy (eta\_wake > 0) produces upstream/downstream solar wind density asymmetry that... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs \\
 \hline
-C-1145 & Ratio of DM gravitational force to Lorentz force in magnetized solar wind at 1 AU is O(10\textasciicircum{}-12),... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs,... \\
+C-1145 & Ratio of DM gravitational force to Lorentz force in magnetized solar wind at 1 AU is O(10\textasciicircum{}-12),... & Refuted & -- & crates/lbm\_3d/src/dm\_force.rs,... \\
 \hline
 C-1146 & Complete exhaustive enumeration of CD tower alternator violations from 16D to 16384D: 16D=336,... & Verified & -- & crates/algebra\_experimental/src/cd\_... \\
 \hline
-C-1147 & OMNI2 B-field components (Bx, By, Bz GSE) correlate with raw ACE MAG L2 16-sec hourly averages at... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1147 & OMNI2 B-field components (Bx, By, Bz GSE) correlate with raw ACE MAG L2 16-sec hourly averages at... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1148 & ACE SWEPAM and WIND SWE proton density and bulk speed correlate at Pearson r > 0.90 for overlapping... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1148 & ACE SWEPAM and WIND SWE proton density and bulk speed correlate at Pearson r > 0.90 for overlapping... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-1149 & WIND SWE+MFI data yields |F\_DM|/|F\_Lorentz| \textasciitilde{} O(10\textasciicircum{}-12) in the D3Q19 LBM+MHD simulation, confirming... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-115 & The commutator [a,b] and associator A(a,b,c) are asymptotically orthogonal in high-dimensional CD... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1150 & High-resolution WIND MFI 3-second data in the shock ramp regime (CME front at L1) yields... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1150 & High-resolution WIND MFI 3-second data in the shock ramp regime (CME front at L1) yields... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-1151 & STEREO-A PLASTIC+IMPACT/MAG triangulated 3D IC yields |F\_DM|/|F\_Lorentz| \textasciitilde{} O(10\textasciicircum{}-12), confirming... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1152 & The multi-spacecraft DM null result (O(10\textasciicircum{}-12) across OMNI, WIND, ACE MAG, STEREO-A) is... & Provisional & -- & registry/experiments.toml (E-113) \\
+C-1152 & The multi-spacecraft DM null result (O(10\textasciicircum{}-12) across OMNI, WIND, ACE MAG, STEREO-A) is... & Refuted & -- & registry/experiments.toml (E-113) \\
 \hline
-C-1153 & The CD tower dark sector instability (dark x dark -> Leech, 100\% escape rate at dim=32) provides an... & Provisional & -- & crates/algebra\_experimental/src/lee... \\
+C-1153 & The CD tower dark sector instability (dark x dark -> Leech, 100\% escape rate at dim=32) provides an... & Closed/Research-Program & -- & crates/algebra\_experimental/src/lee... \\
 \hline
-C-1154 & DM-baryon scattering cross-section detection threshold in magnetized solar wind at 1 AU:... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs... \\
+C-1154 & DM-baryon scattering cross-section detection threshold in magnetized solar wind at 1 AU:... & Refuted & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
 C-1155 & Asymmetric dark matter mass m\_chi \textasciitilde{} 5 m\_b \textasciitilde{} 4.7-5.0 GeV/c\textasciicircum{}2 (from Omega\_DM/Omega\_b \textasciitilde{} 5.4) yields... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
@@ -378,9 +378,9 @@ C-1156 & DM null invariance across the full heliosphere: max|F\_DM|/max|F\_Loren
 \hline
 C-1157 & Radial density profile n(r) = n\_0*(r\_0/r)\textasciicircum{}2 with residual < 20\% for r in [1, 100] AU. Solar wind... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1158 & Biaxial topological invariance: RTN->GSE coordinate transformation with 7.25 deg solar axial tilt... & Provisional & -- & crates/data\_core/src/catalogs/stere... \\
+C-1158 & Biaxial topological invariance: RTN->GSE coordinate transformation with 7.25 deg solar axial tilt... & Refuted & -- & crates/data\_core/src/catalogs/stere... \\
 \hline
-C-1159 & Anomalous viscosity regime: LBM BGK collision operator is valid for Knudsen number Kn < 100... & Provisional & -- & crates/data\_core/src/catalogs/wind\_... \\
+C-1159 & Anomalous viscosity regime: LBM BGK collision operator is valid for Knudsen number Kn < 100... & Refuted & -- & crates/data\_core/src/catalogs/wind\_... \\
 \hline
 C-116 & L-BFGS-B gradient descent finds non-diagonal ZDs at dim=16, 32, and 64, ALL with kernel dimension... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -388,31 +388,31 @@ C-1160 & Chapman-Enskog Galilean restoration: the Guo forcing scheme's force-cor
 \hline
 C-1161 & Drag coefficient independence: the dimensionless kappa precomputation absorbs all unit conversions... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
-C-1162 & Parker spiral scaling verified by multi-spacecraft data: B\_r(r) \textasciitilde{} r\textasciicircum{}-2 (magnetic flux conservation)... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1162 & Parker spiral scaling verified by multi-spacecraft data: B\_r(r) \textasciitilde{} r\textasciicircum{}-2 (magnetic flux conservation)... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1163 & Ulysses fast/slow bimodality: v\_polar > 1.5 * v\_equatorial for |heliographic latitude| > 30 deg.... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1163 & Ulysses fast/slow bimodality: v\_polar > 1.5 * v\_equatorial for |heliographic latitude| > 30 deg.... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1164 & Voyager termination shock at 84-94 AU is consistent with MHD simulation boundary conditions. V1... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1164 & Voyager termination shock at 84-94 AU is consistent with MHD simulation boundary conditions. V1... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1165 & Pioneer-Voyager radial consistency: proton number density n(r) agrees within 30\% at overlapping... & Provisional & -- & crates/data\_core/src/catalogs/pione... \\
+C-1165 & Sedenion zero-divisor (ZD) coupling in 128\textasciicircum{}3 CUDA BF16 LBM simulations acts as a dynamical... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1166 & Outer heliosphere Knudsen boundary: LBM validity boundary at r \textasciitilde{} 30-50 AU for quiet solar wind.... & Provisional & -- & crates/data\_core/src/catalogs/wind\_... \\
+C-1166 & Outer heliosphere Knudsen boundary: LBM validity boundary at r \textasciitilde{} 30-50 AU for quiet solar wind.... & Refuted & -- & crates/data\_core/src/catalogs/wind\_... \\
 \hline
-C-1167 & Distance-dependent NFW force monotonically increases with heliocentric distance r (enclosed mass... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs... \\
+C-1167 & Distance-dependent NFW force monotonically increases with heliocentric distance r (enclosed mass... & Refuted & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
 C-1168 & LBM mass conservation < 10\textasciicircum{}-10 at extended radial domain [1, 100] AU with NFW gravitational... & Provisional & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
-C-1169 & Multi-spacecraft temporal coherence at overlapping epochs: when two spacecraft (e.g., Voyager 1 and... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1169 & Multi-spacecraft temporal coherence at overlapping epochs: when two spacecraft (e.g., Voyager 1 and... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-117 & Associator tensor spectral gap is nearly constant (\textasciitilde{}3.0) while effective rank grows as dim\textasciicircum{}0.80.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-1170 & Phi\_i exact source term preserves mass to f64 machine precision (relative error < 10\textasciicircum{}-14 over 1000... & Verified & -- & crates/lbm\_3d/tests/test\_guo\_forcin... \\
 \hline
-C-1171 & Gleeson-Axford modulation potential phi(r) computed from real LBM solar wind velocity profile... & Provisional & -- & crates/cr\_transport/src/modulation.... \\
+C-1171 & Gleeson-Axford modulation potential phi(r) computed from real LBM solar wind velocity profile... & Refuted & -- & crates/cr\_transport/src/modulation.... \\
 \hline
 C-1172 & Rigidity spectrum at 1 AU predicted by the FGA J(r,E) = J\_ISM(E+phi) * kinematic\_factor matches... & Provisional & -- & crates/cr\_transport/src/modulation.... \\
 \hline
-C-1173 & Adiabatic deceleration shifts the peak rigidity of an initial Gaussian distribution downward by... & Provisional & -- & crates/cr\_transport/src/solver.rs... \\
+C-1173 & Adiabatic deceleration shifts the peak rigidity of an initial Gaussian distribution downward by... & Refuted & -- & crates/cr\_transport/src/solver.rs... \\
 \hline
 C-1174 & Parallel diffusion kappa\_par \textasciitilde{} B\textasciicircum{}-1 scaling: doubling B at fixed rigidity halves kappa\_par to... & Verified & -- & crates/cr\_transport/src/diffusion.r... \\
 \hline
@@ -422,7 +422,7 @@ C-1176 & The Dutton \& Maccio (2014) + Prada et al. (2012) concentration-mass re
 \hline
 C-1177 & Bartol Research Institute FTP archive serves Voyager 2 hourly merged data in legacy NSSDC/COHO... & Verified & -- & crates/data\_core/src/catalogs/voyag... \\
 \hline
-C-1178 & AMDA HAPI provides Pioneer 10/11 MAG-only hourly data (RTN) without plasma parameters. Coverage:... & Provisional & -- & bin/fetch\_pioneer.py... \\
+C-1178 & AMDA HAPI provides Pioneer 10/11 MAG-only hourly data (RTN) without plasma parameters. Coverage:... & Verified & -- & crates/data\_core/src/catalogs/pione... \\
 \hline
 C-1179 & AMDA HAPI provides PSP SPC moments + MAG 1-min + orbit data, enabling full inner heliosphere... & Verified & -- & crates/data\_core/src/catalogs/psp.r... \\
 \hline
@@ -430,17 +430,17 @@ C-118 & The Jordan identity J(x\textasciicircum{}2, y, x) = (x\textasciicircum{}
 \hline
 C-1180 & AMDA HAPI provides Helios 1/2 proton corefit + MAG data, enabling inner heliosphere (0.29-0.98 AU)... & Verified & -- & crates/data\_core/src/catalogs/helio... \\
 \hline
-C-1181 & Multi-provider fallback chain for Voyager 2 (SPDF -> Bartol -> AMDA) provides data continuity when... & Verified & -- & bin/fetch\_voyager.py... \\
+C-1181 & Multi-provider fallback chain for Voyager 2 (SPDF -> Bartol -> AMDA) provides data continuity when... & Verified & -- & crates/data\_core/src/catalogs/voyag... \\
 \hline
-C-1182 & Solar Orbiter AMDA lane provides MAG + RPW electron density only (PARTIAL). SWA proton plasma... & Provisional & -- & bin/fetch\_solo.py (BLOCKER\_NOTE,... \\
+C-1182 & Solar Orbiter AMDA lane provides MAG + RPW electron density only (PARTIAL). SWA proton plasma... & Provisional & -- & crates/data\_core/src/catalogs/solo.... \\
 \hline
-C-1183 & New Horizons SWAP data has no known alternate provider besides SPDF. AMDA catalog (1065 datasets,... & Provisional & -- & data/external/SOURCES.toml... \\
+C-1183 & New Horizons SWAP data has no known alternate provider besides SPDF. AMDA catalog (1065 datasets,... & Refuted & -- & data/external/SOURCES.toml... \\
 \hline
-C-1184 & AMDA HAPI provides Ulysses full plasma+MAG data via ulys-bai-mom (SWOOPS proton moments) +... & Verified & -- & bin/fetch\_ulysses.py... \\
+C-1184 & AMDA HAPI provides Ulysses full plasma+MAG data via ulys-bai-mom (SWOOPS proton moments) +... & Verified & -- & crates/data\_core/src/catalogs/ulyss... \\
 \hline
-C-1185 & AMDA HAPI provides Juno cruise phase plasma+MAG via juno-jadel5-protmom (JADE-L5 proton moments) +... & Verified & -- & bin/fetch\_juno.py... \\
+C-1185 & AMDA HAPI provides Juno cruise phase plasma+MAG via juno-jadel5-protmom (JADE-L5 proton moments) +... & Verified & -- & crates/data\_core/src/catalogs/juno.... \\
 \hline
-C-1186 & AMDA HAPI provides Wind SWE+MFI merged data via wnd-swe-kp (plasma) + wnd-mfi-kp (MAG GSE). Wind at... & Verified & -- & bin/fetch\_wind.py... \\
+C-1186 & AMDA HAPI provides Wind SWE+MFI merged data via wnd-swe-kp (plasma) + wnd-mfi-kp (MAG GSE). Wind at... & Verified & -- & crates/data\_core/src/catalogs/wind.... \\
 \hline
 C-1187 & All four GSFC endpoints (SPDF, CDAWeb, COHOWeb, OMNIWeb) return ERR\_CONNECTION\_REFUSED at the TCP... & Verified & -- & data/external/SOURCES.toml... \\
 \hline
@@ -542,59 +542,59 @@ C-1230 & MHD simulation IC loading extracts u\_sw from the x=0 inflow face (medi
 \hline
 C-1231 & The 9-band magnonic tight-binding model reproduces a Dirac cone at the K point of the hexagonal BZ... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-1232 & The kagome flat band near 2.08 GHz has bandwidth < 0.05 GHz in the inversion-symmetric 9-band... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+C-1232 & The kagome flat band near 2.08 GHz has bandwidth < 0.05 GHz in the inversion-symmetric 9-band... & Refuted & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-1233 & The total Chern number equals zero for all 9 bands when inversion symmetry is preserved, as... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1233 & The total Chern number equals zero for all 9 bands when inversion symmetry is preserved, as... & Superseded & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
 C-1234 & Valley Chern numbers satisfy VCN(K) = -VCN(K') when the total Chern number is zero, following from... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1235 & Inversion symmetry breaking (nonzero delta\_eps\_s, delta\_eps\_p) opens a gap at the Dirac point at K,... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+C-1235 & Inversion symmetry breaking (nonzero delta\_eps\_s, delta\_eps\_p) opens a gap at the Dirac point at K,... & Verified & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-1236 & The flat band DOS enhancement is proportional to 1/bandwidth, reaching \textasciitilde{}1000x for the kagome flat... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1236 & The flat band DOS enhancement is proportional to 1/bandwidth, reaching \textasciitilde{}1000x for the kagome flat... & Superseded & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1237 & A point defect (missing kagome site) in the magnonic crystal supports a localized mode with quality... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+C-1237 & A point defect (missing kagome site) in the magnonic crystal supports a localized mode with quality... & Refuted & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-1238 & Two adjacent point defects exhibit mode splitting of approximately 0.18 GHz at nearest-neighbor... & Provisional & -- & Kaman et al. (2026) Sec. V.B,... \\
+C-1238 & Two adjacent point defects exhibit mode splitting of approximately 0.18 GHz at nearest-neighbor... & Refuted & -- & Kaman et al. (2026) Sec. V.B,... \\
 \hline
 C-1239 & A domain wall between regions with opposite inversion breaking supports valley-polarized boundary... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-124 & The flexibility identity (ab)(ca) = a((bc)a) holds exactly through dim=8 (octonions) and is lost at... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-124 & The flexibility identity (ab)(ca) = a((bc)a) holds exactly through dim=8 (octonions) and is lost at... & Superseded & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1240 & The Holstein-Primakoff linearization for YIG magnons is valid when magnon occupation n << 2S = 28.4... & Provisional & -- & crates/quantum\_core/src/magnonic.rs... \\
+C-1240 & The Holstein-Primakoff linearization for YIG magnons is valid when magnon occupation n << 2S = 28.4... & Refuted & -- & crates/quantum\_core/src/magnonic.rs... \\
 \hline
-C-1241 & The hexagonal BZ high-symmetry path Gamma-M-K-Gamma correctly uses M = b1/2, K = (2*b1 + b2)/3 in... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1241 & The hexagonal BZ high-symmetry path Gamma-M-K-Gamma correctly uses M = b1/2, K = (2*b1 + b2)/3 in... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1242 & The Bloch Hamiltonian H(k) constructed by hamiltonian\_at\_k() is Hermitian for all k, guaranteed by... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1242 & The Bloch Hamiltonian H(k) constructed by hamiltonian\_at\_k() is Hermitian for all k, guaranteed by... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1243 & Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1243 & Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
 C-1244 & Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1245 & The 9-band orbital basis decomposes into s-type (indices 0,3,6,7,8) and p-type (indices 1,2,4,5)... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+C-1245 & The 9-band orbital basis decomposes into s-type (indices 0,3,6,7,8) and p-type (indices 1,2,4,5)... & Verified & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
 C-1246 & Berry curvature is sharply peaked at the K and K' valleys for the Dirac bands, with negligible... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1247 & Parameter sweep of d/a (hole diameter to lattice constant ratio) shows the Dirac gap closes at... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1247 & Parameter sweep of d/a (hole diameter to lattice constant ratio) shows the Dirac gap closes at... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1248 & The 9-band magnonic model maps exactly to the generic TightBindingModel framework, demonstrating... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+C-1248 & The 9-band magnonic model maps exactly to the generic TightBindingModel framework, demonstrating... & Verified & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
-C-1249 & The homogeneous magnon frequency at k=0 is omega\_0 = gamma * mu\_0 * (B\_ext/mu\_0 + M\_s), giving \textasciitilde{}6.3... & Provisional & -- & crates/quantum\_core/src/magnonic.rs... \\
+C-1249 & The homogeneous magnon frequency at k=0 is omega\_0 = gamma * mu\_0 * (B\_ext/mu\_0 + M\_s), giving \textasciitilde{}6.3... & Refuted & -- & crates/quantum\_core/src/magnonic.rs... \\
 \hline
 C-125 & Artin's theorem (2-generated subalgebras are associative) holds through dim=8 and fails at dim=16.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1250 & Valley Chern numbers are approximately +/-0.5 for the Dirac bands with small inversion breaking,... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1250 & Valley Chern numbers are approximately +/-0.5 for the Dirac bands with small inversion breaking,... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
 C-1251 & The 84x84 Reggiani partner adjacency matrix has exactly 5 distinct eigenvalues \{-4, -2, 0, +2, +4\}... & Verified & -- & crates/algebra\_analysis/src/reggian... \\
 \hline
 C-1252 & The zero eigenvalue of the partner adjacency matrix has degeneracy 42 (= 84/2 = number of primitive... & Verified & -- & crates/algebra\_analysis/src/reggian... \\
 \hline
-C-1253 & The partner graph spectrum degeneracy pattern \{7, 14, 42, 14, 7\} factorizes as \{1, 2, 6, 2, 1\} * 7,... & Provisional & -- & crates/algebra\_analysis/src/reggian... \\
+C-1253 & The partner graph spectrum degeneracy pattern \{7, 14, 42, 14, 7\} factorizes as \{1, 2, 6, 2, 1\} * 7,... & Verified & -- & crates/algebra\_analysis/src/reggian... \\
 \hline
 C-1254 & The FHS single-band Berry curvature algorithm produces incorrect individual Chern numbers at band... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
 C-1255 & The D=16 ZD motif graph flat band fraction is exactly 0.5 (21/42 zero eigenvalues from... & Verified & -- & crates/algebra\_analysis/src/crystal... \\
 \hline
-C-1256 & The D=32 ZD motif graph has integer spectrum and flat band fraction = 0.5 (from 15 components, 210... & Verified & -- & crates/algebra\_analysis/src/crystal... \\
+C-1256 & The D=32 ZD motif graph has integer spectrum and flat band fraction = 0.5 (from 15 top-level... & Verified & -- & crates/algebra\_analysis/src/crystal... \\
 \hline
 C-1257 & Flat band fraction scaling is constant at 0.5 across D=16 and D=32, with zero residual, implying... & Verified & -- & crates/algebra\_analysis/src/flat\_ba... \\
 \hline
@@ -618,7 +618,7 @@ C-1265 & GalaxyDfRecord CSV serialization preserves all 15 columns in a header-c
 \hline
 C-1266 & Bootstrap CI for D\_f sweep is deterministic: identical seed produces identical confidence intervals... & Verified & -- & crates/cosmology\_core/src/galaxy\_pi... \\
 \hline
-C-1267 & GPU box-counting CUDA kernel uses warp-level ballot reduction (matching dark\_halo\_detector pattern)... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_box\_... \\
+C-1267 & GPU box-counting CUDA kernel uses warp-level ballot reduction (matching dark\_halo\_detector pattern)... & Verified & -- & crates/lbm\_3d\_cuda/src/kernels\_box\_... \\
 \hline
 C-1268 & Multi-galaxy D\_f sweep pipeline (prepare\_galaxy) correctly filters invalid galaxies (NaN, r\_e=0,... & Verified & -- & crates/cosmology\_core/src/galaxy\_pi... \\
 \hline
@@ -640,7 +640,7 @@ C-1275 & SoA init kernel accepts AoS host input and transposes internally: publi
 \hline
 C-1276 & SoA force field uses host-side AoS-to-SoA transposition: force[comp*N+idx] layout required by SoA... & Verified & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
-C-1277 & Batch SoA kernel supports 4D indexing for multi-galaxy processing: w = linear/N selects galaxy, idx... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
+C-1277 & Batch SoA kernel supports 4D indexing for multi-galaxy processing: w = linear/N selects galaxy, idx... & Verified & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
 C-1278 & MRT collision operator alone does not fix f64 LBM divergence at high density contrast. BGK and MRT... & Provisional & -- & E-162 step-by-step telemetry \\
 \hline
@@ -648,11 +648,11 @@ C-1279 & Plummer softening (eps=0.5*dx) + density floor >= 0.045 + MRT collision
 \hline
 C-128 & The conjugate inverse x\textasciicircum{}\{-1\} = conj(x)/||x||\textasciicircum{}2 gives x * x\textasciicircum{}\{-1\} = x\textasciicircum{}\{-1\} * x = 1 at ALL CD... & Verified & -- & `src/scripts/analysis/c128\_conjugat... \\
 \hline
-C-1280 & MRT extends the practical LBM stability limit from Ma \textasciitilde{} 0.3 (BGK) to Ma \textasciitilde{} 1.5, as demonstrated at... & Provisional & -- & E-162 floor=0.03 BGK vs MRT... \\
+C-1280 & MRT extends the practical LBM stability limit from Ma \textasciitilde{} 0.3 (BGK) to Ma \textasciitilde{} 1.5, as demonstrated at... & Refuted & -- & E-162 floor=0.03 BGK vs MRT... \\
 \hline
 C-1281 & Galaxy 9 (elliptical n=2.45) produces D\_f=2.799 at optimal parameters, within 2.6\% of the 2.7268... & Verified & -- & E-162... \\
 \hline
-C-1282 & GPU MRT collision kernel (d'Humieres D3Q19 SoA) produces D\_f within 0.05 of CPU MRT at identical... & Provisional & -- & E-163/E-164 GPU MRT sweeps \\
+C-1282 & The proposed absolute CPU/GPU MRT D\_f difference bound of 0.05 for every test galaxy at 64-cubed... & Provisional & -- & E-163/E-164 GPU MRT sweeps;... \\
 \hline
 C-1283 & GPU MRT 100-galaxy 64\textasciicircum{}3 sweep: D\_f = 2.748 +/- 0.607 (robust mean \textasciitilde{}2.88), 94/100 stable. 6 outliers... & Provisional & -- & E-163 GPU MRT 64\textasciicircum{}3 100-galaxy sweep \\
 \hline
@@ -662,47 +662,47 @@ C-1285 & GPU-resident Otsu threshold + box-counting eliminates 8 MB PCIe density
 \hline
 C-1286 & Zero-copy GPU box-counting path achieves 249ms/galaxy at 128\textasciicircum{}3, 1.54x speedup over readback path... & Provisional & -- & E-164/E-165 performance comparison \\
 \hline
-C-1287 & Resolution convergence 64\textasciicircum{}3 -> 128\textasciicircum{}3: D\_f tightens from 2.748 +/- 0.607 to 2.732 +/- 0.034 (18x... & Provisional & -- & E-163/E-166 resolution convergence... \\
+C-1287 & The historical C-1287 report gives D\_f 2.748 +/- 0.607 and 2.732 +/- 0.034 for two claimed... & Provisional & -- & data/output/audit/galaxy-retained-p... \\
 \hline
-C-1288 & GPU MRT 128\textasciicircum{}3 100-galaxy sweep: D\_f = 2.732 +/- 0.034, CI\_95 [2.725, 2.739]. All 100 galaxies... & Provisional & -- & E-166 GPU MRT 128\textasciicircum{}3 100-galaxy... \\
+C-1288 & GPU MRT 128\textasciicircum{}3 100-galaxy sweep: D\_f = 2.732 +/- 0.034, CI\_95 [2.725, 2.739]. All 100 galaxies... & Refuted & -- & E-166 GPU MRT 128\textasciicircum{}3 100-galaxy... \\
 \hline
 C-1289 & Morphological D\_f difference at 128\textasciicircum{}3 is 0.009 (disk 2.736 vs elliptical 2.727), not statistically... & Provisional & -- & E-166 disk/elliptical comparison \\
 \hline
 C-129 & The associator norm distribution concentrates as dim grows (CV -> 0.01). The distribution has... & Verified & -- & `src/scripts/analysis/c129\_associat... \\
 \hline
-C-1290 & MRT ghost-moment damping (s\_ghost=1.0) extends the stable Mach number envelope from Ma\textasciitilde{}0.3 (BGK) to... & Provisional & -- & E-167 MRT vs BGK stability envelope \\
+C-1290 & MRT ghost-moment damping (s\_ghost=1.0) provides a modest stability advantage over BGK at matched... & Refuted & -- & E-167 MRT vs BGK stability envelope \\
 \hline
-C-1291 & CD D=64 ZD partner graph flat band fraction = 1/2, extending the invariance from D=16 (proven in... & Provisional & -- & E-168 D=64 flat band fraction... \\
+C-1291 & CD D=64 ZD partner graph flat band fraction = 1/2, extending the invariance from D=16 (proven in... & Verified & -- & E-168 D=64 flat band fraction... \\
 \hline
-C-1292 & GPU thread coarsening (1 thread = 2 cells) with \_\_launch\_bounds\_\_(128, 9) achieves >= 1.15x MRT... & Provisional & -- & E-169 thread coarsening benchmark \\
+C-1292 & GPU thread coarsening (1 thread = 2 cells) with \_\_launch\_bounds\_\_(128, 9) achieves >= 1.15x MRT... & Refuted & -- & E-169 thread coarsening benchmark \\
 \hline
-C-1295 & GPU-side max-Mach-number reduction via compute\_speed\_magnitude + reduce\_max\_f32 kernels costs <... & Provisional & -- & E-172 roofline benchmark \\
+C-1295 & GPU-side max-Mach-number reduction via compute\_speed\_magnitude + reduce\_max\_f32 kernels costs <... & Refuted & -- & E-172 roofline benchmark \\
 \hline
-C-1296 & 128\textasciicircum{}3 D3Q19 MRT with thread coarsening achieves >= 60\% of theoretical RTX 4070 Ti bandwidth (504... & Provisional & -- & E-169/E-172 bandwidth analysis \\
+C-1296 & 128\textasciicircum{}3 D3Q19 MRT with thread coarsening achieves >= 60\% of theoretical RTX 4070 Ti bandwidth (504... & Verified & -- & E-169/E-172 bandwidth analysis \\
 \hline
-C-1297 & D\_f=2.73 is not a pipeline artifact: null hypothesis rejected via 6-condition control experiment.... & Provisional & -- & E-174 null hypothesis control \\
+C-1297 & D\_f=2.73 is not a pipeline artifact: null hypothesis rejected via 6-condition control experiment.... & Refuted & -- & E-174 null hypothesis control \\
 \hline
-C-1298 & CPU AoSoA layout with wide::f64x4 SIMD collision achieves >= 4x speedup over AoS scalar at 128\textasciicircum{}3... & Provisional & -- & E-175 CPU AoSoA benchmark \\
+C-1298 & CPU AoSoA layout with wide::f64x4 SIMD collision achieves >= 4x speedup over AoS scalar at 128\textasciicircum{}3... & Closed/Methodology-Insufficient & -- & E-175 CPU AoSoA benchmark \\
 \hline
 C-1299 & AoSoA (CPU) and SoA (GPU) layouts provide structural memory parity: both store the same D3Q19... & Provisional & -- & E-176 CPU/GPU cross-validation \\
 \hline
 C-130 & The associator norm||A(a,b,c)||-> sqrt(2) because (ab)c and a(bc) become uncorrelated (cos -> 0)... & Verified & -- & `src/scripts/analysis/c130\_associat... \\
 \hline
-C-1300 & MRT forward transform ILP restructure: grouping 19 moments into 4 independent clusters (conserved,... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
+C-1300 & MRT forward transform ILP restructure: grouping 19 moments into 4 independent clusters (conserved,... & Established & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
-C-1301 & MRT inverse transform yz-plane had a sign bug: f[15]..f[18] used swapped p2/n2 terms (n2 where p2... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
+C-1301 & MRT inverse transform yz-plane had a sign bug: f[15]..f[18] used swapped p2/n2 terms (n2 where p2... & Established & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
-C-1302 & CUDA Graph double-buffer bug: single-step graph capture records device pointers at capture time.... & Provisional & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
+C-1302 & CUDA Graph double-buffer bug: single-step graph capture records device pointers at capture time.... & Established & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
-C-1303 & step\_n() uses CUDA Graph pairs for bulk stepping (n/2 graph launches + 1 regular step if n odd). At... & Provisional & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
+C-1303 & step\_n() uses CUDA Graph pairs for bulk stepping (n/2 graph launches + 1 regular step if n odd). At... & Established & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
-C-1304 & Shared-memory tiled pull-scheme kernel (8x8x4 tile + 1-cell halo): cooperative striped load of 19 *... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
+C-1304 & Shared-memory tiled pull-scheme kernel (8x8x4 tile + 1-cell halo): cooperative striped load of 19 *... & Established & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
-C-1305 & 8x8x4 tile is optimal for Ada Lovelace SM 8.9 D3Q19: 256 threads = 8 warps (full occupancy... & Provisional & -- & Plan: valiant-kindling-robin.md... \\
+C-1305 & 8x8x4 tile is optimal for Ada Lovelace SM 8.9 D3Q19: 256 threads = 8 warps (full occupancy... & Established & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
 C-1306 & Multi-stream galaxy pipeline overlaps CPU galaxy preparation with GPU box-counting via 2-stream... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1307 & Smagorinsky tau mutation invalidates CUDA Graph cache: Smagorinsky LES updates tau every N steps... & Provisional & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
+C-1307 & Smagorinsky tau mutation invalidates CUDA Graph cache: Smagorinsky LES updates tau every N steps... & Established & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
 C-1308 & The DM-baryon cross-section sigma\_chi\_b = 1e-42 cm\textasciicircum{}2 in dm\_force.rs is a test fixture value, not a... & Verified & -- & crates/lbm\_3d/src/dm\_force.rs... \\
 \hline
@@ -710,7 +710,7 @@ C-1309 & The zero eigenvalue of the 84x84 Reggiani partner adjacency matrix has 
 \hline
 C-131 & Identity violation ratios are universal constants: alt/assoc -> 1/2, mouf/assoc -> 3/2, flex/assoc... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-1310 & SedenionAInfinity (C-611) constructs m\_2 from the CD product and m\_3 from the CD associator. This... & Verified & -- & crates/algebra\_analysis/src/homotop... \\
+C-1310 & SedenionAInfinity retains a candidate-operation API that constructs the Cayley-Dickson binary... & Verified & -- & crates/algebra\_analysis/src/homotop... \\
 \hline
 C-1311 & ChaCha8Rng seed=42 produces a \textasciitilde{}3-sigma low outlier in spin tomography P\_rec statistics. The... & Verified & -- & crates/spin\_tomography\_core/src/eve... \\
 \hline
@@ -718,7 +718,7 @@ C-1312 & The SKA (2030) 'Harmonic Halos' prediction -- that galactic rotation cu
 \hline
 C-1313 & For an NFW halo with ZD topological forcing (alpha\_zd > 0), the circular velocity curve v\_circ(r) =... & Provisional & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
-C-1314 & The galaxy pipeline's ZD topological forcing (alpha\_zd parameter in GalaxyPipelineConfig) modulates... & Provisional & -- & crates/cosmology\_core/src/harmonic\_... \\
+C-1314 & The galaxy pipeline's ZD topological forcing (alpha\_zd parameter in GalaxyPipelineConfig) modulates... & Verified & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
 C-1315 & x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision <... & Verified & -- & crates/algebra\_analysis/src/x87\_jac... \\
 \hline
@@ -726,7 +726,7 @@ C-1316 & Double-double (DD) arithmetic via Knuth TwoSum and Dekker TwoProduct (w
 \hline
 C-1317 & Flattening Vec<Vec<f64>> to row-major Vec<f64> and eliminating per-iteration matrix clone in the... & Verified & -- & crates/algebra\_analysis/src/x87\_jac... \\
 \hline
-C-1318 & A-A (Alternating-Address) streaming for D3Q19 LBM eliminates the ping-pong buffer (d\_f\_tmp),... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
+C-1318 & A-A (Alternating-Address) streaming for D3Q19 LBM eliminates the ping-pong buffer (d\_f\_tmp),... & Refuted & -- & crates/lbm\_3d\_cuda/src/kernels\_soa.... \\
 \hline
 C-1319 & L2 cache pinning via cuCtxSetLimit(CU\_LIMIT\_PERSISTING\_L2\_CACHE\_SIZE, 16MB) +... & Provisional & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
@@ -740,7 +740,7 @@ C-1322 & YSU-engine software pipelining (doubling outstanding L2 requests from 8
 \hline
 C-1323 & YSU-engine L2 bandwidth bottleneck 'identified but unaddressed' for hash grid: FALSIFIED by... & Verified & -- & crates/lbm\_3d\_cuda/src/lib.rs... \\
 \hline
-C-1324 & YSU-engine ld.global.ca (cache-all) hints 'mentioned as future work, never implemented': ASSESSED... & Provisional & -- & Background agent analysis... \\
+C-1324 & YSU-engine ld.global.ca (cache-all) hints 'mentioned as future work, never implemented': ASSESSED... & Provisional & -- & crates/lbm\_3d\_cuda/src/kernels\_fp32... \\
 \hline
 C-1325 & VERIFIED: Principal angle computation via acos(s) suffered catastrophic cancellation near s = +/-1.... & Verified & -- & crates/algebra\_analysis/src/grassma... \\
 \hline
@@ -758,7 +758,7 @@ C-1330 & Catalan number C\_5 = 42 = |K\_6 vertices| = |primitive sedenion assess
 \hline
 C-1331 & Synthesis: The number 42 appears in five independent algebraic contexts within the CD tower, all... & Provisional & -- & C-003, C-016, C-010, C-1262,... \\
 \hline
-C-1332 & The 7-mode harmonic halo signature is strictly falsifiable today using existing kinematic datasets.... & Provisional & -- & crates/cosmology\_core/src/harmonic\_... \\
+C-1332 & The 7-mode harmonic halo signature is strictly falsifiable today using existing kinematic datasets.... & Refuted & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
 C-1333 & x87 FP-80 Jacobi eigenvalue solver benchmarked against DD and nalgebra on 8x8 and 16x16... & Verified & -- & crates/algebra\_analysis/benches/x87... \\
 \hline
@@ -778,19 +778,19 @@ C-134 & ZD pair products at dim=16 show rich combinatorial structure: of 18 test
 \hline
 C-1340 & Harmonic halo stacking pipeline correctly detects the SPARC mass discrepancy (+13.3\% mean NFW... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1341 & The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each... & Verified & -- &  \\
+C-1341 & The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each... & Verified & -- & crates/algebra\_analysis/src/boxkite... \\
 \hline
-C-1342 & The number of motif components (box-kite generalizations) at CD dimension D is n\_components = D/2 -... & Verified & -- &  \\
+C-1342 & The number of motif components (box-kite generalizations) at CD dimension D is n\_components = D/2 -... & Superseded & -- & crates/algebra\_analysis/src/boxkite... \\
 \hline
-C-1343 & Harmonic halo stacking is parameterized by CD dimension via CdDimensionParams. The wavenumber... & Provisional & -- &  \\
+C-1343 & Harmonic halo stacking is parameterized by CD dimension via CdDimensionParams. The wavenumber... & Provisional & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
 C-1344 & Harmonic halo stacking SNR is invariant under CD dimension change (D=16 through D=1024) at N=93... & Verified & -- & E-182 (CD sweep),... \\
 \hline
 C-1345 & With N=93 SPARC galaxies, the harmonic halo detection threshold is alpha\_zd >= 0.021 (5\% of... & Verified & -- & E-182 (CD sweep),... \\
 \hline
-C-1346 & MaNGA pseudo-slit rotation curve extraction: 2D H-alpha EMLINE\_GVEL maps from MAPS files are sliced... & Provisional & -- & bin/manga\_maps\_to\_rotcurves.py,... \\
+C-1346 & MaNGA pseudo-slit rotation curve extraction: 2D H-alpha EMLINE\_GVEL maps from MAPS files are sliced... & Provisional & -- & crates/data\_core/src/catalogs,... \\
 \hline
-C-1347 & MaNGA DAPall Guillotine selection cuts (Sersic n < 2.5, 30 < i < 70 deg, H-alpha EW > 2 A, log M* >... & Verified & -- & bin/manga\_dapall\_to\_csv.py +... \\
+C-1347 & MaNGA DAPall Guillotine selection cuts (Sersic n < 2.5, 30 < i < 70 deg, H-alpha EW > 2 A, log M* >... & Verified & -- & crates/data\_core/src/catalogs::appl... \\
 \hline
 C-1348 & Moster et al. (2013) SMHM relation provides NFW halo mass priors from MaNGA stellar masses:... & Provisional & -- & crates/data\_core/src/catalogs/manga... \\
 \hline
@@ -850,7 +850,7 @@ C-1372 & The MaNGA E-183 null result (no ZD harmonic detection at SNR < 2.0) is 
 \hline
 C-1373 & The sl(2,R) spin-2 degeneracy ratio prediction P(k=1.795)/P(k=3.590) = 14:7 = 2.0 is falsified by... & Verified & -- & data/results/e183/lie\_jordan\_full.c... \\
 \hline
-C-1374 & The STFT spectrogram of the MaNGA E-183 stacked profile (harmonic-halo-signal-analysis, sigma\_x=1.5... & Verified & -- & data/results/e183/stft\_full.csv,... \\
+C-1374 & The STFT spectrogram of the MaNGA E-183 stacked profile (harmonic-halo signal-analysis, sigma\_x=1.5... & Verified & -- & data/results/e183/stft\_full.csv,... \\
 \hline
 C-1375 & i-major SoA pull-scheme D3Q19 LBM kernels improve MLUPS over AoS push-scheme at 128\textasciicircum{}3 on RTX 4070... & Verified & -- & data/benchmarks/cuda\_kernel\_baselin... \\
 \hline
@@ -996,27 +996,249 @@ C-1439 & Cross-algebra mutual information: all 6 pairwise NMI=0.000 (KSG estimat
 \hline
 C-144 & ZD kernel spectrum at dim=64 has 9 distinct values \{4, 12, 16, 20, 24, 28, 32, 36, 40\}, all... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1440 & In Cayley-Dickson algebras of dimension D >= 16, the associator flux ||[A, B, e\_c]|| around a... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1441 & For any Cayley-Dickson algebra of dimension D >= 16, the multiplicity of the sqrt(2) state in the... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1442 & For any Cayley-Dickson algebra of dimension D >= 16, the multiplicity of the 1 state in the... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1443 & For any Cayley-Dickson algebra of dimension D >= 16, the multiplicity of the 0 state in the... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1444 & The exact solution to S'(phi) = 0 via Newton-Raphson proves that the negative running of the... & Verified & -- & crates/quantum\_core/examples/analyt... \\
+\hline
+C-1445 & The Pathion Cubic Anomaly is mathematically formalized by the exact pure-Rust tight-binding... & Verified & -- & crates/algebra\_experimental/src/zd\_... \\
+\hline
+C-1446 & Dark matter halo velocity modulations via ZD Harmonic Forcing scale according to the discrete... & Verified & -- & crates/quantum\_core/examples/manifo... \\
+\hline
+C-1447 & The Flat Band Fraction (FBF) of the Cayley-Dickson zero-divisor tight-binding graph is not a... & Verified & -- & crates/algebra\_experimental/src/zd\_... \\
+\hline
+C-1448 & An exact algebraic continuous map of the CHSH associative torque observable across all orthogonal... & Verified & -- & crates/algebra\_experimental/src/exa... \\
+\hline
+C-1449 & The Algebraic York Time Correction to ADM warp metrics is strictly governed by the thermodynamic... & Verified & -- & crates/quantum\_core/examples/manifo... \\
+\hline
 C-145 & Four-element products have exactly 5 distinct bracketings. At dim=4 (associative), all are... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1450 & The Calcagni running spectral dimension parameter s of Quantum Gravity is strictly bounded and... & Verified & -- & crates/quantum\_core/examples/manifo... \\
+\hline
+C-1451 & The F4 Casimir Eigenvalue ratio epsilon = C2(26)/|Delta+(F4)| equals exactly 1/4 when evaluated... & Verified & -- & crates/algebra\_experimental/src/f4\_... \\
+\hline
+C-1452 & The Zero-Divisor (ZD) adjacency graph, when instantiated as a tight-binding magnonic crystal,... & Verified & -- & crates/quantum\_core/examples/manifo... \\
+\hline
+C-1453 & The three canonical octonionic subalgebras of the Sedenions are computationally verified to be... & Verified & -- & crates/algebra\_experimental/src/thr... \\
+\hline
+C-1454 & All 168 sedenion 2-blade zero-divisor pairs (84 unique index tuples x 2 sign variants from... & Verified & -- & crates/algebra\_analysis/src/avt.rs:... \\
+\hline
+C-1455 & Difference-normalized lepton mass fit yields weights w1=-0.6569, w2=-0.7420 with... & Verified & -- & crates/algebra\_experimental/src/lep... \\
+\hline
+C-1456 & Exhaustive CKM selector pair scan over 420 (up,down) combinations of S3-breaking braid pairs finds... & Verified & -- & crates/algebra\_experimental/src/qua... \\
+\hline
+C-1457 & PMNS neutrino mixing matrix from selector pair scan: charged lepton pair (e\_11,e\_12) and neutrino... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1458 & Electroweak mixing angle from associator flux ratio: SU(2) total flux / SU(3) total flux = 0.529... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1459 & 3-blade zero-divisor friction scan: 231 of 455 triples of sedenion basis elements produce 1+1+1... & Verified & -- & crates/algebra\_experimental/src/lep... \\
 \hline
 C-146 & Inner derivation D(a,b)(x) = [[a,b],x] + [[a,x],b] + [[x,b],a] satisfies the Leibniz rule D(xy) =... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1460 & Gresnigt Cl(8) correspondence: the three octonionic subalgebras O\_1, O\_2, O\_3 of the sedenions are... & Verified & -- & crates/algebra\_experimental/src/thr... \\
+\hline
+C-1461 & Koebisu V\_2(R\textasciicircum{}8) holonomy: all 84 standard sedenion zero-divisors satisfy the octonion-pair... & Refuted & -- & crates/algebra\_analysis/src/reggian... \\
+\hline
+C-1462 & The charged lepton CKM-optimal selector (e\_11,e\_12) is identical to the CKM up-type selector,... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1463 & Associator trilinearity formally verified from dim=16 (Sedenion) through dim=65536 (2\textasciicircum{}16) via tower... & Provisional & -- & proofs/verified/C1455\_AssociatorTri... \\
+\hline
+C-1464 & PMNS neutrino mixing angle theta\_23 = 47.1 deg (PDG 49.0, 3.9\% error) achieved via psi-automorphism... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1465 & The sedenion multiplication sign is a 2-cochain. Exhaustive reflection at dimension 16 checks... & Verified & -- & proofs/verified/C1467\_XORSignCocycl... \\
+\hline
+C-1466 & Gourlay/Gresnigt psi automorphism verified on sedenion vectors: psi\textasciicircum{}3=Id on all 16 basis elements,... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1467 & Wilmot (2505.06011) Fano 3-form verification: among the 35 unordered triples of distinct imaginary... & Verified & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1468 & Wilmot (2505.06011) 14-simplex: the sedenion cross product 3-form has 35 terms covering all... & Verified & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1469 & Wilmot (2512.07210) Algebra Stacking: H\_n = (2\textasciicircum{}n-1)(2\textasciicircum{}n-2)/6 quaternion subalgebras. H\_3=7, H\_4=35,... & Superseded & -- & crates/algebra\_experimental/src/sed... \\
+\hline
 C-147 & Alternator-associator decomposition: A(a,b,c) splits into alternating part Alt = A(a,b,c) -... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1470 & Wilmot (2512.07210) 252 = 8*28 + 7*4: sedenion non-associative triples decompose as 8 genuine... & Verified & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1471 & Wilmot (2512.07210) Aut(S) = G\_2 (Schafer confirmed). Brown's sigma' transformation changes... & Provisional & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1472 & Wilmot (2512.07210) Fano Volume: 35 quaternions in 15 Fano planes, each quaternion shared by... & Verified & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1473 & Dou et al. (2512.00600) ZD kernel: ker(e\_1-e\_10) = span\_R(e\_4+e\_15, e\_5-e\_14, e\_6+e\_13, e\_7-e\_12),... & Verified & -- & crates/algebra\_experimental/src/sed... \\
+\hline
+C-1474 & V\_6 Jacobian solar selectivity: the 6D orthogonal complement of B/C column space in X incidence... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1475 & V\_6 solar correction pipeline: compositional construct\_pmns\_matrices\_two\_param ->... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1476 & V\_6 constrained solar scan: under FlavorLift maps that factor through a 3D generation-scalar... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1477 & V\_6 alpha-modulation: nonlinear exponential modulation of psi coupling strengths alpha\_ch/alpha\_nu... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1478 & V\_6 solar angle correction via TensorElementLift: 42D->6D tensor partition (6 blocks of 7... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1479 & G2 stabilizer dimension: For any imaginary unit e\_k in O (k=1..7), the stabilizer stab(e\_k) = \{ D... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
 \hline
 C-148 & The nucleus N(A) of a CD algebra equals the full algebra at dim=4 (quaternions are associative) and... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1480 & Complex structure on e\_k\textasciicircum{}perp: Left-multiplication by e\_k defines a complex structure J\_k on the... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1481 & u(3) embedding of stabilizer: Each stabilizer derivation is skew-adjoint on e\_k\textasciicircum{}perp (R\textasciicircum{}T + R = 0)... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1482 & Fano lines through fixed unit: Exactly 3 Fano lines pass through each imaginary unit e\_k,... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1483 & Constructive SU(3) realization: The 3x3 complex representation of stab(e\_k) on (e\_k\textasciicircum{}perp, J\_k) via... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1484 & Gell-Mann alignment: The octonionic su(3) structure constants from the 3x3 representation match the... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1485 & Fundamental Casimir: sum\_a T\_a T\_a = -(4/3) I\_3 in the anti-Hermitian convention T\_a = (i/2)... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1486 & All-embeddings equivalence: All 7 SU(3) embeddings (one per fixed e\_k) produce identical... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1487 & SU(5)/SU(3) sector cross-validation: The total structure constant contraction sum\_\{a,b,c\} f\_\{abc\}\textasciicircum{}2... & Verified & -- & crates/gororoba\_algebra/src/lie/g2\_... \\
+\hline
+C-1488 & Real-part projection: The e\_0 component of a CD algebra element is the unique... & Verified & -- & crates/gororoba\_algebra/src/constru... \\
+\hline
+C-1489 & V\_6 representation analysis: (1) SU(3) stabilizer acts nontrivially on V\_6 (all 8 generators have... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
 C-149 & Composition defect delta =||xy||\textasciicircum{}2 -||x||\textasciicircum{}2*||y||\textasciicircum{}2 is identically zero at dim <= 8 (Hurwitz... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1490 & V\_6 2D constrained scan: two orthogonal constrained directions in V\_6 (solar + atmospheric,... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1491 & Joint 4D PMNS optimization: re-optimizing (alpha\_ch, alpha\_nu) jointly with (t\_solar, t\_atmo) via... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1492 & PMNS angle-sector fit via Gauss-Newton 4D optimization: all three angles within 0.15\% of PDG 2025.... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1493 & Cariow 2013 sedenion multiplication analysis: WHT-diagonalization of B\_16 Toeplitz component +... & Verified & -- & docs/physics/sedenion\_standard\_mode... \\
+\hline
+C-1494 & Phase-only CP violation via J\_k complex structure: multiplicative phase complexification M[i][j] ->... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1495 & CDDoubleFunctor tower instantiation: RealBase (7 axioms proven by ring) chains through CDDouble... & Verified & -- & proofs/theories/CDDoubleTower.v \\
+\hline
+C-1496 & Full 16D J\_k action (both octonion halves) vs 6D perp-only action: NULL RESULT. For all k=1..7, the... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1497 & Joint 3D optimization (alpha\_CP, t\_solar, t\_atmo) with two-pass grid (coarse rayon-parallel + fine... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1498 & Rephasing-invariant delta\_CP: framework predicts delta \textasciitilde{} 93 deg (near-maximal CP violation,... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1499 & Canonical observable scorecard (registry/scorecard.toml): 17 observables across 3 epistemic bins.... & Verified & -- & registry/scorecard.toml,... \\
 \hline
 C-150 & Quadruple associator A(a,b,c,d) has||A(a,b,cd)||\textasciitilde{}||A(a,b,c)||(ratio 0.8-1.2) at all dims. The... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1500 & flavor\_lifts crate (crates/flavor\_lifts/) isolates the lift layer -- the map from... & Verified & -- & crates/flavor\_lifts/src/\{lib,lift,a... \\
+\hline
+C-1501 & Paper restructuring: 3-bin abstract with defensible thesis, negative-result ladder (6 null results... & Verified & -- & docs/physics/sedenion\_standard\_mode... \\
+\hline
+C-1502 & S\_3 lift derivation (Epic B): V\_6 is a psi-eigenspace with eigenvalue -0.2215 (6-fold degenerate... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1503 & CDDoubleFunctor instantiation chain: RealBase (carrier=R, trivial conjugation, 7 ring proofs) ->... & Verified & -- & proofs/theories/CDTowerInstantiatio... \\
+\hline
+C-1504 & Cardano eigensolver correctness: (1) Fixed sign error in depressed cubic constant q -- code had... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1505 & Rephasing-invariant delta\_CP extraction via atan2(sin\_delta, cos\_delta) using Jarlskog invariant... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1506 & Pathion (32D) V\_k spectrum: assessor complement has rank 1 (single sv=2.03), compared to sedenion... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1507 & Rocq formal verification of Cardano eigensolver: (9a) depressed\_cubic\_q\_sign proves the... & Verified & -- & proofs/theories/CardanoEigensolver.... \\
+\hline
+C-1508 & delta\_CP sign systematics: 8 combinations tested (selector swap (7,8)<->(8,7), L/R multiplication... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1509 & Sign-nullity stratification: exact 1:1 balance at every CD dimension (4..1024). Consequence of... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
 C-151 & At dim=64, ALL 780 pairwise products of 40 diagonal-form ZDs produce non-ZD elements with norm... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1510 & For the nonzero sedenion pairs (a,b) = (e\_1+e\_10,e\_4-e\_15) and (e\_3+e\_10,e\_6-e\_15), the test... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1511 & Bales sign eta(p,q) = (-1)\textasciicircum{}\{popcount(p\&q)\} matches cd\_sign on 50\% of octonion products (21/42).... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1512 & CD sign table verified correct through 2048D (11th CD level). All properties pass at... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1513 & Lattice codebook: S\_base=2187, Lambda\_2048=2048, Lambda\_1024=1026 (off by 2), Lambda\_512=512,... & Verified & -- & crates/cd\_kernel/src/lattice\_codebo... \\
+\hline
+C-1514 & x87 FTST exact zero-divisor detection without epsilon. Eliminates atol from ZD search. & Verified & -- & crates/cd\_kernel/src/x87\_primitives... \\
+\hline
+C-1515 & SignTableI8: i8 sign table, 256 bytes for dim=16, 1024 for dim=32. SIMD-ready layout. & Verified & -- & crates/cd\_kernel/src/avx2\_primitive... \\
+\hline
+C-1516 & FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding. & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1517 & CacheHierarchy: auto-detect L1d/L2/L3/L4 via CPUID leaf 4. CPU-agnostic. max\_dim\_bitpacked/i8... & Verified & -- & crates/verified\_core/src/topology.r... \\
+\hline
+C-1518 & x87 FP-80 CD multiply oracle: 80-bit accumulation via FADDL. Agrees with recursive to 4.44e-16. & Verified & -- & crates/cd\_kernel/src/x87\_primitives... \\
+\hline
+C-1519 & Dual-pipe verified CD multiply: x87 oracle + f64 fast path, compare component-wise.... & Verified & -- & crates/cd\_kernel/src/x87\_primitives... \\
 \hline
 C-152 & Bracket polynomial: at dim=4 (associative), all bracketings of n-ary products are identical (1... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1520 & Sedenion ZD persists over F\_p for all primes tested (p=3,5,7,11,13). Structure constants are... & Verified & -- & crates/surreal\_algebra/src/finite\_f... \\
+\hline
+C-1521 & For alpha in \{2\textasciicircum{}-100, 2\textasciicircum{}-10, 1, 1000, 2\textasciicircum{}50\}, exact dyadic arithmetic verifies (alpha*e\_1 +... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1522 & Mass hierarchy is NOT dyadic-birthday-driven. Log2 ratios (7.69, 11.76, 4.07) are non-integer.... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1523 & Friction is field-independent: the CD associator [e\_i, e\_j, e\_k] has integer coefficients (-2 on... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1524 & Archimedean class ratios are sector-dependent: lepton (c3-c1)/(c2-c1) = 1.529, quark = 1.771.... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1525 & Sign-profile Gram matrix has 21 doublet clusters (C(7,2) pairs), NOT 3 generation clusters. Sign... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1526 & Cross-class coupling at 10\% of geometric mean shifts mass ratios by 1.07\%. At 50\%: 35.83\%.... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
+C-1527 & faer selfadjoint\_eigendecomposition (divide-and-conquer) replaces nalgebra symmetric\_eigen (Jacobi)... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1528 & Phase A codebase deduplication: (1) gororoba\_algebra/src/analysis/legacy\_crossval.rs (1,617 lines)... & Verified & -- & crates/algebra\_experimental/src/neu... \\
+\hline
+C-1529 & Phase B falsification test (evid E): 3-generation index structure CORROBORATED at dim=64,128,256... & Verified & -- & crates/surreal\_algebra/src/surreal\_... \\
+\hline
 C-153 & Conjugate associator identity: A(conj(a),conj(b),conj(c)) = conj(A(a,b,c)) = -conj(A(c,b,a)) holds... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1530 & Phase C experimental overlay (evid H): All three PMNS mixing angles from the Sedenion Standard... & Refuted & -- & crates/algebra\_experimental/src/exp... \\
+\hline
+C-1531 & Phase C CP-phase overlay (evid H): CP-A (\textasciitilde{}165 deg, Gram-derived) lies within NuFit 6.0 1-sigma for... & Refuted & -- & crates/algebra\_experimental/src/exp... \\
+\hline
+C-1532 & Phase C JUNO overlay (evid H): JUNO r\_nu observable from the project scorecard is within 3\% of... & Provisional & -- & crates/algebra\_experimental/src/exp... \\
+\hline
+C-1533 & Phase D flux quantization scaling (evid E): CD associator flux quantization levels \{0, 1, sqrt(2)\}... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1534 & Phase D null baselines (evid E): Three controls confirm CD-sign-specificity of flux quantization.... & Verified & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1535 & Phase D Casimir comparison null result (evid H): No exceptional group Casimir eigenvalue or... & Closed/Negative-Result & -- & crates/algebra\_experimental/src/top... \\
+\hline
+C-1536 & Phase G G\_2 structural estimate (evid E + H): G\_2 structural ratio dim(SU(3))/dim(G\_2) = 8/14 =... & Closed/Negative-Result & -- & crates/gororoba\_algebra/src/physics... \\
+\hline
+C-1537 & Phase G muon g-2 2025 status (evid E): Delta\_a\_mu = 38(63)e-11, significance = 38/63 = 0.60-sigma.... & Verified & -- & crates/gororoba\_algebra/src/physics... \\
+\hline
+C-1538 & Moreno Corollary 1.6 (ZD symmetry): In A\_n (n>=4), xy=0 iff yx=0 iff x\_bar*y=0 iff x*y\_bar=0. If... & Theoretical & -- & crates/moreno\_1997/src/lib.rs... \\
+\hline
+C-1539 & Moreno Proposition 1.7 (skew-symmetry): For x in circ-A\_n (purely imaginary), L\_x and R\_x are... & Theoretical & -- & crates/moreno\_1997/src/lib.rs... \\
 \hline
 C-154 & Artin's theorem: any 2-generated subalgebra is associative at dim=4 and dim=8 (alternative... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1540 & Moreno Theorem 1.13 (H\_a quaternion subalgebra): For doubly-pure unit-norm a in A\_n (n>=2), the... & Verified & -- & crates/moreno\_1997/src/lib.rs::veri... \\
+\hline
+C-1541 & Moreno Theorem 1.15 (direct sum decomposition): For doubly-pure unit-norm a in A\_n, A\_n = H\_a +... & Verified & -- & crates/moreno\_1997/src/lib.rs::more... \\
+\hline
+C-1542 & Moreno Theorem 1.16 (mod-4 eigenspace constraint): dim\_R(V\_lambda) = 0 mod 4 for all lambda > 0,... & Verified & -- & crates/moreno\_1997/src/lib.rs::More... \\
+\hline
+C-1543 & Moreno Corollary 1.17 (annihilator bound): 0 <= dim\_R(Ker L\_a) = 0 mod 4 and dim\_R(Ker L\_a) <= 2\textasciicircum{}n... & Verified & -- & crates/moreno\_1997/src/lib.rs::veri... \\
+\hline
+C-1544 & Moreno Theorem 2.3 (Ker(S) decomposition): For special couple \{a,b\} in A\_n, Ker(S restricted to... & Verified & -- & crates/moreno\_1997/src/lib.rs::s\_op... \\
+\hline
+C-1545 & Moreno Corollary 2.4 (mod-8 Ker(S) constraint): dim Ker(S restricted to V(a;b)\textasciicircum{}perp) = 2 * dim... & Verified & -- & crates/moreno\_1997/src/lib.rs::veri... \\
+\hline
+C-1546 & Moreno Theorem 2.9 (ZD eigenvalue characterization): For alternative unit-norm trace-zero a, b in... & Verified & -- & crates/moreno\_1997/src/lib.rs::has\_... \\
+\hline
+C-1547 & Moreno Theorem 2.13 (special triple -> octonion copy): V(a;y;b) = span\{e0, a, b, a*b, (a*y)*b, y*b,... & Verified & -- & crates/moreno\_1997/src/lib.rs::v\_tr... \\
+\hline
+C-1548 & Moreno Theorem 1.16 nonempty H\_a-block stepping bridge (T-065): for any doubly-pure unit-norm a and... & Verified & -- & proofs/theories/C1548\_MorVlambdaHBl... \\
+\hline
+C-1549 & The E-167 LBM divergence mechanism is confirmed as O(Ma\textasciicircum{}2) compressibility breakdown (Vector 2): Ma... & Established & -- & E-218 lbm-rca-probe RCA run... \\
+\hline
 C-155 & Jordan identity (xy)x\textasciicircum{}2 = x(yx\textasciicircum{}2) holds EXACTLY (machine epsilon) at ALL CD dimensions through 256.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1550 & The inv\_tau precomputation optimization in kernels\_soa.cu eliminates the per-cell-per-step MUFU.RCP... & Established & -- & E-219 inv\_tau kernel port... \\
 \hline
 C-156 & ZD interaction graph (edge iff product = 0): dim=16 has 84 ZDs, 168 edges, 7 components, 4-regular... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -1026,45 +1248,441 @@ C-158 & Idempotent structure: the only idempotent in CD algebras is e\_0 (the id
 \hline
 C-159 & Trace form Tr(x) = 2*Re(x) is bilinear (additive + homogeneous), and the inner product <x,y> =... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1597 & WHT rotation 3.2x faster than Haar at d=128: FastJL (D1*WHT*D2) achieves 77 kvec/s vs Haar 25... & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1598 & BitPackedSigns 8x memory reduction for QJL. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1599 & SIMD codebook 2.4x faster than scalar at d=128. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
 C-160 & All three Moufang identities (left, right, middle) hold exactly at dim <= 8 and fail together at... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1600 & Adaptive bit allocation via CD associator: 23\% MSE improvement. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1601 & E8 rotation KS validated (p=0.816). & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1602 & TurboQuant dominates KIVI 4x at 2-bit. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1603 & QJL correction helps at 2-bit, hurts at 4-bit. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1604 & Hierarchical CD tower quantization: negative result. & Refuted & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1605 & E8 rotation roundtrip error < 1e-8. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1606 & 240 E8 roots verified. & Established & -- & TurboQuant CD bridge (2026-03-28),... \\
+\hline
+C-1607 & F4 rotation 18\% better MSE at d=64. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1608 & E8+WHT = E8 = WHT quality. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1609 & Q16.16 codebook quality = f32 to 6 sig figs. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
 \hline
 C-161 & The associator is multilinear (trilinear): A(alpha*a,b,c) = alpha*A(a,b,c) and A(a+a',b,c) =... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1610 & Hybrid 38-60\% better at 3-4 bit. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1611 & Cross-layer SLERP 1.94x compression at d=128. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1612 & SmallVec inline CD at d=16: zero heap. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1613 & AlignedWorkspace 256-byte alignment. & Refuted & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1614 & simsimd dot matches scalar to 1e-4 at d=128. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1615 & Rayon parallel batch quantize. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1616 & fwht standalone crate extracted and wired. & Established & -- & TurboQuant CD bridge (2026-03-29),... \\
+\hline
+C-1617 & The CD spatial associator norm (7 face-neighbor f\_i vectors, 32D padded, unit-norm) grows... & Superseded & -- & E-225 LBM CD spatial associator... \\
+\hline
+C-1618 & The CD associator early-to-late norm ratio (12-step precursor window, split 6/6) before high-norm... & Superseded & -- & E-226 cross-domain CD associator... \\
+\hline
+C-1619 & In the supervised THEMIS magnetopause crossing catalog (Staples et al. 2020 v2, 9455 probe-a... & Superseded & -- & E-227 THEMIS supervised CD... \\
+\hline
 C-162 & ZD annihilator dimensions: at dim=16, diagonal-form ZDs have left/right annihilator dim in \{0, 4\}.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1620 & For Cluster C1 bow shock crossings in 2002-01-01 to 2002-01-07 (37 curated OMNI crossings), the 32D... & Established & -- & E-228 Cluster FA attribution... \\
+\hline
+C-1621 & For the Rosetta 67P diamagnetic cavity boundary (July-September 2015, \textasciitilde{}2-5 nT total field),... & Established & -- & E-229 Rosetta normalization... \\
+\hline
+C-1622 & The CD associator ratio\_switchback\_to\_quiet (switchback mean associator / quiet mean associator)... & Established & -- & E-230 PSP multi-encounter... \\
+\hline
+C-1623 & In the THEMIS FA attribution analysis, false-negative crossings (13 events missed by the CD... & Established & -- & E-231 THEMIS FA false-negative... \\
+\hline
+C-1624 & Applying a 30-degree rotation filter to MMS1 gradient-based crossing detection reduces detected... & Established & -- & E-232 MMS rotation-threshold... \\
+\hline
+C-1625 & For MAVEN bow shock crossings in 2015-03-01 to 2015-03-13 (16851 minutes, 12 of 13 days cached, DOY... & Established & -- & E-233 MAVEN bow shock FA... \\
+\hline
+C-1626 & PMD-equivalent static analysis gap audit of the 41-crate open\_gororoba workspace (2026-04-15)... & Established & -- & E-234 PMD static analysis gap... \\
+\hline
+C-1627 & The alternator Delta\_a on a 2\textasciicircum{}n-dimensional Cayley-Dickson algebra cannot have rank 4... & Verified & -- & proofs/theories/AlternatorTraceExcl... \\
+\hline
+C-1628 & On the deduplicated THEMIS-A Staples crossing-day sample-localization benchmark (23,664,374 time... & Verified & -- & data/output/staples\_cluster\_bootstr... \\
+\hline
+C-1629 & The staple-associator's componentwise ROC-AUC advantage over one-step field rotation generalizes... & Verified & -- & data/output/staples\_cluster\_bootstr... \\
 \hline
 C-163 & Commutator-associator cross-structure:||[A(a,b,c), d]||/||A(a,b,c)||converges to \textasciitilde{}2.0 at high dim.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1630 & The 16D Cayley-Dickson basis-associator coefficient tensor [e\_i,e\_j,e\_k] = (s(i,j)s(i XOR j,k) -... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
+\hline
+C-1631 & On the deduplicated THEMIS-A Staples crossing-day sample-localization benchmark (23,664,374 time... & Superseded & -- & data/output/staples\_cluster\_bootstr... \\
+\hline
+C-1632 & Replacing the Cayley-Dickson multiplication-sign structure of the staple-associator's sparse cubic... & Verified & -- & data/output/staples\_cluster\_bootstr... \\
+\hline
+C-1633 & When temporal receptive fields are matched at six samples on the deduplicated THEMIS-A Staples... & Verified & -- & data/output/staples\_cluster\_bootstr... \\
+\hline
+C-1634 & The source-level electromagnetic gauge Ward identity holds separately for the irreducible, tadpole,... & Verified & -- & https://arxiv.org/pdf/2601.23279;... \\
+\hline
+C-1635 & E-301 retains the scalar gauge pass and spinor gauge failure under its historical regular-node... & Provisional & -- & data/output/audit/ward-residual-sco... \\
+\hline
+C-1636 & The source-level off-shell gravitational Ward identity matches its declared lower-point right-hand... & Verified & -- & https://arxiv.org/pdf/2601.23279;... \\
+\hline
+C-1637 & E-301 retains the scalar off-shell gravitational pass and spinor failure under its historical... & Provisional & -- & data/output/audit/ward-residual-sco... \\
+\hline
+C-1638 & The photon-graviton TCMT implementation evaluates kappa\_1 - kappa\_2 = gamma\_l against the declared... & Refuted & -- & data/output/audit/2026-08-02/p0\_fro... \\
+\hline
+C-1639 & The source-faithful Maksimov energy constraint kappa\_1 - kappa\_2 = gamma\_l holds under declared... & Refuted & -- & https://arxiv.org/abs/2505.00396;... \\
+\hline
 C-164 & n-fold product norms: at composition dimensions (dim <= 8),||a1*a2*...*an||= 1.0 exactly for ALL n... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1640 & The declared scattering, absorption, and extinction observables satisfy an independently derived... & Verified & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1641 & The declared lossless, flux-normalized complex scattering matrix is unitary on the stated channel... & Verified & -- & https://arxiv.org/abs/2505.00396;... \\
+\hline
+C-1642 & The declared passive lossy scattering matrix is contractive under the stated flux normalization. & Verified & -- & https://arxiv.org/abs/2505.00396;... \\
+\hline
+C-1643 & The declared reciprocal scattering model satisfies the appropriate reciprocity relation for its... & Verified & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1644 & The declared time-reversed scattering construction satisfies its stated time-reversal relation. & Verified & -- & https://arxiv.org/abs/2505.00396;... \\
+\hline
+C-1645 & The R2VB four-DP4 matrix apply is FP24-exact under the operand gate 0 <= B and 4*B\textasciicircum{}2 <= 2\textasciicircum{}17: each... & Verified & -- & proofs/theories/R2VBTransformDP4.v \\
+\hline
+C-1646 & The declared 16-dimensional Cariow schedule uses 16 diagonal products and 106 sparse correction... & Verified & -- & proofs/verified/C1636\_Cariow2013Sed... \\
+\hline
+C-1647 & The octonion downcast product has no nonzero zero divisors, and a sedenion zero product with both... & Verified & -- & proofs/verified/C1638\_OctonionDownc... \\
+\hline
+C-1648 & The R300-facing sedenion witness (e1 + e10) times (e5 + e14) equals zero, both operands are... & Verified & -- & proofs/verified/C1637\_R300SedenionZ... \\
+\hline
+C-1649 & The Rocq surface C1635\_sedenion\_driver\_semantics\_surface packages the declared sedenion downcast,... & Verified & -- & proofs/verified/C1635\_SedenionDrive... \\
 \hline
 C-165 & Generic SO(dim) rotations do NOT preserve associator norms. Relative difference||A\_orig| & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1650 & The optics\_core Ruan-Fan channel path preserves complex R\_l and S\_l and computes scattering,... & Verified & -- & data/output/audit/2026-08-04/p2a-ru... \\
+\hline
+C-1651 & The Ruan-Fan source channel identities define R\_l, S\_l, scattering, absorption, and extinction with... & Verified & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1652 & The source-derived Ruan-Fan Figure 4 single-channel TCMT approximation has a measured no-fit... & Closed/Methodology-Insufficient & -- & data/output/audit/2026-08-04/p2b-pr... \\
+\hline
+C-1653 & The Ruan-Fan Figure 4 complex-pole and uniform-metal-background procedure reproduces the published... & Verified & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1654 & The five-channel Figure 5 Mie and TCMT aggregate scattering, absorption, and extinction observables... & Closed/Methodology-Insufficient & -- & data/output/audit/2026-08-04/p2b-pr... \\
+\hline
+C-1655 & The source-derived Figure 5 single-resonance TCMT path has a retained per-channel complex S\_l and... & Closed/Methodology-Insufficient & -- & data/output/audit/2026-08-04/p2b-pr... \\
+\hline
+C-1656 & The Ruan-Fan Figure 5 textual landmark at omega/omega\_p=0.2282 has a separately adjudicated... & Closed/Methodology-Insufficient & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1657 & The Figure 5 complex-pole, lossless-to-lossy continuation, and uniform-metal-background procedure... & Verified & -- & https://arxiv.org/abs/0909.3323;... \\
+\hline
+C-1658 & Son and Chekhova Eq. 6 and Eq. 8 define separate coherent cascaded and direct SFWM amplitudes with... & Provisional & -- & https://arxiv.org/abs/2601.23137v1;... \\
+\hline
+C-1659 & The optics\_core SFWM implementation preserves signed complex cascaded and direct amplitudes, the... & Verified & -- & data/output/audit/2026-08-04/sfwm-s... \\
+\hline
 C-166 & The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1660 & Son and Chekhova report R\_cas/R\_dir = 0.048 at 10 um for the declared source inputs and coherent... & Verified & -- & https://arxiv.org/abs/2601.23137v1;... \\
+\hline
+C-1661 & The optics\_core SFWM path reproduces the Son-Chekhova 10 um cascaded-to-direct rate anchor under... & Verified & -- & data/output/audit/2026-08-04/sfwm-s... \\
+\hline
+C-1662 & The Son-Chekhova source reports a fused-silica substrate contribution estimated as 25 percent of... & Verified & -- & https://arxiv.org/abs/2601.23137v1;... \\
+\hline
+C-1663 & A fused-silica chi\textasciicircum{}(3) phase-matching calculation can produce a nonzero standalone SFWM amplitude... & Verified & -- & data/output/audit/2026-08-04/sfwm-i... \\
+\hline
+C-1664 & arXiv:2505.00396 imposes the energy-conservation constraint kappa\textasciicircum{}2 = 2*gamma and constrains... & Provisional & -- & https://arxiv.org/abs/2505.00396;... \\
+\hline
+C-1665 & The legacy Ward path in crates/gr\_core/src/photon\_graviton/ward.rs and irreducible.rs returns an... & Provisional & -- & crates/gr\_core/src/photon\_graviton/... \\
+\hline
+C-1666 & Historical E-290 and E-301 renormalized full-vector failures remain retained under their original... & Provisional & -- & data/output/audit/ward-residual-sco... \\
+\hline
+C-1667 & Ruan-Fan reciprocity kappa = eta and Ruan-Fan time-reversal symmetry are decided by the same... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1668 & The photon-graviton gauge Ward residual is reproduced to better than 1e-16 normalized for the... & Provisional & -- & crates/gr\_core/src/photon\_graviton/... \\
+\hline
+C-1669 & The DFT layer-to-force mapping is not Lorentz covariant and is not internally consistent: it... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
 \hline
 C-167 & Left alternative A(a,a,b) = 0 and right alternative A(a,b,b) = 0 hold exactly at dim <= 8 and fail... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-168 & ZD product spectrum at dim=128: among the first 100 diagonal-form (e\_i+e\_j)/sqrt(2) candidates,... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-1670 & The governed Pioneer source index at registry/external\_sources.toml entry XS-017 omits the paper... & Provisional & -- & registry/external\_sources.toml \\
+\hline
+C-1671 & Sign-agreement scoring on the governed flyby catalog is degenerate: two of the six events,... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1672 & The D\_f = 2.7 fractal metric cannot describe the Pioneer anomaly: a = -(D\_f-4)*v\textasciicircum{}2/(2r) at r = 30... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1673 & The Pioneer anomaly requires no non-gravitational explanation: Turyshev et al. 2012 (PRL 108,... & Provisional & -- & https://doi.org/10.1103/PhysRevLett... \\
+\hline
+C-1674 & The 256D global mean imbalance density computed by compute\_voudon\_imbalance\_density is a... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1675 & The 366 ACE\_MAG16\_2016 text files under data/external/ace\_mag contain no ACE MAG data; all are HTML... & Provisional & -- & data/external/ace\_mag;... \\
+\hline
+C-1676 & ACE SWEPAM and Wind SWE agree on proton bulk speed at r = 0.996 for 2016 with n = 8685 and r =... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1677 & ACE SWEPAM and Wind SWE disagree systematically on proton temperature in a direction that repeats... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1678 & OMNI2 hourly IMF for 2016 is Wind-sourced rather than ACE-sourced: field 5 of omni2\_2016.dat equals... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1679 & OMNI2 hourly rows are propagated to the bow shock nose, so a lag-zero comparison against an... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-168 & ZD product spectrum at dim=128: among the first 100 diagonal-form (e\_i+e\_j)/sqrt(2) candidates,... & Superseded & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1680 & The PDS Small Bodies Node is a working second provider for New Horizons SWAP, publishing 11 dataset... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1681 & At source revision 81a4ca6e, DmForceField::drag\_force and drag\_force\_lattice scale linearly with... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1682 & At source revision 81a4ca6e, The dark-matter gravitational force field from DmForceField::new is... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1683 & At source revision 81a4ca6e, knudsen\_number(n, T) is invariant with heliocentric distance under the... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1684 & The retained 500-step driver run at source revision 81a4ca6e increases total mass from... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1685 & At source revision 81a4ca6e, The reported ratio of dark-matter to Lorentz force scales exactly as... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1686 & At source revision 81a4ca6e, The Parker spiral angle in both parker\_spiral\_b and parker\_spiral\_init... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1687 & At source revision 81a4ca6e, MhdField::parker\_spiral\_init produces B\_phi constant in r rather than... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1688 & At source revision 81a4ca6e, the single-band band\_chern\_number procedure reports retained values -1... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+\hline
+C-1689 & A nonzero delta\_eps\_p destroys the eps\_p flat band, taking its bandwidth from 5.3e-15 to 1.61e-3... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
 C-169 & Associator trilinearity via commutator: A(a,b,[c,d]) = A(a,b,cd) - A(a,b,dc) holds EXACTLY at ALL... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1690 & For repository reference parameters in the 20-cell build\_domain\_wall\_supercell at k=0.30*b1, the... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+\hline
+C-1691 & The 9-band model has exactly three dispersionless bands, at 1.644873, 1.800000 and 2.235127 GHz,... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+\hline
+C-1692 & The repository-reference magnonic tight-binding parameter set retained from revision 81a4ca6e... & Provisional & -- & https://arxiv.org/abs/2601.03210v2,... \\
+\hline
+C-1693 & For repository reference parameters and open-patch radii 2, 3 and 4, point\_defect\_modes returns 15,... & Provisional & -- & crates/quantum\_core/src/magnonic\_cr... \\
+\hline
+C-1694 & At source revision 81a4ca6e, YigParams::gamma=2.8e10 is documented as angular rad/(s*T), while its... & Provisional & -- & crates/quantum\_core/src/magnonic.rs... \\
+\hline
+C-1695 & BGK D3Q19 at tau = 0.7 is stable well past Mach 0.3, reaching Mach 1.662 with mass conservation... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1696 & At source revision 81a4ca6e, the audited 8-cubed BGK CPU/GPU equivalence fixture evolves a... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1697 & The retained fleet report gives a marginal D\_f difference of 0.1732 between 93 grid-64 nonoutliers... & Provisional & -- & data/output/audit/galaxy-retained-p... \\
+\hline
+C-1698 & The MRT positivity violation at density contrast 29 is transient and self-correcting: the minimum... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1699 & Near the divergence threshold MRT and BGK have no stability ordering: at density contrast 23.66 MRT... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
 C-170 & Associator norm||A(a,b,c)||for random unit vectors converges to sqrt(2) from below as dim... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1700 & At source revision 81a4ca6e, The null-hypothesis control path is non-functional: euclid-df-sweep... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1701 & The stated cause of the 64 cubed outliers is wrong in both directions: 17 of the 23 galaxies with... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1702 & At source revision 81a4ca6e, The survived field of mrt-stability-audit cannot detect numerical... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1703 & The retained fleet spreads satisfy the arithmetic factorization... & Provisional & -- & data/output/audit/galaxy-retained-p... \\
+\hline
+C-1704 & C-1663 is subsumed by C-838: both reduce to the third-order susceptibility being nonzero and the... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1705 & On the frozen Figure 5 held-out set the source-parameter constrained temporal coupled-mode theory... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1706 & The Figure 4 complex-S error envelope is 1.594e-2, exceeding the preregistered gate of 1e-2, so the... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1707 & At omega/omega\_p=0.2282, the retained repository layered-Mie totals are scattering 0.141739879641... & Provisional & -- & data/output/audit/optics-landmark-i... \\
+\hline
+C-1708 & The retained Ruan-Fan reproduction metadata contains a 61-character source\_tex\_sha256 literal,... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1709 & Ruan and Fan obtain the Figure 5 parameters by fitting the simulated cross-section curves rather... & Provisional & -- & https://arxiv.org/abs/0909.3323;... \\
 \hline
 C-171 & Left multiplication operator determinant:|det(L\_a)|= 1 exactly for unit a at composition dimensions... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1710 & C-1710 retains bounded numerical conformance without physical model rejection. E-296 verifies the... & Provisional & -- & data/output/audit/qgp-reference-pop... \\
+\hline
+C-1711 & E-307 extracts three authenticated CUJET3.0 source curves from arXiv1508.00552v3 Figure3(a) for... & Provisional & -- & data/output/audit/qgp-cujet-source-... \\
+\hline
+C-1712 & CUJET3.0 source arXiv1508.00552v3 declares continuous alpha\_c and c\_m parameters together with... & Provisional & -- & data/output/audit/qgp-reference-pop... \\
+\hline
+C-1713 & The historical epsilon2 citation PRC 93 (2016) 034913 identifies an ALICE charged-pion, kaon and... & Provisional & -- & data/output/audit/qgp-primary-refer... \\
+\hline
+C-1714 & The retained alice\_pbpb\_5020\_npart nine-row historical sequence has unresolved per-row provenance.... & Provisional & -- & data/output/audit/qgp-participant-r... \\
+\hline
+C-1715 & For D=16,32,64,128,256, the complete finite cross-assessor motif census has 7,15,31,63,127... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1716 & At enumerated D=16,32,64,128,256, the densest cross-assessor motif components satisfy the exact... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1717 & For N>=2 sorted spectral values at exactly two distinct populated levels, the N-1 adjacent spacings... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1718 & Every one of the 243 enumerated cross-assessor motif components at D=16,32,64,128,256 has N=D/2-2... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1719 & The delta\_CP value of 93 degrees, the framework maximal-CP extraction, lies below the... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
 C-172 & Center Z(A) = full algebra at dim=1,2 (commutative); Z(A) = R*e\_0 (dim=1) at dim >= 4. The... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1720 & At source revision 81a4ca6e, NuFit60::normal\_ordering() contains a composite reference that does... & Provisional & -- & crates/algebra\_experimental/src/exp... \\
+\hline
+C-1721 & C1538\_MorZDSymmetry.zd\_symmetry proves two-way zero-product symmetry for purely imaginary, nonzero... & Superseded & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1722 & For normal ordering, theta\_23 = 48.99 degrees lies inside the NuFit 6.0 IC19 without-SK 1-sigma... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1723 & The Alcubierre wall energy density for a 1 micrometre bubble exceeds the parallel-plate Casimir... & Provisional & -- & data/output/audit/2026-08-06/claim-... \\
+\hline
+C-1724 & The documentation on crates/algebra\_analysis/src/avt.rs commits a cross-invariant conflation: the... & Provisional & -- & crates/algebra\_analysis/src/avt.rs;... \\
+\hline
+C-1725 & The cached experiment binary staples-roc-cluster-bootstrap no longer accepts the argument list in... & Provisional & -- & registry/experiments.toml;... \\
+\hline
+C-1726 & MathComplexity::KerrNewman is a dead enum variant: it is constructed in... & Provisional & -- & crates/lbm\_vulkan/src/lib.rs \\
+\hline
+C-1727 & No alternativity violation in any Cayley-Dickson algebra carries k equal to zero, because the... & Provisional & -- & crates/gr\_core/src/forces/chingon\_d... \\
+\hline
+C-1728 & In the deduplicated THEMIS-A staples benchmark the file cluster is exactly the day cluster:... & Provisional & -- & data/output/tha\_matched\_files.csv \\
+\hline
+C-1729 & Among matched sparse cubic tensors the sedenion associator's sign arrangement is an extreme tail:... & Verified & -- & data/output/staples\_twist\_ladder.js... \\
 \hline
 C-173 & Power norm ratio||x\textasciicircum{}n||/||x||\textasciicircum{}n = 1.0 EXACTLY at ALL CD dimensions through 128, for all n from 2 to... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1730 & The staple-associator detector's lag-to-basis and component-to-channel assignment is not a fitted... & Verified & -- & data/output/staples\_layout\_sweep.js... \\
+\hline
+C-1731 & At matched six-sample receptive field the staple associator carries nonzero but small information... & Superseded & -- & data/output/staples\_incremental\_inf... \\
+\hline
+C-1732 & On the E-240 subsample of the deduplicated THEMIS-A Staples benchmark (1,733,470 samples, 578,320... & Refuted & -- & data/output/staples\_twist\_ladder.js... \\
+\hline
+C-1733 & The staple-associator detector is performance-insensitive across the tested family of 4! x 3! = 144... & Verified & -- & data/output/staples\_layout\_sweep.js... \\
+\hline
+C-1734 & Under a fixed linear-in-log-features logistic model (ridge 1e-6, Newton-Raphson, standardization... & Superseded & -- & data/output/staples\_incremental\_inf... \\
+\hline
+C-1735 & For every 8x8 real coefficient matrix and every 8-vector of inputs, the 32-multiply even-odd... & Verified & -- & proofs/verified/C1628\_IDCT8Butterfl... \\
+\hline
+C-1736 & An 8-term integer dot product with operand magnitudes at most B has magnitude at most 8*B\textasciicircum{}2... & Verified & -- & proofs/verified/C1629\_IDCT8DP4Exact... \\
+\hline
+C-1738 & On the retained deduplicated THEMIS-A Staples crossing-day sample-localization benchmark... & Verified & -- & data/output/audit/claims-pvi-calibr... \\
+\hline
+C-1739 & On the retained deduplicated THEMIS-A Staples benchmark (23,664,374 samples, 578,320 positives, 813... & Verified & -- & data/output/staples\_incremental\_inf... \\
+\hline
 C-174 & Left-right operator commutant [L\_a, R\_b] = 0 exactly at associative dimensions (dim <= 4). At... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1740 & On the common warmup-filtered THEMIS-A Staples benchmark (23,456,246 rows, 574,716 positives, 813... & Verified & -- & data/output/audit/staples-calibrati... \\
+\hline
+C-1741 & On 23,456,246 warmup-filtered THEMIS-A benchmark rows (574,716 positives, 813 files), adding logged... & Verified & -- & data/output/audit/staples-calibrati... \\
+\hline
+C-1742 & On the retained E-240 subsample (1,733,470 samples, 578,320 positives, 813 THEMIS-A files, seed... & Verified & -- & data/output/staples\_twist\_orbit.jso... \\
+\hline
+C-1743 & On the timestamp-causal THEMIS-A crossing-day archive (22,263,526 admitted decisions, 543,911... & Verified & -- & data/output/audit/staples-causal-va... \\
+\hline
+C-1744 & On the admitted THEMIS-A final 2015/2016 archive, a declared post-hoc paired whole-daily-file... & Verified & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1745 & On the admitted RTX 4070 Ti with driver 610.57.04, the corrected 8-cubed FP32 BGK periodic fixture... & Verified & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1746 & The explicit open-x D3Q19 transport instrument passes independent outgoing/interior packet and... & Verified & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1747 & Using Kaman et al. arXiv:2601.03210v2 fitted Tables I/II, the independent finite geometry and... & Verified & -- & data/output/audit/magnonic-source-p... \\
+\hline
+C-1748 & On the admitted RTX 4070 Ti with driver 610.57.04, the corrected periodic D3Q19 MRT 8-cubed fixture... & Verified & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1749 & The corrected spinor photon-graviton counterterm implements the rescaled proper-time measure of... & Verified & -- & data/output/audit/ward-residual-sco... \\
 \hline
 C-175 & Associator subspace Assoc(A) = span\{A(a,b,c)\} has rank = dim - 1 (= pure imaginary part) at all... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1750 & The corrected pure magnetic D=4 photon-graviton implementation matches independently transcribed... & Verified & -- & data/output/audit/ward-distribution... \\
+\hline
+C-1751 & For the exact stored-dyadic nine-orbital source Table I and Table II coefficients retained by... & Verified & -- & data/output/audit/magnonic-global-g... \\
+\hline
+C-1752 & The magnetic diffusivity instrument in lbm\_3d::mhd passes 24 periodic Fourier amplitude/energy... & Verified & -- & data/output/audit/mhd-magnetic-diff... \\
+\hline
+C-1753 & Explicit SSPRK3 periodic magnetic transport passes 32 transverse/cyclic and four longitudinal... & Verified & -- & data/output/audit/mhd-centered-indu... \\
+\hline
+C-1754 & On all 166 THEMIS-D V2 crossing dates in 2015/2016, retrospective timestamp-only quarantine... & Verified & -- & data/output/audit/external-crossing... \\
+\hline
+C-1755 & The proton collisionality implementation reproduces the NRL Plasma Formulary 2019 singly charged... & Verified & -- & crates/data\_core/src/catalogs/wind\_... \\
+\hline
+C-1756 & The solar wind-dm-mhd synthetic initializer evaluates ParkerSpiralSi on a declared uniform... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
+\hline
+C-1758 & For the exp(-i*omega*t) convention, repository Drude and Lorentz terms use one passive damping... & Verified & -- & crates/materials\_core/src/optical\_d... \\
+\hline
+C-1759 & DrudeLorentzParams::at\_temperature preserves oscillator strengths and frequencies while applying... & Verified & -- & crates/materials\_core/src/optical\_d... \\
+\hline
 C-176 & Commutator/product norm ratio||[a,b]||/||ab||converges to 2.0 from below as dim increases: 1.14... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1760 & The four vectors e\_1+e\_9, e\_3+e\_14, e\_7+e\_10 and e\_5-e\_12 have equal squared norms of their... & Verified & -- & proofs/verified/C1465\_KoebisuEqualN... \\
+\hline
+C-1761 & Linear Boolean substitution preserves the displayed polynomial degree bound, and a cochain... & Verified & -- & proofs/theories/BooleanCochainFiltr... \\
+\hline
+C-1762 & For the recursively defined real Cayley-Dickson algebras at dimensions 64, 128, 256, 512, 1024,... & Provisional & -- & proofs/verified/C1471\_HigherCDTrili... \\
+\hline
+C-1763 & Under the displayed zero-operation laws, m1=0, and vanishing of m3 whenever any input is zero, the... & Verified & -- & proofs/theories/MinimalUncurvedObst... \\
+\hline
+C-1764 & For every natural order parameter, schreier\_span\_characterization and... & Verified & -- & proofs/theories/SchreierSignCode.v;... \\
+\hline
+C-1765 & With nonnegative imaginary-half norm coordinates, the displayed sedenion\_d2 polynomial vanishes... & Verified & -- & proofs/theories/SedenionMembershipC... \\
+\hline
+C-1766 & For every natural order parameter, normalized\_code\_tables enumerates the normalized code without... & Verified & -- & proofs/theories/SignCodeCardinality... \\
+\hline
+C-1767 & Subtracting a Boolean function value at a chosen origin gives an idempotent linear projection with... & Verified & -- & proofs/theories/SignCodeProjection.... \\
+\hline
+C-1768 & An involutive toggle with a toggle-invariant Boolean predicate induces an involutive bijection; a... & Verified & -- & proofs/theories/BooleanPermutation.... \\
+\hline
+C-1769 & For canonical-rational pairs with product (ac-db, da+bc), average (a+b)/2 alone admits no binary... & Verified & -- & proofs/theories/FoldAverageDescent.... \\
 \hline
 C-177 & Two-generated subalgebra dimension: at dim=4 (quaternions), <a,b> = full algebra (dim=4). At dim=8,... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1770 & Over rational Qeq, the channel f*(1-p)+t*p contracts absolute input separation whenever f and t lie... & Verified & -- & proofs/theories/TerminalChannelSepa... \\
+\hline
+C-1771 & Over Stdlib real numbers, the channel f*(1-p)+t*p contracts absolute input separation whenever f... & Verified & -- & proofs/theories/TerminalChannelSepa... \\
+\hline
+C-1772 & C1463\_ArithmeticInventory proves exactly 22 displayed closed equations in natural-number arithmetic... & Verified & -- & proofs/verified/C1463\_ArithmeticInv... \\
+\hline
+C-1773 & The concrete sedenion zero annihilates every sedenion on the left. The explicit nonzero partner... & Verified & -- & proofs/verified/C014\_AnnihilatorDim... \\
+\hline
+C-1774 & For the concrete sixteen-dimensional CDSed multiplication, average/detail coordinates and... & Verified & -- & proofs/theories/SedenionFoldTranspo... \\
+\hline
+C-1775 & For the eight displayed real quadratic generators in coordinates z5,z6,z13,z16,z17,z18,z19,z20, the... & Verified & -- & proofs/theories/NullityTwelveQuadra... \\
+\hline
+C-1776 & Open research program: a complete classification of the A5 two-sided rank strata through their... & Provisional & -- & data/output/audit/a5-cayley-dickson... \\
+\hline
+C-1777 & On the smooth A5 zero-divisor strata of nullity 8, 12 and 16, ker L\_y is a complex vector bundle... & Verified & -- & data/output/audit/a5-cayley-dickson... \\
+\hline
+C-1778 & Under H = G\_2(C) x SO(2, C) x C\textasciicircum{}*, the rank-8 locus of A5 minus the origin is the disjoint union of... & Verified & -- & data/output/audit/a5-cayley-dickson... \\
+\hline
+C-1779 & In the 32-dimensional Cayley-Dickson algebra A5, the zero divisors are the doubly pure y = (p, q)... & Verified & -- & data/output/audit/a5-cayley-dickson... \\
+\hline
 C-178 & Inner derivation space dimension (via D(a,b)(c) = A(a,b,c) - A(b,a,c) + A(c,a,b)): dim=0 at dim=2,4... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
+C-1780 & PSL(2,7) = GL(3,2) has order 168, computed as (2\textasciicircum{}3 - 1)(2\textasciicircum{}3 - 2)(2\textasciicircum{}3 - 4), and the Fano plane has 7... & Verified & -- & proofs/verified/C004\_PSL27Order168.... \\
+\hline
+C-1781 & C1538\_MorZDSymmetry.zd\_symmetry proves two-way zero-product symmetry for purely imaginary, nonzero... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1782 & On the ACE MFI 16-second magnetic field record of December 2004 and January 2005 (334502 valid... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1783 & In BGK D3Q19 runs of a Gaussian density peak at rest (16-cubed grid, relaxation time 0.7, contrasts... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1784 & At 9455 THEMIS-A magnetopause crossings of the Staples et al. (2020) version 2 catalog (3-second... & Provisional & -- & data/output/audit/claim-family-evid... \\
+\hline
+C-1785 & For the real-scalar Dirichlet worldline estimator of the parallel-plate interaction energy per area... & Provisional & -- & crates/casimir\_core/src/energy.rs... \\
+\hline
+C-1786 & C-029 attributed to Gillard and Gresnigt (2019) and Gresnigt, Gourlay and Varma (2023) the... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
+C-1787 & For u in 1..15 let in\_sub u be the real span of the 8 basis units of the 16D (sedenions) whose... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
+C-1788 & For reals eab, eab', ea'b, ea'b' each in [-1,1], Rabs (eab - eab' + ea'b + ea'b') <= 4... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
+C-1789 & The expressions dim / 2 - 1 and (dim\textasciicircum{}2 - 6*dim + 8) / 2 take the values 7, 15, 31, 63, 127 at dim =... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
 C-179 & No nonzero nilpotent elements exist in any CD algebra. For unit vectors,||x\textasciicircum{}n||= 1.0 exactly for... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1790 & Let chern\_integral be a real functional on functions R -> R -> R satisfying the declared axiom that... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
+C-1791 & Let bandwidth and max\_group\_velocity be real functionals satisfying the declared axiom... & Provisional & -- & data/output/audit/formal-proof-scop... \\
+\hline
+C-1792 & In the 16D (sedenions) with basis index group \{0..15\} under xor, exactly 15 of the 6435... & Provisional & -- & data/output/audit/sedenion-index-pl... \\
+\hline
+C-1793 & The middle Moufang identity (ab)(ca) = a((bc)a) holds at every Cayley-Dickson level k <= 3, that is... & Provisional & -- & data/output/audit/sedenion-index-pl... \\
+\hline
+C-1794 & In the basis index group \{0..15\} of the 16D (sedenions) under xor there are 35 lines \{a, b, a xor... & Provisional & -- & data/output/audit/sedenion-index-pl... \\
+\hline
+C-1795 & In the 128D Cayley-Dickson algebra, 6,942 of the 7,875 unordered pairs e\_i + e\_j (1 <= i < j <=... & Provisional & -- & data/output/audit/c1342-c168-status... \\
+\hline
+C-1796 & At every Cayley-Dickson dimension D = 2\textasciicircum{}n, a zero divisor has zero coordinates at e\_0 and e\_(D/2)... & Provisional & -- & data/output/audit/c1342-c168-status... \\
 \hline
 C-180 & Inner product preservation <ax,ay> =||a||\textasciicircum{}2 <x,y> holds EXACTLY at composition dimensions (dim <=... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -1506,11 +2124,11 @@ C-398 & Product of conjugates: conj(b)*conj(a) = conj(a*b) holds universally at 
 \hline
 C-399 & Idempotent structure: the ONLY idempotents in any CD algebra are 0 and e\_0 (the identity). This... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-400 & Metamaterials can emulate Alcubierre warp drive metrics for electromagnetic waves (Analog Gravity). & Verified & -- & `docs/external\_sources/MULTIVERSE\_M... \\
+C-400 & Metamaterials can emulate Alcubierre warp drive metrics for electromagnetic waves (Analog Gravity). & Verified & -- & `data/papers/corpus/arxiv\_1009.5663... \\
 \hline
-C-401 & A Casimir cavity (1um sphere in 4um cylinder) generates the negative energy density required for a... & Theoretical & -- & `docs/external\_sources/MULTIVERSE\_M... \\
+C-401 & A Casimir cavity (1um sphere in 4um cylinder) generates the negative energy density required for a... & Refuted & -- & `crates/casimir\_core/src/energy.rs`... \\
 \hline
-C-402 & Metamaterial Gravitational Coupling can reduce warp drive energy requirements to achievable levels. & Refuted & -- & `docs/external\_sources/MULTIVERSE\_M... \\
+C-402 & Metamaterial Gravitational Coupling can reduce warp drive energy requirements to achievable levels. & Refuted & -- & `data/papers/corpus/Rodal\_2025\_Meta... \\
 \hline
 C-403 & Geometry from spectral data must be stated at spectral-triple strength (A,H,D\_geom) or equivalent;... & Verified & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
@@ -1592,7 +2210,7 @@ C-441 & Bounce cosmology (quantum-corrected Friedmann equation) is disfavored by
 \hline
 C-442 & Multi-attribute Euclidean ultrametricity is specific to radio transient catalogs (FRB, pulsar)... & Refuted & -- & `crates/gororoba\_cli\_data/src/bin/m... \\
 \hline
-C-443 & Pathion (dim=32) zero-divisor complement graph decomposes into 15 connected components with two... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
+C-443 & Pathion (dim=32) zero-divisor complement graph over the top-level cross pairs (low < 16 <= high;... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
 C-444 & CD motif components at dim=2\textasciicircum{}n correspond bijectively to points of PG(n-2,2) finite projective... & Verified & -- & `crates/algebra\_analysis/src/projec... \\
 \hline
@@ -1668,7 +2286,7 @@ C-479 & Sedenion Lanyard Sign Census: Across all 7 box-kites in 16D Cayley-Dicks
 \hline
 C-480 & GF(2) Separating Degree Scaling: The minimum GF(2) polynomial degree separating motif classes... & Verified & -- & `crates/algebra\_analysis/src/projec... \\
 \hline
-C-481 & Face Sign Census at dim=32 (pathions): 2408 triangular faces across 15 components split into 3... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
+C-481 & Face Sign Census at dim=32 (pathions): 2408 triangular faces across the 15 top-level cross-pair... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
 C-482 & Face Sign Census at dim=64: 48328 triangular faces across 31 components split into 5 regimes. (A) 1... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
@@ -1868,7 +2486,7 @@ C-579 & The Freudenthal-Tits magic square dimensions are correctly computed by t
 \hline
 C-580 & Cross-validation of exceptional algebra dimensions: (1) G2=14 from computed derivation basis... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-581 & All 15 hyperplanes of Z\_2\textasciicircum{}4 (sedenion index group) are alternative algebras (octonion subalgebras).... & Verified & -- & `crates/algebra\_analysis/src/subalg... \\
+C-581 & All 15 hyperplanes of Z\_2\textasciicircum{}4 (sedenion index group) are alternative algebras (octonion subalgebras).... & Superseded & -- & `crates/algebra\_analysis/src/subalg... \\
 \hline
 C-582 & All 105 pairs of sedenion octonion subalgebras intersect in exactly 4 elements. The intersection... & Verified & -- & `crates/algebra\_analysis/src/subalg... \\
 \hline
@@ -1878,7 +2496,7 @@ C-584 & Albert algebra J\_3(O) implementation: trace, S\_2, determinant, and Car
 \hline
 C-585 & Singh's delta\textasciicircum{}2 = 3/8 is NOT reproduced for arbitrary trace-free real J\_3(O) elements. Observed... & Closed/Negative-Result & -- & `CURRENT::PATH... \\
 \hline
-C-586 & 168/168 confirmed diagonal zero-divisors of sedenions satisfy the Stiefel manifold V\_\{8,2\}... & Verified & -- & `crates/algebra\_analysis/src/stiefe... \\
+C-586 & The finite sedenion cross-assessor zero-product census records 168 factor occurrences satisfying... & Verified & -- & crates/algebra\_analysis/src/stiefel... \\
 \hline
 C-587 & Depth-based generation assignment (boundary-crossing count) at dim=16: mean associator norms are... & Closed/Negative-Result & -- & `crates/materials\_core/src/tang\_mas... \\
 \hline
@@ -1890,7 +2508,7 @@ C-590 & The imbalance index of the standard Cayley-Dickson tower converges towar
 \hline
 C-591 & CD Non-Commutativity Exhaustive Verification: All standard gamma signatures at dims 4, 8, and 16... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-592 &  & Verified & -- &  \\
+C-592 &  & Verified & -- & multiple docs \\
 \hline
 C-593 & Mixed and split-quaternions are non-division algebras with zero-divisors; only standard quaternions... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -1928,13 +2546,13 @@ C-609 & Tessarines are fully commutative and associative algebras; commutativity
 \hline
 C-610 & Tessarines are the unique 4D hypercomplex algebra that is simultaneously: (1) fully commutative,... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-611 & SedenionAInfinity constructs a minimal A-infinity algebra with m\_1=0 (no differential), m\_2=CD... & Verified & -- & `crates/algebra\_analysis/src/homoto... \\
+C-611 & SedenionAInfinity constructs a minimal A-infinity algebra with m\_1=0 (no differential), m\_2=CD... & Refuted & -- & `crates/algebra\_analysis/src/homoto... \\
 \hline
 C-612 & The sedenion obstruction spectrum has Frobenius norm 8.725, spectral radius 496.9, and rank... & Verified & -- & `crates/algebra\_analysis/src/homoto... \\
 \hline
 C-613 & The homotopy gravastar bridge maps obstruction\_norm to Bowers-Liang anisotropy parameter lambda via... & Verified & -- & `crates/cosmology\_core/src/homotopy... \\
 \hline
-C-614 & A stable gravastar solution exists for obstruction\_norm=8.725 with coupling in [0, 0.01]. The... & Verified & -- & `crates/cosmology\_core/src/homotopy... \\
+C-614 & The chosen gravastar model maps associator obstruction\_norm=8.725 linearly to Bowers-Liang... & Verified & -- & crates/cosmology\_core/src/homotopy\_... \\
 \hline
 C-615 & The homotopy-corrected gravastar satisfies causality (c\_s < c) for coupling < 0.01, where the... & Verified & -- & `crates/cosmology\_core/src/homotopy... \\
 \hline
@@ -1966,7 +2584,7 @@ C-628 & The GPE ground state in a harmonic trap with g=0 (linear case) recovers 
 \hline
 C-629 & Repulsive interactions (g > 0) in the GPE raise the ground state energy above the linear (g=0)... & Verified & -- & `crates/quantum\_core/src/gross\_pita... \\
 \hline
-C-630 &  & Verified & -- &  \\
+C-630 &  & Verified & -- & multiple docs \\
 \hline
 C-631 & In the restricted simple-blade split-octonion census (blades of the form e\_i +/- e\_j), the... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -2024,17 +2642,17 @@ C-657 & Imbalance-Viscosity Coupling Principle (Thesis 1): Spatially-varying kin
 \hline
 C-658 & Percolation Threshold Imbalance Dependence (Thesis 1 Corollary): Percolation channels... & Verified & -- & crates/sign\_imbalance/src/percolati... \\
 \hline
-C-659 & Besag-Clifford Null Model Rejection (Thesis 1 Robustness): Spatially-shuffled viscosity fields... & Established & -- & stats\_core/src/ultrametric/adaptive... \\
+C-659 & The retained 16\textasciicircum{}3 historical E-027 percolation run reports an adaptive two-sided null-test p value... & Provisional & -- & crates/gororoba\_cli/src/bin/percola... \\
 \hline
-C-660 & TX-3 Topological Overlap Principle: Monotonic viscosity-imbalance transforms (linear, power-law,... & Verified & -- & crates/gororoba\_cli/src/bin/thesis\_... \\
+C-660 & TX-3 Topological Overlap Principle: Monotonic viscosity-imbalance transforms (linear, power-law,... & Verified & -- & crates/gororoba\_cli/src/bin/thesis/... \\
 \hline
-C-661 & Sigmoid Dynamic Range Collapse: When sigmoid F\_crit (0.38) is far below the actual imbalance... & Verified & -- & crates/gororoba\_cli/src/bin/thesis\_... \\
+C-661 & Sigmoid Dynamic Range Collapse: When sigmoid F\_crit (0.38) is far below the actual imbalance... & Verified & -- & crates/gororoba\_cli/src/bin/thesis/... \\
 \hline
-C-662 & Power-Law Dynamic Range Amplification: Power-law viscosity coupling (exponent 1.5) produces... & Verified & -- & crates/gororoba\_cli/src/bin/thesis\_... \\
+C-662 & Power-Law Dynamic Range Amplification: Power-law viscosity coupling (exponent 1.5) produces... & Verified & -- & crates/gororoba\_cli/src/bin/thesis/... \\
 \hline
-C-663 & Grid Convergence of Imbalance-Viscosity Spatial Correlation: Spearman and Pearson correlations... & Verified & -- & crates/gororoba\_cli/src/bin/thesis\_... \\
+C-663 & Grid Convergence of Imbalance-Viscosity Spatial Correlation: Spearman and Pearson correlations... & Verified & -- & crates/gororoba\_cli/src/bin/thesis/... \\
 \hline
-C-664 & Non-Newtonian Shear Thickening Confirmation: Power-law viscosity coupling (power\_index=1.5,... & Verified & -- & crates/gororoba\_cli/src/bin/thesis\_... \\
+C-664 & Non-Newtonian Shear Thickening Confirmation: Power-law viscosity coupling (power\_index=1.5,... & Verified & -- & crates/gororoba\_cli/src/bin/thesis/... \\
 \hline
 C-665 & TX-1 Imbalance-Modulated Collision Dynamics: Local imbalance density modulates effective diffusion... & Verified & -- & crates/lattice\_filtration/src/filtr... \\
 \hline
@@ -2074,7 +2692,7 @@ C-682 & Integrable Heisenberg Chain Fully Ballistic: At alpha=0 (pure nearest-ne
 \hline
 C-683 & D\_S Enhancement in Polarized Regime: The spin Drude weight D\_S increases 30,778x from alpha=0 to... & Verified & -- & data/kubo\_transport/validation/j1j2... \\
 \hline
-C-684 & M4 Hexagon Residual Nonzero: The associator-based m\_3 correction tensor produces a nonzero hexagon... & Verified & -- & crates/neural\_homotopy/src/m4\_tenso... \\
+C-684 & The associator-based ternary tensor produces a nonzero implemented arity-five residual when the... & Verified & -- & crates/neural\_homotopy/src/m4\_tenso... \\
 \hline
 C-685 & Published Benchmark: Integrable Ballistic Fraction Exact Match. Our N=10 B=3.0 T=0.1 computation... & Verified & -- & data/kubo\_transport/validation/j1j2... \\
 \hline
@@ -2124,7 +2742,7 @@ C-707 & Stoichiometric WO3 is a wide-gap semiconductor (Eg \textasciitilde{}2.6-
 \hline
 C-708 & Oxygen-deficient WO3-x (x\textasciitilde{}0.1) is a plasmonic conductor with omega\_p=1.07 eV derived from carrier... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
-C-709 & Cesium tungsten bronze Cs0.33WO3 has anisotropic Drude response: c-axis omega\_p=4.664 eV,... & Verified & -- & `crates/materials\_core/src/optical\_... \\
+C-709 & Cesium tungsten bronze (Cs0.3WO3 single-crystal fit, the nearest measured composition to nominal... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
 C-710 & UniaxialOptical struct provides non-breaking tensor permittivity infrastructure with... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
@@ -2138,7 +2756,7 @@ C-714 & DrudeLorentzParams provides 9 derived optical property methods: refracti
 \hline
 C-715 & UniaxialOptical provides 5 anisotropy-specific methods: birefringence (|n\_par - n\_perp|), dichroism... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
-C-716 & Sign convention for Lorentz oscillator Im(eps) handled robustly: the +i*gamma*omega denominator... & Verified & -- & `crates/materials\_core/src/optical\_... \\
+C-716 & Sign convention for Lorentz oscillator Im(eps) handled robustly: the +i*gamma*omega denominator... & Refuted & -- & `crates/materials\_core/src/optical\_... \\
 \hline
 C-717 & Carrier density estimation from Drude parameters: n = eps\_0*m**omega\_p\textasciicircum{}2/e\textasciicircum{}2. Gold (m*=1.0,... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
@@ -2166,7 +2784,7 @@ C-728 & Tauc plot analysis for band-gap spectroscopy: tauc\_gap\_ev(exponent) ex
 \hline
 C-729 & Band-gap spectroscopy suite complete: Urbach energy (effective exponential tail parameter, caveat:... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
-C-730 & Temperature-dependent Drude-Lorentz via Bose-Einstein phonon broadening: at\_temperature(T,... & Verified & -- & `crates/materials\_core/src/optical\_... \\
+C-730 & Temperature-dependent Drude-Lorentz via Bose-Einstein phonon broadening: at\_temperature(T,... & Refuted & -- & `crates/materials\_core/src/optical\_... \\
 \hline
 C-731 & Effective medium theory (EMT) composite wrappers on DrudeLorentzParams: maxwell\_garnett\_mix() and... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
@@ -2240,9 +2858,9 @@ C-765 & Photonic band gap methods (quarter-wave stack gap, peak reflectivity, ba
 \hline
 C-766 & Electrooptic and acoustooptic methods (Pockels delta\_n, Kerr electrooptic, half-wave voltage,... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
-C-767 & Three-region tabulated n,k splice (Ordal IR + J\&C visible + Henke XUV, 10-30000 eV) for Au, Ag, Cu... & Verified & -- &  \\
+C-767 & Three-region tabulated n,k splice (Ordal IR + J\&C visible + Henke XUV, 10-30000 eV) for Au, Ag, Cu... & Verified & -- & crates/materials\_core/src/tabulated... \\
 \hline
-C-768 & Vulkan-accelerated LBM simulation of a Kerr-Newman black hole accretion disk exhibits non-trivial... & Provisional & -- & `crates/lbm\_vulkan/src/compute.rs`,... \\
+C-768 & Vulkan-accelerated LBM simulation of a Kerr-Newman black hole accretion disk exhibits non-trivial... & Closed/Methodology-Insufficient & -- & `crates/lbm\_vulkan/src/compute.rs`,... \\
 \hline
 C-769 & The 1977 Wow! signal 6EQUJ5 sequence is faithfully transcribed from the archival printout into a... & Verified & -- & `crates/data\_core/src/catalogs/wow.... \\
 \hline
@@ -2346,11 +2964,11 @@ C-818 & Cayley-Dickson parameterized variants form a genuine species axis indepe
 \hline
 C-819 & Worldline Green's functions GB, GF agree with weak-field Taylor expansion to 12 digits for z < 0.1. & Verified & -- & crates/gr\_core/src/photon\_graviton/... \\
 \hline
-C-820 & Irreducible photon-graviton amplitude satisfies gauge Ward identity (k\_alpha * Pi\textasciicircum{}\{mn,alpha\} = 0)... & Verified & -- & crates/gr\_core/src/photon\_graviton/... \\
+C-820 & Irreducible photon-graviton amplitude satisfies gauge Ward identity (k\_alpha * Pi\textasciicircum{}\{mn,alpha\} = 0)... & Refuted & -- & crates/gr\_core/src/photon\_graviton/... \\
 \hline
 C-821 & Tadpole amplitude is nonzero and proper-time integral agrees with Bernoulli weak-field expansion. & Verified & -- & crates/gr\_core/src/photon\_graviton/... \\
 \hline
-C-822 & Full one-loop photon-graviton amplitude satisfies gravitational Ward identity to 1e-8. & Verified & -- & crates/gr\_core/src/photon\_graviton/... \\
+C-822 & Full one-loop photon-graviton amplitude satisfies gravitational Ward identity to 1e-8. & Refuted & -- & crates/gr\_core/src/photon\_graviton/... \\
 \hline
 C-823 & Weak-field dichroism ratio for spinor QED photon-graviton conversion is parallel:perpendicular =... & Verified & -- & crates/gr\_core/src/photon\_graviton/... \\
 \hline
@@ -2374,7 +2992,7 @@ C-832 & Direct SFWM |F|\textasciicircum{}2 exceeds cascaded SHG+SPDC by >5x at 1
 \hline
 C-833 & Sellmeier-derived coherence lengths for LiNbO3 (Zelmon 1997) give L\_coh\_SFWM > 3x L\_coh\_SHG. & Verified & -- & crates/optics\_core/src/sfwm.rs... \\
 \hline
-C-834 & R\_cas/R\_dir < 5\% at 10 um for paper-calibrated wavevector mismatches. & Verified & -- & crates/optics\_core/src/sfwm.rs... \\
+C-834 & At the fixed nominal Son-Chekhova source inputs and thickness 10 um, the corrected signed SFWM... & Provisional & -- & crates/optics\_core/src/sfwm\_source.... \\
 \hline
 C-835 & SFWM photon number N\_vis scales as P\textasciicircum{}2; coincidence counts N\_cc scale as P\textasciicircum{}2. & Verified & -- & crates/optics\_core/src/sfwm.rs... \\
 \hline
@@ -2386,9 +3004,9 @@ C-838 & Fused silica substrate (500 um) contributes SFWM photons via chi(3), est
 \hline
 C-839 & SHG/SPDC Maker fringes oscillate with period \textasciitilde{}2*L\_coh; SFWM |F|\textasciicircum{}2 is monotonic up to L\_coh. & Verified & -- & crates/optics\_core/src/sfwm.rs... \\
 \hline
-C-840 & Optical Glauber Npart for Pb-Pb 5.02 TeV matches ALICE published values (PLB 772, 2017) within 5\%... & Provisional & -- & crates/qgp\_scaling/src/glauber.rs... \\
+C-840 & Optical Glauber Npart for Pb-Pb 5.02 TeV matches ALICE published values (PLB 772, 2017) within 5\%... & Refuted & -- & crates/qgp\_scaling/src/glauber.rs... \\
 \hline
-C-841 & pp spectral index n = 6.0-6.3 at 5.02 TeV from CMS pp reference spectrum power-law fit. & Provisional & -- & crates/qgp\_scaling/src/epsilon\_fit.... \\
+C-841 & pp spectral index n = 6.0-6.3 at 5.02 TeV from CMS pp reference spectrum power-law fit. & Refuted & -- & crates/qgp\_scaling/src/epsilon\_fit.... \\
 \hline
 C-842 & R\_AA(pT) for multiple centralities collapses onto universal curve f(u = pT/epsilon\_bar, n) with... & Refuted & -- & crates/qgp\_scaling/src/quenching.rs... \\
 \hline
@@ -2400,13 +3018,13 @@ C-845 & Density scaling constant K = 0.33 +/- 0.10 fm\textasciicircum{}(1-beta) 
 \hline
 C-846 & Hadron v2/eccentricity vs d(ln R\_AA)/d(ln pT) linear relation yields beta\_hadrons = 0.94 +/- 0.15. & Refuted & -- & crates/qgp\_scaling/src/v2\_relation.... \\
 \hline
-C-847 & ATLAS jet v2/eccentricity vs d(ln R\_AA)/d(ln pT) gives beta\_jets = 1.03 +/- 0.15, consistent with... & Provisional & -- & crates/qgp\_scaling/src/v2\_relation.... \\
+C-847 & ATLAS jet v2/eccentricity vs d(ln R\_AA)/d(ln pT) gives beta\_jets = 1.03 +/- 0.15, consistent with... & Refuted & -- & crates/qgp\_scaling/src/v2\_relation.... \\
 \hline
-C-848 & TCMT Fano lineshape (Ruan-Fan 2009 Eq. 23) reproduces lossless/lossy Fano asymmetry for phi=0,... & Verified & -- & crates/optics\_core/src/fano\_tcmt.rs... \\
+C-848 & TCMT Fano lineshape (Ruan-Fan 2009 Eq. 23) reproduces lossless/lossy Fano asymmetry for phi=0,... & Superseded & -- & crates/optics\_core/src/fano\_tcmt.rs... \\
 \hline
-C-849 & Cylindrical Lorentz-Mie solver matches TCMT within 1\% for single-channel (l=0) MDM geometry... & Provisional & -- & crates/optics\_core/src/mie\_cylinder... \\
+C-849 & Cylindrical Lorentz-Mie solver matches TCMT within 1\% for single-channel (l=0) MDM geometry... & Refuted & -- & crates/optics\_core/src/mie\_cylinder... \\
 \hline
-C-850 & Multi-channel (|l|<=2) Mie solver matches TCMT sum for MDM cloaked-sensor geometry (Ruan-Fan Fig.... & Provisional & -- & crates/optics\_core/src/mie\_cylinder... \\
+C-850 & Multi-channel (|l|<=2) Mie solver matches TCMT sum for MDM cloaked-sensor geometry (Ruan-Fan Fig.... & Refuted & -- & crates/optics\_core/src/mie\_cylinder... \\
 \hline
 C-851 & Fano antiresonance (C\_sct=0) occurs at resonance frequency for background phase phi=pi in lossless... & Verified & -- & crates/optics\_core/src/fano\_tcmt.rs... \\
 \hline
@@ -2436,25 +3054,25 @@ C-863 & Wronskian identity J\_n Y\_n' - J\_n' Y\_n = 2/(pi*z) satisfied to 1e-8 
 \hline
 C-864 & Photon-graviton TCMT equations map three-diagram worldline amplitude (irreducible, tadpole,... & Verified & -- & crates/gr\_core/src/photon\_graviton\_... \\
 \hline
-C-865 & Asymmetry parameter q\_grav from gravitational coupling satisfies Maksimov constraint: kappa\_1 -... & Verified & -- & crates/gr\_core/src/photon\_graviton\_... \\
+C-865 & Asymmetry parameter q\_grav from gravitational coupling satisfies Maksimov constraint: kappa\_1 -... & Refuted & -- & crates/gr\_core/src/photon\_graviton\_... \\
 \hline
-C-866 & Time-reversal symmetry of photon-graviton TCMT guarantees transmission S-matrix satisfies unitarity... & Verified & -- & crates/gr\_core/src/photon\_graviton\_... \\
+C-866 & Time-reversal symmetry of photon-graviton TCMT guarantees transmission S-matrix satisfies unitarity... & Superseded & -- & crates/gr\_core/src/photon\_graviton\_... \\
 \hline
 C-867 & Fano lineshape from photon-graviton TCMT reproduces resonance peak and asymmetry observed in E-073... & Verified & -- & crates/gr\_core/src/photon\_graviton\_... \\
 \hline
 C-868 & ADM 3+1 decomposition decomposes Schwarzschild (Painleve-Gullstrand) correctly: lapse=1,... & Verified & -- & crates/gr\_core/src/adm.rs (tests:... \\
 \hline
-C-869 & Nacelle warp bubble interior-flat condition: K\_ij=0 at bubble center (rho << rho\_0) to machine... & Verified & -- & crates/gr\_core/src/warp\_metric.rs... \\
+C-869 & At the center of the implemented nacelle shift, the shape-function derivative is below 0.01 in... & Partial & -- & crates/gr\_core/src/warp\_metric.rs... \\
 \hline
 C-870 & Nacelle count n modulates total negative energy: different n give different total\_energy in warp... & Verified & -- & crates/gr\_core/src/warp\_metric.rs... \\
 \hline
-C-871 & Worldline v-loop reproduces parallel plate Casimir energy E/A=-pi\textasciicircum{}2/(720*a\textasciicircum{}3) within Monte Carlo... & Verified & -- & crates/casimir\_core/src/energy.rs... \\
+C-871 & The analytic electromagnetic ideal-conductor parallel-plate reference is E/A=-pi\textasciicircum{}2/(720*a\textasciicircum{}3) in... & Verified & -- & crates/casimir\_core/src/energy.rs... \\
 \hline
 C-872 & Pillar-in-cavity Casimir energy profile is finite and computable via worldline Monte Carlo. & Verified & -- & crates/casimir\_core/src/geometry.rs... \\
 \hline
 C-873 & Sphere-in-cylinder Casimir geometry produces computable energy profile via worldline numerics. & Verified & -- & crates/casimir\_core/src/geometry.rs... \\
 \hline
-C-874 & York time vanishes in nacelle warp interior (rho << rho\_0, |x| << L). & Verified & -- & crates/gr\_core/src/warp\_metric.rs... \\
+C-874 & At the center of the implemented nacelle shift, the shape function and the axial taper equal 1... & Partial & -- & crates/gr\_core/src/warp\_metric.rs... \\
 \hline
 C-875 & Hamiltonian constraint residual is zero for vacuum Schwarzschild ADM decomposition (rho=0). & Verified & -- & crates/gr\_core/src/adm.rs... \\
 \hline
@@ -2468,7 +3086,7 @@ C-879 & CD dimension tower (1,2,4,8,16) maps bijectively to nacelle segmentation
 \hline
 C-880 & Sedenion foliation single-slice imbalance matches standalone SedenionField output at dim=16. & Verified & -- & crates/sign\_imbalance/src/sedenion\_... \\
 \hline
-C-881 & GF(2) cubic minimum separating degree in PG(3,2): the 8/7 motif class partition at CD dim=32... & Verified & -- & crates/algebra\_analysis/src/project... \\
+C-881 & For the fixed fifteen four-bit labels and Boolean classes in C881\_GF2CubicMinDegree, every one of... & Verified & -- & proofs/verified/C881\_GF2CubicMinDeg... \\
 \hline
 C-882 & Parity-clique decomposition is exact at CD dims 16 and 32: ZD adjacency decomposes into K\_4+K\_4 (12... & Verified & -- & crates/algebra\_experimental/src/cd\_... \\
 \hline
@@ -2550,33 +3168,33 @@ C-920 & Quaternion multiplication is associative (property tower: dim=4 preserve
 \hline
 C-921 & Associativity fails at dim=8 (property tower: second loss). Octonions are the first CD level to... & Verified & -- & crates/verified\_core/src/cayley\_dic... \\
 \hline
-C-922 & Zero-divisor graph spectral dimension d\_s(t) at CD dim N: heat kernel on the graph Laplacian of... & Verified & -- & crates/algebra\_analysis/src/spectra... \\
+C-922 & Zero-divisor graph spectral dimension d\_s(t) at CD dim N from the full finite-graph heat trace... & Partial & -- & crates/algebra\_analysis/src/spectra... \\
 \hline
 C-923 & Cross-dimensional d\_s plateau flow: sequence of ZD graph plateau spectral dimensions across CD... & Refuted & -- & crates/algebra\_analysis/src/spectra... \\
 \hline
-C-924 & Associator entropy upper bound via ZD count: H(dim) <= H(8) - k * ln(n\_ZD\_components + 1), where k... & Provisional & -- & crates/algebra\_analysis/src/associa... \\
+C-924 & Associator entropy upper bound via ZD count: H(dim) <= H(8) - k * ln(n\_ZD\_components + 1), where k... & Refuted & -- & crates/algebra\_analysis/src/associa... \\
 \hline
 C-925 & CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to... & Verified & -- & crates/sign\_imbalance/src/immirzi\_b... \\
 \hline
-C-926 & ZD graph spectral gap (lambda\_2) census across CD dims 16-512. All components are expanders:... & Provisional & -- & crates/algebra\_analysis/src/spectra... \\
+C-926 & ZD graph spectral gap (lambda\_2) census across CD dims 16-512. All components are expanders:... & Refuted & -- & crates/algebra\_analysis/src/spectra... \\
 \hline
 C-927 & Adaptive proximity threshold epsilon(N) = 1.3*sqrt(16/N) prevents near-ZD fraction saturation at... & Provisional & -- & crates/algebra\_analysis/src/associa... \\
 \hline
-C-928 & Immirzi bridge absolute ceiling gamma\_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1):... & Provisional & -- & crates/sign\_imbalance/src/immirzi\_b... \\
+C-928 & Immirzi bridge absolute ceiling gamma\_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1):... & Verified & -- & crates/sign\_imbalance/src/immirzi\_b... \\
 \hline
-C-929 & ZD graph Laplacian eigenvalue spectra are DegenerateIntegrable across all CD dimensions where NNSD... & Provisional & -- & crates/algebra\_analysis/src/quantum... \\
+C-929 & ZD graph Laplacian eigenvalue spectra are DegenerateIntegrable across all CD dimensions where NNSD... & Refuted & -- & crates/algebra\_analysis/src/quantum... \\
 \hline
-C-930 & Per-motif-class NNSD at dim=128 (8 classes by edge count) and dim=256 (16 classes) all show... & Provisional & -- & crates/algebra\_analysis/src/quantum... \\
+C-930 & Per-motif-class NNSD at dim=128 (8 classes by edge count) and dim=256 (16 classes) all show... & Refuted & -- & crates/algebra\_analysis/src/quantum... \\
 \hline
 C-931 & The K\_\{2,2,...,2\} orthoplex graph (k parts of size 2) has exact analytical heat kernel P(t) =... & Verified & -- & crates/cosmology\_core/src/orthoplex... \\
 \hline
 C-932 & Orthoplex diffusion dark energy with fixed beta=1.0 (w = -1 + d\_s(t(z)), t = t\_0/(1+z)\textasciicircum{}alpha)... & Refuted & -- & crates/cosmology\_core/src/orthoplex... \\
 \hline
-C-936 & The Arleo-Falmagne path-length exponent beta extracted from density scaling (epsilon\_bar = K * rho... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-936 & The Arleo-Falmagne path-length exponent beta extracted from density scaling (epsilon\_bar = K * rho... & Refuted & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-937 & The path-length exponent beta extracted from the v2/eccentricity relation is robust under... & Provisional & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-937 & The path-length exponent beta extracted from the v2/eccentricity relation is robust under... & Closed/Source-Insufficient & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-938 & The Arleo-Falmagne scaling ansatz (2 parameters: beta, K) achieves a lower BIC than CUJET3.0 (5... & Provisional & -- & crates/qgp\_scaling/src/competing\_mo... \\
+C-938 & The Arleo-Falmagne scaling ansatz (2 parameters: beta, K) achieves a lower BIC than CUJET3.0 (5... & Refuted & -- & crates/qgp\_scaling/src/competing\_mo... \\
 \hline
 C-939 & The Arleo-Falmagne scaling ansatz achieves a lower BIC than the fractional Langevin heavy-quark... & Provisional & -- & crates/qgp\_scaling/src/competing\_mo... \\
 \hline
@@ -2598,7 +3216,7 @@ C-948 & The orthoplex K\_\{2,...,2\} Laplacian spectrum has exactly 3 distinct e
 \hline
 C-949 & The Landau-de Gennes Q-tensor for nematic liquid crystals correctly computes scalar order parameter... & Verified & -- & crates/materials\_core/src/liquid\_cr... \\
 \hline
-C-950 & Sedenion zero-divisor K\_\{2,2,2\} graph topologies constitute an exact parity-check matrix for a... & Provisional & -- & crates/quantum\_core/ \\
+C-950 & Sedenion zero-divisor K\_\{2,2,2\} graph topologies constitute an exact parity-check matrix for a... & Refuted & -- & crates/quantum\_core/ \\
 \hline
 C-951 & Three-body Earth-Moon-Sun tidal correction via JPL DE440 ephemeris (anise 0.9.5) preserves NEAR... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
@@ -2606,12 +3224,12 @@ C-952 & The scalar coupling alpha\_chingon=6e-12 is NOT universal across flyby g
 \hline
 C-953 & Thread-safe JPL DE440 ephemeris loader (anise 0.9.5) provides machine-epsilon Moon/Sun positions... & Verified & -- & crates/gororoba\_cli\_physics/src/eph... \\
 \hline
-C-960 & The cosmological constant \textbackslash\{\}Lambda is a non-perturbative topological invariant derived exactly from... & Provisional & -- & crates/cosmology\_core/ \\
+C-960 & The cosmological constant \textbackslash\{\}Lambda is a non-perturbative topological invariant derived exactly from... & Refuted & -- & crates/cosmology\_core/ \\
 \hline
-C-970 & The sequential breakdown of algebraic properties in the CD tower corresponds to topological phase... & Provisional & -- & crates/gr\_core/ \\
+C-970 & The sequential breakdown of algebraic properties in the CD tower corresponds to topological phase... & Closed/Analogy & -- & crates/gr\_core/ \\
 \hline
-C-980 & Pathion gravity predicts a discrete 15+1 macroscopic splintering of the Kerr photon ring. The... & Provisional & -- & crates/pathion\_ellip/src/pathion\_sh... \\
+C-980 & Pathion gravity predicts a discrete 15+1 macroscopic splintering of the Kerr photon ring. The... & Refuted & -- & crates/pathion\_ellip/src/pathion\_sh... \\
 \hline
-C-990 & The 64D Chingon algebra breaks alternativity, inducing a non-conservative geometry drag. The... & Provisional & -- & crates/gr\_core/src/forces/chingon\_d... \\
+C-990 & The 64D Chingon algebra breaks alternativity, inducing a non-conservative geometry drag. The... & Refuted & -- & crates/gr\_core/src/forces/chingon\_d... \\
 \hline
 \end{longtable}
