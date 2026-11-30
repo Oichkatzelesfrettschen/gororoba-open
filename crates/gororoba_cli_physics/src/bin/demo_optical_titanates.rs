@@ -218,9 +218,17 @@ fn run_compare(names: &str) -> Result<(), Box<dyn std::error::Error>> {
         print!("{:>10.3}", e);
         for mat in &materials {
             let eps = mat.optical.epsilon(omega);
-            print!("  {:>12.3}  {:>12.3}", eps.re, eps.im);
+            let mark = if mat.within_validity(e) == Some(false) {
+                '*'
+            } else {
+                ' '
+            };
+            print!("  {:>12.3}  {:>12.3}{}", eps.re, eps.im, mark);
         }
         println!();
+    }
+    if materials.iter().any(|m| m.validity_range_ev.is_some()) {
+        println!("* outside that material's validity window: extrapolated");
     }
 
     Ok(())
