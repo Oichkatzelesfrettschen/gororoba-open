@@ -143,14 +143,17 @@ pub fn cs_wo3_metadata() -> MineralMetadata {
         formula: "Cs_xWO3 (0.18..=0.33)",
         crystal_system: "hexagonal",
         space_group: "P6/mmm (191) hexagonal tungsten bronze (HTB)",
-        n_omega: 1.90,
-        n_epsilon: 1.95,
-        birefringence: 0.05,
-        optic_sign: OpticSign::Positive,
+        // Re n of the Hussain et al. (1997) Table 5 Cs0.3WO3 Drude model at 2.110 eV; the bronze
+        // absorbs there (k = 0.059 ordinary, 0.242 extraordinary), so these are not
+        // transparent-crystal indices.
+        n_omega: 2.020,
+        n_epsilon: 1.369,
+        birefringence: 0.651,
+        optic_sign: OpticSign::Negative,
         hardness_mohs: 3.0,
         density_g_cm3: 6.6,
         color: "deep blue to violet (carrier-induced plasma resonance)",
-        reference: "Magneli (1953) Acta Chem. Scand. 7, 315 (HTB structure); Takeda et al. (2008) Cs-WO3 IR shielding.",
+        reference: "Magneli (1953) Acta Chem. Scand. 7, 315 (HTB structure); indices from the Hussain, Gruehn & Ruscher (1997) Table 5 Cs0.3WO3 model at 2.110 eV.",
     }
 }
 
