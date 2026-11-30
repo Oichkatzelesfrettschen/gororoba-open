@@ -1,8 +1,10 @@
 Review record: materials: Cs0.33WO3 model from the Cs0.3WO3 fits of Hussain et al. 1997 (gororoba-open pull request 320)
 
 Scope. The pull request replaces the Cs0.33WO3 uniaxial Drude parameters, which
-came from Kim et al. 2016 supplementary Table S2 (an estimate from Hussain at an
-assumed 25 percent doping) with no recorded source, by the Cs0.3WO3 column of
+had no recorded source (one reviewer read them in Kim et al. 2016 supplementary
+Table S2, an estimate from Hussain at an assumed 25 percent doping; 37610, 25650,
+1750 and 2700 cm-1 convert to the retired 4.663-4.664, 3.180, 0.217 and 0.335 eV;
+the supplement itself was not opened here), by the Cs0.3WO3 column of
 Hussain, Gruehn and Ruscher 1997 Table 5 in the code's unscreened convention;
 removes the unsourced 4 eV oscillator; narrows the validity window to the measured
 0.074-2.48 eV; labels the model Cs0.3WO3 as the nearest measured surrogate for

@@ -179,7 +179,8 @@ omega_p_ev = 3.883
 gamma_ev = 0.239
 eps_inf = 1.0
 
-# Uniaxial anisotropic Cs0.33WO3 -- parallel + perpendicular split. Each
+# Uniaxial anisotropic Cs0.3WO3, the measured surrogate for nominal Cs0.33WO3 --
+# parallel + perpendicular split. Each
 # direction is a Drude model with its fitted eps_inf; the source fit holds no
 # interband oscillator. The caller (cs_wo3_uniaxial constructor) wraps the
 # pair in a UniaxialOptical struct.

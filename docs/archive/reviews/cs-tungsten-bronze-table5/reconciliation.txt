@@ -32,8 +32,11 @@ Findings of the five reviewers, each checked against the source.
    path but live through DrudeParams::epsilon (agy Neon, opencode). Confirmed,
    pre-existing in every material; no caller uses it for this material. Residual
    risk, stated in the pull-request body.
-9. C-709 keeps last_verified 2026-02-17 (codex, grok, agy Neon). Confirmed;
-   gororoba-db has no command for that field. Boundary.
+9. C-709 keeps last_verified 2026-02-17 (codex, grok, agy Neon). Confirmed.
+   gororoba-db writes last_verified only through a claim transition
+   (crates/provenance_store/src/claim_transitions.rs, from the transition's
+   source date); C-709 stays Verified, so no transition applies and
+   correct-content leaves the field. Boundary.
 10. Claim 5 of the brief (database delta) also changes the full-text-search
     shadow tables (codex, grok, agy Hydrogen, agy Neon). Confirmed; the record
     above names them.
@@ -43,5 +46,7 @@ Findings of the five reviewers, each checked against the source.
     parameters; Sato 2019's measured plasmons confirm the fit (README above), and
     a test now holds that agreement (cfb389a8, BIB-0450).
 12. The retired values came from Kim et al. 2016 supplementary Table S2 (grok).
-    Documented by the reviewer from the supplement; consistent with the Kim
-    paper's text read during DOC-144. Recorded in the README.
+    Reported by that reviewer from the supplement, which was not opened here;
+    the reported 37610, 25650, 1750 and 2700 cm-1 convert to the retired values
+    within the last digit, and the Kim paper's text (read during DOC-144) cites
+    Hussain for its anisotropic parameters. Recorded in the README as reported.
