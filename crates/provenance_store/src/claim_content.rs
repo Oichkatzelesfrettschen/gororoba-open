@@ -30,7 +30,11 @@ impl ProvenanceStore {
         // is empty; the new statement and locator still require text.
         for (name, value, require_text) in [
             ("claim_id", spec.claim_id.as_str(), true),
-            ("expected_statement", spec.expected_statement.as_str(), false),
+            (
+                "expected_statement",
+                spec.expected_statement.as_str(),
+                false,
+            ),
             ("statement", spec.statement.as_str(), true),
             ("where_stated", spec.where_stated.as_str(), true),
             ("actor", actor, true),
