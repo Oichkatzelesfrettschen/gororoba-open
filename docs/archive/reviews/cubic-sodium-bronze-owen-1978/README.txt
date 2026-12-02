@@ -55,7 +55,7 @@ Residual.
   value; their Table I rows with an interband term raise tau to 1.20e-14 s.
 - Only x = 0.94 is represented; other compositions need printed values.
 
-Documents. The three papers are filed in the private documents repository
-(physics/condensed-matter), with their sha256 in its manifest.
+Documents. The three papers are filed in the private documents repository,
+with their sha256 in its manifest.
 
 Reviews. (filled in after the review round)
