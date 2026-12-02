@@ -1,5 +1,6 @@
 //! Tungstate optical models: WO3, WO3-x (oxygen-deficient),
-//! Cs-doped WO3 (isotropic average + uniaxial pair), CaWO4, PbWO4.
+//! Cs-doped WO3 (isotropic average + uniaxial pair), cubic Na0.94WO3,
+//! CaWO4, PbWO4.
 //!
 //! All parameters are sourced from
 //! `crates/materials_data/data/optical/lorentz_models.toml` via the

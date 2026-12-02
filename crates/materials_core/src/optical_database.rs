@@ -2326,6 +2326,7 @@ pub fn list_materials() -> Vec<&'static str> {
         "Tungsten Trioxide (WO3)",
         "Oxygen-deficient WO3 (WO3-x)",
         "Cesium Tungsten Bronze (Cs0.3WO3)",
+        "Cubic Sodium Tungsten Bronze (Na0.94WO3)",
         "Calcium Tungstate (CaWO4)",
         "Lead Tungstate (PbWO4)",
     ]
@@ -3231,8 +3232,8 @@ mod tests {
         let materials = list_materials();
         assert_eq!(
             materials.len(),
-            38,
-            "Database should have exactly 38 materials, got {}",
+            39,
+            "Database should have exactly 39 materials, got {}",
             materials.len()
         );
     }
@@ -3583,13 +3584,22 @@ mod tests {
         assert!((drude.gamma_ev - hbar_ev_s / 0.37e-14).abs() < 1e-4);
         assert!((model.eps_inf - (1.0 + 3.4)).abs() < 1e-12);
         assert!(model.oscillators.is_empty());
-        // The screened plasma energy omega_p / sqrt(eps_inf) lies inside the 1.0-2.4 eV fit
-        // window, where Re eps changes sign.
-        let screened = drude.omega_p_ev / model.eps_inf.sqrt();
-        assert!((2.3..2.4).contains(&screened), "screened {screened}");
+        // Eqs. (1) and (2) of the paper, evaluated directly over the fit window.
+        let (wp, inv_tau) = (drude.omega_p_ev, drude.gamma_ev);
+        for energy in [1.0, 1.5, 2.0, 2.4] {
+            let eps = model.epsilon(energy * EV_TO_RADS);
+            let eps1 = 1.0 - wp * wp / (energy * energy + inv_tau * inv_tau) + 3.4;
+            let eps2 = wp * wp * inv_tau / (energy * (energy * energy + inv_tau * inv_tau));
+            assert!((eps.re - eps1).abs() < 1e-9 && (eps.im - eps2).abs() < 1e-9);
+        }
+        // Re eps changes sign inside the fit window, at sqrt(omega_p^2 / eps_inf - gamma^2).
+        let crossing = (wp * wp / model.eps_inf - inv_tau * inv_tau).sqrt();
+        assert!((2.38..2.40).contains(&crossing), "crossing {crossing}");
         assert!(model.epsilon(2.0 * EV_TO_RADS).re < 0.0);
+        assert!(model.epsilon(2.4 * EV_TO_RADS).re > 0.0);
         let entry = get_material("na_wo3_cubic").unwrap();
         assert_eq!(entry.within_validity(2.110), Some(true));
+        assert_eq!(entry.within_validity(0.5), Some(false));
         assert_eq!(entry.within_validity(4.4), Some(false));
         assert!(entry.uniaxial.is_none());
     }
@@ -3607,9 +3617,17 @@ mod tests {
         assert!((meta.n_epsilon - meta.n_omega).abs() < 1e-12);
         assert!(meta.birefringence == 0.0 && matches!(meta.optic_sign, OpticSign::Isotropic));
         assert!(
-            n.im > 1.0,
-            "metallic extinction at the sodium D line, k = {}",
+            (n.im - 1.132).abs() < 1e-3,
+            "metallic extinction at 2.110 eV, k = {}",
             n.im
+        );
+        // X-ray density: one Na0.94WO3 per cubic cell, a = 0.0818 x + 3.7850 Angstrom.
+        let a_cm = (0.0818 * 0.94 + 3.7850) * 1e-8;
+        let molar_mass = 0.94 * 22.98977 + 183.84 + 3.0 * 15.999;
+        let density = molar_mass / (6.022_140_76e23 * a_cm * a_cm * a_cm);
+        assert!(
+            (meta.density_g_cm3 - density).abs() < 0.005,
+            "density {density}"
         );
         assert!(matches!(
             meta.quarantine_legacy_sentinels().hardness_mohs,
@@ -8142,10 +8160,11 @@ mod tests {
             latio3_metadata(),
             doped_silicon_metadata(),
             tourmaline_metadata(),
-            // Tungstates (5; wo3_x aliases wo3 lattice)
+            // Tungstates (6; wo3_x aliases wo3 lattice)
             wo3_metadata(),
             wo3_x_metadata(),
             cs_wo3_metadata(),
+            na_wo3_cubic_metadata(),
             cawo4_metadata(),
             pbwo4_metadata(),
             // Elemental metals (11; *_drude_lorentz / *_rakic_ld share these)
@@ -8163,12 +8182,12 @@ mod tests {
             // Conducting polymer (1)
             pedot_pss_metadata(),
         ];
-        // 8 + 5 + 12 + 5 + 11 + 1 = 42 unique materials. The 43rd is
+        // 8 + 6 + 12 + 5 + 11 + 1 = 43 unique materials. The 44th is
         // tourmaline_default_metadata which routes to elbaite (already counted).
         assert_eq!(
             all.len(),
-            42,
-            "metadata enumeration drifted -- expected 42 unique accessors, got {}",
+            43,
+            "metadata enumeration drifted -- expected 43 unique accessors, got {}",
             all.len()
         );
         for m in all.iter() {

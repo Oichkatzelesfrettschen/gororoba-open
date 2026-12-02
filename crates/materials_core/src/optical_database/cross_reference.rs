@@ -94,7 +94,9 @@ pub fn metadata_for_structure(name: &str) -> Option<MineralMetadata> {
         "tungsten_trioxide_gamma" => Some(wo3_metadata()),
         "cesium_tungsten_bronze" => Some(cs_wo3_metadata()),
         // NB: the isotropic cubic Na_xWO3 resolves to the measured
-        // Na0.94WO3 record, never to the uniaxial hexagonal Cs bronze.
+        // Na0.94WO3 record, never to the uniaxial hexagonal Cs bronze. The
+        // structure record's cell (a = 3.7866 Angstrom, Magneli 1949) states
+        // no x; the optics and density here are those of x = 0.94.
         "tungsten_bronze_na_x_wo3_cubic" => Some(na_wo3_cubic_metadata()),
         "scheelite_cawo4" => Some(cawo4_metadata()),
         "stolzite_pbwo4" => Some(pbwo4_metadata()),
