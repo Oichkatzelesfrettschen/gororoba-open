@@ -24,8 +24,9 @@ Model. eps_inf = 1 + 3.4 = 4.4; hbar gamma = hbar/tau = 0.1779 eV; hbar omega_p
 repository's DrudeLorentzParams adds eps_inf and subtracts an unscreened
 omega_p^2/(omega^2 + i gamma omega), the convention of Eq. (1).
 test_na_wo3_cubic_follows_owen_table_one recomputes omega_p and gamma from
-the printed values. The screened plasma energy 5.028/sqrt(4.4) = 2.40 eV
-agrees with the eps1 zero crossing the paper's Fig. 3 plots near x = 0.94.
+the printed values. The screened plasma energy 5.028/sqrt(4.4) = 2.40 eV is
+consistent with the eps1 zero crossing near 2.3 to 2.4 eV in Fig. 1(g)
+(x = 0.940), read from the plot.
 Validity window: 1.0 to 2.4 eV, the fit range.
 
 Metadata. Isotropic, Pm-3m. n = 0.210 at 2.110 eV is the model's Re n
