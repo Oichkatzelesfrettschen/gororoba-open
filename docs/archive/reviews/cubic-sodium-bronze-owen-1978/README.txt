@@ -58,4 +58,32 @@ Residual.
 Documents. The three papers are filed in the private documents repository,
 with their sha256 in its manifest.
 
-Reviews. (filled in after the review round)
+Reviews. Local reviewers: none; red team: agy gemini-4-neon-medium (owner,
+2026-12-02), read-only on head 25bfdb86 with every MCP server disabled; its
+run left the worktree clean. Its claim verdicts: Eqs. (1)-(2) match the code
+to 8.9e-16; omega_p 5.028356 eV, gamma 0.177895 eV, n 0.209897 + 1.132418i
+and density 7.30696 g/cm3 recomputed. Findings and dispositions:
+1. list_materials, the crate-root re-exports and the metadata audit omitted
+   the model. Fixed: listed (39 materials), re-exported, audited (43).
+2. The structure record tungsten_bronze_na_x_wo3_cubic (a = 3.7866 Angstrom,
+   density 7.36, Magneli 1949) states no x, so its cell and the x = 0.94
+   metadata differ. Boundary: the cell record is outside this change; the
+   cross-reference comment now states the difference, and no caller joins
+   the two tables (git grep).
+3. hardness_mohs 0.0 is a missing quantity. Boundary: MineralMetadata
+   carries f64 only, and its documented legacy sentinel 0.0 is what
+   quarantine_legacy_sentinels maps to Missing, which a test asserts.
+4. Tests passed without checking Eq. (2), the sign change of eps1, the
+   lower window edge, k or the density. Fixed: Eqs. (1)-(2) evaluated at
+   1.0, 1.5, 2.0 and 2.4 eV; the damped crossing
+   sqrt(omega_p^2/eps_inf - gamma^2) = 2.390 eV asserted with eps1 < 0 at
+   2.0 eV and > 0 at 2.4 eV; 0.5 eV outside the window; k = 1.132; density
+   recomputed from the lattice relation.
+5. DrudeParams.eps_inf = 1.0 inside the Drude term, and Matsubara sums
+   below 1.0 eV extrapolate. Boundary: DrudeLorentzParams::epsilon adds its
+   own eps_inf and ignores the Drude term's, the convention of every other
+   Drude-Lorentz entry; the extrapolation is the residual stated above and
+   within_validity marks it.
+6. The record named the private repository's layout; the module doc omitted
+   the model; a test message said "sodium D line" for 2.110 eV. Fixed all
+   three.
