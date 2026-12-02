@@ -22,7 +22,7 @@ narrowed to the measured counts: the original clause about "directional flow
 towards the 0.375 attractor" is an interpretation the test does not measure
 and is dropped.
 
-Measurement (ALIENWARE WSL, origin/main 91d40bde, cargo test --profile
+Measurement (local x86_64 Linux under WSL2, origin/main 91d40bde, cargo test --profile
 validation -- --nocapture):
 - test_low_dimensional_algebra_census: dim=2 Split-Complex 2 zero-divisor
   products, Complex 0.
@@ -54,4 +54,19 @@ Residual.
 - A code comment in projective_geometry.rs labels a dim=256 separating-degree
   assertion "C-592"; that number belongs to an older allocation.
 
-Reviews. (filled in after the review round)
+Reviews.
+- Local reviewers: none (owner, 2026-12-02). Red team: none.
+- CI on 73be7c37: validation green; nextest ran
+  correction_fills_an_empty_statement_only_from_an_empty_prestate,
+  test_low_dimensional_algebra_census and test_hybrid_16_imbalance, all PASS.
+- Advisor (last): (1) nothing had run on the final head and the earlier
+  clippy exit was the exit of tail; resolved by the CI run above, whose
+  clippy lane covers data_core, gororoba_algebra and provenance_store.
+  (2) a precedent regeneration also changed registry/knowledge_sources.toml;
+  that file inventories markdown digests (AGENTS.md, CLAUDE.md and others),
+  none of which this change touches, and no record pins the sha256 of the
+  three edited Rust files. (3) the record named a host; reworded.
+  (4) the correction reason stored with revisions 1060 to 1063 names a
+  private ledger row; it is an opaque identifier and stays as written.
+  (5) the control-plane database on origin/main is unchanged since 91d40bde,
+  so the corrections apply to the current main.
