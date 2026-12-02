@@ -89,6 +89,17 @@ pub fn cs_wo3_uniaxial() -> UniaxialOptical {
     }
 }
 
+/// Cubic sodium tungsten bronze Na0.94WO3 -- isotropic Drude model alone, fitted by Owen,
+/// Teegarden & Shanks (1978) to ellipsometry over 1.0-2.4 eV; the interband band near 5 eV
+/// enters only through the constant eps_inf and is not modeled.
+pub fn na_wo3_cubic_optical() -> DrudeLorentzParams {
+    from_codegen(
+        materials_data::NA_WO3_CUBIC_EPS_INF,
+        materials_data::NA_WO3_CUBIC_DRUDE,
+        materials_data::NA_WO3_CUBIC_OSCILLATORS,
+    )
+}
+
 /// Calcium Tungstate (CaWO4) -- scheelite-structure cryogenic scintillator
 /// (CRESST dark-matter experiment).
 pub fn cawo4_optical() -> DrudeLorentzParams {
@@ -154,6 +165,32 @@ pub fn cs_wo3_metadata() -> MineralMetadata {
         density_g_cm3: 6.6,
         color: "deep blue to violet (carrier-induced plasma resonance)",
         reference: "Magneli (1953) Acta Chem. Scand. 7, 315 (HTB structure); indices from the Hussain, Gruehn & Ruscher (1997) Table 5 Cs0.3WO3 model at 2.110 eV.",
+    }
+}
+
+/// Cubic sodium tungsten bronze Na0.94WO3: perovskite-type Pm-3m bronze, optically isotropic
+/// and metallic (one conduction electron per Na).
+pub fn na_wo3_cubic_metadata() -> MineralMetadata {
+    MineralMetadata {
+        species_name: "sodium_tungsten_bronze_cubic",
+        formula: "Na0.94WO3",
+        crystal_system: "cubic",
+        space_group: "Pm-3m (221) perovskite-type cubic tungsten bronze",
+        // Re n of the Owen et al. (1978) Na0.94WO3 Drude model at 2.110 eV, below its screened
+        // plasma energy (2.40 eV): the bronze reflects there (k = 1.13), so n < 1 is the
+        // metallic index, not a transparent-crystal one.
+        n_omega: 0.210,
+        n_epsilon: 0.210,
+        birefringence: 0.0,
+        optic_sign: OpticSign::Isotropic,
+        // NB: no sourced Mohs hardness; 0.0 is the legacy sentinel that
+        // quarantine_legacy_sentinels maps to Missing.
+        hardness_mohs: 0.0,
+        // X-ray density from the Owen et al. lattice relation a = 0.0818 x + 3.7850 Angstrom at
+        // x = 0.94 (a = 3.862 Angstrom, one formula unit per cell).
+        density_g_cm3: 7.31,
+        color: "gold-yellow metallic luster (x near 0.9)",
+        reference: "Owen, Teegarden & Shanks (1978) Phys. Rev. B 18, 3827: single-crystal cubic Na0.94WO3, Table I Drude fit; indices from that model at 2.110 eV.",
     }
 }
 

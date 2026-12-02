@@ -22,8 +22,8 @@ use super::{
     brookite_metadata, cawo4_metadata, chromium_metadata, copper_metadata, cs_wo3_metadata,
     diamond_metadata, doped_silicon_metadata, dravite_metadata, elbaite_metadata, foitite_metadata,
     germanium_metadata, gold_metadata, ito_metadata, latio3_metadata, liddicoatite_metadata,
-    linbo3_metadata, litao3_metadata, nickel_metadata, palladium_metadata, pbwo4_metadata,
-    pedot_pss_metadata, platinum_metadata, povondraite_metadata, quartz_metadata,
+    linbo3_metadata, litao3_metadata, na_wo3_cubic_metadata, nickel_metadata, palladium_metadata,
+    pbwo4_metadata, pedot_pss_metadata, platinum_metadata, povondraite_metadata, quartz_metadata,
     rossmanite_metadata, schorl_metadata, silica_casimir_metadata, silica_metadata,
     silicon_metadata, silicon_nitride_metadata, silver_metadata, srtio3_metadata, tio_metadata,
     tio2_metadata, titanium_metadata, tungsten_metadata, uvite_metadata, wo3_metadata,
@@ -93,10 +93,9 @@ pub fn metadata_for_structure(name: &str) -> Option<MineralMetadata> {
         // ---------- Tungstates ----------
         "tungsten_trioxide_gamma" => Some(wo3_metadata()),
         "cesium_tungsten_bronze" => Some(cs_wo3_metadata()),
-        // NB: tungsten_bronze_na_x_wo3_cubic (Pm-3m Na_xWO3) is optically
-        // isotropic, while cs_wo3_metadata() describes the uniaxial
-        // hexagonal Cs bronze. The name resolves to None until a sourced
-        // Na_xWO3 accessor lands.
+        // NB: the isotropic cubic Na_xWO3 resolves to the measured
+        // Na0.94WO3 record, never to the uniaxial hexagonal Cs bronze.
+        "tungsten_bronze_na_x_wo3_cubic" => Some(na_wo3_cubic_metadata()),
         "scheelite_cawo4" => Some(cawo4_metadata()),
         "stolzite_pbwo4" => Some(pbwo4_metadata()),
 
@@ -168,8 +167,7 @@ pub fn structures_with_metadata() -> Vec<&'static str> {
         // Tungstates
         "tungsten_trioxide_gamma",
         "cesium_tungsten_bronze",
-        // tungsten_bronze_na_x_wo3_cubic intentionally absent: see the
-        // cubic-versus-hexagonal note in metadata_for_structure.
+        "tungsten_bronze_na_x_wo3_cubic",
         "scheelite_cawo4",
         "stolzite_pbwo4",
         // Tourmaline supergroup
@@ -241,19 +239,19 @@ mod tests {
     }
 
     #[test]
-    fn cross_reference_covers_at_least_44_structures() {
+    fn cross_reference_covers_at_least_45_structures() {
         // Coverage regression: the cross-reference should grow with the
         // metadata catalog. The previous floor of 48 included three
         // composition-mismatched mappings (ZnO -> AZO; BaTiO3 -> SrTiO3-
         // doped) that were dropped to honor the helper's same-composition
         // contract. The floor was lowered to 45 to reflect the
         // correctness-preserving removal, and to 44 when the cubic Na_xWO3
-        // alias stopped returning the hexagonal Cs bronze metadata; re-raise
-        // it as accurate accessors are added.
+        // alias stopped returning the hexagonal Cs bronze metadata, and back to
+        // 45 when that alias gained the measured Na0.94WO3 accessor.
         let n = structures_with_metadata().len();
         assert!(
-            n >= 44,
-            "Cross-reference coverage regression: {} mappings (expected >= 44). \
+            n >= 45,
+            "Cross-reference coverage regression: {} mappings (expected >= 45). \
              Adding new structure -> metadata pairings is encouraged.",
             n
         );
@@ -279,11 +277,11 @@ mod tests {
             "BaTiO3 must not silently return SrTiO3-derived metadata; add a \
              dedicated BaTiO3 accessor instead."
         );
-        assert!(
-            metadata_for_structure("tungsten_bronze_na_x_wo3_cubic").is_none(),
-            "cubic Na_xWO3 is isotropic and must not return the uniaxial \
-             hexagonal Cs bronze metadata; add a sourced Na_xWO3 accessor instead."
-        );
+        let na_bronze = metadata_for_structure("tungsten_bronze_na_x_wo3_cubic")
+            .expect("cubic Na_xWO3 resolves to its measured record");
+        assert_eq!(na_bronze.crystal_system, "cubic");
+        assert!(matches!(na_bronze.optic_sign, OpticSign::Isotropic));
+        assert!(na_bronze.formula.starts_with("Na"));
     }
 
     #[test]

@@ -1187,7 +1187,8 @@ pub fn pedot_pss_metadata() -> MineralMetadata {
 mod tungstates;
 pub use tungstates::{
     cawo4_metadata, cawo4_optical, cs_wo3_metadata, cs_wo3_optical, cs_wo3_uniaxial,
-    pbwo4_metadata, pbwo4_optical, wo3_metadata, wo3_optical, wo3_x_metadata, wo3_x_optical,
+    na_wo3_cubic_metadata, na_wo3_cubic_optical, pbwo4_metadata, pbwo4_optical, wo3_metadata,
+    wo3_optical, wo3_x_metadata, wo3_x_optical,
 };
 
 // ============================================================================
@@ -2237,6 +2238,18 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
             casimir_model: CasimirModelFlag::Drude,
             uniaxial: Some(cs_wo3_uniaxial()),
         }),
+        "na_wo3_cubic" | "na094wo3" | "sodium_tungsten_bronze_cubic" => Some(MaterialEntry {
+            name: "Cubic Sodium Tungsten Bronze",
+            formula: "Na0.94WO3",
+            material_type: MaterialType::ConductiveOxide,
+            optical: na_wo3_cubic_optical(),
+            reference: "Owen, Teegarden & Shanks Phys. Rev. B 18, 3827 (1978), Table I",
+            validity_range_ev: Some((1.0, 2.4)),
+            temperature_k: Some(300.0),
+            doping_info: Some("Na0.94 cubic single crystal; x from the lattice constant"),
+            casimir_model: CasimirModelFlag::Drude,
+            uniaxial: None,
+        }),
         "cawo4" | "calcium_tungstate" | "scheelite_ca" => Some(MaterialEntry {
             name: "Calcium Tungstate",
             formula: "CaWO4",
@@ -3147,6 +3160,9 @@ mod tests {
             "cs_wo3",
             "cswo3",
             "cesium_tungsten_bronze",
+            "na_wo3_cubic",
+            "na094wo3",
+            "sodium_tungsten_bronze_cubic",
             "cawo4",
             "calcium_tungstate",
             "scheelite_ca",
@@ -3548,6 +3564,57 @@ mod tests {
         );
         assert!((meta.birefringence - (n_o - n_e).abs()).abs() < 1e-3);
         assert!(matches!(meta.optic_sign, OpticSign::Negative));
+    }
+
+    #[test]
+    fn test_na_wo3_cubic_follows_owen_table_one() {
+        // Owen, Teegarden & Shanks (1978) Table I, first row (x = 0.94, Drude alone):
+        // tau = 0.37e-14 s, m*/m0 = 0.89, eps1_b = 3.4. omega_p is recomputed from one
+        // electron per Na, N = x / a^3, a = 0.0818 x + 3.7850 Angstrom (CGS units).
+        let x = 0.94_f64;
+        let a_cm = (0.0818 * x + 3.7850) * 1e-8;
+        let n_per_cm3 = x / a_cm.powi(3);
+        let (e_esu, m_e_g, hbar_ev_s) = (4.803_204_7e-10_f64, 9.109_383_7e-28_f64, HBAR_EV_S);
+        let omega_p =
+            (4.0 * std::f64::consts::PI * n_per_cm3 * e_esu * e_esu / (0.89 * m_e_g)).sqrt();
+        let model = na_wo3_cubic_optical();
+        let drude = model.drude.as_ref().expect("Drude term");
+        assert!((drude.omega_p_ev - hbar_ev_s * omega_p).abs() < 1e-3);
+        assert!((drude.gamma_ev - hbar_ev_s / 0.37e-14).abs() < 1e-4);
+        assert!((model.eps_inf - (1.0 + 3.4)).abs() < 1e-12);
+        assert!(model.oscillators.is_empty());
+        // The screened plasma energy omega_p / sqrt(eps_inf) lies inside the 1.0-2.4 eV fit
+        // window, where Re eps changes sign.
+        let screened = drude.omega_p_ev / model.eps_inf.sqrt();
+        assert!((2.3..2.4).contains(&screened), "screened {screened}");
+        assert!(model.epsilon(2.0 * EV_TO_RADS).re < 0.0);
+        let entry = get_material("na_wo3_cubic").unwrap();
+        assert_eq!(entry.within_validity(2.110), Some(true));
+        assert_eq!(entry.within_validity(4.4), Some(false));
+        assert!(entry.uniaxial.is_none());
+    }
+
+    #[test]
+    fn test_na_wo3_cubic_metadata_indices_follow_the_model() {
+        let meta = na_wo3_cubic_metadata();
+        let n = na_wo3_cubic_optical().refractive_index(2.110 * EV_TO_RADS);
+        assert!(
+            (meta.n_omega - n.re).abs() < 1e-3,
+            "n_omega {} vs {}",
+            meta.n_omega,
+            n.re
+        );
+        assert!((meta.n_epsilon - meta.n_omega).abs() < 1e-12);
+        assert!(meta.birefringence == 0.0 && matches!(meta.optic_sign, OpticSign::Isotropic));
+        assert!(
+            n.im > 1.0,
+            "metallic extinction at the sodium D line, k = {}",
+            n.im
+        );
+        assert!(matches!(
+            meta.quarantine_legacy_sentinels().hardness_mohs,
+            QuarantinedCatalogValue::Missing(_)
+        ));
     }
 
     #[test]
@@ -7991,6 +8058,7 @@ mod tests {
         assert_metadata_sane(wo3_metadata());
         assert_metadata_sane(wo3_x_metadata());
         assert_metadata_sane(cs_wo3_metadata());
+        assert_metadata_sane(na_wo3_cubic_metadata());
         assert_metadata_sane(cawo4_metadata());
         assert_metadata_sane(pbwo4_metadata());
         // CaWO4 + PbWO4 share scheelite I4_1/a (88) but have opposite optic signs.
