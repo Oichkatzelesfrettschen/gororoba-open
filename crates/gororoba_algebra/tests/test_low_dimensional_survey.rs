@@ -480,6 +480,23 @@ fn test_low_dimensional_algebra_census() {
 
     println!("\nTotal algebras surveyed: {}", results.len());
 
+    let dim2_zero_divisors = |gammas: &[i32]| {
+        results
+            .iter()
+            .find(|a| a.dimension == 2 && a.gammas.as_slice() == gammas)
+            .map(|a| a.zero_divisor_count)
+    };
+    assert_eq!(
+        dim2_zero_divisors(&[1]),
+        Some(2),
+        "C-592: split-complex simple zero-divisor products"
+    );
+    assert_eq!(
+        dim2_zero_divisors(&[-1]),
+        Some(0),
+        "C-592: complex numbers carry no zero divisor"
+    );
+
     // Verify key properties
     verify_hurwitz_theorem(&results);
     verify_phase6_cross_validation(&results);
