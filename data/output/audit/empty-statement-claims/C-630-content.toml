@@ -1,0 +1,5 @@
+claim_id = "C-630"
+expected_statement = ""
+expected_where_stated = "multiple docs"
+statement = "The 16-dimensional Cayley-Dickson algebra CdSignature::from_gammas(&[1, 1, 1, -1]) has 112 of its 256 basis products e_i*e_j with a negative coefficient (ratio 0.4375), against 120 of 256 (ratio 0.46875) for the standard sedenions (all gammas -1)."
+where_stated = "`CURRENT::PATH crates/gororoba_algebra/tests/test_split_octonion_geometry.rs (LEGACY::PATH crates/algebra_core/tests/test_split_octonion_geometry.rs)` (test_hybrid_16_imbalance)"
