@@ -4740,8 +4740,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified:
-//! - Statement:
-//! - Where stated: multiple docs
+//! - Statement: Split-complex numbers (dim=2, gamma=+1) have exactly 2 simple zero-divisor products among the 4 ordered products of the blades e_0 + s*e_1 (s = +1 or -1), namely (1+e_1)*(1-e_1) = 0 and (1-e_1)*(1+e_1) = 0; the complex numbers (gamma=-1) have none.
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/tests/test_low_dimensional_survey.rs (LEGACY::PATH crates/algebra_core/tests/test_low_dimensional_survey.rs)` (test_low_dimensional_algebra_census, dim=2 assertions)
 //! - What would verify/refute it:
 //!
 //! ## C-593
@@ -5044,8 +5044,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified:
-//! - Statement:
-//! - Where stated: multiple docs
+//! - Statement: The 16-dimensional Cayley-Dickson algebra CdSignature::from_gammas(&[1, 1, 1, -1]) has 112 of its 256 basis products e_i*e_j with a negative coefficient (ratio 0.4375), against 120 of 256 (ratio 0.46875) for the standard sedenions (all gammas -1).
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/tests/test_split_octonion_geometry.rs (LEGACY::PATH crates/algebra_core/tests/test_split_octonion_geometry.rs)` (test_hybrid_16_imbalance)
 //! - What would verify/refute it:
 //!
 //! ## C-631

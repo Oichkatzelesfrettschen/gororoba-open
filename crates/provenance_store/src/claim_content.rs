@@ -25,15 +25,25 @@ impl ProvenanceStore {
         actor: &str,
         reason: &str,
     ) -> Result<Vec<StatusNoteRevision>> {
-        for (name, value) in [
-            ("claim_id", spec.claim_id.as_str()),
-            ("expected_statement", spec.expected_statement.as_str()),
-            ("statement", spec.statement.as_str()),
-            ("where_stated", spec.where_stated.as_str()),
-            ("actor", actor),
-            ("reason", reason),
+        // NB: expected_statement is a prestate the transaction compares
+        // exactly, so an empty one matches only a row whose stored statement
+        // is empty; the new statement and locator still require text.
+        for (name, value, require_text) in [
+            ("claim_id", spec.claim_id.as_str(), true),
+            (
+                "expected_statement",
+                spec.expected_statement.as_str(),
+                false,
+            ),
+            ("statement", spec.statement.as_str(), true),
+            ("where_stated", spec.where_stated.as_str(), true),
+            ("actor", actor, true),
+            ("reason", reason, true),
         ] {
-            anyhow::ensure!(!value.trim().is_empty(), "{name} must contain text");
+            anyhow::ensure!(
+                !require_text || !value.trim().is_empty(),
+                "{name} must contain text"
+            );
             anyhow::ensure!(
                 !value
                     .chars()
@@ -178,6 +188,35 @@ mod tests {
                 "extra = 42".into()
             )
         );
+        assert_eq!(store.table_row_count("claim_revisions")?, 0);
+        Ok(())
+    }
+
+    #[test]
+    fn correction_fills_an_empty_statement_only_from_an_empty_prestate() -> Result<()> {
+        let (mut store, mut spec) = fixture()?;
+        store.conn.execute("INSERT INTO claims (id,statement,status,where_stated,last_verified,compat_toml_text) VALUES ('C-2','','Verified','multiple docs','','statement = \"\"')", [])?;
+        spec.claim_id = "C-2".into();
+        spec.expected_statement = String::new();
+        spec.expected_where_stated = "multiple docs".into();
+        let revisions = store.correct_claim_content(&spec, "investigator", "restore statement")?;
+        assert_eq!(revisions.len(), 2);
+        assert_eq!(revisions[0].prev_value_sha256, Some(sha256_hex("")));
+        let stored: (String, String) = store.conn.query_row(
+            "SELECT statement,compat_toml_text FROM claims WHERE id='C-2'",
+            [],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )?;
+        assert_eq!(stored.0, spec.statement);
+        assert!(stored.1.contains("bounded correction"));
+
+        // An empty prestate never matches a stored statement that holds text.
+        let (mut store, mut spec) = fixture()?;
+        spec.expected_statement = String::new();
+        let error = store
+            .correct_claim_content(&spec, "investigator", "blind overwrite")
+            .unwrap_err();
+        assert_eq!(error.to_string(), "stale claim content prestate for C-1");
         assert_eq!(store.table_row_count("claim_revisions")?, 0);
         Ok(())
     }

@@ -1,0 +1,5 @@
+claim_id = "C-592"
+expected_statement = ""
+expected_where_stated = "multiple docs"
+statement = "Split-complex numbers (dim=2, gamma=+1) have exactly 2 simple zero-divisor products among the 4 ordered products of the blades e_0 + s*e_1 (s = +1 or -1), namely (1+e_1)*(1-e_1) = 0 and (1-e_1)*(1+e_1) = 0; the complex numbers (gamma=-1) have none."
+where_stated = "`CURRENT::PATH crates/gororoba_algebra/tests/test_low_dimensional_survey.rs (LEGACY::PATH crates/algebra_core/tests/test_low_dimensional_survey.rs)` (test_low_dimensional_algebra_census, dim=2 assertions)"

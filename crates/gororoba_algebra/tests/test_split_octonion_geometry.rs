@@ -168,6 +168,10 @@ fn test_hybrid_16_imbalance() {
         "Hybrid (1,1,1,-1) Sign Ratio: {}/256 = {}",
         neg_count, ratio
     );
+    assert_eq!(
+        neg_count, 112,
+        "C-630: hybrid (1,1,1,-1) sign ratio 112/256"
+    );
 
     let sig_std = CdSignature::from_gammas(&[-1, -1, -1, -1]);
     let mut neg_std = 0;
@@ -194,6 +198,7 @@ fn test_hybrid_16_imbalance() {
         neg_std,
         neg_std as f64 / 256.0
     );
+    assert_eq!(neg_std, 120, "C-630: standard sedenion sign ratio 120/256");
 }
 
 #[test]

@@ -22601,7 +22601,7 @@ id = "PRS-01256"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-592"
 claim_id = "C-592"
-assumptions = [""]
+assumptions = ["Split-complex numbers (dim=2, gamma=+1) have exactly 2 simple zero-divisor products among the 4 ordered products of the blades e_0 + s*e_1 (s = +1 or -1), namely (1+e_1)*(1-e_1) = 0 and (1-e_1)*(1+e_1) = 0; the complex numbers (gamma=-1) have none."]
 obligations = ["Establish evidence-backed status for C-592."]
 derivation_steps = []
 decision_rule = ""
@@ -22612,7 +22612,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-592"]
-evidence_refs = []
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/tests/test_low_dimensional_survey.rs (LEGACY::PATH crates/algebra_core/tests/test_low_dimensional_survey.rs", "crates/algebra_core/tests/test_low_dimensional_survey.rs", "crates/gororoba_algebra/tests/test_low_dimensional_survey.rs", "test_low_dimensional_survey.rs"]
 
 [[skeleton]]
 id = "PRS-01257"
@@ -23285,7 +23285,7 @@ id = "PRS-01294"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-630"
 claim_id = "C-630"
-assumptions = [""]
+assumptions = ["The 16-dimensional Cayley-Dickson algebra CdSignature::from_gammas(&[1, 1, 1, -1]) has 112 of its 256 basis products e_i*e_j with a negative coefficient (ratio 0.4375), against 120 of 256 (ratio 0.46875) for the standard sedenions (all gammas -1)."]
 obligations = ["Establish evidence-backed status for C-630."]
 derivation_steps = []
 decision_rule = ""
@@ -23296,7 +23296,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-630"]
-evidence_refs = []
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/tests/test_split_octonion_geometry.rs (LEGACY::PATH crates/algebra_core/tests/test_split_octonion_geometry.rs", "crates/algebra_core/tests/test_split_octonion_geometry.rs", "crates/gororoba_algebra/tests/test_split_octonion_geometry.rs", "test_split_octonion_geometry.rs"]
 
 [[skeleton]]
 id = "PRS-01295"
