@@ -87,3 +87,26 @@ and density 7.30696 g/cm3 recomputed. Findings and dispositions:
 6. The record named the private repository's layout; the module doc omitted
    the model; a test message said "sodium D line" for 2.110 eV. Fixed all
    three.
+
+Advisor (last). Items and dispositions:
+- No CI read on the branch; the test count matched the earlier figure. Read
+  once on the final head, with both new tests confirmed by name.
+- hardness_mohs 0.0 conflicts with condition_bound_materials.md, which has
+  no carve-out for the legacy struct. Put to the owner, who chose a source
+  search (2026-12-03). Result: McColm & Wilson (1978) J. Solid State Chem.
+  26, 223 and Button, McColm & Wilson (1979) J. Mater. Sci. 14, 159 measure
+  Vickers and Knoop hardness of cubic NaxWO3 for x = 0.515 to 0.800 (Button
+  Table I, x = 0.800, 200 g Knoop on {001}: 547 +/- 19 kg/mm^2 along <100>,
+  809 +/- 36 along <110>); neither states a Mohs value or conversion, and
+  neither grew a crystal near x = 0.94. The field stays the quarantined
+  sentinel, and its comment cites the measured Knoop values; a typed
+  Option field is a separate change.
+- The color string had no page behind it; it now cites Lynch et al. (1973)
+  p. 242, where the color varies strongly with x. temperature_k 300 is
+  nominal for the stated room temperature, marked in a comment. Density is
+  computed and so labeled.
+- The metadata reference did not name the spectrum; it now names the
+  ellipsometry, its range and x, and a separate test asserts that wording.
+- Stale counts ("38 materials", "42" accessors) and sha256 pins of the
+  edited files: none found in registry, docs or crates.
+
