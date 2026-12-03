@@ -172,6 +172,7 @@ pub use optical_database::{
     linbo3_extraordinary_sellmeier,
     linbo3_ordinary_sellmeier,
     list_materials,
+    na_wo3_cubic_optical,
     nickel_drude,
     nickel_drude_lorentz,
     omega_to_ev,
