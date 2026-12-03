@@ -1,5 +1,6 @@
 //! Tungstate optical models: WO3, WO3-x (oxygen-deficient),
-//! Cs-doped WO3 (isotropic average + uniaxial pair), CaWO4, PbWO4.
+//! Cs-doped WO3 (isotropic average + uniaxial pair), cubic Na0.94WO3,
+//! CaWO4, PbWO4.
 //!
 //! All parameters are sourced from
 //! `crates/materials_data/data/optical/lorentz_models.toml` via the
@@ -89,6 +90,17 @@ pub fn cs_wo3_uniaxial() -> UniaxialOptical {
     }
 }
 
+/// Cubic sodium tungsten bronze Na0.94WO3 -- isotropic Drude model alone, fitted by Owen,
+/// Teegarden & Shanks (1978) to ellipsometry over 1.0-2.4 eV; the interband band near 5 eV
+/// enters only through the constant eps_inf and is not modeled.
+pub fn na_wo3_cubic_optical() -> DrudeLorentzParams {
+    from_codegen(
+        materials_data::NA_WO3_CUBIC_EPS_INF,
+        materials_data::NA_WO3_CUBIC_DRUDE,
+        materials_data::NA_WO3_CUBIC_OSCILLATORS,
+    )
+}
+
 /// Calcium Tungstate (CaWO4) -- scheelite-structure cryogenic scintillator
 /// (CRESST dark-matter experiment).
 pub fn cawo4_optical() -> DrudeLorentzParams {
@@ -127,7 +139,7 @@ pub fn wo3_metadata() -> MineralMetadata {
         n_epsilon: 2.50,
         birefringence: 0.0,
         optic_sign: OpticSign::Biaxial,
-        hardness_mohs: 2.75,
+        hardness_mohs: Some(2.75),
         density_g_cm3: 7.16,
         color: "lemon-yellow polycrystalline; thin films electrochromic (yellow->deep blue)",
         reference: "Tilley (1995) Defect Crystal Chemistry p.114; canonical WO3 polymorphism review.",
@@ -150,10 +162,38 @@ pub fn cs_wo3_metadata() -> MineralMetadata {
         n_epsilon: 1.369,
         birefringence: 0.651,
         optic_sign: OpticSign::Negative,
-        hardness_mohs: 3.0,
+        hardness_mohs: Some(3.0),
         density_g_cm3: 6.6,
         color: "deep blue to violet (carrier-induced plasma resonance)",
         reference: "Magneli (1953) Acta Chem. Scand. 7, 315 (HTB structure); indices from the Hussain, Gruehn & Ruscher (1997) Table 5 Cs0.3WO3 model at 2.110 eV.",
+    }
+}
+
+/// Cubic sodium tungsten bronze Na0.94WO3: perovskite-type Pm-3m bronze, optically isotropic
+/// and metallic (one conduction electron per Na).
+pub fn na_wo3_cubic_metadata() -> MineralMetadata {
+    MineralMetadata {
+        species_name: "sodium_tungsten_bronze_cubic",
+        formula: "Na0.94WO3",
+        crystal_system: "cubic",
+        space_group: "Pm-3m (221) perovskite-type cubic tungsten bronze",
+        // Re n of the Owen et al. (1978) Na0.94WO3 Drude model at 2.110 eV, below its screened
+        // plasma energy (2.40 eV): the bronze reflects there (k = 1.13), so n < 1 is the
+        // metallic index, not a transparent-crystal one.
+        n_omega: 0.210,
+        n_epsilon: 0.210,
+        birefringence: 0.0,
+        optic_sign: OpticSign::Isotropic,
+        // NB: no Mohs value is published. Button, McColm & Wilson (1979) J. Mater.
+        // Sci. 14, 159, Table I, measure Knoop hardness (200 g, {001} face) up to x = 0.800:
+        // 547 +/- 19 kg/mm^2 along <100> and 809 +/- 36 along <110>, and no crystal near
+        // x = 0.94. A Mohs number converted from Knoop would be an inferred proxy.
+        hardness_mohs: None,
+        // X-ray density from the Owen et al. lattice relation a = 0.0818 x + 3.7850 Angstrom at
+        // x = 0.94 (a = 3.862 Angstrom, one formula unit per cell).
+        density_g_cm3: 7.31,
+        color: "metallic luster; the bronze color varies strongly with x (Lynch et al. 1973)",
+        reference: "Owen, Teegarden & Shanks (1978) Phys. Rev. B 18, 3827: polarization-modulation ellipsometry of single-crystal cubic Na0.94WO3 (x = 0.94), 1.0-5.5 eV at room temperature; Table I Drude fit over 1.0-2.4 eV; indices from that model at 2.110 eV. Color: Lynch, Rosei, Weaver & Olson (1973) J. Solid State Chem. 8, 242.",
     }
 }
 
@@ -169,7 +209,7 @@ pub fn cawo4_metadata() -> MineralMetadata {
         n_epsilon: 1.934,
         birefringence: 0.016,
         optic_sign: OpticSign::Positive,
-        hardness_mohs: 4.75,
+        hardness_mohs: Some(4.75),
         density_g_cm3: 6.12,
         color: "colorless to pale yellow; characteristic blue-white fluorescence under SW UV",
         reference: "Nikl (2000) Phys. Status Solidi A 178, 595; mindat.org canonical scheelite entry.",
@@ -201,7 +241,7 @@ pub fn pbwo4_metadata() -> MineralMetadata {
         n_epsilon: 2.24,
         birefringence: 0.03,
         optic_sign: OpticSign::Negative,
-        hardness_mohs: 3.0,
+        hardness_mohs: Some(3.0),
         density_g_cm3: 8.28,
         color: "pale yellow-green when pure; doped with Mo for radiation hardness in HEP calorimetry",
         reference: "Nikl (2000) Phys. Status Solidi A 178, 595; LHC CMS PWO calorimeter design literature.",
