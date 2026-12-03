@@ -194,8 +194,8 @@ pub struct MineralMetadata {
     pub birefringence: f64,
     /// Uniaxial optic sign or biaxial/isotropic marker.
     pub optic_sign: OpticSign,
-    /// Mohs hardness (1-10).
-    pub hardness_mohs: f64,
+    /// Mohs hardness (1-10); `None` when no source reports a Mohs value.
+    pub hardness_mohs: Option<f64>,
     /// Density in g/cm^3.
     pub density_g_cm3: f64,
     /// Typical color (English plain text; see species comments for pleochroism).
@@ -269,7 +269,10 @@ impl MineralMetadata {
             n_epsilon: positive(self.n_epsilon),
             birefringence,
             optic_sign: self.optic_sign,
-            hardness_mohs: positive(self.hardness_mohs),
+            hardness_mohs: self.hardness_mohs.map_or(
+                QuarantinedCatalogValue::Missing(Missingness::Unknown),
+                positive,
+            ),
             density_g_cm3: positive(self.density_g_cm3),
             color: text(self.color),
             reference: text(self.reference),
@@ -1171,7 +1174,7 @@ pub fn pedot_pss_metadata() -> MineralMetadata {
         n_epsilon: 1.50,
         birefringence: 0.0,
         optic_sign: OpticSign::Isotropic,
-        hardness_mohs: 0.0,
+        hardness_mohs: None,
         density_g_cm3: 1.011,
         color: "transparent pale-blue thin film",
         reference: "Pettersson et al. (1998) J.Appl.Phys. 84, 3812; Groenendaal et al. (2003) PEDOT review Adv. Mater. 15, 855.",
@@ -3630,10 +3633,7 @@ mod tests {
             (meta.density_g_cm3 - density).abs() < 0.005,
             "density {density}"
         );
-        assert!(matches!(
-            meta.quarantine_legacy_sentinels().hardness_mohs,
-            QuarantinedCatalogValue::Missing(_)
-        ));
+        assert_eq!(meta.hardness_mohs, None);
     }
 
     #[test]
@@ -5391,6 +5391,30 @@ mod tests {
     }
 
     #[test]
+    fn test_mineral_metadata_hardness_is_typed() {
+        // An unreported Mohs hardness is None in the public field and stays
+        // missing through quarantine; a reported one keeps its value.
+        assert_eq!(na_wo3_cubic_metadata().hardness_mohs, None);
+        assert_eq!(
+            na_wo3_cubic_metadata()
+                .quarantine_legacy_sentinels()
+                .hardness_mohs,
+            QuarantinedCatalogValue::Missing(Missingness::Unknown)
+        );
+        assert_eq!(cs_wo3_metadata().hardness_mohs, Some(3.0));
+        assert_eq!(
+            cs_wo3_metadata()
+                .quarantine_legacy_sentinels()
+                .hardness_mohs,
+            QuarantinedCatalogValue::Reported(3.0)
+        );
+        assert_eq!(
+            metadata_for_structure("tungsten_bronze_na_x_wo3_cubic").map(|m| m.hardness_mohs),
+            Some(None)
+        );
+    }
+
+    #[test]
     fn test_mineral_metadata_quarantine_distinguishes_zero_from_missing() {
         let polymer = pedot_pss_metadata().quarantine_legacy_sentinels();
         assert_eq!(
@@ -5424,7 +5448,7 @@ mod tests {
             n_epsilon: 0.0,
             birefringence: f64::NAN,
             optic_sign: OpticSign::Isotropic,
-            hardness_mohs: 0.0,
+            hardness_mohs: Some(0.0),
             density_g_cm3: 0.0,
             color: "",
             reference: "",
@@ -8020,12 +8044,13 @@ mod tests {
             m.species_name,
             m.density_g_cm3
         );
-        assert!(
-            (0.0..=10.0).contains(&m.hardness_mohs),
-            "hardness for {} ({}) outside Mohs 0..=10",
-            m.species_name,
-            m.hardness_mohs
-        );
+        if let Some(hardness) = m.hardness_mohs {
+            assert!(
+                (1.0..=10.0).contains(&hardness),
+                "hardness for {} ({hardness}) outside Mohs 1..=10",
+                m.species_name
+            );
+        }
         assert!(
             !m.species_name.is_empty() && !m.formula.is_empty(),
             "species_name and formula must be non-empty"
@@ -8121,7 +8146,7 @@ mod tests {
         assert_eq!(tio2_metadata().crystal_system, "tetragonal");
 
         // PEDOT:PSS is amorphous -- hardness reported as 0 (Mohs n/a for polymers).
-        assert!((pedot_pss_metadata().hardness_mohs - 0.0).abs() < 1e-12);
+        assert_eq!(pedot_pss_metadata().hardness_mohs, None);
     }
 
     #[test]

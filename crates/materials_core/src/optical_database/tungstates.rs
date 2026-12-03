@@ -139,7 +139,7 @@ pub fn wo3_metadata() -> MineralMetadata {
         n_epsilon: 2.50,
         birefringence: 0.0,
         optic_sign: OpticSign::Biaxial,
-        hardness_mohs: 2.75,
+        hardness_mohs: Some(2.75),
         density_g_cm3: 7.16,
         color: "lemon-yellow polycrystalline; thin films electrochromic (yellow->deep blue)",
         reference: "Tilley (1995) Defect Crystal Chemistry p.114; canonical WO3 polymorphism review.",
@@ -162,7 +162,7 @@ pub fn cs_wo3_metadata() -> MineralMetadata {
         n_epsilon: 1.369,
         birefringence: 0.651,
         optic_sign: OpticSign::Negative,
-        hardness_mohs: 3.0,
+        hardness_mohs: Some(3.0),
         density_g_cm3: 6.6,
         color: "deep blue to violet (carrier-induced plasma resonance)",
         reference: "Magneli (1953) Acta Chem. Scand. 7, 315 (HTB structure); indices from the Hussain, Gruehn & Ruscher (1997) Table 5 Cs0.3WO3 model at 2.110 eV.",
@@ -187,9 +187,8 @@ pub fn na_wo3_cubic_metadata() -> MineralMetadata {
         // NB: no Mohs value is published. Button, McColm & Wilson (1979) J. Mater.
         // Sci. 14, 159, Table I, measure Knoop hardness (200 g, {001} face) up to x = 0.800:
         // 547 +/- 19 kg/mm^2 along <100> and 809 +/- 36 along <110>, and no crystal near
-        // x = 0.94. A Mohs number converted from Knoop would be an inferred proxy, so the
-        // field keeps the legacy 0.0 that quarantine_legacy_sentinels maps to Missing.
-        hardness_mohs: 0.0,
+        // x = 0.94. A Mohs number converted from Knoop would be an inferred proxy.
+        hardness_mohs: None,
         // X-ray density from the Owen et al. lattice relation a = 0.0818 x + 3.7850 Angstrom at
         // x = 0.94 (a = 3.862 Angstrom, one formula unit per cell).
         density_g_cm3: 7.31,
@@ -210,7 +209,7 @@ pub fn cawo4_metadata() -> MineralMetadata {
         n_epsilon: 1.934,
         birefringence: 0.016,
         optic_sign: OpticSign::Positive,
-        hardness_mohs: 4.75,
+        hardness_mohs: Some(4.75),
         density_g_cm3: 6.12,
         color: "colorless to pale yellow; characteristic blue-white fluorescence under SW UV",
         reference: "Nikl (2000) Phys. Status Solidi A 178, 595; mindat.org canonical scheelite entry.",
@@ -242,7 +241,7 @@ pub fn pbwo4_metadata() -> MineralMetadata {
         n_epsilon: 2.24,
         birefringence: 0.03,
         optic_sign: OpticSign::Negative,
-        hardness_mohs: 3.0,
+        hardness_mohs: Some(3.0),
         density_g_cm3: 8.28,
         color: "pale yellow-green when pure; doped with Mo for radiation hardness in HEP calorimetry",
         reference: "Nikl (2000) Phys. Status Solidi A 178, 595; LHC CMS PWO calorimeter design literature.",
