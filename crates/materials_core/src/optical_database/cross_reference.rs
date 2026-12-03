@@ -279,11 +279,21 @@ mod tests {
             "BaTiO3 must not silently return SrTiO3-derived metadata; add a \
              dedicated BaTiO3 accessor instead."
         );
+    }
+
+    #[test]
+    fn cubic_sodium_bronze_resolves_to_its_measured_record() {
+        // The isotropic cubic bronze resolves to the Na0.94WO3 record, whose
+        // source names x and the measured spectrum, not to the hexagonal Cs
+        // bronze.
         let na_bronze = metadata_for_structure("tungsten_bronze_na_x_wo3_cubic")
             .expect("cubic Na_xWO3 resolves to its measured record");
         assert_eq!(na_bronze.crystal_system, "cubic");
+        assert_eq!(na_bronze.formula, "Na0.94WO3");
         assert!(matches!(na_bronze.optic_sign, OpticSign::Isotropic));
-        assert!(na_bronze.formula.starts_with("Na"));
+        assert!(na_bronze.reference.contains("x = 0.94"));
+        assert!(na_bronze.reference.contains("ellipsometry"));
+        assert!(na_bronze.reference.contains("Phys. Rev. B 18, 3827"));
     }
 
     #[test]

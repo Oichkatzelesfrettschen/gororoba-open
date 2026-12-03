@@ -2245,6 +2245,7 @@ pub fn get_material_model(name: &str) -> Option<MaterialEntry> {
             optical: na_wo3_cubic_optical(),
             reference: "Owen, Teegarden & Shanks Phys. Rev. B 18, 3827 (1978), Table I",
             validity_range_ev: Some((1.0, 2.4)),
+            // NB: the source states room temperature; 300 K is the nominal value.
             temperature_k: Some(300.0),
             doping_info: Some("Na0.94 cubic single crystal; x from the lattice constant"),
             casimir_model: CasimirModelFlag::Drude,

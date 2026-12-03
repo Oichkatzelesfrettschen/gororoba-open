@@ -190,8 +190,8 @@ pub fn na_wo3_cubic_metadata() -> MineralMetadata {
         // X-ray density from the Owen et al. lattice relation a = 0.0818 x + 3.7850 Angstrom at
         // x = 0.94 (a = 3.862 Angstrom, one formula unit per cell).
         density_g_cm3: 7.31,
-        color: "gold-yellow metallic luster (x near 0.9)",
-        reference: "Owen, Teegarden & Shanks (1978) Phys. Rev. B 18, 3827: single-crystal cubic Na0.94WO3, Table I Drude fit; indices from that model at 2.110 eV.",
+        color: "metallic luster; the bronze color varies strongly with x (Lynch et al. 1973)",
+        reference: "Owen, Teegarden & Shanks (1978) Phys. Rev. B 18, 3827: polarization-modulation ellipsometry of single-crystal cubic Na0.94WO3 (x = 0.94), 1.0-5.5 eV at room temperature; Table I Drude fit over 1.0-2.4 eV; indices from that model at 2.110 eV. Color: Lynch, Rosei, Weaver & Olson (1973) J. Solid State Chem. 8, 242.",
     }
 }
 
