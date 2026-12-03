@@ -184,8 +184,11 @@ pub fn na_wo3_cubic_metadata() -> MineralMetadata {
         n_epsilon: 0.210,
         birefringence: 0.0,
         optic_sign: OpticSign::Isotropic,
-        // NB: no sourced Mohs hardness; 0.0 is the legacy sentinel that
-        // quarantine_legacy_sentinels maps to Missing.
+        // NB: no Mohs value is published. Button, McColm & Wilson (1979) J. Mater.
+        // Sci. 14, 159, Table I, measure Knoop hardness (200 g, {001} face) up to x = 0.800:
+        // 547 +/- 19 kg/mm^2 along <100> and 809 +/- 36 along <110>, and no crystal near
+        // x = 0.94. A Mohs number converted from Knoop would be an inferred proxy, so the
+        // field keeps the legacy 0.0 that quarantine_legacy_sentinels maps to Missing.
         hardness_mohs: 0.0,
         // X-ray density from the Owen et al. lattice relation a = 0.0818 x + 3.7850 Angstrom at
         // x = 0.94 (a = 3.862 Angstrom, one formula unit per cell).
