@@ -346,7 +346,10 @@ mod tests {
                 .map(|&f| compute_imbalance_energy(f, n_vertices, e0).total_energy_j)
                 .collect();
             for pair in energies.windows(2) {
-                assert!(pair[0] < pair[1], "energy not increasing at N = {n_vertices}");
+                assert!(
+                    pair[0] < pair[1],
+                    "energy not increasing at N = {n_vertices}"
+                );
             }
             let below = compute_imbalance_energy(0.375 - 1.0 / 64.0, n_vertices, e0).total_energy_j;
             let at = compute_imbalance_energy(0.375, n_vertices, e0).total_energy_j;
