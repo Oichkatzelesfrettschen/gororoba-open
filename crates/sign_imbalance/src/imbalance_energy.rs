@@ -14,7 +14,11 @@
 //! Physical interpretation:
 //! - Each unbalanced triangle carries energy cost E_0 (bond mismatch energy)
 //! - Total imbalance energy: E_frust = F * C(N,3) * E_0
-//! - Imbalance attractor F = 3/8: local energy minimum state
+//! - The law is linear in F with slope C(N,3) * E_0 > 0 for N >= 3 and
+//!   E_0 > 0, so on [0, 1] its minimum is F = 0 and its maximum F = 1. It has
+//!   no interior stationary point; the reference fraction F = 3/8 that the
+//!   vacuum_deviation field measures from is a sign-table statistic, not a
+//!   minimum of this law.
 //!
 //! # References
 //!
@@ -39,7 +43,7 @@ pub struct ImbalanceEnergy {
     pub total_energy_j: f64,
     /// Total imbalance energy (eV)
     pub total_energy_ev: f64,
-    /// Deviation from imbalance attractor (F - 3/8)
+    /// Offset F - 3/8 from the reference fraction (a statistic, not an energy minimum)
     pub vacuum_deviation: f64,
 }
 
@@ -68,7 +72,7 @@ fn basis_vector(dim: usize, idx: usize) -> Vec<f64> {
 ///
 /// # Example
 /// ```ignore
-/// let imbalance = 0.375; // Imbalance attractor
+/// let imbalance = 0.375; // reference fraction 3/8
 /// let n_vertices = 16; // Sedenion dimension
 /// let e0 = 1e-21; // ~6 meV per triangle
 /// let energy = compute_imbalance_energy(imbalance, n_vertices, e0);
@@ -92,7 +96,7 @@ pub fn compute_imbalance_energy(
     let total_energy_j = imbalance * (n_triangles as f64) * e0_joules;
     let total_energy_ev = total_energy_j / EV_TO_JOULES;
 
-    // Deviation from imbalance attractor
+    // Offset from the reference fraction 3/8
     let vacuum_deviation = imbalance - IMBALANCE_ATTRACTOR;
 
     ImbalanceEnergy {
@@ -331,30 +335,25 @@ mod tests {
     }
 
     #[test]
-    fn test_imbalance_attractor_minimum_energy() {
+    fn test_energy_strictly_increasing_in_imbalance() {
+        // E(F) = F C(N,3) E_0 with E_0 > 0: every larger F costs more energy,
+        // so no F in (0, 1), 3/8 included, is a minimum.
         let e0 = 1e-21;
-        let n_vertices = 16;
-
-        // Imbalances around imbalance attractor
-        let imbalances = [0.30, 0.35, 0.375, 0.40, 0.45];
-        let energies: Vec<f64> = imbalances
-            .iter()
-            .map(|&f| compute_imbalance_energy(f, n_vertices, e0).total_energy_j)
-            .collect();
-
-        // Energy should be minimized near F = 3/8 (but NOT exactly at 3/8)
-        // Actually F=0 is true minimum, but 3/8 is imbalance attractor
-        let e_vacuum = compute_imbalance_energy(0.375, n_vertices, e0).total_energy_j;
-
-        // Deviation energy increases quadratically
-        for (i, &f) in imbalances.iter().enumerate() {
-            let deviation = (f - 0.375).abs();
-            let energy_deviation = (energies[i] - e_vacuum).abs();
-
-            // Energy deviation should scale with (F - 3/8)^2
-            if deviation > 0.01 {
-                assert!(energy_deviation > 0.0);
+        for n_vertices in [3usize, 8, 16, 32] {
+            let grid: Vec<f64> = (0..=64).map(|k| f64::from(k) / 64.0).collect();
+            let energies: Vec<f64> = grid
+                .iter()
+                .map(|&f| compute_imbalance_energy(f, n_vertices, e0).total_energy_j)
+                .collect();
+            for pair in energies.windows(2) {
+                assert!(
+                    pair[0] < pair[1],
+                    "energy not increasing at N = {n_vertices}"
+                );
             }
+            let below = compute_imbalance_energy(0.375 - 1.0 / 64.0, n_vertices, e0).total_energy_j;
+            let at = compute_imbalance_energy(0.375, n_vertices, e0).total_energy_j;
+            assert!(below < at, "3/8 is not a minimum: a smaller F costs less");
         }
     }
 }
