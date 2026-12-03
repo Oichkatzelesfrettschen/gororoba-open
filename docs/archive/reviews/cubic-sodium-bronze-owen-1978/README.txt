@@ -31,9 +31,8 @@ Validity window: 1.0 to 2.4 eV, the fit range.
 
 Metadata. Isotropic, Pm-3m. n = 0.210 at 2.110 eV is the model's Re n
 (k = 1.13; the bronze reflects below its screened plasma energy). Density
-7.31 g/cm3 is the X-ray density from the same lattice relation. Hardness has
-no source here and carries the legacy 0.0 sentinel, which
-quarantine_legacy_sentinels maps to Missing (tested).
+7.31 g/cm3 is the X-ray density from the same lattice relation. No Mohs
+hardness is published, so hardness_mohs is None (see the hosted review).
 
 Alternatives weighed.
 - Camagni, Manara, Campagnoli, Gustinetti and Stella, Phys. Rev. B 15, 4623
@@ -98,9 +97,8 @@ Advisor (last). Items and dispositions:
   Vickers and Knoop hardness of cubic NaxWO3 for x = 0.515 to 0.800 (Button
   Table I, x = 0.800, 200 g Knoop on {001}: 547 +/- 19 kg/mm^2 along <100>,
   809 +/- 36 along <110>); neither states a Mohs value or conversion, and
-  neither grew a crystal near x = 0.94. The field stays the quarantined
-  sentinel, and its comment cites the measured Knoop values; a typed
-  Option field is a separate change.
+  neither grew a crystal near x = 0.94. The comment beside the field cites
+  the measured Knoop values.
 - The color string had no page behind it; it now cites Lynch et al. (1973)
   p. 242, where the color varies strongly with x. temperature_k 300 is
   nominal for the stated room temperature, marked in a comment. Density is
@@ -110,3 +108,13 @@ Advisor (last). Items and dispositions:
 - Stale counts ("38 materials", "42" accessors) and sha256 pins of the
   edited files: none found in registry, docs or crates.
 
+Hosted review (Codex, head eef423ce): one P1, the 0.0 hardness sentinel in
+the public field against AGENTS.md. The owner (2026-12-03) chose a typed
+field before merge and no temporary exception. Fixed in d796dbcf:
+MineralMetadata.hardness_mohs is Option<f64>; Na0.94WO3 and PEDOT:PSS are
+None, every sourced value is Some, quarantine maps None to Missing, and
+test_mineral_metadata_hardness_is_typed asserts None for the bronze (also
+through metadata_for_structure), Some(3.0) and Reported(3.0) for cs_wo3.
+No crate outside materials_core, and no other workspace repository, reads
+the type; it derives no serialization, so no file format changes. The Drude
+fit and the validity window are unchanged. materials_core tests: 760 passed.
