@@ -433,6 +433,22 @@ pub fn scalar_parallel_plates_exact(separation: f64) -> f64 {
     casimir_parallel_plates_exact(separation) / 2.0
 }
 
+/// Exact electromagnetic ideal-conductor pressure, P = -d(E/A)/da = -pi^2 / (240 a^4).
+///
+/// Negative values attract; natural units hbar=c=1 give inverse-length^4.
+pub fn casimir_parallel_plates_pressure(separation: f64) -> f64 {
+    assert!(
+        separation.is_finite() && separation > 0.0,
+        "plate separation must be finite and positive"
+    );
+    -PI * PI / (240.0 * separation.powi(4))
+}
+
+/// Exact real-scalar Dirichlet plate pressure, P = -d(E/A)/da = -pi^2 / (480 a^4), hbar=c=1.
+pub fn scalar_parallel_plates_pressure(separation: f64) -> f64 {
+    casimir_parallel_plates_pressure(separation) / 2.0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -813,6 +829,159 @@ mod tests {
         assert_eq!(
             scalar_parallel_plates_worldline(1e-200, 32, 64, 8127).unwrap_err(),
             CasimirComputationError::NumericalRange
+        );
+    }
+
+    fn five_point_derivative(f: fn(f64) -> f64, a: f64) -> f64 {
+        let h = 1e-3 * a;
+        (f(a - 2.0 * h) - 8.0 * f(a - h) + 8.0 * f(a + h) - f(a + 2.0 * h)) / (12.0 * h)
+    }
+
+    #[test]
+    fn plate_energies_and_pressures_match_closed_forms() {
+        for a in [0.5, 1.0, 3.0, 1e3] {
+            let scalar = -PI * PI / (1440.0 * a * a * a);
+            let em = -PI * PI / (720.0 * a * a * a);
+            assert!((scalar_parallel_plates_exact(a) / scalar - 1.0).abs() < 1e-14);
+            assert!((casimir_parallel_plates_exact(a) / em - 1.0).abs() < 1e-14);
+            for (energy, pressure) in [
+                (
+                    scalar_parallel_plates_exact as fn(f64) -> f64,
+                    scalar_parallel_plates_pressure as fn(f64) -> f64,
+                ),
+                (
+                    casimir_parallel_plates_exact,
+                    casimir_parallel_plates_pressure,
+                ),
+            ] {
+                let derivative = five_point_derivative(energy, a);
+                assert!(
+                    (-derivative / pressure(a) - 1.0).abs() < 1e-10,
+                    "a = {a}: -dE/da = {}, P = {}",
+                    -derivative,
+                    pressure(a)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn plate_hit_mask_scores_only_loops_touching_both_plates() {
+        let plates = ParallelPlates { separation: 1.0 };
+        let column = |zs: &[f64]| zs.iter().map(|&z| [0.0, 0.0, z]).collect::<Vec<_>>();
+        let cases: [(&[f64], [bool; 2]); 4] = [
+            (&[0.2, 0.8, 0.4, 0.6], [false, false]),
+            (&[-0.2, 0.2, -0.1, 0.1], [true, false]),
+            (&[0.9, 1.1, 0.95, 1.05], [false, true]),
+            (&[-0.2, 1.2, 0.5], [true, true]),
+        ];
+        for (zs, expected) in cases {
+            let mask = plates.interaction_hit_mask(&column(zs), [0.0; 3]).unwrap();
+            assert_eq!(mask, expected, "column {zs:?}");
+            assert_eq!(mask[0] && mask[1], expected == [true, true]);
+        }
+    }
+
+    #[test]
+    fn plate_estimator_extrapolates_to_scalar_benchmark() {
+        // Polygon extrema miss continuous-path excursions, so the bias falls
+        // as n^(-1/2); one Richardson step on n and 4n removes its leading term.
+        let exact = scalar_parallel_plates_exact(1.0);
+        let runs: Vec<CasimirEnergyResult> = [128usize, 512, 2048]
+            .iter()
+            .map(|&n| scalar_parallel_plates_worldline(1.0, n, 20_000, 8127).unwrap())
+            .collect();
+        for pair in runs.windows(2) {
+            assert!(
+                (pair[1].energy - exact).abs() < (pair[0].energy - exact).abs(),
+                "bias grew with resolution: {runs:?}"
+            );
+        }
+        let extrapolated = 2.0 * runs[2].energy - runs[1].energy;
+        let error = (4.0 * runs[2].error * runs[2].error + runs[1].error * runs[1].error).sqrt();
+        assert!(
+            (extrapolated - exact).abs() < 3.0 * error,
+            "extrapolated {extrapolated} +- {error} against {exact}"
+        );
+    }
+
+    #[test]
+    fn quadrature_nodes_draw_disjoint_streams() {
+        // Each node k draws ChaCha stream k of the configured seed; the energy
+        // rebuilt node by node with that scheme equals the estimator bit for bit.
+        let plates = ParallelPlates { separation: 1.0 };
+        let config = WorldlineCasimirConfig {
+            n_loop_points: 40,
+            n_loops: 64,
+            t_min: 0.01,
+            t_max: 5.0,
+            n_t_points: 6,
+            seed: 77,
+        };
+        let first_loops: Vec<Vec<[f64; 3]>> = (0..config.n_t_points as u64)
+            .map(|stream| {
+                let mut rng = ChaCha8Rng::seed_from_u64(config.seed);
+                rng.set_stream(stream);
+                generate_unit_loop(config.n_loop_points, &mut rng).points
+            })
+            .collect();
+        for (i, a) in first_loops.iter().enumerate() {
+            for b in &first_loops[i + 1..] {
+                assert_ne!(a, b, "two quadrature nodes share loop draws");
+            }
+        }
+        let point = [0.0, 0.0, 0.5];
+        let quad = gauss_quad::GaussLegendre::new(NonZeroUsize::new(config.n_t_points).unwrap());
+        let log_ratio = config.t_max.ln() - config.t_min.ln();
+        let mut integral = 0.0;
+        for (node, &(abscissa, weight)) in quad.as_node_weight_pairs().iter().enumerate() {
+            let fraction = (abscissa + 1.0) / 2.0;
+            let proper_time = (config.t_min.ln() + fraction * log_ratio).exp();
+            let factor = (weight * (log_ratio / 2.0) / proper_time) / proper_time;
+            let (mean, _) = theta_sigma_average(
+                &plates,
+                point,
+                proper_time,
+                config.n_loops,
+                config.n_loop_points,
+                config.seed,
+                node as u64,
+            )
+            .unwrap();
+            integral += factor * mean;
+        }
+        let estimate = casimir_energy_at_point(&plates, point, &config);
+        assert_eq!(
+            estimate.energy.to_bits(),
+            (-integral / (32.0 * PI * PI)).to_bits()
+        );
+    }
+
+    #[test]
+    fn reported_error_matches_spread_over_seeds() {
+        let plates = ParallelPlates { separation: 1.0 };
+        let runs: Vec<CasimirEnergyResult> = (0..50u64)
+            .map(|seed| {
+                let config = WorldlineCasimirConfig {
+                    n_loop_points: 50,
+                    n_loops: 200,
+                    t_min: 0.01,
+                    t_max: 5.0,
+                    n_t_points: 8,
+                    seed,
+                };
+                casimir_energy_at_point(&plates, [0.0, 0.0, 0.5], &config)
+            })
+            .collect();
+        let count = runs.len() as f64;
+        let mean = runs.iter().map(|r| r.energy).sum::<f64>() / count;
+        let spread =
+            (runs.iter().map(|r| (r.energy - mean).powi(2)).sum::<f64>() / (count - 1.0)).sqrt();
+        let reported = runs.iter().map(|r| r.error).sum::<f64>() / count;
+        let ratio = spread / reported;
+        assert!(
+            (1.0 / 1.3..1.3).contains(&ratio),
+            "seed spread {spread} against reported error {reported}"
         );
     }
 }
