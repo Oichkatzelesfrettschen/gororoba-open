@@ -24,3 +24,4 @@ during their review. Paths are repository-relative.
 - c053-stack-response/README.txt: Review record: materials_core: transfer-matrix response of the C-053 stack
 - casimir-core-acceptance-tests/README.txt: Review record: casimir_core: plate pressures and acceptance tests for the worldline estimator
 - leech-pathion-coordinate-block-counts/README.txt: Review record: algebra_experimental: count leech_pathion complement pairs by stated domain
+- casimir-bias-paired-subsampling/README.txt: Review record: casimir_core: pure-Rust paired-subsampling record of the plate bias constant
