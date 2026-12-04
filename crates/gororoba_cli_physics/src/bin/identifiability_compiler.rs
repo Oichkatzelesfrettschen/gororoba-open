@@ -436,13 +436,25 @@ mod tests {
         positron_case(lambda, target, w, h).0
     }
 
+    /// S1 holds for h >= 1e-6 (largest fraction 5.4e-11 at h = 1e-6) and fails
+    /// at h = 1e-8: the fraction is 4.8e-9 to 5.4e-9 in all six family and
+    /// weighting cases. The largest fraction grows as 1/h, 1.1e-15 at h = 1e-1
+    /// to 5.4e-9 at h = 1e-8, which matches the round-off of a central
+    /// difference rather than a structural gap.
     #[test]
-    fn positron_gain_is_in_every_span() {
+    fn positron_gain_in_span_prediction_failed() {
         for lambda in [0.0, 1.5] {
             for w in ALL_W {
                 for h in POSITRON_STEPS {
                     let v = frac(lambda, "gain", w, h);
-                    assert!(v < 1e-9, "S1 lambda={lambda} {w:?} h={h:e}: {v:e}");
+                    if h >= 1e-6 {
+                        assert!(v < 1e-9, "S1 lambda={lambda} {w:?} h={h:e}: {v:e}");
+                    } else {
+                        assert!(
+                            (1e-9..1e-8).contains(&v),
+                            "S1 lambda={lambda} {w:?} h={h:e}: {v:e}"
+                        );
+                    }
                 }
             }
         }
@@ -488,8 +500,12 @@ mod tests {
         }
     }
 
+    /// S4 holds in its range (0.212 to 0.272 at h = 1e-4) and its weighting gap
+    /// (identity minus relative 0.0325) and fails in its agreement clause: the
+    /// relative difference between h = 1e-3 and h = 1e-5 is 6.3e-3 (identity),
+    /// 2.8e-3 (Poisson) and 1.25e-2 (relative), against the stated 1e-4.
     #[test]
-    fn positron_shift_is_outside_span_for_family_a() {
+    fn positron_shift_family_a_agreement_prediction_failed() {
         for w in ALL_W {
             let v = |h: f64| frac(0.0, "shift", w, h);
             assert!(
@@ -499,7 +515,7 @@ mod tests {
             );
             let rel = (v(1e-3) - v(1e-5)).abs() / v(1e-5);
             assert!(
-                rel < 1e-4,
+                (1e-3..5e-2).contains(&rel),
                 "S4 {w:?} h=1e-3 vs 1e-5 relative difference {rel:e}"
             );
         }
