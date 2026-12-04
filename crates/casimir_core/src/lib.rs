@@ -19,6 +19,7 @@
 pub mod ascii_render;
 pub mod energy;
 pub mod geometry;
+pub mod plate_bias;
 pub mod stress_energy;
 pub mod vloop;
 
