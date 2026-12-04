@@ -24,13 +24,32 @@ pub struct Diagnostics {
 /// Residual of `target` after least-squares projection onto the column span
 /// of `nuisance`, computed through the truncated SVD pseudo-inverse.
 pub fn orth_residual(target: &DVector<f64>, nuisance: &DMatrix<f64>) -> DVector<f64> {
+    let machine = f64::EPSILON * nuisance.nrows().max(nuisance.ncols()) as f64;
+    orth_residual_with_cutoff(target, nuisance, machine)
+}
+
+/// Residual after projection with singular values below
+/// `relative_cutoff * sigma_max` truncated.
+pub fn orth_residual_with_cutoff(
+    target: &DVector<f64>,
+    nuisance: &DMatrix<f64>,
+    relative_cutoff: f64,
+) -> DVector<f64> {
     let svd = nuisance.clone().svd(true, true);
-    let sigma_max = svd.singular_values.max();
-    let cutoff = f64::EPSILON * nuisance.nrows().max(nuisance.ncols()) as f64 * sigma_max;
+    let cutoff = relative_cutoff * svd.singular_values.max();
     let coef = svd
         .solve(target, cutoff)
         .expect("SVD computed with both singular-vector factors");
     target - nuisance * coef
+}
+
+/// Identifiable fraction `|r| / |t|` for a given relative singular-value cutoff.
+pub fn fraction_with_cutoff(
+    target: &DVector<f64>,
+    nuisance: &DMatrix<f64>,
+    relative_cutoff: f64,
+) -> f64 {
+    orth_residual_with_cutoff(target, nuisance, relative_cutoff).norm() / target.norm()
 }
 
 /// Identifiable fraction `|r| / |t|`, its principal angle, and the efficient
@@ -279,6 +298,31 @@ pub fn positron_nuisance(lambda: f64, h: f64) -> DMatrix<f64> {
     columns(&cols)
 }
 
+/// Analytic nuisance columns of family A (`lambda = 0`): `y`,
+/// `T dy/dT = y (x/T - 2)` and `dy/dEc = -y (1 - a) / 1.5`, which span the
+/// five finite-difference columns up to their truncation error.
+pub fn positron_nuisance_analytic(lambda: f64) -> DMatrix<f64> {
+    assert!(lambda == 0.0, "analytic columns are derived for lambda = 0");
+    let p = PositronParams::base(lambda);
+    let ec_col = positron_target(&p, |_, _, y| y);
+    let mut cols = vec![
+        positron_target_gain(&p)
+            .iter()
+            .copied()
+            .collect::<Vec<f64>>(),
+        positron_target_temperature(&p).iter().copied().collect(),
+    ];
+    let mut ec = Vec::with_capacity(40);
+    for _ in &POSITRON_LASER {
+        for j in 0..10 {
+            let a = 1.0 / (1.0 + (-(positron_energy(j) - p.ec) / 1.5).exp());
+            ec.push(-(1.0 - a) / 1.5);
+        }
+    }
+    cols.push(ec.iter().zip(ec_col.iter()).map(|(g, y)| g * y).collect());
+    columns(&cols)
+}
+
 /// Row weighting of a target and a nuisance matrix.
 #[derive(Debug, Clone, Copy)]
 pub enum Weighting {
@@ -345,6 +389,52 @@ pub fn positron_case(lambda: f64, target: &str, w: Weighting, h: f64) -> (f64, f
     (frac, control)
 }
 
+/// Family A shift fractions under the analytic columns and under the
+/// finite-difference columns with the relative cutoff `FOLLOWUP_CUTOFF`.
+pub const FOLLOWUP_CUTOFF: f64 = 1e-5;
+pub const FOLLOWUP_STEPS: [f64; 3] = [1e-3, 1e-4, 1e-5];
+
+pub fn positron_shift_analytic(w: Weighting) -> f64 {
+    let p = PositronParams::base(0.0);
+    let y = positron_counts(&p);
+    let (t, n) = weight_rows(
+        w,
+        &y,
+        &positron_target_shift(&p),
+        &positron_nuisance_analytic(0.0),
+    );
+    diagnostics(&t, &n, 1.0).identifiable_fraction
+}
+
+pub fn positron_shift_cutoff(w: Weighting, h: f64, relative_cutoff: f64) -> f64 {
+    let p = PositronParams::base(0.0);
+    let y = positron_counts(&p);
+    let (t, n) = weight_rows(
+        w,
+        &y,
+        &positron_target_shift(&p),
+        &positron_nuisance(0.0, h),
+    );
+    fraction_with_cutoff(&t, &n, relative_cutoff)
+}
+
+fn positron_followup() {
+    for w in [Weighting::Identity, Weighting::Poisson, Weighting::Relative] {
+        println!(
+            "positron_cutoff family=A_analytic target=shift weighting={} h=none cutoff=machine identifiable_fraction={:e}",
+            w.name(),
+            positron_shift_analytic(w)
+        );
+        for h in FOLLOWUP_STEPS {
+            println!(
+                "positron_cutoff family=A target=shift weighting={} h={h:e} cutoff={FOLLOWUP_CUTOFF:e} identifiable_fraction={:e}",
+                w.name(),
+                positron_shift_cutoff(w, h, FOLLOWUP_CUTOFF)
+            );
+        }
+    }
+}
+
 fn positron_scan() {
     for (family, lambda) in [("A", 0.0), ("B", 1.5)] {
         for target in POSITRON_TARGETS {
@@ -388,6 +478,7 @@ fn main() {
         &diagnostics(&p.target, &boundary_expanded(&p), 0.12),
     );
     positron_scan();
+    positron_followup();
 }
 
 #[cfg(test)]
@@ -538,6 +629,42 @@ mod tests {
                         );
                     }
                 }
+            }
+        }
+    }
+
+    /// Reference shift fractions of family A, from a Gram-Schmidt projection
+    /// onto the analytic columns, per weighting.
+    const SHIFT_REFERENCE: [(Weighting, f64); 3] = [
+        (Weighting::Identity, 0.2452587),
+        (Weighting::Poisson, 0.2789690),
+        (Weighting::Relative, 0.2236210),
+    ];
+
+    #[test]
+    fn positron_analytic_columns_match_reference() {
+        for (w, r) in SHIFT_REFERENCE {
+            let v = positron_shift_analytic(w);
+            assert!(((v - r) / r).abs() < 1e-6, "S6 {w:?}: {v:e} vs {r}");
+        }
+    }
+
+    #[test]
+    fn positron_truncated_finite_difference_matches_reference() {
+        for (w, r) in SHIFT_REFERENCE {
+            for h in FOLLOWUP_STEPS {
+                let v = positron_shift_cutoff(w, h, FOLLOWUP_CUTOFF);
+                assert!(((v - r) / r).abs() < 1e-4, "S7 {w:?} h={h:e}: {v:e} vs {r}");
+            }
+        }
+    }
+
+    #[test]
+    fn positron_machine_cutoff_fraction_is_below_reference() {
+        for (w, r) in SHIFT_REFERENCE {
+            for h in [1e-3, 1e-4, 1e-5, 1e-6, 1e-8] {
+                let v = frac(0.0, "shift", w, h);
+                assert!(v < r, "S8 {w:?} h={h:e}: {v:e} vs {r}");
             }
         }
     }
