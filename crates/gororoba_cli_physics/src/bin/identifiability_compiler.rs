@@ -43,6 +43,43 @@ pub fn orth_residual_with_cutoff(
     target - nuisance * coef
 }
 
+/// Relative residual `|r| / |t|` of `target` after projection onto the left
+/// singular vectors of `nuisance` whose singular value exceeds
+/// `relative_cutoff` times the largest, and the singular values relative to
+/// the largest in descending order. Each nonzero column is first divided by
+/// its Euclidean norm, so the rank decision does not depend on the unit of a
+/// column. A second projection removes the component the first leaves
+/// through round-off.
+pub fn scaled_rank_residual(
+    target: &DVector<f64>,
+    nuisance: &DMatrix<f64>,
+    relative_cutoff: f64,
+) -> (f64, Vec<f64>) {
+    let mut n = nuisance.clone();
+    for mut col in n.column_iter_mut() {
+        let norm = col.norm();
+        if norm > 0.0 {
+            col /= norm;
+        }
+    }
+    let svd = n.svd(true, true);
+    let u = svd
+        .u
+        .expect("SVD computed with both singular-vector factors");
+    let sv = &svd.singular_values;
+    let largest = sv.max();
+    let keep: Vec<usize> = (0..sv.len())
+        .filter(|&k| sv[k] > relative_cutoff * largest)
+        .collect();
+    let ur = u.select_columns(keep.iter());
+    let mut r = target - &ur * ur.tr_mul(target);
+    let again = ur.tr_mul(&r);
+    r -= &ur * again;
+    let mut relative: Vec<f64> = sv.iter().map(|s| s / largest).collect();
+    relative.sort_by(|a, b| b.total_cmp(a));
+    (r.norm() / target.norm(), relative)
+}
+
 /// Identifiable fraction `|r| / |t|` for a given relative singular-value cutoff.
 pub fn fraction_with_cutoff(
     target: &DVector<f64>,
@@ -277,20 +314,20 @@ pub fn positron_target_shift(p: &PositronParams) -> DVector<f64> {
 /// ln acc (parameter times 1 +- h) and Ec (+- h MeV), each divided by 2h.
 pub fn positron_nuisance(lambda: f64, h: f64) -> DMatrix<f64> {
     let base = PositronParams::base(lambda);
-    // The fifth entry shifts Ec by the step in MeV; the others scale their parameter.
+    // The fifth entry shifts Ec by the signed step in MeV; the others scale their parameter by 1 + step.
     let scaled: [fn(&mut PositronParams, f64); 5] = [
-        |p, s| p.u *= s,
-        |p, s| p.f *= s,
-        |p, s| p.d *= s,
-        |p, s| p.acc *= s,
-        |p, s| p.ec += s - 1.0,
+        |p, s| p.u *= 1.0 + s,
+        |p, s| p.f *= 1.0 + s,
+        |p, s| p.d *= 1.0 + s,
+        |p, s| p.acc *= 1.0 + s,
+        |p, s| p.ec += s,
     ];
     let cols: Vec<Vec<f64>> = scaled
         .iter()
         .map(|apply| {
             let (mut plus, mut minus) = (base, base);
-            apply(&mut plus, 1.0 + h);
-            apply(&mut minus, 1.0 - h);
+            apply(&mut plus, h);
+            apply(&mut minus, -h);
             let diff = (positron_counts(&plus) - positron_counts(&minus)) / (2.0 * h);
             diff.iter().copied().collect()
         })
@@ -304,12 +341,9 @@ pub fn positron_nuisance(lambda: f64, h: f64) -> DMatrix<f64> {
 pub fn positron_nuisance_analytic(lambda: f64) -> DMatrix<f64> {
     assert!(lambda == 0.0, "analytic columns are derived for lambda = 0");
     let p = PositronParams::base(lambda);
-    let ec_col = positron_target(&p, |_, _, y| y);
+    let y = positron_counts(&p);
     let mut cols = vec![
-        positron_target_gain(&p)
-            .iter()
-            .copied()
-            .collect::<Vec<f64>>(),
+        y.iter().copied().collect::<Vec<f64>>(),
         positron_target_temperature(&p).iter().copied().collect(),
     ];
     let mut ec = Vec::with_capacity(40);
@@ -319,7 +353,7 @@ pub fn positron_nuisance_analytic(lambda: f64) -> DMatrix<f64> {
             ec.push(-(1.0 - a) / 1.5);
         }
     }
-    cols.push(ec.iter().zip(ec_col.iter()).map(|(g, y)| g * y).collect());
+    cols.push(ec.iter().zip(y.iter()).map(|(g, y)| g * y).collect());
     columns(&cols)
 }
 
@@ -350,13 +384,21 @@ impl Weighting {
 }
 
 /// Scales row `i` of the target and of the nuisance matrix by the weight of
-/// `y[i]`; every count of the base map is positive.
+/// `y[i]`. Every count must be positive and the row counts must agree.
 pub fn weight_rows(
     w: Weighting,
     y: &DVector<f64>,
     target: &DVector<f64>,
     nuisance: &DMatrix<f64>,
 ) -> (DVector<f64>, DMatrix<f64>) {
+    assert!(
+        y.len() == target.len() && y.len() == nuisance.nrows(),
+        "weight_rows: {} counts, {} target rows, {} nuisance rows",
+        y.len(),
+        target.len(),
+        nuisance.nrows()
+    );
+    assert!(y.iter().all(|&c| c > 0.0), "weight_rows: nonpositive count");
     let s = |i: usize| w.row_scale(y[i]);
     (
         DVector::from_fn(target.len(), |i, _| target[i] * s(i)),
@@ -416,6 +458,100 @@ pub fn positron_shift_cutoff(w: Weighting, h: f64, relative_cutoff: f64) -> f64 
         &positron_nuisance(0.0, h),
     );
     fraction_with_cutoff(&t, &n, relative_cutoff)
+}
+
+/// Cutoff and steps of the column-scaling and rank scans.
+pub const SCALING_CUTOFF: f64 = 1e-5;
+pub const SCALING_STEPS: [f64; 5] = [1e-1, 1e-3, 1e-4, 1e-5, 1e-8];
+pub const PROJECTOR_STEPS: [f64; 5] = [1e-8, 1e-6, 1e-5, 1e-4, 1e-3];
+pub const SCALING_CUTOFFS: [f64; 5] = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3];
+const ALL_WEIGHTINGS: [Weighting; 3] =
+    [Weighting::Identity, Weighting::Poisson, Weighting::Relative];
+
+/// Weighted family A target and finite-difference nuisance columns.
+fn positron_weighted_a(target: &str, w: Weighting, h: f64) -> (DVector<f64>, DMatrix<f64>) {
+    let p = PositronParams::base(0.0);
+    let y = positron_counts(&p);
+    let t = match target {
+        "gain" => positron_target_gain(&p),
+        "shift" => positron_target_shift(&p),
+        other => panic!("unknown positron target {other}"),
+    };
+    weight_rows(w, &y, &t, &positron_nuisance(0.0, h))
+}
+
+/// Family A shift fraction with the Ec column (the fifth) multiplied by
+/// `ec_scale`, under the unnormalized rank rule (`normalized = false`) or the
+/// scaled rank rule.
+pub fn positron_shift_ec_scaled(w: Weighting, h: f64, ec_scale: f64, normalized: bool) -> f64 {
+    let (t, mut n) = positron_weighted_a("shift", w, h);
+    n.column_mut(4).scale_mut(ec_scale);
+    if normalized {
+        scaled_rank_residual(&t, &n, SCALING_CUTOFF).0
+    } else {
+        fraction_with_cutoff(&t, &n, SCALING_CUTOFF)
+    }
+}
+
+/// Family A fraction of `target` under the scaled rank rule, with the relative
+/// singular values of the normalized columns.
+pub fn positron_scaled_fraction(
+    target: &str,
+    w: Weighting,
+    h: f64,
+    relative_cutoff: f64,
+) -> (f64, Vec<f64>) {
+    let (t, n) = positron_weighted_a(target, w, h);
+    scaled_rank_residual(&t, &n, relative_cutoff)
+}
+
+fn positron_scaling() {
+    for w in ALL_WEIGHTINGS {
+        let h = 1e-4;
+        for (rule, normalized, scales) in [
+            ("unnormalized", false, [1.0, 1e-6, 1e6]),
+            ("normalized", true, [1.0, 1e-6, 1e6]),
+        ] {
+            for s in scales {
+                println!(
+                    "positron_scale family=A target=shift weighting={} h={h:e} rule={rule} ec_scale={s:e} cutoff={SCALING_CUTOFF:e} identifiable_fraction={:e}",
+                    w.name(),
+                    positron_shift_ec_scaled(w, h, s, normalized)
+                );
+            }
+        }
+        for h in SCALING_STEPS {
+            println!(
+                "positron_normalized family=A target=shift weighting={} h={h:e} cutoff={SCALING_CUTOFF:e} identifiable_fraction={:e}",
+                w.name(),
+                positron_scaled_fraction("shift", w, h, SCALING_CUTOFF).0
+            );
+        }
+        let (_, sv) = positron_scaled_fraction("shift", w, 1e-4, SCALING_CUTOFF);
+        println!(
+            "positron_singular_values family=A weighting={} h=1e-4 relative={}",
+            w.name(),
+            sv.iter()
+                .map(|s| format!("{s:e}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+        for c in SCALING_CUTOFFS {
+            println!(
+                "positron_normalized family=A target=shift weighting={} h=1e-4 cutoff={c:e} identifiable_fraction={:e}",
+                w.name(),
+                positron_scaled_fraction("shift", w, 1e-4, c).0
+            );
+        }
+        for h in PROJECTOR_STEPS {
+            let f = positron_scaled_fraction("gain", w, h, SCALING_CUTOFF).0;
+            println!(
+                "positron_projector family=A target=gain weighting={} h={h:e} cutoff={SCALING_CUTOFF:e} identifiable_fraction={f:e} fraction_times_h={:e}",
+                w.name(),
+                f * h
+            );
+        }
+    }
 }
 
 fn positron_followup() {
@@ -479,6 +615,7 @@ fn main() {
     );
     positron_scan();
     positron_followup();
+    positron_scaling();
 }
 
 #[cfg(test)]
@@ -527,25 +664,20 @@ mod tests {
         positron_case(lambda, target, w, h).0
     }
 
-    /// S1 holds for h >= 1e-6 (largest fraction 5.4e-11 at h = 1e-6) and fails
-    /// at h = 1e-8: the fraction is 4.8e-9 to 5.4e-9 in all six family and
-    /// weighting cases. The largest fraction grows as 1/h, 1.1e-15 at h = 1e-1
-    /// to 5.4e-9 at h = 1e-8, which matches the round-off of a central
-    /// difference rather than a structural gap.
+    /// The gain direction lies in the span of the finite-difference columns,
+    /// so its fraction is the round-off of a central difference, of order
+    /// epsilon / h: the fraction times h stays between 2e-17 and 2e-16 for
+    /// both families, all weightings and every step of the scan.
     #[test]
     fn positron_gain_in_span_prediction_failed() {
         for lambda in [0.0, 1.5] {
             for w in ALL_W {
                 for h in POSITRON_STEPS {
-                    let v = frac(lambda, "gain", w, h);
-                    if h >= 1e-6 {
-                        assert!(v < 1e-9, "S1 lambda={lambda} {w:?} h={h:e}: {v:e}");
-                    } else {
-                        assert!(
-                            (1e-9..1e-8).contains(&v),
-                            "S1 lambda={lambda} {w:?} h={h:e}: {v:e}"
-                        );
-                    }
+                    let v = frac(lambda, "gain", w, h) * h;
+                    assert!(
+                        (2e-17..2e-16).contains(&v),
+                        "S1 lambda={lambda} {w:?} h={h:e}: fraction times h {v:e}"
+                    );
                 }
             }
         }
@@ -591,10 +723,10 @@ mod tests {
         }
     }
 
-    /// S4 holds in its range (0.212 to 0.272 at h = 1e-4) and its weighting gap
-    /// (identity minus relative 0.0325) and fails in its agreement clause: the
-    /// relative difference between h = 1e-3 and h = 1e-5 is 6.3e-3 (identity),
-    /// 2.8e-3 (Poisson) and 1.25e-2 (relative), against the stated 1e-4.
+    /// Under the machine-epsilon cutoff the family A shift fraction lies inside
+    /// its range and the weighting gap exceeds 0.01. The fraction jitters from
+    /// step to step by a nonzero relative amount below 2 percent between
+    /// h = 1e-3 and h = 1e-5.
     #[test]
     fn positron_shift_family_a_agreement_prediction_failed() {
         for w in ALL_W {
@@ -606,7 +738,7 @@ mod tests {
             );
             let rel = (v(1e-3) - v(1e-5)).abs() / v(1e-5);
             assert!(
-                (1e-3..5e-2).contains(&rel),
+                rel > 0.0 && rel < 0.02,
                 "S4 {w:?} h=1e-3 vs 1e-5 relative difference {rel:e}"
             );
         }
@@ -660,11 +792,87 @@ mod tests {
     }
 
     #[test]
-    fn positron_machine_cutoff_fraction_is_below_reference() {
+    fn positron_machine_cutoff_below_reference_retrospective_check() {
         for (w, r) in SHIFT_REFERENCE {
             for h in [1e-3, 1e-4, 1e-5, 1e-6, 1e-8] {
                 let v = frac(0.0, "shift", w, h);
                 assert!(v < r, "S8 {w:?} h={h:e}: {v:e} vs {r}");
+            }
+        }
+    }
+
+    #[test]
+    fn positron_unit_change_moves_unnormalized_rank_only() {
+        let mut moved = 0.0f64;
+        for w in ALL_W {
+            let base = positron_shift_ec_scaled(w, 1e-4, 1.0, false);
+            let small = positron_shift_ec_scaled(w, 1e-4, 1e-6, false);
+            moved = moved.max(((small - base) / base).abs());
+            let n_base = positron_shift_ec_scaled(w, 1e-4, 1.0, true);
+            for s in [1e-6, 1e6] {
+                let v = positron_shift_ec_scaled(w, 1e-4, s, true);
+                assert!(
+                    ((v - n_base) / n_base).abs() < 1e-9,
+                    "S9 {w:?} scale={s:e}: {v:e} vs {n_base:e}"
+                );
+            }
+        }
+        assert!(moved > 1e-3, "S9 largest unnormalized change {moved:e}");
+    }
+
+    #[test]
+    fn positron_normalized_plateau_and_truncation_edge() {
+        for (w, r) in SHIFT_REFERENCE {
+            for h in [1e-3, 1e-4, 1e-5, 1e-8] {
+                let v = positron_scaled_fraction("shift", w, h, SCALING_CUTOFF).0;
+                assert!(
+                    ((v - r) / r).abs() < 1e-4,
+                    "S10 {w:?} h={h:e}: {v:e} vs {r}"
+                );
+            }
+            let v = positron_scaled_fraction("shift", w, 1e-1, SCALING_CUTOFF).0;
+            assert!(v < r * (1.0 - 1e-3), "S10 {w:?} h=1e-1: {v:e} vs {r}");
+        }
+    }
+
+    #[test]
+    fn positron_singular_values_separate_signal_from_error() {
+        for (w, r) in SHIFT_REFERENCE {
+            let (_, sv) = positron_scaled_fraction("shift", w, 1e-4, SCALING_CUTOFF);
+            assert!(sv[2] > 1e-3 && sv[3] < 1e-7, "S11 {w:?}: {sv:?}");
+            for c in SCALING_CUTOFFS {
+                let v = positron_scaled_fraction("shift", w, 1e-4, c).0;
+                assert!(
+                    ((v - r) / r).abs() < 1e-4,
+                    "S11 {w:?} cutoff={c:e}: {v:e} vs {r}; {sv:?}"
+                );
+            }
+        }
+    }
+
+    /// The bound holds for h <= 1e-5 (largest fraction times h 6.5e-17) and
+    /// fails for h = 1e-4 and 1e-3: the fraction times h is 1.5e-14 to 2.1e-14
+    /// and 1.5e-11 to 2.1e-11. There the fraction is 1.5e-2 to 2.1e-2 times h^2,
+    /// the weight of the truncated fourth singular direction in the gain
+    /// column, which the projector removes with the cutoff 1e-5.
+    #[test]
+    fn positron_projector_gain_floor_prediction_failed() {
+        for w in ALL_W {
+            for h in PROJECTOR_STEPS {
+                let fraction = positron_scaled_fraction("gain", w, h, SCALING_CUTOFF).0;
+                if h <= 1e-5 {
+                    assert!(
+                        fraction * h < 1e-15,
+                        "S12 {w:?} h={h:e}: fraction times h {:e}",
+                        fraction * h
+                    );
+                } else {
+                    let c = fraction / (h * h);
+                    assert!(
+                        fraction * h > 1e-15 && (1e-2..3e-2).contains(&c),
+                        "S12 {w:?} h={h:e}: fraction {fraction:e}, fraction / h^2 {c:e}"
+                    );
+                }
             }
         }
     }
