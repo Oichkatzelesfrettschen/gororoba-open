@@ -453,6 +453,7 @@ id = "C-053"
 last_verified = "2026-03-11"
 statement = "Toy mapping: Pathion (32D) tensor diagonal -> dielectric stack (TMM retrieval)."
 status = "Verified"
+status_note = "Degenerate toy and negative control: every layer has the same index, so the mapping carries no algebraic information. The column tmm_absorptance is the single-interface power transmittance 1 - ((n-1)/(n+1))^2 of the lossless index, not a stack absorptance; the transfer-matrix response of the stack is c053_stack_response in materials_core."
 where_stated = "`crates/materials_core/src/pathion_toy_mapping.rs`, `crates/gororoba_cli_physics/src/bin/c053_pathion_metamaterial_mapping.rs`, `data/csv/c053_pathion_tmm_summary.csv`, `crates/gororoba_cli_physics/tests/c053_pathion_metamaterial_mapping.rs`, `docs/external_sources/C053_PATHION_METAMATERIAL_MAPPING_SOURCES.md`"
 
 [[claim]]
