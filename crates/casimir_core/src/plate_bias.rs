@@ -51,7 +51,10 @@ impl std::fmt::Display for PlateBiasError {
             Self::InvalidConfiguration => formatter.write_str("invalid plate bias configuration"),
             Self::NotPositiveDefinite => formatter.write_str("matrix is not positive definite"),
             Self::NestingViolated { level_index } => {
-                write!(formatter, "range nesting violated at level index {level_index}")
+                write!(
+                    formatter,
+                    "range nesting violated at level index {level_index}"
+                )
             }
             Self::NumericalRange => formatter.write_str("non-finite plate bias value"),
             Self::Malformed(reason) => write!(formatter, "malformed record: {reason}"),
@@ -134,7 +137,10 @@ pub fn fit_bias_series(
         || mean.len() != size
         || covariance.len() != size * size
         || levels.contains(&0)
-        || mean.iter().chain(covariance).any(|value| !value.is_finite())
+        || mean
+            .iter()
+            .chain(covariance)
+            .any(|value| !value.is_finite())
     {
         return Err(PlateBiasError::InvalidConfiguration);
     }
@@ -167,7 +173,10 @@ pub fn fit_bias_series(
     let scale: Vec<f64> = (0..size)
         .map(|row| scaled_covariance[row * size + row].sqrt())
         .collect();
-    if scale.iter().any(|value| !(value.is_finite() && *value > 0.0)) {
+    if scale
+        .iter()
+        .any(|value| !(value.is_finite() && *value > 0.0))
+    {
         return Err(PlateBiasError::NotPositiveDefinite);
     }
     for row in 0..size {
@@ -235,7 +244,12 @@ pub fn fit_bias_series(
             (response[row] - fitted).powi(2)
         })
         .sum();
-    if !chi2.is_finite() || coefficients.iter().chain(&standard_errors).any(|v| !v.is_finite()) {
+    if !chi2.is_finite()
+        || coefficients
+            .iter()
+            .chain(&standard_errors)
+            .any(|v| !v.is_finite())
+    {
         return Err(PlateBiasError::NumericalRange);
     }
     Ok(BiasFit {
@@ -395,7 +409,8 @@ pub fn bias_mean_and_covariance(
     batch_means: &BatchMeans,
 ) -> Result<(Vec<f64>, Vec<f64>), PlateBiasError> {
     let width = batch_means.levels.len();
-    if width == 0 || batch_means.means.is_empty() || batch_means.means.len() % width != 0 {
+    if width == 0 || batch_means.means.is_empty() || !batch_means.means.len().is_multiple_of(width)
+    {
         return Err(PlateBiasError::InvalidConfiguration);
     }
     let n_batches = batch_means.means.len() / width;
@@ -426,7 +441,11 @@ pub fn bias_mean_and_covariance(
         .iter()
         .map(|value| 1.0 - value / CONTINUUM_RANGE_FOURTH_MOMENT)
         .collect();
-    if mean.iter().chain(&covariance).any(|value| !value.is_finite()) {
+    if mean
+        .iter()
+        .chain(&covariance)
+        .any(|value| !value.is_finite())
+    {
         return Err(PlateBiasError::NumericalRange);
     }
     Ok((mean, covariance))
@@ -464,7 +483,10 @@ pub fn parse_bias_record(text: &str) -> Result<BiasRecord, PlateBiasError> {
         .map(|cell| cell.parse::<usize>().map_err(|_| malformed("level")))
         .collect::<Result<Vec<_>, _>>()?;
     let number = |cell: &&str| cell.parse::<f64>().map_err(|_| malformed("number"));
-    let mean = rows[1][1..].iter().map(number).collect::<Result<Vec<_>, _>>()?;
+    let mean = rows[1][1..]
+        .iter()
+        .map(number)
+        .collect::<Result<Vec<_>, _>>()?;
     let mut covariance = Vec::with_capacity(width * width);
     for (index, row) in rows[2..].iter().enumerate() {
         if row[0] != format!("cov_{}", levels[index]) {
@@ -521,12 +543,19 @@ mod tests {
     #[test]
     fn reference_record_reproduces_gls_coefficients() {
         let record = parse_bias_record(REFERENCE_TSV).unwrap();
-        assert_eq!(record.levels, [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]);
+        assert_eq!(
+            record.levels,
+            [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]
+        );
         let fit = fit_bias_series(&record.levels, &record.mean, &record.covariance, 3).unwrap();
         // Reference: Python generalized least squares on the same record, with
         // the same difference-coordinate, correlation-scaled system.
         let coefficients = [3.24291477552313, -4.078668356065432, 2.0081278746136206];
-        let errors = [0.0009524928776883341, 0.024811826976201695, 0.14900277854654653];
+        let errors = [
+            0.0009524928776883341,
+            0.024811826976201695,
+            0.14900277854654653,
+        ];
         for term in 0..3 {
             assert!(close(fit.coefficients[term], coefficients[term]), "{fit:?}");
             assert!(close(fit.standard_errors[term], errors[term]), "{fit:?}");
@@ -598,7 +627,10 @@ mod tests {
         let width = mean.len();
         assert!(covariance[width - 1] > 0.0);
         // The result does not depend on the worker schedule.
-        let single = rayon::ThreadPoolBuilder::new().num_threads(1).build().unwrap();
+        let single = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .build()
+            .unwrap();
         let again = single.install(|| sample_paired_batch_means(&plan).unwrap());
         assert_eq!(again, batches);
     }
@@ -627,6 +659,33 @@ mod tests {
             loops_per_batch: 4,
             seed: 1,
         };
-        assert_eq!(sample_paired_batch_means(&plan), Err(PlateBiasError::InvalidConfiguration));
+        assert_eq!(
+            sample_paired_batch_means(&plan),
+            Err(PlateBiasError::InvalidConfiguration)
+        );
+    }
+
+    const RUST_RECORD_TSV: &str =
+        include_str!("../tests/data/paired_subsampling_rust_seed2026120401.tsv");
+
+    #[test]
+    fn retained_rust_record_refits_and_agrees_with_reference() {
+        let record = parse_bias_record(RUST_RECORD_TSV).unwrap();
+        let fit = fit_bias_series(&record.levels, &record.mean, &record.covariance, 3).unwrap();
+        // Measured by the example plate_bias_record: seed 2026120401, 8000
+        // batches of 1000 loops at N = 32768.
+        eprintln!("rust record fit {fit:?}");
+        assert!(close(fit.coefficients[0], 3.2436023562559404), "{fit:?}");
+        assert!(
+            close(fit.standard_errors[0], 0.0009595465748167193),
+            "{fit:?}"
+        );
+        assert!(close(fit.chi2, 2.4146269322826086), "{fit:?}");
+        // Independent seeds: the two fits agree within three combined errors.
+        let reference = parse_bias_record(REFERENCE_TSV).unwrap();
+        let other =
+            fit_bias_series(&reference.levels, &reference.mean, &reference.covariance, 3).unwrap();
+        let combined = fit.standard_errors[0].hypot(other.standard_errors[0]);
+        assert!((fit.coefficients[0] - other.coefficients[0]).abs() < 3.0 * combined);
     }
 }
