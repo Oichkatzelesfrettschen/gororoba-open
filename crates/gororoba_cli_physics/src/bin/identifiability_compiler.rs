@@ -268,8 +268,7 @@ pub fn positron_nuisance(lambda: f64, h: f64) -> DMatrix<f64> {
     ];
     let cols: Vec<Vec<f64>> = scaled
         .iter()
-        .enumerate()
-        .map(|(k, apply)| {
+        .map(|apply| {
             let (mut plus, mut minus) = (base, base);
             apply(&mut plus, 1.0 + h);
             apply(&mut minus, 1.0 - h);
