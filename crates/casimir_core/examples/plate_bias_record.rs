@@ -21,6 +21,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         n_batches: args[3].parse()?,
         loops_per_batch: args[4].parse()?,
     };
+    // A three-term fit needs at least four levels; check before sampling.
+    let level_count = (plan.fine_points / plan.coarse_points.max(1))
+        .checked_ilog2()
+        .map_or(0, |k| k + 1);
+    if level_count < 4 {
+        return Err("fine_points / coarse_points must give at least four levels".into());
+    }
     let start = Instant::now();
     let batches = sample_paired_batch_means(&plan)?;
     let seconds = start.elapsed().as_secs_f64();

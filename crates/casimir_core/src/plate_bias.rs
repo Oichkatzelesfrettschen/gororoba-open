@@ -144,6 +144,18 @@ pub fn fit_bias_series(
     {
         return Err(PlateBiasError::InvalidConfiguration);
     }
+    let asymmetric = (0..size).any(|row| {
+        (0..row).any(|column| {
+            let (upper, lower) = (
+                covariance[column * size + row],
+                covariance[row * size + column],
+            );
+            (upper - lower).abs() > 1e-12 * upper.abs().max(lower.abs())
+        })
+    });
+    if asymmetric {
+        return Err(PlateBiasError::InvalidConfiguration);
+    }
     // Difference map A: row 0 keeps level 0, row i is level i minus level i-1.
     let difference = |vector: &dyn Fn(usize) -> f64| -> Vec<f64> {
         (0..size)
@@ -537,7 +549,7 @@ mod tests {
     const REFERENCE_TSV: &str = include_str!("../tests/data/paired_subsampling_n32768.tsv");
 
     fn close(value: f64, reference: f64) -> bool {
-        (value - reference).abs() <= 1e-4 * reference.abs()
+        (value - reference).abs() <= 1e-9 * reference.abs()
     }
 
     #[test]
@@ -579,6 +591,7 @@ mod tests {
         // Python reference for the unpaired fit: C = 3.27430, error 0.01235, chi2 1.638.
         assert!(close(diagonal.coefficients[0], 3.2742950529448844));
         assert!(close(diagonal.chi2, 1.6380823937572608));
+        assert!((diagonal.standard_errors[0] - 0.01235).abs() < 5e-6);
         assert!(diagonal.standard_errors[0] > 10.0 * full.standard_errors[0]);
         assert!((diagonal.chi2 - full.chi2).abs() > 1.0);
         let two = fit_bias_series(&record.levels, &record.mean, &record.covariance, 2).unwrap();
@@ -593,6 +606,12 @@ mod tests {
         let (levels, mean, covariance) = (&record.levels, &record.mean, &record.covariance);
         assert!(fit_bias_series(levels, mean, covariance, 0).is_err());
         assert!(fit_bias_series(levels, &mean[1..], covariance, 3).is_err());
+        let mut asymmetric = covariance.clone();
+        asymmetric[1] *= 1.5;
+        assert_eq!(
+            fit_bias_series(levels, mean, &asymmetric, 3),
+            Err(PlateBiasError::InvalidConfiguration)
+        );
         let indefinite = vec![0.0; covariance.len()];
         assert_eq!(
             fit_bias_series(levels, mean, &indefinite, 3),
@@ -605,7 +624,10 @@ mod tests {
         let record = parse_bias_record(REFERENCE_TSV).unwrap();
         let comments = vec!["round trip".to_string()];
         let text = format_bias_record(&record, &comments);
-        assert_eq!(parse_bias_record(&text).unwrap(), record);
+        let parsed = parse_bias_record(&text).unwrap();
+        assert_eq!(parsed, record);
+        // Shortest round-trip float formatting makes the text a fixed point.
+        assert_eq!(format_bias_record(&parsed, &comments), text);
         assert!(parse_bias_record("levels\t4\n").is_err());
     }
 
@@ -623,9 +645,12 @@ mod tests {
         let (mean, covariance) = bias_mean_and_covariance(&batches).unwrap();
         assert!(mean.windows(2).all(|pair| pair[1] < pair[0]), "{mean:?}");
         assert!(mean[0] > 0.2 && mean[0] < 0.5, "{mean:?}");
-        // Paired levels are positively correlated.
+        // Paired levels share one bridge, so the coarsest and finest batch
+        // means are strongly correlated; independent draws give about zero.
         let width = mean.len();
-        assert!(covariance[width - 1] > 0.0);
+        let correlation =
+            covariance[width - 1] / (covariance[0] * covariance[width * width - 1]).sqrt();
+        assert!(correlation > 0.9, "{correlation}");
         // The result does not depend on the worker schedule.
         let single = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
@@ -674,7 +699,6 @@ mod tests {
         let fit = fit_bias_series(&record.levels, &record.mean, &record.covariance, 3).unwrap();
         // Measured by the example plate_bias_record: seed 2026120401, 8000
         // batches of 1000 loops at N = 32768.
-        eprintln!("rust record fit {fit:?}");
         assert!(close(fit.coefficients[0], 3.2436023562559404), "{fit:?}");
         assert!(
             close(fit.standard_errors[0], 0.0009595465748167193),
