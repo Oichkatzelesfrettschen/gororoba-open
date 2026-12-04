@@ -195,16 +195,41 @@ mod tests {
     }
 
     #[test]
-    fn stack_response_conserves_energy() {
+    fn stack_response_components_are_fractions() {
+        // A is the residual 1 - R - T, so the bounds on each component are the check.
         for wavelength in [450.0, 550.0] {
             let r = c053_stack_response(wavelength).expect("stack response");
-            let sum = r.reflectance + r.transmittance + r.absorptance;
-            assert!(
-                (sum - 1.0).abs() < 1e-12,
-                "R+T+A = {sum} at {wavelength} nm"
-            );
-            assert!(r.reflectance >= 0.0 && r.transmittance >= 0.0);
+            for (name, value) in [
+                ("R", r.reflectance),
+                ("T", r.transmittance),
+                ("A", r.absorptance),
+            ] {
+                assert!(
+                    value.is_finite() && (0.0..=1.0).contains(&value),
+                    "{name} = {value} at {wavelength} nm"
+                );
+            }
         }
+    }
+
+    #[test]
+    fn stack_response_at_550_nm_matches_recorded_values() {
+        let r = c053_stack_response(550.0).expect("stack response");
+        assert!(
+            (r.reflectance - 0.0107).abs() < 1e-4,
+            "R = {}",
+            r.reflectance
+        );
+        assert!(
+            (r.transmittance - 0.6573).abs() < 1e-4,
+            "T = {}",
+            r.transmittance
+        );
+        assert!(
+            (r.absorptance - 0.3320).abs() < 1e-4,
+            "A = {}",
+            r.absorptance
+        );
     }
 
     #[test]
