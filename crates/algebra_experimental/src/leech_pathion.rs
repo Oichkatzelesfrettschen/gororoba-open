@@ -5,18 +5,45 @@
 //! Cayley-Dickson algebra. The nearest CD algebra is the 32D Pathion (2^5).
 //!
 //! This module provides:
-//! - `LeechPathionEmbedding`: 24D -> 32D subspace embedding with 8D dark sector
+//! - `LeechPathionEmbedding`: 24D -> 32D coordinate embedding; the block is axes
+//!   0..23 and its complement is axes 24..31
 //! - `LeechCdEmbedding`: Generalized 24D -> any CD dim embedding (32, 64, 128, ...)
-//! - `CrossSectorResult`: Multiplication structure analysis across Leech/dark sectors
-//! - `LeechTowerSweep`: Sweep all CD dimensions and collect dark sector statistics
+//! - `CrossSectorResult`: XOR-index counts of products between the block and its
+//!   complement
+//! - `sweep_leech_tower`: Sweep all CD dimensions and collect those counts
 //!
-//! # Dark sector instability theorem
+//! The partition is a coordinate convention of the Cayley-Dickson basis, with
+//! e_i e_j = +-e_{i xor j}. The code, field and type names that say "dark sector"
+//! name the complement axes only. No field, Lagrangian, coupling or observable
+//! map is supplied, so the complement carries no physical sector content.
+//! A direct-sum coordinate split is not a tensor-product subsystem split, so
+//! cross-block products do not indicate entanglement.
 //!
-//! For the Pathion (dim=32), axes 24-31 form an 8D dark complement. Dark x Dark
-//! products always land in the Leech sector because XOR of two indices with bit 4
-//! set clears bit 4. This generalizes: at any CD dim=2^n, the dark sector
-//! D = {e_24, ..., e_{2^n - 1}} has products that partially or fully escape to
-//! lower-index sectors.
+//! # Coordinate-block closure
+//!
+//! The block {e_0, ..., e_23} is not closed under multiplication: e_8 e_16 =
+//! +-e_24. For the Pathion (dim=32), the complement is axes 24-31. Two complement
+//! indices share bits 3 and 4, so their XOR is below 8 and lands in the block.
+//! At dim D = 2^n the complement {e_24, ..., e_{D - 1}} has D - 24 axes. For
+//! D >= 64 its products land partly in the block and partly in the complement:
+//! (D - 32)(D - 40) / 2 unordered pairs keep their product index in the
+//! complement. Block x complement products land in the block for 128 ordered
+//! pairs at every D, and in the complement for 24D - 704.
+//!
+//! # Pair-domain counts
+//!
+//! The number of complement pairs (i, j) whose product index i xor j lies in the
+//! block depends on the pair domain, with D the algebra dimension (D >= 32):
+//!
+//! | Domain | Count | D = 32 |
+//! |---|---|---|
+//! | ordered, including i = j | 24D - 704 | 64 |
+//! | ordered, i != j | 23D - 680 | 56 |
+//! | unordered, i < j | (23D - 680) / 2 | 28 |
+//!
+//! The cross-sector loops of this module count unordered pairs i < j for
+//! complement x complement, and all 24 x (D - 24) ordered (block, complement)
+//! pairs for block x complement.
 //!
 //! # References
 //! - BIB-0318 (Conway 1968): Leech lattice characterization
@@ -30,37 +57,37 @@ use cd_kernel::cayley_dickson::SignTable;
 pub const LEECH_DIM: usize = 24;
 /// Pathion CD algebra dimension (2^5).
 pub const PATHION_DIM: usize = 32;
-/// Dark sector dimension for Pathion (32 - 24 = 8, isomorphic to octonion dimension).
+/// Complement dimension for Pathion (32 - 24 = 8).
 pub const DARK_SECTOR_DIM: usize = PATHION_DIM - LEECH_DIM;
 
-/// Subspace embedding of the 24D Leech lattice into the 32D Pathion CD algebra.
+/// Coordinate embedding of the 24D Leech lattice into the 32D Pathion CD algebra.
 ///
-/// The Leech lattice occupies axes 0..23; the 8D orthogonal complement (axes 24..31)
-/// forms the "dark sector". Under Pathion multiplication, dark x dark products
-/// escape to the Leech sector (XOR clears bit 4), creating algebraic entanglement.
+/// The block occupies axes 0..23; its complement is axes 24..31. The field names
+/// `leech_axes` and `dark_axes` name these two index sets.
 ///
-/// # Dark sector instability proof
+/// # Complement products
 ///
-/// **Theorem**: The dark sector D = {e_24, ..., e_31} is NOT a subalgebra of the
-/// Pathion. For all i, j in D with i != j, the product index i XOR j has bit 4
-/// cleared (since both operands have bit 4 set), so i XOR j < 16, which is in the
-/// Leech sector. Concretely: 24 XOR 25 = 1, 24 XOR 31 = 7, 30 XOR 31 = 1, etc.
-/// Every dark-dark product escapes to Leech. The cross-sector analysis confirms:
-/// dark_dark_to_dark = 0, dark_dark_to_leech = 56 (all 8*7 non-identity pairs).
+/// The complement {e_24, ..., e_31} is not a subalgebra of the Pathion. Both
+/// operand indices have bits 3 and 4 set, so for i != j the product index i XOR j
+/// is below 8 and lies in the block. Concretely: 24 XOR 25 = 1, 24 XOR 31 = 7,
+/// 30 XOR 31 = 1. The analysis counts unordered pairs i < j, so
+/// dark_dark_to_dark = 0 and dark_dark_to_leech = 28 = C(8, 2). The ordered
+/// i != j domain gives 56 = 8 * 7.
 ///
-/// **Consequence**: The dark sector acts as a "charge space" whose products generate
-/// Leech-sector observables. The entanglement fraction (fraction of all cross-sector
-/// products landing in the opposite sector) is 0.7091, confirming algebraic
-/// entanglement between Leech and dark degrees of freedom.
+/// The block x complement loop covers all 24 * 8 = 192 ordered (block,
+/// complement) pairs: 128 products land in the block and 64 in the complement.
+/// `entanglement_fraction` is the share of all counted products that land in the
+/// block: (128 + 28) / (192 + 28) = 0.7091. The value is an index-count ratio and
+/// carries no entanglement or physical meaning.
 pub struct LeechPathionEmbedding {
-    /// Leech sector axes (0..23).
+    /// Block axes (0..23).
     pub leech_axes: [usize; LEECH_DIM],
-    /// Dark sector axes (24..31).
+    /// Complement axes (24..31).
     pub dark_axes: [usize; DARK_SECTOR_DIM],
 }
 
 impl LeechPathionEmbedding {
-    /// Create the canonical embedding: Leech occupies axes 0..23, dark sector 24..31.
+    /// Create the canonical embedding: block axes 0..23, complement axes 24..31.
     pub fn canonical() -> Self {
         let mut leech_axes = [0usize; LEECH_DIM];
         let mut dark_axes = [0usize; DARK_SECTOR_DIM];
@@ -79,7 +106,7 @@ impl LeechPathionEmbedding {
     /// Embed a 24D Leech lattice vector into 32D Pathion space by zero-padding.
     ///
     /// The resulting vector has the Leech components in axes 0..23 and zeros in
-    /// axes 24..31 (dark sector). This preserves all inner products and norms.
+    /// axes 24..31 (the complement). This preserves all inner products and norms.
     pub fn embed(&self, leech_vec: &[f64; LEECH_DIM]) -> [f64; PATHION_DIM] {
         let mut result = [0.0f64; PATHION_DIM];
         for (i, &ax) in self.leech_axes.iter().enumerate() {
@@ -97,7 +124,7 @@ impl LeechPathionEmbedding {
         result
     }
 
-    /// Extract the 8D dark sector component from a 32D Pathion vector.
+    /// Extract the 8D complement component (axes 24..31) from a 32D Pathion vector.
     pub fn project_dark(&self, pathion_vec: &[f64; PATHION_DIM]) -> [f64; DARK_SECTOR_DIM] {
         let mut result = [0.0f64; DARK_SECTOR_DIM];
         for (i, &ax) in self.dark_axes.iter().enumerate() {
@@ -114,16 +141,16 @@ impl LeechPathionEmbedding {
         (leech_norm_sq - pathion_norm_sq).abs() < 1e-12
     }
 
-    /// Classify a CD basis index as Leech sector or dark sector.
+    /// Report whether a CD basis index lies in the complement (axes 24..31).
     pub fn is_dark_axis(&self, axis: usize) -> bool {
         (LEECH_DIM..PATHION_DIM).contains(&axis)
     }
 
-    /// Analyze the cross-sector multiplication structure of the Pathion.
+    /// Count where products land, by XOR product index, in the Pathion.
     ///
-    /// For all pairs (i, j) where i is in Leech (0..23) and j is in dark (24..31),
-    /// compute the product index i XOR j and sign. Returns the fraction of cross-
-    /// sector products that land in the dark sector vs Leech sector.
+    /// Block x complement: all ordered pairs (i, j), i in 0..23, j in 24..31
+    /// (192 pairs). Complement x complement: unordered pairs i < j (28 pairs).
+    /// Each pair is classified by whether i XOR j is below 24.
     pub fn cross_sector_analysis(&self) -> CrossSectorResult {
         let table = SignTable::new(PATHION_DIM);
         let mut leech_to_leech = 0usize;
@@ -169,18 +196,18 @@ impl LeechPathionEmbedding {
 /// Result of cross-sector multiplication analysis.
 #[derive(Debug, Clone)]
 pub struct CrossSectorResult {
-    /// Count of Leech x Dark products landing in Leech sector.
+    /// Block x complement ordered pairs whose product index lies in the block.
     pub leech_dark_to_leech: usize,
-    /// Count of Leech x Dark products landing in dark sector.
+    /// Block x complement ordered pairs whose product index lies in the complement.
     pub leech_dark_to_dark: usize,
-    /// Count of Dark x Dark products landing in Leech sector.
+    /// Complement x complement unordered pairs i < j whose product index lies in the block.
     pub dark_dark_to_leech: usize,
-    /// Count of Dark x Dark products landing in dark sector.
+    /// Complement x complement unordered pairs i < j whose product index lies in the complement.
     pub dark_dark_to_dark: usize,
 }
 
 impl CrossSectorResult {
-    /// Fraction of all cross-sector products that entangle sectors.
+    /// Share of counted pairs whose product index lies in the block.
     pub fn entanglement_fraction(&self) -> f64 {
         let total = self.leech_dark_to_leech
             + self.leech_dark_to_dark
@@ -189,7 +216,6 @@ impl CrossSectorResult {
         if total == 0 {
             return 0.0;
         }
-        // Entanglement = products that cross sector boundaries
         let crossing = self.leech_dark_to_leech + self.dark_dark_to_leech;
         crossing as f64 / total as f64
     }
@@ -202,22 +228,23 @@ impl CrossSectorResult {
 /// Generalized embedding of the 24D Leech lattice into any CD algebra dim >= 32.
 ///
 /// For CD dimension N (must be a power of 2, N >= 32):
-/// - Leech sector: axes 0..23 (always 24D)
-/// - Dark sector: axes 24..N-1 (N-24 dimensional)
+/// - Block: axes 0..23 (always 24D)
+/// - Complement: axes 24..N-1 (N-24 dimensional)
 ///
-/// The dark sector grows with CD dimension:
-/// - Pathion (32):  8D dark sector (octonion-sized)
-/// - Chingon (64):  40D dark sector
-/// - Routon (128):  104D dark sector
-/// - Voudon (256):  232D dark sector
-/// - Eriston (512): 488D dark sector
+/// The complement grows with CD dimension:
+/// - Pathion (32):  8 axes
+/// - Chingon (64):  40 axes
+/// - Routon (128):  104 axes
+/// - Voudon (256):  232 axes
+/// - Eriston (512): 488 axes
 ///
-/// Cross-sector multiplication structure changes with dimension because the
-/// XOR product topology depends on which bits are shared between operands.
+/// The product-index counts change with dimension because the XOR product
+/// index depends on which bits the operands share. Complement x complement
+/// counts use unordered pairs i < j.
 pub struct LeechCdEmbedding {
     /// CD algebra dimension.
     pub cd_dim: usize,
-    /// Dark sector size (cd_dim - 24).
+    /// Complement size (cd_dim - 24).
     pub dark_dim: usize,
 }
 
@@ -234,20 +261,20 @@ impl LeechCdEmbedding {
         }
     }
 
-    /// Classify a basis index as Leech (true) or dark (false).
+    /// Report whether a basis index lies in the block (axes 0..23).
     pub fn is_leech(&self, axis: usize) -> bool {
         axis < LEECH_DIM
     }
 
-    /// Classify a basis index as dark sector.
+    /// Report whether a basis index lies in the complement (axes 24..cd_dim-1).
     pub fn is_dark(&self, axis: usize) -> bool {
         axis >= LEECH_DIM && axis < self.cd_dim
     }
 
-    /// Analyze the full cross-sector multiplication structure.
+    /// Count where block x complement and complement x complement products land.
     ///
-    /// Counts how products between Leech x Dark and Dark x Dark sectors
-    /// distribute across the Leech and dark sectors.
+    /// Block x complement uses all ordered pairs; complement x complement uses
+    /// unordered pairs i < j.
     pub fn cross_sector_analysis(&self) -> CrossSectorResult {
         let table = SignTable::new(self.cd_dim);
         let mut leech_to_leech = 0usize;
@@ -268,7 +295,7 @@ impl LeechCdEmbedding {
             }
         }
 
-        // Dark x Dark products: i, j both in 24..cd_dim, i < j
+        // Complement x complement: unordered pairs i < j
         for i in LEECH_DIM..self.cd_dim {
             for j in (i + 1)..self.cd_dim {
                 let product_idx = i ^ j;
@@ -289,11 +316,8 @@ impl LeechCdEmbedding {
         }
     }
 
-    /// Analyze only the XOR product topology (no SignTable needed).
-    ///
-    /// This is much faster than `cross_sector_analysis` because it only checks
-    /// where products land (Leech vs dark) based on XOR index arithmetic,
-    /// without computing actual signs. Suitable for large dimensions.
+    /// Count the same pair domains as `cross_sector_analysis` from XOR index
+    /// arithmetic alone, with no SignTable. Suitable for large dimensions.
     pub fn xor_sector_analysis(&self) -> CrossSectorResult {
         let mut leech_to_leech = 0usize;
         let mut leech_to_dark = 0usize;
@@ -312,7 +336,7 @@ impl LeechCdEmbedding {
             }
         }
 
-        // Dark x Dark (i < j)
+        // Complement x complement: unordered pairs i < j
         for i in LEECH_DIM..self.cd_dim {
             for j in (i + 1)..self.cd_dim {
                 let product_idx = i ^ j;
@@ -333,27 +357,26 @@ impl LeechCdEmbedding {
     }
 }
 
-/// Summary of dark sector statistics for one CD dimension.
+/// Summary of block and complement product-index counts for one CD dimension.
 #[derive(Debug, Clone)]
 pub struct DarkSectorSummary {
     /// CD algebra dimension.
     pub cd_dim: usize,
     /// CD algebra name.
     pub cd_name: &'static str,
-    /// Dark sector dimension (cd_dim - 24).
+    /// Complement size (cd_dim - 24).
     pub dark_dim: usize,
-    /// Cross-sector multiplication results.
+    /// Product-index counts.
     pub cross_sector: CrossSectorResult,
-    /// Entanglement fraction.
+    /// Share of counted pairs whose product index lies in the block.
     pub entanglement_fraction: f64,
-    /// Fraction of dark x dark products that stay in dark sector.
+    /// Fraction of complement x complement unordered pairs whose product index stays in the complement.
     pub dark_dark_retention: f64,
 }
 
-/// Sweep all CD dimensions from 32 to `max_dim` and collect dark sector statistics.
+/// Sweep all CD dimensions from 32 to `max_dim` and collect the product-index counts.
 ///
-/// Uses `xor_sector_analysis` (fast, no SignTable) by default. For dimensions
-/// where sign information is needed, use the individual `LeechCdEmbedding`.
+/// Uses `xor_sector_analysis` (fast, no SignTable).
 pub fn sweep_leech_tower(max_dim: usize) -> Vec<DarkSectorSummary> {
     use super::cd_tower_violations::CD_TOWER;
 
@@ -385,6 +408,7 @@ pub fn sweep_leech_tower(max_dim: usize) -> Vec<DarkSectorSummary> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use cd_kernel::cayley_dickson::cd_multiply;
 
     // --- Pathion-specific tests (32D) ---
 
@@ -426,7 +450,7 @@ mod tests {
         for (i, &d) in dark.iter().enumerate().take(DARK_SECTOR_DIM) {
             assert!(
                 d.abs() < 1e-12,
-                "dark sector should be zero, got {} at axis {}",
+                "complement should be zero, got {} at axis {}",
                 d,
                 i
             );
@@ -435,7 +459,7 @@ mod tests {
 
     #[test]
     fn test_dark_sector_xor_structure() {
-        // Verify: i XOR j for i, j both in 24..31 always lands in 0..7 (Leech sector).
+        // Verify: i XOR j for distinct i, j in 24..31 always lands in 0..7 (the block).
         let emb = LeechPathionEmbedding::canonical();
         for &i in &emb.dark_axes {
             for &j in &emb.dark_axes {
@@ -445,7 +469,7 @@ mod tests {
                 let product_idx = i ^ j;
                 assert!(
                     product_idx < LEECH_DIM,
-                    "dark x dark product should land in Leech: {} XOR {} = {}",
+                    "complement x complement product should land in Leech: {} XOR {} = {}",
                     i,
                     j,
                     product_idx
@@ -459,14 +483,14 @@ mod tests {
         let emb = LeechPathionEmbedding::canonical();
         let result = emb.cross_sector_analysis();
 
-        // All dark x dark products land in Leech (XOR clears bit 4)
+        // All complement x complement products land in the block (XOR clears bits 3 and 4)
         assert_eq!(
             result.dark_dark_to_dark, 0,
-            "dark x dark cannot stay in dark: i XOR j clears bit 4"
+            "complement x complement cannot stay in dark: i XOR j clears bit 4"
         );
         assert!(
             result.dark_dark_to_leech > 0,
-            "dark x dark must produce Leech-sector products"
+            "complement x complement must produce Leech-sector products"
         );
 
         // Total Leech x Dark pairs = 24 * 8 = 192
@@ -479,13 +503,80 @@ mod tests {
     }
 
     #[test]
+    fn test_pathion_complement_pairs_unordered_28() {
+        let emb = LeechPathionEmbedding::canonical();
+        let cs = emb.cross_sector_analysis();
+        assert_eq!(cs.dark_dark_to_leech, 28, "unordered pairs i < j");
+        assert_eq!(cs.dark_dark_to_dark, 0);
+        let general = LeechCdEmbedding::new(32).cross_sector_analysis();
+        assert_eq!(general.dark_dark_to_leech, 28);
+        assert_eq!(general.dark_dark_to_dark, 0);
+    }
+
+    #[test]
+    fn test_complement_pair_counts_by_domain() {
+        for &d in &[32usize, 64, 128] {
+            let mut ordered_with_diag = 0usize;
+            let mut ordered_off_diag = 0usize;
+            let mut unordered = 0usize;
+            for i in LEECH_DIM..d {
+                for j in LEECH_DIM..d {
+                    if (i ^ j) >= LEECH_DIM {
+                        continue;
+                    }
+                    ordered_with_diag += 1;
+                    if i != j {
+                        ordered_off_diag += 1;
+                    }
+                    if i < j {
+                        unordered += 1;
+                    }
+                }
+            }
+            assert_eq!(ordered_with_diag, 24 * d - 704, "D={d}");
+            assert_eq!(ordered_off_diag, 23 * d - 680, "D={d}");
+            assert_eq!(unordered, (23 * d - 680) / 2, "D={d}");
+            let emb = LeechCdEmbedding::new(d);
+            let (ds, dark) = (d as i64, (d - LEECH_DIM) as i64);
+            let retained = ((ds - 32) * (ds - 40) / 2) as usize;
+            assert_eq!(
+                dark * (dark - 1) / 2,
+                (unordered + retained) as i64,
+                "D={d}"
+            );
+            for cs in [emb.xor_sector_analysis(), emb.cross_sector_analysis()] {
+                assert_eq!(cs.leech_dark_to_leech, 128, "D={d}");
+                assert_eq!(cs.leech_dark_to_dark, 24 * d - 704, "D={d}");
+                assert_eq!(cs.dark_dark_to_leech, unordered, "D={d}");
+                assert_eq!(cs.dark_dark_to_dark, retained, "D={d}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_coordinate_block_is_not_closed() {
+        // e_8 e_16 = +-e_24 with the crate's own multiplication.
+        let mut a = vec![0.0f64; PATHION_DIM];
+        let mut b = vec![0.0f64; PATHION_DIM];
+        a[8] = 1.0;
+        b[16] = 1.0;
+        let p = cd_multiply(&a, &b);
+        assert_eq!(p[24].abs(), 1.0);
+        for (k, &c) in p.iter().enumerate() {
+            if k != 24 {
+                assert_eq!(c, 0.0, "unexpected component at {k}");
+            }
+        }
+    }
+
+    #[test]
     fn test_is_dark_axis() {
         let emb = LeechPathionEmbedding::canonical();
         for i in 0..24 {
             assert!(!emb.is_dark_axis(i), "axis {i} should be Leech sector");
         }
         for i in 24..32 {
-            assert!(emb.is_dark_axis(i), "axis {i} should be dark sector");
+            assert!(emb.is_dark_axis(i), "axis {i} should be complement");
         }
     }
 
@@ -534,25 +625,25 @@ mod tests {
 
     #[test]
     fn test_chingon_dark_sector_structure() {
-        // At dim=64 (Chingon), dark sector is 40D (axes 24..63).
+        // At dim=64 (Chingon), complement is 40D (axes 24..63).
         // Dark x Dark: i XOR j for i, j in 24..63.
         // Some products land in Leech (0..23), some stay in dark (24..63).
         let emb = LeechCdEmbedding::new(64);
         let cs = emb.xor_sector_analysis();
 
         // Dark x Dark should have both Leech and dark landing zones at dim >= 64
-        // because the dark sector is large enough to contain XOR products.
+        // because the complement is large enough to contain XOR products.
         // e.g., 24 XOR 25 = 1 (Leech), but 32 XOR 33 = 1 (also Leech),
         //       while 24 XOR 32 = 56 (dark).
         assert!(
             cs.dark_dark_to_leech > 0,
             "some dark products should land in Leech"
         );
-        // At dim=64, dark sector has 40 axes, so some dark x dark products
+        // At dim=64, complement has 40 axes, so some complement x complement products
         // can stay in dark: e.g., 24 XOR 48 = 40 (still dark at dim=64).
         assert!(
             cs.dark_dark_to_dark > 0,
-            "at dim=64, some dark x dark products stay in dark"
+            "at dim=64, some complement x complement products stay in dark"
         );
 
         // Total dark pairs = C(40, 2) = 780
@@ -562,7 +653,7 @@ mod tests {
 
     #[test]
     fn test_routon_dark_sector_structure() {
-        // At dim=128 (Routon), dark sector is 104D (axes 24..127).
+        // At dim=128 (Routon), complement is 104D (axes 24..127).
         let emb = LeechCdEmbedding::new(128);
         let cs = emb.xor_sector_analysis();
 
@@ -602,7 +693,7 @@ mod tests {
         // Pathion: dark_dark_retention should be 0 (all escape to Leech)
         assert!(
             (summaries[0].dark_dark_retention).abs() < 1e-12,
-            "Pathion dark x dark should have 0% retention"
+            "Pathion complement x complement should have 0% retention"
         );
 
         // Higher dims: dark_dark_retention should be > 0
@@ -617,12 +708,12 @@ mod tests {
 
     #[test]
     fn test_entanglement_fraction_trend() {
-        // As CD dimension grows, the dark sector dominates and the fraction
+        // As CD dimension grows, the complement dominates and the fraction
         // of products landing in the 24D Leech sector should decrease.
         let summaries = sweep_leech_tower(512);
         for i in 1..summaries.len() {
             // Entanglement fraction should generally decrease with dimension
-            // (more dark axes means fewer XOR products land in 0..23)
+            // (more complement axes means a smaller share of XOR products lands in 0..23)
             // This is a structural property of XOR topology.
             assert!(
                 summaries[i].entanglement_fraction <= summaries[i - 1].entanglement_fraction + 0.01,
@@ -637,7 +728,7 @@ mod tests {
 
     #[test]
     fn test_dark_dark_retention_increases() {
-        // As CD dimension grows, the dark sector retains more of its own products.
+        // As CD dimension grows, the complement retains more of its own products.
         let summaries = sweep_leech_tower(512);
         for i in 1..summaries.len() {
             assert!(
