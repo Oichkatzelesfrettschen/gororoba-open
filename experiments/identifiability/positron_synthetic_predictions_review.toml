@@ -1,0 +1,35 @@
+# Third set of predictions for the synthetic positron-source identifiability map.
+# Written after the local review of the cutoff results and before the code that tests them.
+# The earlier prediction files stay as written. S8 of the follow-up file compared values that both
+# existed when it was written: it is a retrospective consistency check, not a prediction.
+
+[observation]
+review_1 = "The rank rule compares singular values of weighted columns that are not normalized: the Ec column carries a unit (1 / MeV) and a smaller norm than the logarithmic columns, so a change of unit can move it across the cutoff while the span stays the same."
+review_2 = "The residual target - N (N^+ target) divides by the retained singular values and then subtracts nearly equal vectors."
+review_3 = "The 1e-5 cutoff was tried at h = 1e-3, 1e-4 and 1e-5 only, and no singular value was recorded."
+
+[method]
+projector = "Residual r = t - U_r (U_r^T t) from the retained left singular vectors, with one re-orthogonalization pass."
+scaling = "Each weighted nuisance column is divided by its Euclidean norm before the singular value decomposition that selects the rank."
+
+[hypothesis]
+statement = "For family A the normalized finite-difference columns have three singular values of order one, a fourth of relative size about 0.1 h^2 (truncation of the combination ln u + ln f / 2 - ln acc) and a fifth of relative size about epsilon / h (round-off). A relative cutoff separates signal from error only where it lies above both error values and below the third signal value."
+
+[[prediction]]
+id = "S9"
+statement = "With the unnormalized rule of the follow-up run and the relative cutoff 1e-5, multiplying the Ec column by 1e-6 (a change of unit) changes the family A shift fraction at h = 1e-4 by more than a relative 1e-3 under at least one weighting. With normalized columns the same rescaling, and the rescaling by 1e6, leave the fraction unchanged to a relative 1e-9 under every weighting."
+
+[[prediction]]
+id = "S10"
+statement = "With normalized columns and the relative cutoff 1e-5, the family A shift fraction equals the reference to a relative 1e-4 at h = 1e-3, 1e-4, 1e-5 and 1e-8 under each weighting, and at h = 1e-1 it lies below the reference by more than a relative 1e-3 under each weighting, because the truncation direction then exceeds the cutoff."
+
+[[prediction]]
+id = "S11"
+statement = "At h = 1e-4 with normalized columns, under each weighting: the third relative singular value exceeds 1e-3, the fourth lies below 1e-7, and the family A shift fraction equals the reference to a relative 1e-4 at every relative cutoff in the set 1e-7, 1e-6, 1e-5, 1e-4, 1e-3."
+
+[[prediction]]
+id = "S12"
+statement = "With the U_r projector and normalized columns, the gain fraction of family A (target inside the span) times h stays below 1e-15 for h from 1e-8 to 1e-3 under each weighting: the floor remains the epsilon / h round-off of the central difference in the columns, not cancellation in the projector."
+
+[falsifier]
+statement = "Any value outside its stated bound. A failed prediction is recorded as the result, with the measured singular values."

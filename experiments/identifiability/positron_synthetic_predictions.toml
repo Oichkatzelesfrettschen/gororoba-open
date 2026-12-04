@@ -1,0 +1,64 @@
+# Predictions for the synthetic positron-source identifiability map.
+# Written before the code and its first run; this file is not edited after the run.
+
+[scope]
+statement = "The map is synthetic: its functional forms are chosen for the test and are fitted to no measurement. A result says which directions of this map a declared nuisance family can reproduce. It is no statement about a physical source and no validation of any model."
+
+[forward_map]
+laser_energies = [0.70, 0.85, 1.00, 1.15]
+positron_energies_mev = "E_j = 4.5 + 2 j, j = 0..9"
+observables = 40
+ordering = "laser energy outer, positron energy inner"
+base_parameters = { u = 1.0, f = 1.0, d = 1.0, acc = 1.0, ec_mev = 6.0, delta_mev = 3.0 }
+temperature = "T_l = 6 MeV * (u U_l)^(1/2) / f"
+amplitude = "A_l = (u U_l) * d * exp(-d / 2)"
+birth_energy = "x = E - Delta + lambda (d - 1)"
+birth_spectrum = "s = (x / T^2) exp(-x / T), zero for x <= 0"
+acceptance = "a = 1 / (1 + exp(-(E - Ec) / 1.5 MeV))"
+counts = "y = acc * a * A_l * s(x, T_l)"
+
+[nuisance]
+family_a = "lambda = 0: thickness changes the amplitude only"
+family_b = "lambda = 1.5 MeV: thickness also shifts the energy"
+columns = "central finite differences of y in ln u, ln f, ln d, ln acc (parameter times (1 +- h)) and Ec (+- h MeV), each divided by 2 h"
+steps = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-8]
+
+[targets]
+gain = "t = y, a spectrum-preserving yield gain"
+temperature = "t = T dy/dT = y (x / T - 2), a gain that scales the spectrum temperature"
+shift = "t = dy/dDelta = -y (1 / x - 1 / T), a gain that shifts the spectrum by a fixed energy"
+
+[weightings]
+identity = "rows unscaled"
+poisson = "rows scaled by 1 / sqrt(y)"
+relative = "rows scaled by 1 / y"
+
+[quantity]
+identifiable_fraction = "|(I - P_N) W t| / |W t|"
+
+[[prediction]]
+id = "S1"
+statement = "gain: fraction below 1e-9 for both families, every weighting and every step, since ln acc is an exact scale"
+
+[[prediction]]
+id = "S2"
+statement = "temperature: in the span up to the truncation error of the finite difference in ln f; for both families and every weighting the fraction falls by a factor between 30 and 300 per decade of h across h = 1e-1, 1e-2, 1e-3, and is below 1e-5 at h = 1e-4"
+
+[[prediction]]
+id = "S3"
+statement = "shift, family B: in the span through ln d, with the h^2 behavior of S2 and a fraction below 1e-5 at h = 1e-4"
+
+[[prediction]]
+id = "S4"
+statement = "shift, family A: outside the span; the fraction lies between 0.05 and 0.95 under every weighting at h = 1e-4, agrees between h = 1e-3 and h = 1e-5 to a relative 1e-4, and differs between the identity and the relative weighting by more than 0.01"
+
+[[prediction]]
+id = "S5"
+statement = "control: appending the target itself as a nuisance column gives a fraction below 1e-10 in every case"
+
+[falsifier]
+statement = "Any fraction outside its stated range. A failed prediction is recorded as the result and explained; the prediction text stays as written."
+
+[reading]
+step_scan = "A fraction of the size of the finite-difference error is no evidence of identifiability: the step scan separates a direction outside the span (flat in h) from one inside it (falling as h^2)."
+family = "S3 against S4: the answer depends on the declared nuisance family, here on one assumption about the converter."

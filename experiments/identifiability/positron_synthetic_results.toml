@@ -1,0 +1,119 @@
+# Measured result of the synthetic positron-source identifiability scan.
+# The prediction text lives in positron_synthetic_predictions.toml and stays as written.
+
+[run_first]
+commit = "266a40b4"
+command = "cargo run -q -p gororoba_cli_physics --bin identifiability-compiler --profile validation"
+host_class = "compute workstation, diagnosis run (not hosted CI validation)"
+clippy_exit = 0
+test_exit = 0
+run_exit = 0
+rustfmt_check_exit = 0
+
+[run_followup]
+commit = "7a5a649c"
+command = "cargo run -q -p gororoba_cli_physics --bin identifiability-compiler --profile validation"
+host_class = "compute workstation, diagnosis run (not hosted CI validation)"
+clippy_exit = 0
+test_exit = 0
+run_exit = 0
+rustfmt_check_exit = 0
+
+[run_review]
+commit = "d8dddbc5"
+command = "cargo run -q -p gororoba_cli_physics --bin identifiability-compiler --profile validation"
+host_class = "compute workstation, diagnosis run (not hosted CI validation)"
+clippy_exit = 0
+test_exit = 0
+run_exit = 0
+rustfmt_check_exit = 0
+clippy_command = "cargo clippy -p gororoba_cli_physics --bin identifiability-compiler --profile validation -- -D warnings"
+test_command = "cargo test -p gororoba_cli_physics --bin identifiability-compiler --profile validation"
+rustfmt_command = "rustfmt --check --edition 2024 crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs"
+tests_passed = 16
+
+[scope]
+statement_1 = "The map is synthetic and fitted to no measurement; a fit to calibration data would not be held-out validation."
+statement_2 = "The result is an identifiability test of a declared nuisance family; it is no evidence about any physical positron source."
+
+[[prediction]]
+id = "S1"
+verdict = "failed"
+measured = "Largest fraction over both families and all weightings: 1.1e-15 (h=1e-1), 5.7e-15 (1e-2), 5.4e-14 (1e-3), 5.9e-13 (1e-4), 5.1e-12 (1e-5), 5.4e-11 (1e-6), 5.43e-9 (1e-8). Every case at h >= 1e-6 is below 1e-9; all six cases at h = 1e-8 lie between 4.8e-9 and 5.4e-9. Fraction times h over the six cases: 5.1e-17 to 5.4e-17 at h = 1e-6 and 4.8e-17 to 5.4e-17 at h = 1e-8, constant to about ten percent, which is the 1/h round-off scaling."
+explanation = "hypothesis: the fraction grows as 1/h, which matches finite-difference round-off; the ln acc column is an exact scale of y, so no structural gap is indicated. Cheapest decisive test: repeat in extended precision and see the h = 1e-8 value fall."
+
+[[prediction]]
+id = "S2"
+verdict = "held"
+measured = "Per-decade ratios (h=1e-1 to 1e-2, 1e-2 to 1e-3) over both families and three weightings: min 100.0, max 103.2, inside 30 to 300. Largest fraction at h=1e-4: 3.405e-10, below 1e-5."
+
+[[prediction]]
+id = "S3"
+verdict = "held"
+measured = "Family B shift, per-decade ratios over three weightings: min 100.0, max 101.4, inside 30 to 300. Largest fraction at h=1e-4: 8.484e-11, below 1e-5."
+
+[[prediction]]
+id = "S4"
+verdict = "failed"
+measured = "Family A shift at h=1e-4: identity 0.24422, Poisson 0.27168, relative 0.21169, inside 0.05 to 0.95. Identity minus relative: 0.03254, above 0.01. Relative difference between h=1e-3 and h=1e-5: identity 6.29e-3, Poisson 2.78e-3, relative 1.25e-2, against the stated 1e-4."
+explanation = "Range and weighting-gap clauses held; the agreement clause failed. The fraction is outside the span (about 0.21 to 0.27, flat to 4e-4 between h=1e-1 and 1e-2) but jitters by 0.3 to 1.3 percent for h <= 1e-3 without a monotone trend. hypothesis: round-off in nearly collinear nuisance columns near the SVD truncation cutoff; cheapest decisive test: extended-precision rerun."
+
+[[prediction]]
+id = "S5"
+verdict = "held"
+measured = "Largest control fraction over all 126 cases: 3.196e-15, below 1e-10."
+
+[[prediction]]
+id = "S6"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Analytic columns y, T dy/dT, dy/dEc, family A shift: identity 0.2452586541, Poisson 0.2789689587, relative 0.2236209723; largest relative deviation from the reference 1.87e-7, inside 1e-6."
+
+[[prediction]]
+id = "S7"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Five finite-difference columns, relative cutoff 1e-5, h = 1e-3, 1e-4, 1e-5, all three weightings: largest relative deviation from the reference 2.16e-7 (at h = 1e-3), inside 1e-4."
+
+[[prediction]]
+id = "S8"
+kind = "retrospective check"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Machine-epsilon cutoff, family A shift, h = 1e-3 to 1e-8 (15 first-run values): every fraction lies below the reference, by 0.42 percent at least and 7.6 percent at most."
+
+[finding]
+statement = "The machine-epsilon singular-value cutoff admits the two finite-difference error directions into the projector, which biases the family A shift fraction low by 0.4 to 7.6 percent with a step-dependent jitter; a 1e-5 relative cutoff recovers the analytic three-column value to 2.2e-7 at every step tried. The family A shift direction stays outside the span of its declared nuisances (0.22 to 0.28), so the first-run S4 range clause stands and its agreement failure came from the cutoff."
+statement_2 = "The five exact derivatives span three directions (y, T dy/dT, dy/dEc), and the finite-difference columns add two error directions: a truncation direction of relative singular value 1.9e-10 to 3.3e-10 at h = 1e-4 and a round-off direction of 6.0e-13 to 7.0e-13."
+statement_3 = "Tested step window: h = 1e-8 to 1e-1 (machine-epsilon scan and the normalized scan at cutoff 1e-5); the normalized plateau holds for h = 1e-8 to 1e-3 and ends at h = 1e-1."
+
+[[prediction]]
+id = "S9"
+verdict = "held"
+source = "positron_synthetic_predictions_review.toml"
+measured = "Family A shift at h = 1e-4, cutoff 1e-5. Unnormalized rule, Ec column x 1e-6: identity 0.2452587 to 0.5066554 (+107 percent), Poisson 0.2789690 to 0.6308339 (+126 percent), relative 0.2236210 to 0.6390020 (+186 percent); x 1e6: 0.2591393, 0.2826242, 0.5634745. Normalized rule, scales 1, 1e-6, 1e6: identical in every weighting, largest relative deviation 2.5e-16 (relative weighting), inside 1e-9."
+explanation = "The rank rule of the follow-up run compares unnormalized columns, so a unit change of the Ec column moves it across the cutoff and changes the retained span. Normalization removes the dependence."
+
+[[prediction]]
+id = "S10"
+verdict = "held"
+source = "positron_synthetic_predictions_review.toml"
+measured = "Normalized columns, cutoff 1e-5, family A shift: at h = 1e-3, 1e-4, 1e-5 and 1e-8 the largest relative deviation from the reference is 2.2e-7 (identity), 1.8e-7 (Poisson) and 1.6e-7 (relative), inside 1e-4. At h = 1e-1 the fraction lies below the reference by 2.96e-3 (identity, 0.2445336), 2.30e-2 (Poisson, 0.2725528) and 4.91e-2 (relative, 0.2126451), each above 1e-3."
+
+[[prediction]]
+id = "S11"
+verdict = "held"
+source = "positron_synthetic_predictions_review.toml"
+measured = "Relative singular values of the normalized columns at h = 1e-4, descending. Identity: 1, 0.6133936, 0.2649058, 1.880e-10, 6.004e-13. Poisson: 1, 0.6940824, 0.2797953, 2.656e-10, 6.578e-13. Relative: 1, 0.7497020, 0.2509003, 3.349e-10, 7.019e-13. The third value exceeds 1e-3 and the fourth lies below 1e-7 in every weighting. The shift fraction is identical for the relative cutoffs 1e-7, 1e-6, 1e-5, 1e-4 and 1e-3 (0.2452587, 0.2789690, 0.2236210), each within 2.2e-7 of the reference."
+
+[[prediction]]
+id = "S12"
+verdict = "failed"
+source = "positron_synthetic_predictions_review.toml"
+measured = "Gain fraction times h, normalized columns, U_r projector, cutoff 1e-5 (identity, Poisson, relative): h = 1e-8 5.5e-17, 5.8e-17, 5.7e-17; h = 1e-6 6.5e-17, 5.9e-17, 5.3e-17; h = 1e-5 5.8e-17, 6.1e-17, 6.1e-17; h = 1e-4 1.46e-14, 1.87e-14, 2.14e-14; h = 1e-3 1.46e-11, 1.87e-11, 2.14e-11. The bound 1e-15 holds for h <= 1e-5 and fails for h = 1e-4 and 1e-3."
+explanation = "derivation: for a target equal to a unit-norm nuisance column j, the residual after keeping r singular directions is sqrt(sum over k > r of sigma_k^2 V_jk^2), at most sigma_(r+1). The gain target is the ln acc column, so with the cutoff above the fourth singular value its fraction is bounded by that value, which scales as h^2 (truncation of the central difference), and falls to the epsilon / h round-off floor only where the fourth value drops below it (h <= 1e-5). Check against S11 at h = 1e-4: the fraction over the fourth relative singular value is 0.777 (identity), 0.703 (Poisson) and 0.639 (relative), below 1 as the bound requires, and fraction / h^2 is constant to four digits between h = 1e-4 and 1e-3. The prediction ignored that truncating an error direction removes part of an in-span column."
+
+[review]
+s8 = "S8 of the follow-up file compared values that existed when it was written; the results record it as a retrospective check, and the test carries that name."
+direct_step = "Applying the Ec step directly to the parameter in place of (1 + h) - 1 changed the finite-difference Ec column at h = 1e-3 only: 39 first-run rows moved (18 scan rows, their 18 control rows, whose values sit at the 1e-16 round-off level, and 3 follow-up rows), the largest shift fraction change 2.0e-5 of the value (family A, relative weighting, machine cutoff, 0.21006581 to 0.21006168). The first-run rows above and in the csv stay as committed; the csv appends the moved values under target names with the suffix _direct_step. Every first-run verdict is unchanged: the S1 and S4 failures and the S2, S3, S5 to S8 holds reproduce under the direct step."
+test_changes = "The S1 and S4 tests assert the invariant they stand for: gain fraction times h between 2e-17 and 2e-16 over the scan, and a nonzero relative difference below 5 percent between consecutive steps from h = 1e-3 to 1e-8. The committed first-run rows give 0.26 to 2.78 percent between consecutive steps (identity 0.26 to 1.12, Poisson 0.74 to 2.42, relative 0.38 to 2.78), so the observation 0.3 to 1.3 percent in the follow-up predictions file understated the jitter; that file keeps its bytes."
