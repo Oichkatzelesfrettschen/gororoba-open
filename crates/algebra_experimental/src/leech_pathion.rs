@@ -48,7 +48,7 @@
 //!   zero divisors at dimension 16
 //! - BIB-0131 (Conway & Sloane 1999): Sphere Packings, Lattices and Groups
 
-use cd_kernel::cayley_dickson::{SignTable, cd_multiply};
+use cd_kernel::cayley_dickson::SignTable;
 
 /// Leech lattice dimension.
 pub const LEECH_DIM: usize = 24;
@@ -405,6 +405,7 @@ pub fn sweep_leech_tower(max_dim: usize) -> Vec<DarkSectorSummary> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use cd_kernel::cayley_dickson::cd_multiply;
 
     // --- Pathion-specific tests (32D) ---
 
