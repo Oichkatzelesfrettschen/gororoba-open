@@ -182,7 +182,10 @@ fn product(dim: usize, x: &[i128], y: &[i128]) -> Vec<i128> {
 /// Parse "n" or "n/d" into (n, d) with d > 0.
 fn fraction(text: &str) -> (i128, i128) {
     match text.split_once('/') {
-        Some((n, d)) => (n.parse().expect("numerator"), d.parse().expect("denominator")),
+        Some((n, d)) => (
+            n.parse().expect("numerator"),
+            d.parse().expect("denominator"),
+        ),
         None => (text.parse().expect("integer"), 1),
     }
 }
@@ -213,7 +216,9 @@ fn expect_eq<T: PartialEq + Debug>(what: &str, observed: T, expected: T) -> Resu
     if observed == expected {
         Ok(())
     } else {
-        Err(format!("{what}: observed {observed:?}, record {expected:?}"))
+        Err(format!(
+            "{what}: observed {observed:?}, record {expected:?}"
+        ))
     }
 }
 
@@ -263,7 +268,11 @@ fn signed_products_match_record() {
             .enumerate()
             .filter(|(_, c)| *c != 0)
             .collect();
-        assert_eq!(observed, terms_of(&entry["product"]), "product in dimension {dim}");
+        assert_eq!(
+            observed,
+            terms_of(&entry["product"]),
+            "product in dimension {dim}"
+        );
     }
 }
 
@@ -277,8 +286,16 @@ fn kernel_ranks_and_bases_match_record() {
         let x = vector(A5, &terms);
         let recorded_left = row["left_nullity"].as_u64().expect("left nullity") as usize;
         let recorded_right = row["right_nullity"].as_u64().expect("right nullity") as usize;
-        assert_eq!(nullity(&left(A5, &x, plain)), recorded_left, "left nullity of {name}");
-        assert_eq!(nullity(&right(A5, &x, plain)), recorded_right, "right nullity of {name}");
+        assert_eq!(
+            nullity(&left(A5, &x, plain)),
+            recorded_left,
+            "left nullity of {name}"
+        );
+        assert_eq!(
+            nullity(&right(A5, &x, plain)),
+            recorded_right,
+            "right nullity of {name}"
+        );
         let basis: Vec<Vec<i128>> = row["kernel_basis"]
             .as_array()
             .expect("basis")
@@ -289,7 +306,10 @@ fn kernel_ranks_and_bases_match_record() {
         assert_eq!(rank(&basis), recorded_left, "basis rank of {name}");
         let embedded = vector(A6, &terms);
         for y in &basis {
-            assert!(product(A5, &x, y).iter().all(|c| *c == 0), "x y = 0 in A_5 at {name}");
+            assert!(
+                product(A5, &x, y).iter().all(|c| *c == 0),
+                "x y = 0 in A_5 at {name}"
+            );
             let mut wide = y.clone();
             wide.resize(A6, 0);
             assert!(
@@ -310,7 +330,11 @@ fn twin_cells_match_record() {
         let operand = terms_of(&rec["operands"][name]["terms"]);
         let (same, (n, d)) = twin_cell(&operand, label);
         let recorded = fraction(cell["gram_trace"].as_str().expect("trace"));
-        assert_eq!(same, cell["same_left_kernel"].as_bool().expect("flag"), "kernel at {key}");
+        assert_eq!(
+            same,
+            cell["same_left_kernel"].as_bool().expect("flag"),
+            "kernel at {key}"
+        );
         assert_eq!((n, d), recorded, "Gram trace at {key}");
     }
     let e1_e10 = terms_of(&rec["operands"]["e1+e10"]["terms"]);
@@ -324,12 +348,20 @@ fn rejecting_controls_reject() {
     let rec = record();
     let e1_e10 = terms_of(&rec["operands"]["e1+e10"]["terms"]);
     let (same, trace) = twin_cell(&e1_e10, "indefinite");
-    assert!(!same, "the indefinite twist moves the left kernel of e_1 + e_10");
+    assert!(
+        !same,
+        "the indefinite twist moves the left kernel of e_1 + e_10"
+    );
     assert_eq!(trace, (64, 1));
     let x = vector(A5, &e1_e10);
     let mutant = nullity(&left(A5, &x, flipped));
     assert_eq!(mutant, 9);
-    assert_eq!(mutant, rec["mutant_e1e10_sign_left_nullity"].as_u64().expect("nullity") as usize);
+    assert_eq!(
+        mutant,
+        rec["mutant_e1e10_sign_left_nullity"]
+            .as_u64()
+            .expect("nullity") as usize
+    );
 }
 
 #[test]
