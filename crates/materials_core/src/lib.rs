@@ -64,8 +64,8 @@ pub use multilayer_lifshitz::{
 };
 
 pub use pathion_toy_mapping::{
-    PathionToyLayer, build_pathion_diagonal, default_c053_layers, diagonal_to_layers,
-    write_c053_summary,
+    PathionToyLayer, StackResponse, build_pathion_diagonal, c053_stack_response,
+    default_c053_layers, diagonal_to_layers, write_c053_summary,
 };
 
 pub use tang_mass::{
