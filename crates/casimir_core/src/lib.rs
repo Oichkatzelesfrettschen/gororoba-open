@@ -27,7 +27,8 @@ pub use ascii_render::{AsciiGrid, energy_cross_section};
 pub use energy::{
     CasimirComputationError, CasimirEnergyField3D, CasimirEnergyResult, WorldlineCasimirConfig,
     casimir_energy_at_point, casimir_energy_field_3d, casimir_energy_profile,
-    casimir_parallel_plates_exact, scalar_parallel_plates_exact, scalar_parallel_plates_worldline,
+    casimir_parallel_plates_exact, casimir_parallel_plates_pressure, scalar_parallel_plates_exact,
+    scalar_parallel_plates_pressure, scalar_parallel_plates_worldline,
     try_casimir_energy_at_point,
 };
 pub use geometry::{
