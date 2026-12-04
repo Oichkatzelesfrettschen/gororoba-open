@@ -72,6 +72,7 @@ approx = { workspace = true }
 criterion = { workspace = true }
 iai-callgrind = { workspace = true }
 proptest = { workspace = true }
+serde_json = { workspace = true }
 
 [[bench]]
 name = "flat_multiply_bench"
