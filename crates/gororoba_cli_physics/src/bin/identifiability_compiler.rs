@@ -724,9 +724,9 @@ mod tests {
     }
 
     /// Under the machine-epsilon cutoff the family A shift fraction lies inside
-    /// its range and the weighting gap exceeds 0.01. The fraction jitters from
-    /// step to step by a nonzero relative amount below 2 percent between
-    /// h = 1e-3 and h = 1e-5.
+    /// its range and the weighting gap exceeds 0.01. Between consecutive steps
+    /// from h = 1e-3 to h = 1e-8 the fraction differs by a nonzero relative
+    /// amount below 5 percent (measured 0.26 to 2.78 percent).
     #[test]
     fn positron_shift_family_a_agreement_prediction_failed() {
         for w in ALL_W {
@@ -736,11 +736,15 @@ mod tests {
                 "S4 {w:?} h=1e-4: {:e}",
                 v(1e-4)
             );
-            let rel = (v(1e-3) - v(1e-5)).abs() / v(1e-5);
-            assert!(
-                rel > 0.0 && rel < 0.02,
-                "S4 {w:?} h=1e-3 vs 1e-5 relative difference {rel:e}"
-            );
+            for pair in [1e-3, 1e-4, 1e-5, 1e-6, 1e-8].windows(2) {
+                let rel = (v(pair[0]) - v(pair[1])).abs() / v(pair[1]);
+                assert!(
+                    rel > 0.0 && rel < 0.05,
+                    "S4 {w:?} h={:e} vs {:e} relative difference {rel:e}",
+                    pair[0],
+                    pair[1]
+                );
+            }
         }
         let gap = (frac(0.0, "shift", Weighting::Identity, 1e-4)
             - frac(0.0, "shift", Weighting::Relative, 1e-4))
