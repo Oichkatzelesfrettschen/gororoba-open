@@ -1049,10 +1049,12 @@ mod tests {
             let spread = (runs.iter().map(|r| (r.energy - mean).powi(2)).sum::<f64>()
                 / (count - 1.0))
                 .sqrt();
-            spread / (runs.iter().map(|r| r.error).sum::<f64>() / count)
+            spread / (runs.iter().map(|r| r.error * r.error).sum::<f64>() / count).sqrt()
         };
-        // Fifty seeds meet the factor 1.3; two hundred narrow the chi-square
-        // spread of the ratio to about 0.05, so 1.15 sits near three sigma.
+        // The root-mean-square reported error predicts the spread; a mean of
+        // square roots falls below it. Fifty seeds meet the factor 1.3; two
+        // hundred narrow the chi-square spread of the ratio to about 0.05, so
+        // 1.15 sits near three sigma.
         let fifty = spread_ratio(&runs[..50]);
         let all = spread_ratio(&runs);
         assert!((1.0 / 1.3..1.3).contains(&fifty), "50-seed ratio {fifty}");
