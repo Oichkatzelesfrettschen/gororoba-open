@@ -17,7 +17,7 @@ statement_2 = "The result is an identifiability test of a declared nuisance fami
 [[prediction]]
 id = "S1"
 verdict = "failed"
-measured = "Largest fraction over both families and all weightings: 1.1e-15 (h=1e-1), 5.7e-15 (1e-2), 5.4e-14 (1e-3), 5.9e-13 (1e-4), 5.1e-12 (1e-5), 5.4e-11 (1e-6), 5.43e-9 (1e-8). Every case at h >= 1e-6 is below 1e-9; all six cases at h = 1e-8 lie between 4.8e-9 and 5.4e-9."
+measured = "Largest fraction over both families and all weightings: 1.1e-15 (h=1e-1), 5.7e-15 (1e-2), 5.4e-14 (1e-3), 5.9e-13 (1e-4), 5.1e-12 (1e-5), 5.4e-11 (1e-6), 5.43e-9 (1e-8). Every case at h >= 1e-6 is below 1e-9; all six cases at h = 1e-8 lie between 4.8e-9 and 5.4e-9. Fraction times h over the six cases: 5.1e-17 to 5.4e-17 at h = 1e-6 and 4.8e-17 to 5.4e-17 at h = 1e-8, constant to about ten percent, which is the 1/h round-off scaling."
 explanation = "hypothesis: the fraction grows as 1/h, which matches finite-difference round-off; the ln acc column is an exact scale of y, so no structural gap is indicated. Cheapest decisive test: repeat in extended precision and see the h = 1e-8 value fall."
 
 [[prediction]]
@@ -40,3 +40,24 @@ explanation = "Range and weighting-gap clauses held; the agreement clause failed
 id = "S5"
 verdict = "held"
 measured = "Largest control fraction over all 126 cases: 3.196e-15, below 1e-10."
+
+[[prediction]]
+id = "S6"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Analytic columns y, T dy/dT, dy/dEc, family A shift: identity 0.2452586541, Poisson 0.2789689587, relative 0.2236209723; largest relative deviation from the reference 1.87e-7, inside 1e-6."
+
+[[prediction]]
+id = "S7"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Five finite-difference columns, relative cutoff 1e-5, h = 1e-3, 1e-4, 1e-5, all three weightings: largest relative deviation from the reference 2.16e-7 (at h = 1e-3), inside 1e-4."
+
+[[prediction]]
+id = "S8"
+verdict = "held"
+source = "positron_synthetic_predictions_followup.toml"
+measured = "Machine-epsilon cutoff, family A shift, h = 1e-3 to 1e-8 (15 first-run values): every fraction lies below the reference, by 0.42 percent at least and 7.6 percent at most."
+
+[finding]
+statement = "The machine-epsilon singular-value cutoff admits the two finite-difference error directions into the projector, which biases the family A shift fraction low by 0.4 to 7.6 percent with a step-dependent jitter; a 1e-5 relative cutoff recovers the analytic three-column value to 2.2e-7 at every step tried. The family A shift direction stays outside the span of its declared nuisances (0.22 to 0.28), so the first-run S4 range clause stands and its agreement failure came from the cutoff."
