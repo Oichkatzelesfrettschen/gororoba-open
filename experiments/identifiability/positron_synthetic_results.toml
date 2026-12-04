@@ -1,0 +1,42 @@
+# Measured result of the synthetic positron-source identifiability scan.
+# The prediction text lives in positron_synthetic_predictions.toml and stays as written.
+
+[run]
+commit = "266a40b4"
+command = "cargo run -q -p gororoba_cli_physics --bin identifiability-compiler --profile validation"
+host_class = "compute workstation, diagnosis run (not hosted CI validation)"
+clippy_exit = 0
+test_exit = 0
+run_exit = 0
+rustfmt_check_exit = 0
+
+[scope]
+statement_1 = "The map is synthetic and fitted to no measurement; a fit to calibration data would not be held-out validation."
+statement_2 = "The result is an identifiability test of a declared nuisance family; it is no evidence about any physical positron source."
+
+[[prediction]]
+id = "S1"
+verdict = "failed"
+measured = "Largest fraction over both families and all weightings: 1.1e-15 (h=1e-1), 5.7e-15 (1e-2), 5.4e-14 (1e-3), 5.9e-13 (1e-4), 5.1e-12 (1e-5), 5.4e-11 (1e-6), 5.43e-9 (1e-8). Every case at h >= 1e-6 is below 1e-9; all six cases at h = 1e-8 lie between 4.8e-9 and 5.4e-9."
+explanation = "hypothesis: the fraction grows as 1/h, which matches finite-difference round-off; the ln acc column is an exact scale of y, so no structural gap is indicated. Cheapest decisive test: repeat in extended precision and see the h = 1e-8 value fall."
+
+[[prediction]]
+id = "S2"
+verdict = "held"
+measured = "Per-decade ratios (h=1e-1 to 1e-2, 1e-2 to 1e-3) over both families and three weightings: min 100.0, max 103.2, inside 30 to 300. Largest fraction at h=1e-4: 3.405e-10, below 1e-5."
+
+[[prediction]]
+id = "S3"
+verdict = "held"
+measured = "Family B shift, per-decade ratios over three weightings: min 100.0, max 101.4, inside 30 to 300. Largest fraction at h=1e-4: 8.484e-11, below 1e-5."
+
+[[prediction]]
+id = "S4"
+verdict = "failed"
+measured = "Family A shift at h=1e-4: identity 0.24422, Poisson 0.27168, relative 0.21169, inside 0.05 to 0.95. Identity minus relative: 0.03254, above 0.01. Relative difference between h=1e-3 and h=1e-5: identity 6.29e-3, Poisson 2.78e-3, relative 1.25e-2, against the stated 1e-4."
+explanation = "Range and weighting-gap clauses held; the agreement clause failed. The fraction is outside the span (about 0.21 to 0.27, flat to 4e-4 between h=1e-1 and 1e-2) but jitters by 0.3 to 1.3 percent for h <= 1e-3 without a monotone trend. hypothesis: round-off in nearly collinear nuisance columns near the SVD truncation cutoff; cheapest decisive test: extended-precision rerun."
+
+[[prediction]]
+id = "S5"
+verdict = "held"
+measured = "Largest control fraction over all 126 cases: 3.196e-15, below 1e-10."
