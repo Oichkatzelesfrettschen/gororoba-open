@@ -363,10 +363,7 @@ fn rejecting_controls_reject() {
 #[test]
 fn tampered_records_are_detected() {
     let mut rec = record();
-    let row = rec["a5_sign_rows"][1]
-        .as_str()
-        .expect("hex row")
-        .to_owned();
+    let row = rec["a5_sign_rows"][1].as_str().expect("hex row").to_owned();
     let (head, tail) = row.split_at(row.len() - 1);
     let flipped_digit = u8::from_str_radix(tail, 16).expect("hex digit") ^ 1;
     rec["a5_sign_rows"][1] = Value::String(format!("{head}{flipped_digit:x}"));
