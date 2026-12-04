@@ -35,7 +35,7 @@ pub struct TmmResult {
     pub reflectance: f64,
     /// Complex transmission coefficient (if computed)
     pub t: Option<Complex64>,
-    /// Transmittance |t|^2 (if computed)
+    /// Power transmittance (if computed): |t|^2 times the exit-to-incident flux ratio
     pub transmittance: Option<f64>,
 }
 
