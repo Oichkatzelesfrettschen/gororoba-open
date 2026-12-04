@@ -22,5 +22,6 @@ during their review. Paths are repository-relative.
 - sedenion-index-plane-supersessions/README.txt: Review record: registry supersession of C-581, C-124 and C-1469 by proved statements on the sedenion index planes
 - c1342-c168-status/README.txt: Review record: registry transitions of C-1342 and C-168 (both Superseded)
 - c053-stack-response/README.txt: Review record: materials_core: transfer-matrix response of the C-053 stack
+- identifiability-positron-synthetic-map/README.txt: Review record: identifiability_compiler: synthetic positron-source map and projector cutoff
 - casimir-core-acceptance-tests/README.txt: Review record: casimir_core: plate pressures and acceptance tests for the worldline estimator
 - leech-pathion-coordinate-block-counts/README.txt: Review record: algebra_experimental: count leech_pathion complement pairs by stated domain
