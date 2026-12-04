@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 //! Synthetic identifiability experiment compiler; not physical evidence.
+//! The positron map below is synthetic: its forms are chosen for the test and fitted to no data.
 //!
 //! For a target signature `t` and a nuisance design matrix `N`, the residual
 //! `r = (I - P_N) t` is the part of `t` no nuisance combination reproduces.
@@ -172,6 +173,195 @@ pub fn boundary_expanded(p: &BoundaryProblem) -> DMatrix<f64> {
     })
 }
 
+/// Laser energies of the positron map.
+const POSITRON_LASER: [f64; 4] = [0.70, 0.85, 1.00, 1.15];
+
+/// Parameters of the synthetic positron-count map. `lambda` couples the
+/// converter thickness `d` to the energy at birth.
+#[derive(Debug, Clone, Copy)]
+pub struct PositronParams {
+    pub u: f64,
+    pub f: f64,
+    pub d: f64,
+    pub acc: f64,
+    pub ec: f64,
+    pub delta: f64,
+    pub lambda: f64,
+}
+
+impl PositronParams {
+    pub fn base(lambda: f64) -> Self {
+        Self {
+            u: 1.0,
+            f: 1.0,
+            d: 1.0,
+            acc: 1.0,
+            ec: 6.0,
+            delta: 3.0,
+            lambda,
+        }
+    }
+}
+
+fn positron_energy(j: usize) -> f64 {
+    4.5 + 2.0 * j as f64
+}
+
+/// Temperature, energy at birth and counts of one (laser, positron) cell;
+/// the counts vanish where the birth energy is not positive.
+fn positron_cell(p: &PositronParams, laser: f64, e: f64) -> (f64, f64, f64) {
+    let t = 6.0 * (p.u * laser).sqrt() / p.f;
+    let amp = p.u * laser * p.d * (-p.d / 2.0).exp();
+    let x = e - p.delta + p.lambda * (p.d - 1.0);
+    let acceptance = 1.0 / (1.0 + (-(e - p.ec) / 1.5).exp());
+    let spectrum = if x > 0.0 {
+        x / (t * t) * (-x / t).exp()
+    } else {
+        0.0
+    };
+    (t, x, p.acc * acceptance * amp * spectrum)
+}
+
+/// Counts at four laser energies (outer) and ten positron energies (inner).
+pub fn positron_counts(p: &PositronParams) -> DVector<f64> {
+    positron_target(p, |_, _, y| y)
+}
+
+/// Applies `g(T, x, y)` to each of the 40 cells; the zero-count cells give 0.
+fn positron_target(p: &PositronParams, g: fn(f64, f64, f64) -> f64) -> DVector<f64> {
+    let mut v = Vec::with_capacity(40);
+    for &laser in &POSITRON_LASER {
+        for j in 0..10 {
+            let (t, x, y) = positron_cell(p, laser, positron_energy(j));
+            v.push(if x > 0.0 { g(t, x, y) } else { 0.0 });
+        }
+    }
+    DVector::from_vec(v)
+}
+
+/// Gain direction `y`.
+pub fn positron_target_gain(p: &PositronParams) -> DVector<f64> {
+    positron_target(p, |_, _, y| y)
+}
+
+/// Temperature direction `T dy/dT = y (x/T - 2)`.
+pub fn positron_target_temperature(p: &PositronParams) -> DVector<f64> {
+    positron_target(p, |t, x, y| y * (x / t - 2.0))
+}
+
+/// Shift direction `dy/dDelta = -y (1/x - 1/T)`.
+pub fn positron_target_shift(p: &PositronParams) -> DVector<f64> {
+    positron_target(p, |t, x, y| -y * (1.0 / x - 1.0 / t))
+}
+
+/// Nuisance columns: central differences of the counts in ln u, ln f, ln d,
+/// ln acc (parameter times 1 +- h) and Ec (+- h MeV), each divided by 2h.
+pub fn positron_nuisance(lambda: f64, h: f64) -> DMatrix<f64> {
+    let base = PositronParams::base(lambda);
+    // The fifth entry shifts Ec by the step in MeV; the others scale their parameter.
+    let scaled: [fn(&mut PositronParams, f64); 5] = [
+        |p, s| p.u *= s,
+        |p, s| p.f *= s,
+        |p, s| p.d *= s,
+        |p, s| p.acc *= s,
+        |p, s| p.ec += s - 1.0,
+    ];
+    let cols: Vec<Vec<f64>> = scaled
+        .iter()
+        .enumerate()
+        .map(|(k, apply)| {
+            let (mut plus, mut minus) = (base, base);
+            apply(&mut plus, 1.0 + h);
+            apply(&mut minus, 1.0 - h);
+            let diff = (positron_counts(&plus) - positron_counts(&minus)) / (2.0 * h);
+            diff.iter().copied().collect()
+        })
+        .collect();
+    columns(&cols)
+}
+
+/// Row weighting of a target and a nuisance matrix.
+#[derive(Debug, Clone, Copy)]
+pub enum Weighting {
+    Identity,
+    Poisson,
+    Relative,
+}
+
+impl Weighting {
+    fn name(self) -> &'static str {
+        match self {
+            Weighting::Identity => "identity",
+            Weighting::Poisson => "poisson",
+            Weighting::Relative => "relative",
+        }
+    }
+
+    fn row_scale(self, y: f64) -> f64 {
+        match self {
+            Weighting::Identity => 1.0,
+            Weighting::Poisson => 1.0 / y.sqrt(),
+            Weighting::Relative => 1.0 / y,
+        }
+    }
+}
+
+/// Scales row `i` of the target and of the nuisance matrix by the weight of
+/// `y[i]`; every count of the base map is positive.
+pub fn weight_rows(
+    w: Weighting,
+    y: &DVector<f64>,
+    target: &DVector<f64>,
+    nuisance: &DMatrix<f64>,
+) -> (DVector<f64>, DMatrix<f64>) {
+    let s = |i: usize| w.row_scale(y[i]);
+    (
+        DVector::from_fn(target.len(), |i, _| target[i] * s(i)),
+        DMatrix::from_fn(nuisance.nrows(), nuisance.ncols(), |i, j| {
+            nuisance[(i, j)] * s(i)
+        }),
+    )
+}
+
+/// Steps of the scan.
+pub const POSITRON_STEPS: [f64; 7] = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-8];
+
+/// Target names in scan order.
+pub const POSITRON_TARGETS: [&str; 3] = ["gain", "temperature", "shift"];
+
+/// Identifiable fraction of one scan case, and the fraction after the
+/// weighted target joins the nuisance columns.
+pub fn positron_case(lambda: f64, target: &str, w: Weighting, h: f64) -> (f64, f64) {
+    let p = PositronParams::base(lambda);
+    let y = positron_counts(&p);
+    let t = match target {
+        "gain" => positron_target_gain(&p),
+        "temperature" => positron_target_temperature(&p),
+        "shift" => positron_target_shift(&p),
+        other => panic!("unknown positron target {other}"),
+    };
+    let (tw, nw) = weight_rows(w, &y, &t, &positron_nuisance(lambda, h));
+    let frac = diagnostics(&tw, &nw, 1.0).identifiable_fraction;
+    let control = diagnostics(&tw, &append_column(&nw, &tw), 1.0).identifiable_fraction;
+    (frac, control)
+}
+
+fn positron_scan() {
+    for (family, lambda) in [("A", 0.0), ("B", 1.5)] {
+        for target in POSITRON_TARGETS {
+            for w in [Weighting::Identity, Weighting::Poisson, Weighting::Relative] {
+                for h in POSITRON_STEPS {
+                    let (frac, control) = positron_case(lambda, target, w, h);
+                    println!(
+                        "positron family={family} target={target} weighting={} h={h:e} identifiable_fraction={frac:e} control={control:e}",
+                        w.name()
+                    );
+                }
+            }
+        }
+    }
+}
+
 fn append_column(n: &DMatrix<f64>, col: &DVector<f64>) -> DMatrix<f64> {
     let mut out = n.clone().insert_column(n.ncols(), 0.0);
     out.column_mut(n.ncols()).copy_from(col);
@@ -198,6 +388,7 @@ fn main() {
         "boundary_expanded",
         &diagnostics(&p.target, &boundary_expanded(&p), 0.12),
     );
+    positron_scan();
 }
 
 #[cfg(test)]
@@ -238,5 +429,101 @@ mod tests {
         let r = orth_residual(&t, &n);
         assert!((r.sum()).abs() < 1e-12);
         assert!((r.norm() - (5.0f64).sqrt()).abs() < 1e-12);
+    }
+
+    const ALL_W: [Weighting; 3] = [Weighting::Identity, Weighting::Poisson, Weighting::Relative];
+
+    fn frac(lambda: f64, target: &str, w: Weighting, h: f64) -> f64 {
+        positron_case(lambda, target, w, h).0
+    }
+
+    #[test]
+    fn positron_gain_is_in_every_span() {
+        for lambda in [0.0, 1.5] {
+            for w in ALL_W {
+                for h in POSITRON_STEPS {
+                    let v = frac(lambda, "gain", w, h);
+                    assert!(v < 1e-9, "S1 lambda={lambda} {w:?} h={h:e}: {v:e}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn positron_temperature_falls_as_h_squared() {
+        for lambda in [0.0, 1.5] {
+            for w in ALL_W {
+                let v = |h: f64| frac(lambda, "temperature", w, h);
+                for (hi, lo) in [(1e-1, 1e-2), (1e-2, 1e-3)] {
+                    let ratio = v(hi) / v(lo);
+                    assert!(
+                        (30.0..=300.0).contains(&ratio),
+                        "S2 lambda={lambda} {w:?} h={hi:e}->{lo:e}: ratio {ratio} ({:e}, {:e})",
+                        v(hi),
+                        v(lo)
+                    );
+                }
+                assert!(
+                    v(1e-4) < 1e-5,
+                    "S2 lambda={lambda} {w:?} h=1e-4: {:e}",
+                    v(1e-4)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn positron_shift_is_in_span_for_family_b() {
+        for w in ALL_W {
+            let v = |h: f64| frac(1.5, "shift", w, h);
+            for (hi, lo) in [(1e-1, 1e-2), (1e-2, 1e-3)] {
+                let ratio = v(hi) / v(lo);
+                assert!(
+                    (30.0..=300.0).contains(&ratio),
+                    "S3 {w:?} h={hi:e}->{lo:e}: ratio {ratio} ({:e}, {:e})",
+                    v(hi),
+                    v(lo)
+                );
+            }
+            assert!(v(1e-4) < 1e-5, "S3 {w:?} h=1e-4: {:e}", v(1e-4));
+        }
+    }
+
+    #[test]
+    fn positron_shift_is_outside_span_for_family_a() {
+        for w in ALL_W {
+            let v = |h: f64| frac(0.0, "shift", w, h);
+            assert!(
+                (0.05..=0.95).contains(&v(1e-4)),
+                "S4 {w:?} h=1e-4: {:e}",
+                v(1e-4)
+            );
+            let rel = (v(1e-3) - v(1e-5)).abs() / v(1e-5);
+            assert!(
+                rel < 1e-4,
+                "S4 {w:?} h=1e-3 vs 1e-5 relative difference {rel:e}"
+            );
+        }
+        let gap = (frac(0.0, "shift", Weighting::Identity, 1e-4)
+            - frac(0.0, "shift", Weighting::Relative, 1e-4))
+        .abs();
+        assert!(gap > 0.01, "S4 identity vs relative at h=1e-4: {gap:e}");
+    }
+
+    #[test]
+    fn positron_target_as_nuisance_collapses_identifiability() {
+        for lambda in [0.0, 1.5] {
+            for target in POSITRON_TARGETS {
+                for w in ALL_W {
+                    for h in POSITRON_STEPS {
+                        let c = positron_case(lambda, target, w, h).1;
+                        assert!(
+                            c < 1e-10,
+                            "S5 lambda={lambda} {target} {w:?} h={h:e}: {c:e}"
+                        );
+                    }
+                }
+            }
+        }
     }
 }
