@@ -25,3 +25,4 @@ during their review. Paths are repository-relative.
 - identifiability-positron-synthetic-map/README.txt: Review record: identifiability_compiler: synthetic positron-source map and projector cutoff
 - casimir-core-acceptance-tests/README.txt: Review record: casimir_core: plate pressures and acceptance tests for the worldline estimator
 - leech-pathion-coordinate-block-counts/README.txt: Review record: algebra_experimental: count leech_pathion complement pairs by stated domain
+- cd-kernel-common-corpus-reproduction/README.txt: Review record: cd_kernel: reproduce the common A_5 and A_6 corpus with exact integer arithmetic
