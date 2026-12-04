@@ -24,8 +24,11 @@
 //! The block {e_0, ..., e_23} is not closed under multiplication: e_8 e_16 =
 //! +-e_24. For the Pathion (dim=32), the complement is axes 24-31. Two complement
 //! indices share bits 3 and 4, so their XOR is below 8 and lands in the block.
-//! At dim=2^n the complement {e_24, ..., e_{2^n - 1}} has D - 24 axes, and its
-//! products land partly in the block and partly in the complement.
+//! At dim D = 2^n the complement {e_24, ..., e_{D - 1}} has D - 24 axes. For
+//! D >= 64 its products land partly in the block and partly in the complement:
+//! (D - 32)(D - 40) / 2 unordered pairs keep their product index in the
+//! complement. Block x complement products land in the block for 128 ordered
+//! pairs at every D, and in the complement for 24D - 704.
 //!
 //! # Pair-domain counts
 //!
@@ -77,7 +80,7 @@ pub const DARK_SECTOR_DIM: usize = PATHION_DIM - LEECH_DIM;
 /// block: (128 + 28) / (192 + 28) = 0.7091. The value is an index-count ratio and
 /// carries no entanglement or physical meaning.
 pub struct LeechPathionEmbedding {
-    /// Leech sector axes (0..23).
+    /// Block axes (0..23).
     pub leech_axes: [usize; LEECH_DIM],
     /// Complement axes (24..31).
     pub dark_axes: [usize; DARK_SECTOR_DIM],
@@ -533,8 +536,13 @@ mod tests {
             assert_eq!(ordered_with_diag, 24 * d - 704, "D={d}");
             assert_eq!(ordered_off_diag, 23 * d - 680, "D={d}");
             assert_eq!(unordered, (23 * d - 680) / 2, "D={d}");
-            let cs = LeechCdEmbedding::new(d).xor_sector_analysis();
-            assert_eq!(cs.dark_dark_to_leech, unordered, "D={d}");
+            let emb = LeechCdEmbedding::new(d);
+            for cs in [emb.xor_sector_analysis(), emb.cross_sector_analysis()] {
+                assert_eq!(cs.leech_dark_to_leech, 128, "D={d}");
+                assert_eq!(cs.leech_dark_to_dark, 24 * d - 704, "D={d}");
+                assert_eq!(cs.dark_dark_to_leech, unordered, "D={d}");
+                assert_eq!(cs.dark_dark_to_dark, (d - 32) * (d - 40) / 2, "D={d}");
+            }
         }
     }
 
@@ -698,7 +706,7 @@ mod tests {
         let summaries = sweep_leech_tower(512);
         for i in 1..summaries.len() {
             // Entanglement fraction should generally decrease with dimension
-            // (more dark axes means fewer XOR products land in 0..23)
+            // (more complement axes means a smaller share of XOR products lands in 0..23)
             // This is a structural property of XOR topology.
             assert!(
                 summaries[i].entanglement_fraction <= summaries[i - 1].entanglement_fraction + 0.01,
