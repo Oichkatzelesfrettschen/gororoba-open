@@ -4,6 +4,8 @@
 //!
 //! Record: `docs/evidence/a5-common-corpus/corpus.json` of gororoba-quantum, schema
 //! `a5-common-corpus/1`, sha256 `818120f5ea6e416a23316038fca6d8567086ba60bac07fafde33414ff1915416`,
+//! ledger row A5-747 of that repository, on its main branch at commit
+//! `97d629edefec66f1e4c9219d000fc49ba019f562`,
 //! vendored byte for byte as `tests/data/a5_common_corpus.json`. The coefficient field is Q; every
 //! computation below is exact integer arithmetic (i128 elimination, i64 products), with no float.
 //!
@@ -14,16 +16,20 @@
 //!    in the embedding in A_6, rank equal to the nullity);
 //! 4. the twin control: kernel sameness and Gram traces Tr(L^T L) of every recorded scalar-mutation cell;
 //! 5. the rejecting controls: the indefinite twist moves the kernel and keeps trace 64; the negated sign of
-//!    e_1 e_10 gives left nullity 9; deliberately wrong expectations are detected.
+//!    e_1 e_10 gives left nullity 9; a record with one sign bit changed and a kernel vector with one
+//!    coordinate changed are both detected;
+//! 6. `cd_basis_mul_sign` equals the sign of the recursive `cd_multiply` on every pair of basis elements at
+//!    dimensions 32 and 64; `tests/proof_extraction_fidelity.rs` compares `cd_multiply` with a transcription
+//!    of the Rocq `cd_mul` recurrence.
 //!
 //! Not reproduced: the Python producer, its python-flint rank cross-check, the Lean statement
 //! `mutMul_eq_zero_iff`, and any claim beyond these finite exact cases.
 
 use cd_kernel::cayley_dickson::{IntegralCdElement, cd_basis_mul_sign};
+use cd_kernel::cd_multiply;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
-use std::fmt::Debug;
 
 const CORPUS: &str = include_str!("data/a5_common_corpus.json");
 const CORPUS_SHA256: &str = "818120f5ea6e416a23316038fca6d8567086ba60bac07fafde33414ff1915416";
@@ -212,16 +218,6 @@ fn twin_cell(operand: &Terms, label: &str) -> (bool, (i128, i128)) {
     (same, (squares / g, denominator / g))
 }
 
-fn expect_eq<T: PartialEq + Debug>(what: &str, observed: T, expected: T) -> Result<(), String> {
-    if observed == expected {
-        Ok(())
-    } else {
-        Err(format!(
-            "{what}: observed {observed:?}, record {expected:?}"
-        ))
-    }
-}
-
 fn first_sign_difference(dim: usize, rows: &Value) -> Option<(usize, usize)> {
     let rows = rows.as_array().expect("sign rows");
     assert_eq!(rows.len(), dim);
@@ -365,16 +361,56 @@ fn rejecting_controls_reject() {
 }
 
 #[test]
-fn wrong_expectations_are_detected() {
+fn tampered_records_are_detected() {
+    let mut rec = record();
+    let row = rec["a5_sign_rows"][1]
+        .as_str()
+        .expect("hex row")
+        .to_owned();
+    let (head, tail) = row.split_at(row.len() - 1);
+    let flipped_digit = u8::from_str_radix(tail, 16).expect("hex digit") ^ 1;
+    rec["a5_sign_rows"][1] = Value::String(format!("{head}{flipped_digit:x}"));
+    assert_eq!(
+        first_sign_difference(A5, &rec["a5_sign_rows"]),
+        Some((1, 0))
+    );
+
     let rec = record();
-    let e1_e10 = terms_of(&rec["operands"]["e1+e10"]["terms"]);
-    let x = vector(A5, &e1_e10);
-    let mutant = nullity(&left(A5, &x, flipped));
-    assert!(expect_eq("mutant nullity", mutant, 9).is_ok());
-    assert!(expect_eq("mutant nullity", mutant, 8).is_err());
-    let (_, half) = twin_cell(&e1_e10, "1/2");
-    let (_, double) = twin_cell(&e1_e10, "2");
-    assert!(expect_eq("trace at t = 1/2", half, (19, 1)).is_ok());
-    assert!(expect_eq("trace at t = 1/2", half, double).is_err());
-    assert!(expect_eq("trace at t = 2", double, half).is_err());
+    let operand = &rec["operands"]["e1+e10"];
+    let x = vector(A5, &terms_of(&operand["terms"]));
+    let mut y: Vec<i128> = operand["kernel_basis"][0]
+        .as_array()
+        .expect("vector")
+        .iter()
+        .map(as_i128)
+        .collect();
+    assert!(product(A5, &x, &y).iter().all(|c| *c == 0));
+    y[0] += 1;
+    assert!(product(A5, &x, &y).iter().any(|c| *c != 0));
+}
+
+#[test]
+fn sign_function_matches_recursive_product_on_basis_pairs() {
+    for dim in [A5, A6] {
+        for p in 0..dim {
+            for q in 0..dim {
+                let mut a = vec![0.0f64; dim];
+                let mut b = vec![0.0f64; dim];
+                a[p] = 1.0;
+                b[q] = 1.0;
+                let c = cd_multiply(&a, &b);
+                for (i, value) in c.iter().enumerate() {
+                    let want = if i == p ^ q {
+                        f64::from(plain(dim, p, q))
+                    } else {
+                        0.0
+                    };
+                    assert!(
+                        (value - want).abs() < 0.5,
+                        "e_{p} e_{q} at coordinate {i} in dimension {dim}"
+                    );
+                }
+            }
+        }
+    }
 }
