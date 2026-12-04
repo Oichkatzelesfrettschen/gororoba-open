@@ -537,11 +537,14 @@ mod tests {
             assert_eq!(ordered_off_diag, 23 * d - 680, "D={d}");
             assert_eq!(unordered, (23 * d - 680) / 2, "D={d}");
             let emb = LeechCdEmbedding::new(d);
+            let (ds, dark) = (d as i64, (d - LEECH_DIM) as i64);
+            let retained = ((ds - 32) * (ds - 40) / 2) as usize;
+            assert_eq!(dark * (dark - 1) / 2, (unordered + retained) as i64, "D={d}");
             for cs in [emb.xor_sector_analysis(), emb.cross_sector_analysis()] {
                 assert_eq!(cs.leech_dark_to_leech, 128, "D={d}");
                 assert_eq!(cs.leech_dark_to_dark, 24 * d - 704, "D={d}");
                 assert_eq!(cs.dark_dark_to_leech, unordered, "D={d}");
-                assert_eq!(cs.dark_dark_to_dark, (d - 32) * (d - 40) / 2, "D={d}");
+                assert_eq!(cs.dark_dark_to_dark, retained, "D={d}");
             }
         }
     }
