@@ -1,0 +1,28 @@
+# Follow-up predictions for the synthetic positron-source identifiability map.
+# Written after the first run (S1 and one clause of S4 failed) and before the follow-up code.
+
+[observation]
+s1 = "Gain fractions grow as 1 / h and reach 5e-9 at h = 1e-8: round-off of the central difference, of order epsilon / h."
+s4 = "Shift fractions of family A jitter by 0.3 to 1.3 percent between steps with no trend."
+
+[hypothesis]
+statement = "The five finite-difference columns of family A span three directions (y, T dy/dT, dy/dEc) exactly; the differences of ln u, ln d and ln acc repeat them up to finite-difference error. With the singular-value cutoff at machine epsilon the two error directions enter the projector and remove part of the target, so the fraction is biased low by an amount that changes with the step."
+
+[reference]
+method = "Gram-Schmidt projection onto the analytic columns y, T dy/dT, dy/dEc = -y (1 - a) / 1.5 MeV (double precision, computed outside the repository before the follow-up code)"
+shift_family_a = { identity = 0.2452587, poisson = 0.2789690, relative = 0.2236210 }
+
+[[prediction]]
+id = "S6"
+statement = "With the three analytic nuisance columns the shift fraction of family A equals the reference to a relative 1e-6 under each weighting."
+
+[[prediction]]
+id = "S7"
+statement = "With the five finite-difference columns and the singular values below 1e-5 times the largest one truncated, the shift fraction of family A at h = 1e-3, 1e-4 and 1e-5 equals the reference to a relative 1e-4 under each weighting."
+
+[[prediction]]
+id = "S8"
+statement = "With the machine-epsilon cutoff every first-run shift fraction of family A at h <= 1e-3 lies below the reference."
+
+[falsifier]
+statement = "A fraction outside its stated tolerance, or a machine-epsilon fraction above the reference. A failed prediction is recorded as the result."
