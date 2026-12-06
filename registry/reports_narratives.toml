@@ -5869,25 +5869,25 @@ These are NOT validated claims. Treat as input hypotheses only.
 
 ### Top files by hit count
 
-- /home/eirikr/Playground/ChatGPT Experiments/convos/3_further_explorations.md: 181
-- /home/eirikr/Playground/ChatGPT Experiments/convos/1_read_nonuser_lines_cont.md: 146
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_223cc01f503b_predecessors_of_real_numbers.md: 140
-- /home/eirikr/Playground/ChatGPT Experiments/convos/1_read_each_nonuser_line.md: 95
-- /home/eirikr/Playground/ChatGPT Experiments/convos/4_read_every_nonuser_line.md: 51
-- /home/eirikr/Playground/ChatGPT Experiments/convos/2_exploration_cont.md: 44
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_0b08e1ca3a90_hypercomplex_algebra_directed_graphs_and_fusion_propulsion_an_interdisciplinary_synthesis.md: 37
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_4875d6d9596b_unified_synthesis_of_highdimensional_algebraic_structures_64d2048d_with_emphasis_on_1024d.md: 32
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_88fce3cd6214_a_unified_framework_from_foundations_to_advanced_structures.md: 15
-- /home/eirikr/Playground/ChatGPT Experiments/convos/1_remove_CPU_Specifics.md: 13
-- /home/eirikr/Playground/ChatGPT Experiments/convos/another_chat.md: 6
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md: 6
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_9bc80b37f8e3_the_multiverse_and_metamaterials_theoretical_frontiers_and_speculative_propulsion.md: 5
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_2b693d92f57d_exceptional_cosmological_framework_synthesis.md: 4
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_1a93226ef3b2_quantum_paraelectrics_and_fractal_noise_in_qubit_coherence_systems.md: 3
-- /home/eirikr/Playground/ChatGPT Experiments/convos/folded_space.md: 2
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_a20501ac3295_a_unified_framework_of_recursive_algebras_entropy_dynamics_and_holography.md: 2
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_8c7b58c0d66a_heterogeneous_classicalquantumwetware_computing_architecture.md: 1
-- /home/eirikr/Playground/ChatGPT Experiments/docs/convos/pdf_extract_cbcffebd196c_tensor_fields_surreal_dynamics_and_negative_dimensional_geometries_a_speculative_synthesis.md: 1
+- ~/Playground/ChatGPT Experiments/convos/3_further_explorations.md: 181
+- ~/Playground/ChatGPT Experiments/convos/1_read_nonuser_lines_cont.md: 146
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_223cc01f503b_predecessors_of_real_numbers.md: 140
+- ~/Playground/ChatGPT Experiments/convos/1_read_each_nonuser_line.md: 95
+- ~/Playground/ChatGPT Experiments/convos/4_read_every_nonuser_line.md: 51
+- ~/Playground/ChatGPT Experiments/convos/2_exploration_cont.md: 44
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_0b08e1ca3a90_hypercomplex_algebra_directed_graphs_and_fusion_propulsion_an_interdisciplinary_synthesis.md: 37
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_4875d6d9596b_unified_synthesis_of_highdimensional_algebraic_structures_64d2048d_with_emphasis_on_1024d.md: 32
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_88fce3cd6214_a_unified_framework_from_foundations_to_advanced_structures.md: 15
+- ~/Playground/ChatGPT Experiments/convos/1_remove_CPU_Specifics.md: 13
+- ~/Playground/ChatGPT Experiments/convos/another_chat.md: 6
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md: 6
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_9bc80b37f8e3_the_multiverse_and_metamaterials_theoretical_frontiers_and_speculative_propulsion.md: 5
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_2b693d92f57d_exceptional_cosmological_framework_synthesis.md: 4
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_1a93226ef3b2_quantum_paraelectrics_and_fractal_noise_in_qubit_coherence_systems.md: 3
+- ~/Playground/ChatGPT Experiments/convos/folded_space.md: 2
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_a20501ac3295_a_unified_framework_of_recursive_algebras_entropy_dynamics_and_holography.md: 2
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_8c7b58c0d66a_heterogeneous_classicalquantumwetware_computing_architecture.md: 1
+- ~/Playground/ChatGPT Experiments/docs/convos/pdf_extract_cbcffebd196c_tensor_fields_surreal_dynamics_and_negative_dimensional_geometries_a_speculative_synthesis.md: 1
 
 ## Hits (excerpted)
 
@@ -7664,7 +7664,7 @@ category = "inventory"
 claim_refs = []
 path_refs = [
     ".git/",
-    "/home/eirikr/Playground/ChatGPT Experiments",
+    "~/Playground/ChatGPT Experiments",
     "archive/",
     "benchmarks/",
     "crates/data_core/src/catalogs",
@@ -7705,7 +7705,7 @@ body_markdown = '''
 
 # Repo Inventory (2026-02-01)
 
-Scope: `/home/eirikr/Playground/ChatGPT Experiments`
+Scope: `~/Playground/ChatGPT Experiments`
 
 ## Top-level directories (depth<=2)
 
@@ -7750,7 +7750,7 @@ claim_refs = []
 path_refs = [
     ".github/",
     ".mamba/",
-    "/home/eirikr/Playground/ChatGPT Experiments",
+    "~/Playground/ChatGPT Experiments",
     "archive/",
     "benchmarks/",
     "bin/",
@@ -7807,7 +7807,7 @@ body_markdown = '''
 
 # Repo Structure Audit (2026-02-04)
 
-Scope: `/home/eirikr/Playground/ChatGPT Experiments`
+Scope: `~/Playground/ChatGPT Experiments`
 
 ## Top-level directories
 
