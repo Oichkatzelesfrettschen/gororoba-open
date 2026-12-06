@@ -1889,14 +1889,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "f28951c78222995930ee8188460f53014487001f1e770c9bdd952f4d0f712191"
-size_bytes = 157839
+sha256 = "27065947658acfb3e1172f8a34e5810fbe5b3d0847a09e525eb25fb60b97babc"
+size_bytes = 157828
 line_count = 2923
 claim_ref_count = 82
 insight_ref_count = 0
 experiment_ref_count = 0
 link_count = 276
-link_sample = [".djvu.txt", ".pdf", ".venv", "/Export", "/_next/data/.../title/<id>.json", "/home/eirikr/.venvs/cd-archive-tools", "/page/<printed-page>/mode/1up", "10.1007/978-1-4612-3694-8_24"]
+link_sample = [".djvu.txt", ".pdf", ".venv", "/Export", "/_next/data/.../title/<id>.json", "/page/<printed-page>/mode/1up", "10.1007/978-1-4612-3694-8_24", "10.1007/BF00233101"]
 
 [[document]]
 id = "DOC-0101"
