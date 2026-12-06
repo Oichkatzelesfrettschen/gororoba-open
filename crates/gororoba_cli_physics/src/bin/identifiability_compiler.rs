@@ -587,6 +587,143 @@ fn positron_scan() {
     }
 }
 
+/// Two distinct nonnegative inputs with equal readings under every row of `response`.
+///
+/// A null vector n of the response splits into its positive and negative parts,
+/// n = n_plus - n_minus, both nonnegative with disjoint supports, so
+/// `response * n_plus = response * n_minus`. The pair is scaled so that the larger
+/// entry of n has magnitude 1.
+///
+/// The kernel is numerical: the SVD of the response, padded with zero rows when it has
+/// fewer rows than columns so that `v_t` spans every input direction, is read with the
+/// machine cutoff of `orth_residual`. A response whose smallest singular value falls
+/// at or below the cutoff counts as rank-deficient. The pair is the unit null vector
+/// divided by its largest entry, which is at least 1 / sqrt(cols), so its readings agree
+/// to within sqrt(cols) times that singular value; an ill-conditioned full-rank response
+/// can therefore return a pair. Returns `None` when every singular value exceeds the cutoff, where the
+/// readings determine the input, and for a response with no columns.
+pub fn ambiguity_pair(response: &DMatrix<f64>) -> Option<(DVector<f64>, DVector<f64>)> {
+    let (rows, cols) = response.shape();
+    if cols == 0 {
+        return None;
+    }
+    let mut padded = DMatrix::zeros(rows.max(cols), cols);
+    padded.rows_mut(0, rows).copy_from(response);
+    let svd = padded.svd(false, true);
+    let v_t = svd.v_t?;
+    let sigma_max = svd.singular_values.max();
+    let cutoff = f64::EPSILON * rows.max(cols) as f64 * sigma_max;
+    let (k, smallest) = svd
+        .singular_values
+        .iter()
+        .enumerate()
+        .min_by(|a, b| a.1.total_cmp(b.1))?;
+    if *smallest > cutoff {
+        return None;
+    }
+    let null = v_t.row(k).transpose();
+    let scale = null.amax();
+    let plus = null.map(|x| x.max(0.0) / scale);
+    let minus = null.map(|x| (-x).max(0.0) / scale);
+    Some((plus, minus))
+}
+
+/// Outcome of the search for a channel that separates an ambiguity pair.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum PairVerdict {
+    /// Candidate row `channel` separates the pair by `significance` standard errors.
+    Separated { channel: usize, significance: f64 },
+    /// No candidate channel separates the pair: the inputs are not identifiable from
+    /// the available data, which does not show that the difference between them is absent.
+    NotIdentifiableFromAvailableData,
+}
+
+/// The first candidate channel (rows of `candidates`, ordered cheapest first) whose
+/// reading difference |c . (x - y)| exceeds `threshold` standard errors `sigma[channel]`.
+///
+/// # Panics
+///
+/// Panics when `sigma` does not hold one finite positive error per candidate row, when
+/// `threshold` is not finite and nonnegative, when the inputs or the candidate rows hold
+/// a non-finite entry, or when the inputs and the candidate rows differ in length.
+pub fn separating_channel(
+    x: &DVector<f64>,
+    y: &DVector<f64>,
+    candidates: &DMatrix<f64>,
+    sigma: &[f64],
+    threshold: f64,
+) -> PairVerdict {
+    assert_eq!(
+        sigma.len(),
+        candidates.nrows(),
+        "one standard error per candidate channel"
+    );
+    assert!(
+        sigma.iter().all(|s| s.is_finite() && *s > 0.0),
+        "standard errors must be finite and positive"
+    );
+    assert!(
+        x.len() == candidates.ncols() && y.len() == candidates.ncols(),
+        "input length"
+    );
+    assert!(
+        threshold.is_finite() && threshold >= 0.0,
+        "threshold must be finite and nonnegative"
+    );
+    assert!(
+        x.iter()
+            .chain(y.iter())
+            .chain(candidates.iter())
+            .all(|v| v.is_finite()),
+        "inputs and candidate channels must be finite"
+    );
+    let difference = x - y;
+    for (channel, s) in sigma.iter().enumerate() {
+        let significance = candidates.row(channel).transpose().dot(&difference).abs() / s;
+        if significance > threshold {
+            return PairVerdict::Separated {
+                channel,
+                significance,
+            };
+        }
+    }
+    PairVerdict::NotIdentifiableFromAvailableData
+}
+
+/// The spectra (2, 0, 2) and (0, 4, 0) of the ambiguity control: four times the pair
+/// that `ambiguity_pair` returns for `ambiguity_response`.
+pub fn ambiguity_fixture() -> (DVector<f64>, DVector<f64>) {
+    (
+        DVector::from_vec(vec![2.0, 0.0, 2.0]),
+        DVector::from_vec(vec![0.0, 4.0, 0.0]),
+    )
+}
+
+/// The two-row response of the ambiguity control: rows (1, 1, 1) and (0, 1, 2).
+pub fn ambiguity_response() -> DMatrix<f64> {
+    DMatrix::from_row_slice(2, 3, &[1.0, 1.0, 1.0, 0.0, 1.0, 2.0])
+}
+
+fn ambiguity_report() {
+    let response = ambiguity_response();
+    let Some((plus, minus)) = ambiguity_pair(&response) else {
+        println!("ambiguity_pair rows=2 pair=none");
+        return;
+    };
+    let (u, v) = ambiguity_fixture();
+    let held_out = DMatrix::from_row_slice(1, 3, &[1.0, 0.0, 1.0]);
+    let verdict = separating_channel(&u, &v, &held_out, &[1.0], 2.0);
+    println!(
+        "ambiguity_pair rows=2 null_split=({:?}, {:?}) fixture=({:?}, {:?}) readings=({:?}, {:?}) held_out=(1,0,1) sigma=1 verdict={verdict:?}",
+        plus.as_slice(),
+        minus.as_slice(),
+        u.as_slice(),
+        v.as_slice(),
+        (&response * &u).as_slice(),
+        (&response * &v).as_slice()
+    );
+}
+
 fn append_column(n: &DMatrix<f64>, col: &DVector<f64>) -> DMatrix<f64> {
     let mut out = n.clone().insert_column(n.ncols(), 0.0);
     out.column_mut(n.ncols()).copy_from(col);
@@ -616,11 +753,119 @@ fn main() {
     positron_scan();
     positron_followup();
     positron_scaling();
+    ambiguity_report();
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ambiguity_fixture_has_equal_readings_and_a_held_out_separation() {
+        let (u, v) = ambiguity_fixture();
+        let response = ambiguity_response();
+        assert_eq!((&response * &u).as_slice(), &[4.0, 4.0]);
+        assert_eq!((&response * &v).as_slice(), &[4.0, 4.0]);
+        let candidates = DMatrix::from_row_slice(2, 3, &[1.0, 1.0, 1.0, 1.0, 0.0, 1.0]);
+        assert_eq!(
+            separating_channel(&u, &v, &candidates, &[1.0, 1.0], 2.0),
+            PairVerdict::Separated {
+                channel: 1,
+                significance: 4.0
+            }
+        );
+    }
+
+    #[test]
+    fn null_vector_split_reproduces_the_fixture_pair() {
+        let (u, v) = ambiguity_fixture();
+        let response = ambiguity_response();
+        let (plus, minus) = ambiguity_pair(&response).expect("a 2 x 3 response has a kernel");
+        assert!(plus.iter().chain(minus.iter()).all(|x| *x >= 0.0));
+        assert!((&response * (&plus - &minus)).amax() < 1e-12);
+        let (scaled_plus, scaled_minus) = (&plus * 4.0, &minus * 4.0);
+        let matches = |a: &DVector<f64>, b: &DVector<f64>| (a - b).amax() < 1e-12;
+        assert!(
+            (matches(&scaled_plus, &u) && matches(&scaled_minus, &v))
+                || (matches(&scaled_plus, &v) && matches(&scaled_minus, &u)),
+            "{plus:?} {minus:?}"
+        );
+    }
+
+    #[test]
+    fn tall_rank_deficient_and_zero_responses_give_equal_reading_pairs() {
+        // Rows (1, 1, 1), (0, 1, 2) and their sum (1, 2, 3) and difference (1, 0, -1): rank 2.
+        let tall = DMatrix::from_row_slice(
+            4,
+            3,
+            &[1.0, 1.0, 1.0, 0.0, 1.0, 2.0, 1.0, 2.0, 3.0, 1.0, 0.0, -1.0],
+        );
+        for response in [tall, DMatrix::zeros(2, 3)] {
+            let (plus, minus) = ambiguity_pair(&response).expect("rank-deficient response");
+            assert!(plus.iter().chain(minus.iter()).all(|x| *x >= 0.0));
+            assert!((&plus - &minus).amax() > 0.5, "{plus:?} {minus:?}");
+            assert!((&response * (&plus - &minus)).amax() < 1e-12);
+        }
+        assert!(ambiguity_pair(&DMatrix::zeros(2, 0)).is_none());
+    }
+
+    #[test]
+    #[should_panic(expected = "threshold must be finite and nonnegative")]
+    fn a_negative_threshold_is_rejected() {
+        let (u, _) = ambiguity_fixture();
+        let _ = separating_channel(
+            &u,
+            &u,
+            &DMatrix::from_row_slice(1, 3, &[1.0, 0.0, 1.0]),
+            &[1.0],
+            -1.0,
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "inputs and candidate channels must be finite")]
+    fn a_non_finite_channel_is_rejected() {
+        let (u, v) = ambiguity_fixture();
+        let _ = separating_channel(
+            &u,
+            &v,
+            &DMatrix::from_row_slice(1, 3, &[f64::NAN, 0.0, 1.0]),
+            &[1.0],
+            2.0,
+        );
+    }
+
+    #[test]
+    fn full_column_rank_response_has_no_ambiguity_pair() {
+        assert!(ambiguity_pair(&DMatrix::identity(3, 3)).is_none());
+        let tall = DMatrix::from_row_slice(
+            4,
+            3,
+            &[1.0, 1.0, 1.0, 0.0, 1.0, 2.0, 1.0, 0.0, 1.0, 2.0, 0.0, 0.0],
+        );
+        assert!(ambiguity_pair(&tall).is_none());
+    }
+
+    #[test]
+    fn channels_in_the_measured_row_space_cannot_separate_the_pair() {
+        // (1, 2, 3) is the sum of the two measured rows, so it repeats their readings.
+        let (u, v) = ambiguity_fixture();
+        let candidates = DMatrix::from_row_slice(2, 3, &[1.0, 1.0, 1.0, 1.0, 2.0, 3.0]);
+        assert_eq!(
+            separating_channel(&u, &v, &candidates, &[0.1, 0.1], 2.0),
+            PairVerdict::NotIdentifiableFromAvailableData
+        );
+    }
+
+    #[test]
+    fn a_noisy_held_out_channel_does_not_separate_the_pair() {
+        let (u, v) = ambiguity_fixture();
+        let held_out = DMatrix::from_row_slice(1, 3, &[1.0, 0.0, 1.0]);
+        assert_eq!(
+            separating_channel(&u, &v, &held_out, &[3.0], 2.0),
+            PairVerdict::NotIdentifiableFromAvailableData
+        );
+    }
 
     #[test]
     fn exact_target_nuisance_collapses_identifiability() {

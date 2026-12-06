@@ -23,6 +23,25 @@ The computational result is conditional on the declared nuisance family. No fini
 The kernel computes the nuisance projection through the truncated SVD
 pseudo-inverse in `nalgebra`, so rank-deficient nuisance families are handled.
 
+## Ambiguity-pair control
+
+`ambiguity_pair` splits a null vector of a response matrix into its positive and
+negative parts, which are two distinct nonnegative inputs with equal readings.
+`separating_channel` takes candidate channels, ordered cheapest first, with one
+standard error each, and returns the first channel whose reading difference
+exceeds the threshold, or `NotIdentifiableFromAvailableData`. That verdict states
+that the available channels cannot tell the pair apart; it does not show that the
+difference between the inputs is absent.
+
+The fixture is the response with rows (1, 1, 1) and (0, 1, 2): the spectra
+(2, 0, 2) and (0, 4, 0) both read (4, 4), and the held-out channel (1, 0, 1)
+reads 4 against 0. Candidate rows inside the measured row space, and a held-out
+channel whose error exceeds the separation, return the not-identifiable verdict.
+The control proves the toy distinction only. A real detector needs its published
+response matrix or documented bins, whitening by the measurement covariance, and
+removal of nuisance directions such as a common normalization, none of which the
+control models.
+
 ## Repository integration
 
 Do not duplicate physics already present in `quantum_core` and `materials_core`. The next physical experiment must use the repository's Lifshitz and optical-material forward models, then build nuisance tangent vectors and experiment schedules around those predictions.
@@ -31,6 +50,4 @@ Claims in this directory are staging artifacts. Canonical claim state remains in
 
 ## Integration branch
 
-This experiment is prepared on branch `chat-2026-09-09-identifiability`. It is intentionally not merged into `main` without review and native-build integration. The branch is based on main commit `e036a72b87b9915847cde2ed1908f319cc67eeca`; later main changes must be reconciled before merge.
-
-The branch currently adds only an isolated prototype, tests, result metadata, and integration documentation. It does not modify existing physics crates or canonical registry state.
+The experiment first landed from branch `chat-2026-09-09-identifiability`, based on main commit `e036a72b87b9915847cde2ed1908f319cc67eeca`. That branch added an isolated prototype, tests, result metadata and integration documentation, and changed no existing physics crate or canonical registry state.
