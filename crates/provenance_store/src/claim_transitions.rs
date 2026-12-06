@@ -1078,7 +1078,10 @@ fn validate_existing_successor_specs(
     let mut claim_ids = BTreeSet::new();
     for successor in existing {
         validate_nonempty_ascii("existing_successor.claim_id", &successor.claim_id)?;
-        validate_claim_status(&successor.expected_status, "existing_successor.expected_status")?;
+        validate_claim_status(
+            &successor.expected_status,
+            "existing_successor.expected_status",
+        )?;
         if !CLAIM_RELATION_KINDS.contains(&successor.predecessor_relation_kind.as_str()) {
             bail!(
                 "invalid predecessor relation kind {}",
@@ -1365,11 +1368,15 @@ fn validate_successor_references_on_conn(
     validate_allocated_successor_ids(conn, &spec.transition.source_claim_id, allocated)?;
     validate_existing_successor_references(conn, spec)?;
     let mut related = allocated.to_vec();
-    related.extend(spec.existing_successors.iter().map(|successor| AllocatedSuccessor {
-        proposal_key: format!("existing:{}", successor.claim_id),
-        canonical_claim_id: successor.claim_id.clone(),
-        relation_kind: successor.predecessor_relation_kind.clone(),
-    }));
+    related.extend(
+        spec.existing_successors
+            .iter()
+            .map(|successor| AllocatedSuccessor {
+                proposal_key: format!("existing:{}", successor.claim_id),
+                canonical_claim_id: successor.claim_id.clone(),
+                relation_kind: successor.predecessor_relation_kind.clone(),
+            }),
+    );
     validate_relation_graph(conn, &spec.transition.source_claim_id, &related)?;
     Ok(())
 }
@@ -1842,14 +1849,18 @@ statement = "source statement""#;
         }
     }
 
-
     fn insert_existing_claim(store: &ProvenanceStore, id: &str, status: &str) -> Result<()> {
         store.conn.execute(
             "INSERT INTO claims (
                  id, statement, status, where_stated, last_verified,
                  formal_proof, status_note, compat_toml_text
              ) VALUES (?1, ?2, ?3, 'source', '2026-08-03', NULL, NULL, ?4)",
-            rusqlite::params![id, format!("{id} statement"), status, format!("id = \"{id}\"")],
+            rusqlite::params![
+                id,
+                format!("{id} statement"),
+                status,
+                format!("id = \"{id}\"")
+            ],
         )?;
         Ok(())
     }
@@ -1883,7 +1894,10 @@ statement = "source statement""#;
         assert_eq!(relations[0].predecessor_claim_id, "C-1");
         assert_eq!(relations[0].successor_claim_id, "C-5");
         assert_eq!(relations[0].relation_kind, "narrows");
-        assert_eq!(store.claim_by_id("C-1")?.expect("source").status, "Verified");
+        assert_eq!(
+            store.claim_by_id("C-1")?.expect("source").status,
+            "Verified"
+        );
         store.verify_claim_transition_invariants()?;
         let replay = store.apply_claim_transition(&spec, "link-existing-v1")?;
         assert!(replay.exact_replay);
@@ -1899,19 +1913,40 @@ statement = "source statement""#;
         let mut store = transition_test_store();
         insert_existing_claim(&store, "C-5", "Provisional")?;
         let missing = link_spec("link-missing", "C-9", "Provisional");
-        assert!(store.apply_claim_transition(&missing, "link-missing-v1").is_err());
+        assert!(
+            store
+                .apply_claim_transition(&missing, "link-missing-v1")
+                .is_err()
+        );
         let stale = link_spec("link-stale", "C-5", "Verified");
-        assert!(store.apply_claim_transition(&stale, "link-stale-v1").is_err());
+        assert!(
+            store
+                .apply_claim_transition(&stale, "link-stale-v1")
+                .is_err()
+        );
         let mut to_self = link_spec("link-self", "C-1", "Verified");
-        assert!(store.apply_claim_transition(&to_self, "link-self-v1").is_err());
-        to_self.existing_successors.push(to_self.existing_successors[0].clone());
+        assert!(
+            store
+                .apply_claim_transition(&to_self, "link-self-v1")
+                .is_err()
+        );
+        to_self
+            .existing_successors
+            .push(to_self.existing_successors[0].clone());
         assert!(validate_spec(&to_self).is_err());
         assert!(store.list_claim_transition_events()?.is_empty());
-        assert_eq!(store.claim_by_id("C-1")?.expect("source").status, "Verified");
+        assert_eq!(
+            store.claim_by_id("C-1")?.expect("source").status,
+            "Verified"
+        );
 
-        store.apply_claim_transition(&link_spec("link-first", "C-5", "Provisional"), "link-first-v1")?;
+        store.apply_claim_transition(
+            &link_spec("link-first", "C-5", "Provisional"),
+            "link-first-v1",
+        )?;
         let mut again = link_spec("link-again", "C-5", "Provisional");
-        again.transition.expected_source_state_sha256 = store.claim_transition_source_state_sha256("C-1")?;
+        again.transition.expected_source_state_sha256 =
+            store.claim_transition_source_state_sha256("C-1")?;
         let error = store
             .apply_claim_transition(&again, "link-again-v1")
             .expect_err("a recorded relation refuses");
@@ -1923,12 +1958,16 @@ statement = "source statement""#;
     fn existing_successor_cycle_is_rejected() -> Result<()> {
         let mut store = transition_test_store();
         insert_existing_claim(&store, "C-5", "Provisional")?;
-        store.apply_claim_transition(&link_spec("link-forward", "C-5", "Provisional"), "link-forward-v1")?;
+        store.apply_claim_transition(
+            &link_spec("link-forward", "C-5", "Provisional"),
+            "link-forward-v1",
+        )?;
         let mut back = link_spec("link-back", "C-1", "Verified");
         back.transition.source_claim_id = "C-5".to_string();
         back.transition.expected_prior_status = "Provisional".to_string();
         back.transition.proposed_claim_status = "Provisional".to_string();
-        back.transition.expected_source_state_sha256 = store.claim_transition_source_state_sha256("C-5")?;
+        back.transition.expected_source_state_sha256 =
+            store.claim_transition_source_state_sha256("C-5")?;
         let error = store
             .apply_claim_transition(&back, "link-back-v1")
             .expect_err("a cycle refuses");
