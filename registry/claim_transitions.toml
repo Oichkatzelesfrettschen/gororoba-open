@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 241
+event_count = 242
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5211,3 +5211,22 @@ relation_kind = "narrows"
 proposal_key = "zero-divisors-have-zero-coordinates-at-e0-and-e-half"
 canonical_claim_id = "C-1796"
 relation_kind = "narrows"
+
+[[transition]]
+event_id = 242
+transition_key = "c-1342-superseded-by-c-1715-relation"
+source_claim_id = "C-1342"
+expected_prior_status = "Superseded"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Read C-1715 and event c-1342-motif-component-count-range. The relation is refused if C-1715 is absent, holds a status other than Provisional, already carries a C-1342 supersedes row, or the row would close a cycle in the claim relation graph."
+rationale = "Event c-1342-motif-component-count-range marked C-1342 Superseded with the enumerated range 16D to 256D held by the existing claim C-1715, and recorded the missing relation row as an unresolved assumption because the transition tooling related a predecessor only to a claim it created. An existing_successor entry now names C-1715, checked for existence and status, and writes the C-1342 to C-1715 supersedes row without allocating a claim. The status of C-1342 is unchanged."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-C1342-C168-ZERO-DIVISOR-STATUS"]
+experiment_ids = []
+actor = "claude-code"
+reason = "Record the relation C-1342 supersedes-to C-1715 that event c-1342-motif-component-count-range could not write."
+transition_timestamp = "2026-12-06T05:05:00Z"
+transition_spec_sha256 = "1e8c76f71120854888b21ff02d5d6c96dd0fa006d1bc409763334513c2d1530c"
+successors = []
