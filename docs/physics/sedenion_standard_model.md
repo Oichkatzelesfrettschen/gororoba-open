@@ -2754,7 +2754,7 @@ claims we should trust and which search lanes are worth burning time on.
 - A lightweight catalog-tooling bench is worth maintaining locally for this
   kind of work. System packages like `yaz`, `calibre`, and `thorium-reader`
   handled the protocol and container edges, while a dedicated venv at
-  `/home/eirikr/.venvs/cd-archive-tools` with `pymarc` and
+  `~/.venvs/cd-archive-tools` with `pymarc` and
   `beautifulsoup4` made it easy to turn DNB SRU and local MARCXML exports into
   machine-readable summaries. That was immediately useful: it reconfirmed
   Jacobson volume 2 from DNB record `930503481` and the Freudenthal `44 S.`
