@@ -50,6 +50,4 @@ Claims in this directory are staging artifacts. Canonical claim state remains in
 
 ## Integration branch
 
-This experiment is prepared on branch `chat-2026-09-09-identifiability`. It is intentionally not merged into `main` without review and native-build integration. The branch is based on main commit `e036a72b87b9915847cde2ed1908f319cc67eeca`; later main changes must be reconciled before merge.
-
-The branch currently adds only an isolated prototype, tests, result metadata, and integration documentation. It does not modify existing physics crates or canonical registry state.
+The experiment first landed from branch `chat-2026-09-09-identifiability`, based on main commit `e036a72b87b9915847cde2ed1908f319cc67eeca`. That branch added an isolated prototype, tests, result metadata and integration documentation, and changed no existing physics crate or canonical registry state.
