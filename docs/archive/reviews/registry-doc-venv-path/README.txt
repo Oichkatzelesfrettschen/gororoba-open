@@ -49,3 +49,9 @@ Findings and resolution
    boundary and its reason: the audit artifact retains the digest of the
    command as executed, and proofs/theories no longer exists in this
    repository.
+
+Advisor verdicts
+
+The Advisor found no issue with claims 1 to 3. It accepted agy 4.1 and 4.2 as
+confirmed, with the dispositions above. E-288 stays out of scope, and the
+owner can direct a rewrite together with the audit record that pins it.
