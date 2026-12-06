@@ -28,3 +28,4 @@ during their review. Paths are repository-relative.
 - cd-kernel-common-corpus-reproduction/README.txt: Review record: cd_kernel: reproduce the common A_5 and A_6 corpus with exact integer arithmetic
 - casimir-bias-paired-subsampling/README.txt: Review record: casimir_core: pure-Rust paired-subsampling record of the plate bias constant
 - claim-transition-existing-successor/README.txt: Review record: provenance_store: relate a transition source to an existing successor claim
+- registry-doc-venv-path/README.txt: Review record: docs: name the archive-tools venv relative to the home directory
