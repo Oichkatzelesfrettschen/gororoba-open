@@ -151,14 +151,24 @@ mod tests {
                     (wave_action(&m) - 1.0).abs() < 1e-12 * (1.0 + closed),
                     "{ratio} {phi}"
                 );
-                let lower_left =
-                    Complex64::new(0.0, (2.0 * switch_squeeze(1.0, ratio)).sinh() * phi.sin());
+                // sinh(2r) = sinh(ln(Z2 / Z1)) = (ratio - 1 / ratio) / 2, independent of switch_squeeze.
+                let lower_left = Complex64::new(0.0, 0.5 * (ratio - 1.0 / ratio) * phi.sin());
                 assert!(
                     (m[1][0] - lower_left).norm() < 1e-12 * (1.0 + closed),
                     "{ratio} {phi}"
                 );
             }
         }
+    }
+
+    #[test]
+    fn squeeze_sign_and_bright_amplitude_at_impedance_ratio_two() {
+        assert!((switch_squeeze(1.0, 2.0) - std::f64::consts::LN_2 / 2.0).abs() < TOL);
+        let beta = double_switch(1.0, 2.0, FRAC_PI_2)[1][0];
+        assert!(
+            beta.re.abs() < TOL && (beta.im - 0.75).abs() < TOL,
+            "{beta}"
+        );
     }
 
     #[test]
