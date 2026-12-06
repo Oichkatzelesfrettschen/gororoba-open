@@ -1,0 +1,19 @@
+[transition]
+transition_timestamp = "2026-12-06T05:05:00Z"
+transition_key = "c-1342-superseded-by-c-1715-relation"
+source_claim_id = "C-1342"
+expected_prior_status = "Superseded"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-C1342-C168-ZERO-DIVISOR-STATUS"]
+exercised_falsifier = "Read C-1715 and event c-1342-motif-component-count-range. The relation is refused if C-1715 is absent, holds a status other than Provisional, already carries a C-1342 supersedes row, or the row would close a cycle in the claim relation graph."
+proposed_claim_status = "Superseded"
+rationale = "Event c-1342-motif-component-count-range marked C-1342 Superseded with the enumerated range 16D to 256D held by the existing claim C-1715, and recorded the missing relation row as an unresolved assumption because the transition tooling related a predecessor only to a claim it created. An existing_successor entry now names C-1715, checked for existence and status, and writes the C-1342 to C-1715 supersedes row without allocating a claim. The status of C-1342 is unchanged."
+actor = "claude-code"
+reason = "Record the relation C-1342 supersedes-to C-1715 that event c-1342-motif-component-count-range could not write."
+expected_source_state_sha256 = "46de7f29e2c53626750afb17405d16ea3a3cd981ae0868374abca24b704ff0ea"
+expected_claim_id_max = 1796
+
+[[existing_successor]]
+claim_id = "C-1715"
+expected_status = "Provisional"
+predecessor_relation_kind = "supersedes"
