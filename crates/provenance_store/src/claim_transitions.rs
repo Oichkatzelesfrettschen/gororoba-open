@@ -42,6 +42,9 @@ pub struct ClaimTransitionSpec {
     pub transition: ClaimTransitionRequest,
     #[serde(rename = "successor", default)]
     pub successors: Vec<SuccessorClaimSpec>,
+    /// Relations from the source claim to claims that already exist; the transition allocates no claim for them.
+    #[serde(rename = "existing_successor", default)]
+    pub existing_successors: Vec<ExistingSuccessorSpec>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -82,6 +85,21 @@ pub struct SuccessorClaimSpec {
     pub predecessor_relation_kind: String,
 }
 
+/// An existing claim the transition relates to its source. The claim must exist with expected_status when the
+/// transition applies, and the (source, claim, relation kind) row must be new.
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+pub struct ExistingSuccessorSpec {
+    pub claim_id: String,
+    pub expected_status: String,
+    pub predecessor_relation_kind: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct LinkedSuccessor {
+    pub claim_id: String,
+    pub relation_kind: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct AllocatedSuccessor {
     pub proposal_key: String,
@@ -101,6 +119,7 @@ pub struct ClaimTransitionPlan {
     pub evidence_artifact_ids: Vec<String>,
     pub experiment_ids: Vec<String>,
     pub allocated_successors: Vec<AllocatedSuccessor>,
+    pub linked_successors: Vec<LinkedSuccessor>,
     pub skipped_reserved_claim_ids: Vec<String>,
     pub status_count_delta: BTreeMap<String, i64>,
     pub exact_replay: bool,
@@ -113,6 +132,7 @@ pub struct ClaimTransitionApplyResult {
     pub transition_spec_sha256: String,
     pub event_id: Option<i64>,
     pub allocated_successors: Vec<AllocatedSuccessor>,
+    pub linked_successors: Vec<LinkedSuccessor>,
     pub skipped_reserved_claim_ids: Vec<String>,
     pub exact_replay: bool,
 }
@@ -413,6 +433,7 @@ impl ProvenanceStore {
             evidence_artifact_ids: spec.transition.evidence_artifact_ids.clone(),
             experiment_ids: spec.transition.experiment_ids.clone(),
             allocated_successors,
+            linked_successors: linked_successors_from_spec(spec),
             skipped_reserved_claim_ids,
             status_count_delta: status_count_delta_with_successors(
                 &spec.transition.expected_prior_status,
@@ -566,6 +587,7 @@ impl ProvenanceStore {
                 existing.event_id,
             )?,
             allocated_successors,
+            linked_successors: linked_successors_for_event(&self.conn, existing.event_id)?,
             skipped_reserved_claim_ids: Vec::new(),
             status_count_delta: status_count_delta_from_statuses(
                 &existing.expected_prior_status,
@@ -595,6 +617,7 @@ fn apply_transition_replay(
         transition_spec_sha256: existing.transition_spec_sha256,
         event_id: Some(existing.event_id),
         allocated_successors: successors_for_event(tx, existing.event_id)?,
+        linked_successors: linked_successors_for_event(tx, existing.event_id)?,
         skipped_reserved_claim_ids: Vec::new(),
         exact_replay: true,
     })
@@ -613,12 +636,14 @@ fn apply_new_transition(
     set_transition_write_context(tx, event_id, spec)?;
     insert_transition_metadata(tx, event_id, spec)?;
     insert_successor_claims(tx, event_id, spec, &allocated_successors)?;
+    insert_linked_successor_relations(tx, event_id, spec)?;
     update_source_claim_status(tx, spec, &current.status)?;
     Ok(ClaimTransitionApplyResult {
         transition_key: spec.transition.transition_key.clone(),
         transition_spec_sha256: spec_sha256.to_string(),
         event_id: Some(event_id),
         allocated_successors,
+        linked_successors: linked_successors_from_spec(spec),
         skipped_reserved_claim_ids,
         exact_replay: false,
     })
@@ -1042,6 +1067,34 @@ fn validate_spec(spec: &ClaimTransitionSpec) -> Result<()> {
     let request = &spec.transition;
     validate_transition_request(request)?;
     validate_successor_specs(&spec.successors)?;
+    validate_existing_successor_specs(&request.source_claim_id, &spec.existing_successors)?;
+    Ok(())
+}
+
+fn validate_existing_successor_specs(
+    source_claim_id: &str,
+    existing: &[ExistingSuccessorSpec],
+) -> Result<()> {
+    let mut claim_ids = BTreeSet::new();
+    for successor in existing {
+        validate_nonempty_ascii("existing_successor.claim_id", &successor.claim_id)?;
+        validate_claim_status(
+            &successor.expected_status,
+            "existing_successor.expected_status",
+        )?;
+        if !CLAIM_RELATION_KINDS.contains(&successor.predecessor_relation_kind.as_str()) {
+            bail!(
+                "invalid predecessor relation kind {}",
+                successor.predecessor_relation_kind
+            );
+        }
+        if successor.claim_id == source_claim_id {
+            bail!("successor relation cannot point back to its source claim");
+        }
+        if !claim_ids.insert(&successor.claim_id) {
+            bail!("duplicate existing successor {}", successor.claim_id);
+        }
+    }
     Ok(())
 }
 
@@ -1313,8 +1366,121 @@ fn validate_successor_references_on_conn(
         )?;
     }
     validate_allocated_successor_ids(conn, &spec.transition.source_claim_id, allocated)?;
-    validate_relation_graph(conn, &spec.transition.source_claim_id, allocated)?;
+    validate_existing_successor_references(conn, spec)?;
+    let mut related = allocated.to_vec();
+    related.extend(
+        spec.existing_successors
+            .iter()
+            .map(|successor| AllocatedSuccessor {
+                proposal_key: format!("existing:{}", successor.claim_id),
+                canonical_claim_id: successor.claim_id.clone(),
+                relation_kind: successor.predecessor_relation_kind.clone(),
+            }),
+    );
+    validate_relation_graph(conn, &spec.transition.source_claim_id, &related)?;
     Ok(())
+}
+
+fn validate_existing_successor_references(
+    conn: &rusqlite::Connection,
+    spec: &ClaimTransitionSpec,
+) -> Result<()> {
+    for successor in &spec.existing_successors {
+        let status = conn
+            .query_row(
+                "SELECT status FROM claims WHERE id = ?1",
+                params![successor.claim_id],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()?
+            .with_context(|| format!("existing successor {} is not a claim", successor.claim_id))?;
+        if status != successor.expected_status {
+            bail!(
+                "existing successor {} has status {status}, expected {}",
+                successor.claim_id,
+                successor.expected_status
+            );
+        }
+        let recorded = conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM claim_relations
+             WHERE predecessor_claim_id = ?1 AND successor_claim_id = ?2 AND relation_kind = ?3)",
+            params![
+                spec.transition.source_claim_id,
+                successor.claim_id,
+                successor.predecessor_relation_kind
+            ],
+            |row| row.get::<_, i64>(0),
+        )?;
+        if recorded != 0 {
+            bail!(
+                "relation {} {} {} is already recorded",
+                spec.transition.source_claim_id,
+                successor.predecessor_relation_kind,
+                successor.claim_id
+            );
+        }
+    }
+    Ok(())
+}
+
+fn insert_linked_successor_relations(
+    tx: &rusqlite::Transaction<'_>,
+    event_id: i64,
+    spec: &ClaimTransitionSpec,
+) -> Result<()> {
+    for successor in &spec.existing_successors {
+        tx.execute(
+            "INSERT INTO claim_relations (
+                predecessor_claim_id, successor_claim_id, relation_kind,
+                transition_event_id
+             ) VALUES (?1, ?2, ?3, ?4)",
+            params![
+                spec.transition.source_claim_id,
+                successor.claim_id,
+                successor.predecessor_relation_kind,
+                event_id,
+            ],
+        )?;
+    }
+    Ok(())
+}
+
+fn linked_successors_from_spec(spec: &ClaimTransitionSpec) -> Vec<LinkedSuccessor> {
+    let mut linked = spec
+        .existing_successors
+        .iter()
+        .map(|successor| LinkedSuccessor {
+            claim_id: successor.claim_id.clone(),
+            relation_kind: successor.predecessor_relation_kind.clone(),
+        })
+        .collect::<Vec<_>>();
+    linked.sort_by(|left, right| left.claim_id.cmp(&right.claim_id));
+    linked
+}
+
+/// Relations an event wrote to claims it did not allocate: its relation rows without a successor row.
+fn linked_successors_for_event(
+    conn: &rusqlite::Connection,
+    event_id: i64,
+) -> Result<Vec<LinkedSuccessor>> {
+    let mut stmt = conn.prepare(
+        "SELECT relation.successor_claim_id, relation.relation_kind
+         FROM claim_relations AS relation
+         WHERE relation.transition_event_id = ?1
+           AND NOT EXISTS (
+               SELECT 1 FROM claim_transition_successors AS successor
+               WHERE successor.transition_event_id = relation.transition_event_id
+                 AND successor.successor_claim_id = relation.successor_claim_id
+           )
+         ORDER BY relation.successor_claim_id",
+    )?;
+    let rows = stmt.query_map(params![event_id], |row| {
+        Ok(LinkedSuccessor {
+            claim_id: row.get(0)?,
+            relation_kind: row.get(1)?,
+        })
+    })?;
+    Ok(rows.collect::<std::result::Result<Vec<_>, _>>()?)
 }
 
 fn validate_existing_artifact_ids(
@@ -1679,7 +1845,139 @@ statement = "source statement""#;
                 evidence_artifact_ids: vec!["A-1".to_string()],
                 predecessor_relation_kind: "narrows".to_string(),
             }],
+            existing_successors: Vec::new(),
         }
+    }
+
+    fn insert_existing_claim(store: &ProvenanceStore, id: &str, status: &str) -> Result<()> {
+        store.conn.execute(
+            "INSERT INTO claims (
+                 id, statement, status, where_stated, last_verified,
+                 formal_proof, status_note, compat_toml_text
+             ) VALUES (?1, ?2, ?3, 'source', '2026-08-03', NULL, NULL, ?4)",
+            rusqlite::params![
+                id,
+                format!("{id} statement"),
+                status,
+                format!("id = \"{id}\"")
+            ],
+        )?;
+        Ok(())
+    }
+
+    fn link_spec(key: &str, claim_id: &str, expected_status: &str) -> ClaimTransitionSpec {
+        let mut spec = transition_spec(key);
+        spec.transition.proposed_claim_status = "Verified".to_string();
+        spec.transition.expected_claim_id_max = 5;
+        spec.successors.clear();
+        spec.existing_successors = vec![ExistingSuccessorSpec {
+            claim_id: claim_id.to_string(),
+            expected_status: expected_status.to_string(),
+            predecessor_relation_kind: "narrows".to_string(),
+        }];
+        spec
+    }
+
+    #[test]
+    fn existing_successor_links_without_allocating_and_replays() -> Result<()> {
+        let mut store = transition_test_store();
+        insert_existing_claim(&store, "C-5", "Provisional")?;
+        let spec = link_spec("link-existing", "C-5", "Provisional");
+        let plan = store.plan_claim_transition(&spec, "link-existing-v1")?;
+        assert!(plan.allocated_successors.is_empty());
+        assert_eq!(plan.linked_successors[0].claim_id, "C-5");
+        let first = store.apply_claim_transition(&spec, "link-existing-v1")?;
+        assert!(first.allocated_successors.is_empty());
+        assert_eq!(store.max_numeric_claim_id()?, 5, "no claim is allocated");
+        let relations = store.list_claim_relations()?;
+        assert_eq!(relations.len(), 1);
+        assert_eq!(relations[0].predecessor_claim_id, "C-1");
+        assert_eq!(relations[0].successor_claim_id, "C-5");
+        assert_eq!(relations[0].relation_kind, "narrows");
+        assert_eq!(
+            store.claim_by_id("C-1")?.expect("source").status,
+            "Verified"
+        );
+        store.verify_claim_transition_invariants()?;
+        let replay = store.apply_claim_transition(&spec, "link-existing-v1")?;
+        assert!(replay.exact_replay);
+        assert_eq!(replay.linked_successors, first.linked_successors);
+        let replay_plan = store.plan_claim_transition(&spec, "link-existing-v1")?;
+        assert_eq!(replay_plan.linked_successors, first.linked_successors);
+        assert_eq!(store.list_claim_relations()?.len(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn existing_successor_must_exist_hold_its_status_and_be_new() -> Result<()> {
+        let mut store = transition_test_store();
+        insert_existing_claim(&store, "C-5", "Provisional")?;
+        let refusal = |store: &mut ProvenanceStore, spec: &ClaimTransitionSpec, needle: &str| {
+            let raw = format!("{}-v1", spec.transition.transition_key);
+            let error = store
+                .apply_claim_transition(spec, &raw)
+                .expect_err("the link refuses");
+            assert!(error.to_string().contains(needle), "{needle}: {error}");
+        };
+        refusal(
+            &mut store,
+            &link_spec("link-missing", "C-9", "Provisional"),
+            "is not a claim",
+        );
+        refusal(
+            &mut store,
+            &link_spec("link-stale", "C-5", "Verified"),
+            "has status Provisional, expected Verified",
+        );
+        refusal(
+            &mut store,
+            &link_spec("link-self", "C-1", "Verified"),
+            "cannot point back to its source claim",
+        );
+        let mut twice = link_spec("link-twice", "C-5", "Provisional");
+        twice
+            .existing_successors
+            .push(twice.existing_successors[0].clone());
+        refusal(&mut store, &twice, "duplicate existing successor C-5");
+        assert!(store.list_claim_transition_events()?.is_empty());
+        assert_eq!(
+            store.claim_by_id("C-1")?.expect("source").status,
+            "Verified"
+        );
+
+        store.apply_claim_transition(
+            &link_spec("link-first", "C-5", "Provisional"),
+            "link-first-v1",
+        )?;
+        let mut again = link_spec("link-again", "C-5", "Provisional");
+        again.transition.expected_source_state_sha256 =
+            store.claim_transition_source_state_sha256("C-1")?;
+        let error = store
+            .apply_claim_transition(&again, "link-again-v1")
+            .expect_err("a recorded relation refuses");
+        assert!(error.to_string().contains("already recorded"), "{error}");
+        Ok(())
+    }
+
+    #[test]
+    fn existing_successor_cycle_is_rejected() -> Result<()> {
+        let mut store = transition_test_store();
+        insert_existing_claim(&store, "C-5", "Provisional")?;
+        store.apply_claim_transition(
+            &link_spec("link-forward", "C-5", "Provisional"),
+            "link-forward-v1",
+        )?;
+        let mut back = link_spec("link-back", "C-1", "Verified");
+        back.transition.source_claim_id = "C-5".to_string();
+        back.transition.expected_prior_status = "Provisional".to_string();
+        back.transition.proposed_claim_status = "Provisional".to_string();
+        back.transition.expected_source_state_sha256 =
+            store.claim_transition_source_state_sha256("C-5")?;
+        let error = store
+            .apply_claim_transition(&back, "link-back-v1")
+            .expect_err("a cycle refuses");
+        assert!(error.to_string().contains("cycle"), "{error}");
+        Ok(())
     }
 
     #[test]
