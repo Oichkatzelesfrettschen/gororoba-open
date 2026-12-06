@@ -776,7 +776,7 @@ mod tests {
             BackendKind::DoubleDouble,
             "jacobi-backend-sweep",
             "algebra_analysis::dd_jacobi::dd_apply_plane_rotation",
-            "/home/eirikr/.rustup/toolchains/nightly/lib/rustlib/src/rust/library/core/src/iter/range.rs",
+            "/opt/rustup/toolchains/nightly/lib/rustlib/src/rust/library/core/src/iter/range.rs",
         );
         assert_eq!(category, HotspotCategory::BackendCore);
     }
