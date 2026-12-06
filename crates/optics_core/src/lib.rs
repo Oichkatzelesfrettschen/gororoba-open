@@ -8,6 +8,7 @@
 //! - Kerr nonlinear response with optical bistability analysis
 //! - Weighted Gerchberg-Saxton (WGS) phase retrieval for holographic beam shaping
 //! - Zernike polynomial aberration correction
+//! - Ideal temporal double switch (wave-action transfer map) as a calibration control
 //!
 //! # Literature
 //! - CSC KTH (2011): "Ray Tracing in Gradient-Index Media"
@@ -35,6 +36,7 @@ pub mod phase_retrieval;
 pub mod sfwm;
 pub mod sfwm_source;
 pub mod tcmt;
+pub mod temporal_switch;
 
 pub use grin::{
     AbsorbingGrinMedium, GrinFiber, GrinMedium, HomogeneousMedium, Ray, RayState, RayTraceResult,
