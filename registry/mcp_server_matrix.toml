@@ -4,12 +4,12 @@ repo = "gororoba-open"
 purpose = "cross-LLM MCP inventory, parity, and repo-fit audit"
 
 [client_config_paths]
-codex_primary = "/home/worker/.codex/config.toml"
-codex_secondary = "/home/worker/.codex/mcp-config.json"
-claude = "/home/worker/.claude/.mcp.json"
-gemini = "/home/worker/.gemini/settings.json"
-copilot_primary = "/home/worker/.copilot/mcp-config.json"
-copilot_secondary = "/home/worker/.copilot/config/settings.json"
+codex_primary = "~/.codex/config.toml"
+codex_secondary = "~/.codex/mcp-config.json"
+claude = "~/.claude/.mcp.json"
+gemini = "~/.gemini/settings.json"
+copilot_primary = "~/.copilot/mcp-config.json"
+copilot_secondary = "~/.copilot/config/settings.json"
 
 [policy]
 critical_servers = ["filesystem", "git", "ripgrep", "rust", "rust-docs", "github", "time"]
@@ -359,12 +359,12 @@ notes = [
 
 [mcp_expansion_targets]
 new_server_docs = [
-    "/home/worker/.codex/config.toml",
-    "/home/worker/.codex/mcp-config.json",
-    "/home/worker/.claude/.mcp.json",
-    "/home/worker/.gemini/settings.json",
-    "/home/worker/.copilot/mcp-config.json",
-    "/home/worker/.copilot/config/settings.json",
+    "~/.codex/config.toml",
+    "~/.codex/mcp-config.json",
+    "~/.claude/.mcp.json",
+    "~/.gemini/settings.json",
+    "~/.copilot/mcp-config.json",
+    "~/.copilot/config/settings.json",
 ]
 install_rule = "add servers to all four clients when repo-fit is critical and runtime is available"
 
