@@ -530,11 +530,9 @@ data/output/heliosphere/algebra_decomposition.toml
 data/output/staples_incremental_information.json
 data/output/static_analysis/machete_2026_04_30.txt
 docs/engineering/quantum_associator_evidence_reconciliation.txt
-docs/physics/sedenion_standard_model.md
 plans/external-execution-targets.toml
 registry/experiment_lineage.toml
 registry/experiments.toml
-registry/knowledge_sources.toml
 reports/benchmarks/jacobi_backend_samply_quantized_shell_72_dd_dev.json.syms.json
 reports/benchmarks/jacobi_backend_samply_quantized_shell_72_dd_noinline_dev.json.syms.json
 reports/benchmarks/jacobi_backend_samply_quantized_shell_72_dd_noinline_fused_opt_dev.json.syms.json
