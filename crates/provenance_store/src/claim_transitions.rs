@@ -1912,28 +1912,33 @@ statement = "source statement""#;
     fn existing_successor_must_exist_hold_its_status_and_be_new() -> Result<()> {
         let mut store = transition_test_store();
         insert_existing_claim(&store, "C-5", "Provisional")?;
-        let missing = link_spec("link-missing", "C-9", "Provisional");
-        assert!(
-            store
-                .apply_claim_transition(&missing, "link-missing-v1")
-                .is_err()
+        let refusal = |store: &mut ProvenanceStore, spec: &ClaimTransitionSpec, needle: &str| {
+            let raw = format!("{}-v1", spec.transition.transition_key);
+            let error = store
+                .apply_claim_transition(spec, &raw)
+                .expect_err("the link refuses");
+            assert!(error.to_string().contains(needle), "{needle}: {error}");
+        };
+        refusal(
+            &mut store,
+            &link_spec("link-missing", "C-9", "Provisional"),
+            "is not a claim",
         );
-        let stale = link_spec("link-stale", "C-5", "Verified");
-        assert!(
-            store
-                .apply_claim_transition(&stale, "link-stale-v1")
-                .is_err()
+        refusal(
+            &mut store,
+            &link_spec("link-stale", "C-5", "Verified"),
+            "has status Provisional, expected Verified",
         );
-        let mut to_self = link_spec("link-self", "C-1", "Verified");
-        assert!(
-            store
-                .apply_claim_transition(&to_self, "link-self-v1")
-                .is_err()
+        refusal(
+            &mut store,
+            &link_spec("link-self", "C-1", "Verified"),
+            "cannot point back to its source claim",
         );
-        to_self
+        let mut twice = link_spec("link-twice", "C-5", "Provisional");
+        twice
             .existing_successors
-            .push(to_self.existing_successors[0].clone());
-        assert!(validate_spec(&to_self).is_err());
+            .push(twice.existing_successors[0].clone());
+        refusal(&mut store, &twice, "duplicate existing successor C-5");
         assert!(store.list_claim_transition_events()?.is_empty());
         assert_eq!(
             store.claim_by_id("C-1")?.expect("source").status,
