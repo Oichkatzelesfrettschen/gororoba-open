@@ -29,3 +29,4 @@ during their review. Paths are repository-relative.
 - casimir-bias-paired-subsampling/README.txt: Review record: casimir_core: pure-Rust paired-subsampling record of the plate bias constant
 - claim-transition-existing-successor/README.txt: Review record: provenance_store: relate a transition source to an existing successor claim
 - registry-doc-venv-path/README.txt: Review record: docs: name the archive-tools venv relative to the home directory
+- temporal-switch-ambiguity-pair/README.txt: Review record: controls: temporal double switch and inverse-problem ambiguity pair
