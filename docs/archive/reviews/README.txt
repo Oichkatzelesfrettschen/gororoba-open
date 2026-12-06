@@ -27,3 +27,4 @@ during their review. Paths are repository-relative.
 - leech-pathion-coordinate-block-counts/README.txt: Review record: algebra_experimental: count leech_pathion complement pairs by stated domain
 - cd-kernel-common-corpus-reproduction/README.txt: Review record: cd_kernel: reproduce the common A_5 and A_6 corpus with exact integer arithmetic
 - casimir-bias-paired-subsampling/README.txt: Review record: casimir_core: pure-Rust paired-subsampling record of the plate bias constant
+- claim-transition-existing-successor/README.txt: Review record: provenance_store: relate a transition source to an existing successor claim
