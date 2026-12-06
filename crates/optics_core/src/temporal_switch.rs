@@ -5,7 +5,7 @@
 //! instantaneous and source-free, so the wavenumber k is conserved and D and B are
 //! continuous across a switch. In wave-action coordinates (forward and backward
 //! amplitudes normalized so that |a+|^2 - |a-|^2 is conserved) one switch from Z1 to
-//! Z2 is the hyperbolic rotation S(r) = [[cosh r, sinh r], [sinh r, cosh r]] with
+//! Z2 is the hyperbolic rotation `S(r) = [[cosh r, sinh r], [sinh r, cosh r]]` with
 //! r = ln(Z2 / Z1) / 2. The interval between the switches advances the forward and
 //! backward waves by e^(-i phi) and e^(+i phi), phi = omega_2 T. The double switch is
 //!
@@ -20,9 +20,9 @@
 //! Scope. The map is the established ideal temporal slab, used here as a calibration
 //! control: the dark and bright values are the paired fixtures against which a model
 //! with finite switching time, dispersion or loss is compared. The microwave
-//! temporal-slab data of Moussa et al., Nature Physics 19, 863 (2023), Fig. 8, are
-//! the external comparison and stay untested here, since that comparison needs the
-//! measured complex phase or a sweep of the slab duration.
+//! time-interface measurements of Moussa et al., Nature Physics 19(6) (2023),
+//! doi:10.1038/s41567-023-01975-y, are the external comparison and stay untested here,
+//! since that comparison needs the measured complex phase or a sweep of the slab duration.
 //! The observable is the phase-sensitive backward amplitude; the sum of the two
 //! single-switch reflected intensities is phase-blind and cannot produce the dark point.
 
@@ -45,7 +45,7 @@ pub fn switch_squeeze(z1: f64, z2: f64) -> f64 {
     (z2 / z1).ln() / 2.0
 }
 
-/// One instantaneous switch, S(r) = [[cosh r, sinh r], [sinh r, cosh r]].
+/// One instantaneous switch, `S(r) = [[cosh r, sinh r], [sinh r, cosh r]]`.
 #[must_use]
 pub fn switch(r: f64) -> Transfer {
     let c = Complex64::new(r.cosh(), 0.0);

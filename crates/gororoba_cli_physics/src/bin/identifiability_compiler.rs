@@ -597,9 +597,10 @@ fn positron_scan() {
 /// The kernel is numerical: the SVD of the response, padded with zero rows when it has
 /// fewer rows than columns so that `v_t` spans every input direction, is read with the
 /// machine cutoff of `orth_residual`. A response whose smallest singular value falls
-/// at or below the cutoff counts as rank-deficient, and the readings of its pair agree
-/// to within that singular value; an ill-conditioned full-rank response can therefore
-/// return a pair. Returns `None` when every singular value exceeds the cutoff, where the
+/// at or below the cutoff counts as rank-deficient. The pair is the unit null vector
+/// divided by its largest entry, which is at least 1 / sqrt(cols), so its readings agree
+/// to within sqrt(cols) times that singular value; an ill-conditioned full-rank response
+/// can therefore return a pair. Returns `None` when every singular value exceeds the cutoff, where the
 /// readings determine the input, and for a response with no columns.
 pub fn ambiguity_pair(response: &DMatrix<f64>) -> Option<(DVector<f64>, DVector<f64>)> {
     let (rows, cols) = response.shape();
