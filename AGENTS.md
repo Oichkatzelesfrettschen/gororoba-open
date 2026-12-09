@@ -161,8 +161,8 @@ Full rules: `docs/engineering/research_epistemics.md` and
 - Each session edits in its own worktree under
   `~/worktrees/gororoba-open/<branch>`; the primary checkout stays on `main`.
 - `main` changes through a pull request whose GitHub Actions validation is
-  green, after the workspace guide's review order: the owner's choice of
-  local reviewers, the Advisor last, then the hosted Codex review. No
+  green, after the workspace guide's review order: the standing local
+  reviewer pair, the Advisor last, then the hosted Codex review. No
   Copilot review is requested on any pull request (owner, 2026-11-17).
 - A pull request merges by squash, the method of #261, #263 and #265; a merge
   commit is the exception the owner names. GitHub allows all three merge
