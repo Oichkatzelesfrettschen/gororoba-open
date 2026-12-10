@@ -42,6 +42,10 @@ pub mod physics;
 #[cfg(feature = "physics")]
 pub use physics::clifford::{kron, kron2, pauli_matrices};
 
+#[cfg(feature = "core")]
+#[path = "lie/e8/magic_square.rs"]
+pub mod magic_square;
+
 // -- lie -----------------------------------------------------------------
 #[cfg(feature = "lie")]
 pub mod lie;
