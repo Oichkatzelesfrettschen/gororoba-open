@@ -1,7 +1,7 @@
 //! Freudenthal-Tits magic square.
 //!
 //! A 4x4 matrix indexed by pairs of normed division algebras `(R, C, H, O)`
-//! whose entries are simple Lie algebras:
+//! whose entries are semisimple Lie algebras:
 //!
 //! ```text
 //!         R      C      H      O
@@ -11,8 +11,8 @@
 //!    O    F4     E6     E7     E8
 //! ```
 //!
-//! The construction (Tits, 1966) is `L(A, B) = Der(A) + (A_0 x B_0) + Der(B)`,
-//! where `A_0` denotes traceless elements. Properties:
+//! Tits uses derivations of A and the Hermitian Jordan algebra H3(B),
+//! together with the tensor product of their traceless subspaces.
 //!
 //! - **Symmetric**: `L(A, B) = L(B, A)`.
 //! - **Octonionic row** produces every exceptional Lie algebra except `G_2`.
@@ -65,10 +65,10 @@ impl DivisionAlgebra {
 // Magic square Lie algebras
 // ============================================================================
 
-/// Simple Lie algebras that appear in the Freudenthal-Tits magic square.
+/// Semisimple Lie algebras that appear in the Freudenthal-Tits magic square.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MagicSquareLieAlgebra {
-    /// `A_1 = sl(2) = so(3)`, rank 1, dim 3.
+    /// Type A1, with complex algebra sl(2,C) and compact form so(3).
     A1,
     /// `A_2 = sl(3)`, rank 2, dim 8.
     A2,
@@ -233,29 +233,58 @@ impl FreudenthalTitsMagicSquare {
         total
     }
 
-    /// Tits dimension formula: `dim L(A, B) = Der(A) + (dim A - 1)(dim B - 1) + Der(B)`.
-    ///
-    /// Derivations: `Der(R) = Der(C) = 0`, `Der(H) = so(3) = A_1` (dim 3),
-    /// `Der(O) = G_2` (dim 14).
-    ///
-    /// **Note:** this textbook formula reproduces the classical-row entries
-    /// (`R, C` rows) but undercounts the exceptional entries; the *exact*
-    /// Tits construction adds an `(A_0 x B_0)` summand that the simple
-    /// product `(dim A - 1)(dim B - 1)` only captures linearly.
+    /// Dimension of the three summands in the Tits construction.
     pub fn dimension_formula(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
-        let der_a = Self::derivation_dim(a);
-        let der_b = Self::derivation_dim(b);
-        let traceless_product = (a.dim() - 1) * (b.dim() - 1);
-        der_a + traceless_product + der_b
+        tits_dimension(a, b)
     }
+}
 
-    fn derivation_dim(d: DivisionAlgebra) -> usize {
-        match d {
-            DivisionAlgebra::R => 0,
-            DivisionAlgebra::C => 0,
-            DivisionAlgebra::H => 3,
-            DivisionAlgebra::O => 14,
-        }
+/// Dimension of the Hermitian Jordan algebra J3(A) for composition algebra A.
+///
+/// J3(A) = 3x3 Hermitian matrices over A.
+/// dim = 3 (diagonal reals) + 3 * dim(A) (off-diagonal elements).
+pub fn jordan_h3_dim(a: DivisionAlgebra) -> usize {
+    3 + 3 * a.dim()
+}
+
+/// Dimension of Der(J3(A)), the derivation algebra of the Hermitian Jordan algebra.
+///
+/// The compact algebras so(3), su(3), sp(3), and f4 have dimensions 3, 8, 21, and 52.
+pub fn jordan_h3_derivation_dim(b: DivisionAlgebra) -> usize {
+    match b {
+        DivisionAlgebra::R => 3,  // so(3) = A1
+        DivisionAlgebra::C => 8,  // su(3) = A2
+        DivisionAlgebra::H => 21, // sp(3) = C3
+        DivisionAlgebra::O => 52, // F4
+    }
+}
+
+/// Tits dimension formula for the Freudenthal-Tits magic square.
+///
+/// L(A,B) = Der(J3(B)) + Im(A) tensor J3(B)_0 + Der(A)
+///
+/// dim L(A,B) = Der(J3(B)) + (dim(A)-1)(dim(J3(B))-1) + Der(A)
+pub fn tits_dimension(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
+    let der_a = derivation_algebra_dim(a);
+    let der_j3b = jordan_h3_derivation_dim(b);
+    let traceless_a = a.dim() - 1; // Im(A)
+    let traceless_j3b = jordan_h3_dim(b) - 1; // J3(B)_0
+
+    der_j3b + traceless_a * traceless_j3b + der_a
+}
+
+/// Dimension of Der(A) for a composition algebra A.
+///
+/// - Der(R) = 0 (trivially commutative and associative)
+/// - Der(C) = 0 (commutative)
+/// - Der(H) = so(3) = 3 (quaternion automorphisms)
+/// - Der(O) = G2 = 14 (octonion automorphisms, verified computationally)
+pub fn derivation_algebra_dim(a: DivisionAlgebra) -> usize {
+    match a {
+        DivisionAlgebra::R => 0,
+        DivisionAlgebra::C => 0,
+        DivisionAlgebra::H => 3,
+        DivisionAlgebra::O => 14,
     }
 }
 
@@ -338,9 +367,17 @@ mod tests {
     }
 
     #[test]
-    fn dimension_formula_is_callable() {
-        let _ = FreudenthalTitsMagicSquare::dimension_formula(R, R);
-        let _ = FreudenthalTitsMagicSquare::dimension_formula(O, O);
+    fn dimension_formula_matches_every_classified_entry() {
+        let square = FreudenthalTitsMagicSquare::new();
+        for a in DivisionAlgebra::all() {
+            for b in DivisionAlgebra::all() {
+                assert_eq!(
+                    FreudenthalTitsMagicSquare::dimension_formula(a, b),
+                    square.get(a, b).dim(),
+                    "{a:?} x {b:?}"
+                );
+            }
+        }
     }
 
     #[test]

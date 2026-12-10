@@ -5,6 +5,8 @@
 //!
 use std::{fmt, sync::OnceLock};
 
+use crate::magic_square::{DivisionAlgebra, jordan_h3_dim, magic_square_entry};
+
 /// Trait for non-associative algebras in the construction-method hierarchy.
 ///
 /// Implementors satisfy:
@@ -163,23 +165,28 @@ impl FreudenthalTitsMagicSquare {
     }
 
     fn tits_construction(composition_dim: usize, jordan_dim: usize) -> (String, usize) {
-        let (name, dim) = match (composition_dim, jordan_dim) {
-            (1, 1) => ("A1", 3),
-            (1, 3) => ("A2", 8),
-            (1, 27) => ("E6", 78),
-            (2, 1) => ("A2", 8),
-            (2, 3) => ("A2", 8),
-            (2, 27) => ("E6", 78),
-            (4, 1) => ("C3", 21),
-            (4, 3) => ("A5", 35),
-            (4, 27) => ("E7", 133),
-            (8, 1) => ("F4", 52),
-            (8, 3) => ("E6", 78),
-            (8, 27) => ("E8", 248),
-            _ => ("Unknown", 0),
+        let Some(a) = DivisionAlgebra::all()
+            .into_iter()
+            .find(|a| a.dim() == composition_dim)
+        else {
+            return ("Unknown".into(), 0);
         };
-
-        (name.to_string(), dim)
+        let b = match jordan_dim {
+            // Legacy input 3 selects the real column in the complex row.
+            1 => Some(DivisionAlgebra::R),
+            3 if a == DivisionAlgebra::C => Some(DivisionAlgebra::R),
+            3 => Some(DivisionAlgebra::C),
+            _ => DivisionAlgebra::all()
+                .into_iter()
+                .find(|&b| jordan_h3_dim(b) == jordan_dim),
+        };
+        match b {
+            Some(b) => {
+                let algebra = magic_square_entry(a, b);
+                (format!("{algebra:?}"), algebra.dim())
+            }
+            None => ("Unknown".into(), 0),
+        }
     }
 
     /// Verify that another dimension pair resolves to the same table cell.
@@ -188,7 +195,7 @@ impl FreudenthalTitsMagicSquare {
             Self::tits_construction(self.composition_algebra_dim, self.jordan_algebra_dim);
         let (name_ba, dim_ba) = Self::tits_construction(comp_dim_other, jordan_dim_other);
 
-        name_ab == name_ba && dim_ab == dim_ba
+        dim_ab != 0 && name_ab == name_ba && dim_ab == dim_ba
     }
 
     /// Return true for the exceptional entries exposed by the compatibility table.
@@ -400,5 +407,27 @@ impl E8RootSystem {
 impl Default for E8RootSystem {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod magic_square_tests {
+    use super::*;
+
+    #[test]
+    fn compatibility_inputs_resolve_every_jordan_dimension() {
+        for a in DivisionAlgebra::all() {
+            for b in DivisionAlgebra::all() {
+                let cell = FreudenthalTitsMagicSquare::new("", a.dim(), "", jordan_h3_dim(b));
+                let expected = magic_square_entry(a, b);
+                assert_eq!(cell.exceptional_lie_algebra_dim, expected.dim());
+                assert_eq!(cell.exceptional_lie_algebra_name, format!("{expected:?}"));
+                assert!(cell.verify_symmetry(b.dim(), jordan_h3_dim(a)));
+            }
+        }
+        let legacy = FreudenthalTitsMagicSquare::new("", 2, "", 3);
+        assert_eq!(legacy.exceptional_lie_algebra_name, "A2");
+        let unknown = FreudenthalTitsMagicSquare::new("", 5, "", 27);
+        assert!(!unknown.verify_symmetry(5, 27));
     }
 }
