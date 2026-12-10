@@ -1,18 +1,11 @@
 //! Heterotic-string facade for the two anomaly-free 10D gauge choices.
 //!
-//! Heterotic string theories admit exactly two consistent gauge groups in 10D
-//! (Green-Schwarz anomaly cancellation):
-//! - `E_8 x E_8` (heterotic-E8), with `dim = 248 + 248 = 496`.
-//! - `Spin(32)/Z_2` (heterotic-O), with `dim = 32 * 31 / 2 = 496`.
+//! The two rank-16 even unimodular gauge lattices give E8 x E8 and
+//! Spin(32)/Z2. Each gauge algebra has dimension 496. Green-Schwarz
+//! cancellation also uses trace identities in the anomaly polynomial.
 //!
-//! Both groups have dimension 496 -- the unique anomaly-cancellation requirement.
-//!
-//! # Standard Model embedding
-//!
-//! The canonical chain `E_8 -> SU(3) x E_6` (one of the two `E_8` factors
-//! breaks to a visible-sector `E_6` GUT plus a colour group) is what makes
-//! heterotic strings a candidate Theory of Everything. The hidden `E_8` factor
-//! couples only gravitationally and is the natural home of dark-sector content.
+//! The standard embedding uses the SU(3) holonomy in one E8 factor.
+//! Its centralizer has Lie algebra e6.
 //!
 //! # Reference
 //! - Green, Schwarz, Witten, *Superstring Theory* vol. 2 (1987), Ch. 6.
@@ -61,15 +54,11 @@ impl E8SymmetryBreaking {
         }
     }
 
-    /// Isometry group of the projective plane `K P^2` for each division algebra.
-    ///
-    /// `OP^2` (octonionic projective plane) has isometry group `F_4`, but for
-    /// the *complexified* / supersymmetric version associated with `E_6` we
-    /// return `E_6` for octonions; the lower-dimensional planes are unrelated
-    /// to exceptional groups.
+    /// Exceptional isometry group of the real projective plane over the given algebra.
+    /// The octonionic plane is the compact symmetric space F4 / Spin(9).
     pub fn division_algebra_isometry(algebra: DivisionAlgebra) -> Option<&'static str> {
         match algebra {
-            DivisionAlgebra::O => Some("E6"),
+            DivisionAlgebra::O => Some("F4"),
             _ => None,
         }
     }
@@ -79,7 +68,7 @@ impl E8SymmetryBreaking {
 // Operations
 // ============================================================================
 
-/// Verify the Green-Schwarz anomaly-cancellation requirement: `dim(G) == 496`.
+/// Check the dimension condition in the Green-Schwarz anomaly polynomial: `dim(G) == 496`.
 pub fn verify_anomaly_cancellation(group: HeteroticGaugeGroup) -> bool {
     group.dim() == 496
 }
@@ -116,7 +105,7 @@ mod tests {
     fn only_octonions_yield_an_exceptional_isometry() {
         assert_eq!(
             E8SymmetryBreaking::division_algebra_isometry(DivisionAlgebra::O),
-            Some("E6")
+            Some("F4")
         );
         assert_eq!(
             E8SymmetryBreaking::division_algebra_isometry(DivisionAlgebra::H),
