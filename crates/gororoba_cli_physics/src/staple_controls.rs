@@ -449,6 +449,41 @@ impl SparseCubicTensor {
         Self { terms }
     }
 
+    /// Same support and |coefficient| = 2, signs redrawn from a seeded
+    /// ChaCha8 stream with the sign of (k, j, i) tied to minus the sign of
+    /// (i, j, k). The tie keeps the flexible law [x, y, x] = 0 of the
+    /// Cayley-Dickson associator, so the form vanishes on three equal
+    /// staples, as the associator does on a steady field; `sign_scrambled`
+    /// draws the two signs independently and responds to field direction
+    /// there.
+    pub fn sign_scrambled_flexible(&self, seed: u64) -> anyhow::Result<Self> {
+        let mut rng = ChaCha8Rng::seed_from_u64(seed);
+        let mut drawn = std::collections::HashMap::with_capacity(self.terms.len() / 2);
+        for &(i, j, k, _) in &self.terms {
+            anyhow::ensure!(i != k, "term ({i}, {j}, {i}) breaks the flexible law");
+            if i < k {
+                let sign: i8 = if rng.random_range(0..2) == 0 { 1 } else { -1 };
+                drawn.insert((i, j, k), sign);
+            }
+        }
+        let terms = self
+            .terms
+            .iter()
+            .map(|&(i, j, k, c)| {
+                let sign = if i < k {
+                    drawn.get(&(i, j, k)).copied()
+                } else {
+                    drawn.get(&(k, j, i)).map(|&partner| -partner)
+                };
+                let sign = sign.ok_or_else(|| {
+                    anyhow::anyhow!("term ({i}, {j}, {k}) has no outer-swap partner")
+                })?;
+                Ok((i, j, k, c.abs() * sign))
+            })
+            .collect::<anyhow::Result<Vec<_>>>()?;
+        Ok(Self { terms })
+    }
+
     /// Number of nonzero terms.
     pub fn term_count(&self) -> usize {
         self.terms.len()
@@ -676,6 +711,28 @@ mod tests {
         let again = random_unital_twist(&mut ChaCha8Rng::seed_from_u64(7));
         assert_eq!(twist_sha256(&again), twist_sha256(&sigma));
         assert_ne!(twist_sha256(&sigma), twist_sha256(&cd_twist(&table)));
+    }
+
+    #[test]
+    fn flexible_scramble_keeps_outer_antisymmetry_and_vanishes_on_equal_staples() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let flexible = canonical.sign_scrambled_flexible(1007).unwrap();
+        let free = canonical.sign_scrambled(1007);
+        assert_eq!(flexible.term_count(), canonical.term_count());
+        assert_ne!(flexible.terms(), canonical.terms());
+        for tensor in [&canonical, &flexible] {
+            let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
+                tensor.terms().iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
+            for (&(i, j, k), &c) in &coefficient {
+                assert_ne!(i, k);
+                assert_eq!(coefficient.get(&(k, j, i)), Some(&-c));
+            }
+        }
+        let v: [f64; STAPLE_DIM] = std::array::from_fn(|n| 0.3 + 0.1 * n as f64);
+        assert!(canonical.normalized_score(&v, &v, &v) < 1e-12);
+        assert!(flexible.normalized_score(&v, &v, &v) < 1e-12);
+        assert!(free.normalized_score(&v, &v, &v) > 1e-6);
     }
 
     #[test]

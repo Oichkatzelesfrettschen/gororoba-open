@@ -1,7 +1,8 @@
-# Predictions for MATH-349: the staple-associator increment against bispectrum and
-# random cubic baselines. Written and committed before the code and before any run
-# of the extension; this file is not edited after its commit. A failed prediction
-# is recorded as the result and explained in the result record.
+# Predictions: the staple-associator increment against bispectrum and random cubic
+# baselines. Written and committed before the code and before any run of the
+# extension (commit 5ca295df); a later commit removed one internal work-ledger
+# identifier from this header and changed nothing else. A failed prediction is
+# recorded as the result and explained in the result record.
 
 [scope]
 statement = "Conditional empirical comparison on the E-280/E-281 population (THEMIS-A, 813 daily files, warmup-filtered, labels at k+4 within two minutes of a catalogued crossing). A result bounds the associator increment of C-1741 and C-1754 once generic cubic competitors enter the baseline. It supports no physical interpretation of the Cayley-Dickson embedding."

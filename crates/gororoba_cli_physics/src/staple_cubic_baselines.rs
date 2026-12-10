@@ -66,7 +66,7 @@ fn signed_log(value: f64) -> f32 {
 
 /// Bispectrum features of one six-row window: per channel the numbers
 /// X0 |X1|^2, X0 |X2|^2, X1 X1 conj(X2) (Re, Im) and X1 X2 conj(X3) (Re, Im),
-/// each mapped by sign(v) ln(1 + |v|). X[f] is the six-point DFT of the channel.
+/// each mapped by sign(v) ln(1 + |v|). `X[f]` is the six-point DFT of the channel.
 pub fn bispectrum_window(window: &[[f64; 3]], table: &DftTable) -> [f32; BISPECTRUM_FEATURES] {
     debug_assert_eq!(window.len(), WINDOW);
     let mut out = [0.0_f32; BISPECTRUM_FEATURES];
@@ -105,6 +105,15 @@ pub fn random_cubic_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
     let table = CdMultTable::generate(STAPLE_DIM);
     let canonical = SparseCubicTensor::from_associator(&table);
     seeds.iter().map(|&seed| canonical.sign_scrambled(seed)).collect()
+}
+
+/// Sign scrambles of the canonical tensor that keep the flexible law: the
+/// sign of (k, j, i) is minus the sign of (i, j, k), so each form vanishes on
+/// a steady field as the associator does.
+pub fn flexible_cubic_tensors(seeds: &[u64]) -> Result<Vec<SparseCubicTensor>> {
+    let table = CdMultTable::generate(STAPLE_DIM);
+    let canonical = SparseCubicTensor::from_associator(&table);
+    seeds.iter().map(|&seed| canonical.sign_scrambled_flexible(seed)).collect()
 }
 
 fn timestamp(value: &str) -> Option<DateTime<Utc>> {

@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: MIT
-//! MATH-349: the staple-associator increment against bispectrum and random cubic baselines.
+//! The staple-associator increment against bispectrum and random cubic baselines.
 //!
 //! Runs the C-1741 fold-0 pipeline (file-grouped partition of seed 42, paired whole-file
 //! bootstrap on the stream ChaCha8(10000 + index), refits in every draw) with the baseline
 //! extended by bispectrum columns of the same six-row windows and by random cubic forms of
-//! the associator's degree and receptive field.
+//! the associator's degree and receptive field. `--control flexible` ties the sign of each
+//! (k, j, i) term to minus its (i, j, k) partner, so the control keeps the flexible law
+//! [x, y, x] = 0 that makes the associator vanish on a steady field.
 
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, ValueEnum};
 use gororoba_cli_physics::{
     staple_calibration::{PreparedDataset, prepare},
     staple_cubic_baselines::{
-        BISPECTRUM_FEATURES, extra_columns, random_cubic_tensors,
+        BISPECTRUM_FEATURES, extra_columns, flexible_cubic_tensors, random_cubic_tensors,
     },
     staple_logistic::{fit_irls, weighted_auc},
 };
@@ -42,6 +44,27 @@ const WARMUP: usize = 256;
 const ARMS: [&str; 3] = ["daily_file", "frozen_training", "prewindow_rolling"];
 const PARTITION_SEED: u64 = 42;
 const REPLICATES: usize = 100;
+/// Largest admitted reproduction difference against the retained E-281 AUCs.
+const REPRODUCTION_TOLERANCE: f64 = 1e-7;
+/// Bootstrap draws the reproduction check compares (the retained E-281 draws 0..3).
+const REPRODUCED_DRAWS: usize = 3;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+enum Control {
+    /// Every sign of the canonical support redrawn independently.
+    Free,
+    /// Signs of each outer-swap pair (i, j, k), (k, j, i) tied opposite.
+    Flexible,
+}
+
+impl Control {
+    fn label(self) -> &'static str {
+        match self {
+            Control::Free => "free",
+            Control::Flexible => "flexible",
+        }
+    }
+}
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
 enum Stage {
@@ -71,6 +94,9 @@ struct Args {
     /// Control seeds used (the first n of 1000..=1018).
     #[arg(long, default_value_t = 19)]
     controls: usize,
+    /// Sign rule of the random cubic control.
+    #[arg(long, value_enum, default_value_t = Control::Free)]
+    control: Control,
     /// First bootstrap draw index.
     #[arg(long, default_value_t = 0)]
     start: usize,
@@ -244,6 +270,7 @@ fn evaluate_arm(
     arm: &str,
     models: &[(String, Vec<usize>)],
     split: &Split<'_>,
+    identity: &RunIdentity,
 ) -> Result<Value> {
     let rms = training_rms(data, split.train_counts)?;
     set_calibration(wide, data, arm, rms)?;
@@ -295,7 +322,54 @@ fn evaluate_arm(
         auc.insert(name.clone(), json!(value));
         iterations.insert(name, json!(steps));
     }
-    Ok(json!({"arm":arm,"training_rms":rms,"auc":auc,"newton_iterations":iterations}))
+    Ok(json!({
+        "arm": arm,
+        "control_family": identity.control.label(),
+        "control_seeds": &CONTROL_SEEDS[..identity.controls],
+        "training_rms": rms,
+        "auc": auc,
+        "newton_iterations": iterations,
+    }))
+}
+
+/// Control family and seed count a record was computed under.
+struct RunIdentity {
+    control: Control,
+    controls: usize,
+}
+
+/// Control family of a record; a record without the field predates it and used the free rule.
+fn record_family(record: &Value) -> &str {
+    record["control_family"].as_str().unwrap_or("free")
+}
+
+/// Control seeds present in a record, read from its model names.
+fn record_seeds(record: &Value) -> Vec<u64> {
+    CONTROL_SEEDS
+        .iter()
+        .copied()
+        .filter(|seed| record["auc"].get(format!("B+R{seed}")).is_some())
+        .collect()
+}
+
+/// A resumed run skips an existing record only when it was computed under the same arm,
+/// control family and control seeds.
+fn check_existing(path: &Path, arm: &str, identity: &RunIdentity) -> Result<()> {
+    let record: Value = serde_json::from_slice(&fs::read(path)?)
+        .with_context(|| format!("parse {}", path.display()))?;
+    ensure!(record["arm"] == arm, "{} holds another arm", path.display());
+    ensure!(
+        record_family(&record) == identity.control.label(),
+        "{} was computed with the {} control",
+        path.display(),
+        record_family(&record)
+    );
+    ensure!(
+        record_seeds(&record) == CONTROL_SEEDS[..identity.controls],
+        "{} holds another control seed set",
+        path.display()
+    );
+    Ok(())
 }
 
 fn write_atomic(path: &Path, value: &Value) -> Result<()> {
@@ -320,25 +394,61 @@ fn arms_requested(args: &Args) -> Result<Vec<&'static str>> {
         .collect()
 }
 
-/// Linear-interpolated percentile of a sorted slice at fraction q.
-fn linear_percentile(sorted: &[f64], q: f64) -> f64 {
+/// Linear-interpolated percentile of a sorted, nonempty slice at fraction q.
+fn linear_percentile(sorted: &[f64], q: f64) -> Result<f64> {
+    ensure!(!sorted.is_empty(), "percentile of an empty sample");
     let position = q * (sorted.len() - 1) as f64;
     let (low, high) = (position.floor() as usize, position.ceil() as usize);
-    sorted[low] + (sorted[high] - sorted[low]) * (position - low as f64)
+    Ok(sorted[low] + (sorted[high] - sorted[low]) * (position - low as f64))
 }
 
-fn interval(mut values: Vec<f64>) -> Value {
+fn interval(mut values: Vec<f64>) -> Result<Value> {
+    ensure!(
+        !values.is_empty() && values.iter().all(|value| value.is_finite()),
+        "interval over an empty or nonfinite sample"
+    );
     values.sort_by(f64::total_cmp);
     let mean = values.iter().sum::<f64>() / values.len() as f64;
-    json!({
+    Ok(json!({
         "draws": values.len(),
         "mean": mean,
-        "median": linear_percentile(&values, 0.5),
-        "low_2p5": linear_percentile(&values, 0.025),
-        "high_97p5": linear_percentile(&values, 0.975),
+        "median": linear_percentile(&values, 0.5)?,
+        "low_2p5": linear_percentile(&values, 0.025)?,
+        "high_97p5": linear_percentile(&values, 0.975)?,
         "minimum": values[0],
         "maximum": values[values.len() - 1],
-    })
+    }))
+}
+
+fn field(statistics: &Value, name: &str) -> Result<f64> {
+    statistics[name].as_f64().with_context(|| format!("missing statistic {name}"))
+}
+
+/// Bootstrap records of one arm, draws 0..n with no gap and no read failure.
+fn bootstrap_records(out_dir: &Path, arm: &str) -> Result<Vec<Value>> {
+    let path = |index: usize| out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
+    let mut records = Vec::new();
+    loop {
+        let candidate = path(records.len());
+        match fs::read(&candidate) {
+            Ok(text) => records.push(
+                serde_json::from_slice(&text)
+                    .with_context(|| format!("parse {}", candidate.display()))?,
+            ),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => break,
+            Err(error) => {
+                return Err(error).with_context(|| format!("read {}", candidate.display()));
+            }
+        }
+    }
+    for later in records.len() + 1..REPLICATES {
+        ensure!(
+            !path(later).exists(),
+            "{arm} bootstrap records stop at draw {} but draw {later} exists",
+            records.len()
+        );
+    }
+    Ok(records)
 }
 
 fn auc_of(record: &Value, name: &str) -> Result<f64> {
@@ -384,19 +494,29 @@ fn statistics(record: &Value) -> Result<Value> {
 fn summarize(args: &Args) -> Result<()> {
     let arms = arms_requested(args)?;
     let mut summary = serde_json::Map::new();
+    summary.insert("control_family".to_owned(), json!(args.control.label()));
     let mut per_draw: Vec<(usize, Vec<Value>)> = Vec::new();
     for arm in &arms {
-        let mut draws = Vec::new();
-        let mut index = 0;
-        while let Ok(text) = fs::read(args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json"))) {
-            let record: Value = serde_json::from_slice(&text)?;
-            draws.push(statistics(&record)?);
-            index += 1;
+        let records = bootstrap_records(&args.out_dir, arm)?;
+        for record in &records {
+            ensure!(record["arm"] == *arm, "{arm} bootstrap record holds another arm");
+            ensure!(
+                record_family(record) == args.control.label(),
+                "{arm} bootstrap record has the {} control",
+                record_family(record)
+            );
         }
-        let key = |field: &str| draws.iter().map(|d| d[field].as_f64().unwrap()).collect::<Vec<_>>();
+        let draws = records.iter().map(statistics).collect::<Result<Vec<_>>>()?;
+        let key = |name: &str| -> Result<Vec<f64>> { draws.iter().map(|d| field(d, name)).collect() };
         let point_path = args.out_dir.join(format!("point-{arm}.json"));
         let point = if point_path.exists() {
-            statistics(&serde_json::from_slice(&fs::read(point_path)?)?)?
+            let record: Value = serde_json::from_slice(&fs::read(point_path)?)?;
+            ensure!(
+                record_family(&record) == args.control.label(),
+                "{arm} point record has the {} control",
+                record_family(&record)
+            );
+            statistics(&record)?
         } else {
             Value::Null
         };
@@ -408,12 +528,13 @@ fn summarize(args: &Args) -> Result<()> {
                 json!({
                     "point": point,
                     "bootstrap": {
-                        "d_a": interval(key("d_a")),
-                        "d_s": interval(key("d_s")),
-                        "d_sa": interval(key("d_sa")),
-                        "d_r": interval(key("d_r")),
-                        "d_primary": interval(key("d_primary")),
-                        "a_minus_r": interval(key("a_minus_r")),
+                        "controls": draws[0]["controls"],
+                        "d_a": interval(key("d_a")?)?,
+                        "d_s": interval(key("d_s")?)?,
+                        "d_sa": interval(key("d_sa")?)?,
+                        "d_r": interval(key("d_r")?)?,
+                        "d_primary": interval(key("d_primary")?)?,
+                        "a_minus_r": interval(key("a_minus_r")?)?,
                     }
                 })
             },
@@ -421,14 +542,19 @@ fn summarize(args: &Args) -> Result<()> {
         per_draw.push((draws.len(), draws));
     }
     let common = per_draw.iter().map(|(count, _)| *count).min().unwrap_or(0);
+    ensure!(
+        per_draw.iter().all(|(count, _)| *count == common),
+        "arms hold different bootstrap draw counts: {:?}",
+        per_draw.iter().map(|(count, _)| *count).collect::<Vec<_>>()
+    );
     if common > 0 {
-        let minimum = |field: &str| -> Vec<f64> {
+        let minimum = |name: &str| -> Result<Vec<f64>> {
             (0..common)
                 .map(|draw| {
                     per_draw
                         .iter()
-                        .map(|(_, draws)| draws[draw][field].as_f64().unwrap())
-                        .fold(f64::INFINITY, f64::min)
+                        .map(|(_, draws)| field(&draws[draw], name))
+                        .try_fold(f64::INFINITY, |low, value| Ok::<f64, anyhow::Error>(low.min(value?)))
                 })
                 .collect()
         };
@@ -437,9 +563,9 @@ fn summarize(args: &Args) -> Result<()> {
             json!({
                 "arms": arms,
                 "draws": common,
-                "d_a": interval(minimum("d_a")),
-                "d_primary": interval(minimum("d_primary")),
-                "d_r": interval(minimum("d_r")),
+                "d_a": interval(minimum("d_a")?)?,
+                "d_primary": interval(minimum("d_primary")?)?,
+                "d_r": interval(minimum("d_r")?)?,
             }),
         );
     }
@@ -449,43 +575,58 @@ fn summarize(args: &Args) -> Result<()> {
     write_atomic(&args.out_dir.join("summary.json"), &Value::Object(summary))
 }
 
-/// Largest absolute difference of the B and B+A ROC-AUC against the retained E-281 records.
+/// Absolute differences of the B and B+A ROC-AUC against the retained E-281 records: the
+/// point fold and bootstrap draws 0..3 of every requested arm, each present, each labeled
+/// with its arm, each within `REPRODUCTION_TOLERANCE`.
 fn reproduction(args: &Args, retained: &Path, arms: &[&str]) -> Result<Value> {
+    let read = |path: PathBuf| -> Result<Value> {
+        let text = fs::read(&path).with_context(|| format!("read {}", path.display()))?;
+        serde_json::from_slice(&text).with_context(|| format!("parse {}", path.display()))
+    };
+    let cv = read(retained.join("cv-seed-42.json"))?;
     let mut rows = Vec::new();
     let mut worst = 0.0_f64;
-    let arm_position = |name: &str| ARMS.iter().position(|arm| *arm == name).unwrap();
     for arm in arms {
-        let slot = arm_position(arm);
-        let point = args.out_dir.join(format!("point-{arm}.json"));
-        if point.exists() {
-            let ours: Value = serde_json::from_slice(&fs::read(point)?)?;
-            let cv: Value = serde_json::from_slice(&fs::read(retained.join("cv-seed-42.json"))
-                .context("retained cv-seed-42.json")?)?;
-            let fold = &cv["payload"]["arms"][slot]["folds"][0];
-            for (model, field) in [("B", "baseline"), ("B+A", "augmented")] {
-                let diff = (auc_of(&ours, model)? - fold[field]["roc_auc"].as_f64().unwrap()).abs();
-                worst = worst.max(diff);
-                rows.push(json!({"arm":arm,"stage":"point","model":model,"abs_difference":diff}));
-            }
+        let slot = ARMS
+            .iter()
+            .position(|name| name == arm)
+            .with_context(|| format!("unknown calibration arm {arm}"))?;
+        let mut pairs = vec![(
+            "point".to_owned(),
+            read(args.out_dir.join(format!("point-{arm}.json")))?,
+            cv["payload"]["arms"][slot]["folds"][0].clone(),
+        )];
+        for index in 0..REPRODUCED_DRAWS {
+            pairs.push((
+                format!("bootstrap-{index}"),
+                read(args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json")))?,
+                read(retained.join(format!("bootstrap-{index:03}.json")))?["payload"]["arms"][slot]
+                    .clone(),
+            ));
         }
-        for index in 0..3 {
-            let path = args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
-            if !path.exists() {
-                continue;
-            }
-            let ours: Value = serde_json::from_slice(&fs::read(path)?)?;
-            let theirs: Value = serde_json::from_slice(&fs::read(
-                retained.join(format!("bootstrap-{index:03}.json")),
-            )?)?;
-            let entry = &theirs["payload"]["arms"][slot];
+        for (stage, ours, theirs) in pairs {
+            ensure!(ours["arm"] == *arm, "{stage} record of {arm} holds another arm");
+            ensure!(theirs["arm"] == *arm, "retained {stage} entry {slot} is not arm {arm}");
             for (model, field) in [("B", "baseline"), ("B+A", "augmented")] {
-                let diff = (auc_of(&ours, model)? - entry[field]["roc_auc"].as_f64().unwrap()).abs();
-                worst = worst.max(diff);
-                rows.push(json!({"arm":arm,"stage":format!("bootstrap-{index}"),"model":model,"abs_difference":diff}));
+                let expected = theirs[field]["roc_auc"]
+                    .as_f64()
+                    .with_context(|| format!("retained {stage} {arm} {field} roc_auc"))?;
+                let difference = (auc_of(&ours, model)? - expected).abs();
+                worst = worst.max(difference);
+                rows.push(json!({"arm":arm,"stage":stage,"model":model,"abs_difference":difference}));
             }
         }
     }
-    Ok(json!({"maximum_abs_difference": worst, "comparisons": rows}))
+    ensure!(
+        rows.len() == arms.len() * (1 + REPRODUCED_DRAWS) * 2,
+        "reproduction compared {} cells",
+        rows.len()
+    );
+    ensure!(
+        worst <= REPRODUCTION_TOLERANCE,
+        "reproduction difference {worst} exceeds {REPRODUCTION_TOLERANCE}"
+    );
+    Ok(json!({"maximum_abs_difference": worst, "tolerance": REPRODUCTION_TOLERANCE, "comparisons": rows}))
 }
 
 fn main() -> Result<()> {
@@ -500,7 +641,11 @@ fn main() -> Result<()> {
     let data = prepare(&args.input_root, &args.scores, &args.file_map, &args.catalog, WARMUP)
         .context("prepare the admitted E-281 dataset")?;
     eprintln!("prepared {} rows, {} files", data.labels.len(), data.files.len());
-    let tensors = random_cubic_tensors(&CONTROL_SEEDS);
+    let tensors = match args.control {
+        Control::Free => random_cubic_tensors(&CONTROL_SEEDS),
+        Control::Flexible => flexible_cubic_tensors(&CONTROL_SEEDS)?,
+    };
+    let identity = RunIdentity { control: args.control, controls: args.controls };
     let extra = extra_columns(&args.input_root, &data, &tensors, WARMUP)?;
     eprintln!("extra columns built");
     let rows = data.labels.len();
@@ -531,6 +676,7 @@ fn main() -> Result<()> {
             for arm in arms {
                 let path = args.out_dir.join(format!("point-{arm}.json"));
                 if path.exists() {
+                    check_existing(&path, arm, &identity)?;
                     continue;
                 }
                 eprintln!("point arm {arm}: {} models", models.len());
@@ -540,17 +686,21 @@ fn main() -> Result<()> {
                     test_rows: &test_rows,
                     test_counts: &test_counts_fixed,
                 };
-                let record = evaluate_arm(&data, &mut wide, arm, &models, &split)?;
+                let record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
                 write_atomic(&path, &record)?;
             }
         }
         Stage::Bootstrap => {
             for index in args.start..args.end {
-                let pending: Vec<&str> = arms
-                    .iter()
-                    .copied()
-                    .filter(|arm| !args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json")).exists())
-                    .collect();
+                let mut pending: Vec<&str> = Vec::new();
+                for &arm in &arms {
+                    let path = args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
+                    if path.exists() {
+                        check_existing(&path, arm, &identity)?;
+                    } else {
+                        pending.push(arm);
+                    }
+                }
                 if pending.is_empty() {
                     continue;
                 }
@@ -566,7 +716,7 @@ fn main() -> Result<()> {
                         test_rows: &test_rows,
                         test_counts: &test_counts,
                     };
-                    let record = evaluate_arm(&data, &mut wide, arm, &models, &split)?;
+                    let record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
                     write_atomic(
                         &args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json")),
                         &record,
@@ -599,9 +749,33 @@ mod tests {
     #[test]
     fn percentile_interpolates_linearly() {
         let values = vec![0.0, 1.0, 2.0, 3.0, 4.0];
-        assert_eq!(linear_percentile(&values, 0.5), 2.0);
-        assert!((linear_percentile(&values, 0.125) - 0.5).abs() < 1e-12);
-        assert_eq!(linear_percentile(&values, 1.0), 4.0);
+        assert_eq!(linear_percentile(&values, 0.5).unwrap(), 2.0);
+        assert!((linear_percentile(&values, 0.125).unwrap() - 0.5).abs() < 1e-12);
+        assert_eq!(linear_percentile(&values, 1.0).unwrap(), 4.0);
+        assert!(linear_percentile(&[], 0.5).is_err());
+        assert!(interval(vec![1.0, f64::NAN]).is_err());
+    }
+
+    #[test]
+    fn bootstrap_records_reject_a_gap_and_resume_rejects_another_identity() {
+        let dir = std::env::temp_dir().join(format!("cubic-baselines-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let record = json!({"arm": "daily_file", "auc": {"B": 0.8, "B+R1000": 0.81}});
+        for index in [0, 2] {
+            write_atomic(&dir.join(format!("bootstrap-{index:03}-daily_file.json")), &record).unwrap();
+        }
+        assert!(bootstrap_records(&dir, "daily_file").is_err());
+        let path = dir.join("bootstrap-000-daily_file.json");
+        let free = RunIdentity { control: Control::Free, controls: 1 };
+        let flexible = RunIdentity { control: Control::Flexible, controls: 1 };
+        assert!(check_existing(&path, "daily_file", &free).is_ok());
+        assert!(check_existing(&path, "daily_file", &flexible).is_err());
+        assert!(check_existing(&path, "frozen_training", &free).is_err());
+        assert!(check_existing(&path, "daily_file", &RunIdentity { control: Control::Free, controls: 2 }).is_err());
+        for index in [0, 2] {
+            fs::remove_file(dir.join(format!("bootstrap-{index:03}-daily_file.json"))).unwrap();
+        }
+        fs::remove_dir(&dir).unwrap();
     }
 
     #[test]
