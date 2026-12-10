@@ -241,69 +241,7 @@ impl E8RootSystem {
 
     fn roots_static() -> &'static Vec<[f64; 8]> {
         static ROOTS: OnceLock<Vec<[f64; 8]>> = OnceLock::new();
-        ROOTS.get_or_init(Self::enumerate_roots)
-    }
-
-    fn simple_roots_static() -> &'static Vec<[f64; 8]> {
-        static SIMPLE_ROOTS: OnceLock<Vec<[f64; 8]>> = OnceLock::new();
-        SIMPLE_ROOTS.get_or_init(Self::enumerate_simple_roots)
-    }
-
-    fn enumerate_roots() -> Vec<[f64; 8]> {
-        let mut root_set = std::collections::HashSet::new();
-        let mut roots = Vec::new();
-
-        for first_index in 0..8 {
-            for second_index in (first_index + 1)..8 {
-                for first_sign in [-1.0, 1.0] {
-                    for second_sign in [-1.0, 1.0] {
-                        let mut root = [0.0; 8];
-                        root[first_index] = first_sign;
-                        root[second_index] = second_sign;
-                        if root_set.insert(Self::root_to_key(&root)) {
-                            roots.push(root);
-                        }
-                    }
-                }
-            }
-        }
-
-        for sign_bits in 0..256 {
-            let mut root = [0.5; 8];
-            let mut negative_count = 0;
-            for (coord_index, coord) in root.iter_mut().enumerate() {
-                if (sign_bits >> coord_index) & 1 == 1 {
-                    *coord = -0.5;
-                    negative_count += 1;
-                }
-            }
-            if negative_count % 2 == 0 && root_set.insert(Self::root_to_key(&root)) {
-                roots.push(root);
-            }
-        }
-
-        assert_eq!(roots.len(), 240);
-        roots
-    }
-
-    fn enumerate_simple_roots() -> Vec<[f64; 8]> {
-        vec![
-            [1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0],
-            [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5],
-        ]
-    }
-
-    fn root_to_key(root: &[f64; 8]) -> String {
-        root.iter()
-            .map(|coord| format!("{coord:.6}"))
-            .collect::<Vec<_>>()
-            .join(",")
+        ROOTS.get_or_init(crate::e8_basis::root_coordinates)
     }
 
     fn dot_product(a: &[f64; 8], b: &[f64; 8]) -> f64 {
@@ -320,13 +258,13 @@ impl E8RootSystem {
 
     /// Return the simple roots used by the compatibility API.
     pub fn simple_roots(&self) -> &[[f64; 8]] {
-        Self::simple_roots_static()
+        &crate::e8_basis::SIMPLE_ROOTS
     }
 
     /// Return the Cartan matrix derived from the simple roots.
     pub fn cartan_matrix(&self) -> [[i32; 8]; 8] {
         let mut matrix = [[0i32; 8]; 8];
-        let simple_roots = Self::simple_roots_static();
+        let simple_roots = &crate::e8_basis::SIMPLE_ROOTS;
 
         for (row_index, row) in matrix.iter_mut().enumerate() {
             let root_norm = Self::dot_product(&simple_roots[row_index], &simple_roots[row_index]);
@@ -347,25 +285,9 @@ impl E8RootSystem {
             .all(|root| (Self::dot_product(root, root) - 2.0).abs() <= tolerance)
     }
 
-    /// Verify the diagonal and off-diagonal bounds of the Cartan matrix.
+    /// Compare the coordinate Gram matrix with the labeled E8 diagram.
     pub fn verify_cartan_matrix(&self) -> bool {
-        let cartan = self.cartan_matrix();
-
-        for (row_index, row) in cartan.iter().enumerate() {
-            if row[row_index] != 2 {
-                return false;
-            }
-        }
-
-        for (row_index, row) in cartan.iter().enumerate() {
-            for (column_index, &entry) in row.iter().enumerate() {
-                if row_index != column_index && !(-3..=1).contains(&entry) {
-                    return false;
-                }
-            }
-        }
-
-        true
+        self.cartan_matrix() == crate::e8_basis::CARTAN
     }
 
     /// Dimension of E8.
@@ -400,7 +322,7 @@ impl E8RootSystem {
 
     /// Return the legacy diagram description.
     pub fn dynkin_diagram_description(&self) -> &str {
-        "E8 Dynkin diagram: linear A7 chain with branch at position 3"
+        "E8 Dynkin diagram: 0-1-2-3-4-5 with branch 4-6-7"
     }
 }
 

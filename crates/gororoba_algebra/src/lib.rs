@@ -8,6 +8,8 @@
 #[cfg(feature = "core")]
 pub mod construction;
 #[cfg(feature = "core")]
+mod e8_basis;
+#[cfg(feature = "core")]
 pub mod error;
 #[cfg(feature = "core")]
 pub mod traits;
