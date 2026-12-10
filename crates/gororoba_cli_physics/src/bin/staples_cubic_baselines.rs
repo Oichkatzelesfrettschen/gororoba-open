@@ -461,7 +461,7 @@ fn reproduction(args: &Args, retained: &Path, arms: &[&str]) -> Result<Value> {
             let ours: Value = serde_json::from_slice(&fs::read(point)?)?;
             let cv: Value = serde_json::from_slice(&fs::read(retained.join("cv-seed-42.json"))
                 .context("retained cv-seed-42.json")?)?;
-            let fold = &cv["arms"][slot]["folds"][0];
+            let fold = &cv["payload"]["arms"][slot]["folds"][0];
             for (model, field) in [("B", "baseline"), ("B+A", "augmented")] {
                 let diff = (auc_of(&ours, model)? - fold[field]["roc_auc"].as_f64().unwrap()).abs();
                 worst = worst.max(diff);
@@ -477,7 +477,7 @@ fn reproduction(args: &Args, retained: &Path, arms: &[&str]) -> Result<Value> {
             let theirs: Value = serde_json::from_slice(&fs::read(
                 retained.join(format!("bootstrap-{index:03}.json")),
             )?)?;
-            let entry = &theirs["arms"][slot];
+            let entry = &theirs["payload"]["arms"][slot];
             for (model, field) in [("B", "baseline"), ("B+A", "augmented")] {
                 let diff = (auc_of(&ours, model)? - entry[field]["roc_auc"].as_f64().unwrap()).abs();
                 worst = worst.max(diff);
@@ -584,7 +584,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn model_list_has_eight_blocks_per_seed_and_unique_names() {
+    fn model_list_has_four_models_per_seed_and_unique_names() {
         let models = model_list(3);
         assert_eq!(models.len(), 4 + 3 * 4);
         let names: BTreeSet<&str> = models.iter().map(|(name, _)| name.as_str()).collect();
