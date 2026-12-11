@@ -758,7 +758,7 @@ jobs:
     uses: ./.github/workflows/navier-stokes-certificates.yml
 
   validation:
-    needs: [validation-policy, validation-core, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]
+    needs: [validation-policy, validation-core, algebra-lie, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -772,6 +772,8 @@ jobs:
           DOCS_RESULT: ${{ needs.docs-book-check.result }}
           CERTIFICATES_RESULT: ${{ needs.certificates.result }}
           RUST_RESULT: ${{ needs.rust-validation.result }}
+          LIE_RESULT: ${{ needs.algebra-lie.result }}
+          RUN_LIE: ${{ needs.validation-core.outputs.run_rust == 'true' }}
           BENCHMARK_SELECTED: ${{ needs.validation-policy.outputs.benchmark }}
           BENCHMARK_RESULT: ${{ needs.benchmark.result }}
           PROOFS_SELECTED: ${{ needs.validation-policy.outputs.proofs }}
@@ -795,7 +797,7 @@ jobs:
               failure_count=$((failure_count + 1))
             fi
           done
-          for lane in GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES; do
+          for lane in LIE GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES; do
             selected_variable="RUN_${lane}"
             result_variable="${lane}_RESULT"
             selected="${!selected_variable}"
