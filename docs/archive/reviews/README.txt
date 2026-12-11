@@ -31,3 +31,4 @@ during their review. Paths are repository-relative.
 - registry-doc-venv-path/README.txt: Review record: docs: name the archive-tools venv relative to the home directory
 - temporal-switch-ambiguity-pair/README.txt: Review record: controls: temporal double switch and inverse-problem ambiguity pair
 - serde-json-rustsec-2026-0649/README.txt: Review record: Cargo.lock serde_json 1.0.157 for RUSTSEC-2026-0649, -0650 and -0659
+- associator-cubic-baselines/README.txt: Review record: gororoba_cli_physics: bispectrum and random-cubic baselines for the associator increment

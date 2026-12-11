@@ -1,0 +1,891 @@
+# Reconciliation: codex and agy reviews of PR 340 (associator increment against cubic baselines)
+
+Reviewers: codex and agy, read-only, three passes of two reviewers each. Pass 1 read 49cf078b, pass
+2 read 2cc6dfd9 (changes since 49cf078b), pass 3 read 4bea27be (changes since 881c9b8d). Every row
+was checked against the tree at 4d0d3918 on branch associator-cubic-baselines, which is e28c1333
+plus one commit (an import, a doc-comment move, a clippy precedence fix and a rounding in the
+results text). Fixes below are commits on that branch. The checks used file reads, git log, git
+show, git blame, rg and jq; no build, test or run, and no hosted-CI or pull-request read.
+
+Each row carries one disposition. A finding that bundles claims with different dispositions is split
+into lettered rows (1-codex-3a, 1-codex-3b, ...); audit notes, residual items and conjectures of a
+report are rows after its numbered findings. Severity labels are the reporter labels. A source cites
+the path:line the reviewer named at the head it read; a check cites path:line at 4d0d3918 unless it
+names a commit.
+
+Path abbreviations:
+  bin   crates/gororoba_cli_physics/src/bin/staples_cubic_baselines.rs
+  ctl   crates/gororoba_cli_physics/src/staple_controls.rs
+  scb   crates/gororoba_cli_physics/src/staple_cubic_baselines.rs
+  res   experiments/identifiability/associator_cubic_control_results.toml
+  pred1 experiments/identifiability/associator_cubic_baselines_predictions.toml (P0-P4)
+  pred2 experiments/identifiability/associator_cubic_flexible_control_predictions.toml (Q0-Q4)
+  pred3 experiments/identifiability/associator_cubic_order_matched_control_predictions.toml (S0-S6)
+  rec   data/output/audit/associator-cubic-baselines/ (results/ holds the free control with its
+        bootstrap; results-flexible/, results-flexible-pairs/, results-relabeled/, results-twist/
+        hold point records)
+
+Dispositions: "Fixed in SHA" names the commit that changed the source or record; "Stated as a limit"
+names the results-file line that states it; "Refuted" cites the line that contradicts the finding;
+"Boundary" names what holds a true finding outside this change. A finding about the text of the
+pull request reads "Fixed in the pull-request body" with the date of that body.
+
+Rows: 88 (pass 1: codex 18, agy 12; pass 2: codex 15, agy 20; pass 3: codex 12, agy 11).
+Dispositions: Fixed 54 (44 in a commit, 10 in the pull-request body); Stated as a limit 18;
+Refuted 1; Boundary 15.
+
+1-codex-1 (High)
+  Finding:  The free sign scramble redraws the signs of the paired terms (i, j, k) and (k, j, i)
+            independently, so the random-cubic control drops the flexible law [x, y, x] = 0 that the
+            associator obeys; its excess D_R cannot carry an algebra-specific reading.
+  Source:   ctl:435 (49cf078b); cd_tower.rs:16.
+  Check:    ctl:462-494 draws one sign per pair with i < k and sets (k, j, i) to its negative;
+            ctl:793-816 asserts that the canonical and tied tensors vanish on equal staples and on
+            (v, w, v) while the free one does not. res:29 holds the 19-seed tied-sign run, D_R / D_A
+            0.2295 / 0.1504 / -0.1095, and res:111 and res:154 withdraw the algebra-specific
+            reading.
+  Verdict:  Fixed in 20d9b0c5: sign_scrambled_flexible and --control flexible; the run is recorded
+            in 2cc6dfd9 (rec results-flexible/). The body wording belongs to 1-codex-5.
+
+1-codex-2a (High)
+  Finding:  The run keeps lookahead: features read rows k..k+5 while the label sits at k+4, and the
+            daily-file PVI uses the held-out file RMS; both are inherited E-281 conditions.
+  Source:   scb:170 (49cf078b); staples-calibration-grouped-refits/protocol.toml:27.
+  Check:    scb:203-208 builds each bispectrum row from rows[index..index + 6] and dbdt from index +
+            4; pred1:8 names labels at k+4. No commit changes this, and neither res nor a source
+            comment names the later-row dependence (git grep for lookahead over res, pred1-3, bin
+            and scb finds nothing).
+  Verdict:  Stated as a limit in 7352ed0d: res [conditions] lookahead names the k..k+5 window, the
+            label at k+4 and the held-out RMS as inherited E-281 conditions.
+
+1-codex-2b (High)
+  Finding:  The run does not retest C-1754 (frozen models on a THEMIS-D archive); the registry
+            update must stay bound to the THEMIS-A comparison.
+  Source:   registry/claims_atoms.toml:11058 (49cf078b).
+  Check:    res:10 says C-1754 evaluates frozen models on an archive that no run here reads and that
+            its control contrasts are unmeasured; pred1:64 says the branch changes no registry file,
+            and git diff origin/main...HEAD lists no registry path.
+  Verdict:  Boundary: C-1754 needs a THEMIS-D run outside this change; res:10 holds the limit.
+
+1-codex-3a (High)
+  Finding:  The runner can summarize mixed, stale or incomplete records: resume skips existing file
+            names, records bind no run identity, and the summarizer takes whichever seeds appear,
+            stops at the first read error and intersects arm prefixes.
+  Source:   bin:491, bin:348 (49cf078b).
+  Check:    Records carry arm, control family and seed list (bin:350-357). check_record
+            (bin:416-433) binds arm, family, seed list and the exact model set; admit (bin:464-485)
+            holds one identity per stage; check_existing (bin:489-492) gates resume at bin:816 and
+            bin:837; bootstrap_records (bin:552-571) accepts none or exactly draws 0..end; arms of
+            unequal draw count fail (bin:677-681).
+  Verdict:  Fixed in 20d9b0c5 (family and seeds in records, resume by identity, failure on a gap or
+            unequal arms) and 881c9b8d (full run identity on resume and summary).
+
+1-codex-3b (High)
+  Finding:  Records bind no input or executable digest, and the loader skips the sealed-protocol and
+            sample-order admission of E-281.
+  Source:   staples_calibration_refits/evidence.rs:472 (49cf078b).
+  Check:    bin:350-357 stores no digest. The bin calls prepare (bin:774) and neither admit_protocol
+            (evidence.rs:472, sealed protocol and input-hash match) nor validate_sample_order
+            (staple_calibration.rs:65, called at evidence.rs:517); git grep shows their callers are
+            the refits bin (staples_calibration_refits.rs:192, evidence.rs:517) and unit tests, not
+            the cubic-baselines bin. The B and B+A reproduction at 1e-7 (bin:713-758, res:66) binds
+            the run to E-281 numerically when --retained is given. res holds no statement.
+  Verdict:  Stated as a limit in 7352ed0d: res [conditions] provenance states that no record binds
+            an input or executable digest, that the loader skips the E-281 admission, and that the
+            24-cell reproduction binds values only.
+
+1-codex-3c (High)
+  Finding:  The command line defaults to 19 control seeds in both stages although the protocol names
+            three for the bootstrap.
+  Source:   bin:491 (49cf078b); pred1:34.
+  Check:    bin:110 still defaults to 19 for every stage (87d1e871). res:10 states three control
+            seeds for the bootstrap and 19 for every other run; each bootstrap summary block records
+            its control count (bin:662; rec results/summary.json holds 3); the committed-records
+            test pins the bootstrap identity at three controls (bin:1044-1045); a stage admits any
+            one identity (bin:472-480). No text states that the default differs from the protocol
+            count of three.
+  Verdict:  Stated as a limit in 7352ed0d: res [conditions] control_count states the default of 19
+            against the three the first prediction file names for the bootstrap.
+
+1-codex-3d (High)
+  Finding:  The budget fallback of the protocol needs an explicit partial-run mode: a summary of a
+            prefix of draws must declare its length.
+  Source:   bin:491 (49cf078b); pred1:35.
+  Check:    summarize requires --start 0 and reads draws 0..end, so --end declares a partial run
+            (bin:625); bootstrap_records requires exactly draws 0..end (bin:552-571); the summary
+            names the draw count of the pooled arms (bin:697). The first run completed 100 draws in
+            every arm (res:10, res:23), so the fallback did not fire.
+  Verdict:  Fixed in 881c9b8d.
+
+1-codex-3e (High)
+  Finding:  The summarizer requires every requested arm to hold the same draw count (it replaced a
+            silent intersection of arm prefixes), while the budget fallback of the prediction file
+            counts the completed draws of the first arm only.
+  Source:   bin:491 (49cf078b); pred1:35.
+  Check:    bin:677-681 (20d9b0c5) fails on unequal arm counts; pred1:35 keeps the first-arm
+            fallback; --arm with --end summarizes one arm alone (bin:501-517, bin:625). Neither res
+            nor pred1 states how the two rules meet (git grep for budget over res finds nothing).
+            The retained run completed 100 draws in every arm (res:10, res:23), so no retained
+            record depends on it.
+  Verdict:  Stated as a limit in 7352ed0d: res [conditions] arm_rule states both rules and that
+            the retained run, complete at 100 draws in every arm, depends on neither.
+
+1-codex-4 (Medium)
+  Finding:  The executable only reports reproduction differences: a nonzero difference is accepted
+            and a missing comparison file is skipped.
+  Source:   bin:452 (49cf078b); summary.json:244.
+  Check:    bin:713-758 reads every cell with ? (no unwrap), checks arm labels (bin:737-738),
+            requires arms x 4 x 2 cells (bin:749-753) and a worst difference of at most 1e-7
+            (bin:754-757). res:66 records P0 held with difference 0 on 24 cells, matching the
+            reviewer jq check.
+  Verdict:  Fixed in 20d9b0c5.
+
+1-codex-5 (Medium)
+  Finding:  The PR table gives bootstrap means without naming them; both estimators, the across-arm
+            minimum, the H0 wording and the exact test and hash-check commands are missing from the
+            body.
+  Source:   summary.json:2; PR body lines 18, 20, 28 (49cf078b).
+  Check:    Tree side: res:10 and res:21-23 label the 19-seed point values and the three-seed
+            bootstrap and give the across-arm minimum interval (mean 0.00061038, 0.00024028 to
+            0.00108856). The body is not in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: the point table and the bootstrap
+            sentence are labeled, the across-arm minimum carries its interval, P2 is stated under
+            the rule of its file, and the test and run commands are given with the heads they ran
+            at.
+
+1-codex-6a (Medium)
+  Finding:  The prediction file attributes H0, H1 and the control rule to another brief; the ledger
+            row supplied to the review does not contain them.
+  Source:   pred1:9 (49cf078b; line 13 at 4d0d3918).
+  Check:    pred1:13 reads that the three statements are verbatim from the brief of the parent
+            session; the ledger is private and no tracked file may cite it. pred1 changed after
+            5ca295df only in 20d9b0c5, which removed an internal ledger identifier from the header
+            (pred1:1-5).
+  Verdict:  Boundary: the source brief and the ledger lie outside the tree; pred1:13 names the
+            source the file copies from.
+
+1-codex-6b (Medium)
+  Finding:  The ledger names the E-239 bootstrap (2000 standalone draws) while the run implements
+            E-281 (100 paired refits); the choice needs recording.
+  Source:   registry/experiments.toml:6082 (49cf078b).
+  Check:    pred1:10 records the splitting rules, the stream ChaCha8(10000 + index), paired
+            whole-file draws and a refit in every draw; pred1:34 names up to 100 draws; res:10
+            states the 100-draw paired bootstrap on E-281.
+  Verdict:  Stated as a limit: pred1:10, res:10.
+
+1-codex-6c (Medium)
+  Finding:  The diff holds no registry update, so the ledger update criterion remains open.
+  Source:   pred1 (49cf078b), ledger criterion.
+  Check:    pred1:64 says the parent moves the claims after review and that the branch changes no
+            registry file; git diff --name-only origin/main...HEAD lists no registry path.
+  Verdict:  Boundary: the registry claim moves in a separate change after review (pred1:64).
+
+1-codex-7 (note)
+  Finding:  P2 reading: the point stage averages 19 seeds while the interval resamples files with
+            three fixed seeds, so the interval is conditional on that fold and those three tensors
+            and gives no across-fold or across-seed uncertainty.
+  Source:   pred1:27; summary.json:140 (49cf078b).
+  Check:    res:10 and res:23 name three control seeds for the interval; res:76 reads P2 as
+            inconclusive at the point stage with the interval kept apart; res:155 states one fold,
+            point stage, no interval beyond the first run.
+  Verdict:  Stated as a limit: res:10, res:23, res:155.
+
+1-codex-8 (note)
+  Finding:  P3 fails high and P4 holds numerically, but the run does not isolate the
+            mean-times-power terms that P4 names.
+  Source:   point-daily_file.json and summary.json in rec results/ (49cf078b).
+  Check:    res:81 and res:86 report the D_R / D_A ratios and D_S / D_A of 10.7 / 9.6 / 7.3 only;
+            pred1:59 holds the mean-term rationale; no record omits the eight mean-times-power
+            columns (scb:95-96).
+  Verdict:  Boundary: the isolating refit is a further run outside this change; res:86 claims only
+            the comparison.
+
+1-codex-9 (note)
+  Finding:  An internal ledger identifier stands in the bin module comment and in the prediction
+            header; the workspace guide bars such identifiers from tracked files.
+  Source:   bin:1; pred1:1 (49cf078b).
+  Check:    git log -S shows the identifier added by 5ca295df and 87d1e871 and removed by 20d9b0c5;
+            git grep at 4d0d3918 finds no occurrence in any tracked file outside rec; pred1:1-5
+            records the removal.
+  Verdict:  Fixed in 20d9b0c5.
+
+1-codex-10 (conjecture)
+  Finding:  A scramble response to steady field direction predicts its AUC gain; a weak association
+            on fresh seeds falsifies it; the outer-antisymmetric scramble is the direct control.
+  Source:   point records in rec results/ (49cf078b).
+  Check:    The outer-antisymmetric (tied-sign) control ran in 2cc6dfd9 (res:28-32). res:81 and
+            res:96 call the steady-direction account a hypothesis the later runs constrain and do
+            not prove; no per-direction scoring of the tensors exists.
+  Verdict:  Stated as a limit: res:81, res:96.
+
+1-codex-11 (conjecture)
+  Finding:  Field level explains much of the bispectrum gain; refit without the eight
+            mean-times-power columns and compare with explicit field means and powers.
+  Source:   scb:89 (49cf078b).
+  Check:    scb:95-96 builds two mean-times-power columns per channel (8 of 24); no record or test
+            omits them.
+  Verdict:  Boundary: a further run outside this change, with the refit of 1-codex-8.
+
+1-agy-1 (High)
+  Finding:  The random-cubic control breaks flexibility and leaks static field orientation,
+            inflating D_R; the PR conclusion of no algebra-specific reading is unjustified by it.
+  Source:   ctl:382-400, ctl:439-450; research_epistemics.md:81-83; point-daily_file.json:4-83
+            (49cf078b).
+  Check:    As 1-codex-1. res:81 now reads the free scramble as responding to the steady field
+            direction and calls the carrying of the excess a hypothesis; res:154 states that the
+            runs neither credit nor exclude the sign pattern.
+  Verdict:  Fixed in 20d9b0c5.
+
+1-agy-2 (High)
+  Finding:  Point (19 seeds) and bootstrap (3 seeds) estimates share keys without a recorded count,
+            and the three-seed subset flips two threshold readings.
+  Source:   bin:348-382; summary.json:2-243 (49cf078b).
+  Check:    Computed with jq on rec results/point-*.json: seeds 1000-1002 give D_primary 0.00065886
+            / 0.00103976 / 0.00070375 against 0.00060392 / 0.00096389 / 0.00061593 for 19 seeds, and
+            prewindow_rolling D_R / D_A 1.985 against 2.423; the reviewer numbers hold. Bootstrap
+            blocks now record controls = 3 (bin:662; rec results/summary.json); res:10 and res:23
+            label the counts. The flips are not written out in res.
+  Verdict:  Fixed in 20d9b0c5 (bootstrap blocks carry their control count, bin:662) and 2cc6dfd9
+            (the regenerated summary).
+
+1-agy-3a (High)
+  Finding:  Hosted CI is red: the unresolved intra-doc link X[f] in a doc comment fails rustdoc
+            under deny-warnings.
+  Source:   scb:69; ci.yml:664-669; Cargo.toml:415-416 (49cf078b).
+  Check:    scb:69-71 at 4d0d3918 holds X[f] inside backticks; git log -S puts the change in
+            20d9b0c5, whose message names the rustdoc link. Hosted results of later heads were not
+            read.
+  Verdict:  Fixed in 20d9b0c5.
+
+1-agy-3b (High)
+  Finding:  The declared primary (minimum over arms) is missing from the PR body.
+  Source:   pred1:28; summary.json:155-163; PR body (49cf078b).
+  Check:    Tree side: res:23 states the across-arm minimum with its interval. The body is not in
+            the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it gives the across-arm minimum of
+            D_primary, 0.00061 [0.00024, 0.00109].
+
+1-agy-3c (High)
+  Finding:  The PR table prints three-seed bootstrap means while the next sentence cites 19-seed
+            point ratios, and a frozen_training value rounds to 0.00100 on the H1 threshold without
+            a note.
+  Source:   PR body table and prose (49cf078b).
+  Check:    Tree side: res:21-23 label point and bootstrap values separately. The body is not in the
+            tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: the table holds point values only and
+            the bootstrap stage has its own sentence; the per-arm bootstrap means stay in
+            res:21-23.
+
+1-agy-3d (High)
+  Finding:  PR prose misstates the design (either a bispectrum or a random cubic, while D_primary
+            adds both), paraphrases H0 as no increment, and omits the review tier.
+  Source:   PR body (49cf078b).
+  Check:    Tree side: pred1:14 and pred1:49 hold the H0 rule and res:76 applies it. The body is not
+            in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it states the design as a bispectrum and
+            one control per seed with D_primary over both, carries no paraphrase of H0, and names
+            the review tier.
+
+1-agy-3e (High)
+  Finding:  B+R_s+A is fitted and written to every record but never summarized.
+  Source:   bin:349-382 (49cf078b).
+  Check:    statistics computes over_random at bin:596 and reports d_ra at bin:617; the bootstrap
+            interval of d_ra is at bin:669; res:31 and res:42 report d_ra.
+  Verdict:  Fixed in 5ee383d4.
+
+1-agy-4 (High)
+  Finding:  Claim 7 fails on ledger provenance: the row has none of H0, H1 or the factor-2 rule, and
+            it requests C-1754 and the E-239 bootstrap while PR 340 covers C-1741 under E-281.
+  Source:   pred1:12 (49cf078b); the ledger row quoted in the review brief.
+  Check:    As 1-codex-6a, 1-codex-6b and 1-codex-2b: pred1:13 names the parent brief as the source,
+            pred1:10 and res:10 record the E-281 protocol, res:10 leaves C-1754 unmeasured.
+  Verdict:  Boundary: the ledger and the parent brief are private and lie outside the tree;
+            pred1:13, pred1:10 and res:10 state what the tree needs.
+
+1-agy-5 (High)
+  Finding:  An internal pool identifier sits in two tracked files.
+  Source:   pred1:1; bin:2 (49cf078b).
+  Check:    As 1-codex-9: removed by 20d9b0c5; no occurrence at 4d0d3918.
+  Verdict:  Fixed in 20d9b0c5.
+
+1-agy-6 (High)
+  Finding:  Summary and reproduction fail open: missing files are skipped, no cell count or 1e-7
+            bound is asserted, JSON reads unwrap, the summary stops silently at a missing draw, and
+            the percentile underflows on an empty sample.
+  Source:   bin:453-489, bin:391, bin:324-328 (49cf078b).
+  Check:    bin:713-758 (strict reads, cell count, tolerance); bin:552-571 (fallible existence test
+            at bin:557, exact draw set); bin:521-526 and bin:528-544 (empty or nonfinite samples
+            return Err; the unit test at bin:890-897 asserts both).
+  Verdict:  Fixed in 20d9b0c5 (reproduction, percentile) and 881c9b8d (draw set).
+
+1-agy-7 (note)
+  Finding:  The narrower supported statement: conditional on fold 0, a three-seed bootstrap and a
+            flexibility-breaking control; folds 1-4, CV seeds 43-46, C-1754, seeds 1003-1018 in the
+            bootstrap and symmetry-matched controls are not covered.
+  Source:   agy pass-1 report, closing section (49cf078b).
+  Check:    res:10 and res:155 state one fold, point stage, 19 seeds, no interval beyond the first
+            run, three bootstrap seeds, and C-1754 unmeasured; res:154 states the sign-pattern
+            limit.
+  Verdict:  Stated as a limit: res:10, res:154, res:155.
+
+1-agy-8 (conjecture)
+  Finding:  The spread of D_R(s) tracks the static field-direction contrast of each scrambled
+            tensor; flexible paired scrambles that still give D_R > 2 D_A would refute the
+            mechanism.
+  Source:   ctl:228 (49cf078b).
+  Check:    The flexible paired scramble ran (2cc6dfd9; D_R / D_A below 0.5 in every arm, res:29);
+            the direction-contrast correlation was not computed; res:81 labels the account a
+            hypothesis.
+  Verdict:  Stated as a limit: res:81.
+
+2-codex-1 (High)
+  Finding:  The summary accepts a bootstrap with missing draws (drawing 99 removed from every arm
+            still passes); a retained reproduction passes if draws 0-2 match; a declared partial run
+            must differ from lost records; the existence scan must be fallible.
+  Source:   bin:437, bin:568 (2cc6dfd9); pred1:35.
+  Check:    bootstrap_records (bin:552-571) accepts none or exactly draws 0..end with try_exists and
+            a context error (bin:557, bin:565); --end defaults to 100 (bin:122) and a partial run
+            declares its length through --end, with summarize requiring --start 0 (bin:625); the
+            unit test at bin:911-933 covers a gap and both count mismatches. Arms of unequal draw
+            count still fail (bin:677-681), so a budget-limited prefix of the first arm (pred1:35)
+            summarizes with --arm and --end.
+  Verdict:  Fixed in 881c9b8d.
+
+2-codex-2 (High)
+  Finding:  Resume can skip the requested pair fits when a directory fitted without pairs is reused
+            with --control-pairs; the summary accepts any subset of pair keys and drops d_rr for a
+            bootstrap that fits pairs.
+  Source:   bin:345, bin:493, bin:695 (2cc6dfd9).
+  Check:    RunIdentity carries the pair flag (bin:361-376) and check_record requires the exact
+            model set (bin:426-433; test bin:944); the flag rule at bin:765-768 restricts
+            --control-pairs to the point stage and summarize refuses pair models in a bootstrap
+            record (bin:638).
+  Verdict:  Fixed in 881c9b8d.
+
+2-codex-3 (High)
+  Finding:  The summary can mislabel an arm and pool different control sets: swapped point files
+            pass without --retained, bootstrap draws may carry different seed sets, a removed model
+            block leaves a computable record, and an explicit null control_family passes as legacy
+            free.
+  Source:   bin:351, bin:522 (2cc6dfd9).
+  Check:    check_record tests the embedded arm (bin:417), the seed list (bin:420-425) and the exact
+            models (bin:426-433); record_family rejects a present non-string (bin:385-390); admit
+            holds one identity per stage (bin:464-485). Tests: bin:936-977 (other arm, null family,
+            missing model) and bin:980-1004 (mixed identities).
+  Verdict:  Fixed in 881c9b8d.
+
+2-codex-4a (High)
+  Finding:  The PR body overstates the causal check: tying signs changes the response on nonsteady
+            windows too, so the steady-direction account is not isolated.
+  Source:   PR 340 body (2cc6dfd9).
+  Check:    Tree side: res:81 and res:96 call the steady-direction account a hypothesis and state
+            that the tied-sign control differs from the free one in perturbative order. The body is
+            not in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it makes no causal statement about the
+            free control's excess and lists perturbative order as a hypothesis about family means.
+
+2-codex-4b (High)
+  Finding:  Equal AUCs leave the input, split and executable identity of the run open, so the
+            provenance claim is overstated.
+  Source:   PR 340 body (2cc6dfd9).
+  Check:    As 1-codex-3b: bin:350-357 stores no input or executable digest and the loader skips
+            admit_protocol and validate_sample_order. res:66 records the B and B+A reproduction at
+            difference 0 on 24 cells, which binds the values and not the inputs; res holds no
+            statement of input or executable identity.
+  Verdict:  Stated as a limit in 7352ed0d: res [conditions] provenance, as 1-codex-3b; the body
+            repeats it under residual risk.
+
+2-codex-4c (High)
+  Finding:  The residual risk should cite C-1742 for the earlier twist ladder; C-1744 is the
+            simultaneous comparison.
+  Source:   registry/claims.toml:7761, 7896 (2cc6dfd9).
+  Check:    git grep for C-1742 and C-1744 over res, pred1-3, bin, scb and ctl at 4d0d3918 finds no
+            occurrence; the identifiers occur only in registry mirrors and audit records elsewhere
+            in the tree.
+  Verdict:  Fixed in 7352ed0d: res [conditions] prior_claims names C-1742 as the earlier twist
+            ladder and C-1744 as the simultaneous comparison.
+
+2-codex-5a (Medium)
+  Finding:  Reproduction now rejects missing cells and differences above 1e-7; add cases for an
+            incomplete record, a swapped point arm, a missing final draw, mixed seed sets.
+  Source:   bin:605, bin:786 (2cc6dfd9).
+  Check:    bin:713-758 rejects missing cells and differences above 1e-7. Tests: incomplete record
+            (bin:953-955), swapped arm (bin:940), missing final draw (bin:911-933), mixed seed sets
+            (bin:980-1004).
+  Verdict:  Fixed in 881c9b8d.
+
+2-codex-5b (Medium)
+  Finding:  A retained value just over the tolerance has no summary-level test.
+  Source:   bin:605 (2cc6dfd9).
+  Check:    No test at bin:872-1104 calls reproduction() or summarize(); the guard at bin:754-757
+            and the cell count at bin:749-753 are untested.
+  Verdict:  Fixed in 7352ed0d: the test reproduction_holds_within_tolerance_and_fails_beyond_it
+            admits a value 5e-8 off, rejects one 2e-7 off, and checks the cell count.
+
+2-codex-6 (Low)
+  Finding:  The flexible constructor contract is wider than its checks: an unmatched i < k term or
+            unequal partner magnitudes survive, and the test misses (x, y, x) with x distinct from
+            y.
+  Source:   ctl:452, ctl:716 (2cc6dfd9).
+  Check:    ctl:467-472 rejects i = k and a missing or unequal outer-swap partner for every term;
+            ctl:931-938 tests the unpaired, unequal and repeated supports; ctl:812-815 tests (v, w,
+            v) with v distinct from w.
+  Verdict:  Fixed in 1be9d57e.
+
+2-codex-7 (note)
+  Finding:  d_rr averages 18 overlapping consecutive seed pairs; the source offers no independence
+            guarantee and a seeded random pairing is the cheapest sensitivity check.
+  Source:   bin:143 (2cc6dfd9).
+  Check:    bin:159-163 pairs seed first with first + 1; res:32 names the 18 adjacent pairs; no
+            random-pairing run exists. res:106 draws no conclusion from the pairing rule.
+  Verdict:  Boundary: a sensitivity run outside this change; res:32 names the pairing rule.
+
+2-codex-8 (note)
+  Finding:  The tied-sign scramble is a fair control only for an exact-support outer-skew cubic; it
+            leaves canonical identities unconstrained, so D_R / D_A below 0.5 cannot be assigned to
+            the sign pattern.
+  Source:   ctl:378, ctl:402 (2cc6dfd9).
+  Check:    ctl:458-461 states that the tie keeps no other identity; res:96 and res:111 say the
+            control differs in perturbative order as well as in the flexible law and withdraw the
+            associator-specific reading; res:154 states the sign-pattern limit.
+  Verdict:  Stated as a limit: res:96, res:111, res:154.
+
+2-codex-9 (conjecture)
+  Finding:  Shared variation suppresses A when it enters alone: the logged scores share a geometric
+            factor, so a contrast removes it; refit B + (log A - log R_s) to test.
+  Source:   ctl:492; scb:179 (2cc6dfd9).
+  Check:    res:106 records the joint gain d_ra at 2.48 / 2.46 / 2.22 times D_A and states that what
+            produces it is not isolated; res:153 states that the joint gain is not an order
+            contrast. No contrast refit exists.
+  Verdict:  Stated as a limit: res:106, res:153.
+
+2-codex-10 (conjecture)
+  Finding:  The fold-0 twist ladder (random alternative twists in the same incremental fits) would
+            change the reading most.
+  Source:   ctl:184 (2cc6dfd9).
+  Check:    The twist run followed a prediction committed first (0eb48628); its point records are in
+            rec results-twist/ (e5dea558) and the verdicts S5 and S6 in eaac1b22 (res:49-61,
+            res:141, res:146).
+  Verdict:  Fixed in e5dea558.
+
+2-codex-11 (note)
+  Finding:  The PR phrase "about ten times" for the bispectrum comparison spans 7.28 to 10.74 across
+            the arms.
+  Source:   PR body (2cc6dfd9).
+  Check:    Tree side: res:86 gives the three D_S / D_A factors 10.7 / 9.6 / 7.3. The body is not in
+            the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it gives the factor as 7.3 to 10.7
+            across the arms.
+
+2-codex-12 (note)
+  Finding:  Q4 fails low by a small margin: the closest flexible seed falls 0.00002949 short of D_A
+            in daily_file.
+  Source:   point-daily_file.json in rec results-flexible/ (2cc6dfd9).
+  Check:    Computed with jq: seed 1008 gives D_R 0.00178699 against D_A 0.00181648, a margin of
+            2.949e-5. res:28-30 and res:111 give the arm means and ratios only; no tracked text
+            states the margin.
+  Verdict:  Fixed in 7352ed0d: res [run_flexible] closest_seed states seed 1008, 98.4 percent of
+            D_A, 0.0000295 short.
+
+2-agy-1 (High)
+  Finding:  The tied-sign scramble breaks alternativity on steady-field staples: it is first order
+            where the associator is second order, so it is not a fair control for sign-pattern
+            specificity.
+  Source:   staple_associator.rs:31-51; ctl:143-168, 196-237 (2cc6dfd9).
+  Check:    res:14 and ctl:458-461 state the orders (associator second, tied first, free zeroth).
+            The order-matched families were added in a7f2cbfc (relabeled, twist) and run in
+            e5dea558; res:111 withdraws the Q4 reading and res:154 states the sign-pattern limit.
+  Verdict:  Fixed in a7f2cbfc: relabeled and twist controls; res:111 and res:154 carry the narrowed
+            reading.
+
+2-agy-2 (High)
+  Finding:  d_ra exceeds D_A (suppressor synergy); a log contrast between the two scores is the
+            smallest mechanism; persisting the fitted coefficients is the cheapest check; d_rr is
+            consistent with it.
+  Source:   rec results-flexible/point-*.json; bin:298-342 (2cc6dfd9).
+  Check:    res:106, res:131 and res:153 record the joint gain and state that its source is not
+            isolated; bin:313-340 drops the fitted coefficients after scoring, so no record carries
+            them.
+  Verdict:  Stated as a limit: res:106, res:153.
+
+2-agy-3a (High)
+  Finding:  The point-file check omits the embedded arm, so a misfiled point record passes without
+            --retained; an unreadable point file becomes null.
+  Source:   bin:534-545 (2cc6dfd9).
+  Check:    bin:643-649 stats with try_exists and admits the point record through admit and
+            check_record (arm check at bin:417).
+  Verdict:  Fixed in 881c9b8d.
+
+2-agy-3b (High)
+  Finding:  Resume ignores control_pairs and accepts a truncated record that has only a B+R key.
+  Source:   bin:346-349, bin:367-383 (2cc6dfd9).
+  Check:    RunIdentity includes the pair flag (bin:361-366); check_record requires exactly the
+            identity model set (bin:426-433); test bin:944 and bin:953-955.
+  Verdict:  Fixed in 881c9b8d.
+
+2-agy-3c (High)
+  Finding:  The partner guard of sign_scrambled_flexible checks only i > k and never the partner
+            magnitude.
+  Source:   ctl:459-485 (2cc6dfd9).
+  Check:    ctl:467-472 checks i = k and a partner of equal magnitude for every term; ctl:487-489
+            errors on a missing partner; test ctl:931-938.
+  Verdict:  Fixed in 1be9d57e.
+
+2-agy-3d (High)
+  Finding:  record_family coerces a malformed control_family (null, integer, array) to free.
+  Source:   bin:352-354 (2cc6dfd9).
+  Check:    bin:385-390 returns None only for an absent field and an error for a present non-string;
+            null case tested at bin:950-952.
+  Verdict:  Fixed in 881c9b8d.
+
+2-agy-3e (High)
+  Finding:  Cross-draw control seed sets are unchecked, partial B+R_s+R_t subsets are averaged
+            silently, and --arm admits duplicates.
+  Source:   bin:554, bin:493-500, bin:392-405 (2cc6dfd9).
+  Check:    admit holds one identity per stage (bin:464-485); check_record requires the exact model
+            set (bin:426-433); duplicate arms error (bin:515-516, 881c9b8d).
+  Verdict:  Fixed in 881c9b8d.
+
+2-agy-3i (High)
+  Finding:  Bootstrap summaries omit d_rr.
+  Source:   bin:553-562 (2cc6dfd9).
+  Check:    bin:638 rejects a bootstrap draw that holds two-control models and bin:765-768 limits
+            --control-pairs to the point stage; both lines blame to 881c9b8d. d_rr is therefore a
+            point-stage quantity (bin:607 writes null when no pair models are fitted), and the
+            bootstrap block lists d_ra and not d_rr (bin:663-669).
+  Verdict:  Fixed in 881c9b8d: the flag rule and the draw check make the omission a rule.
+
+2-agy-3f (High)
+  Finding:  d_r_over_d_a serializes as null when D_A is zero.
+  Source:   bin:507 (2cc6dfd9).
+  Check:    bin:614 (87d1e871) computes delta_r / delta_a with no branch, and check_record holds no
+            rule for it; serde_json maps NaN and infinity to null (From<f64> for Value, read in the
+            locked serde_json 1.0.157), so the field is null when D_A is zero. D_A is 0.00181648 /
+            0.00221255 / 0.00326218 (res:11), so no committed summary holds a null; no comment or
+            test pins the behavior.
+  Verdict:  Boundary: the null is the writer output for an undefined ratio (bin:614); the retained
+            records hold three nonzero D_A values (res:11), so no result depends on it.
+
+2-agy-3g (High)
+  Finding:  Unit tests miss (x, y, x) with x distinct from y.
+  Source:   ctl:732-735 (2cc6dfd9).
+  Check:    ctl:812-815 asserts T(v, w, v) below 1e-12 for the canonical and tied tensors and above
+            1e-6 for the free one, with v distinct from w.
+  Verdict:  Fixed in 1be9d57e.
+
+2-agy-3h (High)
+  Finding:  Unit tests cover neither the summarize nor the reproduction error paths.
+  Source:   bin tests (2cc6dfd9).
+  Check:    bin:872-1104 tests admission, gaps, stage identity, percentile and statistics; none
+            calls summarize() or reproduction().
+  Verdict:  Fixed in 7352ed0d for reproduction(): the same test also drives a missing arm and a
+            missing draw to an error. summarize() beyond that guard has no unit test; the README
+            of this record lists it as open.
+
+2-agy-4a (High)
+  Finding:  The Q3 rationale (a control that carries less leaves at least as much for the
+            associator) is falsified: D_primary exceeds D_SA by 2.5 to 3.1 times.
+  Source:   pred2:31 (2cc6dfd9).
+  Check:    res:105-106 records Q3 as held with the rationale failed and gives d_ra at 2.48 / 2.46 /
+            2.22 times D_A; pred2 is unchanged since 23345f30 (git log).
+  Verdict:  Stated as a limit: res:106.
+
+2-agy-4b (High)
+  Finding:  The PR body attributes the whole free-control excess to steady field direction without a
+            steady-field-only ablation.
+  Source:   PR body, supported statement (2cc6dfd9).
+  Check:    Tree side: res:81 and res:96 call the account a hypothesis. The body is not in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11, as 2-codex-4a.
+
+2-agy-4c (High)
+  Finding:  The PR body omits the thin top-seed margin: seed 1008 reaches 98.4 percent of D_A in
+            daily_file.
+  Source:   PR body (2cc6dfd9).
+  Check:    Tree side: no tracked text states the margin (see 2-codex-12). The body is not in the
+            tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it states the seed 1008 margin; the tree
+            states it at res [run_flexible] closest_seed (7352ed0d).
+
+2-agy-4d (High)
+  Finding:  The PR body omits the unexplained D_primary above D_SA (suppressor synergy of 2.5 to 3.1
+            times).
+  Source:   PR body (2cc6dfd9).
+  Check:    Tree side: res:106 states the joint gain d_ra at 2.48 / 2.46 / 2.22 times D_A and that
+            its source is not isolated. The body is not in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: it states the joint gain of the
+            associator with a flexible or twist control and that its source is not isolated
+            (res:106).
+
+2-agy-4e (High)
+  Finding:  The PR body validation cites head b23079be, one commit behind 2cc6dfd9, and elides the
+            CLI paths.
+  Source:   PR body, validation (2cc6dfd9).
+  Check:    The body is not in the tree.
+  Verdict:  Fixed in the pull-request body of 2026-12-11: the validation names each run's code
+            commit (842ea56b, 5ee383d4, b23079be, 0b6cc313) and its command line.
+
+2-agy-5 (High)
+  Finding:  The single most valuable further run is random_alternative_twist at the point stage
+            (about nine minutes); folds 1-4 rank second.
+  Source:   agy pass-2 report, section 5 (2cc6dfd9).
+  Check:    The twist point stage ran (rec results-twist/, e5dea558; res:49-61). Folds 1-4 did not
+            run (res:10, res:155); see 2-agy-6c.
+  Verdict:  Fixed in e5dea558.
+
+2-agy-6a (conjecture)
+  Finding:  An S_3-alternating sign scramble on the 1344 octonion-plane terms lifts D_R / D_A into
+            [0.5, 1.5] and brings d_ra toward D_A.
+  Source:   agy pass-2 report, section 6 (2cc6dfd9).
+  Check:    Not run. res:155 names the empty cell, a randomized second-order cubic control that is
+            not an associator.
+  Verdict:  Boundary: a member of the second-order non-associator family of the decisive run
+            (3-codex-11), which takes its own pull request; res:155 holds the limit.
+
+2-agy-6b (conjecture)
+  Finding:  A suppressor scaling law: d_ra(s) and D_primary(s) correlate with the first-order
+            linearization norm, and the fitted coefficient of R_s is negative beside that of A.
+  Source:   agy pass-2 report, section 6 (2cc6dfd9).
+  Check:    Not run; bin:313-340 persists no coefficients. res:106 and res:153 state that the joint
+            gain is unisolated.
+  Verdict:  Boundary: a further run outside this change (res:106, res:153 hold the limit).
+
+2-agy-6c (conjecture)
+  Finding:  Fold-0 fragility: at least one of folds 1-4 shows a flexible seed above D_A in
+            daily_file.
+  Source:   agy pass-2 report, section 6 (2cc6dfd9).
+  Check:    Not run. res:10 and res:155 state one fold.
+  Verdict:  Boundary: folds 1-4 are further runs outside this change (res:155).
+
+3-codex-1 (High)
+  Finding:  The order comparison does not identify the source of the increment: every relabeling
+            changes lag, channel and sign placement together, and the 62-fold spread among
+            second-order controls shows order leaves variation unexplained; fifth place and the
+            family mean are descriptive, and ordinary is the preregistered S4 classification.
+  Source:   ctl:594; res:145 (4bea27be).
+  Check:    res:152 reports the result as descriptive, with fifth of twenty and the family mean, and
+            ties ordinary to the classification S4 fixed in advance; res:153 says order is a
+            candidate account of the family means that fails for individual controls; res:47 names
+            the confound.
+  Verdict:  Fixed in e28c1333.
+
+3-codex-2 (High)
+  Finding:  Twist seed 1011 defeats a per-control order account: steady response 0.615 with
+            increments above D_A in every arm, while seed 1017 has the largest response and adds
+            almost nothing; the correlations are -0.063 / -0.080 / -0.206.
+  Source:   rec results-twist/point-daily_file.json:119 (4bea27be).
+  Check:    res:60 states the seed 1011 and seed 1017 values and the three correlations and says the
+            probe separates the families without ranking the controls; res:153 repeats the limit.
+  Verdict:  Fixed in e28c1333.
+
+3-codex-3 (High)
+  Finding:  The new evidence qualifies C-1741 at one split; the results file overstates its scope
+            when it says the run bounds C-1754, which reads a separate THEMIS-D archive.
+  Source:   res:10; registry/claims.toml:7603, 8505 (4bea27be).
+  Check:    res:10 now says a result qualifies the increment of C-1741 and that C-1754 evaluates
+            frozen models on an archive no run here reads, its control contrasts unmeasured.
+  Verdict:  Fixed in e28c1333.
+
+3-codex-4 (Medium)
+  Finding:  The steady-staple order is sound, but the P3 explanation by absolute field level needs
+            correction: the normalized score cancels a common amplitude, so the steady field
+            direction can matter.
+  Source:   res:78 (4bea27be); doubling formula in cd_kernel arith.rs:43.
+  Check:    res:81 now says the common field amplitude cancels, that a zeroth-order control can
+            respond to the steady field direction and not its level, and that the carrying of the
+            excess is a hypothesis; res:14 states that the orders concern ambient staple vectors.
+  Verdict:  Fixed in e28c1333.
+
+3-codex-5 (Medium)
+  Finding:  The Rust comment says a relabeled tensor keeps every identity, which is too broad for
+            the stored tensor; the single ambient probe leaves the response along realizable
+            perturbations open.
+  Source:   ctl:496; scb:130; bin:752 (4bea27be).
+  Check:    ctl:501-506 (94803ae6) now says the stored tensor keeps the norm of every contraction
+            and each vanishing identity; bin:405-407 (7c7e7b29) states what the probe tests; res:149
+            corrects the same wording of pred3:16 and res:14 states that the response along the
+            perturbations of six consecutive samples was not derived (both new in e28c1333).
+  Verdict:  Fixed in 94803ae6 (doc comment), 7c7e7b29 (probe comment) and e28c1333 (res:14,
+            res:149).
+
+3-codex-6a (Medium)
+  Finding:  Admission accepts a negative steady response, and resume or summary accepts a relabeled
+            or twist record without the field; the test checks stored values only.
+  Source:   bin:406, bin:966 (4bea27be).
+  Check:    check_record (bin:438-458) requires an array of the control count with finite
+            nonnegative numbers and refuses a missing field for relabeled and twist; the table at
+            bin:965-976 rejects a negative, short, string and scalar response; bin:1032-1039
+            compares the committed values with the seeded generator to 1e-12.
+  Verdict:  Fixed in 7c7e7b29 (see Not enforced).
+
+3-codex-6b (Medium)
+  Finding:  The committed-records test inherits a compile-time CARGO_MANIFEST_DIR path that can
+            select another checkout under the shared build cache.
+  Source:   bin:966; docs/engineering/worktree_build_cache.md:46 (4bea27be).
+  Check:    bin:1008 reads repo_root::path!; git show 881c9b8d adds the CARGO_MANIFEST_DIR line and
+            git show 7c7e7b29 replaces it; no occurrence remains in bin, ctl or scb at 4d0d3918.
+  Verdict:  Fixed in 7c7e7b29 (see Not enforced).
+
+3-codex-7 (note)
+  Finding:  The S1 bound "at most 1.49e-16" is inexact: the maximum relabeled steady response is
+            1.490750124090607e-16; write approximately 1.49e-16.
+  Source:   res:121 (4bea27be).
+  Check:    Computed with jq on rec results-relabeled/point-*.json: the maximum is
+            1.490750124090607e-16 in every arm. e28c1333 changed res:15 to at most 1.5e-16, but
+            res:121 still reads at most 1.49e-16. The verdict (below 1e-9) is unaffected.
+  Verdict:  Fixed in 7352ed0d: res:121 reads at most 1.5e-16, as res:15 does.
+
+3-codex-8 (note)
+  Finding:  The prediction file quotes two stale tied-sign d_ra values (0.00544838, 0.00722786)
+            against the records (0.00544845, 0.00722792); no threshold reads them.
+  Source:   pred3:19 (4bea27be).
+  Check:    pred3 is unchanged since 0eb48628 (git log); res:149 states the retained values and that
+            no threshold reads the stale ones.
+  Verdict:  Stated as a limit: res:149.
+
+3-codex-9 (note)
+  Finding:  Seeds 1000 and 1018 repeat every AUC, so the 19 controls hold 18 distinct profiles (mean
+            ratios 0.6383 / 0.6222 / 0.7254 counting once), and the four better-than-canonical
+            relabelings recur across the three arms as one correlated result.
+  Source:   res:43 (4bea27be).
+  Check:    res:45 states the 18 profiles and the three ratios; res:155 states 18 distinct profiles
+            of 192 and that the three arms are one correlated result; ctl:870-928 tests the 192
+            classes of 48 members.
+  Verdict:  Fixed in e28c1333.
+
+3-codex-10 (note)
+  Finding:  Git history establishes commit order only; execution start times of the runs remain
+            unverified.
+  Source:   pred3 and the records commit (4bea27be).
+  Check:    git log: pred3 is committed once (0eb48628) before the records (e5dea558) and the
+            verdicts (eaac1b22); res:37-38 and res:52-53 name the code commit and the command of
+            each run; no tracked record holds a run start time.
+  Verdict:  Boundary: commit order of the prediction before the records is the evidence the
+            repository keeps; no tracked start-time record exists.
+
+3-codex-11 (conjecture)
+  Finding:  The most decisive further run keeps the canonical lags and channels and compares
+            randomized non-associator cubics that enforce all three steady-staple cancellations, on
+            a prespecified paired comparison.
+  Source:   res:147 (4bea27be).
+  Check:    res:155 names the empty cell: a randomized cubic control that is not an associator,
+            keeps the canonical lags and channels and enforces the three steady-staple
+            cancellations.
+  Verdict:  Boundary: owner decision of 2026-12-11: the pull request lands with the narrowed reading
+            and the run takes its own pull request with its own prediction file; res:155 holds the
+            limit.
+
+3-agy-1 (Serious)
+  Finding:  Order-matched relabeled controls reproduce the d_ra above D_A that was attributed to a
+            contrast of orders, and the mean D_primary hides a split between seeds.
+  Source:   prediction file pred3:39-55 (4bea27be).
+  Check:    res:46 records d_ra above D_A for 8 / 8 / 5 of 19 relabeled controls, negative for seeds
+            1002, 1014 and 1015, with correlations -0.912 / -0.920 / -0.932; res:106, res:131 and
+            res:153 withdraw the order-contrast rationale.
+  Verdict:  Fixed in e28c1333.
+
+3-agy-2 (Serious)
+  Finding:  staple_relabeling reaches at most 192 distinct score functions and mixes lag reordering
+            with channel reassignment, so the 62-fold spread has two confounded sources.
+  Source:   ctl:594-610 (4bea27be).
+  Check:    ctl:870-928 enumerates the 9216 relabelings and asserts 192 classes of 48; ctl:505-506
+            states the count; res:45 gives the repeat probability 0.60; res:47 names the confound
+            and res:155 names the lag-only and channel-only families as the separating run.
+  Verdict:  Fixed in 94803ae6 (explicit relabeling map and its test) and e28c1333 (res:45, res:47,
+            res:155).
+
+3-agy-3 (Serious)
+  Finding:  The steady response explains no variance inside the twist family, so perturbative order
+            is an incomplete organizing statement.
+  Source:   rec results-twist/point-*.json (4bea27be).
+  Check:    res:60 records the correlations of the steady response with per-seed D_R (-0.063 /
+            -0.080 / -0.206); res:153 states that order fails for individual controls.
+  Verdict:  Fixed in e28c1333.
+
+3-agy-4a (Sloppy)
+  Finding:  The scope line overstates C-1754 coverage: every run reads THEMIS-A fold 0 and none
+            reads the THEMIS-D archive or the 63 frozen models.
+  Source:   res:10; registry/claims.toml:8503-8507 (4bea27be).
+  Check:    As 3-codex-3: res:10 at 4d0d3918 states that no run reads the C-1754 archive and its
+            contrasts are unmeasured.
+  Verdict:  Fixed in e28c1333.
+
+3-agy-4b (Sloppy)
+  Finding:  The second-order non-Cayley-Dickson cell is empty: every second-order control keeps the
+            sign table and every control that breaks it is of lower order.
+  Source:   res:146 (4bea27be).
+  Check:    res:154 states exactly this; res:155 names the empty cell.
+  Verdict:  Stated as a limit: res:154, res:155.
+
+3-agy-5a (Minor)
+  Finding:  The steady-response probe evaluates only T(probe, s, s), not T(s, s, s), so it cannot
+            separate zeroth from first order for the free family.
+  Source:   bin:752-757 (4bea27be).
+  Check:    bin:405-412 is the probe; bin:453-457 requires the field only for relabeled and twist,
+            and free and tied-sign records carry none. The zeroth-order response of the free
+            scramble rests on the unit assertion at ctl:811 (score above 1e-6 on three equal
+            staples).
+  Verdict:  Boundary: the probe serves only the relabeled and twist families (S1, res:121); the
+            free-family order is the unit-test assertion at ctl:811.
+
+3-agy-5b (Minor)
+  Finding:  check_record ignores control_steady_response on resume and summary; the test asserts
+            below 1e-9 without a nonnegative bound; the test path uses CARGO_MANIFEST_DIR.
+  Source:   bin:406-429, bin:967, bin:992-998 (4bea27be).
+  Check:    As 3-codex-6a and 3-codex-6b: check_record enforces the field and its range
+            (bin:438-458) before the test asserts the values (bin:1038-1039); bin:1008 uses
+            repo_root::path!.
+  Verdict:  Fixed in 7c7e7b29 (see Not enforced).
+
+3-agy-5c (Minor)
+  Finding:  The product c * sign[i] * sign[j] * sign[k] would overflow i8 only for c = i8::MIN.
+  Source:   ctl:515 (4bea27be).
+  Check:    ctl:521 multiplies c, which is +2 or -2 (ctl:6, from_associator), by three signs from
+            staple_relabeling that are +1 or -1 (ctl:611, ctl:625); every partial product is +2 or
+            -2, so i8::MIN is unreachable.
+  Verdict:  Refuted: the factors are +1 or -1 and the product of three stays in range (ctl:521).
+
+3-agy-6 (Cosmetic)
+  Finding:  The prediction file background lists tied-sign d_ra as 0.00544838 and 0.00722786 where
+            the records hold 0.00544845 and 0.00722792.
+  Source:   pred3:19 (4bea27be).
+  Check:    As 3-codex-8: pred3 keeps its committed bytes and res:149 states the retained values.
+  Verdict:  Stated as a limit: res:149.
+
+3-agy-7 (note)
+  Finding:  On C-1741 the run under-reports that the bispectrum alone carries 7.3 to 10.7 times D_A
+            and that relabeled controls already refute the order-only explanation of the joint gain.
+  Source:   agy pass-3 report, answer on C-1741 and C-1754 scope (4bea27be).
+  Check:    res:86 gives D_S / D_A as 10.7 / 9.6 / 7.3; res:46 and res:153 state the joint gain
+            inside the second-order family.
+  Verdict:  Stated as a limit: res:86, res:153.
+
+3-agy-8 (conjecture)
+  Finding:  The single further run: a second-order non-Cayley-Dickson cubic control, then a split of
+            the relabeled family into lag-only and channel-only.
+  Source:   agy pass-3 report, answer on the further run (4bea27be).
+  Check:    res:155 names both runs and the empty cell.
+  Verdict:  Boundary: owner decision of 2026-12-11: the run takes its own pull request with its own
+            prediction file; res:155 holds the limit.
+
+Confirmations the reviewers made of sound items, kept out of the rows: the whole-file pairing, the
+fold-0 isolation and the percentile rule of the bootstrap; the 24 reproduction cells and, in the
+wider check, 600 AUC cells and 300 RMS values equal to the retained E-281 records; the commit order
+of each prediction file before its records (5ca295df before 49cf078b, 23345f30 before 2cc6dfd9,
+0eb48628 before e5dea558); ASCII text, MIT headers matching the crate, no manifest-directory lookup
+in the final tree, no script file, no crate-level warning allowance; the regenerated first-run
+summary equal to the committed one on every earlier field; Q0 and S0 equality of the control-free
+models; the 80 shared models of results-flexible/ and results-flexible-pairs/; no panic reachable
+from malformed JSON in the bin; the steady-staple identity [x, s, s] = 0 derived by both pass-3
+reviewers; the Fisher-Yates shuffle of staple_relabeling and the affine property of two-bit
+permutations; the 315 retained records admitted with zero mismatches; and every value and verdict of
+res reproduced from the five record sets. This reconciliation recomputed only the values named in
+the Check fields.
+
+Not enforced: commits 7c7e7b29 through e28c1333 do not name-resolve in the test build, because
+steady_responses names SparseCubicTensor without importing it; the message of 4d0d3918 states this
+and adds the import, so the rows that cite 7c7e7b29 hold at 4d0d3918 and not at the intermediate
+heads. Hosted CI passed at 4d0d3918 (22 jobs, 7 skipped by path); the rows fixed in 7352ed0d wait on
+the run of the head that carries this record.
+
+Open after this record: summarize() has no unit test beyond the reproduction guard (2-agy-3h), and
+the further run of 3-agy-8 takes its own pull request.
