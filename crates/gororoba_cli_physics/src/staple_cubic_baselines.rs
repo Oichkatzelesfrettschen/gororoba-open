@@ -173,6 +173,9 @@ pub enum ControlColumn {
     /// Sum over the four second differences of the window and the four channels of their
     /// squares, divided by the mean squared staple norm.
     SecondDifferenceEnergy,
+    /// Sum over the four pairs of consecutive increments of the window of the area the pair
+    /// spans in the four channels, divided by the mean squared staple norm.
+    IncrementWedge,
 }
 
 impl From<SparseCubicTensor> for ControlColumn {
@@ -220,13 +223,35 @@ fn stencil_energy(
         .sum()
 }
 
-/// Window statistic of each window k, aligned with `SparseCubicTensor::scores`: the energy
-/// of `stencil` over rows k..k+5, divided by the mean squared norm of the staples k, k+1, k+2.
-fn stencil_scores(
+/// Area that the increments d_t = y_{t+1} - y_t and d_{t+1} span in the four channels, summed
+/// over the four consecutive pairs of rows start..start+5. Each area is the root of the sum of
+/// the squared 2 x 2 minors, which stays exact to rounding for parallel increments where the
+/// Gram form |a|^2 |b|^2 - (a . b)^2 cancels.
+fn increment_wedge(channels: &[[f64; CHANNELS]], start: usize) -> f64 {
+    let increment = |t: usize| -> [f64; CHANNELS] {
+        std::array::from_fn(|channel| channels[t + 1][channel] - channels[t][channel])
+    };
+    (0..4)
+        .map(|pair| {
+            let (first, second) = (increment(start + pair), increment(start + pair + 1));
+            (0..CHANNELS)
+                .flat_map(|a| ((a + 1)..CHANNELS).map(move |b| (a, b)))
+                .map(|(a, b)| {
+                    let minor = first[a] * second[b] - first[b] * second[a];
+                    minor * minor
+                })
+                .sum::<f64>()
+                .sqrt()
+        })
+        .sum()
+}
+
+/// Window statistic of each window k, aligned with `SparseCubicTensor::scores`: `statistic`
+/// of the channel rows from row k, divided by the mean squared norm of the staples k, k+1, k+2.
+fn window_scores(
     rows: &[[f64; 3]],
     staples: &[[f64; STAPLE_DIM]],
-    stencil: &[f64],
-    positions: usize,
+    statistic: impl Fn(&[[f64; CHANNELS]], usize) -> f64,
 ) -> Vec<f64> {
     if staples.len() < 3 {
         return Vec::new();
@@ -239,7 +264,7 @@ fn stencil_scores(
                 + squared_norm(&staples[k + 1])
                 + squared_norm(&staples[k + 2]))
                 / 3.0;
-            stencil_energy(&channels, k, stencil, positions) / (mean + 1e-30)
+            statistic(&channels, k) / (mean + 1e-30)
         })
         .collect()
 }
@@ -250,10 +275,13 @@ impl ControlColumn {
     pub fn scores(&self, rows: &[[f64; 3]], staples: &[[f64; STAPLE_DIM]]) -> Vec<f64> {
         match self {
             Self::Tensor(tensor) => tensor.scores(staples),
-            Self::ParityCurvature => stencil_scores(rows, staples, &PARITY_STENCIL, 3),
-            Self::SecondDifferenceEnergy => {
-                stencil_scores(rows, staples, &SECOND_DIFFERENCE_STENCIL, 4)
-            }
+            Self::ParityCurvature => window_scores(rows, staples, |channels, k| {
+                stencil_energy(channels, k, &PARITY_STENCIL, 3)
+            }),
+            Self::SecondDifferenceEnergy => window_scores(rows, staples, |channels, k| {
+                stencil_energy(channels, k, &SECOND_DIFFERENCE_STENCIL, 4)
+            }),
+            Self::IncrementWedge => window_scores(rows, staples, increment_wedge),
         }
     }
 }
@@ -612,6 +640,52 @@ mod tests {
         let second = statistics_of(&ControlColumn::SecondDifferenceEnergy, &rows);
         assert!((parity[0] - 358.0 / 226.0).abs() < 1e-12, "{}", parity[0]);
         assert!((second[0] - 412.0 / 226.0).abs() < 1e-12, "{}", second[0]);
+    }
+
+    #[test]
+    fn increment_wedge_vanishes_on_motion_along_one_direction() {
+        let straight = radial_rows(12, 2.0);
+        let accelerating: Vec<[f64; 3]> = (0..12)
+            .map(|t| {
+                let amplitude = 1.0 + 0.5 * (t * t) as f64;
+                [0.5 * amplitude, -0.25 * amplitude, 0.75 * amplitude]
+            })
+            .collect();
+        for rows in [&straight, &accelerating] {
+            let scores = statistics_of(&ControlColumn::IncrementWedge, rows);
+            assert_eq!(scores.len(), rows.len() - 5);
+            assert!(scores.iter().all(|&score| score.abs() < 1e-12), "{scores:?}");
+        }
+        let bent: Vec<[f64; 3]> = (0..12)
+            .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
+            .collect();
+        let scores = statistics_of(&ControlColumn::IncrementWedge, &bent);
+        assert!(scores.iter().all(|&score| score > 1e-6), "{scores:?}");
+    }
+
+    #[test]
+    fn increment_wedge_equals_a_hand_computed_window_and_scales_out() {
+        let rows = [
+            [3.0, 4.0, 0.0],
+            [0.0, 0.0, 2.0],
+            [2.0, 0.0, 0.0],
+            [0.0, 3.0, 4.0],
+            [0.0, 0.0, 5.0],
+            [12.0, 0.0, 5.0],
+        ];
+        // With the magnitudes 5, 2, 2, 5, 5, 13 the increments are (-3, -4, 2, -3),
+        // (2, 0, -2, 0), (-2, 3, 4, 3), (0, -3, 1, 0) and (12, 0, 0, 8). Consecutive pairs span
+        // the squared areas 38 * 8 - 100 = 204, 8 * 38 - 144 = 160, 38 * 10 - 25 = 355 and
+        // 10 * 208 - 0 = 2080. The mean squared staple norm is 226.
+        let areas: f64 = [204.0_f64, 160.0, 355.0, 2080.0].iter().map(|area| area.sqrt()).sum();
+        let expected = areas / 226.0;
+        let wedge = statistics_of(&ControlColumn::IncrementWedge, &rows);
+        assert_eq!(wedge.len(), 1);
+        assert!((wedge[0] - expected).abs() < 1e-12, "{} vs {expected}", wedge[0]);
+        let scaled: Vec<[f64; 3]> =
+            rows.iter().map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5]).collect();
+        let large = statistics_of(&ControlColumn::IncrementWedge, &scaled);
+        assert!((large[0] - wedge[0]).abs() <= 1e-12 * wedge[0], "{} vs {}", large[0], wedge[0]);
     }
 
     #[test]

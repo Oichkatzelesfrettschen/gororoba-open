@@ -15,8 +15,10 @@
 //! `--control relabeled-enumerated --channel-class C` runs the 24 lag orders of channel class C
 //! (control ids 2000 + 24 C + lag index), and `--control curvature` runs the parity curvature and
 //! the second-difference energy of the window (ids 3000 and 3001), both trend-blind quadratic
-//! statistics. `--stage lag-table` reads the eight class summaries and the curvature summary
-//! and writes the numbers the lag-order and curvature predictions read.
+//! statistics, and `--control wedge` the area spanned by consecutive increments (id 3100), which
+//! also vanishes on motion along one direction. `--stage lag-table` reads the eight class
+//! summaries and the curvature summary and writes the numbers the lag-order and curvature
+//! predictions read.
 
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, ValueEnum};
@@ -64,6 +66,8 @@ const CONTROL_SEEDS: [u64; 19] = [
 const ENUMERATED_BASE: u64 = 2000;
 /// Control ids of the curvature family: the parity curvature and the second-difference energy.
 const CURVATURE_IDS: [u64; 2] = [3000, 3001];
+/// Control id of the wedge family: the area spanned by consecutive increments.
+const WEDGE_IDS: [u64; 1] = [3100];
 const EPSILON: f64 = 1e-12;
 const RIDGE: f64 = 1e-6;
 const WARMUP: usize = 256;
@@ -92,6 +96,8 @@ enum Control {
     RelabeledEnumerated,
     /// The parity curvature and the second-difference energy of the six-sample window.
     Curvature,
+    /// The area spanned by consecutive increments of the six-sample window.
+    Wedge,
 }
 
 impl Control {
@@ -103,6 +109,7 @@ impl Control {
             Control::Twist => "twist",
             Control::RelabeledEnumerated => "relabeled-enumerated",
             Control::Curvature => "curvature",
+            Control::Wedge => "wedge",
         }
     }
 
@@ -111,6 +118,7 @@ impl Control {
         match self {
             Control::RelabeledEnumerated => LAG_ORDER_COUNT..=LAG_ORDER_COUNT,
             Control::Curvature => CURVATURE_IDS.len()..=CURVATURE_IDS.len(),
+            Control::Wedge => WEDGE_IDS.len()..=WEDGE_IDS.len(),
             _ => 1..=CONTROL_SEEDS.len(),
         }
     }
@@ -124,6 +132,7 @@ impl Control {
                 (first..first + LAG_ORDER_COUNT as u64).collect()
             }
             Control::Curvature => CURVATURE_IDS.to_vec(),
+            Control::Wedge => WEDGE_IDS.to_vec(),
             _ => CONTROL_SEEDS.to_vec(),
         }
     }
@@ -157,7 +166,7 @@ struct Args {
     #[arg(long)]
     arm: Vec<String>,
     /// Number of controls used (the first n ids of the family); default is all of them:
-    /// 19 seeds 1000..=1018, the 24 lag orders of a channel class, or the 2 curvatures.
+    /// 19 seeds 1000..=1018, the 24 lag orders of a channel class, the 2 curvatures or the wedge.
     #[arg(long)]
     controls: Option<usize>,
     /// Channel class 0..=7 of the relabeled-enumerated family, and of no other.
@@ -542,7 +551,7 @@ fn declared_identity(
 /// Response of each control to a steady field. A tensor control gives T(w, s, s), normalized,
 /// with s the staple of the steady field STEADY_FIELD and w a fixed vector off the steady
 /// subspace: zero for a control whose score is second order in the departure from a steady
-/// field. A curvature control gives its statistic on six rows of the steady field.
+/// field. A curvature or wedge control gives its statistic on six rows of the steady field.
 fn steady_responses(columns: &[ControlColumn]) -> Vec<f64> {
     let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
     let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
@@ -937,6 +946,7 @@ fn control_columns(identity: &RunIdentity) -> Result<Vec<ControlColumn>> {
         Control::Curvature => {
             vec![ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy]
         }
+        Control::Wedge => vec![ControlColumn::IncrementWedge],
     })
 }
 
@@ -1594,6 +1604,7 @@ mod tests {
         assert_eq!((enumerated[0], enumerated[23]), (2072, 2095));
         assert_eq!(Control::RelabeledEnumerated.family_ids(7)[23], 2191);
         assert_eq!(Control::Curvature.family_ids(0), vec![3000, 3001]);
+        assert_eq!(Control::Wedge.family_ids(0), vec![3100]);
         assert_eq!(Control::Free.family_ids(5), CONTROL_SEEDS.to_vec());
         let identity =
             RunIdentity::new(Control::RelabeledEnumerated, Some(3), 24, false).unwrap();
@@ -1629,6 +1640,10 @@ mod tests {
         assert!(RunIdentity::new(Control::Curvature, None, 3, false).is_err());
         assert!(RunIdentity::new(Control::Curvature, None, 2, true).is_err());
         assert!(RunIdentity::new(Control::Curvature, None, 2, false).is_ok());
+        assert!(RunIdentity::new(Control::Wedge, None, 2, false).is_err());
+        assert!(RunIdentity::new(Control::Wedge, None, 1, true).is_err());
+        assert!(RunIdentity::new(Control::Wedge, None, 1, false).is_ok());
+        assert_eq!(RunIdentity::requested(&parsed(&["--control", "wedge"])).unwrap().controls, 1);
         assert!(RunIdentity::requested(&parsed(&["--control", "relabeled-enumerated"])).is_err());
         let flags = ["--control", "relabeled-enumerated", "--channel-class", "4"];
         let requested = RunIdentity::requested(&parsed(&flags)).unwrap();
@@ -1684,6 +1699,7 @@ mod tests {
         assert!(steady_responses(&enumerated).iter().all(|&value| value < 1e-12));
         let curvature = [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy];
         assert_eq!(steady_responses(&curvature), vec![0.0, 0.0]);
+        assert_eq!(steady_responses(&[ControlColumn::IncrementWedge]), vec![0.0]);
         let twists = tensor_columns(alternative_twist_tensors(&[1000]));
         assert!(steady_responses(&twists)[0] > 1e-3);
     }
