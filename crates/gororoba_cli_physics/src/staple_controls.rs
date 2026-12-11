@@ -455,12 +455,21 @@ impl SparseCubicTensor {
     /// Cayley-Dickson associator, so the form vanishes on three equal
     /// staples, as the associator does on a steady field; `sign_scrambled`
     /// draws the two signs independently and responds to field direction
-    /// there.
+    /// there. The tie keeps no other identity: a steady staple s is an
+    /// alternative element, [x, s, s] = [s, s, x] = 0, so the associator is
+    /// second order in the departure from a steady field, while this
+    /// scramble has T(x, s, s) != 0 and is first order.
     pub fn sign_scrambled_flexible(&self, seed: u64) -> anyhow::Result<Self> {
         let mut rng = ChaCha8Rng::seed_from_u64(seed);
+        let magnitude: std::collections::HashMap<(u8, u8, u8), i8> =
+            self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c.abs())).collect();
         let mut drawn = std::collections::HashMap::with_capacity(self.terms.len() / 2);
-        for &(i, j, k, _) in &self.terms {
+        for &(i, j, k, c) in &self.terms {
             anyhow::ensure!(i != k, "term ({i}, {j}, {i}) breaks the flexible law");
+            anyhow::ensure!(
+                magnitude.get(&(k, j, i)) == Some(&c.abs()),
+                "term ({i}, {j}, {k}) has no outer-swap partner of equal magnitude"
+            );
             if i < k {
                 let sign: i8 = if rng.random_range(0..2) == 0 { 1 } else { -1 };
                 drawn.insert((i, j, k), sign);
@@ -733,6 +742,35 @@ mod tests {
         assert!(canonical.normalized_score(&v, &v, &v) < 1e-12);
         assert!(flexible.normalized_score(&v, &v, &v) < 1e-12);
         assert!(free.normalized_score(&v, &v, &v) > 1e-6);
+        let w: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
+        assert!(canonical.normalized_score(&v, &w, &v) < 1e-12);
+        assert!(flexible.normalized_score(&v, &w, &v) < 1e-12);
+        assert!(free.normalized_score(&v, &w, &v) > 1e-6);
+    }
+
+    #[test]
+    fn steady_staple_is_alternative_for_the_associator_and_not_for_the_flexible_scramble() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let flexible = canonical.sign_scrambled_flexible(1007).unwrap();
+        let steady = staple_embedding(&[[3.1, -4.2, 5.3]; 4])[0];
+        let w: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
+        assert!(canonical.normalized_score(&w, &steady, &steady) < 1e-12);
+        assert!(canonical.normalized_score(&steady, &steady, &w) < 1e-12);
+        assert!(canonical.normalized_score(&steady, &w, &steady) < 1e-12);
+        assert!(flexible.normalized_score(&steady, &w, &steady) < 1e-12);
+        assert!(flexible.normalized_score(&w, &steady, &steady) > 1e-6);
+        assert!(flexible.normalized_score(&steady, &steady, &w) > 1e-6);
+    }
+
+    #[test]
+    fn flexible_scramble_rejects_a_support_without_equal_outer_swap_partners() {
+        let unpaired = SparseCubicTensor { terms: vec![(0, 1, 2, 2)] };
+        assert!(unpaired.sign_scrambled_flexible(1).is_err());
+        let unequal = SparseCubicTensor { terms: vec![(0, 1, 2, 2), (2, 1, 0, -1)] };
+        assert!(unequal.sign_scrambled_flexible(1).is_err());
+        let repeated = SparseCubicTensor { terms: vec![(3, 1, 3, 2)] };
+        assert!(repeated.sign_scrambled_flexible(1).is_err());
     }
 
     #[test]
