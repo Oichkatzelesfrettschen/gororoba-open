@@ -7,12 +7,12 @@
 # daily_file / frozen_training / prewindow_rolling.
 
 [scope]
-statement = "Seed-42 fold 0 of the E-281 prepared dataset. The first run has a 100-draw paired bootstrap with three control seeds; every other run is a point stage with 19 control seeds and no interval. A result bounds the associator increment of C-1741 and C-1754 against the named controls at this fold and supports no physical interpretation of the Cayley-Dickson embedding."
+statement = "Seed-42 fold 0 of the E-281 prepared dataset. The first run has a 100-draw paired bootstrap with three control seeds; every other run is a point stage with 19 control seeds and no interval. A result qualifies the associator increment of C-1741 against the named controls at this fold and supports no physical interpretation of the Cayley-Dickson embedding. C-1754 evaluates frozen models on a THEMIS-D archive that no run here reads; its control contrasts are unmeasured."
 shared = "D_A 0.00181648 / 0.00221255 / 0.00326218; D_S 0.01950418 / 0.02119910 / 0.02374578; D_SA 0.00084948 / 0.00126844 / 0.00095724. The models without a control column agree across all five record sets to 0 absolute difference."
 
 [order]
-statement = "Order of each cubic score in the departure from a steady field, around a steady staple s = (q, q, q, q): the sedenion associator is second order, since s is an alternative element ([x, s, s] = [s, s, x] = [s, x, s] = 0); the free sign scramble is zeroth order; the tied-sign scramble and the alternative-twist associators are first order; a relabeled associator is second order."
-evidence = "Unit tests steady_staple_is_alternative_for_the_associator_and_not_for_the_flexible_scramble and relabeled_associator_is_the_associator_of_relabeled_staples; the control_steady_response field of the relabeled and twist point records (relabeled at most 1.49e-16, twist 0.392 to 1.407, 19 controls each)."
+statement = "Order of each cubic score in the departure from a steady field, around a steady staple s = (q, q, q, q): the sedenion associator is second order, since s is an alternative element ([x, s, s] = [s, s, x] = [s, x, s] = 0); the free sign scramble is zeroth order; the tied-sign scramble and the alternative-twist associators are first order; a relabeled associator is second order. The orders are statements about ambient staple vectors; the response along the perturbations that six consecutive field samples realize was not derived."
+evidence = "Unit tests steady_staple_is_alternative_for_the_associator_and_not_for_the_flexible_scramble and relabeled_associator_is_the_associator_of_relabeled_staples; the control_steady_response field of the relabeled and twist point records (relabeled at most 1.5e-16, twist 0.392 to 1.407, 19 controls each)."
 
 [run_free]
 records = "results/"
@@ -42,7 +42,9 @@ d_primary = "0.00083025 / 0.00080491 / 0.00068178"
 d_ra = "0.00134862 / 0.00164705 / 0.00172135"
 per_seed_d_r_range = "0.00004357 to 0.00269231 / 0.00005061 to 0.00323137 / 0.00038498 to 0.00459566"
 controls_at_or_above_d_a = "4 / 4 / 4 of 19"
-distinct = "Seeds 1000 and 1018 give the same ROC-AUC to 15 digits in daily_file, so the 19 controls hold 18 distinct values."
+distinct = "Seeds 1000 and 1018 give the same ROC-AUC in every control-bearing model of every arm, so the 19 controls hold 18 distinct profiles; counting that profile once, the mean D_R / D_A is 0.6383 / 0.6222 / 0.7254. The 9216 relabelings give 192 distinct score functions (unit test relabeling_family_holds_192_score_functions: the signs act through their parity and channel permutations in classes of three), so 19 uniform draws repeat a function with probability 0.60."
+per_seed_d_ra = "d_ra exceeds D_A for 8 / 8 / 5 of 19 controls (up to 2.06 / 1.99 / 1.53 times D_A) and is negative for the three controls of largest D_R (seeds 1002, 1014, 1015); the correlation of per-seed D_R with d_ra is -0.912 / -0.920 / -0.932."
+confound = "A relabeling permutes lags and channels together, and with them which channel enters the basis elements e_0, e_4, e_8, e_12 and where the label offset falls among the lags; the family does not separate these effects."
 
 [run_twist]
 records = "results-twist/"
@@ -55,7 +57,8 @@ d_primary = "0.00301286 / 0.00364437 / 0.00315209"
 d_ra = "0.00512132 / 0.00612500 / 0.00780742"
 per_seed_d_r_range = "-0.00005515 to 0.00383416 / -0.00012847 to 0.00377418 / -0.00069778 to 0.00352216"
 controls_at_or_above_d_a = "2 / 1 / 1 of 19"
-exception = "Seed 1011 exceeds D_A in every arm (0.003834 / 0.003774 / 0.003522): one first-order control carries more than the associator, so order alone does not bound a control's increment."
+exception = "Seed 1011 exceeds D_A in every arm (0.003834 / 0.003774 / 0.003522) at a steady response of 0.615, and seed 1017, of the largest steady response (1.407), adds 0.000217 / 0.000116 / -0.000668. The correlation of steady response with per-seed D_R is -0.063 / -0.080 / -0.206: the probe separates the families and does not rank the controls inside one."
+per_seed_d_ra = "d_ra exceeds D_A for 19 / 19 / 18 of 19 controls."
 
 [[prediction]]
 id = "P0"
@@ -75,7 +78,7 @@ measured = "D_primary is below 0.001 in every arm at the point stage and its 95%
 [[prediction]]
 id = "P3"
 verdict = "failed"
-measured = "D_R / D_A 3.7243 / 3.0914 / 2.4226, above 2 in every arm. The free scramble responds at zeroth order to the field level, which the baseline lacks; this account of the excess is a hypothesis that the later runs constrain and do not prove."
+measured = "D_R / D_A 3.7243 / 3.0914 / 2.4226, above 2 in every arm. The free scramble has a nonzero score on a steady staple, where the associator vanishes. The score is normalized by the three staple norms, so a common field amplitude cancels and a zeroth-order control can respond to the steady field direction, not its level; that this carries the excess is a hypothesis the later runs constrain and do not prove."
 
 [[prediction]]
 id = "P4"
@@ -95,12 +98,12 @@ measured = "D_R / D_A 0.2295 / 0.1504 / -0.1095, at most 2, and each flexible D_
 [[prediction]]
 id = "Q2"
 verdict = "held"
-measured = "Across-seed standard deviation of D_R in daily_file 0.00051 against 0.00405 under the free control."
+measured = "Across-seed population standard deviation of D_R in daily_file 0.00050936 against 0.00405478 under the free control."
 
 [[prediction]]
 id = "Q3"
 verdict = "held, rationale failed"
-measured = "D_primary 0.00260224 / 0.00319578 / 0.00278443 against 0.00060392 / 0.00096389 / 0.00061593. The stated rationale (a control that carries less leaves more for the associator) fails: d_ra, the associator increment over baseline plus control, is 2.48 / 2.46 / 2.22 times D_A, a joint gain, while a second tied-sign control adds only d_rr."
+measured = "D_primary 0.00260224 / 0.00319578 / 0.00278443 against 0.00060392 / 0.00096389 / 0.00061593. The stated rationale (a control that carries less leaves more for the associator) fails: d_ra, the associator increment over baseline plus control, is 2.48 / 2.46 / 2.22 times D_A, a joint gain, while a second tied-sign control adds only d_rr. What produces the joint gain is not isolated: it also appears for 8 / 8 / 5 of 19 relabeled controls, which share the associator's order."
 
 [[prediction]]
 id = "Q4"
@@ -125,7 +128,7 @@ measured = "Relabeled D_R / D_A 0.6096 / 0.5943 / 0.6988."
 [[prediction]]
 id = "S3"
 verdict = "held"
-measured = "Relabeled d_ra is 0.74 / 0.74 / 0.53 of D_A."
+measured = "The family mean of relabeled d_ra is 0.74 / 0.74 / 0.53 of D_A, the quantity the prediction names. The rationale stated with it fails: 8 / 8 / 5 of 19 order-matched controls give d_ra above D_A, so a contrast of perturbative orders is not what the joint gain needs."
 
 [[prediction]]
 id = "S4"
@@ -142,6 +145,11 @@ id = "S6"
 verdict = "held"
 measured = "Twist d_ra is 2.82 / 2.77 / 2.39 times D_A."
 
+[reference_values]
+statement = "The reference line of associator_cubic_order_matched_control_predictions.toml quotes the tied-sign d_ra of two arms as 0.00544838 and 0.00722786; the records hold 0.00544845 and 0.00722792. No threshold reads these values. Its scope line says a relabeled associator keeps every identity of the associator; the stored tensor is the relabeled contraction with permuted outputs, which keeps the norm of every contraction and each vanishing identity, the properties the predictions use."
+
 [reading]
-statement = "At this fold a sedenion associator under another assignment of lags and channels adds 59 to 70 percent of the canonical increment on average, four of nineteen add more, and with one in the baseline the canonical associator adds 0.0007 to 0.0008 beyond bispectrum plus control. The canonical assignment is an ordinary member of its relabeling family, and the Cayley-Dickson sign pattern is not shown to carry the increment beyond the second-order response it shares with that family."
-limits = "Point stage, one fold, 19 seeds (18 distinct relabelings), no interval for any run but the first. The relabeling family ranges over a factor of 62 in D_R in daily_file, so the assignment matters while the canonical one is not distinguished. A second-order cubic form that is not an associator has not been run."
+statement = "Descriptive result at this fold: the increment a cubic score adds depends strongly on the control. A sedenion associator under another assignment of lags and channels adds 59 to 70 percent of the canonical increment on the family mean (62 to 73 percent over distinct profiles), four of nineteen add more, the canonical assignment ranks fifth of twenty, and with a relabeled associator in the baseline the canonical one adds 0.0007 to 0.0008 beyond bispectrum plus control on the mean. By the classification S4 fixed in advance, the canonical assignment is an ordinary member of this sample of its relabeling family."
+order = "Perturbative order is a candidate account of the family averages (second-order families carry 0.6 to 0.7 of D_A, first-order families 0.3 or less) and fails for individual controls: twist seed 1011 exceeds D_A, the steady response does not rank the twist controls, and relabeled controls of one order span a factor of 62 in daily_file. The joint gain of the associator with a control is not an order contrast, since it appears inside the second-order family."
+signs = "Every second-order control here keeps the Cayley-Dickson sign table and every control that breaks it is of lower order, so the runs cannot attribute the increment to the sign pattern or away from it."
+limits = "Point stage, one fold, 19 seeds (18 distinct relabeled profiles of 192 possible), no interval for any run but the first; the three arms share the fold and rank the same four relabelings above the canonical one, so they are one correlated result. The decisive cell is empty: a randomized cubic control that is not an associator, keeps the canonical lags and channels and enforces the three steady-staple cancellations. A lag-only and a channel-only relabeling family would separate the two effects the relabeled family mixes."
