@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "@@APPLY_TIME@@"
+transition_timestamp = "2026-12-11T19:51:15Z"
 transition_key = "staples-associator-increment-beside-cubic-and-stencil-controls"
 source_claim_id = "C-1741"
 expected_prior_status = "Verified"
@@ -11,7 +11,7 @@ rationale = "C-1741 states a positive increment over the six-feature baseline un
 unresolved_assumptions = ["One fold (the seed-42 fold-0 assignment of the E-281 preparation path) and one linear head; the three arms share the fold and the draws and form one correlated result.", "The relabeled and wedge families and every run of the first file but its first are point values without an interval.", "File-level resampling of one fold; held-out folds, epochs and spacecraft are unmeasured for these contrasts.", "Every second-order control of the cubic-control runs keeps the Cayley-Dickson sign table, and no run places a relabeled associator beside the two stencil energies.", "The ratios, class means and draw counts that neither a summary nor the lag table holds are arithmetic of the authoring session on the committed records.", "No record of either set of runs binds a digest of its inputs, and the loader calls the dataset preparation without the sealed-protocol and sample-order admission of E-281; the baseline and associator values of the cubic-control runs equal the retained E-281 records on 24 cells at difference 0, and the lag-order runs match the earlier B, B+A, B+S and B+S+A ROC-AUCs bit for bit at the point fold and in all 100 curvature draws, which binds the values and leaves the input identity unproved.", "Each feature row reads samples k to k+5 while its label sits at k+4, and the daily-file arm scales by the RMS of the held-out file, both inherited from E-281."]
 actor = "claude-code"
 reason = "Register the cubic-control and lag-order readings of the associator increment as bounded successors of C-1741."
-expected_source_state_sha256 = "@@SOURCE_STATE@@"
+expected_source_state_sha256 = "12d2afe6ad5a820dc0fe40e95a6c1ee67590ba6812a5b84ff7d8e22c215056e9"
 expected_claim_id_max = 1796
 
 [[successor]]
