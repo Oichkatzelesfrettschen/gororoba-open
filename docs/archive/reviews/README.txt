@@ -33,4 +33,3 @@ during their review. Paths are repository-relative.
 - serde-json-rustsec-2026-0649/README.txt: Review record: Cargo.lock serde_json 1.0.157 for RUSTSEC-2026-0649, -0650 and -0659
 - magic-square-dimensions/README.txt: Review record: algebra: shared E8 coordinate basis and Freudenthal-Tits dimensions
 - associator-cubic-baselines/README.txt: Review record: gororoba_cli_physics: bispectrum and random-cubic baselines for the associator increment
-||||||| 36cfac8c
