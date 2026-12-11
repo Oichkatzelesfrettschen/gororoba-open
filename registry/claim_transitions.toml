@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 242
+event_count = 243
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5230,3 +5230,31 @@ reason = "Record the relation C-1342 supersedes-to C-1715 that event c-1342-moti
 transition_timestamp = "2026-12-06T05:05:00Z"
 transition_spec_sha256 = "1e8c76f71120854888b21ff02d5d6c96dd0fa006d1bc409763334513c2d1530c"
 successors = []
+
+[[transition]]
+event_id = 243
+transition_key = "staples-associator-increment-beside-cubic-and-stencil-controls"
+source_claim_id = "C-1741"
+expected_prior_status = "Verified"
+experiment_verdict = "SurvivesChallenge"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "Does the positive associator increment of C-1741 survive a baseline that also holds the 24 bispectrum columns and a cubic control with free signs on the associator support? For this fold's positive-effect comparison, a lower endpoint of the paired-bootstrap interval at or below zero defeats the claim of a positive interval. In the seed-42 fold-0 assignment the across-arm minimum has 2.5 and 97.5 percentiles 0.00024028 and 0.00108856 over 100 draws with three control seeds, so the positive increment survives there. The three point gains were below 0.001 ROC-AUC, so the preregistered prediction P2 was mixed and inconclusive for H0 and H1. Whether the increment is specific to the canonical assignment of lags, channels and signs is a separate predicate that the successors bound."
+rationale = "C-1741 states a positive increment over the six-feature baseline under its declared conditional procedure. The cubic-control runs and the lag-order runs leave that statement standing and bound what it supports: the 24 bispectrum columns add 7.3 to 10.7 times the associator increment, the associator keeps a positive increment beside them and a free cubic control, 47 / 44 / 48 of 191 other relabelings of the same algebra gain more than the canonical assignment, and beside a four-sample stencil energy over the bispectrum baseline the associator gain has an interval that contains zero in every arm. C-1741 keeps its text and status; two Provisional successors hold the control comparisons at one fold. C-1754 evaluates frozen models on a THEMIS-D archive that no run here reads."
+unresolved_assumptions = ["One fold (the seed-42 fold-0 assignment of the E-281 preparation path) and one linear head; the three arms share the fold and the draws and form one correlated result.", "The relabeled and wedge families and every run of the first file but its first are point values without an interval.", "File-level resampling of one fold; held-out folds, epochs and spacecraft are unmeasured for these contrasts.", "Every second-order control of the cubic-control runs keeps the Cayley-Dickson sign table, and no run places a relabeled associator beside the two stencil energies.", "The ratios, class means and draw counts that neither a summary nor the lag table holds are arithmetic of the authoring session on the committed records.", "No record of either set of runs binds a digest of its inputs, and the loader calls the dataset preparation without the sealed-protocol and sample-order admission of E-281; the baseline and associator values of the cubic-control runs equal the retained E-281 records on 24 cells at difference 0, and the lag-order runs match the earlier B, B+A, B+S and B+S+A ROC-AUCs bit for bit at the point fold and in all 100 curvature draws, which binds the values and leaves the input identity unproved.", "Each feature row reads samples k to k+5 while its label sits at k+4, and the daily-file arm scales by the RMS of the held-out file, both inherited from E-281."]
+evidence_artifact_ids = ["LOCAL-C1741-CUBIC-AND-LAG-ORDER-CONTROLS"]
+experiment_ids = []
+actor = "claude-code"
+reason = "Register the cubic-control and lag-order readings of the associator increment as bounded successors of C-1741."
+transition_timestamp = "2026-12-11T19:51:15Z"
+transition_spec_sha256 = "ba2c8f11f2a159dfaf4c5eaf00e9f29c902a5a90af9009530d69b3af51171aea"
+
+[[transition.successors]]
+proposal_key = "staples-associator-increment-beside-bispectrum-and-cubic-controls"
+canonical_claim_id = "C-1797"
+relation_kind = "refines"
+
+[[transition.successors]]
+proposal_key = "staples-associator-increment-follows-lag-trend-class-and-stencil-energies"
+canonical_claim_id = "C-1798"
+relation_kind = "refines"
