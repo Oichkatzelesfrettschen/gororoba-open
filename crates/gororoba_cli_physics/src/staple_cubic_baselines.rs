@@ -11,12 +11,14 @@ use std::{fs, path::Path};
 use anyhow::{Context, Result, ensure};
 use cd_kernel::mult_table::CdMultTable;
 use chrono::{DateTime, Utc};
+use rand::SeedableRng;
+use rand_chacha::ChaCha8Rng;
 use rayon::prelude::*;
 
 use crate::{
     staple_associator::{STAPLE_DIM, staple_embedding},
     staple_calibration::PreparedDataset,
-    staple_controls::SparseCubicTensor,
+    staple_controls::{SparseCubicTensor, pg32_lines, random_alternative_twist},
 };
 
 /// Samples in one associator window (three overlapping four-lag staples).
@@ -114,6 +116,28 @@ pub fn flexible_cubic_tensors(seeds: &[u64]) -> Result<Vec<SparseCubicTensor>> {
     let table = CdMultTable::generate(STAPLE_DIM);
     let canonical = SparseCubicTensor::from_associator(&table);
     seeds.iter().map(|&seed| canonical.sign_scrambled_flexible(seed)).collect()
+}
+
+/// The canonical associator read through packing-admitted relabelings of the staple
+/// coordinates, one per seed: sedenion associators of the same second-order response
+/// to a departure from a steady field, under another assignment of lags and channels.
+pub fn relabeled_cubic_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
+    let table = CdMultTable::generate(STAPLE_DIM);
+    let canonical = SparseCubicTensor::from_associator(&table);
+    seeds.iter().map(|&seed| canonical.relabeled(seed)).collect()
+}
+
+/// Associators of random basis-alternative twists, one per seed: algebras on the same
+/// XOR grading, each with its own support.
+pub fn alternative_twist_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
+    let lines = pg32_lines();
+    seeds
+        .iter()
+        .map(|&seed| {
+            let mut rng = ChaCha8Rng::seed_from_u64(seed);
+            SparseCubicTensor::from_twist(&random_alternative_twist(&lines, &mut rng))
+        })
+        .collect()
 }
 
 fn timestamp(value: &str) -> Option<DateTime<Utc>> {
@@ -371,6 +395,16 @@ mod tests {
         assert_ne!(tensors[0].terms(), tensors[1].terms());
         let again = random_cubic_tensors(&[1000]);
         assert_eq!(tensors[0].terms(), again[0].terms());
+    }
+
+    #[test]
+    fn relabeled_and_twist_controls_are_seeded_and_differ_by_seed() {
+        let relabeled = relabeled_cubic_tensors(&[1000, 1001, 1002]);
+        assert!(relabeled.iter().all(|tensor| tensor.term_count() == 1848));
+        assert_eq!(relabeled[0].terms(), relabeled_cubic_tensors(&[1000])[0].terms());
+        let twists = alternative_twist_tensors(&[1000, 1001]);
+        assert_ne!(twists[0].terms(), twists[1].terms());
+        assert_eq!(twists[1].terms(), alternative_twist_tensors(&[1001])[0].terms());
     }
 
     #[test]

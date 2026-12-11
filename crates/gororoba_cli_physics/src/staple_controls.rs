@@ -493,6 +493,33 @@ impl SparseCubicTensor {
         Ok(Self { terms })
     }
 
+    /// The same tensor read through a relabeling of the staple coordinates
+    /// (`staple_relabeling`): T'(x, y, z) = T(Px, Py, Pz). Every permutation
+    /// of a two-bit index is affine over GF(2), so the relabeling p satisfies
+    /// p(i) ^ p(j) ^ p(k) = p(i ^ j ^ k); the XOR output grading is kept up
+    /// to a permutation of outputs, which leaves the norm unchanged. The
+    /// relabeled associator keeps every identity of the associator and, since
+    /// a steady staple maps to a steady staple, its second-order response to
+    /// a departure from a steady field; only the assignment of lags and
+    /// channels to basis elements changes.
+    pub fn relabeled(&self, seed: u64) -> Self {
+        let (target, sign) = staple_relabeling(seed);
+        let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
+            self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
+        let mut terms = Vec::with_capacity(self.terms.len());
+        for i in 0..STAPLE_DIM {
+            for j in 0..STAPLE_DIM {
+                for k in 0..STAPLE_DIM {
+                    let source = (target[i] as u8, target[j] as u8, target[k] as u8);
+                    if let Some(&c) = coefficient.get(&source) {
+                        terms.push((i as u8, j as u8, k as u8, c * sign[i] * sign[j] * sign[k]));
+                    }
+                }
+            }
+        }
+        Self { terms }
+    }
+
     /// Number of nonzero terms.
     pub fn term_count(&self) -> usize {
         self.terms.len()
@@ -557,6 +584,29 @@ impl SparseCubicTensor {
             .map(|k| self.normalized_score(&staples[k], &staples[k + 1], &staples[k + 2]))
             .collect()
     }
+}
+
+/// A relabeling of the staple coordinates that the staple packing admits:
+/// one permutation of the four lag blocks, one permutation of the four
+/// channels applied inside every block and one sign per channel, drawn from a
+/// seeded ChaCha8 stream. Coordinate n maps to `target[n]` with sign
+/// `sign[n]`, so a steady staple (q, q, q, q) maps to a steady staple.
+fn staple_relabeling(seed: u64) -> ([usize; STAPLE_DIM], [i8; STAPLE_DIM]) {
+    let mut rng = ChaCha8Rng::seed_from_u64(seed);
+    let mut permutation = || {
+        let mut order = [0_usize, 1, 2, 3];
+        for last in (1..4).rev() {
+            order.swap(last, rng.random_range(0..=last));
+        }
+        order
+    };
+    let lags = permutation();
+    let channels = permutation();
+    let signs: [i8; 4] = std::array::from_fn(|_| if rng.random_range(0..2) == 0 { 1 } else { -1 });
+    (
+        std::array::from_fn(|n| 4 * lags[n / 4] + channels[n % 4]),
+        std::array::from_fn(|n| signs[n % 4]),
+    )
 }
 
 /// Apply a channel permutation to (Bx, By, Bz) rows before embedding.
@@ -761,6 +811,42 @@ mod tests {
         assert!(flexible.normalized_score(&steady, &w, &steady) < 1e-12);
         assert!(flexible.normalized_score(&w, &steady, &steady) > 1e-6);
         assert!(flexible.normalized_score(&steady, &steady, &w) > 1e-6);
+    }
+
+    #[test]
+    fn relabeled_associator_is_the_associator_of_relabeled_staples() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let vector = |shift: usize| -> [f64; STAPLE_DIM] {
+            std::array::from_fn(|n| {
+                1.0 - 0.07 * (((n + shift) * (n + 3 * shift + 1)) % 11) as f64
+            })
+        };
+        let (a, b, c) = (vector(0), vector(2), vector(5));
+        let steady = staple_embedding(&[[3.1, -4.2, 5.3]; 4])[0];
+        let mut distinct = 0;
+        for seed in [1000, 1001, 1002, 1003] {
+            let relabeled = canonical.relabeled(seed);
+            assert_eq!(relabeled.term_count(), canonical.term_count());
+            let (target, sign) = staple_relabeling(seed);
+            let apply = |v: &[f64; STAPLE_DIM]| {
+                let mut out = [0.0_f64; STAPLE_DIM];
+                for ((&to, &s), &value) in target.iter().zip(&sign).zip(v) {
+                    out[to] = f64::from(s) * value;
+                }
+                out
+            };
+            let score = relabeled.normalized_score(&a, &b, &c);
+            let direct = canonical.normalized_score(&apply(&a), &apply(&b), &apply(&c));
+            assert!((score - direct).abs() < 1e-12, "seed {seed}: {score} vs {direct}");
+            assert!(relabeled.normalized_score(&a, &b, &a) < 1e-12);
+            assert!(relabeled.normalized_score(&a, &steady, &steady) < 1e-12);
+            assert!(relabeled.normalized_score(&steady, &steady, &a) < 1e-12);
+            if (score - canonical.normalized_score(&a, &b, &c)).abs() > 1e-6 {
+                distinct += 1;
+            }
+        }
+        assert!(distinct >= 2, "{distinct} of 4 relabelings change the score");
     }
 
     #[test]
