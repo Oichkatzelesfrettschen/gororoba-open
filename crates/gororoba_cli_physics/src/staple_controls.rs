@@ -1822,12 +1822,19 @@ mod tests {
         assert!(!is_zero(&bracket_of(&radial_trending)));
         assert!(is_zero(&bracket_of(&radial_steady)));
         // The bracket is not nonzero on every trend with an alternation: a signal in channel 0
-        // alone stays in the associative span of e_0, e_4, e_8, e_12.
-        let single_channel: Vec<[i64; 4]> = (0..6_i64)
-            .map(|t| [2 + 3 * t + if t % 2 == 0 { 5 } else { -5 }, 0, 0, 0])
-            .collect();
-        assert!(parity_stencil_vanishes(&single_channel));
-        assert!(is_zero(&bracket_of(&single_channel)));
+        // alone stays in the associative span of e_0, e_4, e_8, e_12. The same signal in any
+        // other channel has a nonzero bracket.
+        for channel in 0..4 {
+            let single_channel: Vec<[i64; 4]> = (0..6_i64)
+                .map(|t| {
+                    let mut row = [0_i64; 4];
+                    row[channel] = 2 + 3 * t + if t % 2 == 0 { 5 } else { -5 };
+                    row
+                })
+                .collect();
+            assert!(parity_stencil_vanishes(&single_channel));
+            assert_eq!(is_zero(&bracket_of(&single_channel)), channel == 0, "channel {channel}");
+        }
     }
 
     #[test]
