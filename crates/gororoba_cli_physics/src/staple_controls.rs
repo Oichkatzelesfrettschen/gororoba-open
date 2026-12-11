@@ -1677,8 +1677,19 @@ mod tests {
             }
             assert_eq!(census, [8, 8, 8]);
             for class in 0..CHANNEL_CLASS_COUNT {
-                let value = response(0, class, amplitude);
-                assert!(value < 1e-6 * largest, "class {class}: {value} of {largest}");
+                let in_class: Vec<f64> =
+                    (0..LAG_ORDER_COUNT).map(|lag| response(lag, class, amplitude)).collect();
+                let top = in_class.iter().copied().fold(0.0, f64::max);
+                assert!(top > 1.0, "class {class}: largest scaled response {top}");
+                for (order, &value) in orders.iter().zip(&in_class) {
+                    let parity = trend_parity(order).abs();
+                    let label = format!("class {class} order {order:?}: {value} of {top}");
+                    if parity == 0 {
+                        assert!(value < 1e-6 * top, "{label}");
+                    } else {
+                        assert!((value / top - f64::from(parity) / 4.0).abs() < 1e-3, "{label}");
+                    }
+                }
             }
         }
     }
@@ -1795,6 +1806,28 @@ mod tests {
         assert!(is_zero(&bracket_of(&steady)));
         assert!(!is_zero(&bracket_of(&trending)));
         assert!(!is_zero(&bracket_of(&parallel)));
+        // A field along the direction (3, 4, 0) with its magnitude as the fourth channel, the
+        // constraint of the measured staples.
+        let radial = |slope: i64| -> Vec<[i64; 4]> {
+            (0..6_i64)
+                .map(|t| {
+                    let value = 10 + slope * t + if t % 2 == 0 { 1 } else { -1 };
+                    [3 * value, 4 * value, 0, 5 * value]
+                })
+                .collect()
+        };
+        let (radial_trending, radial_steady) = (radial(1), radial(0));
+        assert!(parity_stencil_vanishes(&radial_trending));
+        assert!(parity_stencil_vanishes(&radial_steady));
+        assert!(!is_zero(&bracket_of(&radial_trending)));
+        assert!(is_zero(&bracket_of(&radial_steady)));
+        // The bracket is not nonzero on every trend with an alternation: a signal in channel 0
+        // alone stays in the associative span of e_0, e_4, e_8, e_12.
+        let single_channel: Vec<[i64; 4]> = (0..6_i64)
+            .map(|t| [2 + 3 * t + if t % 2 == 0 { 5 } else { -5 }, 0, 0, 0])
+            .collect();
+        assert!(parity_stencil_vanishes(&single_channel));
+        assert!(is_zero(&bracket_of(&single_channel)));
     }
 
     #[test]
