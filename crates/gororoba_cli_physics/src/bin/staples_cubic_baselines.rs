@@ -1715,6 +1715,49 @@ mod tests {
         }
     }
 
+    /// The counts the results file reads off the 192 point gains of each arm: every control of
+    /// trend class 0 gains more than every control of class 4, the lag translations of class 0
+    /// lie below its bit-exchange coset, and 47 / 44 / 48 controls gain more than the canonical
+    /// assignment.
+    #[test]
+    fn committed_lag_table_carries_the_counts_of_the_reading() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let table = read_record(&root.join("lag_order_table.json")).unwrap();
+        let translations = ["0123", "1032", "2301", "3210"];
+        let exchanged = ["0213", "1302", "2031", "3120"];
+        let lowest = |values: &[f64]| values.iter().copied().fold(f64::INFINITY, f64::min);
+        let highest = |values: &[f64]| values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        let mut ranks = Vec::new();
+        for arm in ARMS {
+            let orders = table["arms"][arm]["orders"].as_array().unwrap();
+            let gains = |keep: &dyn Fn(&Value) -> bool| -> Vec<f64> {
+                orders
+                    .iter()
+                    .filter(|&entry| keep(entry))
+                    .flat_map(|entry| entry["d_r_by_class"].as_array().unwrap())
+                    .map(|value| value.as_f64().unwrap())
+                    .collect()
+            };
+            let of_class = |parity: i64| {
+                gains(&|entry: &Value| entry["lag_parity"].as_i64().unwrap().abs() == parity)
+            };
+            let of_orders = |names: &[&str]| {
+                gains(&|entry: &Value| names.contains(&entry["order"].as_str().unwrap()))
+            };
+            let (blind, half, full) = (of_class(0), of_class(2), of_class(4));
+            assert_eq!((blind.len(), half.len(), full.len()), (64, 64, 64), "{arm}");
+            assert!(lowest(&blind) > highest(&full), "{arm}: classes 0 and 4 overlap");
+            let (near, far) = (of_orders(&translations), of_orders(&exchanged));
+            assert_eq!((near.len(), far.len()), (32, 32), "{arm}");
+            assert!(highest(&near) < lowest(&far), "{arm}: the two cosets of class 0 overlap");
+            let canonical = table["arms"][arm]["identity_member"]["d_r"].as_f64().unwrap();
+            let all = gains(&|_: &Value| true);
+            assert_eq!(all.len(), 192, "{arm}");
+            ranks.push(all.iter().filter(|&&gain| gain > canonical).count());
+        }
+        assert_eq!(ranks, [47, 44, 48]);
+    }
+
     #[test]
     fn committed_lag_order_records_are_admitted() {
         let root = repo_root::path!("data/output/audit/associator-lag-order");
