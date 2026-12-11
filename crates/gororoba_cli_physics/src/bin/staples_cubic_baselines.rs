@@ -1584,6 +1584,44 @@ mod tests {
     }
 
     #[test]
+    fn committed_lag_order_records_are_admitted() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let mut families: Vec<(String, Control, Option<usize>, usize)> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| (format!("class-{class}"), Control::RelabeledEnumerated, Some(class), 0))
+            .collect();
+        families.push(("curvature".to_owned(), Control::Curvature, None, REPLICATES));
+        families.push(("wedge".to_owned(), Control::Wedge, None, 0));
+        for (directory, control, channel_class, draws) in families {
+            let out_dir = root.join(&directory);
+            let controls = *control.admitted_controls().end();
+            let identity = RunIdentity { control, channel_class, controls, pairs: false };
+            let expected = steady_responses(&control_columns(&identity).unwrap());
+            let mut point_stage = None;
+            let mut bootstrap_stage = None;
+            for arm in ARMS {
+                let records = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
+                assert_eq!(records.len(), draws, "{directory} {arm}");
+                for record in &records {
+                    admit(record, arm, (control, channel_class), &mut bootstrap_stage).unwrap();
+                }
+                let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
+                admit(&point, arm, (control, channel_class), &mut point_stage).unwrap();
+                let response: Vec<f64> =
+                    serde_json::from_value(point["control_steady_response"].clone()).unwrap();
+                assert_eq!(response.len(), expected.len(), "{directory} {arm}");
+                for (value, generated) in response.into_iter().zip(&expected) {
+                    assert!((value - generated).abs() < 1e-12, "{directory} {arm}: {value}");
+                    assert!(value < 1e-9, "{directory} {arm}: {value}");
+                }
+            }
+            assert_eq!(point_stage, Some(identity), "{directory}");
+            if draws > 0 {
+                assert_eq!(bootstrap_stage, Some(identity), "{directory}");
+            }
+        }
+    }
+
+    #[test]
     fn statistics_follow_the_declared_contrasts() {
         let mut auc = serde_json::Map::new();
         for (name, value) in [
