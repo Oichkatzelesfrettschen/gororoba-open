@@ -970,6 +970,8 @@ mod tests {
             ("results", Control::Free, REPLICATES, false),
             ("results-flexible", Control::Flexible, 0, false),
             ("results-flexible-pairs", Control::Flexible, 0, true),
+            ("results-relabeled", Control::Relabeled, 0, false),
+            ("results-twist", Control::Twist, 0, false),
         ] {
             let out_dir = root.join(directory);
             let mut point_stage = None;
@@ -982,6 +984,18 @@ mod tests {
                 }
                 let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
                 admit(&point, arm, control, &mut point_stage).unwrap();
+                let second_order = match control {
+                    Control::Relabeled => true,
+                    Control::Twist => false,
+                    Control::Free | Control::Flexible => continue,
+                };
+                let response: Vec<f64> =
+                    serde_json::from_value(point["control_steady_response"].clone()).unwrap();
+                assert_eq!(response.len(), 19, "{directory} {arm}");
+                for value in response {
+                    assert_eq!(value < 1e-9, second_order, "{directory} {arm}: {value}");
+                    assert!(second_order || value > 1e-3, "{directory} {arm}: {value}");
+                }
             }
             assert_eq!(point_stage, Some(RunIdentity { control, controls: 19, pairs }));
             if draws > 0 {
