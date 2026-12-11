@@ -498,12 +498,18 @@ impl SparseCubicTensor {
     /// of a two-bit index is affine over GF(2), so the relabeling p satisfies
     /// p(i) ^ p(j) ^ p(k) = p(i ^ j ^ k); the XOR output grading is kept up
     /// to a permutation of outputs, which leaves the norm unchanged. The
-    /// relabeled associator keeps every identity of the associator and, since
-    /// a steady staple maps to a steady staple, its second-order response to
-    /// a departure from a steady field; only the assignment of lags and
-    /// channels to basis elements changes.
+    /// stored tensor is that contraction with its outputs permuted, so it
+    /// keeps the norm of every contraction and with it each vanishing identity
+    /// of the associator; since a steady staple maps to a steady staple, it
+    /// keeps the second-order response to a departure from a steady field.
+    /// The 9216 relabelings give 192 distinct score functions: the signs act
+    /// through their parity alone and channel permutations in classes of three.
     pub fn relabeled(&self, seed: u64) -> Self {
         let (target, sign) = staple_relabeling(seed);
+        self.relabeled_by(&target, &sign)
+    }
+
+    fn relabeled_by(&self, target: &[usize; STAPLE_DIM], sign: &[i8; STAPLE_DIM]) -> Self {
         let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
             self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
         let mut terms = Vec::with_capacity(self.terms.len());
@@ -603,6 +609,17 @@ fn staple_relabeling(seed: u64) -> ([usize; STAPLE_DIM], [i8; STAPLE_DIM]) {
     let lags = permutation();
     let channels = permutation();
     let signs: [i8; 4] = std::array::from_fn(|_| if rng.random_range(0..2) == 0 { 1 } else { -1 });
+    relabeling(&lags, &channels, &signs)
+}
+
+/// The coordinate map of one relabeling: coordinate n of lag block n / 4 and
+/// channel n % 4 goes to block `lags[n / 4]`, channel `channels[n % 4]`, with
+/// the sign of its channel.
+fn relabeling(
+    lags: &[usize; 4],
+    channels: &[usize; 4],
+    signs: &[i8; 4],
+) -> ([usize; STAPLE_DIM], [i8; STAPLE_DIM]) {
     (
         std::array::from_fn(|n| 4 * lags[n / 4] + channels[n % 4]),
         std::array::from_fn(|n| signs[n % 4]),
@@ -847,6 +864,67 @@ mod tests {
             }
         }
         assert!(distinct >= 2, "{distinct} of 4 relabelings change the score");
+    }
+
+    #[test]
+    fn relabeling_family_holds_192_score_functions() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let vector = |shift: usize| -> [f64; STAPLE_DIM] {
+            std::array::from_fn(|n| {
+                (0.37 * (n * n + 3 * shift * n + shift + 1) as f64).sin() + 0.1 * shift as f64
+            })
+        };
+        let probes = [[vector(1), vector(2), vector(3)], [vector(4), vector(5), vector(6)]];
+        let mut permutations = Vec::new();
+        for a in 0..4_usize {
+            for b in (0..4).filter(|&b| b != a) {
+                for c in (0..4).filter(|&c| c != a && c != b) {
+                    permutations.push([a, b, c, 6 - a - b - c]);
+                }
+            }
+        }
+        assert_eq!(permutations.len(), 24);
+        let mut classes = std::collections::HashMap::<String, usize>::new();
+        for lags in &permutations {
+            for channels in &permutations {
+                for mask in 0..16_u8 {
+                    let signs: [i8; 4] =
+                        std::array::from_fn(|bit| if mask >> bit & 1 == 1 { -1 } else { 1 });
+                    let (target, sign) = relabeling(lags, channels, &signs);
+                    let apply = |v: &[f64; STAPLE_DIM]| {
+                        let mut out = [0.0_f64; STAPLE_DIM];
+                        for ((&to, &s), &value) in target.iter().zip(&sign).zip(v) {
+                            out[to] = f64::from(s) * value;
+                        }
+                        out
+                    };
+                    let key = probes
+                        .iter()
+                        .map(|[a, b, c]| {
+                            let score = canonical.normalized_score(&apply(a), &apply(b), &apply(c));
+                            format!("{score:.9e}")
+                        })
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    *classes.entry(key).or_default() += 1;
+                }
+            }
+        }
+        assert_eq!(classes.len(), 192);
+        assert!(classes.values().all(|&members| members == 48));
+        let (target, sign) = relabeling(&[1, 0, 3, 2], &[2, 3, 0, 1], &[1, -1, 1, 1]);
+        let [a, b, c] = &probes[0];
+        let apply = |v: &[f64; STAPLE_DIM]| {
+            let mut out = [0.0_f64; STAPLE_DIM];
+            for ((&to, &s), &value) in target.iter().zip(&sign).zip(v) {
+                out[to] = f64::from(s) * value;
+            }
+            out
+        };
+        let stored = canonical.relabeled_by(&target, &sign).normalized_score(a, b, c);
+        let direct = canonical.normalized_score(&apply(a), &apply(b), &apply(c));
+        assert!((stored - direct).abs() < 1e-12, "{stored} vs {direct}");
     }
 
     #[test]
