@@ -1747,6 +1747,11 @@ mod tests {
             let (blind, half, full) = (of_class(0), of_class(2), of_class(4));
             assert_eq!((blind.len(), half.len(), full.len()), (64, 64, 64), "{arm}");
             assert!(lowest(&blind) > highest(&full), "{arm}: classes 0 and 4 overlap");
+            for entry in orders {
+                let order = entry["order"].as_str().unwrap();
+                let named = translations.contains(&order) || exchanged.contains(&order);
+                assert_eq!(named, entry["lag_parity"].as_i64().unwrap() == 0, "{arm}: {order}");
+            }
             let (near, far) = (of_orders(&translations), of_orders(&exchanged));
             assert_eq!((near.len(), far.len()), (32, 32), "{arm}");
             assert!(highest(&near) < lowest(&far), "{arm}: the two cosets of class 0 overlap");
