@@ -6,14 +6,20 @@
 //! extended by bispectrum columns of the same six-row windows and by random cubic forms of
 //! the associator's degree and receptive field. `--control flexible` ties the sign of each
 //! (k, j, i) term to minus its (i, j, k) partner, so the control keeps the flexible law
-//! [x, y, x] = 0 that makes the associator vanish on a steady field.
+//! [x, y, x] = 0 that makes the associator vanish on a steady field. `--control relabeled`
+//! reads the associator through packing-admitted relabelings of the staple coordinates and
+//! `--control twist` uses the associators of random basis-alternative twists. Each record
+//! carries the response of its controls with a steady staple in two adjacent slots, which
+//! is zero for a control that shares the associator's second-order response.
 
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, ValueEnum};
 use gororoba_cli_physics::{
+    staple_associator::{STAPLE_DIM, staple_embedding},
     staple_calibration::{PreparedDataset, prepare},
     staple_cubic_baselines::{
-        BISPECTRUM_FEATURES, extra_columns, flexible_cubic_tensors, random_cubic_tensors,
+        BISPECTRUM_FEATURES, alternative_twist_tensors, extra_columns, flexible_cubic_tensors,
+        random_cubic_tensors, relabeled_cubic_tensors,
     },
     staple_logistic::{fit_irls, weighted_auc},
 };
@@ -48,6 +54,8 @@ const REPLICATES: usize = 100;
 const REPRODUCTION_TOLERANCE: f64 = 1e-7;
 /// Bootstrap draws the reproduction check compares (the retained E-281 draws 0..3).
 const REPRODUCED_DRAWS: usize = 3;
+/// Field of the steady staple in the steady-response probe of a control.
+const STEADY_FIELD: [f64; 3] = [3.1, -4.2, 5.3];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 enum Control {
@@ -55,6 +63,10 @@ enum Control {
     Free,
     /// Signs of each outer-swap pair (i, j, k), (k, j, i) tied opposite.
     Flexible,
+    /// The associator read through a relabeling of lags and channels.
+    Relabeled,
+    /// The associator of a random basis-alternative twist.
+    Twist,
 }
 
 impl Control {
@@ -62,6 +74,8 @@ impl Control {
         match self {
             Control::Free => "free",
             Control::Flexible => "flexible",
+            Control::Relabeled => "relabeled",
+            Control::Twist => "twist",
         }
     }
 }
@@ -732,7 +746,15 @@ fn main() -> Result<()> {
     let tensors = match args.control {
         Control::Free => random_cubic_tensors(&CONTROL_SEEDS),
         Control::Flexible => flexible_cubic_tensors(&CONTROL_SEEDS)?,
+        Control::Relabeled => relabeled_cubic_tensors(&CONTROL_SEEDS),
+        Control::Twist => alternative_twist_tensors(&CONTROL_SEEDS),
     };
+    let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
+    let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
+    let steady_response: Vec<f64> = tensors[..args.controls]
+        .iter()
+        .map(|tensor| tensor.normalized_score(&probe, &steady, &steady))
+        .collect();
     let identity =
         RunIdentity { control: args.control, controls: args.controls, pairs: args.control_pairs };
     let extra = extra_columns(&args.input_root, &data, &tensors, WARMUP)?;
@@ -775,7 +797,8 @@ fn main() -> Result<()> {
                     test_rows: &test_rows,
                     test_counts: &test_counts_fixed,
                 };
-                let record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
+                let mut record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
+                record["control_steady_response"] = json!(steady_response);
                 write_atomic(&path, &record)?;
             }
         }
@@ -805,7 +828,9 @@ fn main() -> Result<()> {
                         test_rows: &test_rows,
                         test_counts: &test_counts,
                     };
-                    let record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
+                    let mut record =
+                        evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
+                    record["control_steady_response"] = json!(steady_response);
                     write_atomic(
                         &args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json")),
                         &record,
