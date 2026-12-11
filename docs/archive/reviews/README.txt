@@ -34,4 +34,5 @@ during their review. Paths are repository-relative.
 - magic-square-dimensions/README.txt: Review record: algebra: shared E8 coordinate basis and Freudenthal-Tits dimensions
 - associator-cubic-baselines/README.txt: Review record: gororoba_cli_physics: bispectrum and random-cubic baselines for the associator increment
 - associator-lag-order-controls/README.txt: Review record: gororoba_cli_physics: lag-order, curvature and wedge controls of the associator increment
+- c1741-cubic-and-lag-order-successors/README.txt: Review record: registry transition of C-1741 (kept Verified) with two Provisional successors
 - lie-e8-basis/README.txt: E8 extensions, Atlas simple vectors and Lie-only CI
