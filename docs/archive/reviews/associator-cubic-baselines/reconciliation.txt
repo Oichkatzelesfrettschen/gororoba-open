@@ -28,7 +28,9 @@ Path abbreviations:
 Dispositions: "Fixed in SHA" names the commit that changed the source or record; "Stated as a limit"
 names the results-file line that states it; "Refuted" cites the line that contradicts the finding;
 "Boundary" names what holds a true finding outside this change. A finding about the text of the
-pull request reads "Fixed in the pull-request body" with the date of that body.
+pull request reads "Fixed in the pull-request body" with the date of that body. Line numbers of
+res are those of the file at 4d0d3918; 7352ed0d inserts one line after res:32 and seven after
+res:147, and a verdict that cites 7352ed0d names its line by table and key.
 
 Rows: 88 (pass 1: codex 18, agy 12; pass 2: codex 15, agy 20; pass 3: codex 12, agy 11).
 Dispositions: Fixed 54 (44 in a commit, 10 in the pull-request body); Stated as a limit 18;
@@ -274,7 +276,7 @@ Refuted 1; Boundary 15.
             tree.
   Verdict:  Fixed in the pull-request body of 2026-12-11: the table holds point values only and
             the bootstrap stage has its own sentence; the per-arm bootstrap means stay in
-            res:21-23.
+            [run_free].
 
 1-agy-3d (High)
   Finding:  PR prose misstates the design (either a bispectrum or a random cubic, while D_primary
@@ -613,8 +615,8 @@ Refuted 1; Boundary 15.
   Check:    Tree side: res:106 states the joint gain d_ra at 2.48 / 2.46 / 2.22 times D_A and that
             its source is not isolated. The body is not in the tree.
   Verdict:  Fixed in the pull-request body of 2026-12-11: it states the joint gain of the
-            associator with a flexible or twist control and that its source is not isolated
-            (res:106).
+            associator with a flexible or twist control and that its source is not isolated (the
+            measured line of Q3).
 
 2-agy-4e (High)
   Finding:  The PR body validation cites head b23079be, one commit behind 2cc6dfd9, and elides the
@@ -732,7 +734,8 @@ Refuted 1; Boundary 15.
   Check:    Computed with jq on rec results-relabeled/point-*.json: the maximum is
             1.490750124090607e-16 in every arm. e28c1333 changed res:15 to at most 1.5e-16, but
             res:121 still reads at most 1.49e-16. The verdict (below 1e-9) is unaffected.
-  Verdict:  Fixed in 7352ed0d: res:121 reads at most 1.5e-16, as res:15 does.
+  Verdict:  Fixed in 7352ed0d: the measured line of S1 reads at most 1.5e-16, as the evidence line
+            of [order] does.
 
 3-codex-8 (note)
   Finding:  The prediction file quotes two stale tied-sign d_ra values (0.00544838, 0.00722786)
@@ -889,3 +892,14 @@ the run of the head that carries this record.
 
 Open after this record: summarize() has no unit test beyond the reproduction guard (2-agy-3h), and
 the further run of 3-agy-8 takes its own pull request.
+
+Advisor, 2026-12-11, on this record at fb0c639c: four items. (1) The reproduction test had not yet
+compiled anywhere: the hosted bins job of the head that carries this line is its first build.
+(2) The ten body rows were written before the posted body was read back: each row's sentence is
+now confirmed in the posted body. (3) Values typed without their source open: the body table equals
+[run_free] and [run_flexible] d_primary; 246 of 250 and zero of 120 equal the registry statements
+of C-1742 and C-1744; a sentence that the summary records its control count was false (the summary
+holds no such key) and now names the model names of each record; a sentence that the earlier
+claims compare stand-alone scores had no source and is withdrawn. (4) Line citations of res went
+stale at 7352ed0d: the header now names the head they refer to. All four are fixed in the commit
+that carries this paragraph.
