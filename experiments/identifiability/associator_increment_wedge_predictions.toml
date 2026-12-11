@@ -1,7 +1,7 @@
 # Predictions for the increment-wedge control of the associator increment.
-# Written while the enumerated-family run was in progress: the point records of channel classes 0 and 1
-# existed, the records of classes 2 to 7 and of the curvature family (C_p, C_2) did not. No wedge column
-# had been computed on any data when this file was written.
+# Written while the enumerated-family run was in progress: the point records of channel classes 0 to 2
+# existed and the class-0 summary alone had been read; the records of classes 3 to 7 and of the curvature
+# family (C_p, C_2) did not exist. No wedge column had been computed on any data when this file was written.
 
 [scope]
 statement = "Seed-42 fold 0 of the E-281 prepared dataset, point stage, the three calibration arms, which share the fold and form one correlated result. D_X is the ROC-AUC increment of column X over the six-feature baseline B; D_A is the associator increment of associator_lag_order_predictions.toml. Every comparison is over B alone."
