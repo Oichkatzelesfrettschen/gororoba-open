@@ -30,6 +30,8 @@ pub fn generate_e6_roots() -> Vec<E8Root> {
 }
 
 /// Place the six-node E8 subdiagram in the subspace x0 = x1 = x2.
+/// The coordinates are those of `crate::e8_basis`; a weight written in another
+/// ambient frame pairs differently with these roots.
 /// Cycling ambient axes 2 through 7 moves its five integer-root axes to 3 through 7.
 pub fn e6_simple_roots() -> [E8Root; 6] {
     std::array::from_fn(|i| {
@@ -127,6 +129,32 @@ mod tests {
                 assert_eq!(derived, cartan[i][j], "E6 Cartan mismatch at ({i},{j})",);
             }
         }
+    }
+
+    /// The A2 Dynkin labels (x0 - x1, x1 - x2) split the 240 E8 roots into the 72 E6
+    /// roots, the six A2 roots and six fibers of 27 over the weights of 3 and its dual.
+    #[test]
+    fn e8_roots_branch_over_e6_and_a2() {
+        use std::collections::HashMap;
+
+        use crate::lie::e8::root_system::generate_e8_roots;
+
+        let mut fibers: HashMap<(i32, i32), usize> = HashMap::new();
+        for r in generate_e8_roots() {
+            let label = (
+                (r.coords[0] - r.coords[1]).round() as i32,
+                (r.coords[1] - r.coords[2]).round() as i32,
+            );
+            *fibers.entry(label).or_default() += 1;
+        }
+        assert_eq!(fibers.get(&(0, 0)), Some(&72));
+        for root in [(2, -1), (-1, 2), (1, 1), (-2, 1), (1, -2), (-1, -1)] {
+            assert_eq!(fibers.get(&root), Some(&1), "A2 root {root:?}");
+        }
+        for weight in [(1, 0), (-1, 1), (0, -1), (-1, 0), (1, -1), (0, 1)] {
+            assert_eq!(fibers.get(&weight), Some(&27), "weight {weight:?}");
+        }
+        assert_eq!(fibers.len(), 13);
     }
 
     #[test]

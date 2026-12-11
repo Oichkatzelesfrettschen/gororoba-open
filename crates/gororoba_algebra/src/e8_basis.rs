@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Standard Euclidean coordinates and node numbering shared by both E8 APIs.
 
 pub(crate) const SIMPLE_ROOTS: [[f64; 8]; 8] = [
@@ -53,4 +54,34 @@ pub(crate) fn root_coordinates() -> Vec<[f64; 8]> {
 
     assert_eq!(roots.len(), 240, "E8 should have exactly 240 roots");
     roots
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dot(a: &[f64; 8], b: &[f64; 8]) -> f64 {
+        a.iter().zip(b).map(|(x, y)| x * y).sum()
+    }
+
+    #[test]
+    fn roots_are_distinct_norm_two_vectors_containing_the_simple_roots() {
+        let roots = root_coordinates();
+        for (i, r) in roots.iter().enumerate() {
+            assert_eq!(dot(r, r), 2.0, "root {i}");
+            assert!(roots[..i].iter().all(|s| s != r), "root {i} repeats");
+        }
+        for alpha in &SIMPLE_ROOTS {
+            assert!(roots.contains(alpha), "{alpha:?} is not a root");
+        }
+    }
+
+    #[test]
+    fn simple_root_gram_matrix_is_the_cartan_table() {
+        for (i, a) in SIMPLE_ROOTS.iter().enumerate() {
+            for (j, b) in SIMPLE_ROOTS.iter().enumerate() {
+                assert_eq!(dot(a, b), f64::from(CARTAN[i][j]), "({i},{j})");
+            }
+        }
+    }
 }

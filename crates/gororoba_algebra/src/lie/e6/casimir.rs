@@ -109,7 +109,8 @@ pub fn casimir_physics(lambda: &[f64; 8]) -> f64 {
 }
 
 /// Highest weight of the 27-dim fundamental representation in the 8D ambient
-/// basis. This is `omega_1`, the fundamental weight dual to `beta_1`.
+/// basis of `crate::e8_basis`. This is `omega_1`, the fundamental weight dual to
+/// `beta_1`; `casimir_physics` takes weights in the same frame.
 pub fn highest_weight_27() -> [f64; 8] {
     let cartan = e6_cartan_matrix();
     // omega_1 has expansion (A^{-1})_{j,1} in the simple-root basis.
