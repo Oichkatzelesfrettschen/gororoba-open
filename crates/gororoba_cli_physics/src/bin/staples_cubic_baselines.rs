@@ -403,6 +403,15 @@ fn declared_identity(record: &Value, control: Control) -> Result<RunIdentity> {
 
 /// A record is admitted when its arm, control family and listed seeds match the identity
 /// and its ROC-AUC table holds exactly the identity's models, each a number in [0, 1].
+/// T(w, s, s) of each control, normalized, with s the staple of the steady field
+/// STEADY_FIELD and w a fixed vector off the steady subspace: zero for a control whose
+/// score is second order in the departure from a steady field.
+fn steady_responses(tensors: &[SparseCubicTensor]) -> Vec<f64> {
+    let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
+    let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
+    tensors.iter().map(|tensor| tensor.normalized_score(&probe, &steady, &steady)).collect()
+}
+
 fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()> {
     ensure!(record["arm"] == arm, "record holds another arm");
     let family = record_family(record)?;
@@ -424,6 +433,27 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
     for (name, value) in table {
         let auc = value.as_f64().with_context(|| format!("model {name} has no numeric ROC-AUC"))?;
         ensure!((0.0..=1.0).contains(&auc), "model {name} has ROC-AUC {auc} outside [0, 1]");
+    }
+    match record.get("control_steady_response") {
+        Some(response) => {
+            let response = response.as_array().context("steady response is not an array")?;
+            ensure!(
+                response.len() == identity.controls,
+                "record holds {} steady responses for {} controls",
+                response.len(),
+                identity.controls
+            );
+            for value in response {
+                let value = value.as_f64().context("steady response is not numeric")?;
+                ensure!(value.is_finite() && value >= 0.0, "steady response {value} is no norm");
+            }
+        }
+        // The free and tied-sign records on file predate the field.
+        None => ensure!(
+            matches!(identity.control, Control::Free | Control::Flexible),
+            "record of the {} family holds no steady response",
+            identity.control.label()
+        ),
     }
     Ok(())
 }
@@ -749,12 +779,7 @@ fn main() -> Result<()> {
         Control::Relabeled => relabeled_cubic_tensors(&CONTROL_SEEDS),
         Control::Twist => alternative_twist_tensors(&CONTROL_SEEDS),
     };
-    let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
-    let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
-    let steady_response: Vec<f64> = tensors[..args.controls]
-        .iter()
-        .map(|tensor| tensor.normalized_score(&probe, &steady, &steady))
-        .collect();
+    let steady_response = steady_responses(&tensors[..args.controls]);
     let identity =
         RunIdentity { control: args.control, controls: args.controls, pairs: args.control_pairs };
     let extra = extra_columns(&args.input_root, &data, &tensors, WARMUP)?;
@@ -933,6 +958,21 @@ mod tests {
         let mut listed = record.clone();
         listed["control_seeds"] = json!([1000]);
         assert!(check_record(&listed, "daily_file", &free).is_err());
+        let relabeled = RunIdentity { control: Control::Relabeled, ..free };
+        let bare = record_for("daily_file", &relabeled);
+        assert!(check_record(&bare, "daily_file", &relabeled).is_err());
+        for (response, admitted) in [
+            (json!([0.0, 1e-17]), true),
+            (json!([0.0]), false),
+            (json!([0.0, -1e-17]), false),
+            (json!([0.0, "0"]), false),
+            (json!(0.0), false),
+        ] {
+            let mut with_response = bare.clone();
+            with_response["control_steady_response"] = response.clone();
+            let verdict = check_record(&with_response, "daily_file", &relabeled);
+            assert_eq!(verdict.is_ok(), admitted, "{response}");
+        }
     }
 
     #[test]
@@ -964,8 +1004,7 @@ mod tests {
 
     #[test]
     fn committed_records_are_admitted() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/output/audit/associator-cubic-baselines");
+        let root = repo_root::path!("data/output/audit/associator-cubic-baselines");
         for (directory, control, draws, pairs) in [
             ("results", Control::Free, REPLICATES, false),
             ("results-flexible", Control::Flexible, 0, false),
@@ -984,15 +1023,17 @@ mod tests {
                 }
                 let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
                 admit(&point, arm, control, &mut point_stage).unwrap();
-                let second_order = match control {
-                    Control::Relabeled => true,
-                    Control::Twist => false,
+                let (second_order, generated) = match control {
+                    Control::Relabeled => (true, relabeled_cubic_tensors(&CONTROL_SEEDS)),
+                    Control::Twist => (false, alternative_twist_tensors(&CONTROL_SEEDS)),
                     Control::Free | Control::Flexible => continue,
                 };
                 let response: Vec<f64> =
                     serde_json::from_value(point["control_steady_response"].clone()).unwrap();
-                assert_eq!(response.len(), 19, "{directory} {arm}");
-                for value in response {
+                let generated = steady_responses(&generated);
+                assert_eq!(response.len(), generated.len(), "{directory} {arm}");
+                for (value, expected) in response.into_iter().zip(generated) {
+                    assert!((value - expected).abs() < 1e-12, "{directory} {arm}: {value}");
                     assert_eq!(value < 1e-9, second_order, "{directory} {arm}: {value}");
                     assert!(second_order || value > 1e-3, "{directory} {arm}: {value}");
                 }
