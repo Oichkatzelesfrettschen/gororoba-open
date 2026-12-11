@@ -278,7 +278,7 @@ pub fn tits_dimension(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
 /// - Der(R) = 0: a derivation kills 1, hence every real multiple of it.
 /// - Der(C) = 0: differentiating i^2 = -1 gives 2i D(i) = 0, so D(i) = 0.
 /// - Der(H) = so(3), dimension 3: the inner derivations of the quaternions.
-/// - Der(O) = g2, dimension 14; `construction::exceptional_bridge` computes this basis.
+/// - Der(O) = g2, dimension 14; `construction::g2_automorphisms` computes this basis.
 pub fn derivation_algebra_dim(a: DivisionAlgebra) -> usize {
     match a {
         DivisionAlgebra::R => 0,
