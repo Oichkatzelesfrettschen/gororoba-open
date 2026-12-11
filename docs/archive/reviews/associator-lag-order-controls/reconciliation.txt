@@ -1,0 +1,250 @@
+# Reconciliation: codex and agy reviews of PR 343 (lag-order, curvature and wedge controls)
+
+Reviewers: codex (gpt-6.2-sol, high) and agy (gemini-4-neon-high), read-only, two passes of two
+reviewers each on one brief per pass. Pass 1 read 95422fcc (the whole change). Pass 2 read 5227b861
+(the repairs of pass 1, commits c65dff47, f876ee53 and 5227b861). The repairs of pass 2 (97cdac90,
+c3200824, e0e62325, 29999d1b) were read by neither reviewer; the hosted review reads the final head.
+5227b861 was never compiled: its hosted validation job stopped at a tool download (HTTP 403) before
+rustc ran. Every row was checked against the tree at 29999d1b on branch
+associator-lag-order-controls. The checks used file reads, git, rg and exact or floating-point
+arithmetic on the committed JSON records in the authoring session; no build, test or run on the
+host of the review.
+
+Each row carries one disposition. Severity labels are the reporter labels. A finding with parts of
+different dispositions is split into lettered rows.
+
+Path abbreviations:
+  bin   crates/gororoba_cli_physics/src/bin/staples_cubic_baselines.rs
+  ctl   crates/gororoba_cli_physics/src/staple_controls.rs
+  scb   crates/gororoba_cli_physics/src/staple_cubic_baselines.rs
+  res   experiments/identifiability/associator_lag_order_results.toml
+  pred1 experiments/identifiability/associator_lag_order_predictions.toml (L0-L4, C1-C3)
+  rec   data/output/audit/associator-lag-order/ (class-0/ to class-7/, curvature/, wedge/,
+        lag_order_table.json)
+
+Dispositions: "Fixed in SHA" names the commit that changed the source or record; "Stated as a limit"
+names the results-file key that states it; "Refuted" gives the check that contradicts the finding;
+"Boundary" names what holds a true finding outside this change; "Open" inside a verdict names what
+stays undone.
+
+Rows: 28 (pass 1: codex 6, agy 13; pass 2: codex 6, agy 3).
+Dispositions: Fixed 21; Stated as a limit 2; Refuted 1; Boundary 4. One fixed row
+(1-codex-2) keeps an Open part: no record binds a digest of its resample or its inputs.
+
+Both reviewers recomputed the fifteen verdicts and the descriptive rows of res from rec at pass 1,
+and every number of the changed lines at pass 2, at the printed precision.
+
+1-codex-1 (High)
+  Finding:  The reading says a four-sample statistic "accounts for" the associator increment, that a
+            stencil energy "absorbs" it and that the sign table has "no measured role"; the design
+            compares ROC-AUC gains and conditional gains and identifies none of these.
+  Check:    res [reading].classical and .claim at 95422fcc held the three phrases. The upper
+            endpoints of A beside C_p over B+S are 0.006 / 0.032 / 0.132 of D_SA; two upper
+            endpoints of A beside C_2 over B+S exceed D_SA (rec curvature/summary.json,
+            bootstrap.by_control).
+  Verdict:  Fixed in 5227b861, e0e62325 and 29999d1b: the reading states the interval endpoints and
+            draw counts, the claim sentence reads "establish no predictive advantage specific to the
+            canonical sign table", and the shared-roughness account is labeled a hypothesis.
+
+1-codex-2 (High)
+  Finding:  Bootstrap admission checks file names and identity fields only: a draw copied to a
+            second index, or a draw of another dataset with the same identity fields, is admitted.
+  Check:    bin bootstrap_records and check_record read no draw index and no input digest. The 300
+            curvature draws equal the earlier bootstrap on B, B+A, B+S, B+S+A at each index, with
+            100 distinct (B, B+A) pairs per arm (session arithmetic on rec).
+  Verdict:  Fixed in f876ee53 for the committed records: test
+            committed_curvature_draws_pair_with_the_earlier_bootstrap fails on a swapped or
+            duplicated draw file. Open: a record holds no digest of its resample or inputs (res
+            [conditions].admission and .provenance state it).
+
+1-codex-3 (Medium)
+  Finding:  The [mechanism] formula of the lag-order prediction file is the direct reading and its
+            lists are the inverse reading; the results file says the sentence "leaves its direction
+            open".
+  Check:    pred1 [mechanism] writes L(p) on the relabeling; pred1 [prior] fresh lists 1320 under
+            |L| = 2 and 0312, 1203 under |L| = 4, where the direct formula gives 4, 2, 2. Under the
+            direct reading L1 holds on 48 of 48 pairs, L2 fails (0.001361), L4 is -0.668 (rec
+            lag_order_table.json).
+  Verdict:  Fixed in 5227b861: res [convention] names the conflict, states that the labeled strings
+            are the scored text and adds L1 to the sensitivity sentence. pred1 keeps its bytes.
+
+1-codex-4 (Medium)
+  Finding:  The admission test compares steady responses for point records only, under 1e-9 where L0
+            says 1e-12; draws are checked by shape; the lag table accepts a summary whose gain
+            vector is reordered against its ids.
+  Check:    bin committed_lag_order_records_are_admitted at 95422fcc; bin lag_order_table reads
+            d_r_by_control after checking control_ids only.
+  Verdict:  Fixed in f876ee53: assert_steady_response holds point records and draws to 1e-12 against
+            the generated columns; committed_lag_order_summaries_and_table_follow_their_records
+            recomputes each summary from its records (gains are read by model name) and the table
+            from the summaries.
+
+1-codex-5 (Medium)
+  Finding:  The kernel statement reads as universal; a signal in channel 0 alone has a zero
+            associator; no test uses a fourth channel equal to the magnitude.
+  Check:    Exact integers: channel-0 signal zero; field (3 + t + (-1)^t, 0, 0) with its magnitude
+            has coefficient 64 on e_3; field (3, 4, 0)(10 + t + (-1)^t) with magnitude has largest
+            entry 8000 (session arithmetic with the repository doubling rule).
+  Verdict:  Fixed in c65dff47 and 5227b861: the test adds the magnitude-constrained field (nonzero
+            with a slope, zero without) and the one-channel signal; res [structure].kernel says
+            "nonzero in some cases and zero in others". See 2-agy-1 for the channel correction.
+
+1-codex-6 (Low)
+  Finding:  The wedge reading hides the sign of the rolling arm; W1 and W3 reject an ordering of
+            ROC-AUC gains and leave the expansion untested.
+  Check:    res [run_wedge] a_beside_w: 0.346 / 0.017 / -0.067 of D_A.
+  Verdict:  Fixed in 5227b861: res [reading].wedge gives the three signed ratios and says no run
+            tests the expansion itself.
+
+1-agy-1 (Sloppy)
+  Finding:  The family-mean keys of curvature/summary.json average C_p and C_2, a band-pass and a
+            high-pass energy.
+  Check:    bin statistics and summary_of emit d_r, d_ra, d_primary, a_minus_r as means over the
+            control ids for every family; no value of res reads them for the curvature family.
+  Verdict:  Stated as a limit: res [conditions].family_means (5227b861). The summary schema is
+            shared with the seeded families and keeps its keys.
+
+1-agy-2 (Sloppy)
+  Finding:  curvature/summary.json holds no reproduction block, and no test verifies summaries or
+            bootstrap steady responses.
+  Check:    The summaries were written without --retained (job scripts); bin reproduction compares
+            draws 0..3 only.
+  Verdict:  Fixed in f876ee53: the draw-pairing test compares all 100 draws and every point record
+            with the earlier records on the four shared models, which covers what the reproduction
+            block would state; the summary and steady-response tests are those of 1-codex-4.
+
+1-agy-3a (Sloppy)
+  Finding:  The trend-class test checks the channel classes at lag order 0123 only.
+  Check:    ctl trend_response_is_set_by_the_parity_of_the_inverse_lag_order at 95422fcc. A session
+            emulation of all 192 members gives ratios 0, 0.5, 1 within 3e-8 in every class.
+  Verdict:  Fixed in c65dff47: the test reads the 24 lag orders of each of the 8 classes.
+
+1-agy-3b (Sloppy)
+  Finding:  enumerated_members_reproduce_every_relabeling_of_the_family compares members on two
+            floating-point probe triples, not on exact term lists.
+  Check:    ctl channel_classes_are_cosets_of_the_quaternion_rotations proves exact term equality
+            for one member; L0 measured 192 distinct gains per arm.
+  Verdict:  Boundary: the probe test stays; the exact-term test and the measured count of 192 carry
+            the claim.
+
+1-agy-3c (Sloppy)
+  Finding:  The alternating-signal tests use four free integer channels, where the measured fourth
+            channel is the magnitude.
+  Check:    Same arithmetic as 1-codex-5.
+  Verdict:  Fixed in c65dff47.
+
+1-agy-4a (Cosmetic)
+  Finding:  spearman has no finite-value guard.
+  Check:    bin spearman ranks with total_cmp; its inputs come from JSON numbers.
+  Verdict:  Fixed in f876ee53 with a test case.
+
+1-agy-4b (Cosmetic)
+  Finding:  ControlColumn::scores indexes rows up to staples.len() + 2 without asserting the row
+            count.
+  Check:    scb window_scores: an out-of-range row index panics on the slice; file_columns and
+            steady_responses pass staple_embedding(rows).
+  Verdict:  Boundary: no change; a wrong pair of arguments panics and cannot return a wrong score.
+
+1-agy-4c (Cosmetic)
+  Finding:  The two-control rule of RunIdentity::new does not name the wedge family.
+  Check:    bin RunIdentity::new; the wedge admits one control, so controls > 1 already refuses it
+            (test identities_refuse_what_the_family_does_not_admit).
+  Verdict:  Fixed in f876ee53: the rule names Control::Wedge.
+
+1-agy-4d (Cosmetic)
+  Finding:  lag_order_table records d_a_class_spread and the curvature d_a without enforcing a
+            tolerance.
+  Check:    bin lag_order_table at 95422fcc; the committed spread is 0.
+  Verdict:  Fixed in f876ee53 and c3200824: both are held to REPRODUCTION_TOLERANCE; see 2-codex-4.
+
+1-agy-5 (Objection)
+  Finding:  B1 failed in prewindow_rolling, where A beside C_p over B is positive in 99 of 100
+            draws; that arm is the one without a whole-file or training-level scale.
+  Check:    rec curvature draws: positive in 42 / 13 / 99 of 100 over B and 4 / 7 / 88 over B+S. bin
+            set_calibration changes the pvi6 column alone: file RMS, training RMS, or the increments
+            before the row (staple_calibration.rs rolling_score and its test
+            rolling_context_excludes_numerator_and_suffix).
+  Verdict:  Fixed in 5227b861 and 29999d1b: res [bootstrap_curvature].draws_a_beside_cp_positive and
+            [reading].classical state the counts and the scale of each arm, and say the link to the
+            B1 failure is untested.
+
+1-agy-6 (Hypothesis)
+  Finding:  The exchange of the lag bits puts the top doubling split on the alternation (-1)^t,
+            linking the bit-exchange coset to the Nyquist content that C_2 reads.
+  Check:    Exact integers, six lag orders across the three trend classes: every relabeled member
+            has a zero associator on a + c (-1)^t (staples X_0, X_1, X_0 and the flexible law); the
+            norms of 0123 and 0213 on trend-plus-alternation examples are 41467 and 37788, and equal
+            when slope and alternation are parallel.
+  Verdict:  Refuted as stated, in 29999d1b: res [reading].limits records the split, the zero on a
+            pure alternation and that the source of the coset gain is open. The hypothesis had
+            entered res in 5227b861 and is withdrawn.
+
+1-agy-7 (Further run)
+  Finding:  Evaluate the models on the archive of C-1754 with frozen models.
+  Check:    No run of this change reads that archive.
+  Verdict:  Stated as a limit: res [reading].limits lists the held-out run and its comparators
+            (5227b861, e0e62325).
+
+1-agy-8 (Limit)
+  Finding:  The binary sha256 prefixes of [conditions].binaries are attestations outside the
+            records.
+  Check:    No record holds a binary digest.
+  Verdict:  Boundary: res [conditions].provenance already states that no record binds a digest of
+            its inputs.
+
+2-codex-1 (Moderate)
+  Finding:  The shared-roughness sentence attributes a cause in the indicative; the 88 positive
+            draws and the interval that contains zero are run together.
+  Check:    res [reading].classical at 5227b861.
+  Verdict:  Fixed in e0e62325 and 29999d1b: hypothesis label; counts and interval stated apart.
+
+2-codex-2 (Moderate)
+  Finding:  The draw test shows agreement of four outputs between two committed directories; it does
+            not identify the resample.
+  Check:    bin committed_curvature_draws_pair_with_the_earlier_bootstrap; res
+            [conditions].admission at 5227b861 said the equality "binds a draw to its resample".
+  Verdict:  Fixed in c3200824 and e0e62325: the test comment and the admission text say agreement of
+            outputs; the digest stays Open (1-codex-2).
+
+2-codex-3 (Moderate)
+  Finding:  The proposed held-out run lists B+S+C_p+C_2+A without B+S+C_p+C_2, and no baseline for
+            the bit-exchange member beside C_2.
+  Check:    res [reading].limits at 5227b861.
+  Verdict:  Fixed in e0e62325.
+
+2-codex-4 (Low)
+  Finding:  The class guard bounds the deviation of d_a from class 0, which admits twice the
+            tolerance across two classes.
+  Check:    bin lag_order_table at 5227b861.
+  Verdict:  Fixed in c3200824: the guard bounds the range, with a test of two classes at 9e-8 on
+            either side.
+
+2-codex-5 (Low)
+  Finding:  assert_same compares decoded binary64 values, so a decimal difference of 1.00001e-12 in
+            a JSON integer can pass.
+  Check:    bin assert_same.
+  Verdict:  Boundary: every number of these records is a binary64 written by the same serializer;
+            res [conditions].admission says "decoded binary64 number" (e0e62325).
+
+2-codex-6 (Note)
+  Finding:  The convention should say the second-order trend response.
+  Check:    res [convention].statement.
+  Verdict:  Fixed in e0e62325.
+
+2-agy-1 (Finding)
+  Finding:  The one-channel zero holds for channel 0 alone; in channel 1, 2 or 3 the same signal has
+            a nonzero associator.
+  Check:    Exact integers: zero for channel 0, largest entry 1440 for channels 1, 2 and 3.
+  Verdict:  Fixed in 97cdac90 and e0e62325: the test asserts zero for channel 0 and nonzero for the
+            other three; res [structure].kernel says so.
+
+2-agy-2 (Finding)
+  Finding:  Same sentence as 2-codex-1; "without any relation" overstates, since both scores share
+            the linear-trend kernel.
+  Check:    res [reading].classical at 5227b861.
+  Verdict:  Fixed in e0e62325.
+
+2-agy-3 (Finding)
+  Finding:  Same list as 2-codex-3.
+  Check:    res [reading].limits at 5227b861.
+  Verdict:  Fixed in e0e62325.
