@@ -447,6 +447,8 @@ mod tests {
             }
         }
 
+        assert_eq!(e9.affine_simple_root().finite_part, theta.map(|x| -x));
+
         // theta should be (1, 0, 0, 0, 0, 0, 0, -1)
         assert!((theta[0] - 1.0).abs() < 1e-10, "theta[0] = {}", theta[0]);
         for (k, &val) in theta.iter().enumerate().take(7).skip(1) {

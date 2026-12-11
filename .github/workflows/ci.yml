@@ -421,6 +421,32 @@ jobs:
             ${{ github.workspace }}/.cache/gate-cbuild
           key: ${{ steps.rust-cache.outputs.cache-primary-key }}
 
+  algebra-lie:
+    needs: validation-core
+    if: always() && needs.validation-core.outputs.run_rust == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: sccache@0.15.0
+      - name: Install linker and numerical libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang mold libopenblas-dev liblapack-dev pkg-config
+      - name: Resolve process-visible worker count
+        run: |
+          set -euo pipefail
+          rustc --edition=2024 -D warnings crates/gororoba_cli/src/bin/detect_worker_budget.rs -o "$RUNNER_TEMP/detect-worker-budget"
+          worker_budget="$("$RUNNER_TEMP/detect-worker-budget")"
+          echo "Lie-only validation uses $worker_budget workers from std::thread::available_parallelism()."
+          for variable in CI_WORKER_BUDGET WORKER_BUDGET CARGO_JOBS CARGO_BUILD_JOBS NEXTEST_TEST_THREADS RUST_TEST_THREADS RAYON_THREADS RAYON_NUM_THREADS; do
+            echo "$variable=$worker_budget" >> "$GITHUB_ENV"
+          done
+      - run: cargo test -p gororoba_algebra --no-default-features --features lie --lib --locked --no-fail-fast
+
   validation-governance:
     needs: validation-core
     if: always() && (needs.validation-core.outputs.run_rust == 'true' || needs.validation-core.outputs.run_governance == 'true')
@@ -744,7 +770,7 @@ jobs:
     uses: ./.github/workflows/navier-stokes-certificates.yml
 
   validation:
-    needs: [validation-policy, validation-core, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]
+    needs: [validation-policy, validation-core, algebra-lie, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -758,6 +784,8 @@ jobs:
           DOCS_RESULT: ${{ needs.docs-book-check.result }}
           CERTIFICATES_RESULT: ${{ needs.certificates.result }}
           RUST_RESULT: ${{ needs.rust-validation.result }}
+          LIE_RESULT: ${{ needs.algebra-lie.result }}
+          RUN_LIE: ${{ needs.validation-core.outputs.run_rust == 'true' }}
           BENCHMARK_SELECTED: ${{ needs.validation-policy.outputs.benchmark }}
           BENCHMARK_RESULT: ${{ needs.benchmark.result }}
           PROOFS_SELECTED: ${{ needs.validation-policy.outputs.proofs }}
@@ -781,7 +809,7 @@ jobs:
               failure_count=$((failure_count + 1))
             fi
           done
-          for lane in GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES; do
+          for lane in LIE GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES; do
             selected_variable="RUN_${lane}"
             result_variable="${lane}_RESULT"
             selected="${!selected_variable}"

@@ -32,20 +32,10 @@ pub struct E9RootSystem {
 impl E9RootSystem {
     /// Create the E9 root system.
     pub fn new() -> Self {
-        // E8 simple roots in R^8
-        let e8_simple = vec![
-            vec![1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0],
-            vec![-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
-        ];
-
-        let e8_simple_roots: Vec<KacMoodyRoot> =
-            e8_simple.into_iter().map(KacMoodyRoot::real).collect();
+        let e8_simple_roots = crate::e8_basis::SIMPLE_ROOTS
+            .into_iter()
+            .map(|root| KacMoodyRoot::real(root.to_vec()))
+            .collect();
 
         // Delta is the null root corresponding to the affine extension
         // It represents the imaginary direction
@@ -71,11 +61,13 @@ impl E9RootSystem {
     ///         + 6*alpha_4 + 3*alpha_5 + 4*alpha_6 + 2*alpha_7
     ///         = (1, 0, 0, 0, 0, 0, 0, -1)
     pub fn affine_simple_root(&self) -> KacMoodyRoot {
-        // Exact highest root: theta = (1, 0, 0, 0, 0, 0, 0, -1)
-        // Verified: |theta|^2 = 2, <theta, alpha_0> = 1, <theta, alpha_i> = 0 for i > 0.
-        let theta = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0];
-        let neg_theta: Vec<f64> = theta.iter().map(|x| -x).collect();
-
+        let labels = [2.0, 3.0, 4.0, 5.0, 6.0, 3.0, 4.0, 2.0];
+        let mut neg_theta = vec![0.0; 8];
+        for (root, label) in self.e8_simple_roots.iter().zip(labels) {
+            for (value, coordinate) in neg_theta.iter_mut().zip(&root.finite_part) {
+                *value -= label * coordinate;
+            }
+        }
         KacMoodyRoot::affine(neg_theta, 1)
     }
 
@@ -197,26 +189,9 @@ impl E10RootSystem {
             roots.push(r);
         }
 
-        // Exact Highest Root theta for E8
-        // Using the property that dot(theta, alpha_i) >= 0 and theta is the highest.
-        // For standard E8 basis, theta = (1, 1, 0, 0, 0, 0, 0, 0) in some conventions.
-        // Let's use the one that makes dot(theta, alpha_i) = 1 for the affine connection.
-        // In our e8_cartan, node 0 connects to node 1. So we want dot(theta, alpha_0) = 1.
-        let mut theta_vec = [0.0; 8];
-        // Sum simple roots weighted by Coxeter labels to obtain highest root.
-        // Our Dynkin diagram: 0--1--2--3--4(--5)(--6--7), branching at node 4.
-        // Coxeter labels for this ordering: [2, 3, 4, 5, 6, 3, 4, 2].
-        // Yields theta = [1, 0, 0, 0, 0, 0, 0, -1] with |theta|^2 = 2.
-        let labels = [2.0, 3.0, 4.0, 5.0, 6.0, 3.0, 4.0, 2.0];
-        for (i, &label) in labels.iter().enumerate() {
-            for (tv, &fp) in theta_vec.iter_mut().zip(e8_roots[i].finite_part.iter()) {
-                *tv += label * fp;
-            }
-        }
-
-        // E9 affine root (alpha_0): (-theta, 1, 1)
+        // The affine node carries the negative highest root in the finite part.
         roots.push(KacMoodyRoot {
-            finite_part: theta_vec.iter().map(|x| -x).collect(),
+            finite_part: self.e9_roots.affine_simple_root().finite_part,
             level: 0,
             lorentz_coords: vec![1.0, 1.0],
             root_type: RootType::Real,

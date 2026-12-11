@@ -59,7 +59,7 @@ fn coord_key(coords: &[f64; 8]) -> [i64; 8] {
 /// alpha_1 form the E7 root system.
 pub fn generate_e7_roots() -> Vec<E7Root> {
     let e8_roots = generate_e8_roots();
-    let ref_root = E8Root::new([1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
+    let ref_root = E8Root::new(crate::e8_basis::SIMPLE_ROOTS[0]);
 
     let e7_roots: Vec<E7Root> = e8_roots
         .into_iter()
@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn test_e7_roots_orthogonal_to_reference() {
         let roots = generate_e7_roots();
-        let ref_root = E8Root::new([1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
+        let ref_root = E8Root::new(crate::e8_basis::SIMPLE_ROOTS[0]);
         for r in &roots {
             assert!(
                 r.root.inner_product(&ref_root).abs() < 1e-10,
