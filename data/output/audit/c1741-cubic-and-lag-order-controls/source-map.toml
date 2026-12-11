@@ -2,14 +2,14 @@ schema_version = 1
 claims = ["C-1741"]
 purpose = "For the associator increment of C-1741, this map records what two sets of committed runs at seed-42 fold 0 of the E-281 prepared dataset establish and what they leave open. The transition beside this map keeps C-1741 Verified with its text and registers two Provisional successors: the increment beside the bispectrum columns and cubic controls, and the ordering of the relabeled family by lag trend class with the two stencil energies."
 formal_evidence_layer = "phenomenological_mapping"
-method = "No run was made for this map. Every figure is read from the two results files below, which read the committed point and bootstrap records under data/output/audit/associator-cubic-baselines and data/output/audit/associator-lag-order. Unit tests of crates/gororoba_cli_physics admit the lag-order records, recompute their summaries and the lag table, and read the separation of the classes 0 and 4 and the rank 47 / 44 / 48 off the committed lag table; hosted validation ran them at the merge of pull request 343."
+method = "No run was made for this map. Each measured figure is read from the two results files below, which read the committed point and bootstrap records under data/output/audit/associator-cubic-baselines and data/output/audit/associator-lag-order; each derived figure is a ratio of two retained gains, computed for this map. Unit tests of crates/gororoba_cli_physics admit the lag-order records, recompute their summaries and the lag table, and read the separation of the classes 0 and 4 and the rank 47 / 44 / 48 off the committed lag table; the review record of pull request 343 documents their hosted run at a0d12516, the last head that changes code. The evidence contracts C-1797-evidence.toml and C-1798-evidence.toml beside this map enumerate the computational maps and fitted parameters of the two successors."
 
 [[implementation_edge]]
 claim = "C-1741"
 role = "successor_1"
 results_file = "experiments/identifiability/associator_cubic_control_results.toml"
 records = "data/output/audit/associator-cubic-baselines (results, results-flexible, results-flexible-pairs, results-relabeled, results-twist)"
-measured = "scope.shared: D_A 0.00181648 / 0.00221255 / 0.00326218; D_S 0.01950418 / 0.02119910 / 0.02374578; D_SA 0.00084948 / 0.00126844 / 0.00095724. run_free: d_primary 0.00060392 / 0.00096389 / 0.00061593; d_primary_interval mean 0.00061038, 2.5 and 97.5 percentiles 0.00024028 and 0.00108856 (minimum over arms, 100 draws, three control seeds). reading.statement: relabeled associators add 59 to 70 percent of the canonical increment on the family mean, four of nineteen add more, the canonical assignment ranks fifth of twenty."
+measured = "scope.shared: D_A 0.00181648 / 0.00221255 / 0.00326218; D_S 0.01950418 / 0.02119910 / 0.02374578; D_SA 0.00084948 / 0.00126844 / 0.00095724. run_free: d_primary 0.00060392 / 0.00096389 / 0.00061593 (point stage, mean over 19 control seeds; the bootstrap uses three control seeds); d_primary_interval mean 0.00061038, 2.5 and 97.5 percentiles 0.00024028 and 0.00108856 (minimum over arms, 100 draws, three control seeds). reading.statement: relabeled associators add 59 to 70 percent of the canonical increment on the family mean, four of nineteen add more, the canonical assignment ranks fifth of twenty. run_relabeled.distinct: the 19 controls hold 18 distinct profiles of 192 distinct score functions. Prediction P2: mixed, each point d_primary below 0.001 while the interval excludes zero."
 derived = "D_S over D_A is 10.74 / 9.58 / 7.28, the 7.3 to 10.7 of the successor statement."
 not_stated = ["Every run but the first is a point stage with 19 control seeds and no interval.", "reading.signs: every second-order control keeps the Cayley-Dickson sign table and every control that breaks it is of lower order, so the runs cannot attribute the increment to the sign pattern or away from it.", "conditions.provenance: no record binds a digest of its inputs or of the executable.", "conditions.lookahead: each feature row reads samples k to k+5 while its label sits at k+4, inherited from E-281."]
 
@@ -44,17 +44,17 @@ note = "Results of the cubic-control runs (gororoba-open pull request 340): sect
 [[input]]
 path = "experiments/identifiability/associator_cubic_baselines_predictions.toml"
 sha256 = "90602888c833c24fda675a26bc92567d42151f29d0610f9b06a8d0181ace5185"
-note = "First prediction file of the cubic-control runs, committed before its run."
+note = "First prediction file of the cubic-control runs, committed before the code and before any run of the extension; a later commit removed one identifier from its header and changed nothing else."
 
 [[input]]
 path = "experiments/identifiability/associator_cubic_flexible_control_predictions.toml"
 sha256 = "1650a623a664e1923636a022230525eb3e952af307fe8e6845151620a1bc1b90"
-note = "Second prediction file of the cubic-control runs, committed before its run."
+note = "Second prediction file of the cubic-control runs, committed before its run and after the results of the first run had been read."
 
 [[input]]
 path = "experiments/identifiability/associator_cubic_order_matched_control_predictions.toml"
 sha256 = "8126690c7a772ca695fff5b9ec3c12a98739f9c63beafe0c24e6a3e0ca9d8428"
-note = "Third prediction file of the cubic-control runs, committed before its runs."
+note = "Third prediction file of the cubic-control runs, committed before its runs and after the results of the earlier runs had been read."
 
 [[input]]
 path = "experiments/identifiability/associator_lag_order_results.toml"
@@ -85,3 +85,13 @@ note = "Gain of each of the 192 relabelings by lag order and channel class in th
 path = "data/output/audit/associator-lag-order/curvature/summary.json"
 sha256 = "80622277b3afe43014c450a30e8da9fa9b2427a9481fd20134e41fef40fd05e5"
 note = "Point values and 100-draw intervals of the two curvature energies and of the associator beside each."
+
+[[input]]
+path = "data/output/audit/associator-cubic-baselines/results/summary.json"
+sha256 = "cad060395992aaf39fc8249bebcd001c10cc453065b502edab0114a8791ebe85"
+note = "Point values (19 control seeds) and 100-draw intervals (three control seeds) of the free-control run, with the reproduction check against the retained E-281 values."
+
+[[input]]
+path = "data/output/audit/associator-cubic-baselines/results-relabeled/summary.json"
+sha256 = "6d2c534731ffa37be40c7c5e0470bafb5e16c0a3b69d60ac44888f907e0f51cc"
+note = "Point values of the relabeled-control run, 19 control seeds."
