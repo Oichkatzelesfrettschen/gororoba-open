@@ -464,6 +464,7 @@ fn statistics(record: &Value) -> Result<Value> {
     let mut random = Vec::new();
     let mut primary = Vec::new();
     let mut head_to_head = Vec::new();
+    let mut over_random = Vec::new();
     for seed in CONTROL_SEEDS {
         let key = format!("B+R{seed}");
         if record["auc"].get(&key).is_none() {
@@ -474,6 +475,7 @@ fn statistics(record: &Value) -> Result<Value> {
             auc_of(record, &format!("B+S+R{seed}+A"))? - auc_of(record, &format!("B+S+R{seed}"))?,
         );
         head_to_head.push(auc_of(record, "B+A")? - auc_of(record, &key)?);
+        over_random.push(auc_of(record, &format!("B+R{seed}+A"))? - auc_of(record, &key)?);
     }
     let mean = |values: &[f64]| values.iter().sum::<f64>() / values.len() as f64;
     ensure!(!random.is_empty(), "record holds no control seeds");
@@ -487,6 +489,7 @@ fn statistics(record: &Value) -> Result<Value> {
         "d_r_over_d_a": delta_r / delta_a,
         "d_primary": mean(&primary),
         "a_minus_r": mean(&head_to_head),
+        "d_ra": mean(&over_random),
         "controls": random.len(),
     }))
 }
@@ -535,6 +538,7 @@ fn summarize(args: &Args) -> Result<()> {
                         "d_r": interval(key("d_r")?)?,
                         "d_primary": interval(key("d_primary")?)?,
                         "a_minus_r": interval(key("a_minus_r")?)?,
+                        "d_ra": interval(key("d_ra")?)?,
                     }
                 })
             },
@@ -804,6 +808,7 @@ mod tests {
         close("d_r_over_d_a", 0.5);
         close("d_primary", 0.0006);
         close("a_minus_r", 0.001);
+        close("d_ra", -0.801);
     }
 
     #[test]
