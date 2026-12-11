@@ -708,6 +708,8 @@ pub fn trend_parity(order: &[usize; 4]) -> i32 {
     lag_parity(&inverse_lag_order(order))
 }
 
+type TermList = Vec<(u8, u8, u8, i8)>;
+
 /// Classes of channel permutations that give the same relabeled tensor, each in
 /// lexicographic order, classes ordered by their least member (identity lags, signs +1).
 ///
@@ -720,7 +722,7 @@ fn channel_classes() -> &'static [Vec<[usize; 4]>] {
     CLASSES.get_or_init(|| {
         let table = CdMultTable::generate(STAPLE_DIM);
         let canonical = SparseCubicTensor::from_associator(&table);
-        let mut classes: Vec<(Vec<(u8, u8, u8, i8)>, Vec<[usize; 4]>)> = Vec::new();
+        let mut classes: Vec<(TermList, Vec<[usize; 4]>)> = Vec::new();
         for channels in permutations_of_four() {
             let (target, sign) = relabeling(&[0, 1, 2, 3], &channels, &[1; 4]);
             let terms = canonical.relabeled_by(&target, &sign).terms;
@@ -1431,14 +1433,6 @@ mod tests {
         [[vector(1), vector(2), vector(3)], [vector(4), vector(5), vector(6)]]
     }
 
-    fn probe_key(tensor: &SparseCubicTensor, probes: &[[[f64; STAPLE_DIM]; 3]; 2]) -> String {
-        probes
-            .iter()
-            .map(|[a, b, c]| format!("{:.9e}", tensor.normalized_score(a, b, c)))
-            .collect::<Vec<_>>()
-            .join(" ")
-    }
-
     #[test]
     fn enumerated_members_reproduce_every_relabeling_of_the_family() {
         let table = CdMultTable::generate(STAPLE_DIM);
@@ -1507,8 +1501,8 @@ mod tests {
             }
         }
         assert_eq!(checked, 24 * 24 * 16);
-        for class in 0..CHANNEL_CLASS_COUNT {
-            let other = partner[class].expect("an odd sign mask moves every class");
+        for (class, entry) in partner.iter().enumerate() {
+            let other = entry.expect("an odd sign mask moves every class");
             assert_eq!(partner[other], Some(class), "class {class} pairs with {other}");
         }
     }
