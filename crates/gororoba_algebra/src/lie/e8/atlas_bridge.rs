@@ -204,6 +204,10 @@ mod tests {
     fn atlas_simple_roots_span_an_a8_subsystem() {
         let simple = E8RootSystem::simple_roots();
         let roots = crate::e8_basis::root_coordinates();
+        assert_eq!(
+            simple[6].coords().map(|x| x.numerator()),
+            [0, 0, 0, 0, 0, 0, 2, 2]
+        );
         for root in &simple {
             assert!(roots.contains(&root.coords().map(|x| x.numerator() as f64 / 2.0)));
         }

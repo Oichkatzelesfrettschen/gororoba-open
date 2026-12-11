@@ -31,6 +31,21 @@ pub fn e8_cartan() -> GeneralizedCartanMatrix {
     GeneralizedCartanMatrix::from_array(crate::e8_basis::CARTAN).expect("E8 Cartan matrix is valid")
 }
 
+/// Attach the affine node to node zero and extend its chain outwards.
+fn extended_cartan<const N: usize>() -> GeneralizedCartanMatrix {
+    let mut matrix = [[0; N]; N];
+    for (row, entries) in matrix.iter_mut().zip(crate::e8_basis::CARTAN) {
+        row[..8].copy_from_slice(&entries);
+    }
+    for i in 8..N {
+        let parent = if i == 8 { 0 } else { i - 1 };
+        matrix[i][i] = 2;
+        matrix[i][parent] = -1;
+        matrix[parent][i] = -1;
+    }
+    GeneralizedCartanMatrix::from_array(matrix).expect("valid extended E8 Cartan matrix")
+}
+
 /// E9 = E8^{(1)} Cartan matrix (affine extension of E8).
 ///
 /// E9 is the affine Kac-Moody algebra associated with E8.
@@ -53,18 +68,7 @@ pub fn e8_cartan() -> GeneralizedCartanMatrix {
 ///                               6 -- 7
 /// ```
 pub fn e9_cartan() -> GeneralizedCartanMatrix {
-    GeneralizedCartanMatrix::from_array([
-        [2, -1, 0, 0, 0, 0, 0, 0, -1],  // 0: connects to 1, 8
-        [-1, 2, -1, 0, 0, 0, 0, 0, 0],  // 1: connects to 0, 2
-        [0, -1, 2, -1, 0, 0, 0, 0, 0],  // 2: connects to 1, 3
-        [0, 0, -1, 2, -1, 0, 0, 0, 0],  // 3: connects to 2, 4
-        [0, 0, 0, -1, 2, -1, -1, 0, 0], // 4: connects to 3, 5, 6 (branch)
-        [0, 0, 0, 0, -1, 2, 0, 0, 0],   // 5: connects to 4
-        [0, 0, 0, 0, -1, 0, 2, -1, 0],  // 6: connects to 4, 7
-        [0, 0, 0, 0, 0, 0, -1, 2, 0],   // 7: connects to 6
-        [-1, 0, 0, 0, 0, 0, 0, 0, 2],   // 8 (affine): connects to 0
-    ])
-    .expect("E9 Cartan matrix is valid")
+    extended_cartan::<9>()
 }
 
 /// E10 Cartan matrix (hyperbolic, Lorentzian signature).
@@ -81,19 +85,7 @@ pub fn e9_cartan() -> GeneralizedCartanMatrix {
 ///                                    6 -- 7
 /// ```
 pub fn e10_cartan() -> GeneralizedCartanMatrix {
-    GeneralizedCartanMatrix::from_array([
-        [2, -1, 0, 0, 0, 0, 0, 0, -1, 0],  // 0: connects to 1, 8
-        [-1, 2, -1, 0, 0, 0, 0, 0, 0, 0],  // 1: connects to 0, 2
-        [0, -1, 2, -1, 0, 0, 0, 0, 0, 0],  // 2: connects to 1, 3
-        [0, 0, -1, 2, -1, 0, 0, 0, 0, 0],  // 3: connects to 2, 4
-        [0, 0, 0, -1, 2, -1, -1, 0, 0, 0], // 4: connects to 3, 5, 6 (branch)
-        [0, 0, 0, 0, -1, 2, 0, 0, 0, 0],   // 5: connects to 4
-        [0, 0, 0, 0, -1, 0, 2, -1, 0, 0],  // 6: connects to 4, 7
-        [0, 0, 0, 0, 0, 0, -1, 2, 0, 0],   // 7: connects to 6
-        [-1, 0, 0, 0, 0, 0, 0, 0, 2, -1],  // 8 (affine): connects to 0, 9
-        [0, 0, 0, 0, 0, 0, 0, 0, -1, 2],   // 9 (hyperbolic): connects to 8
-    ])
-    .expect("E10 Cartan matrix is valid")
+    extended_cartan::<10>()
 }
 
 /// E11 Cartan matrix (very extended E8).
@@ -109,20 +101,7 @@ pub fn e10_cartan() -> GeneralizedCartanMatrix {
 ///                                          6 -- 7
 /// ```
 pub fn e11_cartan() -> GeneralizedCartanMatrix {
-    GeneralizedCartanMatrix::from_array([
-        [2, -1, 0, 0, 0, 0, 0, 0, -1, 0, 0],  // 0: connects to 1, 8
-        [-1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0],  // 1: connects to 0, 2
-        [0, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0],  // 2: connects to 1, 3
-        [0, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0],  // 3: connects to 2, 4
-        [0, 0, 0, -1, 2, -1, -1, 0, 0, 0, 0], // 4: connects to 3, 5, 6 (branch)
-        [0, 0, 0, 0, -1, 2, 0, 0, 0, 0, 0],   // 5: connects to 4
-        [0, 0, 0, 0, -1, 0, 2, -1, 0, 0, 0],  // 6: connects to 4, 7
-        [0, 0, 0, 0, 0, 0, -1, 2, 0, 0, 0],   // 7: connects to 6
-        [-1, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0],  // 8 (affine): connects to 0, 9
-        [0, 0, 0, 0, 0, 0, 0, 0, -1, 2, -1],  // 9 (hyperbolic): connects to 8, 10
-        [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2],   // 10 (very extended): connects to 9
-    ])
-    .expect("E11 Cartan matrix is valid")
+    extended_cartan::<11>()
 }
 
 /// Create the A_n Cartan matrix (SL(n+1)).
