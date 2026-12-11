@@ -16,5 +16,5 @@
 //!
 pub mod atlas_bridge;
 pub mod heterotic;
-pub mod magic_square;
+pub use crate::magic_square;
 pub mod root_system;

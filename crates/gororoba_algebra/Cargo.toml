@@ -51,8 +51,8 @@ analysis = ["core", "dep:algebra_analysis"]
 # Depends on core + lie (billiard_sim uses kac_moody::E10RootSystem).
 physics = ["core", "lie"]
 # E8 lattice, E7 geometry, Kac-Moody, group theory, nilpotent orbits, Lyndon.
-# No cross-module deps beyond self-referential.
-lie = []
+# The G2 stabilizer uses the core octonion and quaternion constructions.
+lie = ["core"]
 # GPU acceleration (CUDA via cudarc). The explicit cudarc feature preserves
 # the old public feature name while gpu enables the same CUDA surface.
 cudarc = ["dep:cudarc", "dep:gororoba_gpu_cuda", "gororoba_gpu_cuda/cudarc"]

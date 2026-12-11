@@ -5,6 +5,8 @@
 //!
 use std::{fmt, sync::OnceLock};
 
+use crate::magic_square::{DivisionAlgebra, jordan_h3_dim, magic_square_entry};
+
 /// Trait for non-associative algebras in the construction-method hierarchy.
 ///
 /// Implementors satisfy:
@@ -163,23 +165,27 @@ impl FreudenthalTitsMagicSquare {
     }
 
     fn tits_construction(composition_dim: usize, jordan_dim: usize) -> (String, usize) {
-        let (name, dim) = match (composition_dim, jordan_dim) {
-            (1, 1) => ("A1", 3),
-            (1, 3) => ("A2", 8),
-            (1, 27) => ("E6", 78),
-            (2, 1) => ("A2", 8),
-            (2, 3) => ("A2", 8),
-            (2, 27) => ("E6", 78),
-            (4, 1) => ("C3", 21),
-            (4, 3) => ("A5", 35),
-            (4, 27) => ("E7", 133),
-            (8, 1) => ("F4", 52),
-            (8, 3) => ("E6", 78),
-            (8, 27) => ("E8", 248),
-            _ => ("Unknown", 0),
+        let Some(a) = DivisionAlgebra::all()
+            .into_iter()
+            .find(|a| a.dim() == composition_dim)
+        else {
+            return ("Unknown".into(), 0);
         };
-
-        (name.to_string(), dim)
+        let b = match jordan_dim {
+            // Legacy inputs 1 and 3 name the real and complex columns.
+            1 => Some(DivisionAlgebra::R),
+            3 => Some(DivisionAlgebra::C),
+            _ => DivisionAlgebra::all()
+                .into_iter()
+                .find(|&b| jordan_h3_dim(b) == jordan_dim),
+        };
+        match b {
+            Some(b) => {
+                let algebra = magic_square_entry(a, b);
+                (format!("{algebra:?}"), algebra.dim())
+            }
+            None => ("Unknown".into(), 0),
+        }
     }
 
     /// Verify that another dimension pair resolves to the same table cell.
@@ -188,7 +194,7 @@ impl FreudenthalTitsMagicSquare {
             Self::tits_construction(self.composition_algebra_dim, self.jordan_algebra_dim);
         let (name_ba, dim_ba) = Self::tits_construction(comp_dim_other, jordan_dim_other);
 
-        name_ab == name_ba && dim_ab == dim_ba
+        dim_ab != 0 && name_ab == name_ba && dim_ab == dim_ba
     }
 
     /// Return true for the exceptional entries exposed by the compatibility table.
@@ -234,69 +240,7 @@ impl E8RootSystem {
 
     fn roots_static() -> &'static Vec<[f64; 8]> {
         static ROOTS: OnceLock<Vec<[f64; 8]>> = OnceLock::new();
-        ROOTS.get_or_init(Self::enumerate_roots)
-    }
-
-    fn simple_roots_static() -> &'static Vec<[f64; 8]> {
-        static SIMPLE_ROOTS: OnceLock<Vec<[f64; 8]>> = OnceLock::new();
-        SIMPLE_ROOTS.get_or_init(Self::enumerate_simple_roots)
-    }
-
-    fn enumerate_roots() -> Vec<[f64; 8]> {
-        let mut root_set = std::collections::HashSet::new();
-        let mut roots = Vec::new();
-
-        for first_index in 0..8 {
-            for second_index in (first_index + 1)..8 {
-                for first_sign in [-1.0, 1.0] {
-                    for second_sign in [-1.0, 1.0] {
-                        let mut root = [0.0; 8];
-                        root[first_index] = first_sign;
-                        root[second_index] = second_sign;
-                        if root_set.insert(Self::root_to_key(&root)) {
-                            roots.push(root);
-                        }
-                    }
-                }
-            }
-        }
-
-        for sign_bits in 0..256 {
-            let mut root = [0.5; 8];
-            let mut negative_count = 0;
-            for (coord_index, coord) in root.iter_mut().enumerate() {
-                if (sign_bits >> coord_index) & 1 == 1 {
-                    *coord = -0.5;
-                    negative_count += 1;
-                }
-            }
-            if negative_count % 2 == 0 && root_set.insert(Self::root_to_key(&root)) {
-                roots.push(root);
-            }
-        }
-
-        assert_eq!(roots.len(), 240);
-        roots
-    }
-
-    fn enumerate_simple_roots() -> Vec<[f64; 8]> {
-        vec![
-            [1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0],
-            [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0],
-            [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5],
-        ]
-    }
-
-    fn root_to_key(root: &[f64; 8]) -> String {
-        root.iter()
-            .map(|coord| format!("{coord:.6}"))
-            .collect::<Vec<_>>()
-            .join(",")
+        ROOTS.get_or_init(crate::e8_basis::root_coordinates)
     }
 
     fn dot_product(a: &[f64; 8], b: &[f64; 8]) -> f64 {
@@ -313,13 +257,13 @@ impl E8RootSystem {
 
     /// Return the simple roots used by the compatibility API.
     pub fn simple_roots(&self) -> &[[f64; 8]] {
-        Self::simple_roots_static()
+        &crate::e8_basis::SIMPLE_ROOTS
     }
 
     /// Return the Cartan matrix derived from the simple roots.
     pub fn cartan_matrix(&self) -> [[i32; 8]; 8] {
         let mut matrix = [[0i32; 8]; 8];
-        let simple_roots = Self::simple_roots_static();
+        let simple_roots = &crate::e8_basis::SIMPLE_ROOTS;
 
         for (row_index, row) in matrix.iter_mut().enumerate() {
             let root_norm = Self::dot_product(&simple_roots[row_index], &simple_roots[row_index]);
@@ -340,25 +284,9 @@ impl E8RootSystem {
             .all(|root| (Self::dot_product(root, root) - 2.0).abs() <= tolerance)
     }
 
-    /// Verify the diagonal and off-diagonal bounds of the Cartan matrix.
+    /// Compare the coordinate Gram matrix with the labeled E8 diagram.
     pub fn verify_cartan_matrix(&self) -> bool {
-        let cartan = self.cartan_matrix();
-
-        for (row_index, row) in cartan.iter().enumerate() {
-            if row[row_index] != 2 {
-                return false;
-            }
-        }
-
-        for (row_index, row) in cartan.iter().enumerate() {
-            for (column_index, &entry) in row.iter().enumerate() {
-                if row_index != column_index && !(-3..=1).contains(&entry) {
-                    return false;
-                }
-            }
-        }
-
-        true
+        self.cartan_matrix() == crate::e8_basis::CARTAN
     }
 
     /// Dimension of E8.
@@ -393,12 +321,51 @@ impl E8RootSystem {
 
     /// Return the legacy diagram description.
     pub fn dynkin_diagram_description(&self) -> &str {
-        "E8 Dynkin diagram: linear A7 chain with branch at position 3"
+        "E8 Dynkin diagram: 0-1-2-3-4-5 with branch 4-6-7"
     }
 }
 
 impl Default for E8RootSystem {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod magic_square_tests {
+    use super::*;
+
+    #[test]
+    fn compatibility_inputs_resolve_every_jordan_dimension() {
+        for a in DivisionAlgebra::all() {
+            for b in DivisionAlgebra::all() {
+                let cell = FreudenthalTitsMagicSquare::new("", a.dim(), "", jordan_h3_dim(b));
+                let expected = magic_square_entry(a, b);
+                assert_eq!(cell.exceptional_lie_algebra_dim, expected.dim());
+                assert_eq!(cell.exceptional_lie_algebra_name, format!("{expected:?}"));
+                assert!(cell.verify_symmetry(b.dim(), jordan_h3_dim(a)));
+            }
+        }
+        for (composition, jordan, name, dim) in [
+            (1, 1, "A1", 3),
+            (1, 3, "A2", 8),
+            (2, 3, "A2xA2", 16),
+            (4, 3, "A5", 35),
+            (8, 3, "E6", 78),
+            (1, 27, "F4", 52),
+            (8, 27, "E8", 248),
+        ] {
+            let legacy = FreudenthalTitsMagicSquare::new("", composition, "", jordan);
+            assert_eq!(
+                legacy.exceptional_lie_algebra_name, name,
+                "({composition}, {jordan})"
+            );
+            assert_eq!(
+                legacy.exceptional_lie_algebra_dim, dim,
+                "({composition}, {jordan})"
+            );
+        }
+        let unknown = FreudenthalTitsMagicSquare::new("", 5, "", 27);
+        assert!(!unknown.verify_symmetry(5, 27));
     }
 }

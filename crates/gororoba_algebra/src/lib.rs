@@ -8,6 +8,8 @@
 #[cfg(feature = "core")]
 pub mod construction;
 #[cfg(feature = "core")]
+mod e8_basis;
+#[cfg(feature = "core")]
 pub mod error;
 #[cfg(feature = "core")]
 pub mod traits;
@@ -41,6 +43,10 @@ pub mod physics;
 
 #[cfg(feature = "physics")]
 pub use physics::clifford::{kron, kron2, pauli_matrices};
+
+#[cfg(feature = "core")]
+#[path = "lie/e8/magic_square.rs"]
+pub mod magic_square;
 
 // -- lie -----------------------------------------------------------------
 #[cfg(feature = "lie")]
