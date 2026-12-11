@@ -1,0 +1,37 @@
+# Predictions: the associator increment against a random cubic control that keeps
+# the flexible law. Written and committed before the flexible-control run. The
+# first run's control (associator_cubic_baselines_predictions.toml, random_cubic)
+# redraws the signs of the outer-swap pairs (i, j, k) and (k, j, i) independently,
+# so it does not vanish on three equal staples, while the associator does
+# (sedenions are flexible: [x, y, x] = 0). A failed prediction is recorded as the
+# result.
+
+[scope]
+statement = "Point stage only, seed-42 fold 0, the same E-281 prepared dataset, arms, bispectrum, ridge and models as the first run; only the random cubic columns change. No bootstrap interval; a reading is conditional on this fold and these 19 seeds."
+control = "sign_scrambled_flexible(s): the canonical 1848-term support, |coefficient| 2, the sign of each (i, j, k) with i < k drawn from ChaCha8 seeded by s in term order, the sign of (k, j, i) set to its negative. Seeds 1000..1018. The sign streams differ from the first run's for the same seed, so seeds pair by number only."
+first_run = "Point values of the first run (results/summary.json, point blocks, 19 seeds), daily_file / frozen_training / prewindow_rolling: D_A 0.00181648 / 0.00221255 / 0.00326218; D_R 0.00676507 / 0.00683979 / 0.00790301; D_primary 0.00060392 / 0.00096389 / 0.00061593."
+
+[[prediction]]
+id = "Q0"
+statement = "The models that hold no random cubic column (B, B+A, B+S, B+S+A) give the same ROC-AUC in the flexible run as in the first run's point records, per arm, to 1e-12."
+falsifier = "Any difference above 1e-12: the runs do not share data, split or fit, and the comparison below carries no weight."
+
+[[prediction]]
+id = "Q1"
+statement = "Mechanism: the first run's D_R excess came from the broken flexible law. Under the flexible control, D_R / D_A is at most 2 in each of the three arms, and the 19-seed mean D_R of each arm is below the first run's point D_R of that arm."
+falsifier = "D_R / D_A above 2 in any arm, or a flexible D_R at or above the first run's D_R in any arm: breaking the flexible law does not explain the excess."
+
+[[prediction]]
+id = "Q2"
+statement = "The across-seed standard deviation of the per-seed D_R in daily_file is below the first run's (computed from results/point-daily_file.json by the same formula, population standard deviation over 19 seeds)."
+falsifier = "A flexible standard deviation at or above the first run's."
+
+[[prediction]]
+id = "Q3"
+statement = "D_primary under the flexible control is at least the first run's point D_primary in each arm: a control that carries less leaves at least as much for the associator."
+falsifier = "A flexible D_primary below the first run's in any arm."
+
+[[prediction]]
+id = "Q4"
+statement = "Reading of the control ratio: D_R / D_A lies in [0.5, 2] in each arm, so a flexibility-preserving random cubic of the same support and normalization adds as much as the associator at fold 0."
+falsifier = "A ratio below 0.5 in every arm reads as associator-specific structure beyond the flexible law at this fold (point stage, no interval); a ratio above 2 is Q1's failure."

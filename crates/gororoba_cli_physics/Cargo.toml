@@ -296,6 +296,11 @@ path = "src/bin/staples_incremental_information.rs"
 [[bin]]
 name = "staples-calibration-refits"
 path = "src/bin/staples_calibration_refits.rs"
+
+[[bin]]
+name = "staples-cubic-baselines"
+path = "src/bin/staples_cubic_baselines.rs"
+
 [[bin]]
 name = "crossing-utility-frontier"
 path = "src/bin/crossing_utility_frontier.rs"

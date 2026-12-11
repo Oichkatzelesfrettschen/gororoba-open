@@ -1,0 +1,58 @@
+# Predictions: the associator increment against two further cubic controls, an
+# order-matched relabeling of the associator and the associators of random
+# basis-alternative twists. Written and committed before either run. A failed
+# prediction is recorded as the result.
+#
+# Background, measured before this file: around a steady field the first run's free
+# sign scramble is zeroth order in the field increment, the tied-sign scramble of the
+# second run is first order, and the sedenion associator is second order, because a
+# steady staple (q, q, q, q) is an alternative element: [x, s, s] = [s, s, x] = 0
+# (unit test steady_staple_is_alternative_for_the_associator_and_not_for_the_flexible_scramble).
+# The second run's ratio D_R / D_A of 0.23, 0.15 and -0.11 therefore compares scores
+# of different perturbative order and does not isolate the Cayley-Dickson signs.
+
+[scope]
+statement = "Point stage only, seed-42 fold 0, the same E-281 prepared dataset, arms, bispectrum, ridge and models as the first run; only the cubic control columns change. No bootstrap interval; a reading is conditional on this fold and these 19 seeds."
+relabeled = "relabeled(s): the canonical associator tensor read through a relabeling of the staple coordinates drawn from ChaCha8 seeded by s: one permutation of the four lag blocks, one permutation of the four channels (Bx, By, Bz, |B|) applied inside every block, one sign per channel. T'(x, y, z) = T(Px, Py, Pz). It keeps every identity of the associator and its second-order response; only the assignment of lags and channels to basis elements changes. Seeds 1000..1018, output directory results-relabeled."
+twist = "twist(s): the associator tensor of random_alternative_twist drawn from ChaCha8 seeded by s (fair signs on the 35 lines of PG(3, 2)), a basis-alternative anticommutative algebra on the same XOR grading with its own support. Seeds 1000..1018, output directory results-twist."
+exploration = "Exploratory arithmetic before this file, on synthetic smooth six-sample windows and the repository's basis sign rule, with relabelings and twists drawn from another random stream than the run's: eight relabelings scaled as the increment squared and their log scores correlated 0.97 to 0.98 with the canonical log score; twelve alternative twists scaled as the increment and correlated 0.77 to 0.88; the tied-sign scramble correlated 0.88. These numbers set the predictions and are no part of the evidence."
+reference = "Point values on record, daily_file / frozen_training / prewindow_rolling: D_A 0.00181648 / 0.00221255 / 0.00326218; D_SA 0.00084948 / 0.00126844 / 0.00095724; tied-sign control D_R 0.00041693 / 0.00033277 / -0.00035726 and d_ra 0.00451338 / 0.00544838 / 0.00722786 (results-flexible/summary.json)."
+steady_response = "Each point record carries control_steady_response: the normalized score T(w, s, s) of every control with s the staple of the steady field (3.1, -4.2, 5.3) and w_n = 1 - 0.07 ((n n) mod 11)."
+
+[[prediction]]
+id = "S0"
+statement = "The models that hold no cubic control column (B, B+A, B+S, B+S+A) give the same ROC-AUC in both runs as in the first run's point records, per arm, to 1e-12."
+falsifier = "Any difference above 1e-12: the runs do not share data, split or fit, and the comparisons below carry no weight."
+
+[[prediction]]
+id = "S1"
+statement = "control_steady_response is below 1e-9 for each of the 19 relabeled controls and above 1e-3 for each of the 19 twist controls: the relabeled family is second order and the twist family first order."
+falsifier = "A relabeled control above 1e-9 breaks the construction; a twist control below 1e-9 is a second-order member of the twist family and is reported by seed."
+
+[[prediction]]
+id = "S2"
+statement = "Relabeled family: D_R / D_A lies in [0.5, 2] in each of the three arms. An order-matched sedenion associator under another assignment of lags and channels adds as much ROC-AUC to the baseline as the canonical one."
+falsifier = "A ratio below 0.5 in every arm: the canonical assignment of lags and channels to basis elements carries the increment, a specificity that perturbative order does not explain. A ratio above 2 in any arm: the canonical assignment is a poor member of its own family."
+
+[[prediction]]
+id = "S3"
+statement = "Relabeled family: d_ra, the mean of AUC(B+R_s+A) - AUC(B+R_s), is below D_A in each arm, against 2.2 to 2.5 times D_A under the tied-sign control. An order-matched control leaves the associator less to add and gives no contrast between scores of different order."
+falsifier = "d_ra at or above D_A in any arm."
+
+[[prediction]]
+id = "S4"
+statement = "Relabeled family, daily_file: between 3 and 16 of the 19 controls have a per-seed D_R at or above D_A, so the canonical assignment is an ordinary member of the family."
+falsifier = "At most 2 of 19 (the canonical assignment is near the top of its family) or at least 17 of 19 (near the bottom)."
+
+[[prediction]]
+id = "S5"
+statement = "Twist family: D_R / D_A is below 0.5 in each arm, as under the tied-sign control, since both are first order."
+falsifier = "A ratio at or above 0.5 in any arm: the associator of another alternative algebra carries the increment whatever its order, which the order account does not predict."
+
+[[prediction]]
+id = "S6"
+statement = "Twist family: d_ra exceeds D_A in each arm, as under the tied-sign control: the joint fit gains from the contrast of a second-order score with a first-order one."
+falsifier = "d_ra at or below D_A in any arm."
+
+[reading]
+statement = "S2 and S5 holding together read as: at this fold the increment follows the perturbative order of the cubic score around a steady field, and neither the Cayley-Dickson sign pattern beyond that order nor the particular assignment of lags and channels is shown to carry it. S2 failing low reads as assignment-specific structure. S5 failing reads against the order account."
