@@ -684,7 +684,7 @@ pub fn lag_orders() -> [[usize; 4]; LAG_ORDER_COUNT] {
     permutations_of_four().try_into().expect("four elements have 24 orders")
 }
 
-/// order[0] - order[1] - order[2] + order[3]: the parity character of Z2 x Z2 on the
+/// `order[0] - order[1] - order[2] + order[3]`: the parity character of Z2 x Z2 on the
 /// profile that `order` lists, zero exactly when the profile is affine in the lag bits.
 pub fn lag_parity(order: &[usize; 4]) -> i32 {
     order[0] as i32 - order[1] as i32 - order[2] as i32 + order[3] as i32
@@ -741,8 +741,9 @@ fn channel_classes() -> &'static [Vec<[usize; 4]>] {
 ///
 /// The three-element subgroup H = {0123, 0231, 0312} of channel permutations acts trivially
 /// on the score: each member leaves the associator tensor unchanged term for term, so the
-/// class of a permutation c is {n -> h[c[n]] : h in H}. The sign pattern of a relabeling and
-/// the lag order do not enter the class.
+/// class of a permutation c is `{n -> h[c[n]] : h in H}`. The lag order does not enter the
+/// class. The sign pattern acts through its parity: an odd parity maps each class to a fixed
+/// partner class (the test of the relabeling family records the pairing).
 pub fn channel_class_representatives() -> [[usize; 4]; CHANNEL_CLASS_COUNT] {
     let classes = channel_classes();
     std::array::from_fn(|index| classes[index][0])
