@@ -1,0 +1,87 @@
+schema_version = 1
+claims = ["C-1741"]
+purpose = "For the associator increment of C-1741, this map records what two sets of committed runs at seed-42 fold 0 of the E-281 prepared dataset establish and what they leave open. The transition beside this map keeps C-1741 Verified with its text and registers two Provisional successors: the increment beside the bispectrum columns and cubic controls, and the ordering of the relabeled family by lag trend class with the two stencil energies."
+formal_evidence_layer = "phenomenological_mapping"
+method = "No run was made for this map. Every figure is read from the two results files below, which read the committed point and bootstrap records under data/output/audit/associator-cubic-baselines and data/output/audit/associator-lag-order. Unit tests of crates/gororoba_cli_physics admit the lag-order records, recompute their summaries and the lag table, and read the separation of the classes 0 and 4 and the rank 47 / 44 / 48 off the committed lag table; hosted validation ran them at the merge of pull request 343."
+
+[[implementation_edge]]
+claim = "C-1741"
+role = "successor_1"
+results_file = "experiments/identifiability/associator_cubic_control_results.toml"
+records = "data/output/audit/associator-cubic-baselines (results, results-flexible, results-flexible-pairs, results-relabeled, results-twist)"
+measured = "scope.shared: D_A 0.00181648 / 0.00221255 / 0.00326218; D_S 0.01950418 / 0.02119910 / 0.02374578; D_SA 0.00084948 / 0.00126844 / 0.00095724. run_free: d_primary 0.00060392 / 0.00096389 / 0.00061593; d_primary_interval mean 0.00061038, 2.5 and 97.5 percentiles 0.00024028 and 0.00108856 (minimum over arms, 100 draws, three control seeds). reading.statement: relabeled associators add 59 to 70 percent of the canonical increment on the family mean, four of nineteen add more, the canonical assignment ranks fifth of twenty."
+derived = "D_S over D_A is 10.74 / 9.58 / 7.28, the 7.3 to 10.7 of the successor statement."
+not_stated = ["Every run but the first is a point stage with 19 control seeds and no interval.", "reading.signs: every second-order control keeps the Cayley-Dickson sign table and every control that breaks it is of lower order, so the runs cannot attribute the increment to the sign pattern or away from it.", "conditions.provenance: no record binds a digest of its inputs or of the executable.", "conditions.lookahead: each feature row reads samples k to k+5 while its label sits at k+4, inherited from E-281."]
+
+[[implementation_edge]]
+claim = "C-1741"
+role = "successor_2"
+results_file = "experiments/identifiability/associator_lag_order_results.toml"
+records = "data/output/audit/associator-lag-order (class-0 to class-7, curvature, wedge, lag_order_table.json)"
+measured = "run_enumerated.separation: every control of |L| = 0 gains more than every control of |L| = 4, 4096 of 4096 pairs in every arm; the classes |L| = 0 and |L| = 2 overlap. run_enumerated.canonical_rank: 47 / 44 / 48 of the 191 other controls gain more than the canonical assignment. run_curvature: d_cp 0.00201563 / 0.00269074 / 0.00376996; d_c2 0.00827629 / 0.00982318 / 0.01161841. bootstrap_curvature: a_beside_cp -0.00017313 to 0.00014055 / -0.00027390 to 0.00009514 / 0.00001868 to 0.00030974; a_beside_cp_over_bispectrum -0.00026594 to 0.00000506 / -0.00027041 to 0.00004015 / -0.00002721 to 0.00012604."
+derived = "d_c2 over D_A is 4.56 / 4.44 / 3.56, the 4.6 / 4.4 / 3.6 of reading.second_difference."
+convention = "The trend class follows |L| of the inverse of the lags array; the labeled order strings of the prediction file carry that reading while its mechanism sentence writes the direct reading, a conflict the convention section of the results file states. Under the direct reading L2 and L4 would miss their bounds."
+verdicts = "L0 to L4 held; C1 and C2 held; C3 failed; W1 and W3 failed; W2 held; B1 failed; B2 to B4 held."
+not_stated = ["The enumerated and wedge families are point values without an interval.", "No run places a relabeled associator beside C_p or C_2, so whether the bit-exchange coset holds information beyond the two stencil energies is unmeasured.", "reading.claim: the design compares gains and conditional gains of ROC-AUC at one fold; it does not show that the sign table has no role.", "The frequency-response account of the second-difference gain is a candidate that no run tests."]
+
+[[prior_claim]]
+claim = "C-1742"
+relation = "Earlier twist ladder on the E-240 subsample (246 of 250 basis-alternative twists at or above the canonical ROC-AUC); context, unchanged."
+
+[[prior_claim]]
+claim = "C-1744"
+relation = "Simultaneous bootstrap comparison on the final 2015/2016 archive (zero canonical-superiority intervals of 120); context, unchanged."
+
+[[prior_claim]]
+claim = "C-1754"
+relation = "Frozen models on a THEMIS-D archive that no run here reads; its control contrasts are unmeasured and the claim is unchanged."
+
+[[input]]
+path = "experiments/identifiability/associator_cubic_control_results.toml"
+sha256 = "94730efe28223cf634b3a67edcb4d8f9d625a3e1982e6fc34e5aad4d3ba5ed46"
+note = "Results of the cubic-control runs (gororoba-open pull request 340): sections scope, order, run_free, run_flexible, run_relabeled, run_twist, seventeen prediction verdicts, conditions, reading."
+
+[[input]]
+path = "experiments/identifiability/associator_cubic_baselines_predictions.toml"
+sha256 = "90602888c833c24fda675a26bc92567d42151f29d0610f9b06a8d0181ace5185"
+note = "First prediction file of the cubic-control runs, committed before its run."
+
+[[input]]
+path = "experiments/identifiability/associator_cubic_flexible_control_predictions.toml"
+sha256 = "1650a623a664e1923636a022230525eb3e952af307fe8e6845151620a1bc1b90"
+note = "Second prediction file of the cubic-control runs, committed before its run."
+
+[[input]]
+path = "experiments/identifiability/associator_cubic_order_matched_control_predictions.toml"
+sha256 = "8126690c7a772ca695fff5b9ec3c12a98739f9c63beafe0c24e6a3e0ca9d8428"
+note = "Third prediction file of the cubic-control runs, committed before its runs."
+
+[[input]]
+path = "experiments/identifiability/associator_lag_order_results.toml"
+sha256 = "9209f62d7d3ccb090fe2ad46e67399d37253cf350f051c68171d38cf4e08c980"
+note = "Results of the lag-order, curvature and wedge runs (gororoba-open pull request 343): fifteen verdicts, the convention of the lag order, conditions, reading."
+
+[[input]]
+path = "experiments/identifiability/associator_lag_order_predictions.toml"
+sha256 = "e94c58712e32a72fa237c20d1bba1484363ebdd14ba0b2a9e0457165fdeb02c7"
+note = "Predictions L0 to L4 and C1 to C3, committed before any enumerated or curvature record existed."
+
+[[input]]
+path = "experiments/identifiability/associator_increment_wedge_predictions.toml"
+sha256 = "be9bac6371d7157021af2de1343c1b7a521810af028802a280efc426d105291f"
+note = "Predictions W1 to W3, committed after the class-0 summary had been read and before any curvature or wedge record existed."
+
+[[input]]
+path = "experiments/identifiability/associator_curvature_bootstrap_predictions.toml"
+sha256 = "1ad1c865eef68071e0df3771b33f3f2305172a4b248aae087dfba8f033abac43"
+note = "Predictions B1 to B4, committed after every point record had been read and before any curvature draw existed."
+
+[[input]]
+path = "data/output/audit/associator-lag-order/lag_order_table.json"
+sha256 = "2ab5505b8aecb05cf8f18bdfea8ab4b25f5a5d286a843e9898df29d37b7db700"
+note = "Gain of each of the 192 relabelings by lag order and channel class in the three arms, with the lag parity of each order."
+
+[[input]]
+path = "data/output/audit/associator-lag-order/curvature/summary.json"
+sha256 = "80622277b3afe43014c450a30e8da9fa9b2427a9481fd20134e41fef40fd05e5"
+note = "Point values and 100-draw intervals of the two curvature energies and of the associator beside each."
