@@ -1,0 +1,66 @@
+# Predictions for the lag-order enumeration and the curvature control of the associator increment.
+# Written before any run of the enumerated family or of the curvature columns. The records under
+# data/output/audit/associator-cubic-baselines/ were read before this file was written; [prior]
+# states what they showed, and every prediction below is scored on controls those records lack.
+
+[scope]
+statement = "Seed-42 fold 0 of the E-281 prepared dataset, point stage, the three calibration arms, which share the fold and form one correlated result. D_X is the ROC-AUC increment of column X over the six-feature baseline B. D_A, the associator increment, is 0.00181648 / 0.00221255 / 0.00326218 in daily_file / frozen_training / prewindow_rolling. Every comparison here is over B alone; the earlier primary comparison, over B plus the bispectrum plus a control, is outside this file."
+
+[mechanism]
+statement = "Around a steady staple the associator score is second order in the departure, and its second-order part vanishes on a linear trend across the window. With staple coordinate 4*lag + channel and a relabeling that sends lag block l to block p(l), the second-order response to a trend is proportional to L(p) = p(0) - p(1) - p(2) + p(3), the parity character of the lag group Z2 x Z2 evaluated on the relabeled lag profile. |L| is 0 for 8 lag orders (the dihedral group that keeps the pairing {0,3} | {1,2}), 2 for 8 and 4 for 8. Channel permutations and channel signs leave |L| unchanged."
+status = "The class table is a finite computation; a unit test of this change reproduces it from the multiplication table by measuring the trend response of all 24 lag orders (predicted ratios 0 : 1 : 2). That |L| orders the increment is the hypothesis under test."
+
+[prior]
+statement = "Exploratory, read from the 19 sampled relabelings of the earlier run (18 distinct, 14 lag orders, with the canonical order a fifteenth): mean D_R in daily_file 0.00218 for |L| = 0 (6 seeds), 0.00126 for |L| = 2 (5 seeds), 0.00021 for |L| = 4 (7 seeds). Inside |L| = 0, the orders 2031 and 1302 gave 0.00267 to 0.00269 and the orders 2301, 3210 and 0123 gave 0.00159 to 0.00184; one lag order varied by 13 percent across two channel draws."
+fresh = "Nine lag orders are in no earlier record: 0132, 1023, 1320 (|L| = 2), 0312, 1203, 3012 (|L| = 4), 0213, 1032, 3120 (|L| = 0). L1 to L4 are scored on these nine alone. The other fifteen are reported beside them as a replication of [prior], not as a test."
+
+[[prediction]]
+id = "L0"
+statement = "Instrument checks. The enumerated family holds 192 distinct score functions, 24 lag orders by 8 channel classes. B and B+A equal the committed point records at absolute difference at most 1e-7. Every control has relative steady response at most 1e-12. The member with lag order 0123 and the identity channel class gives D_R equal to D_A within 1e-7 in every arm."
+against = "Any of the four failing. The run then stops, and no other prediction is read."
+
+[[prediction]]
+id = "L1"
+statement = "Each fresh |L| = 0 order has a larger D_R than each fresh |L| = 4 order with the same channel class: at least 68 of the 72 ordered pairs (3 by 3 orders, 8 classes) in every arm."
+against = "Fewer than 68 of 72 in any arm."
+
+[[prediction]]
+id = "L2"
+statement = "In daily_file, the median over the 8 channel classes of D_R is at most 0.0006 for each fresh |L| = 4 order and at least 0.0014 for each fresh |L| = 0 order."
+against = "Any of the six medians on the wrong side of its bound."
+
+[[prediction]]
+id = "L3"
+statement = "Inside |L| = 0, in daily_file: the fresh orders 0213 and 3120 (the coset of 2031 and 1302) have a class-median D_R of at least 0.0024, above D_A, and the fresh order 1032 (the coset of 0123, 2301 and 3210) has a class-median D_R between 0.0014 and 0.0021."
+against = "A median outside its range. A failure of L3 leaves L1 and L2 standing and withdraws the coset reading."
+
+[[prediction]]
+id = "L4"
+statement = "Over the nine fresh lag orders, the Spearman correlation between |L| and the class-median D_R is at most -0.8 in every arm. Perfect ordering by class gives -0.949 with these ties."
+against = "A correlation above -0.8 in any arm."
+
+[[prediction]]
+id = "C1"
+confidence = "A guess. No earlier record bears on it, and the baseline already holds increment norms."
+statement = "The parity curvature C_p gains at least as much as the associator: D_Cp >= D_A in every arm. C_p is the sum over the three staples of the window and the four channels of (y_k - y_{k+1} - y_{k+2} + y_{k+3})^2, divided by the mean squared norm of the three staples; its column is ln(C_p + 1e-12), the form of every control column."
+against = "D_Cp < D_A in any arm."
+
+[[prediction]]
+id = "C2"
+confidence = "A guess."
+statement = "The associator adds at most half of D_A beside the curvature: AUC(B + C_p + A) - AUC(B + C_p) <= 0.5 D_A in every arm."
+against = "A larger increment in any arm. The associator then carries information this statistic lacks, and stage two decides whether a generic trend-blind quadratic form carries it."
+
+[[prediction]]
+id = "C3"
+confidence = "A guess."
+statement = "The second-difference energy C_2 (the sum over the window and the channels of squared second differences, same normalization and column form) agrees with C_p: |D_C2 - D_Cp| <= 0.25 D_A in every arm."
+against = "A larger difference in any arm."
+
+[stage_two]
+statement = "Not run by this file. The linear family of cubic forms on the associator support whose score is second order at every steady field and blind to a linear trend is sampled next, with its own prediction file written before its run. Its dimensions are measured by the code of that stage before the file cites them."
+
+[reading]
+l_and_c_hold = "Over B alone, on one fold and at point values, the trend class orders the relabeled family on controls no earlier record held, and a classical trend-blind quadratic statistic matches the associator. The earlier question of whether the sign table earns the increment then has a named classical competitor; stage two and a comparison over the bispectrum baseline are what would close it."
+l_holds_c_fails = "The trend class orders the family and the curvature statistic falls short: trend-blindness is necessary and not sufficient for the increment."
+l_fails = "The trend class does not order fresh controls. The ordering in [prior] is then a property of the 14 sampled lag orders, and [mechanism] stands as an identity of the score with no bearing on the increment."
