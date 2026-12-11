@@ -1447,19 +1447,23 @@ mod tests {
         let orders = lag_orders();
         let classes = channel_classes();
         assert_eq!(classes.len(), CHANNEL_CLASS_COUNT);
-        let members: Vec<Vec<SparseCubicTensor>> = (0..LAG_ORDER_COUNT)
+        let member_scores: Vec<Vec<Vec<f64>>> = (0..LAG_ORDER_COUNT)
             .map(|lag| {
                 (0..CHANNEL_CLASS_COUNT)
-                    .map(|class| canonical.relabeled_enumerated(lag, class).unwrap())
+                    .map(|class| {
+                        let member = canonical.relabeled_enumerated(lag, class).unwrap();
+                        probes.iter().map(|[a, b, c]| member.normalized_score(a, b, c)).collect()
+                    })
                     .collect()
             })
             .collect();
-        let keys: std::collections::BTreeSet<String> = members
+        let keys: std::collections::BTreeSet<String> = member_scores
             .iter()
             .flatten()
-            .map(|member| probe_key(member, &probes))
+            .map(|scores| scores.iter().map(|score| format!("{score:.9e}")).collect::<Vec<_>>().join(" "))
             .collect();
         assert_eq!(keys.len(), 192);
+        let mut partner: [Option<usize>; CHANNEL_CLASS_COUNT] = [None; CHANNEL_CLASS_COUNT];
         let mut checked = 0;
         for (lag, lags) in orders.iter().enumerate() {
             for (class, channel_orders) in classes.iter().enumerate() {
@@ -1475,13 +1479,27 @@ mod tests {
                             }
                             out
                         };
-                        for [a, b, c] in &probes {
-                            let direct = canonical.normalized_score(&apply(a), &apply(b), &apply(c));
-                            let member = members[lag][class].normalized_score(a, b, c);
-                            assert!(
-                                (direct - member).abs() <= 1e-12 * direct.abs().max(1.0),
-                                "lags {lags:?} channels {channels:?} mask {mask}: {direct} vs {member}"
-                            );
+                        let direct: Vec<f64> = probes
+                            .iter()
+                            .map(|[a, b, c]| canonical.normalized_score(&apply(a), &apply(b), &apply(c)))
+                            .collect();
+                        let matching: Vec<usize> = (0..CHANNEL_CLASS_COUNT)
+                            .filter(|&other| {
+                                direct.iter().zip(&member_scores[lag][other]).all(|(d, m)| {
+                                    (d - m).abs() <= 1e-12 * d.abs().max(1.0)
+                                })
+                            })
+                            .collect();
+                        assert_eq!(
+                            matching.len(),
+                            1,
+                            "lags {lags:?} channels {channels:?} mask {mask}: members {matching:?}"
+                        );
+                        if mask.count_ones() % 2 == 0 {
+                            assert_eq!(matching[0], class, "lags {lags:?} channels {channels:?} mask {mask}");
+                        } else {
+                            assert_ne!(matching[0], class, "lags {lags:?} channels {channels:?}");
+                            assert_eq!(*partner[class].get_or_insert(matching[0]), matching[0]);
                         }
                         checked += 1;
                     }
@@ -1489,6 +1507,10 @@ mod tests {
             }
         }
         assert_eq!(checked, 24 * 24 * 16);
+        for class in 0..CHANNEL_CLASS_COUNT {
+            let other = partner[class].expect("an odd sign mask moves every class");
+            assert_eq!(partner[other], Some(class), "class {class} pairs with {other}");
+        }
     }
 
     #[test]

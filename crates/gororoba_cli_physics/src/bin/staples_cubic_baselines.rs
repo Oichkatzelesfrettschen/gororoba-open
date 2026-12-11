@@ -1780,7 +1780,8 @@ mod tests {
             assert_eq!(entry["d_r_by_class"].as_array().unwrap().len(), 8);
             assert_eq!((orders[0]["order"].as_str(), orders[0]["unsampled"].as_bool()), (Some("0123"), Some(false)));
             assert_eq!(arm["fresh_zero_above_four"], json!({"held": 72, "of": 72}));
-            close(&arm["spearman_fresh_abs_parity_vs_median"], -0.9486833);
+            let rho = arm["spearman_fresh_abs_parity_vs_median"].as_f64().unwrap();
+            assert!((rho + 0.9486833).abs() < 1e-6, "{rho}");
             close(&arm["identity_member"]["minus_d_a"], arm["identity_member"]["d_r"].as_f64().unwrap() - 0.0025);
             close(&arm["curvature"]["d_c2_minus_d_cp"], -0.0003);
             close(&arm["curvature"]["d_a_given_cp"], 0.0004);
