@@ -742,9 +742,11 @@ fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
     let mut primary = Vec::new();
     let mut head_to_head = Vec::new();
     let mut over_random = Vec::new();
+    let mut over_bispectrum = Vec::new();
     for seed in &seeds {
         let key = format!("B+R{seed}");
         random.push(auc_of(record, &key)? - base);
+        over_bispectrum.push(auc_of(record, &format!("B+S+R{seed}"))? - auc_of(record, "B+S")?);
         primary.push(
             auc_of(record, &format!("B+S+R{seed}+A"))? - auc_of(record, &format!("B+S+R{seed}"))?,
         );
@@ -781,9 +783,66 @@ fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
         "control_ids": &seeds,
         "d_r_by_control": &random,
         "d_ra_by_control": &over_random,
+        "d_sr_by_control": &over_bispectrum,
+        "d_primary_by_control": &primary,
         "auc_b_plus_a": auc_of(record, "B+A")?,
         "max_steady_response": steady_maximum,
     }))
+}
+
+/// Bootstrap contrasts of each control of one arm, from the per-draw statistics: the interval
+/// of its gain over B (d_r), of the associator beside it over B (d_ra), of its gain over B+S
+/// (d_sr) and of the associator beside it over B+S (d_primary); the draws in which it gains at
+/// least the associator over B; and, for each pair of controls, the draws in which the second
+/// gains more than the first over B and over B+S.
+fn by_control_bootstrap(draws: &[Value]) -> Result<Value> {
+    let head = draws.first().context("by-control contrasts of an empty bootstrap")?;
+    let ids: Vec<u64> =
+        serde_json::from_value(head["control_ids"].clone()).context("missing control ids")?;
+    let names = ["d_r_by_control", "d_ra_by_control", "d_sr_by_control", "d_primary_by_control"];
+    let mut table: Vec<Vec<Vec<f64>>> = Vec::new();
+    for name in names {
+        let mut rows = Vec::with_capacity(draws.len());
+        for draw in draws {
+            let row: Vec<f64> = serde_json::from_value(draw[name].clone())
+                .with_context(|| format!("missing statistic {name}"))?;
+            ensure!(row.len() == ids.len(), "{name} holds {} of {} controls", row.len(), ids.len());
+            rows.push(row);
+        }
+        table.push(rows);
+    }
+    let associator = draws.iter().map(|draw| field(draw, "d_a")).collect::<Result<Vec<f64>>>()?;
+    let series = |statistic: usize, control: usize| -> Vec<f64> {
+        table[statistic].iter().map(|row| row[control]).collect()
+    };
+    let mut controls = Vec::new();
+    for (control, id) in ids.iter().enumerate() {
+        let gain = series(0, control);
+        let at_least = gain.iter().zip(&associator).filter(|(value, d_a)| value >= d_a).count();
+        controls.push(json!({
+            "id": id,
+            "d_r": interval(gain)?,
+            "d_ra": interval(series(1, control))?,
+            "d_sr": interval(series(2, control))?,
+            "d_primary": interval(series(3, control))?,
+            "draws_d_r_at_least_d_a": at_least,
+        }));
+    }
+    let mut pairs = Vec::new();
+    for (first, first_id) in ids.iter().enumerate() {
+        for (second, second_id) in ids.iter().enumerate().skip(first + 1) {
+            let above = |statistic: usize| {
+                table[statistic].iter().filter(|row| row[second] > row[first]).count()
+            };
+            pairs.push(json!({
+                "first": first_id,
+                "second": second_id,
+                "draws_second_above_first_over_b": above(0),
+                "draws_second_above_first_over_bs": above(2),
+            }));
+        }
+    }
+    Ok(json!({"controls": controls, "pairs": pairs}))
 }
 
 /// The control family and channel class a run names, refused when the pair is inconsistent.
@@ -841,6 +900,7 @@ fn summarize(args: &Args) -> Result<()> {
                         "d_primary": interval(key("d_primary")?)?,
                         "a_minus_r": interval(key("a_minus_r")?)?,
                         "d_ra": interval(key("d_ra")?)?,
+                        "by_control": by_control_bootstrap(&draws)?,
                     }
                 })
             },
@@ -1551,6 +1611,15 @@ mod tests {
         close("d_primary", 0.0006);
         close("a_minus_r", 0.001);
         close("d_ra", -0.801);
+        let by_control = |field: &str, expected: f64| {
+            let values = stats[field].as_array().unwrap();
+            assert_eq!(values.len(), 1, "{field}");
+            assert!((values[0].as_f64().unwrap() - expected).abs() < 1e-12, "{field}");
+        };
+        by_control("d_r_by_control", 0.001);
+        by_control("d_ra_by_control", -0.801);
+        by_control("d_sr_by_control", 0.001);
+        by_control("d_primary_by_control", 0.0006);
         assert!(stats["d_rr"].is_null());
         let (name, columns) = pair_model(&CONTROL_SEEDS, 0);
         assert_eq!(name, "B+R1000+R1001");
@@ -1568,6 +1637,51 @@ mod tests {
         let paired = statistics(&json!({ "auc": auc }), &two).unwrap();
         assert!((paired["d_rr"].as_f64().unwrap() - 0.0003).abs() < 1e-12);
         assert_eq!(paired["control_pairs"], 1);
+    }
+
+    #[test]
+    fn by_control_bootstrap_reads_each_control_and_each_pair() {
+        let draw = |d_r: [f64; 2], d_ra: [f64; 2], d_sr: [f64; 2], d_primary: [f64; 2]| {
+            json!({
+                "control_ids": [7, 9],
+                "d_a": 0.5,
+                "d_r_by_control": d_r,
+                "d_ra_by_control": d_ra,
+                "d_sr_by_control": d_sr,
+                "d_primary_by_control": d_primary,
+            })
+        };
+        let draws = vec![
+            draw([0.4, 0.9], [0.1, 0.0], [0.3, 0.2], [0.05, 0.01]),
+            draw([0.5, 0.8], [0.2, 0.1], [0.1, 0.2], [0.06, 0.02]),
+            draw([0.6, 0.7], [0.3, 0.2], [0.2, 0.4], [0.07, 0.03]),
+        ];
+        let report = by_control_bootstrap(&draws).unwrap();
+        let median = |control: usize, field: &str, expected: f64| {
+            let value = report["controls"][control][field]["median"].as_f64().unwrap();
+            assert!((value - expected).abs() < 1e-12, "{control} {field}");
+        };
+        assert_eq!(report["controls"].as_array().unwrap().len(), 2);
+        assert_eq!(report["controls"][0]["id"], 7);
+        assert_eq!(report["controls"][1]["id"], 9);
+        median(0, "d_r", 0.5);
+        median(1, "d_r", 0.8);
+        median(0, "d_ra", 0.2);
+        median(1, "d_sr", 0.2);
+        median(1, "d_primary", 0.02);
+        assert_eq!(report["controls"][0]["d_r"]["draws"], 3);
+        assert_eq!(report["controls"][0]["draws_d_r_at_least_d_a"], 2);
+        assert_eq!(report["controls"][1]["draws_d_r_at_least_d_a"], 3);
+        let pairs = report["pairs"].as_array().unwrap();
+        assert_eq!(pairs.len(), 1);
+        assert_eq!(pairs[0]["first"], 7);
+        assert_eq!(pairs[0]["second"], 9);
+        assert_eq!(pairs[0]["draws_second_above_first_over_b"], 3);
+        assert_eq!(pairs[0]["draws_second_above_first_over_bs"], 2);
+        let mut short = draws.clone();
+        short[1]["d_sr_by_control"] = json!([0.1]);
+        assert!(by_control_bootstrap(&short).is_err());
+        assert!(by_control_bootstrap(&[]).is_err());
     }
 
     #[test]
