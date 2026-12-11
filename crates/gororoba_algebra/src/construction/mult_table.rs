@@ -4,7 +4,7 @@
 
 pub use cd_kernel::mult_table::*;
 
-#[cfg(test)]
+#[cfg(all(test, feature = "physics"))]
 mod tests {
     use super::*;
     use crate::physics::m3::OctonionTable;

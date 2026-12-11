@@ -11,7 +11,7 @@
 //!
 //! - G2 (14) = Der(O) -- automorphisms of octonion multiplication
 //! - F4 (52) = Der(J3(O)) -- automorphisms of Albert algebra (exceptional Jordan)
-//! - E6 (78) = Aut(OP^2) -- collineation group of Cayley plane
+//! - E6(-26) (78) preserves the real Albert cubic norm
 //! - E7 (133) = L(H,O) -- Tits construction with quaternions and octonions
 //! - E8 (248) = L(O,O) -- Tits construction with octonions x octonions
 //!
@@ -24,7 +24,7 @@
 //! dim(J3(B)) = 3 + 3*dim(B), and Der(J3(B)) dimensions are:
 //!   Der(J3(R)) = so(3) = 3
 //!   Der(J3(C)) = su(3) = 8
-//!   Der(J3(H)) = sp(6) = 21 (C3)
+//!   Der(J3(H)) is the 21-dimensional compact algebra sp(3) (type C3)
 //!   Der(J3(O)) = F4 = 52
 
 use crate::{
@@ -32,66 +32,9 @@ use crate::{
     lie::e8::magic_square::{DivisionAlgebra, FreudenthalTitsMagicSquare, MagicSquareLieAlgebra},
 };
 
-// ============================================================================
-// Tits Construction: Correct Dimension Formula
-// ============================================================================
-
-/// Dimension of the exceptional Jordan algebra J3(A) for composition algebra A.
-///
-/// J3(A) = 3x3 Hermitian matrices over A.
-/// dim = 3 (diagonal reals) + 3 * dim(A) (off-diagonal elements).
-pub fn jordan_h3_dim(a: DivisionAlgebra) -> usize {
-    3 + 3 * a.dim()
-}
-
-/// Dimension of Der(J3(A)), the derivation algebra of the exceptional Jordan algebra.
-///
-/// These are classical results:
-/// - Der(J3(R)) = so(3) = A1 = 3
-/// - Der(J3(C)) = su(3) = A2 = 8
-/// - Der(J3(H)) = sp(6) = C3 = 21
-/// - Der(J3(O)) = F4 = 52
-pub fn jordan_h3_derivation_dim(b: DivisionAlgebra) -> usize {
-    match b {
-        DivisionAlgebra::R => 3,  // so(3) = A1
-        DivisionAlgebra::C => 8,  // su(3) = A2
-        DivisionAlgebra::H => 21, // sp(6) = C3
-        DivisionAlgebra::O => 52, // F4
-    }
-}
-
-/// Correct Tits dimension formula for the Freudenthal-Tits magic square.
-///
-/// L(A,B) = Der(J3(B)) + Im(A) tensor J3(B)_0 + Der(A)
-///
-/// dim L(A,B) = Der(J3(B)) + (dim(A)-1)(dim(J3(B))-1) + Der(A)
-///
-/// The existing `FreudenthalTitsMagicSquare::dimension_formula` uses a
-/// simplified formula that underestimates exceptional algebra dimensions.
-/// This function provides the correct formula.
-pub fn tits_dimension(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
-    let der_a = derivation_algebra_dim(a);
-    let der_j3b = jordan_h3_derivation_dim(b);
-    let traceless_a = a.dim() - 1; // Im(A)
-    let traceless_j3b = jordan_h3_dim(b) - 1; // J3(B)_0
-
-    der_j3b + traceless_a * traceless_j3b + der_a
-}
-
-/// Dimension of Der(A) for a composition algebra A.
-///
-/// - Der(R) = 0 (trivially commutative and associative)
-/// - Der(C) = 0 (commutative)
-/// - Der(H) = so(3) = 3 (quaternion automorphisms)
-/// - Der(O) = G2 = 14 (octonion automorphisms, verified computationally)
-pub fn derivation_algebra_dim(a: DivisionAlgebra) -> usize {
-    match a {
-        DivisionAlgebra::R => 0,
-        DivisionAlgebra::C => 0,
-        DivisionAlgebra::H => 3,
-        DivisionAlgebra::O => 14,
-    }
-}
+pub use crate::magic_square::{
+    derivation_algebra_dim, jordan_h3_derivation_dim, jordan_h3_dim, tits_dimension,
+};
 
 // ============================================================================
 // Exceptional Chain Verification
@@ -249,38 +192,17 @@ pub fn verify_g2_moufang_compatibility(n_samples: usize) -> (usize, usize) {
     (pass, total)
 }
 
-/// Verify E6 connection: The Cayley plane OP^2 has automorphism group E6.
-///
-/// Dimensional evidence: E6 has dim 78, which decomposes as:
-///   78 = 52 (F4: Albert algebra automorphisms) + 26 (traceless Albert algebra)
-/// This matches the structure of OP^2 as a symmetric space E6/F4*Spin(2).
+/// Compare the dimensions of the real Cayley plane, its complexification,
+/// and the traceless Albert algebra (Baez, The Octonions, section 4).
 pub fn verify_e6_cayley_plane_dimension() -> bool {
-    let e6_dim = MagicSquareLieAlgebra::E6.dim();
-    let f4_dim = MagicSquareLieAlgebra::F4.dim();
-
-    // E6/F4 symmetric space: dim(E6) = dim(F4) + dim(OP^2)
-    // OP^2 is 16-dimensional (real), and the E6 decomposes as:
-    // 78 = 52 + 26, where 26 is the traceless Albert algebra
-    // (which parametrizes the tangent space of E6/(F4 x U(1)))
-
-    // The Cayley plane dimension
-    let op2_real_dim = 16;
-
-    // Verify: F4 stabilizer + tangent dimensions relate to E6
-    // The homogeneous space E6/(Spin(10) x U(1)) = OP^2 (the Cayley plane)
-    // dim(Spin(10)) = 45, dim(U(1)) = 1
-    // 78 - 45 - 1 = 32 = 2 * 16 (complexified tangent space)
-
-    let spin10_dim = 45;
-    let u1_dim = 1;
-    let complexified_tangent = e6_dim - spin10_dim - u1_dim;
-
-    // The real tangent space of OP^2 has dimension 16
-    // The complexified tangent has dimension 32 = 2 * 16
-    complexified_tangent == 2 * op2_real_dim
-        && e6_dim == 78
-        && f4_dim == 52
-        && e6_dim - f4_dim == 26
+    let f4 = MagicSquareLieAlgebra::F4.dim();
+    let e6 = MagicSquareLieAlgebra::E6.dim();
+    let spin_dim = |n| n * (n - 1) / 2;
+    let real_plane = f4 - spin_dim(9usize);
+    let complex_plane_real_dim = e6 - spin_dim(10usize) - 1;
+    real_plane == 2 * DivisionAlgebra::O.dim()
+        && complex_plane_real_dim == 2 * real_plane
+        && e6 - f4 == jordan_h3_dim(DivisionAlgebra::O) - 1
 }
 
 /// Verify the full 4x4 magic square using the correct Tits formula.
@@ -338,6 +260,7 @@ fn random_unit_octonion(state: &mut u64) -> Octonion {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "physics")]
     use crate::construction::octonion_geometry::{CayleyPlanePoint, MoufangLoop};
 
     #[test]
@@ -356,7 +279,7 @@ mod tests {
     fn test_jordan_derivation_dimensions() {
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::R), 3); // so(3)
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::C), 8); // su(3)
-        assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::H), 21); // sp(6)
+        assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::H), 21); // sp(3)
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::O), 52); // F4
     }
 
@@ -448,7 +371,7 @@ mod tests {
     fn test_e6_cayley_plane_dimension() {
         assert!(
             verify_e6_cayley_plane_dimension(),
-            "E6/Spin(10)*U(1) = OP^2 dimensional analysis should hold"
+            "The complex Cayley plane has twice the real dimension of OP^2"
         );
     }
 
@@ -500,6 +423,7 @@ mod tests {
         }
     }
 
+    #[cfg(feature = "physics")]
     #[test]
     fn test_cayley_plane_points_moufang_consistent() {
         // Cayley plane points constructed from unit octonions should be
@@ -547,7 +471,7 @@ mod tests {
             "Traceless Albert algebra must be 26-dimensional"
         );
 
-        // E6 = F4 + 26: the automorphism group of OP^2 decomposes
+        // The reduced structure algebra adds the traceless Albert summand.
         assert_eq!(
             MagicSquareLieAlgebra::E6.dim(),
             f4_dim + traceless,

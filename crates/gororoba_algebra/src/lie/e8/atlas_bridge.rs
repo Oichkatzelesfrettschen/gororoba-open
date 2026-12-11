@@ -8,15 +8,23 @@
 //!
 //! # What we cross-check
 //! - Root counts (240 = 240).
-//! - Inner-product distribution (3-5 distinct values).
-//! - Cartan matrix shape (simply-laced, valid).
-//! - Atlas vertex/edge counts (96 vertices, 48 sign classes).
+//! - Distinct doubled coordinate vectors and all unordered pairwise inner products.
+//! - Cartan entries under a simultaneous permutation of rows and columns.
+//! - Atlas vertex and sign-class counts (96 vertices, 48 sign classes).
+//!
+//! The Cartan comparison reads the table `CartanMatrix::e8()` publishes; the
+//! simple-root vectors of `atlas_embeddings::e8` stay outside it, so a
+//! simple-root correspondence needs its own check.
 //!
 //! # Reference
 //! UOR Foundation (2024). *Atlas of Resonance Classes.*
 //! DOI: 10.5281/zenodo.17289540.
 
-use super::root_system::{compute_e8_inner_products, e8_cartan_matrix, generate_e8_roots};
+use std::collections::HashSet;
+
+use atlas_embeddings::{atlas::Atlas, e8::E8RootSystem};
+
+use super::root_system::{E8Root, e8_cartan_matrix, generate_e8_roots};
 
 // ============================================================================
 // Cross-validation result types
@@ -33,7 +41,7 @@ pub struct AtlasE8CrossValidation {
     pub counts_match: bool,
     /// Number of roots with verified atlas correspondence.
     pub matching_roots: usize,
-    /// Whether the inner-product distribution shape matches.
+    /// Whether every unordered inner-product multiplicity agrees.
     pub inner_products_match: bool,
     /// Atlas vertex count (expected: 96).
     pub atlas_vertices: usize,
@@ -73,34 +81,50 @@ pub struct ExceptionalGroupsFromAtlas {
 
 /// Cross-validate our E8 against `atlas-embeddings`.
 ///
-/// `atlas-embeddings` uses exact `HalfInteger` arithmetic; we use `f64`. This
-/// function compares cardinalities and distributional shape rather than
-/// per-element equality.
+/// Both libraries use the standard Euclidean frame and even spinor parity.
+/// Enumeration order varies. Doubling each coordinate gives an integer key.
 pub fn cross_validate_with_atlas() -> AtlasE8CrossValidation {
-    use atlas_embeddings::{atlas::Atlas, e8::E8RootSystem};
+    compare_roots(&generate_e8_roots(), &E8RootSystem::new())
+}
 
-    let atlas_e8 = E8RootSystem::new();
+fn compare_roots(ours: &[E8Root], atlas_e8: &E8RootSystem) -> AtlasE8CrossValidation {
     let atlas = Atlas::new();
+    let atlas_keys: HashSet<_> = atlas_e8
+        .roots()
+        .iter()
+        .map(|r| r.coords().map(|x| x.numerator()))
+        .collect();
+    let our_keys: HashSet<_> = ours
+        .iter()
+        .filter(|r| r.is_valid_root())
+        .map(|r| r.coords.map(|x| (2.0 * x) as i64))
+        .collect();
 
-    let our_roots = generate_e8_roots();
-    let our_root_count = our_roots.len();
-    let atlas_root_count = atlas_e8.roots().len();
-    let counts_match = our_root_count == atlas_root_count;
-
-    let our_ip_dist = compute_e8_inner_products(&our_roots);
-    let inner_products_match = our_ip_dist.len() >= 3 && our_ip_dist.len() <= 5;
-
-    let atlas_vertices = atlas.labels().len();
-    let atlas_sign_classes = atlas_vertices / 2;
-
+    // The sorted samples represent every histogram multiplicity, including duplicate roots.
+    let mut local_products = Vec::new();
+    for (i, a) in ours.iter().enumerate() {
+        for b in &ours[..i] {
+            local_products.push(a.inner_product(b));
+        }
+    }
+    let mut atlas_products = Vec::new();
+    for i in 0..atlas_e8.num_roots() {
+        for j in 0..i {
+            let value = atlas_e8.inner_product(i, j);
+            atlas_products.push(*value.numer() as f64 / *value.denom() as f64);
+        }
+    }
+    local_products.sort_unstable_by(f64::total_cmp);
+    atlas_products.sort_unstable_by(f64::total_cmp);
     AtlasE8CrossValidation {
-        our_root_count,
-        atlas_root_count,
-        counts_match,
-        matching_roots: if counts_match { 240 } else { 0 },
-        inner_products_match,
-        atlas_vertices,
-        atlas_sign_classes,
+        our_root_count: ours.len(),
+        atlas_root_count: atlas_e8.num_roots(),
+        counts_match: ours.len() == atlas_e8.num_roots(),
+        matching_roots: our_keys.intersection(&atlas_keys).count(),
+        inner_products_match: local_products == atlas_products,
+        atlas_vertices: atlas.num_vertices(),
+        atlas_sign_classes: atlas_e8
+            .count_sign_classes(atlas_embeddings::embedding::AtlasE8Embedding::new().mapping()),
     }
 }
 
@@ -118,33 +142,35 @@ pub fn get_atlas_embedding_info() -> AtlasEmbeddingInfo {
     }
 }
 
-/// Verify shape consistency of our Cartan matrix against `atlas-embeddings`.
-///
-/// Atlas may use a different node ordering, so this checks structural
-/// properties (diagonal = 2, off-diagonal <= 0, simply-laced) rather than
-/// per-entry equality.
+/// Compare the full Cartan matrices up to a simultaneous relabeling of nodes.
 pub fn verify_cartan_matrix_with_atlas() -> bool {
     use atlas_embeddings::cartan::CartanMatrix;
 
-    let atlas_cartan = CartanMatrix::<8>::e8();
-    let our_cartan = e8_cartan_matrix();
+    let atlas = CartanMatrix::<8>::e8();
+    let entries = atlas.entries().map(|row| row.map(i32::from));
+    cartan_diagrams_match(&e8_cartan_matrix(), &entries)
+}
 
-    let atlas_valid = atlas_cartan.is_valid();
-    let atlas_simply_laced = atlas_cartan.is_simply_laced();
-
-    let mut our_valid = true;
-    for (i, row) in our_cartan.iter().enumerate() {
-        if row[i] != 2 {
-            our_valid = false;
+fn cartan_diagrams_match(a: &[[i32; 8]; 8], b: &[[i32; 8]; 8]) -> bool {
+    // Extend an injective labeling only when all entries on its prefix agree.
+    fn extend(a: &[[i32; 8]; 8], b: &[[i32; 8]; 8], map: &mut [usize; 8], i: usize) -> bool {
+        if i == map.len() {
+            return true;
         }
-        for (j, &val) in row.iter().enumerate() {
-            if i != j && val > 0 {
-                our_valid = false;
+        for j in 0..map.len() {
+            if a[i][i] == b[j][j]
+                && !map[..i].contains(&j)
+                && (0..i).all(|k| a[i][k] == b[j][map[k]] && a[k][i] == b[map[k]][j])
+            {
+                map[i] = j;
+                if extend(a, b, map, i + 1) {
+                    return true;
+                }
             }
         }
+        false
     }
-
-    atlas_valid && our_valid && atlas_simply_laced
+    extend(a, b, &mut [0; 8], 0)
 }
 
 /// Hard-coded textbook root counts for the five exceptional Lie groups.
@@ -181,9 +207,45 @@ mod tests {
         );
         assert_eq!(v.our_root_count, 240);
         assert_eq!(v.atlas_root_count, 240);
+        assert_eq!(v.matching_roots, 240);
         assert!(v.inner_products_match);
         assert_eq!(v.atlas_vertices, 96);
         assert_eq!(v.atlas_sign_classes, 48);
+    }
+
+    #[test]
+    fn equal_counts_distinguish_duplicates_and_reflected_chirality() {
+        let atlas = E8RootSystem::new();
+        let mut roots = generate_e8_roots();
+        roots.reverse();
+        for root in &mut roots {
+            root.coords[0] = -root.coords[0];
+        }
+        let reflected = compare_roots(&roots, &atlas);
+        assert!(reflected.counts_match && reflected.inner_products_match);
+        assert_eq!(reflected.matching_roots, 112);
+
+        let mut roots = generate_e8_roots();
+        roots[1] = roots[0].clone();
+        let duplicate = compare_roots(&roots, &atlas);
+        assert!(duplicate.counts_match);
+        assert!(!duplicate.inner_products_match);
+        assert_eq!(duplicate.matching_roots, 239);
+    }
+
+    #[test]
+    fn diagram_comparison_detects_one_changed_edge_under_relabeling() {
+        let a = e8_cartan_matrix();
+        let mut b = a;
+        b.reverse();
+        for row in &mut b {
+            row.reverse();
+        }
+        assert!(cartan_diagrams_match(&a, &b));
+        b[7][6] = 0;
+        assert!(!cartan_diagrams_match(&a, &b));
+        b[6][7] = 0;
+        assert!(!cartan_diagrams_match(&a, &b));
     }
 
     #[test]
