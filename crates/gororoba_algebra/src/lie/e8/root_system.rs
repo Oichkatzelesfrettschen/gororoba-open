@@ -337,7 +337,8 @@ pub fn simple_coordinates(root: &E8Root) -> Option<[i32; 8]> {
             .iter()
             .zip(root.coords)
             .map(|(w, x)| w * x)
-            .sum::<f64>() as i32
+            .sum::<f64>()
+            .round() as i32
     }))
 }
 

@@ -11,7 +11,7 @@
 //!    O    F4     E6     E7     E8
 //! ```
 //!
-//! Tits uses derivations of A and the Hermitian Jordan algebra H3(B),
+//! Tits uses derivations of A and the Hermitian Jordan algebra J3(B),
 //! together with the tensor product of their traceless subspaces.
 //!
 //! - **Symmetric**: `L(A, B) = L(B, A)`.
@@ -247,7 +247,7 @@ pub fn jordan_h3_dim(a: DivisionAlgebra) -> usize {
     3 + 3 * a.dim()
 }
 
-/// Dimension of Der(J3(A)), the derivation algebra of the Hermitian Jordan algebra.
+/// Dimension of Der(J3(B)), the derivation algebra of the Hermitian Jordan algebra.
 ///
 /// The compact algebras so(3), su(3), sp(3), and f4 have dimensions 3, 8, 21, and 52.
 pub fn jordan_h3_derivation_dim(b: DivisionAlgebra) -> usize {
@@ -263,7 +263,7 @@ pub fn jordan_h3_derivation_dim(b: DivisionAlgebra) -> usize {
 ///
 /// L(A,B) = Der(J3(B)) + Im(A) tensor J3(B)_0 + Der(A)
 ///
-/// dim L(A,B) = Der(J3(B)) + (dim(A)-1)(dim(J3(B))-1) + Der(A)
+/// dim L(A,B) = dim Der(J3(B)) + (dim(A)-1)(dim(J3(B))-1) + dim Der(A)
 pub fn tits_dimension(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
     let der_a = derivation_algebra_dim(a);
     let der_j3b = jordan_h3_derivation_dim(b);
@@ -275,10 +275,10 @@ pub fn tits_dimension(a: DivisionAlgebra, b: DivisionAlgebra) -> usize {
 
 /// Dimension of Der(A) for a composition algebra A.
 ///
-/// - Der(R) = 0 (trivially commutative and associative)
-/// - Der(C) = 0 (commutative)
-/// - Der(H) = so(3) = 3 (quaternion automorphisms)
-/// - Der(O) = G2 = 14 (octonion automorphisms, verified computationally)
+/// - Der(R) = 0: a derivation kills 1, hence every real multiple of it.
+/// - Der(C) = 0: differentiating i^2 = -1 gives 2i D(i) = 0, so D(i) = 0.
+/// - Der(H) = so(3), dimension 3: the inner derivations of the quaternions.
+/// - Der(O) = g2, dimension 14; `construction::exceptional_bridge` computes this basis.
 pub fn derivation_algebra_dim(a: DivisionAlgebra) -> usize {
     match a {
         DivisionAlgebra::R => 0,

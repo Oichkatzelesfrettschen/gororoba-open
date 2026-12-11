@@ -172,9 +172,8 @@ impl FreudenthalTitsMagicSquare {
             return ("Unknown".into(), 0);
         };
         let b = match jordan_dim {
-            // Legacy input 3 selects the real column in the complex row.
+            // Legacy inputs 1 and 3 name the real and complex columns.
             1 => Some(DivisionAlgebra::R),
-            3 if a == DivisionAlgebra::C => Some(DivisionAlgebra::R),
             3 => Some(DivisionAlgebra::C),
             _ => DivisionAlgebra::all()
                 .into_iter()
@@ -347,8 +346,25 @@ mod magic_square_tests {
                 assert!(cell.verify_symmetry(b.dim(), jordan_h3_dim(a)));
             }
         }
-        let legacy = FreudenthalTitsMagicSquare::new("", 2, "", 3);
-        assert_eq!(legacy.exceptional_lie_algebra_name, "A2");
+        for (composition, jordan, name, dim) in [
+            (1, 1, "A1", 3),
+            (1, 3, "A2", 8),
+            (2, 3, "A2xA2", 16),
+            (4, 3, "A5", 35),
+            (8, 3, "E6", 78),
+            (1, 27, "F4", 52),
+            (8, 27, "E8", 248),
+        ] {
+            let legacy = FreudenthalTitsMagicSquare::new("", composition, "", jordan);
+            assert_eq!(
+                legacy.exceptional_lie_algebra_name, name,
+                "({composition}, {jordan})"
+            );
+            assert_eq!(
+                legacy.exceptional_lie_algebra_dim, dim,
+                "({composition}, {jordan})"
+            );
+        }
         let unknown = FreudenthalTitsMagicSquare::new("", 5, "", 27);
         assert!(!unknown.verify_symmetry(5, 27));
     }

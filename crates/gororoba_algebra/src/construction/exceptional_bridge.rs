@@ -260,6 +260,7 @@ fn random_unit_octonion(state: &mut u64) -> Octonion {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "physics")]
     use crate::construction::octonion_geometry::{CayleyPlanePoint, MoufangLoop};
 
     #[test]
@@ -278,7 +279,7 @@ mod tests {
     fn test_jordan_derivation_dimensions() {
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::R), 3); // so(3)
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::C), 8); // su(3)
-        assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::H), 21); // sp(6)
+        assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::H), 21); // sp(3)
         assert_eq!(jordan_h3_derivation_dim(DivisionAlgebra::O), 52); // F4
     }
 
@@ -422,6 +423,7 @@ mod tests {
         }
     }
 
+    #[cfg(feature = "physics")]
     #[test]
     fn test_cayley_plane_points_moufang_consistent() {
         // Cayley plane points constructed from unit octonions should be
