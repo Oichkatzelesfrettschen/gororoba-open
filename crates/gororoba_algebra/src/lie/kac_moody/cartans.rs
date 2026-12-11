@@ -26,24 +26,9 @@ use super::GeneralizedCartanMatrix;
 ///   alpha_0 = (1,-1,0,0,0,0,0,0), alpha_1 = (0,1,-1,0,0,0,0,0), ...,
 ///   alpha_6 = (0,0,0,0,0,1,1,0), alpha_7 = (-1/2,-1/2,...,-1/2).
 ///
-/// NOTE on Dynkin node numbering: this module uses a 0-indexed convention
-/// where the branch node is at index 4, optimized for E9/E10 affine extension
-/// (node 8 attaches to node 0 at the far end of the long arm). This differs
-/// from the Bourbaki convention used in `e8_lattice.rs`, where the branch
-/// node is at index 2 (1-indexed: node 3). Both are isomorphic; the mapping
-/// between conventions is a relabeling of the Dynkin diagram nodes.
+/// The shared basis branches at node 4. The affine node attaches to node 0.
 pub fn e8_cartan() -> GeneralizedCartanMatrix {
-    GeneralizedCartanMatrix::from_array([
-        [2, -1, 0, 0, 0, 0, 0, 0],   // 0: connects to 1
-        [-1, 2, -1, 0, 0, 0, 0, 0],  // 1: connects to 0, 2
-        [0, -1, 2, -1, 0, 0, 0, 0],  // 2: connects to 1, 3
-        [0, 0, -1, 2, -1, 0, 0, 0],  // 3: connects to 2, 4
-        [0, 0, 0, -1, 2, -1, -1, 0], // 4: connects to 3, 5, 6 (branch)
-        [0, 0, 0, 0, -1, 2, 0, 0],   // 5: connects to 4
-        [0, 0, 0, 0, -1, 0, 2, -1],  // 6: connects to 4, 7
-        [0, 0, 0, 0, 0, 0, -1, 2],   // 7: connects to 6
-    ])
-    .expect("E8 Cartan matrix is valid")
+    GeneralizedCartanMatrix::from_array(crate::e8_basis::CARTAN).expect("E8 Cartan matrix is valid")
 }
 
 /// E9 = E8^{(1)} Cartan matrix (affine extension of E8).

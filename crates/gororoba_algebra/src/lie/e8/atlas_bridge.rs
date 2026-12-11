@@ -197,6 +197,37 @@ pub fn exceptional_groups_from_atlas() -> ExceptionalGroupsFromAtlas {
 mod tests {
     use super::*;
 
+    // atlas-embeddings 0.1.1 uses e7 + e8 as its seventh root. This joins
+    // nodes 6 and 8 into a path. The shared e6 + e7 branches at node 5
+    // (one-based). A permutation preserves degrees, so it cannot repair A8.
+    #[test]
+    fn atlas_simple_roots_span_an_a8_subsystem() {
+        let simple = E8RootSystem::simple_roots();
+        let roots = crate::e8_basis::root_coordinates();
+        for root in &simple {
+            assert!(roots.contains(&root.coords().map(|x| x.numerator() as f64 / 2.0)));
+        }
+        let gram = simple.each_ref().map(|a| {
+            simple.each_ref().map(|b| {
+                let dot = a.inner_product(b);
+                assert_eq!(*dot.denom(), 1);
+                i32::try_from(*dot.numer()).unwrap()
+            })
+        });
+        for (i, row) in gram.iter().enumerate() {
+            for (j, &value) in row.iter().enumerate() {
+                let expected = match i.abs_diff(j) {
+                    0 => 2,
+                    1 => -1,
+                    _ => 0,
+                };
+                assert_eq!(value, expected, "Atlas Gram ({i}, {j})");
+            }
+        }
+        assert!(!cartan_diagrams_match(&gram, &e8_cartan_matrix()));
+        assert!(verify_cartan_matrix_with_atlas());
+    }
+
     #[test]
     fn root_counts_match_atlas() {
         let v = cross_validate_with_atlas();

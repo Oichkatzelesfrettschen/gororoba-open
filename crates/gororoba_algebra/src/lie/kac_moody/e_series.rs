@@ -32,20 +32,10 @@ pub struct E9RootSystem {
 impl E9RootSystem {
     /// Create the E9 root system.
     pub fn new() -> Self {
-        // E8 simple roots in R^8
-        let e8_simple = vec![
-            vec![1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0],
-            vec![0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0],
-            vec![-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
-        ];
-
-        let e8_simple_roots: Vec<KacMoodyRoot> =
-            e8_simple.into_iter().map(KacMoodyRoot::real).collect();
+        let e8_simple_roots = crate::e8_basis::SIMPLE_ROOTS
+            .into_iter()
+            .map(|root| KacMoodyRoot::real(root.to_vec()))
+            .collect();
 
         // Delta is the null root corresponding to the affine extension
         // It represents the imaginary direction
