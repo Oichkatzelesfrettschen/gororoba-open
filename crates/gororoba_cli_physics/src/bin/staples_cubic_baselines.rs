@@ -342,44 +342,108 @@ fn evaluate_arm(
     }))
 }
 
-/// Control family and seed count a record was computed under.
+/// Control family, seed count and two-control models a record was computed under.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct RunIdentity {
     control: Control,
     controls: usize,
+    pairs: bool,
 }
 
-/// Control family of a record; a record without the field predates it and used the free rule.
-fn record_family(record: &Value) -> &str {
-    record["control_family"].as_str().unwrap_or("free")
+impl RunIdentity {
+    fn models(&self) -> Vec<(String, Vec<usize>)> {
+        let mut models = model_list(self.controls);
+        if self.pairs {
+            models.extend((0..self.controls.saturating_sub(1)).map(pair_model));
+        }
+        models
+    }
 }
 
-/// Control seeds present in a record, read from its model names.
-fn record_seeds(record: &Value) -> Vec<u64> {
-    CONTROL_SEEDS
+fn read_record(path: &Path) -> Result<Value> {
+    let text = fs::read(path).with_context(|| format!("read {}", path.display()))?;
+    serde_json::from_slice(&text).with_context(|| format!("parse {}", path.display()))
+}
+
+/// Control family of a record. A record without the field predates it and used the free
+/// rule; a field that is present holds a string.
+fn record_family(record: &Value) -> Result<&str> {
+    match record.get("control_family") {
+        None => Ok("free"),
+        Some(family) => family.as_str().context("control_family is not a string"),
+    }
+}
+
+/// Run identity a record declares through its model names: its control seeds are the
+/// leading seeds of CONTROL_SEEDS that have a B+R_s model.
+fn declared_identity(record: &Value, control: Control) -> Result<RunIdentity> {
+    let table = record["auc"].as_object().context("record holds no ROC-AUC table")?;
+    let controls = CONTROL_SEEDS
         .iter()
-        .copied()
-        .filter(|seed| record["auc"].get(format!("B+R{seed}")).is_some())
-        .collect()
+        .take_while(|seed| table.contains_key(&format!("B+R{seed}")))
+        .count();
+    ensure!(controls > 0, "record holds no control seeds");
+    let pairs = controls > 1 && table.contains_key(&pair_model(0).0);
+    Ok(RunIdentity { control, controls, pairs })
 }
 
-/// A resumed run skips an existing record only when it was computed under the same arm,
-/// control family and control seeds.
-fn check_existing(path: &Path, arm: &str, identity: &RunIdentity) -> Result<()> {
-    let record: Value = serde_json::from_slice(&fs::read(path)?)
-        .with_context(|| format!("parse {}", path.display()))?;
-    ensure!(record["arm"] == arm, "{} holds another arm", path.display());
+/// A record is admitted when its arm, control family and listed seeds match the identity
+/// and its ROC-AUC table holds exactly the identity's models, each a number in [0, 1].
+fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()> {
+    ensure!(record["arm"] == arm, "record holds another arm");
+    let family = record_family(record)?;
+    ensure!(family == identity.control.label(), "record was computed with the {family} control");
+    if let Some(seeds) = record.get("control_seeds") {
+        ensure!(
+            *seeds == json!(&CONTROL_SEEDS[..identity.controls]),
+            "record lists another control seed set"
+        );
+    }
+    let table = record["auc"].as_object().context("record holds no ROC-AUC table")?;
+    let expected: BTreeSet<String> = identity.models().into_iter().map(|(name, _)| name).collect();
     ensure!(
-        record_family(&record) == identity.control.label(),
-        "{} was computed with the {} control",
-        path.display(),
-        record_family(&record)
+        table.len() == expected.len() && table.keys().all(|name| expected.contains(name)),
+        "record holds {} models where its run identity has {}",
+        table.len(),
+        expected.len()
     );
-    ensure!(
-        record_seeds(&record) == CONTROL_SEEDS[..identity.controls],
-        "{} holds another control seed set",
-        path.display()
-    );
+    for (name, value) in table {
+        let auc = value.as_f64().with_context(|| format!("model {name} has no numeric ROC-AUC"))?;
+        ensure!((0.0..=1.0).contains(&auc), "model {name} has ROC-AUC {auc} outside [0, 1]");
+    }
     Ok(())
+}
+
+/// Admit a record under the identity its model names declare; every record of one stage
+/// shares that identity.
+fn admit(
+    record: &Value,
+    arm: &str,
+    control: Control,
+    stage: &mut Option<RunIdentity>,
+) -> Result<RunIdentity> {
+    let identity = declared_identity(record, control)?;
+    check_record(record, arm, &identity)?;
+    if let Some(first) = *stage {
+        ensure!(
+            first == identity,
+            "record has {} controls (pairs: {}) where its stage has {} (pairs: {})",
+            identity.controls,
+            identity.pairs,
+            first.controls,
+            first.pairs
+        );
+    } else {
+        *stage = Some(identity);
+    }
+    Ok(identity)
+}
+
+/// A resumed run skips an existing record only when the record is admitted under the
+/// run's own identity.
+fn check_existing(path: &Path, arm: &str, identity: &RunIdentity) -> Result<()> {
+    check_record(&read_record(path)?, arm, identity)
+        .with_context(|| format!("resume over {}", path.display()))
 }
 
 fn write_atomic(path: &Path, value: &Value) -> Result<()> {
@@ -393,7 +457,8 @@ fn arms_requested(args: &Args) -> Result<Vec<&'static str>> {
     if args.arm.is_empty() {
         return Ok(ARMS.to_vec());
     }
-    args.arm
+    let arms = args
+        .arm
         .iter()
         .map(|name| {
             ARMS.iter()
@@ -401,7 +466,10 @@ fn arms_requested(args: &Args) -> Result<Vec<&'static str>> {
                 .find(|arm| arm == name)
                 .with_context(|| format!("unknown calibration arm {name}"))
         })
-        .collect()
+        .collect::<Result<Vec<_>>>()?;
+    let distinct: BTreeSet<&str> = arms.iter().copied().collect();
+    ensure!(distinct.len() == arms.len(), "an arm is named twice");
+    Ok(arms)
 }
 
 /// Linear-interpolated percentile of a sorted, nonempty slice at fraction q.
@@ -434,52 +502,47 @@ fn field(statistics: &Value, name: &str) -> Result<f64> {
     statistics[name].as_f64().with_context(|| format!("missing statistic {name}"))
 }
 
-/// Bootstrap records of one arm, draws 0..n with no gap and no read failure.
-fn bootstrap_records(out_dir: &Path, arm: &str) -> Result<Vec<Value>> {
+/// Bootstrap records of one arm: none, or exactly draws 0..expected. A partial run declares
+/// its length through --end; any other set of draws holds a lost or a stray record.
+fn bootstrap_records(out_dir: &Path, arm: &str, expected: usize) -> Result<Vec<Value>> {
     let path = |index: usize| out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
-    let mut records = Vec::new();
-    loop {
-        let candidate = path(records.len());
-        match fs::read(&candidate) {
-            Ok(text) => records.push(
-                serde_json::from_slice(&text)
-                    .with_context(|| format!("parse {}", candidate.display()))?,
-            ),
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => break,
-            Err(error) => {
-                return Err(error).with_context(|| format!("read {}", candidate.display()));
-            }
+    let mut present = Vec::new();
+    for index in 0..REPLICATES {
+        let candidate = path(index);
+        if candidate.try_exists().with_context(|| format!("stat {}", candidate.display()))? {
+            present.push(index);
         }
     }
-    for later in records.len() + 1..REPLICATES {
-        ensure!(
-            !path(later).exists(),
-            "{arm} bootstrap records stop at draw {} but draw {later} exists",
-            records.len()
-        );
+    if present.is_empty() {
+        return Ok(Vec::new());
     }
-    Ok(records)
+    ensure!(
+        present.iter().copied().eq(0..expected),
+        "{arm} holds {} bootstrap draws ending at {:?}; the run declares draws 0..{expected}",
+        present.len(),
+        present.last()
+    );
+    present.iter().map(|&index| read_record(&path(index))).collect()
 }
 
 fn auc_of(record: &Value, name: &str) -> Result<f64> {
     record["auc"][name].as_f64().with_context(|| format!("missing model {name}"))
 }
 
-/// Statistics of one record over the control seeds present in it.
-fn statistics(record: &Value) -> Result<Value> {
+/// Statistics of one admitted record over the control seeds of its identity.
+fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
     let base = auc_of(record, "B")?;
     let delta_a = auc_of(record, "B+A")? - base;
     let delta_s = auc_of(record, "B+S")? - base;
     let delta_sa = auc_of(record, "B+S+A")? - auc_of(record, "B+S")?;
+    let seeds = &CONTROL_SEEDS[..identity.controls];
+    ensure!(!seeds.is_empty(), "record holds no control seeds");
     let mut random = Vec::new();
     let mut primary = Vec::new();
     let mut head_to_head = Vec::new();
     let mut over_random = Vec::new();
-    for seed in CONTROL_SEEDS {
+    for seed in seeds {
         let key = format!("B+R{seed}");
-        if record["auc"].get(&key).is_none() {
-            continue;
-        }
         random.push(auc_of(record, &key)? - base);
         primary.push(
             auc_of(record, &format!("B+S+R{seed}+A"))? - auc_of(record, &format!("B+S+R{seed}"))?,
@@ -488,12 +551,11 @@ fn statistics(record: &Value) -> Result<Value> {
         over_random.push(auc_of(record, &format!("B+R{seed}+A"))? - auc_of(record, &key)?);
     }
     let mean = |values: &[f64]| values.iter().sum::<f64>() / values.len() as f64;
-    ensure!(!random.is_empty(), "record holds no control seeds");
     let delta_r = mean(&random);
     let mut pairs = Vec::new();
-    for window in CONTROL_SEEDS.windows(2) {
-        let key = format!("B+R{}+R{}", window[0], window[1]);
-        if record["auc"].get(&key).is_some() {
+    if identity.pairs {
+        for window in seeds.windows(2) {
+            let key = format!("B+R{}+R{}", window[0], window[1]);
             pairs.push(auc_of(record, &key)? - auc_of(record, &format!("B+R{}", window[0]))?);
         }
     }
@@ -515,31 +577,32 @@ fn statistics(record: &Value) -> Result<Value> {
 }
 
 fn summarize(args: &Args) -> Result<()> {
+    ensure!(args.start == 0, "the summary reads draws 0..end; --end declares a partial run");
     let arms = arms_requested(args)?;
     let mut summary = serde_json::Map::new();
     summary.insert("control_family".to_owned(), json!(args.control.label()));
     let mut per_draw: Vec<(usize, Vec<Value>)> = Vec::new();
+    let mut point_stage = None;
+    let mut bootstrap_stage = None;
     for arm in &arms {
-        let records = bootstrap_records(&args.out_dir, arm)?;
-        for record in &records {
-            ensure!(record["arm"] == *arm, "{arm} bootstrap record holds another arm");
-            ensure!(
-                record_family(record) == args.control.label(),
-                "{arm} bootstrap record has the {} control",
-                record_family(record)
-            );
+        let records = bootstrap_records(&args.out_dir, arm, args.end)?;
+        let mut draws = Vec::with_capacity(records.len());
+        for (index, record) in records.iter().enumerate() {
+            let identity = admit(record, arm, args.control, &mut bootstrap_stage)
+                .with_context(|| format!("{arm} bootstrap draw {index}"))?;
+            ensure!(!identity.pairs, "{arm} bootstrap draw {index} holds two-control models");
+            draws.push(statistics(record, &identity)?);
         }
-        let draws = records.iter().map(statistics).collect::<Result<Vec<_>>>()?;
         let key = |name: &str| -> Result<Vec<f64>> { draws.iter().map(|d| field(d, name)).collect() };
         let point_path = args.out_dir.join(format!("point-{arm}.json"));
-        let point = if point_path.exists() {
-            let record: Value = serde_json::from_slice(&fs::read(point_path)?)?;
-            ensure!(
-                record_family(&record) == args.control.label(),
-                "{arm} point record has the {} control",
-                record_family(&record)
-            );
-            statistics(&record)?
+        let point = if point_path
+            .try_exists()
+            .with_context(|| format!("stat {}", point_path.display()))?
+        {
+            let record = read_record(&point_path)?;
+            let identity = admit(&record, arm, args.control, &mut point_stage)
+                .with_context(|| format!("{arm} point record"))?;
+            statistics(&record, &identity)?
         } else {
             Value::Null
         };
@@ -603,10 +666,7 @@ fn summarize(args: &Args) -> Result<()> {
 /// point fold and bootstrap draws 0..3 of every requested arm, each present, each labeled
 /// with its arm, each within `REPRODUCTION_TOLERANCE`.
 fn reproduction(args: &Args, retained: &Path, arms: &[&str]) -> Result<Value> {
-    let read = |path: PathBuf| -> Result<Value> {
-        let text = fs::read(&path).with_context(|| format!("read {}", path.display()))?;
-        serde_json::from_slice(&text).with_context(|| format!("parse {}", path.display()))
-    };
+    let read = |path: PathBuf| read_record(&path);
     let cv = read(retained.join("cv-seed-42.json"))?;
     let mut rows = Vec::new();
     let mut worst = 0.0_f64;
@@ -657,6 +717,10 @@ fn main() -> Result<()> {
     let args = Args::parse();
     ensure!((1..=CONTROL_SEEDS.len()).contains(&args.controls), "controls outside 1..=19");
     ensure!(args.start < args.end && args.end <= REPLICATES, "bootstrap range outside the planned draws");
+    ensure!(
+        !args.control_pairs || (args.controls > 1 && matches!(args.stage, Stage::Point)),
+        "--control-pairs applies to the point stage with at least two controls"
+    );
     fs::create_dir_all(&args.out_dir)?;
     if matches!(args.stage, Stage::Summarize) {
         return summarize(&args);
@@ -669,7 +733,8 @@ fn main() -> Result<()> {
         Control::Free => random_cubic_tensors(&CONTROL_SEEDS),
         Control::Flexible => flexible_cubic_tensors(&CONTROL_SEEDS)?,
     };
-    let identity = RunIdentity { control: args.control, controls: args.controls };
+    let identity =
+        RunIdentity { control: args.control, controls: args.controls, pairs: args.control_pairs };
     let extra = extra_columns(&args.input_root, &data, &tensors, WARMUP)?;
     eprintln!("extra columns built");
     let rows = data.labels.len();
@@ -692,10 +757,7 @@ fn main() -> Result<()> {
     let train_ids: Vec<u16> = file_ids.iter().copied().filter(|id| !test_set.contains(id)).collect();
     let test_counts_fixed = unit_counts(test_ids, data.files.len());
     let test_rows = selected_rows(&data, &test_counts_fixed);
-    let mut models = model_list(args.controls);
-    if args.control_pairs {
-        models.extend((0..args.controls.saturating_sub(1)).map(pair_model));
-    }
+    let models = identity.models();
     match args.stage {
         Stage::Point => {
             let train_counts = unit_counts(&train_ids, data.files.len());
@@ -783,26 +845,125 @@ mod tests {
         assert!(interval(vec![1.0, f64::NAN]).is_err());
     }
 
+    fn record_for(arm: &str, identity: &RunIdentity) -> Value {
+        let auc: serde_json::Map<String, Value> =
+            identity.models().into_iter().map(|(name, _)| (name, json!(0.8))).collect();
+        json!({
+            "arm": arm,
+            "control_family": identity.control.label(),
+            "control_seeds": &CONTROL_SEEDS[..identity.controls],
+            "auc": auc,
+        })
+    }
+
     #[test]
-    fn bootstrap_records_reject_a_gap_and_resume_rejects_another_identity() {
-        let dir = std::env::temp_dir().join(format!("cubic-baselines-{}", std::process::id()));
+    fn bootstrap_records_admit_none_or_exactly_the_declared_draws() {
+        let dir =
+            std::env::temp_dir().join(format!("cubic-baselines-draws-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let record = json!({"arm": "daily_file", "auc": {"B": 0.8, "B+R1000": 0.81}});
+        let free = RunIdentity { control: Control::Free, controls: 1, pairs: false };
+        let record = record_for("daily_file", &free);
+        let path = |index: usize| dir.join(format!("bootstrap-{index:03}-daily_file.json"));
+        assert!(bootstrap_records(&dir, "daily_file", 3).unwrap().is_empty());
         for index in [0, 2] {
-            write_atomic(&dir.join(format!("bootstrap-{index:03}-daily_file.json")), &record).unwrap();
+            write_atomic(&path(index), &record).unwrap();
         }
-        assert!(bootstrap_records(&dir, "daily_file").is_err());
-        let path = dir.join("bootstrap-000-daily_file.json");
-        let free = RunIdentity { control: Control::Free, controls: 1 };
-        let flexible = RunIdentity { control: Control::Flexible, controls: 1 };
-        assert!(check_existing(&path, "daily_file", &free).is_ok());
-        assert!(check_existing(&path, "daily_file", &flexible).is_err());
-        assert!(check_existing(&path, "frozen_training", &free).is_err());
-        assert!(check_existing(&path, "daily_file", &RunIdentity { control: Control::Free, controls: 2 }).is_err());
-        for index in [0, 2] {
-            fs::remove_file(dir.join(format!("bootstrap-{index:03}-daily_file.json"))).unwrap();
+        assert!(bootstrap_records(&dir, "daily_file", 3).is_err());
+        write_atomic(&path(1), &record).unwrap();
+        assert_eq!(bootstrap_records(&dir, "daily_file", 3).unwrap().len(), 3);
+        assert!(bootstrap_records(&dir, "daily_file", 4).is_err());
+        assert!(bootstrap_records(&dir, "daily_file", 2).is_err());
+        assert!(check_existing(&path(0), "daily_file", &free).is_ok());
+        assert!(check_existing(&path(0), "frozen_training", &free).is_err());
+        for index in 0..3 {
+            fs::remove_file(path(index)).unwrap();
         }
         fs::remove_dir(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_record_is_admitted_only_under_its_own_identity() {
+        let free = RunIdentity { control: Control::Free, controls: 2, pairs: false };
+        let record = record_for("daily_file", &free);
+        assert!(check_record(&record, "daily_file", &free).is_ok());
+        assert!(check_record(&record, "frozen_training", &free).is_err());
+        let flexible = RunIdentity { control: Control::Flexible, ..free };
+        assert!(check_record(&record, "daily_file", &flexible).is_err());
+        assert!(check_record(&record, "daily_file", &RunIdentity { controls: 1, ..free }).is_err());
+        assert!(check_record(&record, "daily_file", &RunIdentity { pairs: true, ..free }).is_err());
+        let mut legacy = record.clone();
+        legacy.as_object_mut().unwrap().remove("control_family");
+        legacy.as_object_mut().unwrap().remove("control_seeds");
+        assert!(check_record(&legacy, "daily_file", &free).is_ok());
+        assert!(check_record(&legacy, "daily_file", &flexible).is_err());
+        let mut null_family = record.clone();
+        null_family["control_family"] = Value::Null;
+        assert!(check_record(&null_family, "daily_file", &free).is_err());
+        let mut missing = record.clone();
+        missing["auc"].as_object_mut().unwrap().remove("B+S+R1001+A");
+        assert!(check_record(&missing, "daily_file", &free).is_err());
+        let mut out_of_range = record.clone();
+        out_of_range["auc"]["B"] = json!(1.5);
+        assert!(check_record(&out_of_range, "daily_file", &free).is_err());
+        let mut listed = record.clone();
+        listed["control_seeds"] = json!([1000]);
+        assert!(check_record(&listed, "daily_file", &free).is_err());
+    }
+
+    #[test]
+    fn a_stage_admits_one_identity() {
+        let two = RunIdentity { control: Control::Free, controls: 2, pairs: false };
+        let three = RunIdentity { controls: 3, ..two };
+        let with_pairs = RunIdentity { pairs: true, ..two };
+        let mut stage = None;
+        let first = admit(&record_for("daily_file", &two), "daily_file", Control::Free, &mut stage);
+        assert_eq!(first.unwrap(), two);
+        for (record, arm) in [
+            (record_for("daily_file", &three), "daily_file"),
+            (record_for("daily_file", &with_pairs), "daily_file"),
+            (record_for("frozen_training", &two), "daily_file"),
+        ] {
+            assert!(admit(&record, arm, Control::Free, &mut stage).is_err());
+        }
+        let other_arm = record_for("frozen_training", &two);
+        assert!(admit(&other_arm, "frozen_training", Control::Free, &mut stage).is_ok());
+        let mut pair_stage = None;
+        let paired = record_for("daily_file", &with_pairs);
+        let admitted = admit(&paired, "daily_file", Control::Free, &mut pair_stage);
+        assert_eq!(admitted.unwrap(), with_pairs);
+        let mut partial = record_for("daily_file", &RunIdentity { pairs: true, ..three });
+        partial["auc"].as_object_mut().unwrap().remove("B+R1001+R1002");
+        let mut fresh = None;
+        assert!(admit(&partial, "daily_file", Control::Free, &mut fresh).is_err());
+    }
+
+    #[test]
+    fn committed_records_are_admitted() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data/output/audit/associator-cubic-baselines");
+        for (directory, control, draws, pairs) in [
+            ("results", Control::Free, REPLICATES, false),
+            ("results-flexible", Control::Flexible, 0, false),
+            ("results-flexible-pairs", Control::Flexible, 0, true),
+        ] {
+            let out_dir = root.join(directory);
+            let mut point_stage = None;
+            let mut bootstrap_stage = None;
+            for arm in ARMS {
+                let records = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
+                assert_eq!(records.len(), draws, "{directory} {arm}");
+                for record in &records {
+                    admit(record, arm, control, &mut bootstrap_stage).unwrap();
+                }
+                let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
+                admit(&point, arm, control, &mut point_stage).unwrap();
+            }
+            assert_eq!(point_stage, Some(RunIdentity { control, controls: 19, pairs }));
+            if draws > 0 {
+                let protocol = RunIdentity { control, controls: 3, pairs: false };
+                assert_eq!(bootstrap_stage, Some(protocol));
+            }
+        }
     }
 
     #[test]
@@ -820,7 +981,8 @@ mod tests {
         ] {
             auc.insert(name.to_owned(), json!(value));
         }
-        let stats = statistics(&json!({ "auc": auc })).unwrap();
+        let one = RunIdentity { control: Control::Free, controls: 1, pairs: false };
+        let stats = statistics(&json!({ "auc": auc.clone() }), &one).unwrap();
         let close = |field: &str, expected: f64| {
             assert!((stats[field].as_f64().unwrap() - expected).abs() < 1e-12, "{field}");
         };
@@ -836,6 +998,19 @@ mod tests {
         let (name, columns) = pair_model(0);
         assert_eq!(name, "B+R1000+R1001");
         assert_eq!(columns, vec![0, 1, 2, 3, 4, 5, RANDOM_START, RANDOM_START + 1]);
+        for (name, value) in [
+            ("B+R1001", 0.8015),
+            ("B+R1001+A", 0.0),
+            ("B+S+R1001", 0.0),
+            ("B+S+R1001+A", 0.0),
+            ("B+R1000+R1001", 0.8013),
+        ] {
+            auc.insert(name.to_owned(), json!(value));
+        }
+        let two = RunIdentity { controls: 2, pairs: true, ..one };
+        let paired = statistics(&json!({ "auc": auc }), &two).unwrap();
+        assert!((paired["d_rr"].as_f64().unwrap() - 0.0003).abs() < 1e-12);
+        assert_eq!(paired["control_pairs"], 1);
     }
 
     #[test]
