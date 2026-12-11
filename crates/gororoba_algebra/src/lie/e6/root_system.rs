@@ -1,20 +1,9 @@
 //! `E_6` root system: 72 roots in 8D Euclidean space.
 //!
 //! Construction: the rank-6 sub-root-system of `E_8` orthogonal to the two
-//! E8 simple roots `alpha_0 = e_0 - e_1` and `alpha_1 = e_1 - e_2`, leaving
-//! six remaining E8 simple roots that span a 6D subspace of `R^8`. This
-//! preserves the branch-at-node-4 numbering of
-//! [`crate::lie::e8::root_system`].
-//!
-//! After dropping `alpha_0, alpha_1`, the remaining E8 simple roots
-//! `alpha_2, ..., alpha_7` form an E6 Dynkin diagram with branch at
-//! `alpha_4` (the original E8 branch node):
-//!
-//! ```text
-//!   alpha_2 - alpha_3 - alpha_4 - alpha_5
-//!                       |
-//!                       alpha_6 - alpha_7
-//! ```
+//! E8 simple roots `alpha_0 = e_0 - e_1` and `alpha_1 = e_1 - e_2`.
+//! A coordinate permutation places the E8 subdiagram on nodes 2 through 7
+//! in their orthogonal complement. The E6 branch has one-based label 3.
 //!
 //! Counts (filtered from the 240 E8 roots by the two orthogonality conditions):
 //! - 40 roots of E8 type 1 with positions in `{3, 4, 5, 6, 7}` (untouched by
@@ -40,17 +29,16 @@ pub fn generate_e6_roots() -> Vec<E8Root> {
     roots
 }
 
-/// Six E6 simple roots, taken as the E8 simple roots `alpha_2, ..., alpha_7`
-/// (relabelled `beta_1, ..., beta_6` to keep the conventional 1-based naming).
+/// Place the six-node E8 subdiagram in the subspace x0 = x1 = x2.
+/// The coordinates are those of `crate::e8_basis`; a weight written in another
+/// ambient frame pairs differently with these roots.
+/// Cycling ambient axes 2 through 7 moves its five integer-root axes to 3 through 7.
 pub fn e6_simple_roots() -> [E8Root; 6] {
-    [
-        E8Root::new([0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0]), // beta_1 (= alpha_2)
-        E8Root::new([0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0]), // beta_2 (= alpha_3)
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0]), // beta_3 (= alpha_4, branch)
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0]), // beta_4 (= alpha_5)
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0]),  // beta_5 (= alpha_6)
-        E8Root::new([-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5]), // beta_6 (= alpha_7)
-    ]
+    std::array::from_fn(|i| {
+        let mut coords = crate::e8_basis::SIMPLE_ROOTS[i + 2];
+        coords[2..].rotate_right(1);
+        E8Root::new(coords)
+    })
 }
 
 /// E6 Cartan matrix derived from the simple roots.
@@ -108,10 +96,24 @@ mod tests {
     }
 
     #[test]
-    fn simple_roots_have_norm_squared_two() {
-        for (i, r) in e6_simple_roots().iter().enumerate() {
-            assert!(r.is_valid_root(), "simple root {i} has bad norm");
+    fn simple_reflections_generate_exactly_the_enumerated_subsystem() {
+        use crate::lie::e8::root_system::weyl_reflect;
+
+        let roots = generate_e6_roots();
+        let simple = e6_simple_roots();
+        let mut orbit = simple.to_vec();
+        let mut index = 0;
+        while index < orbit.len() {
+            assert!(roots.contains(&orbit[index]));
+            for alpha in &simple {
+                let image = weyl_reflect(&orbit[index], alpha).expect("E6 roots belong to E8");
+                if !orbit.contains(&image) {
+                    orbit.push(image);
+                }
+            }
+            index += 1;
         }
+        assert_eq!(orbit.len(), roots.len());
     }
 
     /// Cartan matrix derives from the simple roots.
@@ -127,6 +129,32 @@ mod tests {
                 assert_eq!(derived, cartan[i][j], "E6 Cartan mismatch at ({i},{j})",);
             }
         }
+    }
+
+    /// The A2 Dynkin labels (x0 - x1, x1 - x2) split the 240 E8 roots into the 72 E6
+    /// roots, the six A2 roots and six fibers of 27 over the weights of 3 and its dual.
+    #[test]
+    fn e8_roots_branch_over_e6_and_a2() {
+        use std::collections::HashMap;
+
+        use crate::lie::e8::root_system::generate_e8_roots;
+
+        let mut fibers: HashMap<(i32, i32), usize> = HashMap::new();
+        for r in generate_e8_roots() {
+            let label = (
+                (r.coords[0] - r.coords[1]).round() as i32,
+                (r.coords[1] - r.coords[2]).round() as i32,
+            );
+            *fibers.entry(label).or_default() += 1;
+        }
+        assert_eq!(fibers.get(&(0, 0)), Some(&72));
+        for root in [(2, -1), (-1, 2), (1, 1), (-2, 1), (1, -2), (-1, -1)] {
+            assert_eq!(fibers.get(&root), Some(&1), "A2 root {root:?}");
+        }
+        for weight in [(1, 0), (-1, 1), (0, -1), (-1, 0), (1, -1), (0, 1)] {
+            assert_eq!(fibers.get(&weight), Some(&27), "weight {weight:?}");
+        }
+        assert_eq!(fibers.len(), 13);
     }
 
     #[test]

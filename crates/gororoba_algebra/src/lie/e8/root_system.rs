@@ -62,9 +62,9 @@ impl E8Root {
         Self { coords, norm_sq }
     }
 
-    /// True iff this vector has squared length `2.0` within `1e-10` tolerance.
+    /// Check exact lattice coordinates, spinor parity, and the cached squared length.
     pub fn is_valid_root(&self) -> bool {
-        (self.norm_sq - 2.0).abs() < 1e-10
+        is_standard_e8_root(self)
     }
 
     /// Euclidean inner product with another root.
@@ -111,29 +111,16 @@ impl E8Lattice {
             .collect()
     }
 
-    /// Sanity-check the stored Cartan matrix: diagonal entries are 2 and
-    /// the off-diagonal product `A_ij * A_ji` is in `{0, 1, 2, 3}` for each pair.
+    /// Verify the labeled E8 Cartan and its realization by the stored simple roots.
     pub fn verify_cartan_matrix(&self) -> bool {
-        let c = &self.cartan_matrix;
-
-        for (i, row) in c.iter().enumerate() {
-            if row[i] != 2 {
-                return false;
-            }
-        }
-
-        for (i, row_i) in c.iter().enumerate() {
-            for (j, &c_ij) in row_i.iter().enumerate() {
-                if i != j && c_ij != 0 && c[j][i] != 0 {
-                    let prod = c_ij * c[j][i];
-                    if !(0..=3).contains(&prod) {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        true
+        self.cartan_matrix == e8_cartan_matrix()
+            && self.simple_roots.iter().all(E8Root::is_valid_root)
+            && self.simple_roots.iter().enumerate().all(|(i, a)| {
+                self.simple_roots
+                    .iter()
+                    .enumerate()
+                    .all(|(j, b)| a.inner_product(b) == f64::from(self.cartan_matrix[i][j]))
+            })
     }
 
     /// All roots whose inner product with `ref_root` rounds to `target_ip`.
@@ -208,36 +195,10 @@ impl Default for E8Lattice {
 /// - 112 roots of type `(+/-1, +/-1, 0, 0, 0, 0, 0, 0)` (and permutations).
 /// - 128 roots of type `(+/-1/2)^8` with an even number of minus signs.
 pub fn generate_e8_roots() -> Vec<E8Root> {
-    let mut roots = Vec::with_capacity(240);
-
-    for i in 0..8 {
-        for j in (i + 1)..8 {
-            for sign_i in [-1.0, 1.0] {
-                for sign_j in [-1.0, 1.0] {
-                    let mut coords = [0.0; 8];
-                    coords[i] = sign_i;
-                    coords[j] = sign_j;
-                    roots.push(E8Root::new(coords));
-                }
-            }
-        }
-    }
-
-    for sign_pattern in 0u8..=255 {
-        let minus_count = sign_pattern.count_ones();
-        if minus_count.is_multiple_of(2) {
-            let mut coords = [0.5; 8];
-            for (bit, coord) in coords.iter_mut().enumerate() {
-                if (sign_pattern >> bit) & 1 == 1 {
-                    *coord = -0.5;
-                }
-            }
-            roots.push(E8Root::new(coords));
-        }
-    }
-
-    assert_eq!(roots.len(), 240, "E8 should have exactly 240 roots");
-    roots
+    crate::e8_basis::root_coordinates()
+        .into_iter()
+        .map(E8Root::new)
+        .collect()
 }
 
 /// E8 Cartan matrix with branch at node 4.
@@ -247,16 +208,7 @@ pub fn generate_e8_roots() -> Vec<E8Root> {
 /// the inner products of those vectors) and [`crate::lie::kac_moody`]'s E8
 /// Cartan, used to seed the affine and hyperbolic extensions `E_9, E_10, E_11`.
 pub fn e8_cartan_matrix() -> [[i32; 8]; 8] {
-    [
-        [2, -1, 0, 0, 0, 0, 0, 0],
-        [-1, 2, -1, 0, 0, 0, 0, 0],
-        [0, -1, 2, -1, 0, 0, 0, 0],
-        [0, 0, -1, 2, -1, 0, 0, 0],
-        [0, 0, 0, -1, 2, -1, -1, 0], // branch at node 4 (degree 3)
-        [0, 0, 0, 0, -1, 2, 0, 0],
-        [0, 0, 0, 0, -1, 0, 2, -1],
-        [0, 0, 0, 0, 0, 0, -1, 2],
-    ]
+    crate::e8_basis::CARTAN
 }
 
 /// Eight simple roots with branch at node 4.
@@ -267,16 +219,7 @@ pub fn e8_cartan_matrix() -> [[i32; 8]; 8] {
 /// `A_ij = 2 (alpha_i, alpha_j) / (alpha_i, alpha_i)` -- see
 /// `tests::cartan_matrix_derives_from_simple_roots`.
 pub fn e8_simple_roots() -> [E8Root; 8] {
-    [
-        E8Root::new([1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-        E8Root::new([0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-        E8Root::new([0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0]),
-        E8Root::new([0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0]),
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0]),
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0]),
-        E8Root::new([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0]),
-        E8Root::new([-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5]),
-    ]
+    crate::e8_basis::SIMPLE_ROOTS.map(E8Root::new)
 }
 
 /// Order of the Weyl group `W(E8) = 696,729,600 = 2^14 * 3^5 * 5^2 * 7`.
@@ -306,21 +249,13 @@ pub fn compute_e8_inner_products(roots: &[E8Root]) -> Vec<(i32, usize)> {
 
 /// Fundamental weights (dual basis to the simple roots).
 pub fn e8_fundamental_weights() -> [[f64; 8]; 8] {
-    [
-        [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
-        [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.0],
-        [3.0, 3.0, 3.0, 3.0, 2.0, 1.0, 1.0, 0.0],
-        [4.0, 4.0, 4.0, 3.0, 2.0, 1.0, 1.0, 0.0],
-        [5.0, 4.0, 3.0, 2.0, 2.0, 1.0, 1.0, 0.0],
-        [4.0, 3.0, 2.0, 2.0, 2.0, 1.0, 1.0, 0.0],
-        [2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0],
-        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-    ]
-    .map(|mut w| {
-        for val in &mut w {
-            *val *= 0.5;
-        }
-        w
+    static WEIGHTS: std::sync::OnceLock<[[f64; 8]; 8]> = std::sync::OnceLock::new();
+    *WEIGHTS.get_or_init(|| {
+        let basis =
+            nalgebra::SMatrix::<f64, 8, 8>::from_fn(|i, j| crate::e8_basis::SIMPLE_ROOTS[i][j]);
+        let inverse = basis.try_inverse().expect("simple roots span R^8");
+        // E8 is self-dual, so each exact weight coordinate is a half-integer.
+        std::array::from_fn(|i| std::array::from_fn(|j| (2.0 * inverse[(j, i)]).round() / 2.0))
     })
 }
 
@@ -397,19 +332,14 @@ pub fn simple_coordinates(root: &E8Root) -> Option<[i32; 8]> {
     if !is_standard_e8_root(root) {
         return None;
     }
-    let simple = e8_simple_roots();
-    let mut m = nalgebra::SMatrix::<f64, 8, 8>::zeros();
-    for (j, alpha) in simple.iter().enumerate() {
-        for (i, &x) in alpha.coords.iter().enumerate() {
-            m[(i, j)] = x;
-        }
-    }
-    let rhs = nalgebra::SVector::<f64, 8>::from(root.coords);
-    let c = m
-        .lu()
-        .solve(&rhs)
-        .expect("simple roots of E8 are a basis of R^8");
-    Some([0, 1, 2, 3, 4, 5, 6, 7].map(|i| c[i].round() as i32))
+    Some(e8_fundamental_weights().map(|weight| {
+        weight
+            .iter()
+            .zip(root.coords)
+            .map(|(w, x)| w * x)
+            .sum::<f64>()
+            .round() as i32
+    }))
 }
 
 fn first_nonzero_positive(coords: &[f64; 8]) -> bool {
@@ -647,12 +577,57 @@ mod tests {
         ];
         let valid = &e8_simple_roots()[0];
         for root in invalid {
+            assert!(!root.is_valid_root());
             assert!(weyl_reflect(&root, valid).is_none());
             assert!(weyl_reflect(valid, &root).is_none());
             assert!(simple_coordinates(&root).is_none());
             assert!(height(&root).is_none());
             assert!(e8_root_type_counts(&[root]).is_none());
         }
+    }
+
+    #[test]
+    fn fundamental_weights_pair_with_each_simple_coroot() {
+        let weights = e8_fundamental_weights();
+        for (i, weight) in weights.iter().enumerate() {
+            for (j, root) in e8_simple_roots().iter().enumerate() {
+                let pairing: f64 = weight.iter().zip(root.coords).map(|(x, y)| x * y).sum();
+                assert_eq!(pairing, f64::from(i == j), "pairing ({i}, {j})");
+            }
+        }
+    }
+
+    #[test]
+    fn compatibility_basis_generates_its_declared_cartan() {
+        let legacy = crate::construction::non_associative::E8RootSystem::new();
+        assert!(
+            legacy
+                .simple_roots()
+                .iter()
+                .all(|x| legacy.get_roots().contains(x))
+        );
+        assert_eq!(legacy.simple_roots(), e8_simple_roots().map(|r| r.coords));
+        assert_eq!(legacy.cartan_matrix(), e8_cartan_matrix());
+        assert_eq!(
+            *legacy.get_roots(),
+            generate_e8_roots()
+                .iter()
+                .map(|r| r.coords)
+                .collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn cartan_rejects_changed_entries_and_basis() {
+        for (forward, reverse) in [(0, -1), (0, 0), (1, 1), (i32::MAX, i32::MIN)] {
+            let mut lattice = E8Lattice::new();
+            lattice.cartan_matrix[0][1] = forward;
+            lattice.cartan_matrix[1][0] = reverse;
+            assert!(!lattice.verify_cartan_matrix(), "edge {forward}, {reverse}");
+        }
+        let mut lattice = E8Lattice::new();
+        lattice.simple_roots.swap(0, 1);
+        assert!(!lattice.verify_cartan_matrix());
     }
 
     /// The E8 Cartan in this module must match the E8 Cartan in
