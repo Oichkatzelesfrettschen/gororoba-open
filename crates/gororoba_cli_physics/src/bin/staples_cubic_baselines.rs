@@ -17,6 +17,7 @@ use clap::{Parser, ValueEnum};
 use gororoba_cli_physics::{
     staple_associator::{STAPLE_DIM, staple_embedding},
     staple_calibration::{PreparedDataset, prepare},
+    staple_controls::SparseCubicTensor,
     staple_cubic_baselines::{
         BISPECTRUM_FEATURES, alternative_twist_tensors, extra_columns, flexible_cubic_tensors,
         random_cubic_tensors, relabeled_cubic_tensors,
@@ -401,8 +402,6 @@ fn declared_identity(record: &Value, control: Control) -> Result<RunIdentity> {
     Ok(RunIdentity { control, controls, pairs })
 }
 
-/// A record is admitted when its arm, control family and listed seeds match the identity
-/// and its ROC-AUC table holds exactly the identity's models, each a number in [0, 1].
 /// T(w, s, s) of each control, normalized, with s the staple of the steady field
 /// STEADY_FIELD and w a fixed vector off the steady subspace: zero for a control whose
 /// score is second order in the departure from a steady field.
@@ -412,6 +411,8 @@ fn steady_responses(tensors: &[SparseCubicTensor]) -> Vec<f64> {
     tensors.iter().map(|tensor| tensor.normalized_score(&probe, &steady, &steady)).collect()
 }
 
+/// A record is admitted when its arm, control family and listed seeds match the identity
+/// and its ROC-AUC table holds exactly the identity's models, each a number in [0, 1].
 fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()> {
     ensure!(record["arm"] == arm, "record holds another arm");
     let family = record_family(record)?;

@@ -890,7 +890,7 @@ mod tests {
             for channels in &permutations {
                 for mask in 0..16_u8 {
                     let signs: [i8; 4] =
-                        std::array::from_fn(|bit| if mask >> bit & 1 == 1 { -1 } else { 1 });
+                        std::array::from_fn(|bit| if (mask >> bit) & 1 == 1 { -1 } else { 1 });
                     let (target, sign) = relabeling(lags, channels, &signs);
                     let apply = |v: &[f64; STAPLE_DIM]| {
                         let mut out = [0.0_f64; STAPLE_DIM];
