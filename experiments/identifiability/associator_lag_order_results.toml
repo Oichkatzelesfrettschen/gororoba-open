@@ -1,0 +1,163 @@
+# Measured results of the lag-order enumeration, the curvature controls and the increment-wedge
+# control of the associator increment. The prediction texts live in
+# associator_lag_order_predictions.toml (L0 to L4, C1 to C3),
+# associator_increment_wedge_predictions.toml (W1 to W3) and
+# associator_curvature_bootstrap_predictions.toml (B1 to B4) and stay as written.
+# Every value below is read from the records under data/output/audit/associator-lag-order/;
+# arm order is daily_file / frozen_training / prewindow_rolling.
+
+[scope]
+statement = "Seed-42 fold 0 of the E-281 prepared dataset. The enumerated family (192 controls), the curvature family (C_p, C_2) and the wedge family (W) each have a point stage; the curvature family alone has a 100-draw paired whole-file bootstrap. The three arms share the fold and the draws and form one correlated result. Every gain is measured over the six-feature baseline B, which already holds the increment energy pvi6, or over B plus the 24 bispectrum columns S; a small gain shows redundancy with that baseline and no absence of signal. A result qualifies the associator increment of C-1741 against the named controls at this fold and supports no physical interpretation of the Cayley-Dickson embedding."
+shared = "D_A 0.00181648 / 0.00221255 / 0.00326218; D_S 0.01950418 / 0.02119910 / 0.02374578; D_SA 0.00084948 / 0.00126844 / 0.00095724. B and B+A equal the committed point records of associator-cubic-baselines at absolute difference 0 in every record set."
+
+[convention]
+statement = "A lag order is the lags array of a relabeling: coordinate 4 l + a moves to 4 lags[l] + channels[a]. The response of a relabeled score to a linear trend follows |L| of the inverse of that array, L(q) = q(0) - q(1) - q(2) + q(3) (unit test trend_response_is_set_by_the_parity_of_the_inverse_lag_order). The [mechanism] sentence of associator_lag_order_predictions.toml states L on the relabeling and leaves its direction open; L1 to L4 are scored on the order strings its [prior] lists, which are the inverse reading. The two readings agree on 16 of the 24 orders and on the three fresh orders of class 0; they differ on the fresh orders 1320, 0312 and 1203. The field lag_parity of lag_order_table.json holds the inverse reading."
+sensitivity = "Under the direct reading the fresh orders of class 4 would be 1320 and 3012: the daily_file class median of 1320 is 0.001361, above the L2 bound 0.0006, and the L4 correlation would be -0.668 in every arm, above its bound -0.8. The data order the family by the inverse reading, the one the unit test derives from the multiplication table."
+
+[run_enumerated]
+records = "class-0/ to class-7/"
+control = "relabeled-enumerated (24 lag orders by 8 channel classes; ids 2000 + 24 C + lag index)"
+code = "8e93f09a"
+command = "staples-cubic-baselines --stage point --control relabeled-enumerated --channel-class C for C in 0..8; validation profile; a compute host (not hosted CI validation)"
+d_r_by_trend_class = "minimum, mean and maximum of D_R over the 64 controls of a class. |L| = 0: 0.001484, 0.002514, 0.003889 / 0.001813, 0.003044, 0.004619 / 0.002768, 0.004330, 0.006253. |L| = 2: 0.000650, 0.001293, 0.001918 / 0.000804, 0.001503, 0.002150 / 0.001775, 0.002769, 0.003721. |L| = 4: 0.000041, 0.000204, 0.000458 / 0.000048, 0.000235, 0.000526 / 0.000373, 0.000838, 0.001509."
+separation = "Every control of |L| = 0 gains more than every control of |L| = 4, across lag orders and channel classes: 4096 of 4096 pairs in every arm. The classes |L| = 0 and |L| = 2 overlap (smallest |L| = 0 gain 0.001484 / 0.001813 / 0.002768, largest |L| = 2 gain 0.001918 / 0.002150 / 0.003721)."
+cosets = "Inside |L| = 0 the orders 0123, 1032, 2301, 3210 (the lag translations) gain 0.001484, 0.001789, 0.002266 / 0.001813, 0.002179, 0.002731 / 0.002768, 0.003289, 0.004005 (minimum, mean, maximum over 32 controls) and the orders 0213, 1302, 2031, 3120 (a translation after the exchange of the two lag bits) gain 0.002668, 0.003238, 0.003889 / 0.003198, 0.003909, 0.004619 / 0.004557, 0.005370, 0.006253; the two sets do not overlap in any arm."
+canonical_rank = "47 / 44 / 48 of the 191 other controls gain more than the canonical assignment, which equals the member of lag order 0123 and channel class 0 at difference 0."
+d_ra = "The associator beside a control adds, on the mean over a trend class, 0.000177 / 0.000147 / 0.000228 for |L| = 0, 0.000580 / 0.000788 / 0.000546 for |L| = 2 and 0.002738 / 0.003332 / 0.003586 for |L| = 4; the correlation of D_R with that addition over the 192 controls is -0.793 / -0.819 / -0.820."
+channel_classes = "Mean D_R of the eight channel classes, classes 0 to 7: 0.001376, 0.001376, 0.001184, 0.001186, 0.001619, 0.001170, 0.001617, 0.001166 / 0.001648, 0.001648, 0.001411, 0.001414, 0.001910, 0.001408, 0.001908, 0.001404 / 0.002702, 0.002699, 0.002404, 0.002408, 0.003117, 0.002362, 0.003115, 0.002356."
+
+[run_curvature]
+records = "curvature/"
+control = "curvature (id 3000 the parity curvature C_p, id 3001 the second-difference energy C_2)"
+code = "point records 8e93f09a; bootstrap draws 459ef8fd"
+d_cp = "0.00201563 / 0.00269074 / 0.00376996"
+d_c2 = "0.00827629 / 0.00982318 / 0.01161841"
+a_beside_cp = "0.00000156 / -0.00007797 / 0.00016895"
+a_beside_c2 = "0.00048809 / 0.00017971 / 0.00037119"
+cp_beside_a = "0.00020071 / 0.00040021 / 0.00067674"
+c2_beside_a = "0.00694790 / 0.00779034 / 0.00872742"
+cp_over_bispectrum = "0.00094270 / 0.00145408 / 0.00106571"
+c2_over_bispectrum = "0.00484057 / 0.00565018 / 0.00482008"
+a_beside_cp_over_bispectrum = "-0.00012197 / -0.00010652 / 0.00005029"
+a_beside_c2_over_bispectrum = "0.00058731 / 0.00004633 / 0.00068904"
+
+[bootstrap_curvature]
+records = "curvature/bootstrap-000 to bootstrap-099 of each arm, summarized in curvature/summary.json under bootstrap.by_control"
+interval = "2.5 to 97.5 percentile of the contrast over 100 draws, linear interpolation"
+d_a = "0.00103451 to 0.00269600 / 0.00136990 to 0.00309000 / 0.00227534 to 0.00430489"
+d_cp = "0.00121135 to 0.00307697 / 0.00177282 to 0.00371530 / 0.00284860 to 0.00482581"
+d_c2 = "0.00614201 to 0.01114411 / 0.00708094 to 0.01257336 / 0.00885427 to 0.01459315"
+a_beside_cp = "-0.00017313 to 0.00014055 / -0.00027390 to 0.00009514 / 0.00001868 to 0.00030974"
+a_beside_c2 = "-0.00089357 to 0.00171324 / -0.00112139 to 0.00138715 / -0.00091074 to 0.00151476"
+cp_over_bispectrum = "0.00046427 to 0.00155427 / 0.00087427 to 0.00215798 / 0.00057207 to 0.00158773"
+c2_over_bispectrum = "0.00295589 to 0.00662773 / 0.00343855 to 0.00755929 / 0.00299166 to 0.00639325"
+a_over_bispectrum = "0.00039578 to 0.00133791 / 0.00075920 to 0.00183006 / 0.00050698 to 0.00145578"
+a_beside_cp_over_bispectrum = "-0.00026594 to 0.00000506 / -0.00027041 to 0.00004015 / -0.00002721 to 0.00012604"
+a_beside_c2_over_bispectrum = "-0.00032678 to 0.00148757 / -0.00072639 to 0.00090237 / -0.00014207 to 0.00161985"
+draws_cp_at_least_a = "81 / 99 / 100 of 100"
+draws_c2_above_cp = "over B 100 / 100 / 100 of 100; over B+S 100 / 100 / 100 of 100"
+
+[run_wedge]
+records = "wedge/"
+control = "wedge (id 3100, the increment wedge W)"
+code = "459ef8fd"
+d_w = "0.00114426 / 0.00214480 / 0.00394131"
+a_beside_w = "0.00062768 / 0.00003730 / -0.00021809"
+w_over_bispectrum = "0.00038160 / 0.00184655 / 0.00101274"
+a_beside_w_over_bispectrum = "0.00044086 / -0.00020321 / -0.00021508"
+
+[[verdict]]
+id = "L0"
+verdict = "held"
+measured = "192 distinct D_R values in every arm; B and B+A at difference 0 from the committed records; largest relative steady response 1.7e-16; the identity member gives D_R - D_A = 0."
+
+[[verdict]]
+id = "L1"
+verdict = "held"
+measured = "72 of 72 ordered pairs in every arm."
+
+[[verdict]]
+id = "L2"
+verdict = "held"
+measured = "daily_file class medians: 0312 0.000295, 1203 0.000170, 3012 0.000208 (bound at most 0.0006); 0213 0.003294, 1032 0.001739, 3120 0.003219 (bound at least 0.0014)."
+
+[[verdict]]
+id = "L3"
+verdict = "held"
+measured = "daily_file class medians: 0213 0.003294 and 3120 0.003219 (bound at least 0.0024); 1032 0.001739 (range 0.0014 to 0.0021)."
+
+[[verdict]]
+id = "L4"
+verdict = "held"
+measured = "Spearman correlation -0.949 in every arm, the value of a perfect ordering by class with these ties."
+
+[[verdict]]
+id = "C1"
+verdict = "held"
+measured = "D_Cp / D_A = 1.110 / 1.216 / 1.156."
+
+[[verdict]]
+id = "C2"
+verdict = "held"
+measured = "The associator beside C_p adds 0.001 / -0.035 / 0.052 of D_A (bound 0.5)."
+
+[[verdict]]
+id = "C3"
+verdict = "failed"
+measured = "(D_C2 - D_Cp) / D_A = 3.447 / 3.224 / 2.406 (bound 0.25). C_2 gains 4.56 / 4.44 / 3.56 times D_A."
+
+[[verdict]]
+id = "W1"
+verdict = "failed"
+measured = "D_W / D_A = 0.630 / 0.969 / 1.208; below 1 in two arms."
+
+[[verdict]]
+id = "W2"
+verdict = "held"
+measured = "The associator beside W adds 0.346 / 0.017 / -0.067 of D_A (bound 0.5)."
+
+[[verdict]]
+id = "W3"
+verdict = "failed"
+measured = "The associator adds 0.00062768 / 0.00003730 / -0.00021809 beside W and 0.00000156 / -0.00007797 / 0.00016895 beside C_p; the predicted inequality holds in prewindow_rolling alone."
+
+[[verdict]]
+id = "B1"
+verdict = "failed"
+measured = "Over B the interval of the associator beside C_p is -0.00017313 to 0.00014055 / -0.00027390 to 0.00009514 / 0.00001868 to 0.00030974. It excludes zero in prewindow_rolling by 0.00001868; every upper bound is inside its limit (0.00045412 / 0.00055314 / 0.00081554)."
+
+[[verdict]]
+id = "B2"
+verdict = "held"
+measured = "Over B+S the interval of the associator beside C_p is -0.00026594 to 0.00000506 / -0.00027041 to 0.00004015 / -0.00002721 to 0.00012604; each contains zero and each upper bound is inside its limit (0.00042474 / 0.00063422 / 0.00047862)."
+
+[[verdict]]
+id = "B3"
+verdict = "held"
+measured = "C_p gains at least the associator over B in 81 / 99 / 100 of 100 draws (bound 75)."
+
+[[verdict]]
+id = "B4"
+verdict = "held"
+measured = "C_2 gains more than C_p in 100 of 100 draws over B and in 100 of 100 over B+S, in every arm."
+
+[structure]
+stencils = "With S the shift by one sample, the parity stencil (1, -1, -1, 1) is (1 - S)(1 - S^2) and the second difference (1, -2, 1) is (1 - S)^2. The squared gain of the first at angular frequency w per sample is 16 sin^2(w/2) sin^2(w), zero at frequency zero and at the Nyquist frequency; the squared gain of the second is 16 sin^4(w/2), zero at frequency zero alone and largest at the Nyquist frequency. C_p is a band-pass energy and C_2 a high-pass energy of the four channels."
+kernel = "The six-sample signals the parity stencil annihilates are a + b t + c (-1)^t with a, b, c in the four channels. The associator of the three staples vanishes on a + b t and on a + c (-1)^t and is nonzero on their sum, also when b and c are parallel (unit test alternating_signals_separate_the_associator_from_the_parity_stencil, exact integers); the second difference reads the alternation (unit test alternation_is_invisible_to_the_parity_stencil_and_visible_to_the_second_difference). The score A is therefore no function of the parity stencil outputs, and the measured redundancy of A beside C_p is a property of the data."
+probe = "Exploratory, floating point, 200 random draws per case, no retained record: the associator norm over the product of the staple norms is 0.03 to 1.0 on a + b t + c (-1)^t and below 5e-16 on a + b t and on a + c (-1)^t."
+
+[conditions]
+binaries = "Three builds of the validation profile on one compute host wrote the records: 8e93f09a (sha256 eb466b81..., point records of classes 0 to 7 and of the curvature family), 459ef8fd (sha256 994d2ea4..., wedge point records and the 100 curvature draws) and 69cc0c31 (sha256 d23544b5..., every summary.json and lag_order_table.json). The curvature point stage rerun on the last build reproduces the three committed point records byte for byte, and its lag table equals the table of the first build byte for byte."
+admission = "Unit test committed_lag_order_records_are_admitted admits each point and bootstrap record under its family, channel class and control count and checks the recorded steady responses against the generated columns. No test regenerates a summary or the lag table from the committed records; the L and B values above were recomputed from the point and bootstrap records in the arithmetic of the authoring session, which keeps no script, at difference 0 from the summaries and the table."
+lookahead = "Inherited from E-281 and unchanged here: each feature row reads samples k..k+5 while its label sits at k+4, and the daily_file arm scales by the RMS of the held-out file."
+provenance = "No record binds a digest of its inputs, and the loader calls the dataset preparation without the sealed-protocol and sample-order admission of E-281. The B and B+A values equal the committed records of the earlier runs at difference 0, which binds the values and leaves the input identity unproved."
+order_of_reading = "The lag-order predictions were committed before any enumerated or curvature record existed. The wedge predictions were committed after the class-0 summary had been read and before any curvature or wedge record existed. The bootstrap predictions were committed after every point record had been read and before any curvature draw existed. The coset, rank, channel-class and joint-gain rows of [run_enumerated] and the [structure] section were computed after the point records were read and carry no prediction."
+
+[reading]
+trend_class = "On controls no earlier record held, the trend class of the lag order sorts the relabeled family: L1 to L4 held, and the separation of |L| = 0 from |L| = 4 is complete over all 192 controls. The identity that sets the class (three consecutive staples of a signal linear in time have a vanishing associator when the lag profile stays affine in the lag bits) is exact and unit-tested; that the class orders the increment is the measured part."
+canonical = "The canonical assignment is an ordinary member of its trend class: 47 / 44 / 48 other relabelings gain more, and the four orders that exchange the two lag bits gain 1.6 to 1.8 times the canonical coset on the mean. Nothing in these runs singles out the canonical assignment of lags and channels."
+classical = "A four-sample quadratic statistic accounts for the associator increment at this fold. The parity curvature gains at least as much as the associator over B (C1, B3), and beside it the associator adds an interval that contains zero in two arms over B and in every arm over B+S (B2), where the earlier comparison beside a free cubic control gave an across-arm minimum of 0.00024 to 0.00109. B1 failed: in prewindow_rolling the associator keeps 0.00002 to 0.00031 beside C_p over B, at most 0.1 of its increment there. In the other direction C_p adds 0.000201 / 0.000400 / 0.000677 beside the associator."
+second_difference = "The largest effect of these runs was not predicted: the plain second-difference energy gains 4.6 / 4.4 / 3.6 times D_A over B and 0.004841 / 0.005650 / 0.004820 over B+S, above C_p in every draw (C3 failed, B4 held). The frequency responses of [structure] give a candidate account, the content near the Nyquist frequency that C_2 reads and C_p rejects; no run here tests that account. With C3 failed, the reading l_and_c_hold of the first prediction file applies to C_p and not to C_2."
+wedge = "W1 and W3 failed. By the reading w3_fails of its prediction file, the smooth-signal expansion that led to the wedge is the wrong guide to the increment; W2 held: beside the wedge the associator adds 0.35 of D_A in daily_file and under 0.02 of it in the other two arms."
+claim = "For C-1741 these runs leave the measured increment of the associator over B standing and give the sedenion sign table no measured role in it: a classical stencil energy matches it and absorbs it over the bispectrum baseline, a simpler one exceeds it several times, and other assignments of the same algebra exceed the canonical one. The registry text of C-1741 is unchanged by this file."
+limits = "One fold; file-level resampling of that fold; three arms that share the fold and the draws. The enumerated and wedge families are point values without an interval. No run places a relabeled associator beside C_p or C_2, so whether the bit-exchange coset (gain 0.003238 / 0.003909 / 0.005370 on the mean, above D_Cp) holds information beyond the two stencil energies is unmeasured. The sampled family of second-order trend-blind cubic forms that are not associators (stage two of the first prediction file) is not run. C-1754 evaluates frozen models on another archive that no run here reads."
