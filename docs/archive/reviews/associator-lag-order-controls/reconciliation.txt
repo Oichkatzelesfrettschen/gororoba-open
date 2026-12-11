@@ -3,7 +3,9 @@
 Reviewers: codex (gpt-6.2-sol, high) and agy (gemini-4-neon-high), read-only, two passes of two
 reviewers each on one brief per pass. Pass 1 read 95422fcc (the whole change). Pass 2 read 5227b861
 (the repairs of pass 1, commits c65dff47, f876ee53 and 5227b861). The repairs of pass 2 (97cdac90,
-c3200824, e0e62325, 29999d1b) were read by neither reviewer; the hosted review reads the final head.
+c3200824, e0e62325, 29999d1b) and the three later commits (40de5281, 26751bf4, a0d12516: a test of
+the counts the reading cites and the results sentence that names it) were read by neither reviewer;
+the hosted review reads the final head.
 5227b861 was never compiled: its hosted validation job stopped at a tool download (HTTP 403) before
 rustc ran. Every row was checked against the tree at 29999d1b on branch
 associator-lag-order-controls. The checks used file reads, git, rg and exact or floating-point
@@ -248,3 +250,12 @@ and every number of the changed lines at pass 2, at the printed precision.
   Finding:  Same list as 2-codex-3.
   Check:    res [reading].limits at 5227b861.
   Verdict:  Fixed in e0e62325.
+
+Advisor, 2026-12-11, on this record and on the diff of 5227b861..a0d12516 in bin, ctl and res: no
+disposition falsified. 22 rows were confirmed against source text the Advisor read. Six rows
+(1-codex-4, 1-agy-3a, 1-agy-3b, 1-agy-4a, 1-agy-4b, 1-agy-4c) rest on the pass-2 reading of c65dff47
+and f876ee53 and on the tests hosted CI ran by name at a0d12516. Items raised and fixed before this
+paragraph: the counts test now asserts that the eight named lag orders are the orders of lag parity
+0 (a0d12516); the README of this record names both curvature energies and states the refutation of
+1-agy-6 as the flexible-law argument with a six-order check. Left as found: the curvature d_a guard
+compares against class 0 alone, the same class as 2-codex-4, with committed differences of 0.
