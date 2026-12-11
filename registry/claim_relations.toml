@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_relations
 [meta]
 surface = "typed predecessor and successor claim relations"
-relation_count = 139
+relation_count = 141
 relation_kinds = ["source_split", "implementation_split", "narrows", "refines", "supersedes"]
 
 [[relation]]
@@ -979,3 +979,17 @@ predecessor_claim_id = "C-1342"
 successor_claim_id = "C-1715"
 relation_kind = "supersedes"
 transition_event_id = 242
+
+[[relation]]
+relation_id = 140
+predecessor_claim_id = "C-1741"
+successor_claim_id = "C-1797"
+relation_kind = "refines"
+transition_event_id = 243
+
+[[relation]]
+relation_id = 141
+predecessor_claim_id = "C-1741"
+successor_claim_id = "C-1798"
+relation_kind = "refines"
+transition_event_id = 243

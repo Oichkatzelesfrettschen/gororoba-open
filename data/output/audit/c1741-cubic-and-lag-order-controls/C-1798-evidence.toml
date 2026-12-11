@@ -1,0 +1,159 @@
+claim_id = "C-1798"
+evidence_layer = "phenomenological_mapping"
+depth_status = "not_assessed"
+depth_rationale = "The claim measures detector discrimination on an archived sample whose input identity is unverified. Computational feature stages are enumerated per branch; a physical interpretation of the staple embedding and of the cubic contraction has not been assessed, and computational stage counts assert no physical lift depth."
+fixed_hyperparameters = ["16-dimensional embedding", "six local field samples", "norm denominator epsilon 1e-30", "log transform epsilon 1e-12", "signed log transform sign(v) ln(1 + |v|) of the bispectrum numbers", "six-point DFT at frequencies 0 to 3", "rolling calibration width 256", "seed-42 fold-0 assignment of five file-grouped folds", "192 enumerated relabelings: 24 lag orders by 8 channel classes", "parity stencil 1, -1, -1, 1 at three placements", "second-difference stencil 1, -2, 1 at four placements", "100 paired whole-file bootstrap draws for the curvature family", "ridge penalty 1e-6", "historical label at k+4 with feature availability at k+5"]
+
+[[intervening_maps]]
+branch = "associator"
+name = "magnitude_augmentation"
+kind = "computational"
+description = "Augment each GSE magnetic vector with its Euclidean magnitude."
+[[intervening_maps]]
+branch = "associator"
+name = "overlapping_staple_embedding"
+kind = "computational"
+description = "Pack four consecutive augmented vectors into R16 and use three overlapping staples spanning six field samples."
+[[intervening_maps]]
+branch = "associator"
+name = "cayley_dickson_associator_norm"
+kind = "computational"
+description = "Compute the Euclidean norm of (ab)c-a(bc) using the 16D Cayley-Dickson multiplication table."
+[[intervening_maps]]
+branch = "associator"
+name = "norm_product_normalization"
+kind = "computational"
+description = "Divide by the product of staple norms plus 1e-30."
+[[intervening_maps]]
+branch = "bispectrum"
+name = "magnitude_augmentation"
+kind = "computational"
+description = "Take the four staple channels Bx, By, Bz and |B| of each of the six rows of the window."
+[[intervening_maps]]
+branch = "bispectrum"
+name = "six_point_dft"
+kind = "computational"
+description = "Compute the six-point discrete Fourier transform X[f] of each channel for f = 0 to 3."
+[[intervening_maps]]
+branch = "bispectrum"
+name = "bispectrum_numbers"
+kind = "computational"
+description = "Form per channel X0 |X1|^2, X0 |X2|^2 and the real and imaginary parts of X1 X1 conj(X2) and X1 X2 conj(X3): six real numbers per channel, 24 per window."
+[[intervening_maps]]
+branch = "bispectrum"
+name = "signed_log_transform"
+kind = "computational"
+description = "Map each number v to sign(v) ln(1 + |v|) and store it as f32."
+[[intervening_maps]]
+branch = "relabeled_associator"
+name = "magnitude_augmentation"
+kind = "computational"
+description = "Augment each GSE magnetic vector with its Euclidean magnitude."
+[[intervening_maps]]
+branch = "relabeled_associator"
+name = "overlapping_staple_embedding"
+kind = "computational"
+description = "Pack four consecutive augmented vectors into R16 and use three overlapping staples spanning six field samples."
+[[intervening_maps]]
+branch = "relabeled_associator"
+name = "cubic_form_norm"
+kind = "computational"
+description = "Compute the associator norm after one of the 192 enumerated relabelings of the staple coordinates: a lag order, with the channels permuted by the representative of a channel class."
+[[intervening_maps]]
+branch = "relabeled_associator"
+name = "score_normalization_and_log"
+kind = "computational"
+description = "Normalize the norm as the associator score is normalized and store ln(score + 1e-12) as f32."
+[[intervening_maps]]
+branch = "parity_curvature"
+name = "magnitude_augmentation"
+kind = "computational"
+description = "Take the four staple channels Bx, By, Bz and |B| of each of the six rows of the window."
+[[intervening_maps]]
+branch = "parity_curvature"
+name = "stencil_energy"
+kind = "computational"
+description = "Sum over the three staples of the window and the four channels the squared response of the parity stencil y_t - y_{t+1} - y_{t+2} + y_{t+3}, which annihilates a signal linear in t."
+[[intervening_maps]]
+branch = "parity_curvature"
+name = "staple_norm_normalization_and_log"
+kind = "computational"
+description = "Divide by the mean squared norm of the three staples of the window plus 1e-30 and store ln(score + 1e-12) as f32."
+[[intervening_maps]]
+branch = "second_difference"
+name = "magnitude_augmentation"
+kind = "computational"
+description = "Take the four staple channels Bx, By, Bz and |B| of each of the six rows of the window."
+[[intervening_maps]]
+branch = "second_difference"
+name = "stencil_energy"
+kind = "computational"
+description = "Sum over the four second differences of the window and the four channels the squared response of the stencil y_t - 2 y_{t+1} + y_{t+2}."
+[[intervening_maps]]
+branch = "second_difference"
+name = "staple_norm_normalization_and_log"
+kind = "computational"
+description = "Divide by the mean squared norm of the three staples of the window plus 1e-30 and store ln(score + 1e-12) as f32."
+[[intervening_maps]]
+branch = "logistic_models"
+name = "geometric_feature_construction"
+kind = "computational"
+description = "Construct the six baseline features of C-1741 (magnitude change and pair angle at k+3/k+4, six-sample cumulative and maximum rotation, calibrated PVI, maximum determinant magnitude of consecutive increment triples) from the E-281 preparation path."
+[[intervening_maps]]
+branch = "logistic_models"
+name = "fixed_log_transform"
+kind = "computational"
+description = "Apply ln(score + 1e-12) to the six baseline features and the associator score and store them as f32."
+[[intervening_maps]]
+branch = "logistic_models"
+name = "column_selection"
+kind = "computational"
+description = "Select the baseline columns, and per model the 24 bispectrum columns (S), one control column (R: a relabeled associator, C_p or C_2) and the associator column (A): each family fits B, B+A, B+S and B+S+A and repeats these four models with one control column per fit. The enumerated-family figures of the claim read B, B+A and B+R; the curvature figures also read the models that hold S."
+[[intervening_maps]]
+branch = "logistic_models"
+name = "training_standardization"
+kind = "computational"
+description = "Fit the mean and population standard deviation of each selected column on training rows with training-file multiplicities."
+[[intervening_maps]]
+branch = "logistic_models"
+name = "ridge_logistic_fit"
+kind = "computational"
+description = "Fit an intercept and one slope per selected column with ridge 1e-6 and the shared Newton procedure; score held-out rows by ROC-AUC and take differences of ROC-AUC between nested models."
+
+[[fitted_parameters]]
+branch = "fixed_feature_scores"
+count = 0
+names = []
+training_boundary = "The associator, relabeled, stencil-energy and bispectrum columns have fixed coefficients; the enumeration of relabelings is fixed before any fit."
+[[fitted_parameters]]
+branch = "daily_file_rms"
+count = 1
+names = ["increment_rms_daily_file"]
+training_boundary = "One scale per complete daily file, including future rows; the scale of a held-out file reads that file."
+[[fitted_parameters]]
+branch = "pooled_training_rms"
+count = 1
+names = ["increment_rms_training"]
+training_boundary = "One pooled scale per training split or resampled training multiset."
+[[fitted_parameters]]
+branch = "preceding_input_row_rms"
+count = 1
+names = ["increment_rms_preceding_256"]
+training_boundary = "One local RMS per score from 256 preceding parsed-row increments; the count describes one estimator instance."
+[[fitted_parameters]]
+branch = "logistic_largest_model"
+count = 97
+names = ["intercept", "slope_dbdt", "slope_rot", "slope_cumrot6", "slope_maxrot6", "slope_pvi6", "slope_gram6", "slope_bis00", "slope_bis01", "slope_bis02", "slope_bis03", "slope_bis04", "slope_bis05", "slope_bis06", "slope_bis07", "slope_bis08", "slope_bis09", "slope_bis10", "slope_bis11", "slope_bis12", "slope_bis13", "slope_bis14", "slope_bis15", "slope_bis16", "slope_bis17", "slope_bis18", "slope_bis19", "slope_bis20", "slope_bis21", "slope_bis22", "slope_bis23", "slope_control", "slope_assoc", "mean_dbdt", "mean_rot", "mean_cumrot6", "mean_maxrot6", "mean_pvi6", "mean_gram6", "mean_bis00", "mean_bis01", "mean_bis02", "mean_bis03", "mean_bis04", "mean_bis05", "mean_bis06", "mean_bis07", "mean_bis08", "mean_bis09", "mean_bis10", "mean_bis11", "mean_bis12", "mean_bis13", "mean_bis14", "mean_bis15", "mean_bis16", "mean_bis17", "mean_bis18", "mean_bis19", "mean_bis20", "mean_bis21", "mean_bis22", "mean_bis23", "mean_control", "mean_assoc", "std_dbdt", "std_rot", "std_cumrot6", "std_maxrot6", "std_pvi6", "std_gram6", "std_bis00", "std_bis01", "std_bis02", "std_bis03", "std_bis04", "std_bis05", "std_bis06", "std_bis07", "std_bis08", "std_bis09", "std_bis10", "std_bis11", "std_bis12", "std_bis13", "std_bis14", "std_bis15", "std_bis16", "std_bis17", "std_bis18", "std_bis19", "std_bis20", "std_bis21", "std_bis22", "std_bis23", "std_control", "std_assoc"]
+training_boundary = "The largest model B+S+R+A fits an intercept, 32 slopes and 64 standardization parameters per arm and draw on the training multiset alone, in every family; every nested model fits the subset of its own columns, and every bootstrap draw refits all parameters."
+
+[decisive_experiment]
+experiment_ids = ["E-281"]
+protocol_artifact = "experiments/identifiability/associator_lag_order_predictions.toml"
+protocol_sha256 = "e94c58712e32a72fa237c20d1bba1484363ebdd14ba0b2a9e0457165fdeb02c7"
+description = "E-281 supplies the preparation path and the seed-42 fold-0 assignment that these runs reuse; no registered experiment holds the enumeration or the curvature comparison, whose protocol is the lag-order prediction file named here with the wedge and bootstrap prediction files beside it. The held-out run that the limits of the results file name is the decisive extension and is not run."
+
+[what_would_verify_refute]
+verification_outcomes = ["An independent replay of the committed class, curvature and bootstrap records reproduces the complete separation of the classes |L| = 0 and |L| = 4, the rank 47 / 44 / 48 and an interval of the associator beside C_p over the bispectrum baseline that contains zero in every arm."]
+revision_outcomes = ["A reproducible admission or calculation correction changes the population or an endpoint; preserve the original observation and register the corrected bounded successor.", "A relabeled associator placed beside C_p or C_2 keeps a conditional gain whose interval excludes zero; retain the ordering and revise the redundancy reading for that coset."]
+abandonment_outcomes = ["A verified replay on the identical inputs and algorithm contradicts the separation of the two trend classes or the reported inclusion of zero; abandon that numerical claim after resolving implementation provenance."]
+inconclusive_outcomes = ["A held-out fold or epoch gives intervals that differ in sign or inclusion of zero; transfer stays unresolved and the one-fold result keeps its own evidence.", "An input or source identity fails admission; the comparison stays blocked and supplies no numerical verdict."]
