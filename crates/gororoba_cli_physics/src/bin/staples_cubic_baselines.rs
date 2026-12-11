@@ -477,7 +477,12 @@ impl RunIdentity {
             control.admitted_controls()
         );
         ensure!(
-            !pairs || (controls > 1 && !matches!(control, Control::RelabeledEnumerated | Control::Curvature)),
+            !pairs
+            || (controls > 1
+                && !matches!(
+                    control,
+                    Control::RelabeledEnumerated | Control::Curvature | Control::Wedge
+                )),
             "two-control models apply to the seeded families with at least two controls"
         );
         Ok(Self { control, channel_class, controls, pairs })
@@ -852,7 +857,9 @@ fn family_of(args: &Args) -> Result<(Control, Option<usize>)> {
     Ok((args.control, args.channel_class))
 }
 
-fn summarize(args: &Args) -> Result<()> {
+/// The summary of the records under --out-dir: per arm the point statistics and the bootstrap
+/// intervals, the minimum over arms of each draw and, under --retained, the reproduction check.
+fn summary_of(args: &Args) -> Result<Value> {
     ensure!(args.start == 0, "the summary reads draws 0..end; --end declares a partial run");
     let arms = arms_requested(args)?;
     let mut summary = serde_json::Map::new();
@@ -938,7 +945,11 @@ fn summarize(args: &Args) -> Result<()> {
     if let Some(retained) = &args.retained {
         summary.insert("reproduction".to_owned(), reproduction(args, retained, &arms)?);
     }
-    write_atomic(&args.out_dir.join("summary.json"), &Value::Object(summary))
+    Ok(Value::Object(summary))
+}
+
+fn summarize(args: &Args) -> Result<()> {
+    write_atomic(&args.out_dir.join("summary.json"), &summary_of(args)?)
 }
 
 /// Absolute differences of the B and B+A ROC-AUC against the retained E-281 records: the
@@ -1062,6 +1073,10 @@ fn spearman(first: &[f64], second: &[f64]) -> Result<f64> {
         first.len() == second.len() && first.len() >= 2,
         "Spearman correlation needs two samples of one length of at least 2"
     );
+    ensure!(
+        first.iter().chain(second).all(|value| value.is_finite()),
+        "Spearman correlation of a non-finite sample"
+    );
     let (left, right) = (average_ranks(first), average_ranks(second));
     let count = left.len() as f64;
     let (left_mean, right_mean) = (left.iter().sum::<f64>() / count, right.iter().sum::<f64>() / count);
@@ -1139,6 +1154,10 @@ fn lag_order_table(
             auc_b_plus_a.push(point_number(summary, arm, "auc_b_plus_a")?);
             steady.push(point_number(summary, arm, "max_steady_response")?);
         }
+        ensure!(
+            d_a_spread <= REPRODUCTION_TOLERANCE,
+            "{arm} class summaries differ in d_a by {d_a_spread}"
+        );
         let by_order: Vec<Vec<f64>> = (0..LAG_ORDER_COUNT)
             .map(|lag| per_class.iter().map(|values| values[lag]).collect())
             .collect();
@@ -1181,13 +1200,18 @@ fn lag_order_table(
                 );
                 let gain = point_numbers(summary, arm, "d_r_by_control", CURVATURE_IDS.len())?;
                 let given = point_numbers(summary, arm, "d_ra_by_control", CURVATURE_IDS.len())?;
+                let curvature_d_a = point_number(summary, arm, "d_a")?;
+                ensure!(
+                    (curvature_d_a - d_a).abs() <= REPRODUCTION_TOLERANCE,
+                    "{arm} curvature summary holds another d_a than the class summaries"
+                );
                 json!({
                     "d_cp": gain[0],
                     "d_c2": gain[1],
                     "d_c2_minus_d_cp": gain[1] - gain[0],
                     "d_a_given_cp": given[0],
                     "d_a_given_c2": given[1],
-                    "d_a": point_number(summary, arm, "d_a")?,
+                    "d_a": curvature_d_a,
                     "auc_b": point_number(summary, arm, "baseline_auc")?,
                     "auc_b_plus_a": point_number(summary, arm, "auc_b_plus_a")?,
                     "max_steady_response": point_number(summary, arm, "max_steady_response")?,
@@ -1583,6 +1607,111 @@ mod tests {
         }
     }
 
+    /// The steady responses a record holds equal the ones its columns generate, and both lie
+    /// under the ceiling 1e-12 of the instrument check of the lag-order predictions.
+    fn assert_steady_response(record: &Value, expected: &[f64], label: &str) {
+        let response: Vec<f64> =
+            serde_json::from_value(record["control_steady_response"].clone()).unwrap();
+        assert_eq!(response.len(), expected.len(), "{label}");
+        for (value, generated) in response.into_iter().zip(expected) {
+            assert!((value - generated).abs() < 1e-12, "{label}: {value} vs {generated}");
+            assert!(value < 1e-12 && *generated < 1e-12, "{label}: {value}, {generated}");
+        }
+    }
+
+    /// Equal JSON, each number within 1e-12.
+    fn assert_same(ours: &Value, theirs: &Value, label: &str) {
+        match (ours, theirs) {
+            (Value::Number(a), Value::Number(b)) => {
+                let (a, b) = (a.as_f64().unwrap(), b.as_f64().unwrap());
+                assert!((a - b).abs() <= 1e-12, "{label}: {a} vs {b}");
+            }
+            (Value::Array(a), Value::Array(b)) => {
+                assert_eq!(a.len(), b.len(), "{label}");
+                for (index, (x, y)) in a.iter().zip(b).enumerate() {
+                    assert_same(x, y, &format!("{label}[{index}]"));
+                }
+            }
+            (Value::Object(a), Value::Object(b)) => {
+                let keys = |map: &serde_json::Map<String, Value>| -> BTreeSet<String> {
+                    map.keys().cloned().collect()
+                };
+                assert_eq!(keys(a), keys(b), "{label}");
+                for (key, x) in a {
+                    assert_same(x, &b[key.as_str()], &format!("{label}.{key}"));
+                }
+            }
+            _ => assert_eq!(ours, theirs, "{label}"),
+        }
+    }
+
+    /// Each committed summary equals the summary the stage computes from the committed
+    /// records beside it, and the committed lag table equals the table of those summaries.
+    #[test]
+    fn committed_lag_order_summaries_and_table_follow_their_records() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let family = |directory: &str, control: Control, channel_class: Option<usize>| {
+            let mut args = parsed(&[]);
+            args.out_dir = root.join(directory);
+            args.stage = Stage::Summarize;
+            args.control = control;
+            args.channel_class = channel_class;
+            let summary = summary_of(&args).unwrap();
+            let committed = read_record(&args.out_dir.join("summary.json")).unwrap();
+            assert_same(&summary, &committed, directory);
+            summary
+        };
+        let classes: Vec<Value> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| {
+                family(&format!("class-{class}"), Control::RelabeledEnumerated, Some(class))
+            })
+            .collect();
+        let curvature = family("curvature", Control::Curvature, None);
+        family("wedge", Control::Wedge, None);
+        let table = lag_order_table(&classes, Some(&curvature), &ARMS).unwrap();
+        let committed = read_record(&root.join("lag_order_table.json")).unwrap();
+        assert_same(&table, &committed, "lag_order_table");
+    }
+
+    /// Draw n of the curvature bootstrap resamples the files draw n of the earlier free-control
+    /// bootstrap resampled: the four models the two runs share have equal ROC-AUC in every
+    /// draw, and the 100 draws of an arm are 100 distinct resamples. The point records of
+    /// every family share those four models with the earlier point record.
+    #[test]
+    fn committed_curvature_draws_pair_with_the_earlier_bootstrap() {
+        let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let shared = ["B", "B+A", "B+S", "B+S+A"];
+        let directories: Vec<String> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| format!("class-{class}"))
+            .chain(["curvature".to_owned(), "wedge".to_owned()])
+            .collect();
+        let same = |ours: &Value, theirs: &Value, label: &str| {
+            for model in shared {
+                let (a, b) = (auc_of(ours, model).unwrap(), auc_of(theirs, model).unwrap());
+                assert!(a.to_bits() == b.to_bits(), "{label} {model}: {a} vs {b}");
+            }
+        };
+        for arm in ARMS {
+            let name = format!("point-{arm}.json");
+            let point = read_record(&earlier.join(&name)).unwrap();
+            for directory in &directories {
+                let ours = read_record(&root.join(directory).join(&name)).unwrap();
+                same(&ours, &point, &format!("{directory} {arm} point"));
+            }
+            let ours = bootstrap_records(&root.join("curvature"), arm, REPLICATES).unwrap();
+            let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
+            assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{arm}");
+            let mut resamples = BTreeSet::new();
+            for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
+                same(draw, reference, &format!("{arm} draw {index}"));
+                let pair = (auc_of(draw, "B").unwrap(), auc_of(draw, "B+A").unwrap());
+                resamples.insert((pair.0.to_bits(), pair.1.to_bits()));
+            }
+            assert_eq!(resamples.len(), REPLICATES, "{arm}");
+        }
+    }
+
     #[test]
     fn committed_lag_order_records_are_admitted() {
         let root = repo_root::path!("data/output/audit/associator-lag-order");
@@ -1601,18 +1730,14 @@ mod tests {
             for arm in ARMS {
                 let records = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
                 assert_eq!(records.len(), draws, "{directory} {arm}");
-                for record in &records {
+                for (index, record) in records.iter().enumerate() {
                     admit(record, arm, (control, channel_class), &mut bootstrap_stage).unwrap();
+                    let label = format!("{directory} {arm} draw {index}");
+                    assert_steady_response(record, &expected, &label);
                 }
                 let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
                 admit(&point, arm, (control, channel_class), &mut point_stage).unwrap();
-                let response: Vec<f64> =
-                    serde_json::from_value(point["control_steady_response"].clone()).unwrap();
-                assert_eq!(response.len(), expected.len(), "{directory} {arm}");
-                for (value, generated) in response.into_iter().zip(&expected) {
-                    assert!((value - generated).abs() < 1e-12, "{directory} {arm}: {value}");
-                    assert!(value < 1e-9, "{directory} {arm}: {value}");
-                }
+                assert_steady_response(&point, &expected, &format!("{directory} {arm} point"));
             }
             assert_eq!(point_stage, Some(identity), "{directory}");
             if draws > 0 {
@@ -1878,6 +2003,7 @@ mod tests {
         assert!((spearman(&[1.0, 2.0, 3.0], &[1.0, 2.0, 3.0]).unwrap() - 1.0).abs() < 1e-12);
         assert!(spearman(&[1.0, 1.0, 1.0], &[1.0, 2.0, 3.0]).is_err());
         assert!(spearman(&[1.0], &[1.0]).is_err());
+        assert!(spearman(&[1.0, f64::NAN, 3.0], &[1.0, 2.0, 3.0]).is_err());
     }
 
     fn synthetic_point(ids: Value, d_r: Vec<f64>, d_ra: Vec<f64>) -> Value {
@@ -1969,6 +2095,12 @@ mod tests {
         let mut misfiled = classes.clone();
         misfiled[2]["daily_file"]["point"]["control_ids"] = json!([1]);
         assert!(lag_order_table(&misfiled, None, &ARMS).is_err());
+        let mut shifted = classes.clone();
+        shifted[5]["frozen_training"]["point"]["d_a"] = json!(0.0026);
+        assert!(lag_order_table(&shifted, None, &ARMS).is_err());
+        let mut other = curvature.clone();
+        other["daily_file"]["point"]["d_a"] = json!(0.0026);
+        assert!(lag_order_table(&classes, Some(&other), &ARMS).is_err());
         assert!(lag_order_table(&classes[..7], None, &ARMS).is_err());
     }
 
