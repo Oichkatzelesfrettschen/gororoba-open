@@ -46,7 +46,9 @@ pub struct E8SymmetryBreaking {
 }
 
 impl E8SymmetryBreaking {
-    /// `E_8 -> SU(3) x E_6`: standard-model gauge plus visible-sector GUT.
+    /// The subgroup chain `SU(3) x E_6` of `E_8` in the standard embedding: the `SU(3)`
+    /// factor carries the holonomy embedding and `E_6` is its centralizer. The result
+    /// holds labels only; the root-level split lives in `lie::e6::root_system`.
     pub fn standard_model_embedding() -> Self {
         Self {
             parent_group: "E8",
