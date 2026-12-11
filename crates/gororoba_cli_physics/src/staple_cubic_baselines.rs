@@ -643,6 +643,26 @@ mod tests {
     }
 
     #[test]
+    fn alternation_is_invisible_to_the_parity_stencil_and_visible_to_the_second_difference() {
+        let channels: Vec<[f64; CHANNELS]> = (0..6)
+            .map(|t| {
+                let sign = if t % 2 == 0 { 1.0 } else { -1.0 };
+                let time = f64::from(t);
+                [
+                    2.0 + 3.0 * time + sign,
+                    -3.0 + 5.0 * time + 4.0 * sign,
+                    5.0 - 2.0 * time - 6.0 * sign,
+                    7.0 + 4.0 * time + 2.0 * sign,
+                ]
+            })
+            .collect();
+        assert_eq!(stencil_energy(&channels, 0, &PARITY_STENCIL, 3), 0.0);
+        // A second difference of the alternation is 4 (1, 4, -6, 2) up to sign, of squared
+        // norm 16 * 57, at each of the four placements.
+        assert_eq!(stencil_energy(&channels, 0, &SECOND_DIFFERENCE_STENCIL, 4), 4.0 * 912.0);
+    }
+
+    #[test]
     fn increment_wedge_vanishes_on_motion_along_one_direction() {
         let straight = radial_rows(12, 2.0);
         let accelerating: Vec<[f64; 3]> = (0..12)

@@ -1759,6 +1759,44 @@ mod tests {
         }
     }
 
+    /// The staple of four consecutive samples: coordinate 4 l + a holds channel a of sample
+    /// start + l.
+    fn window_staple(signal: &[[i64; 4]], start: usize) -> Vec<i64> {
+        (0..4).flat_map(|lag| signal[start + lag]).collect()
+    }
+
+    #[test]
+    fn alternating_signals_separate_the_associator_from_the_parity_stencil() {
+        let table = CdMultTable::generate(16);
+        let (x, w, c) = ([2_i64, -3, 5, 7], [3_i64, 5, -2, 4], [1_i64, 4, -6, 2]);
+        let signal = |slope: i64, alternation: &[i64; 4]| -> Vec<[i64; 4]> {
+            (0..6_i64)
+                .map(|t| {
+                    let sign = if t % 2 == 0 { 1 } else { -1 };
+                    std::array::from_fn(|a| x[a] + slope * t * w[a] + sign * alternation[a])
+                })
+                .collect()
+        };
+        let bracket_of = |rows: &[[i64; 4]]| {
+            let [first, second, third] = [0, 1, 2].map(|start| window_staple(rows, start));
+            bracket(&table, &first, &second, &third)
+        };
+        let parity_stencil_vanishes = |rows: &[[i64; 4]]| {
+            (0..3).all(|k| {
+                (0..4).all(|a| rows[k][a] - rows[k + 1][a] - rows[k + 2][a] + rows[k + 3][a] == 0)
+            })
+        };
+        let steady = signal(0, &c);
+        let trending = signal(1, &c);
+        let parallel = signal(1, &w);
+        for rows in [&steady, &trending, &parallel] {
+            assert!(parity_stencil_vanishes(rows));
+        }
+        assert!(is_zero(&bracket_of(&steady)));
+        assert!(!is_zero(&bracket_of(&trending)));
+        assert!(!is_zero(&bracket_of(&parallel)));
+    }
+
     #[test]
     fn consecutive_staples_of_a_linear_signal_have_vanishing_brackets() {
         let (x, w) = ([2_i64, -3, 5, 7], [3_i64, 5, -2, 4]);
