@@ -13,8 +13,7 @@
 //! - Atlas vertex and sign-class counts (96 vertices, 48 sign classes).
 //!
 //! The Cartan comparison reads the table `CartanMatrix::e8()` publishes; the
-//! simple-root vectors of `atlas_embeddings::e8` stay outside it. At version
-//! 0.1.1 the Gram matrix of those vectors is an eight-node path, so a
+//! simple-root vectors of `atlas_embeddings::e8` stay outside it, so a
 //! simple-root correspondence needs its own check.
 //!
 //! # Reference
