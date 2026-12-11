@@ -97,6 +97,9 @@ struct Args {
     /// Sign rule of the random cubic control.
     #[arg(long, value_enum, default_value_t = Control::Free)]
     control: Control,
+    /// Also fit B+R_s+R_t for consecutive control seeds, the two-control analogue of B+R_s+A.
+    #[arg(long)]
+    control_pairs: bool,
     /// First bootstrap draw index.
     #[arg(long, default_value_t = 0)]
     start: usize,
@@ -135,6 +138,13 @@ fn model_name(associator: bool, bispectrum: bool, random: Option<usize>) -> Stri
         name.push_str("+A");
     }
     name
+}
+
+/// Baseline plus the controls of two consecutive seeds.
+fn pair_model(first: usize) -> (String, Vec<usize>) {
+    let mut columns: Vec<usize> = (0..ASSOCIATOR_COLUMN).collect();
+    columns.extend([RANDOM_START + first, RANDOM_START + first + 1]);
+    (format!("B+R{}+R{}", CONTROL_SEEDS[first], CONTROL_SEEDS[first + 1]), columns)
 }
 
 fn model_list(controls: usize) -> Vec<(String, Vec<usize>)> {
@@ -480,6 +490,14 @@ fn statistics(record: &Value) -> Result<Value> {
     let mean = |values: &[f64]| values.iter().sum::<f64>() / values.len() as f64;
     ensure!(!random.is_empty(), "record holds no control seeds");
     let delta_r = mean(&random);
+    let mut pairs = Vec::new();
+    for window in CONTROL_SEEDS.windows(2) {
+        let key = format!("B+R{}+R{}", window[0], window[1]);
+        if record["auc"].get(&key).is_some() {
+            pairs.push(auc_of(record, &key)? - auc_of(record, &format!("B+R{}", window[0]))?);
+        }
+    }
+    let delta_rr = if pairs.is_empty() { Value::Null } else { json!(mean(&pairs)) };
     Ok(json!({
         "baseline_auc": base,
         "d_a": delta_a,
@@ -490,6 +508,8 @@ fn statistics(record: &Value) -> Result<Value> {
         "d_primary": mean(&primary),
         "a_minus_r": mean(&head_to_head),
         "d_ra": mean(&over_random),
+        "d_rr": delta_rr,
+        "control_pairs": pairs.len(),
         "controls": random.len(),
     }))
 }
@@ -672,7 +692,10 @@ fn main() -> Result<()> {
     let train_ids: Vec<u16> = file_ids.iter().copied().filter(|id| !test_set.contains(id)).collect();
     let test_counts_fixed = unit_counts(test_ids, data.files.len());
     let test_rows = selected_rows(&data, &test_counts_fixed);
-    let models = model_list(args.controls);
+    let mut models = model_list(args.controls);
+    if args.control_pairs {
+        models.extend((0..args.controls.saturating_sub(1)).map(pair_model));
+    }
     match args.stage {
         Stage::Point => {
             let train_counts = unit_counts(&train_ids, data.files.len());
@@ -809,6 +832,10 @@ mod tests {
         close("d_primary", 0.0006);
         close("a_minus_r", 0.001);
         close("d_ra", -0.801);
+        assert!(stats["d_rr"].is_null());
+        let (name, columns) = pair_model(0);
+        assert_eq!(name, "B+R1000+R1001");
+        assert_eq!(columns, vec![0, 1, 2, 3, 4, 5, RANDOM_START, RANDOM_START + 1]);
     }
 
     #[test]
