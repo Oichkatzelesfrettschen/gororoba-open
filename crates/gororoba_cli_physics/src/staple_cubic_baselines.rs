@@ -18,7 +18,10 @@ use rayon::prelude::*;
 use crate::{
     staple_associator::{STAPLE_DIM, staple_embedding},
     staple_calibration::PreparedDataset,
-    staple_controls::{SparseCubicTensor, pg32_lines, random_alternative_twist},
+    staple_controls::{
+        CHANNEL_CLASS_COUNT, LAG_ORDER_COUNT, SparseCubicTensor, pg32_lines,
+        random_alternative_twist,
+    },
 };
 
 /// Samples in one associator window (three overlapping four-lag staples).
@@ -140,6 +143,149 @@ pub fn alternative_twist_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
         .collect()
 }
 
+/// The canonical associator under each of the 24 lag orders, in lag-order order, with the
+/// channels permuted by the representative of one channel class.
+pub fn enumerated_relabeled_tensors(class_index: usize) -> Result<Vec<SparseCubicTensor>> {
+    ensure!(
+        class_index < CHANNEL_CLASS_COUNT,
+        "channel class {class_index} is outside 0..{CHANNEL_CLASS_COUNT}"
+    );
+    let table = CdMultTable::generate(STAPLE_DIM);
+    let canonical = SparseCubicTensor::from_associator(&table);
+    (0..LAG_ORDER_COUNT)
+        .map(|lag_index| canonical.relabeled_enumerated(lag_index, class_index))
+        .collect()
+}
+
+/// Parity stencil over four consecutive samples: y_t - y_{t+1} - y_{t+2} + y_{t+3}, which
+/// annihilates a signal that is linear in t.
+const PARITY_STENCIL: [f64; 4] = [1.0, -1.0, -1.0, 1.0];
+/// Second difference over three consecutive samples.
+const SECOND_DIFFERENCE_STENCIL: [f64; 3] = [1.0, -2.0, 1.0];
+
+/// One feature column of a control family, scored on every window of a daily file.
+pub enum ControlColumn {
+    /// The norm of a sparse cubic form over the three staples of the window.
+    Tensor(SparseCubicTensor),
+    /// Sum over the three staples of the window and the four channels of the squared
+    /// parity stencil, divided by the mean squared staple norm.
+    ParityCurvature,
+    /// Sum over the four second differences of the window and the four channels of their
+    /// squares, divided by the mean squared staple norm.
+    SecondDifferenceEnergy,
+    /// Sum over the four pairs of consecutive increments of the window of the area the pair
+    /// spans in the four channels, divided by the mean squared staple norm.
+    IncrementWedge,
+}
+
+impl From<SparseCubicTensor> for ControlColumn {
+    fn from(tensor: SparseCubicTensor) -> Self {
+        Self::Tensor(tensor)
+    }
+}
+
+/// Wrap tensors as control columns, keeping their order.
+pub fn tensor_columns(tensors: Vec<SparseCubicTensor>) -> Vec<ControlColumn> {
+    tensors.into_iter().map(ControlColumn::Tensor).collect()
+}
+
+/// The four staple channels (Bx, By, Bz, |B|) of each row.
+fn channel_rows(rows: &[[f64; 3]]) -> Vec<[f64; CHANNELS]> {
+    rows.iter()
+        .map(|row| {
+            let magnitude = (row[0] * row[0] + row[1] * row[1] + row[2] * row[2]).sqrt();
+            [row[0], row[1], row[2], magnitude]
+        })
+        .collect()
+}
+
+/// Squared stencil responses summed over `positions` placements starting at sample `start`
+/// and over the four channels.
+fn stencil_energy(
+    channels: &[[f64; CHANNELS]],
+    start: usize,
+    stencil: &[f64],
+    positions: usize,
+) -> f64 {
+    (0..positions)
+        .map(|position| {
+            (0..CHANNELS)
+                .map(|channel| {
+                    let response: f64 = stencil
+                        .iter()
+                        .enumerate()
+                        .map(|(offset, weight)| weight * channels[start + position + offset][channel])
+                        .sum();
+                    response * response
+                })
+                .sum::<f64>()
+        })
+        .sum()
+}
+
+/// Area that the increments d_t = y_{t+1} - y_t and d_{t+1} span in the four channels, summed
+/// over the four consecutive pairs of rows start..start+5. Each area is the root of the sum of
+/// the squared 2 x 2 minors, which stays exact to rounding for parallel increments where the
+/// Gram form |a|^2 |b|^2 - (a . b)^2 cancels.
+fn increment_wedge(channels: &[[f64; CHANNELS]], start: usize) -> f64 {
+    let increment = |t: usize| -> [f64; CHANNELS] {
+        std::array::from_fn(|channel| channels[t + 1][channel] - channels[t][channel])
+    };
+    (0..4)
+        .map(|pair| {
+            let (first, second) = (increment(start + pair), increment(start + pair + 1));
+            (0..CHANNELS)
+                .flat_map(|a| ((a + 1)..CHANNELS).map(move |b| (a, b)))
+                .map(|(a, b)| {
+                    let minor = first[a] * second[b] - first[b] * second[a];
+                    minor * minor
+                })
+                .sum::<f64>()
+                .sqrt()
+        })
+        .sum()
+}
+
+/// Window statistic of each window k, aligned with `SparseCubicTensor::scores`: `statistic`
+/// of the channel rows from row k, divided by the mean squared norm of the staples k, k+1, k+2.
+fn window_scores(
+    rows: &[[f64; 3]],
+    staples: &[[f64; STAPLE_DIM]],
+    statistic: impl Fn(&[[f64; CHANNELS]], usize) -> f64,
+) -> Vec<f64> {
+    if staples.len() < 3 {
+        return Vec::new();
+    }
+    let channels = channel_rows(rows);
+    let squared_norm = |staple: &[f64; STAPLE_DIM]| staple.iter().map(|x| x * x).sum::<f64>();
+    (0..staples.len() - 2)
+        .map(|k| {
+            let mean = (squared_norm(&staples[k])
+                + squared_norm(&staples[k + 1])
+                + squared_norm(&staples[k + 2]))
+                / 3.0;
+            statistic(&channels, k) / (mean + 1e-30)
+        })
+        .collect()
+}
+
+impl ControlColumn {
+    /// Score of each window k = 0..staples.len() - 2: the window reads rows k..k+5 and the
+    /// staples k, k+1, k+2 that `staple_embedding(rows)` builds from them.
+    pub fn scores(&self, rows: &[[f64; 3]], staples: &[[f64; STAPLE_DIM]]) -> Vec<f64> {
+        match self {
+            Self::Tensor(tensor) => tensor.scores(staples),
+            Self::ParityCurvature => window_scores(rows, staples, |channels, k| {
+                stencil_energy(channels, k, &PARITY_STENCIL, 3)
+            }),
+            Self::SecondDifferenceEnergy => window_scores(rows, staples, |channels, k| {
+                stencil_energy(channels, k, &SECOND_DIFFERENCE_STENCIL, 4)
+            }),
+            Self::IncrementWedge => window_scores(rows, staples, increment_wedge),
+        }
+    }
+}
+
 fn timestamp(value: &str) -> Option<DateTime<Utc>> {
     DateTime::parse_from_rfc3339(value)
         .or_else(|_| DateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S%:z"))
@@ -185,20 +331,21 @@ pub struct FileColumns {
 pub fn file_columns(
     rows: &[[f64; 3]],
     warmup: usize,
-    tensors: &[SparseCubicTensor],
+    columns: &[ControlColumn],
     table: &DftTable,
 ) -> FileColumns {
     let windows = rows.len().saturating_sub(WINDOW - 1);
     let skip = warmup.min(windows);
     let staples = staple_embedding(rows);
-    let scores: Vec<Vec<f64>> = tensors.iter().map(|tensor| tensor.scores(&staples)).collect();
+    let scores: Vec<Vec<f64>> =
+        columns.iter().map(|column| column.scores(rows, &staples)).collect();
     let magnitude: Vec<f64> = rows
         .iter()
         .map(|row| (row[0] * row[0] + row[1] * row[1] + row[2] * row[2]).sqrt())
         .collect();
     let retained = windows - skip;
     let mut bispectrum = Vec::with_capacity(retained * BISPECTRUM_FEATURES);
-    let mut random = Vec::with_capacity(retained * tensors.len());
+    let mut random = Vec::with_capacity(retained * columns.len());
     let mut dbdt = Vec::with_capacity(retained);
     for index in skip..windows {
         bispectrum.extend_from_slice(&bispectrum_window(&rows[index..index + WINDOW], table));
@@ -228,11 +375,11 @@ pub struct ExtraColumns {
 pub fn extra_columns(
     input_root: &Path,
     data: &PreparedDataset,
-    tensors: &[SparseCubicTensor],
+    controls: &[ControlColumn],
     warmup: usize,
 ) -> Result<ExtraColumns> {
     let rows_total = data.labels.len();
-    let width = tensors.len();
+    let width = controls.len();
     let retained: usize = data.files.iter().map(|file| file.retained_rows).sum();
     ensure!(
         retained == rows_total,
@@ -268,7 +415,7 @@ pub fn extra_columns(
             file.scored_rows,
             file.retained_rows
         );
-        let columns = file_columns(&rows, warmup, tensors, &table);
+        let columns = file_columns(&rows, warmup, controls, &table);
         for (position, &value) in columns.dbdt.iter().enumerate() {
             ensure!(
                 value == data.dbdt[offset + position],
@@ -416,8 +563,9 @@ mod tests {
             })
             .collect();
         let tensors = random_cubic_tensors(&[1000]);
+        let controls = tensor_columns(random_cubic_tensors(&[1000]));
         let table = DftTable::default();
-        let columns = file_columns(&rows, 10, &tensors, &table);
+        let columns = file_columns(&rows, 10, &controls, &table);
         let windows = rows.len() - 5;
         assert_eq!(columns.dbdt.len(), windows - 10);
         assert_eq!(columns.random.len(), windows - 10);
@@ -430,5 +578,164 @@ mod tests {
         let staples = staple_embedding(&rows);
         let expected = (tensors[0].scores(&staples)[12] + EPSILON).ln() as f32;
         assert_eq!(columns.random[position], expected);
+    }
+    /// Rows of a field that moves along one direction with an amplitude linear in t, so each
+    /// of Bx, By, Bz and |B| is linear in t.
+    fn radial_rows(count: usize, scale: f64) -> Vec<[f64; 3]> {
+        (0..count)
+            .map(|t| {
+                let amplitude = scale * (4.0 + t as f64);
+                [0.5 * amplitude, -0.25 * amplitude, 0.75 * amplitude]
+            })
+            .collect()
+    }
+
+    fn statistics_of(column: &ControlColumn, rows: &[[f64; 3]]) -> Vec<f64> {
+        column.scores(rows, &staple_embedding(rows))
+    }
+
+    #[test]
+    fn curvature_statistics_vanish_on_windows_linear_in_every_channel() {
+        let rows = radial_rows(12, 2.0);
+        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
+            let scores = statistics_of(&column, &rows);
+            assert_eq!(scores.len(), rows.len() - 5);
+            assert!(scores.iter().all(|&score| score.abs() < 1e-20), "{scores:?}");
+        }
+        let bent: Vec<[f64; 3]> = (0..12)
+            .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
+            .collect();
+        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
+            assert!(statistics_of(&column, &bent).iter().all(|&score| score > 1e-6));
+        }
+    }
+
+    #[test]
+    fn curvature_statistics_are_invariant_under_scaling_the_rows() {
+        let rows = window(5);
+        let scaled: Vec<[f64; 3]> =
+            rows.iter().map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5]).collect();
+        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
+            let (base, large) = (statistics_of(&column, &rows), statistics_of(&column, &scaled));
+            assert_eq!(base.len(), 1);
+            assert!((base[0] - large[0]).abs() <= 1e-12 * base[0], "{} vs {}", base[0], large[0]);
+        }
+    }
+
+    #[test]
+    fn curvature_statistics_equal_a_hand_computed_window() {
+        let rows = [
+            [3.0, 4.0, 0.0],
+            [0.0, 0.0, 2.0],
+            [2.0, 0.0, 0.0],
+            [0.0, 3.0, 4.0],
+            [0.0, 0.0, 5.0],
+            [12.0, 0.0, 5.0],
+        ];
+        // The magnitudes are 5, 2, 2, 5, 5, 13. The parity stencil gives (1, 7, 2, 6),
+        // (-2, -3, 3, 0), (14, -3, -4, 5) over the three placements: 90 + 22 + 246 = 358.
+        // The second differences give 66 + 70 + 58 + 218 = 412. The squared staple norms are
+        // 116, 116 and 446, so their mean is 226.
+        let parity = statistics_of(&ControlColumn::ParityCurvature, &rows);
+        let second = statistics_of(&ControlColumn::SecondDifferenceEnergy, &rows);
+        assert!((parity[0] - 358.0 / 226.0).abs() < 1e-12, "{}", parity[0]);
+        assert!((second[0] - 412.0 / 226.0).abs() < 1e-12, "{}", second[0]);
+    }
+
+    #[test]
+    fn alternation_is_invisible_to_the_parity_stencil_and_visible_to_the_second_difference() {
+        let channels: Vec<[f64; CHANNELS]> = (0..6)
+            .map(|t| {
+                let sign = if t % 2 == 0 { 1.0 } else { -1.0 };
+                let time = f64::from(t);
+                [
+                    2.0 + 3.0 * time + sign,
+                    -3.0 + 5.0 * time + 4.0 * sign,
+                    5.0 - 2.0 * time - 6.0 * sign,
+                    7.0 + 4.0 * time + 2.0 * sign,
+                ]
+            })
+            .collect();
+        assert_eq!(stencil_energy(&channels, 0, &PARITY_STENCIL, 3), 0.0);
+        // A second difference of the alternation is 4 (1, 4, -6, 2) up to sign, of squared
+        // norm 16 * 57, at each of the four placements.
+        assert_eq!(stencil_energy(&channels, 0, &SECOND_DIFFERENCE_STENCIL, 4), 4.0 * 912.0);
+    }
+
+    #[test]
+    fn increment_wedge_vanishes_on_motion_along_one_direction() {
+        let straight = radial_rows(12, 2.0);
+        let accelerating: Vec<[f64; 3]> = (0..12)
+            .map(|t| {
+                let amplitude = 1.0 + 0.5 * (t * t) as f64;
+                [0.5 * amplitude, -0.25 * amplitude, 0.75 * amplitude]
+            })
+            .collect();
+        for rows in [&straight, &accelerating] {
+            let scores = statistics_of(&ControlColumn::IncrementWedge, rows);
+            assert_eq!(scores.len(), rows.len() - 5);
+            assert!(scores.iter().all(|&score| score.abs() < 1e-12), "{scores:?}");
+        }
+        let bent: Vec<[f64; 3]> = (0..12)
+            .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
+            .collect();
+        let scores = statistics_of(&ControlColumn::IncrementWedge, &bent);
+        assert!(scores.iter().all(|&score| score > 1e-6), "{scores:?}");
+    }
+
+    #[test]
+    fn increment_wedge_equals_a_hand_computed_window_and_scales_out() {
+        let rows = [
+            [3.0, 4.0, 0.0],
+            [0.0, 0.0, 2.0],
+            [2.0, 0.0, 0.0],
+            [0.0, 3.0, 4.0],
+            [0.0, 0.0, 5.0],
+            [12.0, 0.0, 5.0],
+        ];
+        // With the magnitudes 5, 2, 2, 5, 5, 13 the increments are (-3, -4, 2, -3),
+        // (2, 0, -2, 0), (-2, 3, 4, 3), (0, -3, 1, 0) and (12, 0, 0, 8). Consecutive pairs span
+        // the squared areas 38 * 8 - 100 = 204, 8 * 38 - 144 = 160, 38 * 10 - 25 = 355 and
+        // 10 * 208 - 0 = 2080. The mean squared staple norm is 226.
+        let areas: f64 = [204.0_f64, 160.0, 355.0, 2080.0].iter().map(|area| area.sqrt()).sum();
+        let expected = areas / 226.0;
+        let wedge = statistics_of(&ControlColumn::IncrementWedge, &rows);
+        assert_eq!(wedge.len(), 1);
+        assert!((wedge[0] - expected).abs() < 1e-12, "{} vs {expected}", wedge[0]);
+        let scaled: Vec<[f64; 3]> =
+            rows.iter().map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5]).collect();
+        let large = statistics_of(&ControlColumn::IncrementWedge, &scaled);
+        assert!((large[0] - wedge[0]).abs() <= 1e-12 * wedge[0], "{} vs {}", large[0], wedge[0]);
+    }
+
+    #[test]
+    fn curvature_columns_hold_the_log_statistic_at_the_window_offset() {
+        let rows: Vec<[f64; 3]> = (0..40)
+            .map(|i| {
+                let t = f64::from(i);
+                [3.0 + (0.3 * t).sin(), 1.0 + (0.7 * t).cos(), 0.5 + 0.01 * t]
+            })
+            .collect();
+        let controls = [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy];
+        let table = DftTable::default();
+        let columns = file_columns(&rows, 10, &controls, &table);
+        let retained = rows.len() - 5 - 10;
+        assert_eq!(columns.random.len(), retained * 2);
+        let position = 12 - 10;
+        for (slot, control) in controls.iter().enumerate() {
+            let expected = (statistics_of(control, &rows)[12] + EPSILON).ln() as f32;
+            assert_eq!(columns.random[position * 2 + slot], expected);
+        }
+    }
+
+    #[test]
+    fn enumerated_family_holds_one_tensor_per_lag_order() {
+        let tensors = enumerated_relabeled_tensors(3).unwrap();
+        assert_eq!(tensors.len(), LAG_ORDER_COUNT);
+        assert!(tensors.iter().all(|tensor| tensor.term_count() == 1848));
+        let first = enumerated_relabeled_tensors(0).unwrap();
+        let canonical = SparseCubicTensor::from_associator(&CdMultTable::generate(STAPLE_DIM));
+        assert_eq!(first[0].terms(), canonical.terms());
+        assert!(enumerated_relabeled_tensors(CHANNEL_CLASS_COUNT).is_err());
     }
 }

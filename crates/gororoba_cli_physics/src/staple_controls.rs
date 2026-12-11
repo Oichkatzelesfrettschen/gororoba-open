@@ -509,6 +509,28 @@ impl SparseCubicTensor {
         self.relabeled_by(&target, &sign)
     }
 
+    /// The tensor read through the relabeling that moves lag block l to block
+    /// `lag_orders()[lag_index][l]` and permutes the channels of every block by the
+    /// representative of channel class `class_index`, with every sign +1. The 24 lag
+    /// orders and 8 channel classes index the 192 score functions of the relabeling family.
+    pub fn relabeled_enumerated(
+        &self,
+        lag_index: usize,
+        class_index: usize,
+    ) -> anyhow::Result<Self> {
+        anyhow::ensure!(lag_index < LAG_ORDER_COUNT, "lag index {lag_index} is outside 0..24");
+        anyhow::ensure!(
+            class_index < CHANNEL_CLASS_COUNT,
+            "channel class {class_index} is outside 0..8"
+        );
+        let (target, sign) = relabeling(
+            &lag_orders()[lag_index],
+            &channel_class_representatives()[class_index],
+            &[1; 4],
+        );
+        Ok(self.relabeled_by(&target, &sign))
+    }
+
     fn relabeled_by(&self, target: &[usize; STAPLE_DIM], sign: &[i8; STAPLE_DIM]) -> Self {
         let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
             self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
@@ -624,6 +646,107 @@ fn relabeling(
         std::array::from_fn(|n| 4 * lags[n / 4] + channels[n % 4]),
         std::array::from_fn(|n| signs[n % 4]),
     )
+}
+
+/// Number of orders of the four lag blocks.
+pub const LAG_ORDER_COUNT: usize = 24;
+/// Number of classes of channel permutations that give one score function.
+pub const CHANNEL_CLASS_COUNT: usize = 8;
+
+/// Lag orders not drawn by any relabeling seed of 1000..=1018, other than the identity.
+/// An order is the array `lags` of a relabeling: lag block l moves to block `order[l]`.
+pub const UNSAMPLED_LAG_ORDERS: [[usize; 4]; 9] = [
+    [0, 1, 3, 2],
+    [0, 2, 1, 3],
+    [0, 3, 1, 2],
+    [1, 0, 2, 3],
+    [1, 0, 3, 2],
+    [1, 2, 0, 3],
+    [1, 3, 2, 0],
+    [3, 0, 1, 2],
+    [3, 1, 2, 0],
+];
+
+fn permutations_of_four() -> Vec<[usize; 4]> {
+    let mut orders = Vec::with_capacity(LAG_ORDER_COUNT);
+    for a in 0..4_usize {
+        for b in (0..4).filter(|&b| b != a) {
+            for c in (0..4).filter(|&c| c != a && c != b) {
+                orders.push([a, b, c, 6 - a - b - c]);
+            }
+        }
+    }
+    orders
+}
+
+/// The 24 orders of the four lag blocks, lexicographic from 0123 to 3210.
+pub fn lag_orders() -> [[usize; 4]; LAG_ORDER_COUNT] {
+    permutations_of_four().try_into().expect("four elements have 24 orders")
+}
+
+/// `order[0] - order[1] - order[2] + order[3]`: the parity character of Z2 x Z2 on the
+/// profile that `order` lists, zero exactly when the profile is affine in the lag bits.
+pub fn lag_parity(order: &[usize; 4]) -> i32 {
+    order[0] as i32 - order[1] as i32 - order[2] as i32 + order[3] as i32
+}
+
+/// The inverse of an order: the lag block that `order` sends to block m is
+/// `inverse[m]`.
+pub fn inverse_lag_order(order: &[usize; 4]) -> [usize; 4] {
+    let mut inverse = [0; 4];
+    for (block, &target) in order.iter().enumerate() {
+        inverse[target] = block;
+    }
+    inverse
+}
+
+/// The parity that sets the response to a linear trend. A relabeling with array `lags`
+/// places block l at `lags[l]`, so a ramp that is l in block l reads
+/// `inverse_lag_order(lags)` in the relabeled blocks, and the second-order response is
+/// proportional to the parity of that profile.
+pub fn trend_parity(order: &[usize; 4]) -> i32 {
+    lag_parity(&inverse_lag_order(order))
+}
+
+type TermList = Vec<(u8, u8, u8, i8)>;
+
+/// Classes of channel permutations that give the same relabeled tensor, each in
+/// lexicographic order, classes ordered by their least member (identity lags, signs +1).
+///
+/// The permutations 0231 and 0312, the rotations of the three imaginary quaternion units,
+/// leave the canonical tensor term for term unchanged, so channel permutations that differ by
+/// them on the output side give one tensor and one score function; the 24 permutations form
+/// 8 classes of 3.
+fn channel_classes() -> &'static [Vec<[usize; 4]>] {
+    static CLASSES: std::sync::OnceLock<Vec<Vec<[usize; 4]>>> = std::sync::OnceLock::new();
+    CLASSES.get_or_init(|| {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let mut classes: Vec<(TermList, Vec<[usize; 4]>)> = Vec::new();
+        for channels in permutations_of_four() {
+            let (target, sign) = relabeling(&[0, 1, 2, 3], &channels, &[1; 4]);
+            let terms = canonical.relabeled_by(&target, &sign).terms;
+            match classes.iter_mut().find(|(known, _)| *known == terms) {
+                Some((_, members)) => members.push(channels),
+                None => classes.push((terms, vec![channels])),
+            }
+        }
+        assert_eq!(classes.len(), CHANNEL_CLASS_COUNT, "channel classes of the canonical tensor");
+        classes.into_iter().map(|(_, members)| members).collect()
+    })
+}
+
+/// The least channel permutation of each class that gives one score function, classes in
+/// lexicographic order of their representative; class 0 holds the identity.
+///
+/// The three-element subgroup H = {0123, 0231, 0312} of channel permutations acts trivially
+/// on the score: each member leaves the associator tensor unchanged term for term, so the
+/// class of a permutation c is `{n -> h[c[n]] : h in H}`. The lag order does not enter the
+/// class. The sign pattern acts through its parity: an odd parity maps each class to a fixed
+/// partner class (the test of the relabeling family records the pairing).
+pub fn channel_class_representatives() -> [[usize; 4]; CHANNEL_CLASS_COUNT] {
+    let classes = channel_classes();
+    std::array::from_fn(|index| classes[index][0])
 }
 
 /// Apply a channel permutation to (Bx, By, Bz) rows before embedding.
@@ -1300,5 +1423,458 @@ mod tests {
             ensemble_interval_position(0.8280, 0.8280, 0.8373),
             EnsembleIntervalPosition::Inside
         );
+    }
+
+    fn probe_triples() -> [[[f64; STAPLE_DIM]; 3]; 2] {
+        let vector = |shift: usize| -> [f64; STAPLE_DIM] {
+            std::array::from_fn(|n| {
+                (0.37 * (n * n + 3 * shift * n + shift + 1) as f64).sin() + 0.1 * shift as f64
+            })
+        };
+        [[vector(1), vector(2), vector(3)], [vector(4), vector(5), vector(6)]]
+    }
+
+    #[test]
+    fn enumerated_members_reproduce_every_relabeling_of_the_family() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let probes = probe_triples();
+        let orders = lag_orders();
+        let classes = channel_classes();
+        assert_eq!(classes.len(), CHANNEL_CLASS_COUNT);
+        let member_scores: Vec<Vec<Vec<f64>>> = (0..LAG_ORDER_COUNT)
+            .map(|lag| {
+                (0..CHANNEL_CLASS_COUNT)
+                    .map(|class| {
+                        let member = canonical.relabeled_enumerated(lag, class).unwrap();
+                        probes.iter().map(|[a, b, c]| member.normalized_score(a, b, c)).collect()
+                    })
+                    .collect()
+            })
+            .collect();
+        let keys: std::collections::BTreeSet<String> = member_scores
+            .iter()
+            .flatten()
+            .map(|scores| scores.iter().map(|score| format!("{score:.9e}")).collect::<Vec<_>>().join(" "))
+            .collect();
+        assert_eq!(keys.len(), 192);
+        let mut partner: [Option<usize>; CHANNEL_CLASS_COUNT] = [None; CHANNEL_CLASS_COUNT];
+        let mut checked = 0;
+        for (lag, lags) in orders.iter().enumerate() {
+            for (class, channel_orders) in classes.iter().enumerate() {
+                for channels in channel_orders {
+                    for mask in 0..16_u8 {
+                        let signs: [i8; 4] =
+                            std::array::from_fn(|bit| if (mask >> bit) & 1 == 1 { -1 } else { 1 });
+                        let (target, sign) = relabeling(lags, channels, &signs);
+                        let apply = |v: &[f64; STAPLE_DIM]| {
+                            let mut out = [0.0_f64; STAPLE_DIM];
+                            for ((&to, &s), &value) in target.iter().zip(&sign).zip(v) {
+                                out[to] = f64::from(s) * value;
+                            }
+                            out
+                        };
+                        let direct: Vec<f64> = probes
+                            .iter()
+                            .map(|[a, b, c]| canonical.normalized_score(&apply(a), &apply(b), &apply(c)))
+                            .collect();
+                        let matching: Vec<usize> = (0..CHANNEL_CLASS_COUNT)
+                            .filter(|&other| {
+                                direct.iter().zip(&member_scores[lag][other]).all(|(d, m)| {
+                                    (d - m).abs() <= 1e-12 * d.abs().max(1.0)
+                                })
+                            })
+                            .collect();
+                        assert_eq!(
+                            matching.len(),
+                            1,
+                            "lags {lags:?} channels {channels:?} mask {mask}: members {matching:?}"
+                        );
+                        if mask.count_ones() % 2 == 0 {
+                            assert_eq!(matching[0], class, "lags {lags:?} channels {channels:?} mask {mask}");
+                        } else {
+                            assert_ne!(matching[0], class, "lags {lags:?} channels {channels:?}");
+                            assert_eq!(*partner[class].get_or_insert(matching[0]), matching[0]);
+                        }
+                        checked += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(checked, 24 * 24 * 16);
+        for (class, entry) in partner.iter().enumerate() {
+            let other = entry.expect("an odd sign mask moves every class");
+            assert_eq!(partner[other], Some(class), "class {class} pairs with {other}");
+        }
+    }
+
+    #[test]
+    fn enumerated_member_zero_is_the_canonical_tensor_and_indices_are_checked() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let as_map = |tensor: &SparseCubicTensor| {
+            tensor
+                .terms()
+                .iter()
+                .map(|&(i, j, k, c)| ((i, j, k), c))
+                .collect::<std::collections::BTreeMap<_, _>>()
+        };
+        let member = canonical.relabeled_enumerated(0, 0).unwrap();
+        assert_eq!(lag_orders()[0], [0, 1, 2, 3]);
+        assert_eq!(channel_class_representatives()[0], [0, 1, 2, 3]);
+        assert_eq!(as_map(&member), as_map(&canonical));
+        assert_eq!(member.term_count(), 1848);
+        assert!(canonical.relabeled_enumerated(LAG_ORDER_COUNT, 0).is_err());
+        assert!(canonical.relabeled_enumerated(0, CHANNEL_CLASS_COUNT).is_err());
+        let orders = lag_orders();
+        assert_eq!(orders[23], [3, 2, 1, 0]);
+        assert!(orders.windows(2).all(|pair| pair[0] < pair[1]));
+    }
+
+    #[test]
+    fn channel_classes_are_cosets_of_the_quaternion_rotations() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        let subgroup = [[0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]];
+        let classes = channel_classes();
+        assert_eq!(classes[0], subgroup.to_vec());
+        let terms_of = |channels: &[usize; 4]| {
+            let (target, sign) = relabeling(&[0, 1, 2, 3], channels, &[1; 4]);
+            canonical.relabeled_by(&target, &sign).terms
+        };
+        for h in &subgroup {
+            assert_eq!(terms_of(h), canonical.terms, "{h:?} moves a term");
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for class in classes {
+            assert_eq!(class.len(), 3);
+            let representative = class[0];
+            for h in &subgroup {
+                let member: [usize; 4] = std::array::from_fn(|n| h[representative[n]]);
+                assert!(class.contains(&member), "{member:?} missing from the class of {representative:?}");
+            }
+            let terms = terms_of(&representative);
+            assert!(class.iter().all(|member| terms_of(member) == terms));
+            assert!(seen.insert(terms), "two classes hold one tensor");
+        }
+        assert_eq!(seen.len(), CHANNEL_CLASS_COUNT);
+        let outside = permutations_of_four().into_iter().filter(|p| !subgroup.contains(p));
+        for channels in outside {
+            assert_ne!(terms_of(&channels), canonical.terms, "{channels:?} acts trivially");
+        }
+    }
+
+    #[test]
+    fn unsampled_lag_orders_are_absent_from_the_sampled_seeds() {
+        let sampled: std::collections::BTreeSet<[usize; 4]> = (1000..=1018_u64)
+            .map(|seed| {
+                let (target, _) = staple_relabeling(seed);
+                std::array::from_fn(|block| target[4 * block] / 4)
+            })
+            .collect();
+        let unsampled: std::collections::BTreeSet<[usize; 4]> =
+            UNSAMPLED_LAG_ORDERS.iter().copied().collect();
+        assert_eq!(unsampled.len(), 9);
+        assert!(sampled.is_disjoint(&unsampled), "sampled orders {sampled:?}");
+        for order in lag_orders() {
+            if !unsampled.contains(&order) {
+                assert!(
+                    sampled.contains(&order) || order == [0, 1, 2, 3],
+                    "{order:?} is neither sampled nor the identity; sampled {sampled:?}"
+                );
+            }
+        }
+    }
+
+    fn contraction(
+        tensor: &SparseCubicTensor,
+        a: &[f64; STAPLE_DIM],
+        b: &[f64; STAPLE_DIM],
+        c: &[f64; STAPLE_DIM],
+    ) -> [f64; STAPLE_DIM] {
+        let mut out = [0.0_f64; STAPLE_DIM];
+        for &(i, j, k, coefficient) in tensor.terms() {
+            let (i, j, k) = (usize::from(i), usize::from(j), usize::from(k));
+            out[i ^ j ^ k] += f64::from(coefficient) * a[i] * b[j] * c[k];
+        }
+        out
+    }
+
+    /// Norm of the even part in the ramp amplitude of the unnormalized cubic on the three
+    /// staples of the window B(t) = field + amplitude t ramp, t = 0..5, divided by
+    /// amplitude squared. The magnitude channel bends at second order in the amplitude,
+    /// which puts a third-order term of odd parity in the amplitude into the one-sided response.
+    fn trend_response(
+        tensor: &SparseCubicTensor,
+        field: [f64; 3],
+        ramp: [f64; 3],
+        amplitude: f64,
+    ) -> f64 {
+        let contract = |direction: f64| {
+            let rows: Vec<[f64; 3]> = (0..6_u8)
+                .map(|t| {
+                    std::array::from_fn(|axis| {
+                        field[axis] + direction * amplitude * f64::from(t) * ramp[axis]
+                    })
+                })
+                .collect();
+            let staples = staple_embedding(&rows);
+            contraction(tensor, &staples[0], &staples[1], &staples[2])
+        };
+        let (up, down) = (contract(1.0), contract(-1.0));
+        let squares: f64 = up.iter().zip(&down).map(|(u, d)| (0.5 * (u + d)).powi(2)).sum();
+        squares.sqrt() / (amplitude * amplitude)
+    }
+
+    #[test]
+    fn trend_response_is_set_by_the_parity_of_the_inverse_lag_order() {
+        let table = CdMultTable::generate(STAPLE_DIM);
+        let canonical = SparseCubicTensor::from_associator(&table);
+        assert_ne!(lag_parity(&[0, 3, 1, 2]).abs(), trend_parity(&[0, 3, 1, 2]).abs());
+        let orders = lag_orders();
+        let (amplitude, half) = (2e-4, 1e-4);
+        let fields = [
+            ([1.3, -0.7, 0.9], [0.4, 0.9, -0.6]),
+            ([-0.8, 1.1, 2.0], [1.0, -0.5, 0.3]),
+        ];
+        for (field, ramp) in fields {
+            let response = |lag: usize, class: usize, step: f64| {
+                let tensor = canonical.relabeled_enumerated(lag, class).unwrap();
+                trend_response(&tensor, field, ramp, step)
+            };
+            let full: Vec<f64> = (0..LAG_ORDER_COUNT).map(|lag| response(lag, 0, amplitude)).collect();
+            let largest = full.iter().copied().fold(0.0, f64::max);
+            assert!(largest > 1.0, "largest scaled response {largest}");
+            let mut census = [0_usize; 3];
+            for (lag, order) in orders.iter().enumerate() {
+                let value = full[lag];
+                let converged = response(lag, 0, half);
+                assert!(
+                    (value - converged).abs() <= 1e-5 * largest,
+                    "order {order:?}: {value} at {amplitude}, {converged} at {half}"
+                );
+                match trend_parity(order).abs() {
+                    0 => {
+                        assert!(value < 1e-6 * largest, "order {order:?}: {value} of {largest}");
+                        census[0] += 1;
+                    }
+                    2 => {
+                        assert!(
+                            (value / largest - 0.5).abs() < 1e-3,
+                            "order {order:?}: {value} of {largest}"
+                        );
+                        census[1] += 1;
+                    }
+                    4 => {
+                        assert!(
+                            (value / largest - 1.0).abs() < 1e-3,
+                            "order {order:?}: {value} of {largest}"
+                        );
+                        census[2] += 1;
+                    }
+                    other => panic!("order {order:?} has parity {other}"),
+                }
+            }
+            assert_eq!(census, [8, 8, 8]);
+            for class in 0..CHANNEL_CLASS_COUNT {
+                let in_class: Vec<f64> =
+                    (0..LAG_ORDER_COUNT).map(|lag| response(lag, class, amplitude)).collect();
+                let top = in_class.iter().copied().fold(0.0, f64::max);
+                assert!(top > 1.0, "class {class}: largest scaled response {top}");
+                for (order, &value) in orders.iter().zip(&in_class) {
+                    let parity = trend_parity(order).abs();
+                    let label = format!("class {class} order {order:?}: {value} of {top}");
+                    if parity == 0 {
+                        assert!(value < 1e-6 * top, "{label}");
+                    } else {
+                        assert!((value / top - f64::from(parity) / 4.0).abs() < 1e-3, "{label}");
+                    }
+                }
+            }
+        }
+    }
+
+    fn product(table: &CdMultTable, x: &[i64], y: &[i64]) -> Vec<i64> {
+        let mut out = vec![0_i64; table.dim];
+        for (i, &xi) in x.iter().enumerate().filter(|&(_, &v)| v != 0) {
+            for (j, &yj) in y.iter().enumerate().filter(|&(_, &v)| v != 0) {
+                let (sign, k) = table.multiply_basis(i, j);
+                out[k] += xi * yj * i64::from(sign);
+            }
+        }
+        out
+    }
+
+    fn bracket(table: &CdMultTable, x: &[i64], y: &[i64], z: &[i64]) -> Vec<i64> {
+        let left = product(table, &product(table, x, y), z);
+        let right = product(table, x, &product(table, y, z));
+        left.iter().zip(&right).map(|(l, r)| l - r).collect()
+    }
+
+    fn sum_of(terms: &[Vec<i64>]) -> Vec<i64> {
+        (0..terms[0].len()).map(|n| terms.iter().map(|term| term[n]).sum()).collect()
+    }
+
+    fn is_zero(vector: &[i64]) -> bool {
+        vector.iter().all(|&entry| entry == 0)
+    }
+
+    /// The element with coordinate 4 l + a equal to profile[l] quaternion[a].
+    fn profile_times(profile: &[i64], quaternion: &[i64; 4]) -> Vec<i64> {
+        profile.iter().flat_map(|&p| quaternion.iter().map(move |&q| p * q)).collect()
+    }
+
+    fn quaternion_unit(a: usize) -> [i64; 4] {
+        std::array::from_fn(|n| i64::from(n == a))
+    }
+
+    #[test]
+    fn walsh_profiles_of_weight_two_break_the_symmetrized_bracket_identity() {
+        for n in 4..=6_u32 {
+            let table = CdMultTable::generate(1 << n);
+            let lags = 1_usize << (n - 2);
+            let ones = vec![1_i64; lags];
+            let mut unsymmetrized_nonzero = false;
+            for m in 0..lags {
+                let walsh: Vec<i64> = (0..lags)
+                    .map(|l| if (m & l).count_ones() % 2 == 0 { 1 } else { -1 })
+                    .collect();
+                let mut nonzero = false;
+                for a in 0..4 {
+                    for b in 0..4 {
+                        for c in 0..4 {
+                            let one = |index| profile_times(&ones, &quaternion_unit(index));
+                            let character = |index| profile_times(&walsh, &quaternion_unit(index));
+                            let first = bracket(&table, &one(a), &character(b), &one(c));
+                            let second = bracket(&table, &character(b), &one(a), &one(c));
+                            let third = bracket(&table, &one(a), &character(c), &one(b));
+                            let fourth = bracket(&table, &character(c), &one(a), &one(b));
+                            let pair = sum_of(&[first.clone(), second.clone()]);
+                            let total = sum_of(&[first, second, third, fourth]);
+                            nonzero |= !is_zero(&total);
+                            if m.count_ones() <= 1 {
+                                assert!(
+                                    is_zero(&total),
+                                    "n {n} m {m} (a, b, c) = ({a}, {b}, {c}) has a nonzero sum"
+                                );
+                                unsymmetrized_nonzero |= !is_zero(&pair);
+                            }
+                        }
+                    }
+                }
+                if m.count_ones() >= 2 {
+                    assert!(nonzero, "n {n} m {m}: the symmetrized sum vanishes");
+                }
+            }
+            assert!(unsymmetrized_nonzero, "n {n}: the first two brackets vanish alone");
+        }
+    }
+
+    /// The staple of four consecutive samples: coordinate 4 l + a holds channel a of sample
+    /// start + l.
+    fn window_staple(signal: &[[i64; 4]], start: usize) -> Vec<i64> {
+        (0..4).flat_map(|lag| signal[start + lag]).collect()
+    }
+
+    #[test]
+    fn alternating_signals_separate_the_associator_from_the_parity_stencil() {
+        let table = CdMultTable::generate(16);
+        let (x, w, c) = ([2_i64, -3, 5, 7], [3_i64, 5, -2, 4], [1_i64, 4, -6, 2]);
+        let signal = |slope: i64, alternation: &[i64; 4]| -> Vec<[i64; 4]> {
+            (0..6_i64)
+                .map(|t| {
+                    let sign = if t % 2 == 0 { 1 } else { -1 };
+                    std::array::from_fn(|a| x[a] + slope * t * w[a] + sign * alternation[a])
+                })
+                .collect()
+        };
+        let bracket_of = |rows: &[[i64; 4]]| {
+            let [first, second, third] = [0, 1, 2].map(|start| window_staple(rows, start));
+            bracket(&table, &first, &second, &third)
+        };
+        let parity_stencil_vanishes = |rows: &[[i64; 4]]| {
+            (0..3).all(|k| {
+                (0..4).all(|a| rows[k][a] - rows[k + 1][a] - rows[k + 2][a] + rows[k + 3][a] == 0)
+            })
+        };
+        let steady = signal(0, &c);
+        let trending = signal(1, &c);
+        let parallel = signal(1, &w);
+        for rows in [&steady, &trending, &parallel] {
+            assert!(parity_stencil_vanishes(rows));
+        }
+        assert!(is_zero(&bracket_of(&steady)));
+        assert!(!is_zero(&bracket_of(&trending)));
+        assert!(!is_zero(&bracket_of(&parallel)));
+        // A field along the direction (3, 4, 0) with its magnitude as the fourth channel, the
+        // constraint of the measured staples.
+        let radial = |slope: i64| -> Vec<[i64; 4]> {
+            (0..6_i64)
+                .map(|t| {
+                    let value = 10 + slope * t + if t % 2 == 0 { 1 } else { -1 };
+                    [3 * value, 4 * value, 0, 5 * value]
+                })
+                .collect()
+        };
+        let (radial_trending, radial_steady) = (radial(1), radial(0));
+        assert!(parity_stencil_vanishes(&radial_trending));
+        assert!(parity_stencil_vanishes(&radial_steady));
+        assert!(!is_zero(&bracket_of(&radial_trending)));
+        assert!(is_zero(&bracket_of(&radial_steady)));
+        // The bracket is not nonzero on every trend with an alternation: a signal in channel 0
+        // alone stays in the associative span of e_0, e_4, e_8, e_12. The same signal in any
+        // other channel has a nonzero bracket.
+        for channel in 0..4 {
+            let single_channel: Vec<[i64; 4]> = (0..6_i64)
+                .map(|t| {
+                    let mut row = [0_i64; 4];
+                    row[channel] = 2 + 3 * t + if t % 2 == 0 { 5 } else { -5 };
+                    row
+                })
+                .collect();
+            assert!(parity_stencil_vanishes(&single_channel));
+            assert_eq!(is_zero(&bracket_of(&single_channel)), channel == 0, "channel {channel}");
+        }
+    }
+
+    #[test]
+    fn consecutive_staples_of_a_linear_signal_have_vanishing_brackets() {
+        let (x, w) = ([2_i64, -3, 5, 7], [3_i64, 5, -2, 4]);
+        for n in 4..=6_u32 {
+            let table = CdMultTable::generate(1 << n);
+            let lags = 1_usize << (n - 2);
+            let ones = vec![1_i64; lags];
+            let sigma = profile_times(&ones, &w);
+            let steady = profile_times(&ones, &x);
+            let ramp: Vec<i64> = (0..lags as i64).collect();
+            let affine: Vec<i64> = (0..lags)
+                .map(|l| 3 + 2 * (l & 1) as i64 - 5 * ((l >> 1) & 1) as i64 + 4 * ((l >> 2) & 1) as i64)
+                .collect();
+            for profile in [&ramp, &affine] {
+                let staple: Vec<i64> = steady
+                    .iter()
+                    .zip(profile_times(profile, &w))
+                    .map(|(s, d)| s + d)
+                    .collect();
+                for [first, second, third] in [
+                    [&staple, &staple, &sigma],
+                    [&staple, &sigma, &sigma],
+                    [&sigma, &staple, &staple],
+                    [&sigma, &sigma, &staple],
+                ] {
+                    assert!(is_zero(&bracket(&table, first, second, third)), "n {n}");
+                }
+                let next: Vec<i64> = staple.iter().zip(&sigma).map(|(s, d)| s + d).collect();
+                let last: Vec<i64> = staple.iter().zip(&sigma).map(|(s, d)| s + 2 * d).collect();
+                assert!(is_zero(&bracket(&table, &staple, &next, &last)), "n {n}");
+            }
+            let quadratic: Vec<i64> = (0..lags as i64).map(|l| l * l).collect();
+            let bent: Vec<i64> = steady
+                .iter()
+                .zip(profile_times(&quadratic, &w))
+                .map(|(s, d)| s + d)
+                .collect();
+            assert!(!is_zero(&bracket(&table, &bent, &bent, &sigma)), "n {n}");
+        }
     }
 }
