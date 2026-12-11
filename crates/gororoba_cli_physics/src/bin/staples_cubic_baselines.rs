@@ -1139,11 +1139,12 @@ fn lag_order_table(
     let mut by_arm = serde_json::Map::new();
     for &arm in arms {
         let d_a = point_number(&classes[0], arm, "d_a")?;
-        let mut d_a_spread = 0.0_f64;
+        let (mut d_a_low, mut d_a_high) = (d_a, d_a);
         let mut per_class = Vec::new();
         let (mut auc_b, mut auc_b_plus_a, mut steady) = (Vec::new(), Vec::new(), Vec::new());
         for (class, summary) in classes.iter().enumerate() {
-            d_a_spread = d_a_spread.max((point_number(summary, arm, "d_a")? - d_a).abs());
+            let class_d_a = point_number(summary, arm, "d_a")?;
+            (d_a_low, d_a_high) = (d_a_low.min(class_d_a), d_a_high.max(class_d_a));
             let expected = Control::RelabeledEnumerated.family_ids(class);
             ensure!(
                 *point_field(summary, arm, "control_ids")? == json!(expected),
@@ -1154,6 +1155,7 @@ fn lag_order_table(
             auc_b_plus_a.push(point_number(summary, arm, "auc_b_plus_a")?);
             steady.push(point_number(summary, arm, "max_steady_response")?);
         }
+        let d_a_spread = d_a_high - d_a_low;
         ensure!(
             d_a_spread <= REPRODUCTION_TOLERANCE,
             "{arm} class summaries differ in d_a by {d_a_spread}"
@@ -1673,10 +1675,11 @@ mod tests {
         assert_same(&table, &committed, "lag_order_table");
     }
 
-    /// Draw n of the curvature bootstrap resamples the files draw n of the earlier free-control
-    /// bootstrap resampled: the four models the two runs share have equal ROC-AUC in every
-    /// draw, and the 100 draws of an arm are 100 distinct resamples. The point records of
-    /// every family share those four models with the earlier point record.
+    /// Draw n of the curvature bootstrap agrees with draw n of the earlier free-control
+    /// bootstrap on the four models the two runs share, bit for bit, and the 100 draws of an
+    /// arm hold 100 distinct (B, B+A) pairs, so a swapped or duplicated draw file fails. The
+    /// point records of every family share those four models with the earlier point record.
+    /// A record holds no digest of its resample; the agreement is of outputs.
     #[test]
     fn committed_curvature_draws_pair_with_the_earlier_bootstrap() {
         let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
@@ -2098,6 +2101,10 @@ mod tests {
         let mut shifted = classes.clone();
         shifted[5]["frozen_training"]["point"]["d_a"] = json!(0.0026);
         assert!(lag_order_table(&shifted, None, &ARMS).is_err());
+        let mut straddling = classes.clone();
+        straddling[3]["daily_file"]["point"]["d_a"] = json!(0.0025 - 9e-8);
+        straddling[6]["daily_file"]["point"]["d_a"] = json!(0.0025 + 9e-8);
+        assert!(lag_order_table(&straddling, None, &ARMS).is_err());
         let mut other = curvature.clone();
         other["daily_file"]["point"]["d_a"] = json!(0.0026);
         assert!(lag_order_table(&classes, Some(&other), &ARMS).is_err());
