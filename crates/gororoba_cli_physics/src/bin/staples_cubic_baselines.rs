@@ -11,16 +11,28 @@
 //! `--control twist` uses the associators of random basis-alternative twists. Each record
 //! carries the response of its controls with a steady staple in two adjacent slots, which
 //! is zero for a control that shares the associator's second-order response.
+//!
+//! `--control relabeled-enumerated --channel-class C` runs the 24 lag orders of channel class C
+//! (control ids 2000 + 24 C + lag index), and `--control curvature` runs the parity curvature and
+//! the second-difference energy of the window (ids 3000 and 3001), both trend-blind quadratic
+//! statistics, and `--control wedge` the area spanned by consecutive increments (id 3100), which
+//! also vanishes on motion along one direction. `--stage lag-table` reads the eight class
+//! summaries and the curvature summary and writes the numbers the lag-order and curvature
+//! predictions read.
 
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, ValueEnum};
 use gororoba_cli_physics::{
     staple_associator::{STAPLE_DIM, staple_embedding},
     staple_calibration::{PreparedDataset, prepare},
-    staple_controls::SparseCubicTensor,
+    staple_controls::{
+        CHANNEL_CLASS_COUNT, LAG_ORDER_COUNT, UNSAMPLED_LAG_ORDERS, channel_class_representatives,
+        lag_orders, lag_parity, trend_parity,
+    },
     staple_cubic_baselines::{
-        BISPECTRUM_FEATURES, alternative_twist_tensors, extra_columns, flexible_cubic_tensors,
-        random_cubic_tensors, relabeled_cubic_tensors,
+        BISPECTRUM_FEATURES, ControlColumn, alternative_twist_tensors, enumerated_relabeled_tensors,
+        extra_columns, flexible_cubic_tensors, random_cubic_tensors, relabeled_cubic_tensors,
+        tensor_columns,
     },
     staple_logistic::{fit_irls, weighted_auc},
 };
@@ -28,7 +40,12 @@ use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
 use rayon::prelude::*;
 use serde_json::{Value, json};
-use std::{collections::BTreeSet, fs, path::{Path, PathBuf}};
+use std::{
+    collections::BTreeSet,
+    fs,
+    ops::RangeInclusive,
+    path::{Path, PathBuf},
+};
 
 #[path = "staples_calibration_refits/splitting.rs"]
 mod splitting;
@@ -40,11 +57,17 @@ const PVI_COLUMN: usize = 4;
 const ASSOCIATOR_COLUMN: usize = 6;
 const BISPECTRUM_START: usize = ORIGINAL_STRIDE;
 const RANDOM_START: usize = BISPECTRUM_START + BISPECTRUM_FEATURES;
+/// Control ids of the seeded families: the seed of each control.
 const CONTROL_SEEDS: [u64; 19] = [
     1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015,
     1016, 1017, 1018,
 ];
-const STRIDE: usize = RANDOM_START + CONTROL_SEEDS.len();
+/// Control id of lag order i in channel class c of the enumerated family: 2000 + 24 c + i.
+const ENUMERATED_BASE: u64 = 2000;
+/// Control ids of the curvature family: the parity curvature and the second-difference energy.
+const CURVATURE_IDS: [u64; 2] = [3000, 3001];
+/// Control id of the wedge family: the area spanned by consecutive increments.
+const WEDGE_IDS: [u64; 1] = [3100];
 const EPSILON: f64 = 1e-12;
 const RIDGE: f64 = 1e-6;
 const WARMUP: usize = 256;
@@ -68,6 +91,13 @@ enum Control {
     Relabeled,
     /// The associator of a random basis-alternative twist.
     Twist,
+    /// The associator under each of the 24 lag orders, the channels permuted by the
+    /// representative of the class that --channel-class names.
+    RelabeledEnumerated,
+    /// The parity curvature and the second-difference energy of the six-sample window.
+    Curvature,
+    /// The area spanned by consecutive increments of the six-sample window.
+    Wedge,
 }
 
 impl Control {
@@ -77,6 +107,33 @@ impl Control {
             Control::Flexible => "flexible",
             Control::Relabeled => "relabeled",
             Control::Twist => "twist",
+            Control::RelabeledEnumerated => "relabeled-enumerated",
+            Control::Curvature => "curvature",
+            Control::Wedge => "wedge",
+        }
+    }
+
+    /// Counts of controls the family admits.
+    fn admitted_controls(self) -> RangeInclusive<usize> {
+        match self {
+            Control::RelabeledEnumerated => LAG_ORDER_COUNT..=LAG_ORDER_COUNT,
+            Control::Curvature => CURVATURE_IDS.len()..=CURVATURE_IDS.len(),
+            Control::Wedge => WEDGE_IDS.len()..=WEDGE_IDS.len(),
+            _ => 1..=CONTROL_SEEDS.len(),
+        }
+    }
+
+    /// Every control id of the family; a run uses the leading `controls` of them. The
+    /// channel class enters the enumerated family alone.
+    fn family_ids(self, channel_class: usize) -> Vec<u64> {
+        match self {
+            Control::RelabeledEnumerated => {
+                let first = ENUMERATED_BASE + (LAG_ORDER_COUNT * channel_class) as u64;
+                (first..first + LAG_ORDER_COUNT as u64).collect()
+            }
+            Control::Curvature => CURVATURE_IDS.to_vec(),
+            Control::Wedge => WEDGE_IDS.to_vec(),
+            _ => CONTROL_SEEDS.to_vec(),
         }
     }
 }
@@ -86,6 +143,8 @@ enum Stage {
     Point,
     Bootstrap,
     Summarize,
+    /// Table of the enumerated family: per lag order and channel class, from the summaries.
+    LagTable,
 }
 
 #[derive(Parser)]
@@ -106,9 +165,16 @@ struct Args {
     /// Calibration arms to run, by name; default all three.
     #[arg(long)]
     arm: Vec<String>,
-    /// Control seeds used (the first n of 1000..=1018).
-    #[arg(long, default_value_t = 19)]
-    controls: usize,
+    /// Number of controls used (the first n ids of the family); default is all of them:
+    /// 19 seeds 1000..=1018, the 24 lag orders of a channel class, the 2 curvatures or the wedge.
+    #[arg(long)]
+    controls: Option<usize>,
+    /// Channel class 0..=7 of the relabeled-enumerated family, and of no other.
+    #[arg(long)]
+    channel_class: Option<usize>,
+    /// Summary of the curvature family, read by the lag-table stage.
+    #[arg(long)]
+    curvature: Option<PathBuf>,
     /// Sign rule of the random cubic control.
     #[arg(long, value_enum, default_value_t = Control::Free)]
     control: Control,
@@ -141,13 +207,13 @@ fn model_columns(associator: bool, bispectrum: bool, random: Option<usize>) -> V
     columns
 }
 
-fn model_name(associator: bool, bispectrum: bool, random: Option<usize>) -> String {
+fn model_name(ids: &[u64], associator: bool, bispectrum: bool, random: Option<usize>) -> String {
     let mut name = "B".to_owned();
     if bispectrum {
         name.push_str("+S");
     }
     if let Some(index) = random {
-        name.push_str(&format!("+R{}", CONTROL_SEEDS[index]));
+        name.push_str(&format!("+R{}", ids[index]));
     }
     if associator {
         name.push_str("+A");
@@ -155,28 +221,28 @@ fn model_name(associator: bool, bispectrum: bool, random: Option<usize>) -> Stri
     name
 }
 
-/// Baseline plus the controls of two consecutive seeds.
-fn pair_model(first: usize) -> (String, Vec<usize>) {
+/// Baseline plus the controls of two consecutive ids.
+fn pair_model(ids: &[u64], first: usize) -> (String, Vec<usize>) {
     let mut columns: Vec<usize> = (0..ASSOCIATOR_COLUMN).collect();
     columns.extend([RANDOM_START + first, RANDOM_START + first + 1]);
-    (format!("B+R{}+R{}", CONTROL_SEEDS[first], CONTROL_SEEDS[first + 1]), columns)
+    (format!("B+R{}+R{}", ids[first], ids[first + 1]), columns)
 }
 
-fn model_list(controls: usize) -> Vec<(String, Vec<usize>)> {
+fn model_list(ids: &[u64]) -> Vec<(String, Vec<usize>)> {
     let mut models = Vec::new();
     for bispectrum in [false, true] {
         for associator in [false, true] {
             models.push((
-                model_name(associator, bispectrum, None),
+                model_name(ids, associator, bispectrum, None),
                 model_columns(associator, bispectrum, None),
             ));
         }
     }
-    for index in 0..controls {
+    for index in 0..ids.len() {
         for bispectrum in [false, true] {
             for associator in [false, true] {
                 models.push((
-                    model_name(associator, bispectrum, Some(index)),
+                    model_name(ids, associator, bispectrum, Some(index)),
                     model_columns(associator, bispectrum, Some(index)),
                 ));
             }
@@ -198,9 +264,15 @@ fn training_rms(data: &PreparedDataset, counts: &[u32]) -> Result<f64> {
     Ok(rms)
 }
 
-fn set_calibration(wide: &mut [f32], data: &PreparedDataset, arm: &str, rms: f64) -> Result<()> {
+fn set_calibration(
+    wide: &mut [f32],
+    stride: usize,
+    data: &PreparedDataset,
+    arm: &str,
+    rms: f64,
+) -> Result<()> {
     ensure!(ARMS.contains(&arm), "unknown calibration arm {arm}");
-    wide.par_chunks_mut(STRIDE).enumerate().for_each(|(row, values)| {
+    wide.par_chunks_mut(stride).enumerate().for_each(|(row, values)| {
         values[PVI_COLUMN] = match arm {
             "frozen_training" => (data.pvi_numerator[row] / rms + EPSILON).ln() as f32,
             "prewindow_rolling" => data.rolling_log_pvi[row],
@@ -214,7 +286,12 @@ fn set_calibration(wide: &mut [f32], data: &PreparedDataset, arm: &str, rms: f64
     Ok(())
 }
 
-fn standardize(wide: &[f32], rows: &[u32], columns: &[usize]) -> Result<(Vec<f64>, Vec<f64>)> {
+fn standardize(
+    wide: &[f32],
+    stride: usize,
+    rows: &[u32],
+    columns: &[usize],
+) -> Result<(Vec<f64>, Vec<f64>)> {
     ensure!(!rows.is_empty(), "empty training rows");
     let width = columns.len();
     let sum = rows
@@ -223,7 +300,7 @@ fn standardize(wide: &[f32], rows: &[u32], columns: &[usize]) -> Result<(Vec<f64
             let mut result = vec![0.0; width];
             for &row in chunk {
                 for (slot, &column) in result.iter_mut().zip(columns) {
-                    *slot += f64::from(wide[row as usize * STRIDE + column]);
+                    *slot += f64::from(wide[row as usize * stride + column]);
                 }
             }
             result
@@ -242,7 +319,7 @@ fn standardize(wide: &[f32], rows: &[u32], columns: &[usize]) -> Result<(Vec<f64
             let mut result = vec![0.0; width];
             for &row in chunk {
                 for ((slot, &column), center) in result.iter_mut().zip(columns).zip(&mean) {
-                    let delta = f64::from(wide[row as usize * STRIDE + column]) - center;
+                    let delta = f64::from(wide[row as usize * stride + column]) - center;
                     *slot += delta * delta;
                 }
             }
@@ -298,7 +375,8 @@ fn evaluate_arm(
     identity: &RunIdentity,
 ) -> Result<Value> {
     let rms = training_rms(data, split.train_counts)?;
-    set_calibration(wide, data, arm, rms)?;
+    let stride = identity.stride();
+    set_calibration(wide, stride, data, arm, rms)?;
     let wide: &[f32] = wide;
     let test_labels: Vec<u8> = split.test_rows.iter().map(|&row| data.labels[row as usize]).collect();
     let weights: Vec<f64> = split
@@ -309,10 +387,10 @@ fn evaluate_arm(
     let results: Vec<Result<(String, f64, usize)>> = models
         .par_iter()
         .map(|(name, columns)| {
-            let (mean, scale) = standardize(wide, split.train_rows, columns)?;
+            let (mean, scale) = standardize(wide, stride, split.train_rows, columns)?;
             let fit = fit_irls(
                 wide,
-                STRIDE,
+                stride,
                 columns,
                 split.train_rows,
                 &data.labels,
@@ -325,7 +403,7 @@ fn evaluate_arm(
                 .test_rows
                 .par_iter()
                 .map(|&row| {
-                    let offset = row as usize * STRIDE;
+                    let offset = row as usize * stride;
                     fit.beta[0]
                         + columns
                             .iter()
@@ -347,29 +425,97 @@ fn evaluate_arm(
         auc.insert(name.clone(), json!(value));
         iterations.insert(name, json!(steps));
     }
-    Ok(json!({
+    let mut record = json!({
         "arm": arm,
         "control_family": identity.control.label(),
-        "control_seeds": &CONTROL_SEEDS[..identity.controls],
+        "control_seeds": identity.ids(),
         "training_rms": rms,
         "auc": auc,
         "newton_iterations": iterations,
-    }))
+    });
+    if let Some(class) = identity.channel_class {
+        record["channel_class"] = json!(class);
+    }
+    Ok(record)
 }
 
-/// Control family, seed count and two-control models a record was computed under.
+/// Control family, channel class, control count and two-control models a record was computed
+/// under. The ids of the controls follow from the family, the class and the count.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct RunIdentity {
     control: Control,
+    channel_class: Option<usize>,
     controls: usize,
     pairs: bool,
 }
 
 impl RunIdentity {
+    /// An identity the family admits: the channel class names the enumerated family alone,
+    /// the control count lies in the family's range and two-control models stay with the
+    /// seeded families.
+    fn new(
+        control: Control,
+        channel_class: Option<usize>,
+        controls: usize,
+        pairs: bool,
+    ) -> Result<Self> {
+        match (control, channel_class) {
+            (Control::RelabeledEnumerated, Some(class)) => ensure!(
+                class < CHANNEL_CLASS_COUNT,
+                "--channel-class {class} is outside 0..{CHANNEL_CLASS_COUNT}"
+            ),
+            (Control::RelabeledEnumerated, None) => {
+                anyhow::bail!("the relabeled-enumerated family requires --channel-class")
+            }
+            (_, Some(_)) => anyhow::bail!("--channel-class applies to relabeled-enumerated only"),
+            (_, None) => {}
+        }
+        ensure!(
+            control.admitted_controls().contains(&controls),
+            "the {} family admits {:?} controls, not {controls}",
+            control.label(),
+            control.admitted_controls()
+        );
+        ensure!(
+            !pairs
+            || (controls > 1
+                && !matches!(
+                    control,
+                    Control::RelabeledEnumerated | Control::Curvature | Control::Wedge
+                )),
+            "two-control models apply to the seeded families with at least two controls"
+        );
+        Ok(Self { control, channel_class, controls, pairs })
+    }
+
+    /// The identity a run requests: the family's full control list unless --controls cuts it.
+    fn requested(args: &Args) -> Result<Self> {
+        let all = args.control.admitted_controls();
+        Self::new(
+            args.control,
+            args.channel_class,
+            args.controls.unwrap_or(*all.end()),
+            args.control_pairs,
+        )
+    }
+
+    /// Ids of the controls, in column order.
+    fn ids(&self) -> Vec<u64> {
+        let mut ids = self.control.family_ids(self.channel_class.unwrap_or(0));
+        ids.truncate(self.controls);
+        ids
+    }
+
+    /// Columns of one row of the wide feature matrix: the fixed columns, then the controls.
+    fn stride(&self) -> usize {
+        RANDOM_START + self.controls
+    }
+
     fn models(&self) -> Vec<(String, Vec<usize>)> {
-        let mut models = model_list(self.controls);
+        let ids = self.ids();
+        let mut models = model_list(&ids);
         if self.pairs {
-            models.extend((0..self.controls.saturating_sub(1)).map(pair_model));
+            models.extend((0..ids.len().saturating_sub(1)).map(|first| pair_model(&ids, first)));
         }
         models
     }
@@ -389,26 +535,40 @@ fn record_family(record: &Value) -> Result<&str> {
     }
 }
 
-/// Run identity a record declares through its model names: its control seeds are the
-/// leading seeds of CONTROL_SEEDS that have a B+R_s model.
-fn declared_identity(record: &Value, control: Control) -> Result<RunIdentity> {
+/// Run identity a record declares through its model names: its control ids are the leading
+/// ids of the family that have a B+R_id model.
+fn declared_identity(
+    record: &Value,
+    control: Control,
+    channel_class: Option<usize>,
+) -> Result<RunIdentity> {
     let table = record["auc"].as_object().context("record holds no ROC-AUC table")?;
-    let controls = CONTROL_SEEDS
+    let family = control.family_ids(channel_class.unwrap_or(0));
+    let controls = family
         .iter()
-        .take_while(|seed| table.contains_key(&format!("B+R{seed}")))
+        .take_while(|id| table.contains_key(&format!("B+R{id}")))
         .count();
-    ensure!(controls > 0, "record holds no control seeds");
-    let pairs = controls > 1 && table.contains_key(&pair_model(0).0);
-    Ok(RunIdentity { control, controls, pairs })
+    ensure!(controls > 0, "record holds no control ids");
+    let pairs = controls > 1 && table.contains_key(&pair_model(&family, 0).0);
+    RunIdentity::new(control, channel_class, controls, pairs)
 }
 
-/// T(w, s, s) of each control, normalized, with s the staple of the steady field
-/// STEADY_FIELD and w a fixed vector off the steady subspace: zero for a control whose
-/// score is second order in the departure from a steady field.
-fn steady_responses(tensors: &[SparseCubicTensor]) -> Vec<f64> {
+/// Response of each control to a steady field. A tensor control gives T(w, s, s), normalized,
+/// with s the staple of the steady field STEADY_FIELD and w a fixed vector off the steady
+/// subspace: zero for a control whose score is second order in the departure from a steady
+/// field. A curvature or wedge control gives its statistic on six rows of the steady field.
+fn steady_responses(columns: &[ControlColumn]) -> Vec<f64> {
     let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
     let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
-    tensors.iter().map(|tensor| tensor.normalized_score(&probe, &steady, &steady)).collect()
+    let rows = [STEADY_FIELD; 6];
+    let staples = staple_embedding(&rows);
+    columns
+        .iter()
+        .map(|column| match column {
+            ControlColumn::Tensor(tensor) => tensor.normalized_score(&probe, &steady, &steady),
+            _ => column.scores(&rows, &staples)[0],
+        })
+        .collect()
 }
 
 /// A record is admitted when its arm, control family and listed seeds match the identity
@@ -418,11 +578,12 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
     let family = record_family(record)?;
     ensure!(family == identity.control.label(), "record was computed with the {family} control");
     if let Some(seeds) = record.get("control_seeds") {
-        ensure!(
-            *seeds == json!(&CONTROL_SEEDS[..identity.controls]),
-            "record lists another control seed set"
-        );
+        ensure!(*seeds == json!(identity.ids()), "record lists another control id set");
     }
+    ensure!(
+        record.get("channel_class").cloned().unwrap_or(Value::Null) == json!(identity.channel_class),
+        "record was computed under another channel class"
+    );
     let table = record["auc"].as_object().context("record holds no ROC-AUC table")?;
     let expected: BTreeSet<String> = identity.models().into_iter().map(|(name, _)| name).collect();
     ensure!(
@@ -464,10 +625,10 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
 fn admit(
     record: &Value,
     arm: &str,
-    control: Control,
+    family: (Control, Option<usize>),
     stage: &mut Option<RunIdentity>,
 ) -> Result<RunIdentity> {
-    let identity = declared_identity(record, control)?;
+    let identity = declared_identity(record, family.0, family.1)?;
     check_record(record, arm, &identity)?;
     if let Some(first) = *stage {
         ensure!(
@@ -580,15 +741,17 @@ fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
     let delta_a = auc_of(record, "B+A")? - base;
     let delta_s = auc_of(record, "B+S")? - base;
     let delta_sa = auc_of(record, "B+S+A")? - auc_of(record, "B+S")?;
-    let seeds = &CONTROL_SEEDS[..identity.controls];
-    ensure!(!seeds.is_empty(), "record holds no control seeds");
+    let seeds = identity.ids();
+    ensure!(!seeds.is_empty(), "record holds no control ids");
     let mut random = Vec::new();
     let mut primary = Vec::new();
     let mut head_to_head = Vec::new();
     let mut over_random = Vec::new();
-    for seed in seeds {
+    let mut over_bispectrum = Vec::new();
+    for seed in &seeds {
         let key = format!("B+R{seed}");
         random.push(auc_of(record, &key)? - base);
+        over_bispectrum.push(auc_of(record, &format!("B+S+R{seed}"))? - auc_of(record, "B+S")?);
         primary.push(
             auc_of(record, &format!("B+S+R{seed}+A"))? - auc_of(record, &format!("B+S+R{seed}"))?,
         );
@@ -605,6 +768,10 @@ fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
         }
     }
     let delta_rr = if pairs.is_empty() { Value::Null } else { json!(mean(&pairs)) };
+    let steady_maximum = match record.get("control_steady_response").and_then(Value::as_array) {
+        Some(values) => json!(values.iter().filter_map(Value::as_f64).fold(0.0_f64, f64::max)),
+        None => Value::Null,
+    };
     Ok(json!({
         "baseline_auc": base,
         "d_a": delta_a,
@@ -618,14 +785,87 @@ fn statistics(record: &Value, identity: &RunIdentity) -> Result<Value> {
         "d_rr": delta_rr,
         "control_pairs": pairs.len(),
         "controls": random.len(),
+        "control_ids": &seeds,
+        "d_r_by_control": &random,
+        "d_ra_by_control": &over_random,
+        "d_sr_by_control": &over_bispectrum,
+        "d_primary_by_control": &primary,
+        "auc_b_plus_a": auc_of(record, "B+A")?,
+        "max_steady_response": steady_maximum,
     }))
 }
 
-fn summarize(args: &Args) -> Result<()> {
+/// Bootstrap contrasts of each control of one arm, from the per-draw statistics: the interval
+/// of its gain over B (d_r), of the associator beside it over B (d_ra), of its gain over B+S
+/// (d_sr) and of the associator beside it over B+S (d_primary); the draws in which it gains at
+/// least the associator over B; and, for each pair of controls, the draws in which the second
+/// gains more than the first over B and over B+S.
+fn by_control_bootstrap(draws: &[Value]) -> Result<Value> {
+    let head = draws.first().context("by-control contrasts of an empty bootstrap")?;
+    let ids: Vec<u64> =
+        serde_json::from_value(head["control_ids"].clone()).context("missing control ids")?;
+    let names = ["d_r_by_control", "d_ra_by_control", "d_sr_by_control", "d_primary_by_control"];
+    let mut table: Vec<Vec<Vec<f64>>> = Vec::new();
+    for name in names {
+        let mut rows = Vec::with_capacity(draws.len());
+        for draw in draws {
+            let row: Vec<f64> = serde_json::from_value(draw[name].clone())
+                .with_context(|| format!("missing statistic {name}"))?;
+            ensure!(row.len() == ids.len(), "{name} holds {} of {} controls", row.len(), ids.len());
+            rows.push(row);
+        }
+        table.push(rows);
+    }
+    let associator = draws.iter().map(|draw| field(draw, "d_a")).collect::<Result<Vec<f64>>>()?;
+    let series = |statistic: usize, control: usize| -> Vec<f64> {
+        table[statistic].iter().map(|row| row[control]).collect()
+    };
+    let mut controls = Vec::new();
+    for (control, id) in ids.iter().enumerate() {
+        let gain = series(0, control);
+        let at_least = gain.iter().zip(&associator).filter(|(value, d_a)| value >= d_a).count();
+        controls.push(json!({
+            "id": id,
+            "d_r": interval(gain)?,
+            "d_ra": interval(series(1, control))?,
+            "d_sr": interval(series(2, control))?,
+            "d_primary": interval(series(3, control))?,
+            "draws_d_r_at_least_d_a": at_least,
+        }));
+    }
+    let mut pairs = Vec::new();
+    for (first, first_id) in ids.iter().enumerate() {
+        for (second, second_id) in ids.iter().enumerate().skip(first + 1) {
+            let above = |statistic: usize| {
+                table[statistic].iter().filter(|row| row[second] > row[first]).count()
+            };
+            pairs.push(json!({
+                "first": first_id,
+                "second": second_id,
+                "draws_second_above_first_over_b": above(0),
+                "draws_second_above_first_over_bs": above(2),
+            }));
+        }
+    }
+    Ok(json!({"controls": controls, "pairs": pairs}))
+}
+
+/// The control family and channel class a run names, refused when the pair is inconsistent.
+fn family_of(args: &Args) -> Result<(Control, Option<usize>)> {
+    let controls = *args.control.admitted_controls().end();
+    RunIdentity::new(args.control, args.channel_class, controls, false)?;
+    Ok((args.control, args.channel_class))
+}
+
+/// The summary of the records under --out-dir: per arm the point statistics and the bootstrap
+/// intervals, the minimum over arms of each draw and, under --retained, the reproduction check.
+fn summary_of(args: &Args) -> Result<Value> {
     ensure!(args.start == 0, "the summary reads draws 0..end; --end declares a partial run");
     let arms = arms_requested(args)?;
     let mut summary = serde_json::Map::new();
     summary.insert("control_family".to_owned(), json!(args.control.label()));
+    summary.insert("channel_class".to_owned(), json!(args.channel_class));
+    let family = family_of(args)?;
     let mut per_draw: Vec<(usize, Vec<Value>)> = Vec::new();
     let mut point_stage = None;
     let mut bootstrap_stage = None;
@@ -633,7 +873,7 @@ fn summarize(args: &Args) -> Result<()> {
         let records = bootstrap_records(&args.out_dir, arm, args.end)?;
         let mut draws = Vec::with_capacity(records.len());
         for (index, record) in records.iter().enumerate() {
-            let identity = admit(record, arm, args.control, &mut bootstrap_stage)
+            let identity = admit(record, arm, family, &mut bootstrap_stage)
                 .with_context(|| format!("{arm} bootstrap draw {index}"))?;
             ensure!(!identity.pairs, "{arm} bootstrap draw {index} holds two-control models");
             draws.push(statistics(record, &identity)?);
@@ -645,7 +885,7 @@ fn summarize(args: &Args) -> Result<()> {
             .with_context(|| format!("stat {}", point_path.display()))?
         {
             let record = read_record(&point_path)?;
-            let identity = admit(&record, arm, args.control, &mut point_stage)
+            let identity = admit(&record, arm, family, &mut point_stage)
                 .with_context(|| format!("{arm} point record"))?;
             statistics(&record, &identity)?
         } else {
@@ -667,6 +907,7 @@ fn summarize(args: &Args) -> Result<()> {
                         "d_primary": interval(key("d_primary")?)?,
                         "a_minus_r": interval(key("a_minus_r")?)?,
                         "d_ra": interval(key("d_ra")?)?,
+                        "by_control": by_control_bootstrap(&draws)?,
                     }
                 })
             },
@@ -704,7 +945,11 @@ fn summarize(args: &Args) -> Result<()> {
     if let Some(retained) = &args.retained {
         summary.insert("reproduction".to_owned(), reproduction(args, retained, &arms)?);
     }
-    write_atomic(&args.out_dir.join("summary.json"), &Value::Object(summary))
+    Ok(Value::Object(summary))
+}
+
+fn summarize(args: &Args) -> Result<()> {
+    write_atomic(&args.out_dir.join("summary.json"), &summary_of(args)?)
 }
 
 /// Absolute differences of the B and B+A ROC-AUC against the retained E-281 records: the
@@ -758,43 +1003,302 @@ fn reproduction(args: &Args, retained: &Path, arms: &[&str]) -> Result<Value> {
     Ok(json!({"maximum_abs_difference": worst, "tolerance": REPRODUCTION_TOLERANCE, "comparisons": rows}))
 }
 
+/// The columns of a run's controls, in id order.
+fn control_columns(identity: &RunIdentity) -> Result<Vec<ControlColumn>> {
+    let ids = identity.ids();
+    Ok(match identity.control {
+        Control::Free => tensor_columns(random_cubic_tensors(&ids)),
+        Control::Flexible => tensor_columns(flexible_cubic_tensors(&ids)?),
+        Control::Relabeled => tensor_columns(relabeled_cubic_tensors(&ids)),
+        Control::Twist => tensor_columns(alternative_twist_tensors(&ids)),
+        Control::RelabeledEnumerated => tensor_columns(enumerated_relabeled_tensors(
+            identity.channel_class.context("the enumerated family names a channel class")?,
+        )?),
+        Control::Curvature => {
+            vec![ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy]
+        }
+        Control::Wedge => vec![ControlColumn::IncrementWedge],
+    })
+}
+
+/// Strings of the lag blocks of an order: 0123 is the identity.
+fn order_string(order: &[usize; 4]) -> String {
+    order.iter().map(|block| block.to_string()).collect()
+}
+
+fn median(values: &[f64]) -> Result<f64> {
+    let mut sorted = values.to_vec();
+    sorted.sort_by(f64::total_cmp);
+    linear_percentile(&sorted, 0.5)
+}
+
+/// Pairs (order above, order below, class) with the first value larger, and the count of
+/// all pairs. `above` and `below` hold one vector of per-class values for each order.
+fn count_ordered_pairs(above: &[Vec<f64>], below: &[Vec<f64>]) -> (usize, usize) {
+    let (mut held, mut total) = (0, 0);
+    for high in above {
+        for low in below {
+            for (first, second) in high.iter().zip(low) {
+                total += 1;
+                held += usize::from(first > second);
+            }
+        }
+    }
+    (held, total)
+}
+
+/// Ranks 1..=n with tied values sharing the mean of their ranks.
+fn average_ranks(values: &[f64]) -> Vec<f64> {
+    let mut order: Vec<usize> = (0..values.len()).collect();
+    order.sort_by(|&left, &right| values[left].total_cmp(&values[right]));
+    let mut ranks = vec![0.0; values.len()];
+    let mut start = 0;
+    while start < order.len() {
+        let mut end = start;
+        while end + 1 < order.len() && values[order[end + 1]] == values[order[start]] {
+            end += 1;
+        }
+        let rank = (start + end) as f64 / 2.0 + 1.0;
+        for &index in &order[start..=end] {
+            ranks[index] = rank;
+        }
+        start = end + 1;
+    }
+    ranks
+}
+
+/// Pearson correlation of the average ranks.
+fn spearman(first: &[f64], second: &[f64]) -> Result<f64> {
+    ensure!(
+        first.len() == second.len() && first.len() >= 2,
+        "Spearman correlation needs two samples of one length of at least 2"
+    );
+    ensure!(
+        first.iter().chain(second).all(|value| value.is_finite()),
+        "Spearman correlation of a non-finite sample"
+    );
+    let (left, right) = (average_ranks(first), average_ranks(second));
+    let count = left.len() as f64;
+    let (left_mean, right_mean) = (left.iter().sum::<f64>() / count, right.iter().sum::<f64>() / count);
+    let (mut cross, mut left_square, mut right_square) = (0.0, 0.0, 0.0);
+    for (a, b) in left.iter().zip(&right) {
+        cross += (a - left_mean) * (b - right_mean);
+        left_square += (a - left_mean).powi(2);
+        right_square += (b - right_mean).powi(2);
+    }
+    ensure!(left_square > 0.0 && right_square > 0.0, "Spearman correlation of a constant sample");
+    Ok(cross / (left_square * right_square).sqrt())
+}
+
+/// A summary written by the summarize stage for the named family and channel class.
+fn read_summary(path: &Path, family: &str, channel_class: Option<usize>) -> Result<Value> {
+    let summary = read_record(path)?;
+    ensure!(summary["control_family"] == family, "{} is not a {family} summary", path.display());
+    ensure!(
+        summary["channel_class"] == json!(channel_class),
+        "{} was computed under another channel class than {channel_class:?}",
+        path.display()
+    );
+    Ok(summary)
+}
+
+fn point_field<'a>(summary: &'a Value, arm: &str, field: &str) -> Result<&'a Value> {
+    let point = &summary[arm]["point"];
+    ensure!(!point.is_null(), "summary holds no point statistics for {arm}");
+    point.get(field).with_context(|| format!("point statistics of {arm} hold no {field}"))
+}
+
+fn point_number(summary: &Value, arm: &str, field: &str) -> Result<f64> {
+    point_field(summary, arm, field)?
+        .as_f64()
+        .with_context(|| format!("{arm} point statistic {field} is no number"))
+}
+
+fn point_numbers(summary: &Value, arm: &str, field: &str, count: usize) -> Result<Vec<f64>> {
+    let values = point_field(summary, arm, field)?
+        .as_array()
+        .with_context(|| format!("{arm} point statistic {field} is no array"))?;
+    ensure!(values.len() == count, "{arm} {field} holds {} values where {count} are due", values.len());
+    values
+        .iter()
+        .map(|value| value.as_f64().with_context(|| format!("{arm} {field} holds a non-number")))
+        .collect()
+}
+
+/// The numbers the lag-order and curvature predictions read, per arm, from the eight
+/// summaries of the enumerated family (indexed by channel class) and the optional summary of
+/// the curvature family. The table states values and counts; it states no verdict.
+fn lag_order_table(
+    classes: &[Value],
+    curvature: Option<&Value>,
+    arms: &[&str],
+) -> Result<Value> {
+    ensure!(classes.len() == CHANNEL_CLASS_COUNT, "{} class summaries given", classes.len());
+    let orders = lag_orders();
+    let unsampled: BTreeSet<[usize; 4]> = UNSAMPLED_LAG_ORDERS.iter().copied().collect();
+    let mut by_arm = serde_json::Map::new();
+    for &arm in arms {
+        let d_a = point_number(&classes[0], arm, "d_a")?;
+        let (mut d_a_low, mut d_a_high) = (d_a, d_a);
+        let mut per_class = Vec::new();
+        let (mut auc_b, mut auc_b_plus_a, mut steady) = (Vec::new(), Vec::new(), Vec::new());
+        for (class, summary) in classes.iter().enumerate() {
+            let class_d_a = point_number(summary, arm, "d_a")?;
+            (d_a_low, d_a_high) = (d_a_low.min(class_d_a), d_a_high.max(class_d_a));
+            let expected = Control::RelabeledEnumerated.family_ids(class);
+            ensure!(
+                *point_field(summary, arm, "control_ids")? == json!(expected),
+                "{arm} class {class} summary lists other control ids"
+            );
+            per_class.push(point_numbers(summary, arm, "d_r_by_control", LAG_ORDER_COUNT)?);
+            auc_b.push(point_number(summary, arm, "baseline_auc")?);
+            auc_b_plus_a.push(point_number(summary, arm, "auc_b_plus_a")?);
+            steady.push(point_number(summary, arm, "max_steady_response")?);
+        }
+        let d_a_spread = d_a_high - d_a_low;
+        ensure!(
+            d_a_spread <= REPRODUCTION_TOLERANCE,
+            "{arm} class summaries differ in d_a by {d_a_spread}"
+        );
+        let by_order: Vec<Vec<f64>> = (0..LAG_ORDER_COUNT)
+            .map(|lag| per_class.iter().map(|values| values[lag]).collect())
+            .collect();
+        let medians = by_order.iter().map(|values| median(values)).collect::<Result<Vec<_>>>()?;
+        let entries: Vec<Value> = orders
+            .iter()
+            .enumerate()
+            .map(|(lag, order)| {
+                json!({
+                    "lag_index": lag,
+                    "order": order_string(order),
+                    "lag_parity": trend_parity(order),
+                    "order_parity": lag_parity(order),
+                    "unsampled": unsampled.contains(order),
+                    "d_r_by_class": by_order[lag],
+                    "median": medians[lag],
+                })
+            })
+            .collect();
+        let fresh: Vec<usize> =
+            (0..LAG_ORDER_COUNT).filter(|&lag| unsampled.contains(&orders[lag])).collect();
+        let fresh_with = |parity: i32| -> Vec<Vec<f64>> {
+            fresh
+                .iter()
+                .filter(|&&lag| trend_parity(&orders[lag]).abs() == parity)
+                .map(|&lag| by_order[lag].clone())
+                .collect()
+        };
+        let (held, total) = count_ordered_pairs(&fresh_with(0), &fresh_with(4));
+        let magnitudes: Vec<f64> =
+            fresh.iter().map(|&lag| f64::from(trend_parity(&orders[lag]).abs())).collect();
+        let fresh_medians: Vec<f64> = fresh.iter().map(|&lag| medians[lag]).collect();
+        let member = by_order[0][0];
+        let curvature_block = match curvature {
+            None => Value::Null,
+            Some(summary) => {
+                ensure!(
+                    *point_field(summary, arm, "control_ids")? == json!(CURVATURE_IDS),
+                    "{arm} curvature summary lists other control ids"
+                );
+                let gain = point_numbers(summary, arm, "d_r_by_control", CURVATURE_IDS.len())?;
+                let given = point_numbers(summary, arm, "d_ra_by_control", CURVATURE_IDS.len())?;
+                let curvature_d_a = point_number(summary, arm, "d_a")?;
+                ensure!(
+                    (curvature_d_a - d_a).abs() <= REPRODUCTION_TOLERANCE,
+                    "{arm} curvature summary holds another d_a than the class summaries"
+                );
+                json!({
+                    "d_cp": gain[0],
+                    "d_c2": gain[1],
+                    "d_c2_minus_d_cp": gain[1] - gain[0],
+                    "d_a_given_cp": given[0],
+                    "d_a_given_c2": given[1],
+                    "d_a": curvature_d_a,
+                    "auc_b": point_number(summary, arm, "baseline_auc")?,
+                    "auc_b_plus_a": point_number(summary, arm, "auc_b_plus_a")?,
+                    "max_steady_response": point_number(summary, arm, "max_steady_response")?,
+                })
+            }
+        };
+        by_arm.insert(
+            arm.to_owned(),
+            json!({
+                "d_a": d_a,
+                "d_a_class_spread": d_a_spread,
+                "orders": entries,
+                "instrument": {
+                    "auc_b_by_class": auc_b,
+                    "auc_b_plus_a_by_class": auc_b_plus_a,
+                    "max_steady_response_by_class": steady,
+                },
+                "fresh_zero_above_four": {"held": held, "of": total},
+                "spearman_fresh_abs_parity_vs_median": spearman(&magnitudes, &fresh_medians)?,
+                "identity_member": {
+                    "order": order_string(&orders[0]),
+                    "channel_class": 0,
+                    "d_r": member,
+                    "minus_d_a": member - d_a,
+                },
+                "curvature": curvature_block,
+            }),
+        );
+    }
+    let representatives: Vec<String> =
+        channel_class_representatives().iter().map(order_string).collect();
+    Ok(json!({"channel_class_representatives": representatives, "arms": by_arm}))
+}
+
+fn lag_table(args: &Args) -> Result<()> {
+    let arms = arms_requested(args)?;
+    let classes = (0..CHANNEL_CLASS_COUNT)
+        .map(|class| {
+            let path = args.out_dir.join(format!("class-{class}")).join("summary.json");
+            read_summary(&path, Control::RelabeledEnumerated.label(), Some(class))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let curvature = args
+        .curvature
+        .as_deref()
+        .map(|path| read_summary(path, Control::Curvature.label(), None))
+        .transpose()?;
+    let table = lag_order_table(&classes, curvature.as_ref(), &arms)?;
+    write_atomic(&args.out_dir.join("lag_order_table.json"), &table)
+}
+
 fn main() -> Result<()> {
     let args = Args::parse();
-    ensure!((1..=CONTROL_SEEDS.len()).contains(&args.controls), "controls outside 1..=19");
     ensure!(args.start < args.end && args.end <= REPLICATES, "bootstrap range outside the planned draws");
-    ensure!(
-        !args.control_pairs || (args.controls > 1 && matches!(args.stage, Stage::Point)),
-        "--control-pairs applies to the point stage with at least two controls"
-    );
+    if matches!(args.stage, Stage::LagTable) {
+        return lag_table(&args);
+    }
     fs::create_dir_all(&args.out_dir)?;
     if matches!(args.stage, Stage::Summarize) {
         return summarize(&args);
     }
+    let identity = RunIdentity::requested(&args)?;
+    ensure!(
+        !identity.pairs || matches!(args.stage, Stage::Point),
+        "--control-pairs applies to the point stage"
+    );
     let arms = arms_requested(&args)?;
     let data = prepare(&args.input_root, &args.scores, &args.file_map, &args.catalog, WARMUP)
         .context("prepare the admitted E-281 dataset")?;
     eprintln!("prepared {} rows, {} files", data.labels.len(), data.files.len());
-    let tensors = match args.control {
-        Control::Free => random_cubic_tensors(&CONTROL_SEEDS),
-        Control::Flexible => flexible_cubic_tensors(&CONTROL_SEEDS)?,
-        Control::Relabeled => relabeled_cubic_tensors(&CONTROL_SEEDS),
-        Control::Twist => alternative_twist_tensors(&CONTROL_SEEDS),
-    };
-    let steady_response = steady_responses(&tensors[..args.controls]);
-    let identity =
-        RunIdentity { control: args.control, controls: args.controls, pairs: args.control_pairs };
-    let extra = extra_columns(&args.input_root, &data, &tensors, WARMUP)?;
+    let controls = control_columns(&identity)?;
+    let steady_response = steady_responses(&controls);
+    let extra = extra_columns(&args.input_root, &data, &controls, WARMUP)?;
     eprintln!("extra columns built");
     let rows = data.labels.len();
-    let mut wide = vec![0.0_f32; rows * STRIDE];
-    wide.par_chunks_mut(STRIDE).enumerate().for_each(|(row, values)| {
+    let stride = identity.stride();
+    let mut wide = vec![0.0_f32; rows * stride];
+    wide.par_chunks_mut(stride).enumerate().for_each(|(row, values)| {
         values[..ORIGINAL_STRIDE]
             .copy_from_slice(&data.features[row * ORIGINAL_STRIDE..(row + 1) * ORIGINAL_STRIDE]);
         values[BISPECTRUM_START..RANDOM_START].copy_from_slice(
             &extra.bispectrum[row * BISPECTRUM_FEATURES..(row + 1) * BISPECTRUM_FEATURES],
         );
         values[RANDOM_START..].copy_from_slice(
-            &extra.random[row * CONTROL_SEEDS.len()..(row + 1) * CONTROL_SEEDS.len()],
+            &extra.random[row * identity.controls..(row + 1) * identity.controls],
         );
     });
     drop(extra);
@@ -864,7 +1368,9 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Stage::Summarize => unreachable!("summarize returns before data preparation"),
+        Stage::Summarize | Stage::LagTable => {
+            unreachable!("these stages return before data preparation")
+        }
     }
     Ok(())
 }
@@ -875,13 +1381,13 @@ mod tests {
 
     #[test]
     fn model_list_has_four_models_per_seed_and_unique_names() {
-        let models = model_list(3);
+        let models = model_list(&CONTROL_SEEDS[..3]);
         assert_eq!(models.len(), 4 + 3 * 4);
         let names: BTreeSet<&str> = models.iter().map(|(name, _)| name.as_str()).collect();
         assert_eq!(names.len(), models.len());
         let full = models.iter().find(|(name, _)| name == "B+S+R1001+A").unwrap();
         assert_eq!(full.1.len(), 6 + BISPECTRUM_FEATURES + 2);
-        assert!(full.1.iter().all(|&column| column < STRIDE));
+        assert!(full.1.iter().all(|&column| column < RANDOM_START + 3));
         let baseline = models.iter().find(|(name, _)| name == "B").unwrap();
         assert_eq!(baseline.1, vec![0, 1, 2, 3, 4, 5]);
     }
@@ -899,12 +1405,16 @@ mod tests {
     fn record_for(arm: &str, identity: &RunIdentity) -> Value {
         let auc: serde_json::Map<String, Value> =
             identity.models().into_iter().map(|(name, _)| (name, json!(0.8))).collect();
-        json!({
+        let mut record = json!({
             "arm": arm,
             "control_family": identity.control.label(),
-            "control_seeds": &CONTROL_SEEDS[..identity.controls],
+            "control_seeds": identity.ids(),
             "auc": auc,
-        })
+        });
+        if let Some(class) = identity.channel_class {
+            record["channel_class"] = json!(class);
+        }
+        record
     }
 
     #[test]
@@ -912,7 +1422,7 @@ mod tests {
         let dir =
             std::env::temp_dir().join(format!("cubic-baselines-draws-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let free = RunIdentity { control: Control::Free, controls: 1, pairs: false };
+        let free = RunIdentity { control: Control::Free, channel_class: None, controls: 1, pairs: false };
         let record = record_for("daily_file", &free);
         let path = |index: usize| dir.join(format!("bootstrap-{index:03}-daily_file.json"));
         assert!(bootstrap_records(&dir, "daily_file", 3).unwrap().is_empty());
@@ -934,7 +1444,7 @@ mod tests {
 
     #[test]
     fn a_record_is_admitted_only_under_its_own_identity() {
-        let free = RunIdentity { control: Control::Free, controls: 2, pairs: false };
+        let free = RunIdentity { control: Control::Free, channel_class: None, controls: 2, pairs: false };
         let record = record_for("daily_file", &free);
         assert!(check_record(&record, "daily_file", &free).is_ok());
         assert!(check_record(&record, "frozen_training", &free).is_err());
@@ -1026,29 +1536,29 @@ mod tests {
 
     #[test]
     fn a_stage_admits_one_identity() {
-        let two = RunIdentity { control: Control::Free, controls: 2, pairs: false };
+        let two = RunIdentity { control: Control::Free, channel_class: None, controls: 2, pairs: false };
         let three = RunIdentity { controls: 3, ..two };
         let with_pairs = RunIdentity { pairs: true, ..two };
         let mut stage = None;
-        let first = admit(&record_for("daily_file", &two), "daily_file", Control::Free, &mut stage);
+        let first = admit(&record_for("daily_file", &two), "daily_file", (Control::Free, None), &mut stage);
         assert_eq!(first.unwrap(), two);
         for (record, arm) in [
             (record_for("daily_file", &three), "daily_file"),
             (record_for("daily_file", &with_pairs), "daily_file"),
             (record_for("frozen_training", &two), "daily_file"),
         ] {
-            assert!(admit(&record, arm, Control::Free, &mut stage).is_err());
+            assert!(admit(&record, arm, (Control::Free, None), &mut stage).is_err());
         }
         let other_arm = record_for("frozen_training", &two);
-        assert!(admit(&other_arm, "frozen_training", Control::Free, &mut stage).is_ok());
+        assert!(admit(&other_arm, "frozen_training", (Control::Free, None), &mut stage).is_ok());
         let mut pair_stage = None;
         let paired = record_for("daily_file", &with_pairs);
-        let admitted = admit(&paired, "daily_file", Control::Free, &mut pair_stage);
+        let admitted = admit(&paired, "daily_file", (Control::Free, None), &mut pair_stage);
         assert_eq!(admitted.unwrap(), with_pairs);
         let mut partial = record_for("daily_file", &RunIdentity { pairs: true, ..three });
         partial["auc"].as_object_mut().unwrap().remove("B+R1001+R1002");
         let mut fresh = None;
-        assert!(admit(&partial, "daily_file", Control::Free, &mut fresh).is_err());
+        assert!(admit(&partial, "daily_file", (Control::Free, None), &mut fresh).is_err());
     }
 
     #[test]
@@ -1068,14 +1578,18 @@ mod tests {
                 let records = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
                 assert_eq!(records.len(), draws, "{directory} {arm}");
                 for record in &records {
-                    admit(record, arm, control, &mut bootstrap_stage).unwrap();
+                    admit(record, arm, (control, None), &mut bootstrap_stage).unwrap();
                 }
                 let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
-                admit(&point, arm, control, &mut point_stage).unwrap();
+                admit(&point, arm, (control, None), &mut point_stage).unwrap();
                 let (second_order, generated) = match control {
-                    Control::Relabeled => (true, relabeled_cubic_tensors(&CONTROL_SEEDS)),
-                    Control::Twist => (false, alternative_twist_tensors(&CONTROL_SEEDS)),
-                    Control::Free | Control::Flexible => continue,
+                    Control::Relabeled => {
+                        (true, tensor_columns(relabeled_cubic_tensors(&CONTROL_SEEDS)))
+                    }
+                    Control::Twist => {
+                        (false, tensor_columns(alternative_twist_tensors(&CONTROL_SEEDS)))
+                    }
+                    _ => continue,
                 };
                 let response: Vec<f64> =
                     serde_json::from_value(point["control_steady_response"].clone()).unwrap();
@@ -1087,10 +1601,198 @@ mod tests {
                     assert!(second_order || value > 1e-3, "{directory} {arm}: {value}");
                 }
             }
-            assert_eq!(point_stage, Some(RunIdentity { control, controls: 19, pairs }));
+            assert_eq!(point_stage, Some(RunIdentity { control, channel_class: None, controls: 19, pairs }));
             if draws > 0 {
-                let protocol = RunIdentity { control, controls: 3, pairs: false };
+                let protocol = RunIdentity { control, channel_class: None, controls: 3, pairs: false };
                 assert_eq!(bootstrap_stage, Some(protocol));
+            }
+        }
+    }
+
+    /// The steady responses a record holds equal the ones its columns generate, and both lie
+    /// under the ceiling 1e-12 of the instrument check of the lag-order predictions.
+    fn assert_steady_response(record: &Value, expected: &[f64], label: &str) {
+        let response: Vec<f64> =
+            serde_json::from_value(record["control_steady_response"].clone()).unwrap();
+        assert_eq!(response.len(), expected.len(), "{label}");
+        for (value, generated) in response.into_iter().zip(expected) {
+            assert!((value - generated).abs() < 1e-12, "{label}: {value} vs {generated}");
+            assert!(value < 1e-12 && *generated < 1e-12, "{label}: {value}, {generated}");
+        }
+    }
+
+    /// Equal JSON, each number within 1e-12.
+    fn assert_same(ours: &Value, theirs: &Value, label: &str) {
+        match (ours, theirs) {
+            (Value::Number(a), Value::Number(b)) => {
+                let (a, b) = (a.as_f64().unwrap(), b.as_f64().unwrap());
+                assert!((a - b).abs() <= 1e-12, "{label}: {a} vs {b}");
+            }
+            (Value::Array(a), Value::Array(b)) => {
+                assert_eq!(a.len(), b.len(), "{label}");
+                for (index, (x, y)) in a.iter().zip(b).enumerate() {
+                    assert_same(x, y, &format!("{label}[{index}]"));
+                }
+            }
+            (Value::Object(a), Value::Object(b)) => {
+                let keys = |map: &serde_json::Map<String, Value>| -> BTreeSet<String> {
+                    map.keys().cloned().collect()
+                };
+                assert_eq!(keys(a), keys(b), "{label}");
+                for (key, x) in a {
+                    assert_same(x, &b[key.as_str()], &format!("{label}.{key}"));
+                }
+            }
+            _ => assert_eq!(ours, theirs, "{label}"),
+        }
+    }
+
+    /// Each committed summary equals the summary the stage computes from the committed
+    /// records beside it, and the committed lag table equals the table of those summaries.
+    #[test]
+    fn committed_lag_order_summaries_and_table_follow_their_records() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let family = |directory: &str, control: Control, channel_class: Option<usize>| {
+            let mut args = parsed(&[]);
+            args.out_dir = root.join(directory);
+            args.stage = Stage::Summarize;
+            args.control = control;
+            args.channel_class = channel_class;
+            let summary = summary_of(&args).unwrap();
+            let committed = read_record(&args.out_dir.join("summary.json")).unwrap();
+            assert_same(&summary, &committed, directory);
+            summary
+        };
+        let classes: Vec<Value> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| {
+                family(&format!("class-{class}"), Control::RelabeledEnumerated, Some(class))
+            })
+            .collect();
+        let curvature = family("curvature", Control::Curvature, None);
+        family("wedge", Control::Wedge, None);
+        let table = lag_order_table(&classes, Some(&curvature), &ARMS).unwrap();
+        let committed = read_record(&root.join("lag_order_table.json")).unwrap();
+        assert_same(&table, &committed, "lag_order_table");
+    }
+
+    /// Draw n of the curvature bootstrap agrees with draw n of the earlier free-control
+    /// bootstrap on the four models the two runs share, bit for bit, and the 100 draws of an
+    /// arm hold 100 distinct (B, B+A) pairs, so a swapped or duplicated draw file fails. The
+    /// point records of every family share those four models with the earlier point record.
+    /// A record holds no digest of its resample; the agreement is of outputs.
+    #[test]
+    fn committed_curvature_draws_pair_with_the_earlier_bootstrap() {
+        let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let shared = ["B", "B+A", "B+S", "B+S+A"];
+        let directories: Vec<String> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| format!("class-{class}"))
+            .chain(["curvature".to_owned(), "wedge".to_owned()])
+            .collect();
+        let same = |ours: &Value, theirs: &Value, label: &str| {
+            for model in shared {
+                let (a, b) = (auc_of(ours, model).unwrap(), auc_of(theirs, model).unwrap());
+                assert!(a.to_bits() == b.to_bits(), "{label} {model}: {a} vs {b}");
+            }
+        };
+        for arm in ARMS {
+            let name = format!("point-{arm}.json");
+            let point = read_record(&earlier.join(&name)).unwrap();
+            for directory in &directories {
+                let ours = read_record(&root.join(directory).join(&name)).unwrap();
+                same(&ours, &point, &format!("{directory} {arm} point"));
+            }
+            let ours = bootstrap_records(&root.join("curvature"), arm, REPLICATES).unwrap();
+            let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
+            assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{arm}");
+            let mut resamples = BTreeSet::new();
+            for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
+                same(draw, reference, &format!("{arm} draw {index}"));
+                let pair = (auc_of(draw, "B").unwrap(), auc_of(draw, "B+A").unwrap());
+                resamples.insert((pair.0.to_bits(), pair.1.to_bits()));
+            }
+            assert_eq!(resamples.len(), REPLICATES, "{arm}");
+        }
+    }
+
+    /// The counts the results file reads off the 192 point gains of each arm: every control of
+    /// trend class 0 gains more than every control of class 4, the lag translations of class 0
+    /// lie below its bit-exchange coset, and 47 / 44 / 48 controls gain more than the canonical
+    /// assignment.
+    #[test]
+    fn committed_lag_table_carries_the_counts_of_the_reading() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let table = read_record(&root.join("lag_order_table.json")).unwrap();
+        let translations = ["0123", "1032", "2301", "3210"];
+        let exchanged = ["0213", "1302", "2031", "3120"];
+        let lowest = |values: &[f64]| values.iter().copied().fold(f64::INFINITY, f64::min);
+        let highest = |values: &[f64]| values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        let mut ranks = Vec::new();
+        for arm in ARMS {
+            let orders = table["arms"][arm]["orders"].as_array().unwrap();
+            let gains = |keep: &dyn Fn(&Value) -> bool| -> Vec<f64> {
+                orders
+                    .iter()
+                    .filter(|&entry| keep(entry))
+                    .flat_map(|entry| entry["d_r_by_class"].as_array().unwrap())
+                    .map(|value| value.as_f64().unwrap())
+                    .collect()
+            };
+            let of_class = |parity: i64| {
+                gains(&|entry: &Value| entry["lag_parity"].as_i64().unwrap().abs() == parity)
+            };
+            let of_orders = |names: &[&str]| {
+                gains(&|entry: &Value| names.contains(&entry["order"].as_str().unwrap()))
+            };
+            let (blind, half, full) = (of_class(0), of_class(2), of_class(4));
+            assert_eq!((blind.len(), half.len(), full.len()), (64, 64, 64), "{arm}");
+            assert!(lowest(&blind) > highest(&full), "{arm}: classes 0 and 4 overlap");
+            for entry in orders {
+                let order = entry["order"].as_str().unwrap();
+                let named = translations.contains(&order) || exchanged.contains(&order);
+                assert_eq!(named, entry["lag_parity"].as_i64().unwrap() == 0, "{arm}: {order}");
+            }
+            let (near, far) = (of_orders(&translations), of_orders(&exchanged));
+            assert_eq!((near.len(), far.len()), (32, 32), "{arm}");
+            assert!(highest(&near) < lowest(&far), "{arm}: the two cosets of class 0 overlap");
+            let canonical = table["arms"][arm]["identity_member"]["d_r"].as_f64().unwrap();
+            let all = gains(&|_: &Value| true);
+            assert_eq!(all.len(), 192, "{arm}");
+            ranks.push(all.iter().filter(|&&gain| gain > canonical).count());
+        }
+        assert_eq!(ranks, [47, 44, 48]);
+    }
+
+    #[test]
+    fn committed_lag_order_records_are_admitted() {
+        let root = repo_root::path!("data/output/audit/associator-lag-order");
+        let mut families: Vec<(String, Control, Option<usize>, usize)> = (0..CHANNEL_CLASS_COUNT)
+            .map(|class| (format!("class-{class}"), Control::RelabeledEnumerated, Some(class), 0))
+            .collect();
+        families.push(("curvature".to_owned(), Control::Curvature, None, REPLICATES));
+        families.push(("wedge".to_owned(), Control::Wedge, None, 0));
+        for (directory, control, channel_class, draws) in families {
+            let out_dir = root.join(&directory);
+            let controls = *control.admitted_controls().end();
+            let identity = RunIdentity { control, channel_class, controls, pairs: false };
+            let expected = steady_responses(&control_columns(&identity).unwrap());
+            let mut point_stage = None;
+            let mut bootstrap_stage = None;
+            for arm in ARMS {
+                let records = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
+                assert_eq!(records.len(), draws, "{directory} {arm}");
+                for (index, record) in records.iter().enumerate() {
+                    admit(record, arm, (control, channel_class), &mut bootstrap_stage).unwrap();
+                    let label = format!("{directory} {arm} draw {index}");
+                    assert_steady_response(record, &expected, &label);
+                }
+                let point = read_record(&out_dir.join(format!("point-{arm}.json"))).unwrap();
+                admit(&point, arm, (control, channel_class), &mut point_stage).unwrap();
+                assert_steady_response(&point, &expected, &format!("{directory} {arm} point"));
+            }
+            assert_eq!(point_stage, Some(identity), "{directory}");
+            if draws > 0 {
+                assert_eq!(bootstrap_stage, Some(identity), "{directory}");
             }
         }
     }
@@ -1110,7 +1812,7 @@ mod tests {
         ] {
             auc.insert(name.to_owned(), json!(value));
         }
-        let one = RunIdentity { control: Control::Free, controls: 1, pairs: false };
+        let one = RunIdentity { control: Control::Free, channel_class: None, controls: 1, pairs: false };
         let stats = statistics(&json!({ "auc": auc.clone() }), &one).unwrap();
         let close = |field: &str, expected: f64| {
             assert!((stats[field].as_f64().unwrap() - expected).abs() < 1e-12, "{field}");
@@ -1123,8 +1825,17 @@ mod tests {
         close("d_primary", 0.0006);
         close("a_minus_r", 0.001);
         close("d_ra", -0.801);
+        let by_control = |field: &str, expected: f64| {
+            let values = stats[field].as_array().unwrap();
+            assert_eq!(values.len(), 1, "{field}");
+            assert!((values[0].as_f64().unwrap() - expected).abs() < 1e-12, "{field}");
+        };
+        by_control("d_r_by_control", 0.001);
+        by_control("d_ra_by_control", -0.801);
+        by_control("d_sr_by_control", 0.001);
+        by_control("d_primary_by_control", 0.0006);
         assert!(stats["d_rr"].is_null());
-        let (name, columns) = pair_model(0);
+        let (name, columns) = pair_model(&CONTROL_SEEDS, 0);
         assert_eq!(name, "B+R1000+R1001");
         assert_eq!(columns, vec![0, 1, 2, 3, 4, 5, RANDOM_START, RANDOM_START + 1]);
         for (name, value) in [
@@ -1143,10 +1854,348 @@ mod tests {
     }
 
     #[test]
+    fn by_control_bootstrap_reads_each_control_and_each_pair() {
+        let draw = |d_r: [f64; 2], d_ra: [f64; 2], d_sr: [f64; 2], d_primary: [f64; 2]| {
+            json!({
+                "control_ids": [7, 9],
+                "d_a": 0.5,
+                "d_r_by_control": d_r,
+                "d_ra_by_control": d_ra,
+                "d_sr_by_control": d_sr,
+                "d_primary_by_control": d_primary,
+            })
+        };
+        let draws = vec![
+            draw([0.4, 0.9], [0.1, 0.0], [0.3, 0.2], [0.05, 0.01]),
+            draw([0.5, 0.8], [0.2, 0.1], [0.1, 0.2], [0.06, 0.02]),
+            draw([0.6, 0.7], [0.3, 0.2], [0.2, 0.4], [0.07, 0.03]),
+        ];
+        let report = by_control_bootstrap(&draws).unwrap();
+        let median = |control: usize, field: &str, expected: f64| {
+            let value = report["controls"][control][field]["median"].as_f64().unwrap();
+            assert!((value - expected).abs() < 1e-12, "{control} {field}");
+        };
+        assert_eq!(report["controls"].as_array().unwrap().len(), 2);
+        assert_eq!(report["controls"][0]["id"], 7);
+        assert_eq!(report["controls"][1]["id"], 9);
+        median(0, "d_r", 0.5);
+        median(1, "d_r", 0.8);
+        median(0, "d_ra", 0.2);
+        median(1, "d_sr", 0.2);
+        median(1, "d_primary", 0.02);
+        assert_eq!(report["controls"][0]["d_r"]["draws"], 3);
+        assert_eq!(report["controls"][0]["draws_d_r_at_least_d_a"], 2);
+        assert_eq!(report["controls"][1]["draws_d_r_at_least_d_a"], 3);
+        let pairs = report["pairs"].as_array().unwrap();
+        assert_eq!(pairs.len(), 1);
+        assert_eq!(pairs[0]["first"], 7);
+        assert_eq!(pairs[0]["second"], 9);
+        assert_eq!(pairs[0]["draws_second_above_first_over_b"], 3);
+        assert_eq!(pairs[0]["draws_second_above_first_over_bs"], 2);
+        let mut short = draws.clone();
+        short[1]["d_sr_by_control"] = json!([0.1]);
+        assert!(by_control_bootstrap(&short).is_err());
+        assert!(by_control_bootstrap(&[]).is_err());
+    }
+
+    #[test]
     fn weighted_auc_ranks_a_separable_sample() {
         let logits = [3.0, 2.0, 1.0, 0.0];
         assert_eq!(weighted_roc_auc(&logits, &[1, 1, 0, 0], &[1.0; 4]).unwrap(), 1.0);
         assert_eq!(weighted_roc_auc(&logits, &[0, 0, 1, 1], &[1.0; 4]).unwrap(), 0.0);
         assert_eq!(weighted_roc_auc(&logits, &[1, 0, 1, 0], &[1.0; 4]).unwrap(), 0.75);
+    }
+    fn parsed(extra: &[&str]) -> Args {
+        let mut words = vec![
+            "staples-cubic-baselines",
+            "--input-root",
+            "unused",
+            "--scores",
+            "unused",
+            "--file-map",
+            "unused",
+            "--catalog",
+            "unused",
+            "--out-dir",
+            "unused",
+            "--stage",
+            "point",
+        ];
+        words.extend_from_slice(extra);
+        Args::parse_from(words)
+    }
+
+    #[test]
+    fn families_name_their_control_ids_and_models() {
+        let enumerated = Control::RelabeledEnumerated.family_ids(3);
+        assert_eq!(enumerated.len(), 24);
+        assert_eq!((enumerated[0], enumerated[23]), (2072, 2095));
+        assert_eq!(Control::RelabeledEnumerated.family_ids(7)[23], 2191);
+        assert_eq!(Control::Curvature.family_ids(0), vec![3000, 3001]);
+        assert_eq!(Control::Wedge.family_ids(0), vec![3100]);
+        assert_eq!(Control::Free.family_ids(5), CONTROL_SEEDS.to_vec());
+        let identity =
+            RunIdentity::new(Control::RelabeledEnumerated, Some(3), 24, false).unwrap();
+        assert_eq!(identity.ids(), enumerated);
+        assert_eq!(identity.stride(), RANDOM_START + 24);
+        let models = identity.models();
+        assert_eq!(models.len(), 4 + 24 * 4);
+        let names: BTreeSet<&str> = models.iter().map(|(name, _)| name.as_str()).collect();
+        assert_eq!(names.len(), models.len());
+        assert!(names.contains("B+R2072+A") && names.contains("B+S+R2095+A"));
+        let curvature = RunIdentity::new(Control::Curvature, None, 2, false).unwrap();
+        let curvature_models = curvature.models();
+        let curvature_names: BTreeSet<&str> =
+            curvature_models.iter().map(|(name, _)| name.as_str()).collect();
+        assert!(curvature_names.contains("B+R3000") && curvature_names.contains("B+S+R3001+A"));
+        let seeded = RunIdentity::new(Control::Free, None, 5, false).unwrap();
+        assert_eq!(seeded.stride(), RANDOM_START + 5);
+        assert_eq!(seeded.ids(), &CONTROL_SEEDS[..5]);
+    }
+
+    #[test]
+    fn identities_refuse_what_the_family_does_not_admit() {
+        let enumerated = Control::RelabeledEnumerated;
+        assert!(RunIdentity::new(enumerated, None, 24, false).is_err());
+        assert!(RunIdentity::new(enumerated, Some(8), 24, false).is_err());
+        assert!(RunIdentity::new(enumerated, Some(0), 23, false).is_err());
+        assert!(RunIdentity::new(enumerated, Some(0), 24, true).is_err());
+        assert!(RunIdentity::new(Control::Free, Some(0), 19, false).is_err());
+        assert!(RunIdentity::new(Control::Free, None, 0, false).is_err());
+        assert!(RunIdentity::new(Control::Free, None, 20, false).is_err());
+        assert!(RunIdentity::new(Control::Free, None, 19, false).is_ok());
+        assert!(RunIdentity::new(Control::Curvature, None, 1, false).is_err());
+        assert!(RunIdentity::new(Control::Curvature, None, 3, false).is_err());
+        assert!(RunIdentity::new(Control::Curvature, None, 2, true).is_err());
+        assert!(RunIdentity::new(Control::Curvature, None, 2, false).is_ok());
+        assert!(RunIdentity::new(Control::Wedge, None, 2, false).is_err());
+        assert!(RunIdentity::new(Control::Wedge, None, 1, true).is_err());
+        assert!(RunIdentity::new(Control::Wedge, None, 1, false).is_ok());
+        assert_eq!(RunIdentity::requested(&parsed(&["--control", "wedge"])).unwrap().controls, 1);
+        assert!(RunIdentity::requested(&parsed(&["--control", "relabeled-enumerated"])).is_err());
+        let flags = ["--control", "relabeled-enumerated", "--channel-class", "4"];
+        let requested = RunIdentity::requested(&parsed(&flags)).unwrap();
+        assert_eq!((requested.controls, requested.channel_class), (24, Some(4)));
+        let mut cut = flags.to_vec();
+        cut.extend(["--controls", "12"]);
+        assert!(RunIdentity::requested(&parsed(&cut)).is_err());
+        assert!(RunIdentity::requested(&parsed(&["--control", "twist", "--channel-class", "1"])).is_err());
+        assert!(RunIdentity::requested(&parsed(&["--control", "curvature", "--controls", "1"])).is_err());
+        assert_eq!(RunIdentity::requested(&parsed(&["--control", "curvature"])).unwrap().controls, 2);
+        let default = RunIdentity::requested(&parsed(&[])).unwrap();
+        assert_eq!((default.controls, default.channel_class), (19, None));
+    }
+
+    #[test]
+    fn a_record_of_one_channel_class_is_refused_under_another() {
+        let three = RunIdentity::new(Control::RelabeledEnumerated, Some(3), 24, false).unwrap();
+        let four = RunIdentity { channel_class: Some(4), ..three };
+        let family = |class| (Control::RelabeledEnumerated, Some(class));
+        let with_response = |identity: &RunIdentity| {
+            let mut record = record_for("daily_file", identity);
+            record["control_steady_response"] = json!(vec![0.0; 24]);
+            record
+        };
+        let record = with_response(&three);
+        assert!(check_record(&record, "daily_file", &three).is_ok());
+        assert!(check_record(&record, "daily_file", &four).is_err());
+        assert_eq!(declared_identity(&record, family(3).0, family(3).1).unwrap(), three);
+        assert!(declared_identity(&record, family(4).0, family(4).1).is_err());
+        let mut stage = None;
+        admit(&record, "daily_file", family(3), &mut stage).unwrap();
+        assert!(admit(&with_response(&four), "daily_file", family(4), &mut stage).is_err());
+        assert!(admit(&record, "daily_file", family(4), &mut None).is_err());
+        let mut stripped = record.clone();
+        stripped.as_object_mut().unwrap().remove("channel_class");
+        assert!(check_record(&stripped, "daily_file", &three).is_err());
+    }
+
+    #[test]
+    fn a_curvature_record_holds_two_steady_responses() {
+        let identity = RunIdentity::new(Control::Curvature, None, 2, false).unwrap();
+        let mut record = record_for("daily_file", &identity);
+        assert!(check_record(&record, "daily_file", &identity).is_err());
+        record["control_steady_response"] = json!([0.0, 0.0]);
+        assert!(check_record(&record, "daily_file", &identity).is_ok());
+        record["control_steady_response"] = json!([0.0]);
+        assert!(check_record(&record, "daily_file", &identity).is_err());
+    }
+
+    #[test]
+    fn steady_responses_cover_tensor_and_curvature_columns() {
+        let enumerated = tensor_columns(enumerated_relabeled_tensors(5).unwrap());
+        assert!(steady_responses(&enumerated).iter().all(|&value| value < 1e-12));
+        let curvature = [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy];
+        assert_eq!(steady_responses(&curvature), vec![0.0, 0.0]);
+        assert_eq!(steady_responses(&[ControlColumn::IncrementWedge]), vec![0.0]);
+        let twists = tensor_columns(alternative_twist_tensors(&[1000]));
+        assert!(steady_responses(&twists)[0] > 1e-3);
+    }
+
+    #[test]
+    fn the_median_averages_the_middle_pair() {
+        assert_eq!(median(&[5.0, 1.0, 4.0, 2.0, 8.0, 7.0, 3.0, 6.0]).unwrap(), 4.5);
+        assert!(median(&[]).is_err());
+    }
+
+    #[test]
+    fn ordered_pairs_compare_each_class_of_each_order_pair() {
+        let above = vec![vec![3.0, 2.0], vec![5.0, 0.0]];
+        let below = vec![vec![1.0, 2.0], vec![4.0, 4.0]];
+        assert_eq!(count_ordered_pairs(&above, &below), (3, 8));
+    }
+
+    #[test]
+    fn spearman_gives_tied_values_the_mean_rank() {
+        assert_eq!(average_ranks(&[3.0, 1.0, 3.0, 2.0]), vec![3.5, 1.0, 3.5, 2.0]);
+        let magnitude = [0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 4.0, 4.0, 4.0];
+        let median = [9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0, 1.0];
+        assert!((spearman(&magnitude, &median).unwrap() + 0.9486833).abs() < 1e-6);
+        assert!((spearman(&[1.0, 2.0, 3.0], &[1.0, 2.0, 3.0]).unwrap() - 1.0).abs() < 1e-12);
+        assert!(spearman(&[1.0, 1.0, 1.0], &[1.0, 2.0, 3.0]).is_err());
+        assert!(spearman(&[1.0], &[1.0]).is_err());
+        assert!(spearman(&[1.0, f64::NAN, 3.0], &[1.0, 2.0, 3.0]).is_err());
+    }
+
+    fn synthetic_point(ids: Value, d_r: Vec<f64>, d_ra: Vec<f64>) -> Value {
+        json!({
+            "d_a": 0.0025,
+            "baseline_auc": 0.80,
+            "auc_b_plus_a": 0.8025,
+            "max_steady_response": 1e-17,
+            "control_ids": ids,
+            "d_r_by_control": d_r,
+            "d_ra_by_control": d_ra,
+        })
+    }
+
+    fn synthetic_class_summary(class: usize) -> Value {
+        let mut summary = json!({"control_family": "relabeled-enumerated", "channel_class": class});
+        for arm in ARMS {
+            let d_r: Vec<f64> = lag_orders()
+                .iter()
+                .enumerate()
+                .map(|(lag, order)| {
+                    0.003 - 0.0005 * f64::from(trend_parity(order).abs())
+                        - 1e-6 * lag as f64
+                        + 1e-7 * class as f64
+                })
+                .collect();
+            let ids = json!(Control::RelabeledEnumerated.family_ids(class));
+            summary[arm] = json!({"point": synthetic_point(ids, d_r, Vec::new()), "bootstrap": null});
+        }
+        summary
+    }
+
+    fn synthetic_curvature_summary() -> Value {
+        let mut summary = json!({"control_family": "curvature", "channel_class": null});
+        for arm in ARMS {
+            let point = synthetic_point(json!([3000, 3001]), vec![0.0031, 0.0028], vec![0.0004, 0.0005]);
+            summary[arm] = json!({"point": point, "bootstrap": null});
+        }
+        summary
+    }
+
+    fn close(value: &Value, expected: f64) {
+        let value = value.as_f64().unwrap();
+        assert!((value - expected).abs() < 1e-9, "{value} vs {expected}");
+    }
+
+    fn check_table(table: &Value) {
+        let representatives: Vec<&str> = table["channel_class_representatives"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|value| value.as_str().unwrap())
+            .collect();
+        assert_eq!(
+            representatives,
+            ["0123", "0132", "1023", "1032", "1203", "1230", "1302", "1320"]
+        );
+        for arm in ARMS {
+            let arm = &table["arms"][arm];
+            let orders = arm["orders"].as_array().unwrap();
+            assert_eq!(orders.len(), 24);
+            assert_eq!(orders.iter().filter(|entry| entry["unsampled"] == true).count(), 9);
+            let entry = &orders[4];
+            assert_eq!(entry["order"], "0312");
+            assert_eq!(entry["lag_parity"], -4);
+            assert_eq!(entry["order_parity"], -2);
+            assert_eq!(entry["unsampled"], true);
+            assert_eq!(entry["d_r_by_class"].as_array().unwrap().len(), 8);
+            assert_eq!((orders[0]["order"].as_str(), orders[0]["unsampled"].as_bool()), (Some("0123"), Some(false)));
+            assert_eq!(arm["fresh_zero_above_four"], json!({"held": 72, "of": 72}));
+            let rho = arm["spearman_fresh_abs_parity_vs_median"].as_f64().unwrap();
+            assert!((rho + 0.9486833).abs() < 1e-6, "{rho}");
+            close(&arm["identity_member"]["minus_d_a"], arm["identity_member"]["d_r"].as_f64().unwrap() - 0.0025);
+            close(&arm["curvature"]["d_c2_minus_d_cp"], -0.0003);
+            close(&arm["curvature"]["d_a_given_cp"], 0.0004);
+            close(&arm["d_a_class_spread"], 0.0);
+        }
+        close(&table["arms"]["daily_file"]["identity_member"]["d_r"], 0.003);
+        close(&table["arms"]["daily_file"]["orders"][4]["median"], 0.003 - 0.002 - 4e-6 + 3.5e-7);
+    }
+
+    #[test]
+    fn the_lag_table_states_the_numbers_the_predictions_read() {
+        let classes: Vec<Value> = (0..CHANNEL_CLASS_COUNT).map(synthetic_class_summary).collect();
+        let curvature = synthetic_curvature_summary();
+        check_table(&lag_order_table(&classes, Some(&curvature), &ARMS).unwrap());
+        let without = lag_order_table(&classes, None, &ARMS).unwrap();
+        assert!(without["arms"]["daily_file"]["curvature"].is_null());
+        let mut misfiled = classes.clone();
+        misfiled[2]["daily_file"]["point"]["control_ids"] = json!([1]);
+        assert!(lag_order_table(&misfiled, None, &ARMS).is_err());
+        let mut shifted = classes.clone();
+        shifted[5]["frozen_training"]["point"]["d_a"] = json!(0.0026);
+        assert!(lag_order_table(&shifted, None, &ARMS).is_err());
+        let mut straddling = classes.clone();
+        straddling[3]["daily_file"]["point"]["d_a"] = json!(0.0025 - 9e-8);
+        straddling[6]["daily_file"]["point"]["d_a"] = json!(0.0025 + 9e-8);
+        assert!(lag_order_table(&straddling, None, &ARMS).is_err());
+        let mut other = curvature.clone();
+        other["daily_file"]["point"]["d_a"] = json!(0.0026);
+        assert!(lag_order_table(&classes, Some(&other), &ARMS).is_err());
+        assert!(lag_order_table(&classes[..7], None, &ARMS).is_err());
+    }
+
+    #[test]
+    fn the_lag_table_stage_reads_the_class_summaries_it_is_given() {
+        let dir = std::env::temp_dir().join(format!("cubic-baselines-lag-table-{}", std::process::id()));
+        let out = dir.to_str().unwrap();
+        for class in 0..CHANNEL_CLASS_COUNT {
+            let path = dir.join(format!("class-{class}"));
+            fs::create_dir_all(&path).unwrap();
+            write_atomic(&path.join("summary.json"), &synthetic_class_summary(class)).unwrap();
+        }
+        let curvature = dir.join("curvature.json");
+        write_atomic(&curvature, &synthetic_curvature_summary()).unwrap();
+        let curvature = curvature.to_str().unwrap();
+        let mut words = vec![
+            "staples-cubic-baselines",
+            "--input-root",
+            "unused",
+            "--scores",
+            "unused",
+            "--file-map",
+            "unused",
+            "--catalog",
+            "unused",
+            "--out-dir",
+            out,
+            "--stage",
+            "lag-table",
+            "--curvature",
+            curvature,
+        ];
+        lag_table(&Args::parse_from(words.clone())).unwrap();
+        check_table(&read_record(&dir.join("lag_order_table.json")).unwrap());
+        let swapped = dir.join("class-1").join("summary.json");
+        write_atomic(&swapped, &synthetic_class_summary(2)).unwrap();
+        assert!(lag_table(&Args::parse_from(words.clone())).is_err());
+        write_atomic(&swapped, &synthetic_class_summary(1)).unwrap();
+        words.truncate(words.len() - 2);
+        lag_table(&Args::parse_from(words)).unwrap();
+        fs::remove_dir_all(&dir).unwrap();
     }
 }
