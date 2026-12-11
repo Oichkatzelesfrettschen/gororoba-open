@@ -1,0 +1,38 @@
+# Predictions for the increment-wedge control of the associator increment.
+# Written while the enumerated-family run was in progress: the point records of channel classes 0 and 1
+# existed, the records of classes 2 to 7 and of the curvature family (C_p, C_2) did not. No wedge column
+# had been computed on any data when this file was written.
+
+[scope]
+statement = "Seed-42 fold 0 of the E-281 prepared dataset, point stage, the three calibration arms, which share the fold and form one correlated result. D_X is the ROC-AUC increment of column X over the six-feature baseline B; D_A is the associator increment of associator_lag_order_predictions.toml. Every comparison is over B alone."
+
+[statistic]
+statement = "With y_t the four staple channels (Bx, By, Bz, |B|) of row t and d_t = y_{t+1} - y_t, the increment wedge of window k is W = (sum over i = 0..3 of sqrt(|d_{k+i}|^2 |d_{k+i+1}|^2 - (d_{k+i} . d_{k+i+1})^2)) divided by the mean squared norm of the three staples of the window, the normalization of C_p. Each term is the area that two consecutive increments span; its column is ln(W + 1e-12), the form of every control column. W is second order in the departure from a steady field, vanishes on a signal linear in time in all four channels, and vanishes on every signal that moves along one direction."
+
+[mechanism]
+statement = "Exploratory, computed in floating point for five lag orders of channel class 0 at four random steady fields with the channels treated as independent: polarized on the six samples in the basis of discrete polynomials, the second-order term of the associator score has a zero constant row, a slope-slope block that is zero exactly for the orders blind to a trend, and a slope-curvature block that is antisymmetric under exchange of the two channel directions. At leading order in a smooth signal, a trend-blind associator score therefore reads the wedge of the first and second differences, which is the wedge of two consecutive increments."
+status = "The decomposition is a session computation, not a retained record, and it was made after the class-0 gains of the enumerated family were read. Field data are not smooth at the sampling step, so higher blocks of the same term contribute at the same order; the leading-order reading is the hypothesis under test."
+
+[prior]
+statement = "Read before this file was written: the class-0 point summary of the enumerated family, daily_file, where the eight trend-blind lag orders gain 0.0017 to 0.0034 and the eight orders of |L| = 4 gain 0.0002 to 0.0003, against D_A = 0.0018. The baseline holds first-order rotation features (rot, cumrot6, maxrot6), the increment energy (pvi6) and the cubic Gram volume of three increments (gram6); it holds no second-order wedge."
+
+[[prediction]]
+id = "W1"
+confidence = "A guess."
+statement = "The increment wedge gains at least as much as the associator: D_W >= D_A in every arm."
+against = "D_W < D_A in any arm."
+
+[[prediction]]
+id = "W2"
+confidence = "A guess."
+statement = "The associator adds at most half of D_A beside the wedge: AUC(B + W + A) - AUC(B + W) <= 0.5 D_A in every arm."
+against = "A larger increment in any arm. The associator then carries information the wedge lacks."
+
+[[prediction]]
+id = "W3"
+statement = "The wedge absorbs the associator better than the parity curvature does: AUC(B + W + A) - AUC(B + W) < AUC(B + C_p + A) - AUC(B + C_p) in every arm. This separates the wedge reading from the curvature-energy reading of the second-order response."
+against = "The reverse inequality in any arm."
+
+[reading]
+w_holds = "Over B alone, on one fold and at point values, a classical area statistic of two consecutive increments accounts for the associator increment. The sampled family of second-order trend-blind cubic forms remains the test of whether any member of that class does as well."
+w3_fails = "The leading-order wedge reading does not order the two classical statistics, and the smooth-signal expansion is the wrong guide to the increment."
