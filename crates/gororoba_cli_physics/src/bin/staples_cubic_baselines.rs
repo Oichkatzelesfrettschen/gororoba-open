@@ -977,6 +977,54 @@ mod tests {
     }
 
     #[test]
+    fn reproduction_holds_within_tolerance_and_fails_beyond_it() {
+        let dir = std::env::temp_dir()
+            .join(format!("cubic-baselines-reproduction-{}", std::process::id()));
+        let (out_dir, retained) = (dir.join("out"), dir.join("retained"));
+        fs::create_dir_all(&out_dir).unwrap();
+        fs::create_dir_all(&retained).unwrap();
+        let flags = [
+            ("--input-root", "unused"),
+            ("--scores", "unused"),
+            ("--file-map", "unused"),
+            ("--catalog", "unused"),
+            ("--out-dir", out_dir.to_str().unwrap()),
+            ("--stage", "summarize"),
+        ];
+        let mut words = vec!["staples-cubic-baselines"];
+        for (flag, value) in flags {
+            words.extend([flag, value]);
+        }
+        let args = Args::parse_from(words);
+        let arm = ARMS[1];
+        let ours = |baseline: f64| json!({"arm": arm, "auc": {"B": baseline, "B+A": 0.81}});
+        let cell = |value: f64| json!({"roc_auc": value});
+        let theirs = json!({"arm": arm, "baseline": cell(0.8), "augmented": cell(0.81)});
+        let point = out_dir.join(format!("point-{arm}.json"));
+        write_atomic(&point, &ours(0.8)).unwrap();
+        let fold = json!({"payload": {"arms": [null, {"folds": [theirs.clone()]}]}});
+        write_atomic(&retained.join("cv-seed-42.json"), &fold).unwrap();
+        for index in 0..REPRODUCED_DRAWS {
+            let draw = out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
+            write_atomic(&draw, &ours(0.8)).unwrap();
+            let entry = json!({"payload": {"arms": [null, theirs.clone()]}});
+            write_atomic(&retained.join(format!("bootstrap-{index:03}.json")), &entry).unwrap();
+        }
+        let report = reproduction(&args, &retained, &[arm]).unwrap();
+        assert_eq!(report["comparisons"].as_array().unwrap().len(), 2 * (1 + REPRODUCED_DRAWS));
+        assert_eq!(report["maximum_abs_difference"], json!(0.0));
+        write_atomic(&point, &ours(0.8 + 5e-8)).unwrap();
+        assert!(reproduction(&args, &retained, &[arm]).is_ok());
+        write_atomic(&point, &ours(0.8 + 2e-7)).unwrap();
+        assert!(reproduction(&args, &retained, &[arm]).is_err());
+        write_atomic(&point, &ours(0.8)).unwrap();
+        assert!(reproduction(&args, &retained, &[ARMS[0]]).is_err());
+        fs::remove_file(out_dir.join(format!("bootstrap-002-{arm}.json"))).unwrap();
+        assert!(reproduction(&args, &retained, &[arm]).is_err());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
     fn a_stage_admits_one_identity() {
         let two = RunIdentity { control: Control::Free, controls: 2, pairs: false };
         let three = RunIdentity { controls: 3, ..two };
