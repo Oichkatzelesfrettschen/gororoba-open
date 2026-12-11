@@ -78,7 +78,7 @@ description = "Sum over the three staples of the window and the four channels th
 branch = "parity_curvature"
 name = "staple_norm_normalization_and_log"
 kind = "computational"
-description = "Divide by the mean squared norm of the three staples of the window and store ln(score + 1e-12) as f32."
+description = "Divide by the mean squared norm of the three staples of the window plus 1e-30 and store ln(score + 1e-12) as f32."
 [[intervening_maps]]
 branch = "second_difference"
 name = "magnitude_augmentation"
@@ -93,7 +93,7 @@ description = "Sum over the four second differences of the window and the four c
 branch = "second_difference"
 name = "staple_norm_normalization_and_log"
 kind = "computational"
-description = "Divide by the mean squared norm of the three staples of the window and store ln(score + 1e-12) as f32."
+description = "Divide by the mean squared norm of the three staples of the window plus 1e-30 and store ln(score + 1e-12) as f32."
 [[intervening_maps]]
 branch = "logistic_models"
 name = "geometric_feature_construction"
@@ -101,9 +101,14 @@ kind = "computational"
 description = "Construct the six baseline features of C-1741 (magnitude change and pair angle at k+3/k+4, six-sample cumulative and maximum rotation, calibrated PVI, maximum determinant magnitude of consecutive increment triples) from the E-281 preparation path."
 [[intervening_maps]]
 branch = "logistic_models"
+name = "fixed_log_transform"
+kind = "computational"
+description = "Apply ln(score + 1e-12) to the six baseline features and the associator score and store them as f32."
+[[intervening_maps]]
+branch = "logistic_models"
 name = "column_selection"
 kind = "computational"
-description = "Select the baseline columns, and per model one control column (R: a relabeled associator, C_p or C_2), the associator column (A) and, for the curvature family, the 24 bispectrum columns (S)."
+description = "Select the baseline columns, and per model the 24 bispectrum columns (S), one control column (R: a relabeled associator, C_p or C_2) and the associator column (A): each family fits B, B+A, B+S and B+S+A and repeats these four models with one control column per fit. The enumerated-family figures of the claim read B, B+A and B+R; the curvature figures also read the models that hold S."
 [[intervening_maps]]
 branch = "logistic_models"
 name = "training_standardization"
@@ -139,7 +144,7 @@ training_boundary = "One local RMS per score from 256 preceding parsed-row incre
 branch = "logistic_largest_model"
 count = 97
 names = ["intercept", "slope_dbdt", "slope_rot", "slope_cumrot6", "slope_maxrot6", "slope_pvi6", "slope_gram6", "slope_bis00", "slope_bis01", "slope_bis02", "slope_bis03", "slope_bis04", "slope_bis05", "slope_bis06", "slope_bis07", "slope_bis08", "slope_bis09", "slope_bis10", "slope_bis11", "slope_bis12", "slope_bis13", "slope_bis14", "slope_bis15", "slope_bis16", "slope_bis17", "slope_bis18", "slope_bis19", "slope_bis20", "slope_bis21", "slope_bis22", "slope_bis23", "slope_control", "slope_assoc", "mean_dbdt", "mean_rot", "mean_cumrot6", "mean_maxrot6", "mean_pvi6", "mean_gram6", "mean_bis00", "mean_bis01", "mean_bis02", "mean_bis03", "mean_bis04", "mean_bis05", "mean_bis06", "mean_bis07", "mean_bis08", "mean_bis09", "mean_bis10", "mean_bis11", "mean_bis12", "mean_bis13", "mean_bis14", "mean_bis15", "mean_bis16", "mean_bis17", "mean_bis18", "mean_bis19", "mean_bis20", "mean_bis21", "mean_bis22", "mean_bis23", "mean_control", "mean_assoc", "std_dbdt", "std_rot", "std_cumrot6", "std_maxrot6", "std_pvi6", "std_gram6", "std_bis00", "std_bis01", "std_bis02", "std_bis03", "std_bis04", "std_bis05", "std_bis06", "std_bis07", "std_bis08", "std_bis09", "std_bis10", "std_bis11", "std_bis12", "std_bis13", "std_bis14", "std_bis15", "std_bis16", "std_bis17", "std_bis18", "std_bis19", "std_bis20", "std_bis21", "std_bis22", "std_bis23", "std_control", "std_assoc"]
-training_boundary = "The largest model B+S+R+A of the curvature family fits an intercept, 32 slopes and 64 standardization parameters per arm and draw on the training multiset alone; every nested model fits the subset of its own columns, the enumerated family fits at most B+R+A, and every bootstrap draw refits all parameters."
+training_boundary = "The largest model B+S+R+A fits an intercept, 32 slopes and 64 standardization parameters per arm and draw on the training multiset alone, in every family; every nested model fits the subset of its own columns, and every bootstrap draw refits all parameters."
 
 [decisive_experiment]
 experiment_ids = ["E-281"]

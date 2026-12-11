@@ -91,6 +91,11 @@ kind = "computational"
 description = "Construct the six baseline features of C-1741 (magnitude change and pair angle at k+3/k+4, six-sample cumulative and maximum rotation, calibrated PVI, maximum determinant magnitude of consecutive increment triples) from the E-281 preparation path."
 [[intervening_maps]]
 branch = "logistic_models"
+name = "fixed_log_transform"
+kind = "computational"
+description = "Apply ln(score + 1e-12) to the six baseline features and the associator score and store them as f32."
+[[intervening_maps]]
+branch = "logistic_models"
 name = "column_selection"
 kind = "computational"
 description = "Select the baseline columns, and per model the 24 bispectrum columns (S), one control column (R) and the associator column (A): B, B+A, B+S, B+S+A and the same four with one control column."
