@@ -860,42 +860,93 @@ mod tests {
         assert_eq!(multiply_mod(inverse_mod(12345), 12345), 1);
     }
 
-    /// Exploratory measurement: the share of each member's norm that lies in the span of the
-    /// per-block sign variants of the associator, which is the span of the associator
-    /// restricted to each output component. Prints one line per member.
+    /// Exploratory measurement: the share of each member's norm in two spans. The first is the
+    /// span of the associator restricted to each output component, which holds the per-block
+    /// sign variants of the associator. The second is the span of the per-block restrictions of
+    /// both excluded same-support associators. Members are isotropic in the family without the
+    /// excluded span W, and each span V lies in the family and contains the excluded
+    /// directions, so the squared share of a member has the expectation tr(P_V P_W) / dim W with
+    /// tr(P_V P_W) = dim V - the squared norms of the projections of the excluded directions
+    /// onto V. Prints one reference line per family and one line per member.
     #[test]
     #[ignore = "exploratory measurement, run by name"]
     fn associator_variant_projection() {
-        let canonical = RealCubicTensor::from(&canonical_tensor());
-        let mut directions: BTreeMap<u8, Vec<f64>> = BTreeMap::new();
-        for &(i, j, k, value) in canonical.terms() {
-            directions.entry(i ^ j ^ k).or_default().push(value);
-        }
-        let unit: BTreeMap<u8, f64> = directions
-            .iter()
-            .map(|(&output, values)| (output, norm(values)))
-            .collect();
+        let canonical = coefficients(&RealCubicTensor::from(&canonical_tensor()));
         for (order, name) in [(SecondOrder::Window, "window"), (SecondOrder::Slot, "slot")] {
             let family = CubicFormFamily::trend_blind(order).unwrap();
-            for seed in 1000..1019_u64 {
-                let member = family.member(seed);
-                let mut dots: BTreeMap<u8, f64> = BTreeMap::new();
-                let mut cursor: BTreeMap<u8, usize> = BTreeMap::new();
-                for &(i, j, k, value) in member.terms() {
-                    let output = i ^ j ^ k;
-                    let at = cursor.entry(output).or_insert(0);
-                    *dots.entry(output).or_insert(0.0) += value * directions[&output][*at];
-                    *at += 1;
+            let outputs: Vec<u8> = family.support.iter().map(|&(i, j, k)| i ^ j ^ k).collect();
+            let block = |vector: &[f64], output: u8| -> Vec<f64> {
+                vector
+                    .iter()
+                    .zip(&outputs)
+                    .map(|(&value, &at)| if at == output { value } else { 0.0 })
+                    .collect()
+            };
+            let mut canonical_span: Vec<Vec<f64>> = Vec::new();
+            let mut excluded_span: Vec<Vec<f64>> = Vec::new();
+            for output in outputs
+                .iter()
+                .copied()
+                .collect::<std::collections::BTreeSet<u8>>()
+            {
+                let mut direction = block(&canonical, output);
+                let length = norm(&direction);
+                direction.iter_mut().for_each(|value| *value /= length);
+                canonical_span.push(direction);
+                let mut local: Vec<Vec<f64>> = Vec::new();
+                for excluded in &family.excluded {
+                    let mut restricted = block(excluded, output);
+                    let original = norm(&restricted);
+                    remove_components(&mut restricted, &local);
+                    let length = norm(&restricted);
+                    if length > 1e-9 * original.max(1e-300) {
+                        restricted.iter_mut().for_each(|value| *value /= length);
+                        local.push(restricted);
+                    }
                 }
-                let length = norm(&coefficients(&member));
-                let shares: Vec<f64> =
-                    dots.iter().map(|(output, dot)| dot / unit[output] / length).collect();
-                let total = shares.iter().map(|share| share * share).sum::<f64>().sqrt();
-                let largest = shares.iter().fold(0.0_f64, |top, share| top.max(share.abs()));
+                excluded_span.extend(local);
+            }
+            let projected = |span: &[Vec<f64>], vector: &[f64]| -> f64 {
+                span.iter()
+                    .map(|direction| dot(vector, direction).powi(2))
+                    .sum::<f64>()
+            };
+            let reach = |span: &[Vec<f64>]| -> f64 {
+                span.iter()
+                    .map(|direction| family.distance(direction))
+                    .fold(0.0_f64, f64::max)
+            };
+            let sampled = (family.dimension() - family.excluded.len()) as f64;
+            let trace = |span: &[Vec<f64>]| -> f64 {
+                span.len() as f64
+                    - family
+                        .excluded
+                        .iter()
+                        .map(|vector| projected(span, vector))
+                        .sum::<f64>()
+            };
+            println!(
+                "reference\t{name}\t{sampled}\t{}\t{:.6}\t{:.6}\t{:.2e}\t{}\t{:.6}\t{:.6}\t{:.2e}",
+                canonical_span.len(),
+                trace(&canonical_span),
+                (trace(&canonical_span) / sampled).sqrt(),
+                reach(&canonical_span),
+                excluded_span.len(),
+                trace(&excluded_span),
+                (trace(&excluded_span) / sampled).sqrt(),
+                reach(&excluded_span)
+            );
+            for seed in 1000..1019_u64 {
+                let member = coefficients(&family.member(seed));
+                let length = norm(&member);
+                let largest = canonical_span.iter().fold(0.0_f64, |top, direction| {
+                    top.max(dot(&member, direction).abs())
+                });
                 println!(
-                    "{name}\t{seed}\t{total:.6}\t{largest:.6}\t{}\t{}",
-                    shares.len(),
-                    family.dimension()
+                    "{name}\t{seed}\t{:.6}\t{:.6}\t{:.6}",
+                    projected(&canonical_span, &member).sqrt() / length,
+                    largest / length,
+                    projected(&excluded_span, &member).sqrt() / length
                 );
             }
         }
