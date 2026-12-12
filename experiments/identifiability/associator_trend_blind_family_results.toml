@@ -38,3 +38,8 @@ bootstrap_reading = "The bootstrap reading covers members 1000, 1001 and 1002 on
 window_member_points = "No window member gains more than D_A in any arm. In the AUC(B+S+R+A) - AUC(B+S+R) contrast, members 1003 and 1006 are negative in frozen_training and prewindow_rolling, and no member is negative in daily_file."
 slot_member_points = "Member 1004 gains more than D_A in every arm: D_R 0.001889 / 0.002371 / 0.003901, which is 1.040 / 1.071 / 1.196 of D_A. Its contrast AUC(B+S+R+A) - AUC(B+S+R) is negative in every arm: -0.0000679 / -0.0001220 / -0.0001341. Member 1013 is also negative in frozen_training, and no other slot member is negative in any arm."
 realization = "The sampled members are floating-point realizations of the exact families: the integer basis is converted to f64, orthogonalized, projected off the associator span and rescaled. The runtime check bounds the first-order response at a fixed steady field and the trend response at a fixed affine window by 1e-12; it does not certify every polynomial row."
+
+[exploratory]
+label = "exploratory: not a test of a prediction in the predictions file"
+prediction = "Hypothesis: member 1004 of the slot family has a larger projection onto the span of the per-block sign variants of the associator than the other members of either family. Counts against it: the projection of member 1004 lies within the range of the projections of the other 37 members."
+command = "cargo test -p gororoba_cli_physics --profile validation --lib -- --ignored --nocapture associator_variant_projection"
