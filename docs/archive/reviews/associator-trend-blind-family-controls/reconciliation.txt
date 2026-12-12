@@ -44,7 +44,7 @@ Both confirm Z1 to Z4 (trace 13.990 and 28.000, RMS references, commit order, pr
 ## Further readers at 0142be9d (owner: "add opencode free muse and free glm")
 
 - Muse: opencode, model muse-ember-1.1-free, verdict ok (5189 characters).
-- GLM: opencode's catalog holds no free GLM; ollama-cloud/glm-5.4 and glm-5.3 failed with provider.no-route; the free-llm route to NVIDIA z-ai/glm-5.3-flash refused on a stale provider probe; the gateway's free Cloudflare glm-4.7-flash read the brief and the code diff in one prompt with no tools. It found no medium finding; its claim that the W5 interval reads 0.00050800 to 0.00099432 was not checked against the records and carries no weight.
+- GLM: opencode's catalog holds no free GLM; ollama-cloud/glm-5.4 and glm-5.3 failed with provider.no-route; the free-llm route to NVIDIA z-ai/glm-5.3-flash refused on a stale provider probe; the gateway's free Cloudflare glm-4.7-flash read the brief and the code diff in one prompt with no tools. It found no medium finding; its W5 interval 0.00050800 to 0.00099432 is the daily_file interval of W5 in the results file (line 26).
 
 | # | Finding | Disposition |
 |---|---|---|
@@ -63,7 +63,7 @@ GLM one-shot low findings:
 |---|---|---|
 | G1 | within_ceiling admits 0.0 | Boundary: the admitted interval is [0, 1e-12] by statement, and an exact zero is a valid response |
 | G2 | check_existing passes None for free controls | Refuted as a defect: None is passed only for controls without family forms, whose records carry no digests; a family run passes its digests, and check_record checks the family fields for every family record |
-| G3 | W5 interval quoted as 0.00050800 to 0.00099432 | Unverified figure from a reader without tools; muse reads the W5 2.5th percentile as 0.00025178 at window/summary.json:688; carries no weight |
+| G3 | W5 interval quoted as 0.00050800 to 0.00099432 | Checked without change: the figure is the daily_file interval of W5 (associator_trend_blind_family_results.toml line 26); 0.00025178, the figure muse cites at window/summary.json:688, is the lower end of the frozen_training interval and of the across-arm minimum |
 
 Reader note: "free glm" ran as a single prompt, without tools, to the gateway's free Cloudflare glm-4.7-flash; it read the inlined brief and diff and could open no file.
 
@@ -76,4 +76,4 @@ Reader note: "free glm" ran as a single prompt, without tools, to the gateway's 
 | V3 | the PR body and the committed-record test doc comment omit the new comparison | Fixed in 9472a016 (doc comment) and in the PR body |
 | V4 | the rustfmt sentence asserted an unmeasured baseline | Fixed: the sentence states the measured 99 and 116 hunk counts |
 
-Tally: 30 rows. Fixed 19 (X1 in part, X2 to X5, Z1 to Z4, A1 to A5, A7, M2, V2 to V4); boundary 8 (X6, A6, M1, M3 to M6, G1, with the resume-trust part of X1); refuted 2 (G2, G3); checked without change 1 (V1).
+Tally: 30 rows. Fixed 19 (X1 in part, X2 to X5, Z1 to Z4, A1 to A5, A7, M2, V2 to V4); boundary 8 (X6, A6, M1, M3 to M6, G1, with the resume-trust part of X1); refuted 1 (G2); checked without change 2 (G3, V1). G3 was first tallied as refuted; the results file confirms the figure.
