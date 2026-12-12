@@ -1,0 +1,51 @@
+# Measured results of the two sampled trend-blind cubic families beside the associator
+# increment. The prediction texts live in associator_trend_blind_family_predictions.toml (T0,
+# W1 to W5, Q1 to Q5) and stay as written. Every trend-blind measurement outside [exploratory]
+# is read from the records under data/output/audit/associator-trend-blind-families/; D_A and the
+# shared models are the anchors the predictions file names, point_seconds is the wall time of
+# the point runs, and the [exploratory] values come from the ignored test
+# associator_variant_projection of staple_trend_blind.rs; arm order is daily_file /
+# frozen_training / prewindow_rolling.
+
+[scope]
+statement = "The seed-42 fold-0 assignment of the E-281 preparation path. Two families of real-coefficient cubic forms on the associator support, each with a 19-member point stage and a 100-draw paired whole-file bootstrap of its first three members. The three arms share the fold and the draws and form one correlated result. Every gain is an ROC-AUC increment over the six-feature baseline B or over B plus the 24 bispectrum columns S. A result qualifies the associator increment of C-1741 against these controls at this fold and supports no physical interpretation of the Cayley-Dickson embedding."
+shared = "D_A 0.00181648 / 0.00221255 / 0.00326218. B, B+A, B+S and B+S+A equal the committed point records of associator-cubic-baselines bit for bit, and draw n of each family equals draw n of the free-control bootstrap on those four models (unit test committed_trend_blind_records_are_admitted_paired_and_summarized)."
+
+[run]
+code = "9057e073"
+command = "staples-cubic-baselines --stage point and --stage bootstrap --controls 3, --control trend-blind-window and trend-blind-slot; validation profile; a compute host (not hosted CI validation)"
+point_seconds = "448 (window), 444 (slot)"
+
+[verdicts]
+T0_window = "held. B, B+A, B+S and B+S+A equal the committed point records at absolute difference 0. Largest first-order response 1.03e-15, largest trend response 6.24e-16, ceiling 1e-12. The 19 coefficient digests are distinct."
+T0_slot = "held. B, B+A, B+S and B+S+A equal the committed point records at absolute difference 0. Largest first-order response 5.86e-16, largest trend response 4.76e-16, ceiling 1e-12. The 19 coefficient digests are distinct."
+W1 = "failed: smallest member gain 0.000276 / 0.000421 / 0.001121 against the class-4 maximum 0.000458 / 0.000526 / 0.001509; 2 / 1 / 2 of 19 members at or below it."
+W2 = "failed on the low side: mean member gain 0.000851 / 0.001101 / 0.002186 against the class-0 mean 0.002514 / 0.003044 / 0.004330 and D_C2 0.008276 / 0.009823 / 0.011618; 0 / 0 / 4 of 19 members reach the class-0 minimum 0.001484 / 0.001813 / 0.002768."
+W3 = "failed: 0 / 0 / 0 of 19 members gain more than the canonical associator."
+W4 = "failed: mean over the 19 members of AUC(B+S+R+A) - AUC(B+S+R): 0.000628 / 0.000301 / 0.000361 against the free-control 0.000604 / 0.000964 / 0.000616; positive for 19 / 17 / 17 of 19 members."
+W5 = "failed: three-member mean of AUC(B+S+R+A) - AUC(B+S+R) over 100 draws, interval by arm 0.00050800 to 0.00099432 / 0.00025178 to 0.00058220 / 0.00031312 to 0.00066185, mean 0.00071315 / 0.00038202 / 0.00044978; across-arm minimum 0.00025178 to 0.00058220, mean 0.00038202."
+Q1 = "held: smallest member gain 0.000498 / 0.000670 / 0.001520 against the class-4 maximum 0.000458 / 0.000526 / 0.001509; 0 / 0 / 0 of 19 members at or below it."
+Q2 = "failed on the low side: mean member gain 0.000855 / 0.001107 / 0.002175 against the class-0 mean 0.002514 / 0.003044 / 0.004330 and D_C2 0.008276 / 0.009823 / 0.011618; 1 / 1 / 3 of 19 members reach the class-0 minimum 0.001484 / 0.001813 / 0.002768."
+Q3 = "failed: 1 / 1 / 1 of 19 members gain more than the canonical associator."
+Q4 = "failed: mean over the 19 members of AUC(B+S+R+A) - AUC(B+S+R): 0.000628 / 0.000354 / 0.000395 against the free-control 0.000604 / 0.000964 / 0.000616; positive for 18 / 17 / 18 of 19 members."
+Q5 = "failed: three-member mean of AUC(B+S+R+A) - AUC(B+S+R) over 100 draws, interval by arm 0.00067065 to 0.00125062 / 0.00041722 to 0.00085524 / 0.00046411 to 0.00087167, mean 0.00091345 / 0.00060591 / 0.00063443; across-arm minimum 0.00041722 to 0.00084485, mean 0.00060020."
+
+[measured]
+window_gains = "minimum, mean and maximum of D_R over the 19 members: 0.000276, 0.000851, 0.001457 / 0.000421, 0.001101, 0.001810 / 0.001121, 0.002186, 0.003151. The mean is 0.469 / 0.498 / 0.670 of D_A."
+slot_gains = "minimum, mean and maximum of D_R over the 19 members: 0.000498, 0.000855, 0.001889 / 0.000670, 0.001107, 0.002371 / 0.001520, 0.002175, 0.003901. The mean is 0.471 / 0.500 / 0.667 of D_A."
+window_nested = "over B, the associator beside a member, AUC(B+R+A) - AUC(B+R), mean 0.001205 / 0.001312 / 0.001185 (0.664 / 0.593 / 0.363 of D_A); a member beside the associator, AUC(B+R+A) - AUC(B+A), mean 0.000240 / 0.000201 / 0.000108 (0.282 / 0.182 / 0.049 of the member's own gain)."
+slot_nested = "over B, the associator beside a member, AUC(B+R+A) - AUC(B+R), mean 0.001212 / 0.001325 / 0.001213 (0.667 / 0.599 / 0.372 of D_A); a member beside the associator, AUC(B+R+A) - AUC(B+A), mean 0.000250 / 0.000219 / 0.000126 (0.293 / 0.198 / 0.058 of the member's own gain)."
+window_bootstrap = "D_R of the three-member mean over 100 draws: interval by arm 0.00020073 to 0.00141907 / 0.00036414 to 0.00170425 / 0.00119323 to 0.00282134; A minus R 0.00079914 to 0.00140807 / 0.00096826 to 0.00159819 / 0.00097325 to 0.00167520."
+slot_bootstrap = "D_R of the three-member mean over 100 draws: interval by arm 0.00014250 to 0.00118428 / 0.00029745 to 0.00146090 / 0.00103306 to 0.00249691; A minus R 0.00089197 to 0.00159292 / 0.00108343 to 0.00180006 / 0.00118948 to 0.00191505."
+bootstrap_reading = "The bootstrap reading covers members 1000, 1001 and 1002 only. Their point gains lie below the 19-member mean gain in every arm of both families; their mean gain is 0.416 / 0.447 / 0.614 of D_A in the window family and 0.349 / 0.374 / 0.542 in the slot family, and the largest of the three is 0.438 / 0.466 / 0.628 and 0.362 / 0.382 / 0.554 of D_A. The 19-member mean gain is 0.469 / 0.498 / 0.670 (window) and 0.471 / 0.500 / 0.667 (slot) of D_A. An interval of the three-member mean states nothing about the other 16 members."
+window_member_points = "No window member gains more than D_A in any arm. In the AUC(B+S+R+A) - AUC(B+S+R) contrast, members 1003 and 1006 are negative in frozen_training and prewindow_rolling, and no member is negative in daily_file."
+slot_member_points = "Member 1004 gains more than D_A in every arm: D_R 0.001889 / 0.002371 / 0.003901, which is 1.040 / 1.071 / 1.196 of D_A. Its contrast AUC(B+S+R+A) - AUC(B+S+R) is negative in every arm: -0.0000679 / -0.0001220 / -0.0001341. Member 1013 is also negative in frozen_training, and no other slot member is negative in any arm."
+realization = "The sampled members are floating-point realizations of the exact families: the integer basis is converted to f64, orthogonalized, projected off the associator span and rescaled. The runtime check bounds the first-order response at a fixed steady field and the trend response at a fixed affine window by 1e-12; it does not certify every polynomial row."
+
+[exploratory]
+label = "exploratory: not a test of a prediction in the predictions file"
+prediction = "Hypothesis: member 1004 of the slot family has a larger projection onto the span of the per-block sign variants of the associator than the other members of either family. Counts against it: the projection of member 1004 lies within the range of the projections of the other 37 members."
+prediction_2 = "Hypothesis: member 1004 of the slot family has a larger share of its norm in the span of the per-block restrictions of both excluded same-support associators (the canonical associator and the second relabeled associator) than the other members of either family. Counts against it: the share of member 1004 lies within the range of the shares of the other 37 members."
+command = "cargo test -p gororoba_cli_physics --profile validation --lib -- --ignored --nocapture --test-threads=1 associator_variant_projection"
+result = "Counts against the hypothesis. Share of the member norm in the span of the 15 per-block restrictions of the canonical associator, which holds its per-block sign variants: member 1004 of the slot family 0.157059, the other 37 members 0.080816 to 0.193650 (window 0.080816 to 0.170017, other slot members 0.095762 to 0.193650). Members are isotropic in the sampled space, which is the family without the two excluded directions (946 window, 584 slot dimensions). The squared share of an isotropic member has expectation tr(P_V P_W) / dim W with tr = 15 minus the squared projections of the excluded directions onto V = 13.990 for both families, so the root-mean-square reference is 0.1216 (window) and 0.1548 (slot); the mean share lies below it. Observed over the 19 members: mean 0.1207 and root-mean-square 0.1230 (window), mean 0.1457 and root-mean-square 0.1482 (slot). Member 1004 sits at the isotropic level, so its norm share does not single it out; a norm share does not decide which component carries its AUC gain, which a same-fold ablation of the projected component would test. The largest single-block share is 0.0758 for member 1004 against 0.0435 to 0.1105 for the other slot members. One run at the committed seeds."
+result_2 = "Counts against the hypothesis. Share of the member norm in the span of the per-block restrictions of both excluded same-support associators (30 dimensions: 2 per output block over 15 blocks; the excluded directions lie in it, so tr(P_V P_W) = 30 - 2 = 28.000 and the span lies in the family to 1.8e-16): member 1004 of the slot family 0.234107, the other 37 members 0.140539 to 0.253591 (window 0.149138 to 0.214413, other slot members 0.140539 to 0.253591); four slot members (1000, 1007, 1014, 1015) exceed member 1004. The root-mean-square isotropic reference is 0.1720 (window) and 0.2190 (slot); the 19-member means are 0.1769 and 0.2062 and the root-mean-square values 0.1779 and 0.2084. Member 1004 lies at the isotropic level in this span too. One run at the committed seeds, single-threaded."

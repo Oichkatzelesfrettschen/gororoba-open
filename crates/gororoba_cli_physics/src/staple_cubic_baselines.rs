@@ -5,6 +5,8 @@
 //! columns built here read the same six rows: a bispectrum of the four staple channels
 //! (Bx, By, Bz, |B|) and the exact-support sign scrambles of the canonical sparse
 //! associator tensor (a random cubic form of the associator's degree and receptive field).
+//! The sampled families of `staple_trend_blind` give columns of real-coefficient forms on
+//! the same support.
 
 use std::{fs, path::Path};
 
@@ -22,6 +24,7 @@ use crate::{
         CHANNEL_CLASS_COUNT, LAG_ORDER_COUNT, SparseCubicTensor, pg32_lines,
         random_alternative_twist,
     },
+    staple_trend_blind::{CubicFormFamily, RealCubicTensor, SecondOrder},
 };
 
 /// Samples in one associator window (three overlapping four-lag staples).
@@ -167,6 +170,14 @@ const SECOND_DIFFERENCE_STENCIL: [f64; 3] = [1.0, -2.0, 1.0];
 pub enum ControlColumn {
     /// The norm of a sparse cubic form over the three staples of the window.
     Tensor(SparseCubicTensor),
+    /// The norm of a real-coefficient cubic form of a sampled trend-blind family over the three
+    /// staples of the window, with the first-order condition of its family.
+    Form {
+        /// The member of the family.
+        tensor: RealCubicTensor,
+        /// The first-order condition the family imposes at a steady field.
+        order: SecondOrder,
+    },
     /// Sum over the three staples of the window and the four channels of the squared
     /// parity stencil, divided by the mean squared staple norm.
     ParityCurvature,
@@ -187,6 +198,15 @@ impl From<SparseCubicTensor> for ControlColumn {
 /// Wrap tensors as control columns, keeping their order.
 pub fn tensor_columns(tensors: Vec<SparseCubicTensor>) -> Vec<ControlColumn> {
     tensors.into_iter().map(ControlColumn::Tensor).collect()
+}
+
+/// Members of the trend-blind family of one first-order condition, one per seed.
+pub fn trend_blind_columns(order: SecondOrder, seeds: &[u64]) -> Result<Vec<ControlColumn>> {
+    let family = CubicFormFamily::trend_blind(order)?;
+    Ok(seeds
+        .iter()
+        .map(|&seed| ControlColumn::Form { tensor: family.member(seed), order })
+        .collect())
 }
 
 /// The four staple channels (Bx, By, Bz, |B|) of each row.
@@ -275,6 +295,7 @@ impl ControlColumn {
     pub fn scores(&self, rows: &[[f64; 3]], staples: &[[f64; STAPLE_DIM]]) -> Vec<f64> {
         match self {
             Self::Tensor(tensor) => tensor.scores(staples),
+            Self::Form { tensor, .. } => tensor.scores(staples),
             Self::ParityCurvature => window_scores(rows, staples, |channels, k| {
                 stencil_energy(channels, k, &PARITY_STENCIL, 3)
             }),
@@ -725,6 +746,24 @@ mod tests {
         for (slot, control) in controls.iter().enumerate() {
             let expected = (statistics_of(control, &rows)[12] + EPSILON).ln() as f32;
             assert_eq!(columns.random[position * 2 + slot], expected);
+        }
+    }
+
+    #[test]
+    fn trend_blind_columns_vanish_on_a_radial_ramp_and_read_a_bend() {
+        let ramp = radial_rows(12, 2.0);
+        let bent: Vec<[f64; 3]> = (0..12)
+            .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
+            .collect();
+        for order in [SecondOrder::Window, SecondOrder::Slot] {
+            let columns = trend_blind_columns(order, &[1000, 1001]).unwrap();
+            assert_eq!(columns.len(), 2);
+            for column in &columns {
+                let scores = statistics_of(column, &ramp);
+                assert_eq!(scores.len(), ramp.len() - 5);
+                assert!(scores.iter().all(|&score| score < 1e-12), "{scores:?}");
+                assert!(statistics_of(column, &bent).iter().all(|&score| score > 1e-6));
+            }
         }
     }
 

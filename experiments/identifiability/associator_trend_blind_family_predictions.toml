@@ -1,0 +1,113 @@
+# Predictions for the sampled trend-blind cubic families beside the associator increment.
+# Written before any scored run of either family. The records under
+# data/output/audit/associator-cubic-baselines/ and data/output/audit/associator-lag-order/ were
+# read before this file was written; [anchors] states the figures taken from them. This file is
+# stage two of associator_lag_order_predictions.toml.
+
+[scope]
+statement = "The seed-42 fold-0 assignment of the E-281 preparation path on THEMIS-A, the three calibration arms daily_file / frozen_training / prewindow_rolling, which share the fold and the draws and form one correlated result. D_X is the ROC-AUC increment of column X over the six-feature baseline B, S the 24 bispectrum columns, A the associator column. D_A is 0.00181648 / 0.00221255 / 0.00326218. A control R is one member of a sampled family; its column is ln(score + 1e-12), the form of every control column."
+
+[families]
+support = "A cubic form on the associator support gives one real coefficient to each of the 1848 basis triples on which the sedenion associator is nonzero, with output component i XOR j XOR k. Three sets of linear conditions on the coefficients: trend (the form vanishes on the three staples of every window linear in time in all four channels), window (at every steady window the first-order term of the form vanishes for every departure of the six samples) and slot (the form vanishes with a steady staple in any two slots, the identities [x, s, s] = [s, x, s] = [s, s, x] = 0 of the associator). The slot condition implies the window condition."
+dimensions = "Measured by unit test ranks_and_dimensions_of_the_families_are_exact of this change, exact over the rationals (rank modulo 2^61 - 1 as the lower bound of the rank, reconstructed null vectors checked against every integer row as the lower bound of the nullity): trend alone rank 423, dimension 1425; window alone 729, 1119; slot alone 1168, 680; trend and window 900, 948; trend and slot 1262, 586. Output component 0 holds no term, component 8 holds 168 and every other one 120, and every condition couples coefficients of one component alone."
+window_family = "Family W: trend and window, 948 dimensions, without the 2-dimensional span of the relabeled associators that keep the support (946 sampled dimensions). Control trend-blind-window."
+slot_family = "Family Q: trend and slot, 586 dimensions, without the same span (584 sampled dimensions). Control trend-blind-slot. Q lies inside W."
+ambiguity = "The stage_two sentence of the first prediction file names the forms whose score is second order at every steady field. Read on the score of a six-sample window, that is family W. Read on each slot, as the steady-response probe of prediction L0 measures it (a steady staple in two slots), it is family Q. Both families are run, each with its own verdict rows, and no claim pools them."
+members = "The member of seed n has standard normal weights from ChaCha8(n) on an orthonormal basis of the family, the excluded span removed, and the coefficient norm of the associator, 2 sqrt(1848); the draw is isotropic in the sampled space. The 19 seeds 1000..1018 at the point stage and the first three in each bootstrap draw, the protocol of the free-control run. Of the 192 relabeled associators of the enumerated family, two keep the canonical support, the canonical associator and one other (unit test two_relabeled_associators_keep_the_support_and_are_excluded); both lie in Q."
+not_associators = "A member is orthogonal to both relabeled associators on the support, in the coefficient inner product. The associators of the other 190 relabelings have other supports and lie outside the coefficient space."
+
+[mechanism]
+statement = "A form of either family has a score that is second order in the departure from a steady window and zero on a linear trend, so at leading order it reads products of the trend of the window with its curvature and squares of the curvature, as the associator of trend class 0 does. If these shared identities carry the increment, a generic member gains what a relabeled associator of trend class 0 gains, and the associator adds little beside it. If the Cayley-Dickson coefficients carry the increment, a generic member gains less than the associators of trend class 0."
+status = "The identities are exact and unit-tested. That they carry the increment is the hypothesis under test. These are the first second-order controls of this program that break the Cayley-Dickson sign table."
+
+[anchors]
+source = "data/output/audit/associator-lag-order/lag_order_table.json (field lag_parity, the trend class under the inverse reading, 64 controls per class) and data/output/audit/associator-cubic-baselines/results/summary.json (free control). Class figures are arithmetic of the authoring session on the table."
+class_0 = "D_R of the 64 relabeled associators of trend class 0: mean 0.00251370 / 0.00304388 / 0.00432979, minimum 0.00148411 / 0.00181301 / 0.00276848, maximum 0.00388872 / 0.00461893 / 0.00625288."
+class_4 = "D_R of the 64 of trend class 4: mean 0.00020396 / 0.00023493 / 0.00083775, maximum 0.00045808 / 0.00052612 / 0.00150946."
+curvature = "D_Cp 0.00201563 / 0.00269074 / 0.00376996 and D_C2 0.00827629 / 0.00982318 / 0.01161841."
+free_control = "The free sign scramble (first order at a steady field, not trend-blind): mean D_R 0.00676507 / 0.00683979 / 0.00790301 over 19 seeds; the associator beside it over B+S, d_primary, 0.00060392 / 0.00096389 / 0.00061593 at the point stage, and the across-arm minimum of d_primary over 100 draws with three seeds has 2.5 and 97.5 percentiles 0.00024028 and 0.00108856."
+
+[[prediction]]
+id = "T0"
+statement = "Instrument checks, each family. B, B+A, B+S and B+S+A equal the committed point records of data/output/audit/associator-cubic-baselines/results at absolute difference at most 1e-7. Every control has first-order response at most 1e-12 under the condition of its family and trend response at most 1e-12; the run stops before any fit otherwise, and a record above the ceiling is refused at admission. The ceiling stands three decades above the largest response measured before this file was written, 1.03e-15 over the 19 seeds and both families (unit test response_probes_pass_members_and_fail_forms_outside_each_family, x86-64 Linux), and nine decades below the response of a form outside its family (above 1e-3 in the same test). The 19 coefficient digests of a family are distinct."
+against = "Any check failing. No other prediction of that family is read."
+
+[[prediction]]
+id = "W1"
+family = "W"
+statement = "Every one of the 19 members gains more than the largest relabeled associator of trend class 4: D_R above 0.00045808 / 0.00052612 / 0.00150946 in its arm."
+against = "A member at or below the class-4 maximum in any arm. Trend-blindness with a second-order score then does not suffice to leave the low class."
+
+[[prediction]]
+id = "W2"
+family = "W"
+confidence = "A guess. C_2, a trend-blind quadratic statistic, gains 4.6 / 4.4 / 3.6 times D_A, and a generic member holds terms of that kind; the free control, which reads first-order content, gains 3.7 / 3.1 / 2.4 times D_A."
+statement = "The mean over the 19 members of D_R lies between the mean of trend class 0 and D_C2: at least 0.00251370 / 0.00304388 / 0.00432979 and at most 0.00827629 / 0.00982318 / 0.01161841."
+against = "A mean below the class-0 mean in any arm: the coefficients of the associator then gain more than a generic form with its identities. A mean above D_C2 in any arm: a generic cubic member then reads more than the second-difference energy, which nothing here predicts."
+
+[[prediction]]
+id = "W3"
+family = "W"
+confidence = "A guess."
+statement = "At least 10 of the 19 members gain more than the canonical associator, D_R > D_A, in every arm."
+against = "Fewer than 10 in any arm."
+
+[[prediction]]
+id = "W4"
+family = "W"
+confidence = "A guess. Beside the parity curvature over B+S the interval of the associator contains zero in every arm."
+statement = "Beside a member and the bispectrum columns the associator adds less than beside the free control: the mean over the 19 members of AUC(B+S+R+A) - AUC(B+S+R) is below 0.00060392 / 0.00096389 / 0.00061593 in every arm."
+against = "A mean at or above the free-control value in any arm."
+
+[[prediction]]
+id = "W5"
+family = "W"
+confidence = "A guess."
+statement = "Over 100 paired whole-file bootstrap draws with the first three members, the minimum over arms of the three-member mean of AUC(B+S+R+A) - AUC(B+S+R) has a 2.5 percentile at or below zero."
+against = "A 2.5 percentile above zero: the associator then keeps a resolved gain beside trend-blind forms that break its sign table, to be read against 0.00024028 of the free control."
+
+[[prediction]]
+id = "Q1"
+family = "Q"
+statement = "As W1 for family Q."
+against = "As W1."
+
+[[prediction]]
+id = "Q2"
+family = "Q"
+confidence = "A guess."
+statement = "As W2 for family Q."
+against = "As W2."
+
+[[prediction]]
+id = "Q3"
+family = "Q"
+confidence = "A guess."
+statement = "As W3 for family Q."
+against = "As W3."
+
+[[prediction]]
+id = "Q4"
+family = "Q"
+confidence = "A guess."
+statement = "As W4 for family Q."
+against = "As W4."
+
+[[prediction]]
+id = "Q5"
+family = "Q"
+confidence = "A guess."
+statement = "As W5 for family Q."
+against = "As W5."
+
+[reading]
+both_hold = "W2 and W3, or Q2 and Q3, holding: at this fold a generic form with the identities of the associator gains at least what a typical relabeled associator of trend class 0 gains, and the canonical assignment is below the median of the family. The identities then suffice for an increment over B of the size of D_A, for that family, at point values on one fold. Sufficiency is the whole of that reading: whether a member replaces the information of the associator is the question of W4 and W5 (Q4 and Q5), and the increment is attributed to the shared identities only where W5 (Q5) holds as well."
+low = "W2 or Q2 failing on the low side with W1 or Q1 holding: the identities lift a form out of the low class and the coefficients of the associator add to them. The sign table then has a measured role at this fold, to be replicated on a held-out block before any claim."
+w_and_q_differ = "The two families giving different verdicts on a prediction: the slot identities matter beyond the window condition, and each family is reported alone."
+conditional = "W4, W5, Q4 and Q5 are conditional gains under one linear head. A resolved gain of the associator beside the members (W5 or Q5 failing) with W2 or Q2 holding says a member matches the associator in size of gain and does not replace its information."
+
+[limits]
+statement = "One fold; one linear head; file-level resampling of that fold; arms that share the fold and the draws. The point stage has no interval. A member is one direction of a family of several hundred dimensions, so 19 members sample the family thinly, and the verdicts bear on the isotropic draw of this file and on no other weighting. No run here reads a held-out block or another spacecraft. The look-ahead of E-281 is inherited: each feature row reads samples k to k+5 for a label at k+4, and the daily_file arm scales by the RMS of the held-out file."
+
+[carried]
+statement = "Named by associator_lag_order_results.toml and not run by this file: the held-out run of its [reading].limits and the conditional gains of a bit-exchange relabeling beside C_p and C_2."
