@@ -1997,7 +1997,7 @@ mod tests {
                 family_fields(&trend_blind_columns(order, &CONTROL_SEEDS).unwrap()).unwrap().1
             );
             assert_eq!(
-                regenerated.as_array().unwrap().iter().collect::<BTreeSet<_>>().len(),
+                regenerated.as_array().unwrap().iter().map(Value::to_string).collect::<BTreeSet<_>>().len(),
                 CONTROL_SEEDS.len()
             );
             for arm in ARMS {
@@ -2300,8 +2300,9 @@ mod tests {
             assert!(check_record(&record, "daily_file", &identity).is_err());
             let names: Vec<String> = record["auc"].as_object().unwrap().keys().cloned().collect();
             record["training_rms"] = json!(1.5);
-            record["newton_iterations"] =
-                json!(names.iter().map(|name| (name.clone(), 7)).collect::<serde_json::Map<_, _>>());
+            let steps: serde_json::Map<String, Value> =
+                names.iter().map(|name| (name.clone(), json!(7))).collect();
+            record["newton_iterations"] = Value::Object(steps);
             assert!(check_record(&record, "daily_file", &identity).is_ok());
             let sound = record.clone();
             for (field, bad) in [
