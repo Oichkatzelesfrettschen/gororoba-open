@@ -859,4 +859,45 @@ mod tests {
         }
         assert_eq!(multiply_mod(inverse_mod(12345), 12345), 1);
     }
+
+    /// Exploratory measurement: the share of each member's norm that lies in the span of the
+    /// per-block sign variants of the associator, which is the span of the associator
+    /// restricted to each output component. Prints one line per member.
+    #[test]
+    #[ignore = "exploratory measurement, run by name"]
+    fn associator_variant_projection() {
+        let canonical = RealCubicTensor::from(&canonical_tensor());
+        let mut directions: BTreeMap<u8, Vec<f64>> = BTreeMap::new();
+        for &(i, j, k, value) in canonical.terms() {
+            directions.entry(i ^ j ^ k).or_default().push(value);
+        }
+        let unit: BTreeMap<u8, f64> = directions
+            .iter()
+            .map(|(&output, values)| (output, norm(values)))
+            .collect();
+        for (order, name) in [(SecondOrder::Window, "window"), (SecondOrder::Slot, "slot")] {
+            let family = CubicFormFamily::trend_blind(order).unwrap();
+            for seed in 1000..1019_u64 {
+                let member = family.member(seed);
+                let mut dots: BTreeMap<u8, f64> = BTreeMap::new();
+                let mut cursor: BTreeMap<u8, usize> = BTreeMap::new();
+                for &(i, j, k, value) in member.terms() {
+                    let output = i ^ j ^ k;
+                    let at = cursor.entry(output).or_insert(0);
+                    *dots.entry(output).or_insert(0.0) += value * directions[&output][*at];
+                    *at += 1;
+                }
+                let length = norm(&coefficients(&member));
+                let shares: Vec<f64> =
+                    dots.iter().map(|(output, dot)| dot / unit[output] / length).collect();
+                let total = shares.iter().map(|share| share * share).sum::<f64>().sqrt();
+                let largest = shares.iter().fold(0.0_f64, |top, share| top.max(share.abs()));
+                println!(
+                    "{name}\t{seed}\t{total:.6}\t{largest:.6}\t{}\t{}",
+                    shares.len(),
+                    family.dimension()
+                );
+            }
+        }
+    }
 }
