@@ -1969,9 +1969,10 @@ mod tests {
     /// The committed records of the two trend-blind families: every record is admitted, the
     /// point stage holds the 19 forms and each draw the first three of them by coefficient
     /// digest, the digests regenerate from the family seeds, the draws of an arm hold distinct
-    /// resamples, the two families hold different forms, the point record and draw n agree with
-    /// the earlier free-control point record and draw n on the four shared models bit for
-    /// bit, and each committed summary equals the summary of the records beside it.
+    /// output tables (the records carry no resample multiplicities), the two families hold
+    /// different forms, the point record and draw n agree with the earlier free-control point
+    /// record and draw n on the four shared models bit for bit, and each committed summary
+    /// equals the summary of the records beside it.
     #[test]
     fn committed_trend_blind_records_are_admitted_paired_and_summarized() {
         let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
@@ -2020,10 +2021,11 @@ mod tests {
                 let ours = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
                 let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
                 assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{directory}");
-                // Distinct resamples give distinct scores.
+                // Output distinctness: a record carries no resample multiplicities, so the check
+                // separates draws by their AUC tables and cannot tell equal resamples apart.
                 let scores: BTreeSet<String> =
                     ours.iter().map(|draw| draw["auc"].to_string()).collect();
-                assert_eq!(scores.len(), REPLICATES, "{directory} {arm} draws repeat");
+                assert_eq!(scores.len(), REPLICATES, "{directory} {arm} draw outputs repeat");
                 for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
                     let label = format!("{directory} {arm} draw {index}");
                     admit(draw, arm, (control, None), &mut bootstrap_stage).unwrap();
