@@ -1929,6 +1929,74 @@ mod tests {
         }
     }
 
+    /// The committed records of the two trend-blind families: every record is admitted, the
+    /// point stage holds the 19 forms and each draw the first three of them by coefficient
+    /// digest, the two families hold different forms, the point record and draw n agree with
+    /// the earlier free-control point record and draw n on the four shared models bit for
+    /// bit, and each committed summary equals the summary of the records beside it.
+    #[test]
+    fn committed_trend_blind_records_are_admitted_paired_and_summarized() {
+        let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
+        let root = repo_root::path!("data/output/audit/associator-trend-blind-families");
+        let same = |ours: &Value, theirs: &Value, label: &str| {
+            for model in ["B", "B+A", "B+S", "B+S+A"] {
+                let (a, b) = (auc_of(ours, model).unwrap(), auc_of(theirs, model).unwrap());
+                assert!(a.to_bits() == b.to_bits(), "{label} {model}: {a} vs {b}");
+            }
+        };
+        let mut forms = Vec::new();
+        let mut above = Vec::new();
+        for (directory, control) in
+            [("window", Control::TrendBlindWindow), ("slot", Control::TrendBlindSlot)]
+        {
+            let out_dir = root.join(directory);
+            let mut point_stage = None;
+            let mut bootstrap_stage = None;
+            let mut digests: Option<Value> = None;
+            for arm in ARMS {
+                let name = format!("point-{arm}.json");
+                let point = read_record(&out_dir.join(&name)).unwrap();
+                admit(&point, arm, (control, None), &mut point_stage).unwrap();
+                let reference = read_record(&earlier.join(&name)).unwrap();
+                same(&point, &reference, &format!("{directory} {arm} point"));
+                let held = point["control_coefficient_sha256"].clone();
+                assert_eq!(*digests.get_or_insert_with(|| held.clone()), held, "{directory} {arm}");
+                let leading = json!(held.as_array().unwrap()[..3]);
+                let associator = auc_of(&point, "B+A").unwrap();
+                above.push(
+                    CONTROL_SEEDS
+                        .iter()
+                        .filter(|seed| auc_of(&point, &format!("B+R{seed}")).unwrap() > associator)
+                        .count(),
+                );
+                let ours = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
+                let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
+                assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{directory}");
+                for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
+                    let label = format!("{directory} {arm} draw {index}");
+                    admit(draw, arm, (control, None), &mut bootstrap_stage).unwrap();
+                    same(draw, reference, &label);
+                    assert_eq!(draw["control_coefficient_sha256"], leading, "{label}");
+                }
+            }
+            let identity =
+                |controls| Some(RunIdentity { control, channel_class: None, controls, pairs: false });
+            assert_eq!(point_stage, identity(CONTROL_SEEDS.len()), "{directory}");
+            assert_eq!(bootstrap_stage, identity(3), "{directory}");
+            let mut args = parsed(&[]);
+            args.out_dir = out_dir.clone();
+            args.stage = Stage::Summarize;
+            args.control = control;
+            let committed = read_record(&out_dir.join("summary.json")).unwrap();
+            assert_same(&summary_of(&args).unwrap(), &committed, directory);
+            forms.push(digests.unwrap());
+        }
+        assert_ne!(forms[0], forms[1]);
+        // Members that gain more than the canonical associator, of 19, per arm: none of the
+        // window family and one of the slot family.
+        assert_eq!(above, [0, 0, 0, 1, 1, 1]);
+    }
+
     #[test]
     fn statistics_follow_the_declared_contrasts() {
         let mut auc = serde_json::Map::new();
