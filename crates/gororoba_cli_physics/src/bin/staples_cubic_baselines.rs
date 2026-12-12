@@ -2022,7 +2022,8 @@ mod tests {
                 let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
                 assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{directory}");
                 // Output distinctness: a record carries no resample multiplicities, so the check
-                // separates draws by their AUC tables and cannot tell equal resamples apart.
+                // requires distinct AUC tables; equal resamples give equal tables and fail it,
+                // while distinct tables leave the resamples themselves unverified.
                 let scores: BTreeSet<String> =
                     ours.iter().map(|draw| draw["auc"].to_string()).collect();
                 assert_eq!(scores.len(), REPLICATES, "{directory} {arm} draw outputs repeat");

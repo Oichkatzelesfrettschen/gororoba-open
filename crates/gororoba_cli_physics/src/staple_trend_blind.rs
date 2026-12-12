@@ -863,9 +863,9 @@ mod tests {
     /// Exploratory measurement: the share of each member's norm in two spans. The first is the
     /// span of the associator restricted to each output component, which holds the per-block
     /// sign variants of the associator. The second is the span of the per-block restrictions of
-    /// both excluded same-support associators. Members are isotropic in the family without the
-    /// excluded span W, and each span V lies in the family and contains the excluded
-    /// directions, so the squared share of a member has the expectation tr(P_V P_W) / dim W with
+    /// both excluded same-support associators. Members are isotropic in the sampled space W, the
+    /// family without the two excluded directions, and each span V lies in the family, so the
+    /// squared share of a member has the expectation tr(P_V P_W) / dim W with
     /// tr(P_V P_W) = dim V - the squared norms of the projections of the excluded directions
     /// onto V. Prints one reference line per family and one line per member.
     #[test]
