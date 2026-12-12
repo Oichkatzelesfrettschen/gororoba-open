@@ -37,3 +37,4 @@ during their review. Paths are repository-relative.
 - c1741-cubic-and-lag-order-successors/README.txt: Review record: registry transition of C-1741 (kept Verified) with two Provisional successors
 - lie-e8-basis/README.txt: E8 extensions, Atlas simple vectors and Lie-only CI
 - associator-trend-blind-family-controls/README.txt: Review record: gororoba_cli_physics: sampled trend-blind cubic control families of the associator increment (gororoba-open pull request 345)
+- trend-blind-review-g3-correction/README.txt: Review record: docs: correct the G3 disposition of the trend-blind review record (gororoba-open pull request 347)
