@@ -19,6 +19,14 @@
 //! also vanishes on motion along one direction. `--stage lag-table` reads the eight class
 //! summaries and the curvature summary and writes the numbers the lag-order and curvature
 //! predictions read.
+//!
+//! `--control trend-blind-window` and `--control trend-blind-slot` draw one real-coefficient
+//! cubic form per seed from a linear family on the associator support: the forms that vanish on
+//! every window linear in time and whose first-order term at a steady window vanishes, for the
+//! six-sample window as a whole or for each slot separately, without the span of the relabeled
+//! associators that keep the support. A record of these families holds the first-order response,
+//! the trend response and the coefficient digest of each control, and a run stops before any
+//! fit when a response exceeds FAMILY_RESPONSE_CEILING.
 
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, ValueEnum};
@@ -32,9 +40,10 @@ use gororoba_cli_physics::{
     staple_cubic_baselines::{
         BISPECTRUM_FEATURES, ControlColumn, alternative_twist_tensors, enumerated_relabeled_tensors,
         extra_columns, flexible_cubic_tensors, random_cubic_tensors, relabeled_cubic_tensors,
-        tensor_columns,
+        tensor_columns, trend_blind_columns,
     },
     staple_logistic::{fit_irls, weighted_auc},
+    staple_trend_blind::{SecondOrder, first_order_response, trend_response},
 };
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -80,6 +89,8 @@ const REPRODUCTION_TOLERANCE: f64 = 1e-7;
 const REPRODUCED_DRAWS: usize = 3;
 /// Field of the steady staple in the steady-response probe of a control.
 const STEADY_FIELD: [f64; 3] = [3.1, -4.2, 5.3];
+/// Largest first-order response and trend response a control of a trend-blind family may have.
+const FAMILY_RESPONSE_CEILING: f64 = 1e-12;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 enum Control {
@@ -98,6 +109,11 @@ enum Control {
     Curvature,
     /// The area spanned by consecutive increments of the six-sample window.
     Wedge,
+    /// A sampled trend-blind cubic form whose score is second order in the departure of the
+    /// six-sample window from a steady field.
+    TrendBlindWindow,
+    /// A sampled trend-blind cubic form that vanishes with a steady staple in any two slots.
+    TrendBlindSlot,
 }
 
 impl Control {
@@ -110,6 +126,17 @@ impl Control {
             Control::RelabeledEnumerated => "relabeled-enumerated",
             Control::Curvature => "curvature",
             Control::Wedge => "wedge",
+            Control::TrendBlindWindow => "trend-blind-window",
+            Control::TrendBlindSlot => "trend-blind-slot",
+        }
+    }
+
+    /// The first-order condition of a trend-blind family; none for every other family.
+    fn second_order(self) -> Option<SecondOrder> {
+        match self {
+            Control::TrendBlindWindow => Some(SecondOrder::Window),
+            Control::TrendBlindSlot => Some(SecondOrder::Slot),
+            _ => None,
         }
     }
 
@@ -556,7 +583,8 @@ fn declared_identity(
 /// Response of each control to a steady field. A tensor control gives T(w, s, s), normalized,
 /// with s the staple of the steady field STEADY_FIELD and w a fixed vector off the steady
 /// subspace: zero for a control whose score is second order in the departure from a steady
-/// field. A curvature or wedge control gives its statistic on six rows of the steady field.
+/// field. A curvature or wedge control gives its statistic on six rows of the steady field. A
+/// form of a trend-blind family gives the first-order response of its family's condition.
 fn steady_responses(columns: &[ControlColumn]) -> Vec<f64> {
     let steady = staple_embedding(&[STEADY_FIELD; 4])[0];
     let probe: [f64; STAPLE_DIM] = std::array::from_fn(|n| 1.0 - 0.07 * ((n * n) % 11) as f64);
@@ -566,9 +594,70 @@ fn steady_responses(columns: &[ControlColumn]) -> Vec<f64> {
         .iter()
         .map(|column| match column {
             ControlColumn::Tensor(tensor) => tensor.normalized_score(&probe, &steady, &steady),
-            _ => column.scores(&rows, &staples)[0],
+            ControlColumn::Form { tensor, order } => first_order_response(tensor, *order),
+            ControlColumn::ParityCurvature
+            | ControlColumn::SecondDifferenceEnergy
+            | ControlColumn::IncrementWedge => column.scores(&rows, &staples)[0],
         })
         .collect()
+}
+
+/// Trend response and coefficient digest of each form of a trend-blind family, in column
+/// order; none when a column is no such form.
+fn family_fields(columns: &[ControlColumn]) -> Option<(Vec<f64>, Vec<String>)> {
+    columns
+        .iter()
+        .map(|column| match column {
+            ControlColumn::Form { tensor, .. } => {
+                Some((trend_response(tensor), tensor.coefficient_sha256()))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// A response of a control of a trend-blind family is admitted when it is a number in
+/// [0, FAMILY_RESPONSE_CEILING].
+fn within_ceiling(value: f64) -> bool {
+    value.is_finite() && (0.0..=FAMILY_RESPONSE_CEILING).contains(&value)
+}
+
+/// The fields a record of a trend-blind family adds, the trend response and the coefficient
+/// digest of each control, and the ceiling on its first-order and trend responses.
+fn check_family_fields(record: &Value, controls: usize) -> Result<()> {
+    let responses = record
+        .get("control_trend_response")
+        .and_then(Value::as_array)
+        .context("record of a trend-blind family holds no trend responses")?;
+    ensure!(responses.len() == controls, "record holds {} trend responses", responses.len());
+    let steady = record
+        .get("control_steady_response")
+        .and_then(Value::as_array)
+        .context("record of a trend-blind family holds no first-order responses")?;
+    for value in responses.iter().chain(steady) {
+        let value = value.as_f64().context("response is not numeric")?;
+        ensure!(
+            within_ceiling(value),
+            "response {value:e} of a trend-blind control is outside \
+             [0, {FAMILY_RESPONSE_CEILING:e}]"
+        );
+    }
+    let digests = record
+        .get("control_coefficient_sha256")
+        .and_then(Value::as_array)
+        .context("record of a trend-blind family holds no coefficient digests")?;
+    ensure!(digests.len() == controls, "record holds {} coefficient digests", digests.len());
+    let mut distinct = BTreeSet::new();
+    for digest in digests {
+        let digest = digest.as_str().context("coefficient digest is not a string")?;
+        ensure!(
+            digest.len() == 64
+                && digest.bytes().all(|byte| matches!(byte, b'0'..=b'9' | b'a'..=b'f')),
+            "coefficient digest {digest} is no lowercase sha256"
+        );
+        ensure!(distinct.insert(digest), "coefficient digest {digest} repeats within a record");
+    }
+    Ok(())
 }
 
 /// A record is admitted when its arm, control family and listed seeds match the identity
@@ -577,8 +666,15 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
     ensure!(record["arm"] == arm, "record holds another arm");
     let family = record_family(record)?;
     ensure!(family == identity.control.label(), "record was computed with the {family} control");
-    if let Some(seeds) = record.get("control_seeds") {
-        ensure!(*seeds == json!(identity.ids()), "record lists another control id set");
+    match record.get("control_seeds") {
+        Some(seeds) => {
+            ensure!(*seeds == json!(identity.ids()), "record lists another control id set");
+        }
+        // The free and tied-sign records on file predate the field.
+        None => ensure!(
+            identity.control.second_order().is_none(),
+            "record of the {family} family lists no control ids"
+        ),
     }
     ensure!(
         record.get("channel_class").cloned().unwrap_or(Value::Null) == json!(identity.channel_class),
@@ -617,6 +713,35 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
             identity.control.label()
         ),
     }
+    if identity.control.second_order().is_some() {
+        check_family_fields(record, identity.controls)?;
+        check_fit_fields(record, table)?;
+    }
+    Ok(())
+}
+
+/// The fit fields a record of a trend-blind family adds to its ROC-AUC table: the training
+/// scale is a finite non-negative number and each model holds a whole number of Newton
+/// iterations.
+fn check_fit_fields(record: &Value, table: &serde_json::Map<String, Value>) -> Result<()> {
+    let rms = record
+        .get("training_rms")
+        .and_then(Value::as_f64)
+        .context("record of a trend-blind family holds no numeric training scale")?;
+    ensure!(rms.is_finite() && rms >= 0.0, "training scale {rms} is no finite non-negative number");
+    let steps = record
+        .get("newton_iterations")
+        .and_then(Value::as_object)
+        .context("record of a trend-blind family holds no Newton iteration counts")?;
+    ensure!(
+        steps.len() == table.len() && table.keys().all(|name| steps.contains_key(name)),
+        "record holds {} iteration counts for {} models",
+        steps.len(),
+        table.len()
+    );
+    for (name, count) in steps {
+        ensure!(count.is_u64(), "model {name} has no whole iteration count");
+    }
     Ok(())
 }
 
@@ -645,10 +770,28 @@ fn admit(
     Ok(identity)
 }
 
+/// The coefficient digests of a record equal the digests of the forms this run draws.
+fn check_digests(record: &Value, digests: &[String]) -> Result<()> {
+    ensure!(
+        record.get("control_coefficient_sha256") == Some(&json!(digests)),
+        "record was computed with other forms than this run draws"
+    );
+    Ok(())
+}
+
 /// A resumed run skips an existing record only when the record is admitted under the
-/// run's own identity.
-fn check_existing(path: &Path, arm: &str, identity: &RunIdentity) -> Result<()> {
-    check_record(&read_record(path)?, arm, identity)
+/// run's own identity and, for a trend-blind family, holds the digests of the run's forms.
+/// The scores of the record are trusted as the earlier run of the same output directory wrote
+/// them, as for the free controls; no manifest binds them.
+fn check_existing(
+    path: &Path,
+    arm: &str,
+    identity: &RunIdentity,
+    digests: Option<&[String]>,
+) -> Result<()> {
+    let record = read_record(path)?;
+    check_record(&record, arm, identity)
+        .and_then(|()| digests.map_or(Ok(()), |digests| check_digests(&record, digests)))
         .with_context(|| format!("resume over {}", path.display()))
 }
 
@@ -1018,6 +1161,8 @@ fn control_columns(identity: &RunIdentity) -> Result<Vec<ControlColumn>> {
             vec![ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy]
         }
         Control::Wedge => vec![ControlColumn::IncrementWedge],
+        Control::TrendBlindWindow => trend_blind_columns(SecondOrder::Window, &ids)?,
+        Control::TrendBlindSlot => trend_blind_columns(SecondOrder::Slot, &ids)?,
     })
 }
 
@@ -1286,6 +1431,28 @@ fn main() -> Result<()> {
     eprintln!("prepared {} rows, {} files", data.labels.len(), data.files.len());
     let controls = control_columns(&identity)?;
     let steady_response = steady_responses(&controls);
+    let family = match identity.control.second_order() {
+        Some(_) => Some(
+            family_fields(&controls).context("a trend-blind family holds another column")?,
+        ),
+        None => None,
+    };
+    if let Some((trend, _)) = &family {
+        ensure!(
+            steady_response.iter().chain(trend).all(|&value| within_ceiling(value)),
+            "a control of the {} family has a response outside [0, {FAMILY_RESPONSE_CEILING:e}]: \
+             first order {steady_response:?}, trend {trend:?}",
+            identity.control.label()
+        );
+    }
+    let digests = family.as_ref().map(|(_, digests)| digests.as_slice());
+    let stamp = |record: &mut Value| {
+        record["control_steady_response"] = json!(steady_response);
+        if let Some((trend, digests)) = &family {
+            record["control_trend_response"] = json!(trend);
+            record["control_coefficient_sha256"] = json!(digests);
+        }
+    };
     let extra = extra_columns(&args.input_root, &data, &controls, WARMUP)?;
     eprintln!("extra columns built");
     let rows = data.labels.len();
@@ -1317,7 +1484,7 @@ fn main() -> Result<()> {
             for arm in arms {
                 let path = args.out_dir.join(format!("point-{arm}.json"));
                 if path.exists() {
-                    check_existing(&path, arm, &identity)?;
+                    check_existing(&path, arm, &identity, digests)?;
                     continue;
                 }
                 eprintln!("point arm {arm}: {} models", models.len());
@@ -1328,7 +1495,7 @@ fn main() -> Result<()> {
                     test_counts: &test_counts_fixed,
                 };
                 let mut record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
-                record["control_steady_response"] = json!(steady_response);
+                stamp(&mut record);
                 write_atomic(&path, &record)?;
             }
         }
@@ -1338,7 +1505,7 @@ fn main() -> Result<()> {
                 for &arm in &arms {
                     let path = args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json"));
                     if path.exists() {
-                        check_existing(&path, arm, &identity)?;
+                        check_existing(&path, arm, &identity, digests)?;
                     } else {
                         pending.push(arm);
                     }
@@ -1360,7 +1527,7 @@ fn main() -> Result<()> {
                     };
                     let mut record =
                         evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
-                    record["control_steady_response"] = json!(steady_response);
+                    stamp(&mut record);
                     write_atomic(
                         &args.out_dir.join(format!("bootstrap-{index:03}-{arm}.json")),
                         &record,
@@ -1434,8 +1601,10 @@ mod tests {
         assert_eq!(bootstrap_records(&dir, "daily_file", 3).unwrap().len(), 3);
         assert!(bootstrap_records(&dir, "daily_file", 4).is_err());
         assert!(bootstrap_records(&dir, "daily_file", 2).is_err());
-        assert!(check_existing(&path(0), "daily_file", &free).is_ok());
-        assert!(check_existing(&path(0), "frozen_training", &free).is_err());
+        assert!(check_existing(&path(0), "daily_file", &free, None).is_ok());
+        assert!(check_existing(&path(0), "frozen_training", &free, None).is_err());
+        // A record without the digests of the run's forms is refused on resume.
+        assert!(check_existing(&path(0), "daily_file", &free, Some(&["00".repeat(32)])).is_err());
         for index in 0..3 {
             fs::remove_file(path(index)).unwrap();
         }
@@ -1607,6 +1776,29 @@ mod tests {
                 assert_eq!(bootstrap_stage, Some(protocol));
             }
         }
+    }
+
+    /// The responses a record holds under field equal the ones its columns regenerate to a
+    /// relative 1e-9, so a record whose responses of order 1e-15 were replaced by zeros or by
+    /// other values under the ceiling fails, where an absolute tolerance near the ceiling would
+    /// admit it.
+    fn assert_regenerated(record: &Value, field: &str, expected: &[f64], label: &str) {
+        let held: Vec<f64> = serde_json::from_value(record[field].clone()).unwrap();
+        assert_eq!(held.len(), expected.len(), "{label} {field}");
+        for (value, generated) in held.into_iter().zip(expected) {
+            let scale = value.abs().max(generated.abs());
+            assert!(
+                value == *generated || (value - generated).abs() <= 1e-9 * scale,
+                "{label} {field}: {value} vs {generated}"
+            );
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "control_trend_response")]
+    fn regenerated_responses_refuse_values_replaced_under_the_ceiling() {
+        let record = json!({"control_trend_response": [0.0, 1.2e-15]});
+        assert_regenerated(&record, "control_trend_response", &[1.2e-15, 3.4e-16], "zeroed");
     }
 
     /// The steady responses a record holds equal the ones its columns generate, and both lie
@@ -1795,6 +1987,99 @@ mod tests {
                 assert_eq!(bootstrap_stage, Some(identity), "{directory}");
             }
         }
+    }
+
+    /// The committed records of the two trend-blind families: every record is admitted, the
+    /// point stage holds the 19 forms and each draw the first three of them by coefficient
+    /// digest, the digests and both response arrays regenerate from the family seeds (the
+    /// responses to a relative 1e-9), the draws of an arm hold distinct
+    /// output tables (the records carry no resample multiplicities), the two families hold
+    /// different forms, the point record and draw n agree with the earlier free-control point
+    /// record and draw n on the four shared models bit for bit, and each committed summary
+    /// equals the summary of the records beside it.
+    #[test]
+    fn committed_trend_blind_records_are_admitted_paired_and_summarized() {
+        let earlier = repo_root::path!("data/output/audit/associator-cubic-baselines/results");
+        let root = repo_root::path!("data/output/audit/associator-trend-blind-families");
+        let same = |ours: &Value, theirs: &Value, label: &str| {
+            for model in ["B", "B+A", "B+S", "B+S+A"] {
+                let (a, b) = (auc_of(ours, model).unwrap(), auc_of(theirs, model).unwrap());
+                assert!(a.to_bits() == b.to_bits(), "{label} {model}: {a} vs {b}");
+            }
+        };
+        let mut forms = Vec::new();
+        let mut above = Vec::new();
+        for (directory, control) in
+            [("window", Control::TrendBlindWindow), ("slot", Control::TrendBlindSlot)]
+        {
+            let out_dir = root.join(directory);
+            let mut point_stage = None;
+            let mut bootstrap_stage = None;
+            let mut digests: Option<Value> = None;
+            // The digests regenerate from the seeds of the family, in order.
+            let order = control.second_order().unwrap();
+            let columns = trend_blind_columns(order, &CONTROL_SEEDS).unwrap();
+            let (trend, digest_list) = family_fields(&columns).unwrap();
+            let steady = steady_responses(&columns);
+            let regenerated = json!(digest_list);
+            assert_eq!(
+                regenerated.as_array().unwrap().iter().map(Value::to_string).collect::<BTreeSet<_>>().len(),
+                CONTROL_SEEDS.len()
+            );
+            for arm in ARMS {
+                let name = format!("point-{arm}.json");
+                let point = read_record(&out_dir.join(&name)).unwrap();
+                admit(&point, arm, (control, None), &mut point_stage).unwrap();
+                let reference = read_record(&earlier.join(&name)).unwrap();
+                same(&point, &reference, &format!("{directory} {arm} point"));
+                let held = point["control_coefficient_sha256"].clone();
+                assert_eq!(*digests.get_or_insert_with(|| held.clone()), held, "{directory} {arm}");
+                assert_eq!(held, regenerated, "{directory} {arm}");
+                let label = format!("{directory} {arm} point");
+                assert_regenerated(&point, "control_steady_response", &steady, &label);
+                assert_regenerated(&point, "control_trend_response", &trend, &label);
+                let leading = json!(held.as_array().unwrap()[..3]);
+                let associator = auc_of(&point, "B+A").unwrap();
+                above.push(
+                    CONTROL_SEEDS
+                        .iter()
+                        .filter(|seed| auc_of(&point, &format!("B+R{seed}")).unwrap() > associator)
+                        .count(),
+                );
+                let ours = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
+                let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
+                assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{directory}");
+                // Output distinctness: a record carries no resample multiplicities, so the check
+                // requires distinct AUC tables; equal resamples give equal tables and fail it,
+                // while distinct tables leave the resamples themselves unverified.
+                let scores: BTreeSet<String> =
+                    ours.iter().map(|draw| draw["auc"].to_string()).collect();
+                assert_eq!(scores.len(), REPLICATES, "{directory} {arm} draw outputs repeat");
+                for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
+                    let label = format!("{directory} {arm} draw {index}");
+                    admit(draw, arm, (control, None), &mut bootstrap_stage).unwrap();
+                    same(draw, reference, &label);
+                    assert_eq!(draw["control_coefficient_sha256"], leading, "{label}");
+                    assert_regenerated(draw, "control_steady_response", &steady[..3], &label);
+                    assert_regenerated(draw, "control_trend_response", &trend[..3], &label);
+                }
+            }
+            let identity =
+                |controls| Some(RunIdentity { control, channel_class: None, controls, pairs: false });
+            assert_eq!(point_stage, identity(CONTROL_SEEDS.len()), "{directory}");
+            assert_eq!(bootstrap_stage, identity(3), "{directory}");
+            let mut args = parsed(&[]);
+            args.out_dir = out_dir.clone();
+            args.stage = Stage::Summarize;
+            args.control = control;
+            let committed = read_record(&out_dir.join("summary.json")).unwrap();
+            assert_same(&summary_of(&args).unwrap(), &committed, directory);
+            forms.push(digests.unwrap());
+        }
+        assert_ne!(forms[0], forms[1]);
+        // Members that gain more than the canonical associator, of 19, per arm: none of the
+        // window family and one of the slot family.
+        assert_eq!(above, [0, 0, 0, 1, 1, 1]);
     }
 
     #[test]
@@ -2019,6 +2304,102 @@ mod tests {
         assert!(check_record(&record, "daily_file", &identity).is_ok());
         record["control_steady_response"] = json!([0.0]);
         assert!(check_record(&record, "daily_file", &identity).is_err());
+    }
+
+    #[test]
+    fn trend_blind_families_are_seeded_and_their_records_hold_the_family_fields() {
+        for (control, name) in [
+            (Control::TrendBlindWindow, "trend-blind-window"),
+            (Control::TrendBlindSlot, "trend-blind-slot"),
+        ] {
+            assert_eq!(parsed(&["--control", name]).control, control);
+            assert_eq!(control.label(), name);
+            assert_eq!(control.family_ids(0), CONTROL_SEEDS.to_vec());
+            assert!(RunIdentity::new(control, Some(0), 19, false).is_err());
+            let identity = RunIdentity::new(control, None, 2, false).unwrap();
+            let columns = control_columns(&identity).unwrap();
+            let steady = steady_responses(&columns);
+            let (trend, digests) = family_fields(&columns).unwrap();
+            assert_eq!((steady.len(), trend.len(), digests.len()), (2, 2, 2));
+            assert!(steady.iter().chain(&trend).all(|&value| value <= FAMILY_RESPONSE_CEILING));
+            assert_ne!(digests[0], digests[1]);
+            let mut record = record_for("daily_file", &identity);
+            record["control_steady_response"] = json!(steady);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_trend_response"] = json!(trend);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_coefficient_sha256"] = json!(digests);
+            // The fit fields are required of the family and malformed values are refused.
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            let names: Vec<String> = record["auc"].as_object().unwrap().keys().cloned().collect();
+            record["training_rms"] = json!(1.5);
+            let steps: serde_json::Map<String, Value> =
+                names.iter().map(|name| (name.clone(), json!(7))).collect();
+            record["newton_iterations"] = Value::Object(steps);
+            assert!(check_record(&record, "daily_file", &identity).is_ok());
+            let sound = record.clone();
+            for (field, bad) in [
+                ("training_rms", json!(-1.0)),
+                ("training_rms", json!("1.5")),
+                ("training_rms", Value::Null),
+                ("newton_iterations", json!([7])),
+                ("newton_iterations", json!({})),
+            ] {
+                let mut altered = sound.clone();
+                altered[field] = bad;
+                assert!(check_record(&altered, "daily_file", &identity).is_err(), "{field}");
+            }
+            for bad in [json!(7.5), json!(-1), json!("7")] {
+                let mut altered = sound.clone();
+                altered["newton_iterations"][&names[0]] = bad;
+                assert!(check_record(&altered, "daily_file", &identity).is_err());
+            }
+            let mut stray = sound.clone();
+            stray["newton_iterations"]["stray"] = json!(7);
+            assert!(check_record(&stray, "daily_file", &identity).is_err());
+            // A record lists its control ids, and its digests are distinct.
+            let mut unlisted = sound.clone();
+            unlisted.as_object_mut().unwrap().remove("control_seeds");
+            assert!(check_record(&unlisted, "daily_file", &identity).is_err());
+            let mut repeated = sound.clone();
+            repeated["control_coefficient_sha256"] = json!([digests[0], digests[0]]);
+            assert!(check_record(&repeated, "daily_file", &identity).is_err());
+            record["control_coefficient_sha256"] = json!([digests[0].clone()]);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_coefficient_sha256"] = json!(["zz", "zz"]);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            // A response above the ceiling is refused in either field, and a record of
+            // other forms is refused on resume.
+            record["control_coefficient_sha256"] = json!(digests);
+            assert!(check_digests(&record, &digests).is_ok());
+            let other = vec![digests[1].clone(), digests[0].clone()];
+            assert!(check_digests(&record, &other).is_err());
+            record["control_trend_response"] = json!([0.0, 1e-6]);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_trend_response"] = json!(trend);
+            record["control_steady_response"] = json!([1e-6, 0.0]);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_steady_response"] = json!([f64::NAN, 0.0]);
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            record["control_steady_response"] = json!(steady);
+            record["control_coefficient_sha256"] = json!(digests);
+            assert!(check_record(&record, "daily_file", &identity).is_ok());
+        }
+        assert!(within_ceiling(0.0) && within_ceiling(FAMILY_RESPONSE_CEILING));
+        assert!(!within_ceiling(f64::NAN) && !within_ceiling(-1e-300) && !within_ceiling(1e-11));
+        // The two families draw different forms from one seed, and no other family holds forms.
+        let digest = |control| {
+            let identity = RunIdentity::new(control, None, 1, false).unwrap();
+            family_fields(&control_columns(&identity).unwrap()).unwrap().1.remove(0)
+        };
+        assert_ne!(digest(Control::TrendBlindWindow), digest(Control::TrendBlindSlot));
+        let free = RunIdentity::new(Control::Free, None, 1, false).unwrap();
+        assert!(family_fields(&control_columns(&free).unwrap()).is_none());
+        // A window member breaks the slot condition: under the slot order its response is
+        // far above the ceiling, so a column filed under the wrong family is refused.
+        let window = trend_blind_columns(SecondOrder::Window, &[1000]).unwrap();
+        let ControlColumn::Form { tensor, .. } = &window[0] else { panic!("no form") };
+        assert!(first_order_response(tensor, SecondOrder::Slot) > 1e-3);
     }
 
     #[test]

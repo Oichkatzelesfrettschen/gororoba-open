@@ -36,3 +36,4 @@ during their review. Paths are repository-relative.
 - associator-lag-order-controls/README.txt: Review record: gororoba_cli_physics: lag-order, curvature and wedge controls of the associator increment
 - c1741-cubic-and-lag-order-successors/README.txt: Review record: registry transition of C-1741 (kept Verified) with two Provisional successors
 - lie-e8-basis/README.txt: E8 extensions, Atlas simple vectors and Lie-only CI
+- associator-trend-blind-family-controls/README.txt: Review record: gororoba_cli_physics: sampled trend-blind cubic control families of the associator increment (gororoba-open pull request 345)

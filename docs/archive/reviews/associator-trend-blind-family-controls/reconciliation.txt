@@ -1,0 +1,79 @@
+# Reconciliation: T3 review of gororoba-open PR 345 at db2a3a6e
+
+Reviewers: codex gpt-6.2-sol high (codex-t3.md, exit 0); agy gemini-4-neon-high (agy-t3.md, exit 0). Each finding checked against the cited records or source by the parent; findings sharing one source count once. Both readers reproduce every verdict of the results file from the records under the unchanged prediction text, and the bit-for-bit pairing (606 records, 2424 comparisons).
+
+| # | Finding (source) | Disposition |
+|---|---|---|
+| X1 | admission accepts a trend-blind record without control_seeds, with repeated or fabricated digests, or with malformed training_rms or newton_iterations; resume reuses an altered AUC (codex 1, agy 3) | survives in part: require control_seeds for trend-blind families, distinct digests within a record, finite non-negative training_rms and an integer newton_iterations, each with a refusal test. Boundary: resume trusts the scores of its own output directory, as the free-control path does; binding scores to a manifest is out of scope and stated in the doc comment |
+| X2 | the record test checks digest format and equality, never regenerates digests from the seeds, never checks distinctness (codex 3, agy 4) | survives: regenerate the 19 member digests per family from the code and compare in order (if generation is cheap; else distinctness plus the first three), and check distinct resamples across draws |
+| X3 | PR body: no member reaches D_A (wrong for slot seed 1004, all arms); "over a member" overstates a three-member bootstrap whose members 1000 to 1002 lie below the 19-member mean gain in every arm of both families; "about half" hides 0.67 in prewindow_rolling (codex 2, agy 1, agy 2) | survives: results reading and PR body scoped to the three bootstrapped members, with the point facts: slot 1004 above D_A with negative AUC(B+S+R+A) - AUC(B+S+R) in all arms; window 1003 and 1006, slot 1013 negative in frozen_training (1003, 1006 also prewindow_rolling); per-arm ratios. The prediction verdicts stand as written |
+| X4 | members are floating-point realizations of the exact families; the PR body conflates the affine-window trend identity with the first-variation window or slot identity; past tense in the PR body (codex 4, codex 5) | survives: PR body wording |
+| X5 | exclude_associators removes the two-dimensional span only; per-block sign-flipped associator copies stay in the sampled space (agy claim 1) | survives as a measurement (exploratory, labeled): the largest normalized projection of each of the 38 members onto the span of the same-support associator variants with per-block signs; tests the hypothesis that slot 1004's gain is an associator copy; the family definition stays as predicted |
+| X6 | past tense in the predictions file (codex 5) | boundary: the predictions file keeps the bytes committed before the run |
+
+## Second pass at 84bebaaa (codex-t3-pass2.md exit 0; agy-t3-pass2.md exit 0)
+
+Both readers confirm X1 to X3, the prediction-before-result order of X5, the unchanged predictions bytes, and clean ASCII and private-fact scans.
+
+| # | Finding (source) | Disposition |
+|---|---|---|
+| Z1 | the isotropic reference of the sign-variant measurement uses the pre-exclusion dimension and the full 15-dimensional span; the sampled space has 946 (window) and 584 (slot) dimensions and the excluded canonical associator lies in the span, so the RMS share lies in 0.117 to 0.122 and 0.149 to 0.155, with the mean share lower (codex 2, agy M2) | survives: results and PR body state the corrected reference; the member ranking stands |
+| Z2 | the helper projects onto the 15 per-block restrictions of the canonical associator and omits those of the second excluded relabeled associator (agy M1) | survives: a second exploratory measurement on the span of both associators' per-block restrictions, its prediction line committed before its run |
+| Z3 | the resample test checks distinct output tables, not distinct resample multiplicities, which the records do not carry (codex 1) | survives: name it output distinctness in the test and the PR body |
+| Z4 | lows: the results header attributes every value to the record directory though the exploratory values come from the helper; the PR body omits that the bootstrap percentile is of the per-draw minimum across arms; the three-member mean ratios need their name (codex low, agy L1) | survives: wording |
+
+## Third pass at b9e7ec70 (codex-t3-pass3.md exit 0; agy-t3-pass3.md exit 0, no medium findings)
+
+Both confirm Z1 to Z4 (trace 13.990 and 28.000, RMS references, commit order, predictions sha256 59985cdd..., zero non-ASCII and private facts).
+
+| # | Finding | Disposition |
+|---|---|---|
+| A1 | the reading "its gain is not a copy of a sign variant" exceeds a norm-share measurement; limit it to the rank prediction (codex medium) | Fixed in 30082dcc (results and PR body) |
+| A2 | helper doc comment says each span contains the excluded directions and leaves W ambiguous (codex low, agy low) | Fixed in the same commit |
+| A3 | output-distinctness comment inverts the limitation (agy low) | Fixed in the same commit |
+| A4 | PR body omits the observed RMS values beside the RMS references (agy low) | Fixed in the PR body |
+| A5 | results header attributes anchors and point_seconds to the records; the command omits --test-threads=1 (codex low, agy low) | Fixed in the same commit |
+| A6 | commit bodies of 18073d73, cdd47835 and b9e7ec70 exceed 72 columns (agy low) | Boundary: the squash merge replaces them; the squash body wraps at 72 |
+
+## Advisor note at 30082dcc
+
+| # | Finding | Disposition |
+|---|---|---|
+| A7 | the recorded exploratory command put --test-threads=1 after a second --, where libtest reads it as a name filter | Fixed in 0142be9d: the command matches the PR body |
+
+## Further readers at 0142be9d (owner: "add opencode free muse and free glm")
+
+- Muse: opencode, model muse-ember-1.1-free, verdict ok (5189 characters).
+- GLM: opencode's catalog holds no free GLM; ollama-cloud/glm-5.4 and glm-5.3 failed with provider.no-route; the free-llm route to NVIDIA z-ai/glm-5.3-flash refused on a stale provider probe; the gateway's free Cloudflare glm-4.7-flash read the brief and the code diff in one prompt with no tools. It found no medium finding; its claim that the W5 interval reads 0.00050800 to 0.00099432 was not checked against the records and carries no weight.
+
+| # | Finding | Disposition |
+|---|---|---|
+| M1 | summarize-path admission checks digest format and distinctness but does not bind digests to forms; binding holds at resume and in the committed test (muse 1) | Boundary: the PR body states the resume binding and the trust in a run's own directory; the committed records are bound by the committed test |
+| M2 | stored response arrays are never compared with regenerated ones; zeros in place of responses of order 1e-15 pass the 1e-12 ceiling and the absolute 1e-12 comparison (muse 2) | Fixed in 60351af5: the committed-record test compares control_steady_response and control_trend_response of every point and bootstrap record with the regenerated family at relative 1e-9; a should_panic test shows a zeroed array fails |
+| M3 | training_rms 0 and newton_iterations 0 pass (muse low) | Boundary: matches the stated non-negative and whole-number rule |
+| M4 | members are f64 realizations outside the exact family (muse low) | Boundary: stated in the results file and PR body |
+| M5 | validation exits and bootstrap wall times are not derivable from the material (muse low) | Boundary: reported values, marked as such |
+| M6 | summary equality in tests is 1e-12, not bitwise (muse low) | Boundary: the PR body claims bitwise equality only for the shared AUCs, which the test checks with same() |
+
+Gate of 60351af5 on a compute host: bin tests 27 passed (the committed-record test with the regenerated-response comparison and the should_panic regression included), lib filter 23 passed 1 ignored, clippy -D warnings clean, tree clean. Stable rustfmt 1.97 with the repository rustfmt.toml (its two nightly-only options ignored) reports 99 hunks in origin/main's copy of staples_cubic_baselines.rs and 116 in the branch copy, so the branch adds 17 hunks under stable rustfmt; nightly rustfmt, which the config names, was not run. The repository runs no fmt gate, and its guide forbids cargo fmt, so the hunks stay as they are and are reported here. Hosted CI at 60351af5: success (run 49004013771).
+
+GLM one-shot low findings:
+
+| # | Finding | Disposition |
+|---|---|---|
+| G1 | within_ceiling admits 0.0 | Boundary: the admitted interval is [0, 1e-12] by statement, and an exact zero is a valid response |
+| G2 | check_existing passes None for free controls | Refuted as a defect: None is passed only for controls without family forms, whose records carry no digests; a family run passes its digests, and check_record checks the family fields for every family record |
+| G3 | W5 interval quoted as 0.00050800 to 0.00099432 | Unverified figure from a reader without tools; muse reads the W5 2.5th percentile as 0.00025178 at window/summary.json:688; carries no weight |
+
+Reader note: "free glm" ran as a single prompt, without tools, to the gateway's free Cloudflare glm-4.7-flash; it read the inlined brief and diff and could open no file.
+
+## Advisor at 60351af5 (read last)
+
+| # | Finding | Disposition |
+|---|---|---|
+| V1 | the relative 1e-9 comparison of roundoff-level responses is proven on one host only; confirm the hosted job that runs the binary's tests | Checked: run 49004013771 at 60351af5 concluded success, and its staples-cubic-baselines shard lists the committed-record test as PASS |
+| V2 | the GLM low findings had no dispositions | Fixed: rows G1 to G3 |
+| V3 | the PR body and the committed-record test doc comment omit the new comparison | Fixed in 9472a016 (doc comment) and in the PR body |
+| V4 | the rustfmt sentence asserted an unmeasured baseline | Fixed: the sentence states the measured 99 and 116 hunk counts |
+
+Tally: 30 rows. Fixed 19 (X1 in part, X2 to X5, Z1 to Z4, A1 to A5, A7, M2, V2 to V4); boundary 8 (X6, A6, M1, M3 to M6, G1, with the resume-trust part of X1); refuted 2 (G2, G3); checked without change 1 (V1).
