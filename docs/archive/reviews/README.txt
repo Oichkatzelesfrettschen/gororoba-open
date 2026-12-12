@@ -34,3 +34,4 @@ during their review. Paths are repository-relative.
 - magic-square-dimensions/README.txt: Review record: algebra: shared E8 coordinate basis and Freudenthal-Tits dimensions
 - associator-cubic-baselines/README.txt: Review record: gororoba_cli_physics: bispectrum and random-cubic baselines for the associator increment
 - associator-lag-order-controls/README.txt: Review record: gororoba_cli_physics: lag-order, curvature and wedge controls of the associator increment
+- associator-trend-blind-family-controls/README.txt: Review record: gororoba_cli_physics: sampled trend-blind cubic control families of the associator increment (gororoba-open pull request 345)
