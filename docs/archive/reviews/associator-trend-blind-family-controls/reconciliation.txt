@@ -76,4 +76,4 @@ Reader note: "free glm" ran as a single prompt, without tools, to the gateway's 
 | V3 | the PR body and the committed-record test doc comment omit the new comparison | Fixed in 9472a016 (doc comment) and in the PR body |
 | V4 | the rustfmt sentence asserted an unmeasured baseline | Fixed: the sentence states the measured 99 and 116 hunk counts |
 
-Tally: 30 rows. Fixed 19 (X1 in part, X2 to X5, Z1 to Z4, A1 to A5, A7, M2, V2 to V4); boundary 8 (X6, A6, M1, M3 to M6, G1, with the resume-trust part of X1); refuted 1 (G2); checked without change 2 (G3, V1). G3 was first tallied as refuted; the results file confirms the figure.
+Tally: 30 rows. Fixed 19 (X1 in part, X2 to X5, Z1 to Z4, A1 to A5, A7, M2, V2 to V4); boundary 8 (X6, A6, M1, M3 to M6, G1, with the resume-trust part of X1); refuted 1 (G2); checked without change 2 (G3, V1).
