@@ -1991,7 +1991,8 @@ mod tests {
 
     /// The committed records of the two trend-blind families: every record is admitted, the
     /// point stage holds the 19 forms and each draw the first three of them by coefficient
-    /// digest, the digests regenerate from the family seeds, the draws of an arm hold distinct
+    /// digest, the digests and both response arrays regenerate from the family seeds (the
+    /// responses to a relative 1e-9), the draws of an arm hold distinct
     /// output tables (the records carry no resample multiplicities), the two families hold
     /// different forms, the point record and draw n agree with the earlier free-control point
     /// record and draw n on the four shared models bit for bit, and each committed summary
