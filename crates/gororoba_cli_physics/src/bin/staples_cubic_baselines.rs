@@ -647,6 +647,7 @@ fn check_family_fields(record: &Value, controls: usize) -> Result<()> {
         .and_then(Value::as_array)
         .context("record of a trend-blind family holds no coefficient digests")?;
     ensure!(digests.len() == controls, "record holds {} coefficient digests", digests.len());
+    let mut distinct = BTreeSet::new();
     for digest in digests {
         let digest = digest.as_str().context("coefficient digest is not a string")?;
         ensure!(
@@ -654,6 +655,7 @@ fn check_family_fields(record: &Value, controls: usize) -> Result<()> {
                 && digest.bytes().all(|byte| matches!(byte, b'0'..=b'9' | b'a'..=b'f')),
             "coefficient digest {digest} is no lowercase sha256"
         );
+        ensure!(distinct.insert(digest), "coefficient digest {digest} repeats within a record");
     }
     Ok(())
 }
@@ -664,8 +666,15 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
     ensure!(record["arm"] == arm, "record holds another arm");
     let family = record_family(record)?;
     ensure!(family == identity.control.label(), "record was computed with the {family} control");
-    if let Some(seeds) = record.get("control_seeds") {
-        ensure!(*seeds == json!(identity.ids()), "record lists another control id set");
+    match record.get("control_seeds") {
+        Some(seeds) => {
+            ensure!(*seeds == json!(identity.ids()), "record lists another control id set");
+        }
+        // The free and tied-sign records on file predate the field.
+        None => ensure!(
+            identity.control.second_order().is_none(),
+            "record of the {family} family lists no control ids"
+        ),
     }
     ensure!(
         record.get("channel_class").cloned().unwrap_or(Value::Null) == json!(identity.channel_class),
@@ -706,6 +715,32 @@ fn check_record(record: &Value, arm: &str, identity: &RunIdentity) -> Result<()>
     }
     if identity.control.second_order().is_some() {
         check_family_fields(record, identity.controls)?;
+        check_fit_fields(record, table)?;
+    }
+    Ok(())
+}
+
+/// The fit fields a record of a trend-blind family adds to its ROC-AUC table: the training
+/// scale is a finite non-negative number and each model holds a whole number of Newton
+/// iterations.
+fn check_fit_fields(record: &Value, table: &serde_json::Map<String, Value>) -> Result<()> {
+    let rms = record
+        .get("training_rms")
+        .and_then(Value::as_f64)
+        .context("record of a trend-blind family holds no numeric training scale")?;
+    ensure!(rms.is_finite() && rms >= 0.0, "training scale {rms} is no finite non-negative number");
+    let steps = record
+        .get("newton_iterations")
+        .and_then(Value::as_object)
+        .context("record of a trend-blind family holds no Newton iteration counts")?;
+    ensure!(
+        steps.len() == table.len() && table.keys().all(|name| steps.contains_key(name)),
+        "record holds {} iteration counts for {} models",
+        steps.len(),
+        table.len()
+    );
+    for (name, count) in steps {
+        ensure!(count.is_u64(), "model {name} has no whole iteration count");
     }
     Ok(())
 }
@@ -746,6 +781,8 @@ fn check_digests(record: &Value, digests: &[String]) -> Result<()> {
 
 /// A resumed run skips an existing record only when the record is admitted under the
 /// run's own identity and, for a trend-blind family, holds the digests of the run's forms.
+/// The scores of the record are trusted as the earlier run of the same output directory wrote
+/// them, as for the free controls; no manifest binds them.
 fn check_existing(
     path: &Path,
     arm: &str,
@@ -1931,7 +1968,8 @@ mod tests {
 
     /// The committed records of the two trend-blind families: every record is admitted, the
     /// point stage holds the 19 forms and each draw the first three of them by coefficient
-    /// digest, the two families hold different forms, the point record and draw n agree with
+    /// digest, the digests regenerate from the family seeds, the draws of an arm hold distinct
+    /// resamples, the two families hold different forms, the point record and draw n agree with
     /// the earlier free-control point record and draw n on the four shared models bit for
     /// bit, and each committed summary equals the summary of the records beside it.
     #[test]
@@ -1953,6 +1991,15 @@ mod tests {
             let mut point_stage = None;
             let mut bootstrap_stage = None;
             let mut digests: Option<Value> = None;
+            // The digests regenerate from the seeds of the family, in order.
+            let order = control.second_order().unwrap();
+            let regenerated = json!(
+                family_fields(&trend_blind_columns(order, &CONTROL_SEEDS).unwrap()).unwrap().1
+            );
+            assert_eq!(
+                regenerated.as_array().unwrap().iter().collect::<BTreeSet<_>>().len(),
+                CONTROL_SEEDS.len()
+            );
             for arm in ARMS {
                 let name = format!("point-{arm}.json");
                 let point = read_record(&out_dir.join(&name)).unwrap();
@@ -1961,6 +2008,7 @@ mod tests {
                 same(&point, &reference, &format!("{directory} {arm} point"));
                 let held = point["control_coefficient_sha256"].clone();
                 assert_eq!(*digests.get_or_insert_with(|| held.clone()), held, "{directory} {arm}");
+                assert_eq!(held, regenerated, "{directory} {arm}");
                 let leading = json!(held.as_array().unwrap()[..3]);
                 let associator = auc_of(&point, "B+A").unwrap();
                 above.push(
@@ -1972,6 +2020,10 @@ mod tests {
                 let ours = bootstrap_records(&out_dir, arm, REPLICATES).unwrap();
                 let theirs = bootstrap_records(&earlier, arm, REPLICATES).unwrap();
                 assert_eq!((ours.len(), theirs.len()), (REPLICATES, REPLICATES), "{directory}");
+                // Distinct resamples give distinct scores.
+                let scores: BTreeSet<String> =
+                    ours.iter().map(|draw| draw["auc"].to_string()).collect();
+                assert_eq!(scores.len(), REPLICATES, "{directory} {arm} draws repeat");
                 for (index, (draw, reference)) in ours.iter().zip(&theirs).enumerate() {
                     let label = format!("{directory} {arm} draw {index}");
                     admit(draw, arm, (control, None), &mut bootstrap_stage).unwrap();
@@ -2244,7 +2296,40 @@ mod tests {
             record["control_trend_response"] = json!(trend);
             assert!(check_record(&record, "daily_file", &identity).is_err());
             record["control_coefficient_sha256"] = json!(digests);
+            // The fit fields are required of the family and malformed values are refused.
+            assert!(check_record(&record, "daily_file", &identity).is_err());
+            let names: Vec<String> = record["auc"].as_object().unwrap().keys().cloned().collect();
+            record["training_rms"] = json!(1.5);
+            record["newton_iterations"] =
+                json!(names.iter().map(|name| (name.clone(), 7)).collect::<serde_json::Map<_, _>>());
             assert!(check_record(&record, "daily_file", &identity).is_ok());
+            let sound = record.clone();
+            for (field, bad) in [
+                ("training_rms", json!(-1.0)),
+                ("training_rms", json!("1.5")),
+                ("training_rms", Value::Null),
+                ("newton_iterations", json!([7])),
+                ("newton_iterations", json!({})),
+            ] {
+                let mut altered = sound.clone();
+                altered[field] = bad;
+                assert!(check_record(&altered, "daily_file", &identity).is_err(), "{field}");
+            }
+            for bad in [json!(7.5), json!(-1), json!("7")] {
+                let mut altered = sound.clone();
+                altered["newton_iterations"][&names[0]] = bad;
+                assert!(check_record(&altered, "daily_file", &identity).is_err());
+            }
+            let mut stray = sound.clone();
+            stray["newton_iterations"]["stray"] = json!(7);
+            assert!(check_record(&stray, "daily_file", &identity).is_err());
+            // A record lists its control ids, and its digests are distinct.
+            let mut unlisted = sound.clone();
+            unlisted.as_object_mut().unwrap().remove("control_seeds");
+            assert!(check_record(&unlisted, "daily_file", &identity).is_err());
+            let mut repeated = sound.clone();
+            repeated["control_coefficient_sha256"] = json!([digests[0], digests[0]]);
+            assert!(check_record(&repeated, "daily_file", &identity).is_err());
             record["control_coefficient_sha256"] = json!([digests[0].clone()]);
             assert!(check_record(&record, "daily_file", &identity).is_err());
             record["control_coefficient_sha256"] = json!(["zz", "zz"]);
@@ -2263,6 +2348,7 @@ mod tests {
             record["control_steady_response"] = json!([f64::NAN, 0.0]);
             assert!(check_record(&record, "daily_file", &identity).is_err());
             record["control_steady_response"] = json!(steady);
+            record["control_coefficient_sha256"] = json!(digests);
             assert!(check_record(&record, "daily_file", &identity).is_ok());
         }
         assert!(within_ceiling(0.0) && within_ceiling(FAMILY_RESPONSE_CEILING));
