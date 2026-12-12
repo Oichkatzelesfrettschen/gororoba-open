@@ -21,6 +21,7 @@ pub mod staple_controls;
 pub mod staple_cubic_baselines;
 pub mod staple_logistic;
 pub mod staple_physical;
+pub mod staple_trend_blind;
 pub mod voyager_arrow;
 pub mod voyager_encounter;
 
