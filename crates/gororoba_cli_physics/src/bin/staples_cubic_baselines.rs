@@ -1778,6 +1778,29 @@ mod tests {
         }
     }
 
+    /// The responses a record holds under field equal the ones its columns regenerate to a
+    /// relative 1e-9, so a record whose responses of order 1e-15 were replaced by zeros or by
+    /// other values under the ceiling fails, where an absolute tolerance near the ceiling would
+    /// admit it.
+    fn assert_regenerated(record: &Value, field: &str, expected: &[f64], label: &str) {
+        let held: Vec<f64> = serde_json::from_value(record[field].clone()).unwrap();
+        assert_eq!(held.len(), expected.len(), "{label} {field}");
+        for (value, generated) in held.into_iter().zip(expected) {
+            let scale = value.abs().max(generated.abs());
+            assert!(
+                value == *generated || (value - generated).abs() <= 1e-9 * scale,
+                "{label} {field}: {value} vs {generated}"
+            );
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "control_trend_response")]
+    fn regenerated_responses_refuse_values_replaced_under_the_ceiling() {
+        let record = json!({"control_trend_response": [0.0, 1.2e-15]});
+        assert_regenerated(&record, "control_trend_response", &[1.2e-15, 3.4e-16], "zeroed");
+    }
+
     /// The steady responses a record holds equal the ones its columns generate, and both lie
     /// under the ceiling 1e-12 of the instrument check of the lag-order predictions.
     fn assert_steady_response(record: &Value, expected: &[f64], label: &str) {
@@ -1994,9 +2017,10 @@ mod tests {
             let mut digests: Option<Value> = None;
             // The digests regenerate from the seeds of the family, in order.
             let order = control.second_order().unwrap();
-            let regenerated = json!(
-                family_fields(&trend_blind_columns(order, &CONTROL_SEEDS).unwrap()).unwrap().1
-            );
+            let columns = trend_blind_columns(order, &CONTROL_SEEDS).unwrap();
+            let (trend, digest_list) = family_fields(&columns).unwrap();
+            let steady = steady_responses(&columns);
+            let regenerated = json!(digest_list);
             assert_eq!(
                 regenerated.as_array().unwrap().iter().map(Value::to_string).collect::<BTreeSet<_>>().len(),
                 CONTROL_SEEDS.len()
@@ -2010,6 +2034,9 @@ mod tests {
                 let held = point["control_coefficient_sha256"].clone();
                 assert_eq!(*digests.get_or_insert_with(|| held.clone()), held, "{directory} {arm}");
                 assert_eq!(held, regenerated, "{directory} {arm}");
+                let label = format!("{directory} {arm} point");
+                assert_regenerated(&point, "control_steady_response", &steady, &label);
+                assert_regenerated(&point, "control_trend_response", &trend, &label);
                 let leading = json!(held.as_array().unwrap()[..3]);
                 let associator = auc_of(&point, "B+A").unwrap();
                 above.push(
@@ -2032,6 +2059,8 @@ mod tests {
                     admit(draw, arm, (control, None), &mut bootstrap_stage).unwrap();
                     same(draw, reference, &label);
                     assert_eq!(draw["control_coefficient_sha256"], leading, "{label}");
+                    assert_regenerated(draw, "control_steady_response", &steady[..3], &label);
+                    assert_regenerated(draw, "control_trend_response", &trend[..3], &label);
                 }
             }
             let identity =
