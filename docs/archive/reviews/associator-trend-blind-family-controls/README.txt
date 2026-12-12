@@ -14,7 +14,7 @@ reviewer and agy as adversarial reviewer on one brief (db2a3a6e, 84bebaaa, b9e7e
 readers the owner asked for at 0142be9d: muse-ember-1.1-free through opencode with tools, and
 glm-4.7-flash as a single prompt without tools (no free GLM route with tools answered). The Advisor
 read last at 60351af5. reconciliation.txt lists 30 rows, each checked against its cited source:
-19 fixed, 8 boundary, 2 refuted, 1 checked without change.
+19 fixed, 8 boundary, 1 refuted, 2 checked without change.
 
 Result. Both first-pass readers recomputed the verdicts from the committed records, and no later
 reader moved one: T0 and Q1 hold; W1 to W5 and Q2 to Q5 fail. The reviews changed the reading, the tests and
