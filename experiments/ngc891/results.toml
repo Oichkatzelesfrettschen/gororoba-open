@@ -1,5 +1,5 @@
 prediction_commit = "d91cc377"
-verdict = "Both criteria hold on the common mask. A single disk leaves residuals that mix model error with extraplanar light. The fit does not identify a physical thick disk."
+verdict = "Both criteria hold on the common mask. Single-disk residuals cannot separate extraplanar light from model error. The fit does not identify a physical thick disk."
 evidence = "CDS Pan-STARRS DR1 r HiPS pixels, uncalibrated here. Both fits use the same foreground screen. The unavailable historical fit and its statements cannot be reconstructed."
 sample = "3625 finite 4x4 medians at block centers. 1812 in the outer band. Pixel scale 1.575003 arcsec, FITS reference pixel (320,320)."
 coordinates = "E = -(column-320)*scale, N = (row-320)*scale, one-based FITS. R = abs(N cos PA + E sin PA), z = N sin PA - E cos PA."
