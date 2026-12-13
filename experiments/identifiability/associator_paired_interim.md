@@ -19,7 +19,7 @@ The 102 results reuse 34 draw indices. The three arms share the file
 resamples. Each row still needs at least 98 positive gains out of 100.
 With 34 positives, each slot arm needs at least 64 of its remaining 66.
 Do not extrapolate from this prefix. A final count below 98 in any row
-refutes the joint [forecast](associator_conditional_predictions.toml)
+fails the joint [forecast](associator_conditional_predictions.toml)
 at edeec4db. Report all six counts even on failure.
 
 ## Two different contrasts
@@ -58,3 +58,13 @@ Decimal and binary calculations agree within 1e-14. The final report
 requires both families, full draw coverage, successful runner and
 verifier exits and reconciliation of the six counts against the raw
 summaries. Keep this dated snapshot separate from that report.
+
+The forecast SHA-256 at edeec4db is
+`9414328ac0085e8286801c05e6ca69ba8806b9363156dcf40659e9f751dd6d30`.
+Draws run from 0 through 99. Each draw and arm crosses 20 control
+choices (absent or one of 19 seeds) with both binary switches A and S.
+This gives 80 AUCs. The earlier three controls plus absence give 16.
+The smallest slot gains in table order are +0.00041790, +0.00020596
+and +0.00020884. The anchor tolerance never sets a sign. The threshold
+describes resampling stability and supplies neither a p-value nor a
+confidence interval.
