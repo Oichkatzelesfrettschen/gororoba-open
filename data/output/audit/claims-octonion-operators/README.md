@@ -58,8 +58,9 @@ first field as id and the second as note in the following command.
       --regen-toml false
 
 Export the control plane, then run `make registry-integrity` and
-`make registry-build-semantic-atoms`. Verify the generated claim set
-with `make registry-verify-semantic-atoms`.
+`make registry-build-semantic-atoms`. Run `make registry-build-evidence-provenance`
+to refresh derivation steps from the new skeletons. Verify the claim set
+with `make registry-verify-semantic-atoms` and `make registry-verify-evidence-provenance`.
 
 C-221 concerns the standard real tower in the surveyed dimensions.
 C-416 covers the standard tower over an ordered field at every level.
