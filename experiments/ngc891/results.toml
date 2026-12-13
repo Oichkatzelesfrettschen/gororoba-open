@@ -1,0 +1,25 @@
+prediction_commit = "d91cc377"
+verdict = "Both criteria hold on the common mask. A single disk leaves residuals that mix model error with extraplanar light. The fit does not identify a physical thick disk."
+evidence = "CDS Pan-STARRS DR1 r HiPS pixels, uncalibrated here. Both fits use the same foreground screen. The unavailable historical fit and its statements cannot be reconstructed."
+sample = "3625 finite 4x4 medians at block centers. 1812 in the outer band. Pixel scale 1.575003 arcsec, FITS reference pixel (320,320)."
+coordinates = "E = -(column-320)*scale, N = (row-320)*scale, one-based FITS. R = abs(N cos PA + E sin PA), z = N sin PA - E cos PA."
+model = "sky + exp(-tau exp(-abs(z-offset)/hd - R/rd)) times sum of I (R/L) K1(R/L) exp(-abs(z-offset)/H). K1 is the modified Bessel function of the second kind."
+solver = "SciPy 1.18.1 least_squares, soft_l1, x_scale=jac, f_scale=0.09238586 (1.4826 MAD above 100 arcsec). Minimum cost among starts. Residual images are data minus model in FITS row order, nan outside mask."
+parameters = ["sky","tau","hd","rd","offset","I1","L1","H1","I2","L2","H2"]
+lower = [-1,0,1,20,-10,0,20,2,0,20,20]
+upper = [1,15,25,800,10,100,500,20,100,500,120]
+initial = [0,2,5,200,0,8,110,12,1,130,25]
+starts_H2 = [25,45,85]
+statistics = ["RMS","median absolute residual","outer median absolute residual","n log(RSS/n) + k log(n)"]
+interpretation = "BIC drops 81.53, outer error drops 4.1 percent, whole-mask median error rises 0.4 percent. The robust optimum differs from the Gaussian optimum. Spatial correlation and unmodeled stars limit the descriptive BIC comparison."
+sensitivity = "Both primary amplitudes reach the cap and L2 reaches its floor. Raising both amplitude caps to 1000 and lowering the L2 floor to 5 gives BIC -8615.58 and -8708.77, outer errors 0.09514 and 0.09020. Now hd and H2 reach bounds. Scale estimates remain unstable."
+
+[single]
+image = "disk1.csv"
+fit = [-0.25313547,4.71686534,19.86550525,245.20148662,1.18375973,100,86.48324493,10.95374997]
+metrics = [0.30293651,0.10329254,0.09684174,-8592.61738]
+
+[double]
+image = "disk2.csv"
+fit = [-0.256805294,4.68194950,19.6848827,263.230510,1.32412850,100,91.1688848,10.4368177,36.7729989,20,24.3953334]
+metrics = [0.29853498,0.10372169,0.09290441,-8674.14256]
