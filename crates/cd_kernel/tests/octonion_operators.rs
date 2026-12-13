@@ -97,6 +97,8 @@ fn octonion_associators_and_inner_derivations() {
         let pair = (rank(&original), rank(&inner));
         assert_eq!(pair, (3, 2), "shift {p}");
         assert_eq!(pair.1 + constraint_rank(p), DIM, "shift {p}");
+        original.extend(inner);
+        assert_eq!(rank(&original), pair.0, "joint span for shift {p}");
         ranks.0 += pair.0;
         ranks.1 += pair.1;
     }

@@ -9504,6 +9504,7 @@ id = "C-1800"
 last_verified = "2026-12-13"
 statement = "The historical operator [L_a,L_b] - L_[a,b] vanishes in associative algebras. On real octonions it equals minus twice the associator A(a,b,-). The 21 unordered distinct imaginary basis pairs give independent maps, each failing Leibniz."
 status = "Verified"
+status_note = "2026-12-13: The v48 assertion above dimension eight remains historical only. The source split retires its generalization pending separate higher-level evidence."
 where_stated = "src/scripts/analysis/cd_algebraic_experiments_v48.py; data/csv/cd_algebraic_experiments_v48.json; crates/cd_kernel/tests/octonion_operators.rs"
 
 [[claim]]
@@ -9802,7 +9803,8 @@ id = "C-221"
 last_verified = "2026-02-01"
 statement = "In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+status_note = "2026-12-13: The ordered-tower argument establishes the real cases independently of the numerical search."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"
 
 [[claim]]
 id = "C-222"
@@ -9823,6 +9825,7 @@ id = "C-224"
 last_verified = "2026-02-01"
 statement = "Alternating associator maps span dimension 0 in the real quaternions and 21 in the real octonions. The octonion derivation subspace has dimension 14. The historical samples at dimensions 16 and 32 attain the sample limit of 50, which gives only a lower bound."
 status = "Verified"
+status_note = "2026-12-13: Exact octonion ranks and containment pass. The reported higher-level sample counts remain historical."
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; crates/cd_kernel/tests/octonion_operators.rs"
 
 [[claim]]
@@ -10634,6 +10637,7 @@ id = "C-337"
 last_verified = "2026-02-01"
 statement = "In the real octonions the inner derivations D(a,b) = [L_a,L_b] + [L_a,R_b] + [R_a,R_b] satisfy Leibniz and span the 14-dimensional derivation algebra. Equivalently D(a,b)x = [[a,b],x] - 3 A(a,b,x), with A(a,b,x) = (ab)x - a(bx)."
 status = "Verified"
+status_note = "2026-12-13: Event 245 falsifies the historical operator identification. The corrected three-commutator formula passes the exact octonion test, including rank and Leibniz. C-1800 preserves the old operator."
 where_stated = "crates/cd_kernel/tests/octonion_operators.rs; Baez, The Octonions, equation (14), arXiv:math/0105155v4"
 
 [[claim]]
@@ -11199,7 +11203,8 @@ id = "C-416"
 last_verified = "2026-02-02"
 statement = "In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`"
+status_note = "2026-12-13: Standard doubling over ordered fields excludes nontrivial idempotents. The split complex algebra refutes the original unrestricted wording."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"
 
 [[claim]]
 id = "C-417"
