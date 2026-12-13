@@ -12,7 +12,7 @@ updated = "2026-08-01"
 authoritative = true
 status = "active"
 status_token = "ACTIVE"
-document_count = 169
+document_count = 170
 [[owner]]
 path = "README_GPU_STEPS.md"
 owner_group = "project"
@@ -973,5 +973,10 @@ removal_status = "active"
 
 [[owner]]
 path = "docs/archive/reviews/octonion-operators/record.md"
+owner_group = "project"
+removal_status = "active"
+
+[[owner]]
+path = "experiments/identifiability/associator_paired_interim.md"
 owner_group = "project"
 removal_status = "active"

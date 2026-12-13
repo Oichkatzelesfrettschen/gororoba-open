@@ -218,6 +218,7 @@ credentials.*
 # This keeps opportunistic LLM-spam markdown out of the repo while permitting
 # real report artifacts that have ownership and removal policy.
 *.md
+!experiments/identifiability/associator_paired_interim.md
 !docs/THEOREMS.md
 !docs/REQUIREMENTS.md
 !docs/requirements/
