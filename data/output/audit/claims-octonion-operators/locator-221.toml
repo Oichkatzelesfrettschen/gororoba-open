@@ -1,0 +1,5 @@
+claim_id = "C-221"
+expected_statement = "In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"

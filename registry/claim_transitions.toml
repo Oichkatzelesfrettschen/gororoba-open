@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 244
+event_count = 245
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5281,3 +5281,26 @@ transition_spec_sha256 = "10c60452c44da262ba44f975f6971a3f971ba8239907232d65d6e7
 proposal_key = "staples-trend-blind-cubic-families"
 canonical_claim_id = "C-1799"
 relation_kind = "refines"
+
+[[transition]]
+event_id = 245
+transition_key = "octonion-associator-and-inner-derivation"
+source_claim_id = "C-337"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "All 21 distinct unordered imaginary basis pairs fail Leibniz for the historical operator. The three-commutator formula passes on all products and spans the kernel in each XOR shift."
+rationale = "The original operator equals minus twice the associator on octonions. Preserve that experiment separately. C-337 retains the derivation question with the operator of Baez equation (14) and new exact evidence."
+unresolved_assumptions = ["The historical higher-level numerical observations remain outside the octonion rank test."]
+evidence_artifact_ids = ["ASOT-0380"]
+experiment_ids = []
+actor = "codex"
+reason = "Separate the historical associator experiment from the corrected derivation formula."
+transition_timestamp = "2026-12-13T17:35:07Z"
+transition_spec_sha256 = "6edb79b117a4558e7f68dfb36e3369abf6cfc08218a67eb0429dc0ef99d140a5"
+
+[[transition.successors]]
+proposal_key = "octonion-associator-operator"
+canonical_claim_id = "C-1800"
+relation_kind = "source_split"

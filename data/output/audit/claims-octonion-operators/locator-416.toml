@@ -1,0 +1,5 @@
+claim_id = "C-416"
+expected_statement = "In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"

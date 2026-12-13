@@ -1,0 +1,5 @@
+claim_id = "C-337"
+expected_statement = "Inner derivation: D(a,b) = [L_a, L_b] - L_{[a,b]} = 0 at dim<=4 (associative) and D != 0 at dim>=8. At dim=8, D(a,b) generates the G2 Lie algebra of derivations of the octonions. At dim>=16, D(a,b) is nonzero but no longer a derivation of the algebra."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`"
+statement = "In the real octonions the inner derivations D(a,b) = [L_a,L_b] + [L_a,R_b] + [R_a,R_b] satisfy Leibniz and span the 14-dimensional derivation algebra. Equivalently D(a,b)x = [[a,b],x] - 3 A(a,b,x), with A(a,b,x) = (ab)x - a(bx)."
+where_stated = "crates/cd_kernel/tests/octonion_operators.rs; Baez, The Octonions, equation (14), arXiv:math/0105155v4"

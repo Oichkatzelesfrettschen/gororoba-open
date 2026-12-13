@@ -1,0 +1,5 @@
+claim_id = "C-224"
+expected_statement = "Inner derivation space dimension: D(a,b)(x) = A(a,b,x) - A(b,a,x) spans a 0-dim space at dim=4 (quaternions are associative, all A=0), 21-dim space at dim=8 (octonions), confirming C-203. At dim=16 and dim=32, the space saturates at 50 (limited by n_pairs=50). The 21-dim space at dim=8 contains a 14-dim Lie algebra g2 (the actual derivation algebra), with the remaining 7 dimensions failing the Leibniz rule."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "Alternating associator maps span dimension 0 in the real quaternions and 21 in the real octonions. The octonion derivation subspace has dimension 14. The historical samples at dimensions 16 and 32 attain the sample limit of 50, which gives only a lower bound."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; crates/cd_kernel/tests/octonion_operators.rs"

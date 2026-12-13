@@ -9500,6 +9500,14 @@ status_note = "verified_constraint"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`"
 
 [[claim]]
+id = "C-1800"
+last_verified = "2026-12-13"
+statement = "The historical operator [L_a,L_b] - L_[a,b] vanishes in associative algebras. On real octonions it equals minus twice the associator A(a,b,-). The 21 unordered distinct imaginary basis pairs give independent maps, each failing Leibniz."
+status = "Verified"
+status_note = "2026-12-13: The v48 assertion above dimension eight remains historical only. The source split retires its generalization pending separate higher-level evidence."
+where_stated = "src/scripts/analysis/cd_algebraic_experiments_v48.py; data/csv/cd_algebraic_experiments_v48.json; crates/cd_kernel/tests/octonion_operators.rs"
+
+[[claim]]
 id = "C-181"
 last_verified = "2026-02-01"
 statement = "Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at any CD dimension. Relative deviation 1.7 (dim=4) to 2.6 (dim=64). The fundamental identity U_a(U_b(x)) = U_{U_a(b)}(x) also fails everywhere (deviation 1.7-3.0). CD algebras are Jordan-admissible but not Jordan algebras."
@@ -9664,10 +9672,10 @@ where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/cs
 [[claim]]
 id = "C-203"
 last_verified = "2026-02-01"
-statement = "Inner derivation D(a,b)(c) = A(a,b,c) - A(b,a,c) is generically NOT a derivation. The Leibniz rule D(xy) = D(x)y + xD(y) fails for random (a,b) at ALL non-associative dims (8+). Max deviation is O(1) (6-9). This explains why C-178 found derivation map dimension 21 at dim=8 instead of 14 (G2): most D(a,b) maps are not actual derivations."
+statement = "The alternating associator map x -> A(a,b,x) - A(b,a,x) can fail Leibniz in the real octonions. All 21 unordered pairs of distinct imaginary basis units give failures. The original numerical survey also reports failures in higher dimensions."
 status = "Verified"
 status_note = "verified_constraint"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`; crates/cd_kernel/tests/octonion_operators.rs"
 
 [[claim]]
 id = "C-204"
@@ -9793,9 +9801,10 @@ where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/cs
 [[claim]]
 id = "C-221"
 last_verified = "2026-02-01"
-statement = "Only trivial idempotents (0 and e_0) exist in CD algebras: e_0^2 = e_0 and 0^2 = 0 are EXACT at ALL dims 4-128. No non-trivial idempotent a^2=a found via random search (min||a^2-a||> 0.01 for random unit vectors) or Newton iteration (diverges to NaN at dim>=16). This is consistent with the absence of zero divisors at dim<=8 (since a^2=a implies a(a-e_0)=0)."
+statement = "In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+status_note = "2026-12-13: The ordered-tower argument establishes the real cases independently of the numerical search."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"
 
 [[claim]]
 id = "C-222"
@@ -9814,9 +9823,10 @@ where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/cs
 [[claim]]
 id = "C-224"
 last_verified = "2026-02-01"
-statement = "Inner derivation space dimension: D(a,b)(x) = A(a,b,x) - A(b,a,x) spans a 0-dim space at dim=4 (quaternions are associative, all A=0), 21-dim space at dim=8 (octonions), confirming C-203. At dim=16 and dim=32, the space saturates at 50 (limited by n_pairs=50). The 21-dim space at dim=8 contains a 14-dim Lie algebra g2 (the actual derivation algebra), with the remaining 7 dimensions failing the Leibniz rule."
+statement = "Alternating associator maps span dimension 0 in the real quaternions and 21 in the real octonions. The octonion derivation subspace has dimension 14. The historical samples at dimensions 16 and 32 attain the sample limit of 50, which gives only a lower bound."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+status_note = "2026-12-13: Exact octonion ranks and containment pass. The reported higher-level sample counts remain historical."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; crates/cd_kernel/tests/octonion_operators.rs"
 
 [[claim]]
 id = "C-225"
@@ -10625,9 +10635,10 @@ where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/cs
 [[claim]]
 id = "C-337"
 last_verified = "2026-02-01"
-statement = "Inner derivation: D(a,b) = [L_a, L_b] - L_{[a,b]} = 0 at dim<=4 (associative) and D != 0 at dim>=8. At dim=8, D(a,b) generates the G2 Lie algebra of derivations of the octonions. At dim>=16, D(a,b) is nonzero but no longer a derivation of the algebra."
+statement = "In the real octonions the inner derivations D(a,b) = [L_a,L_b] + [L_a,R_b] + [R_a,R_b] satisfy Leibniz and span the 14-dimensional derivation algebra. Equivalently D(a,b)x = [[a,b],x] - 3 A(a,b,x), with A(a,b,x) = (ab)x - a(bx)."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`"
+status_note = "2026-12-13: Event 245 falsifies the historical operator identification. The corrected three-commutator formula passes the exact octonion test, including rank and Leibniz. C-1800 preserves the old operator."
+where_stated = "crates/cd_kernel/tests/octonion_operators.rs; Baez, The Octonions, equation (14), arXiv:math/0105155v4"
 
 [[claim]]
 id = "C-338"
@@ -11190,9 +11201,10 @@ where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LH),
 [[claim]]
 id = "C-416"
 last_verified = "2026-02-02"
-statement = "The only idempotent elements in any Cayley-Dickson algebra are 0 and 1 (the identity)."
+statement = "In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1."
 status = "Verified"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`"
+status_note = "2026-12-13: Standard doubling over ordered fields excludes nontrivial idempotents. The split complex algebra refutes the original unrestricted wording."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)"
 
 [[claim]]
 id = "C-417"

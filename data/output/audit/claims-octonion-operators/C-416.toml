@@ -1,0 +1,5 @@
+claim_id = "C-416"
+expected_statement = "The only idempotent elements in any Cayley-Dickson algebra are 0 and 1 (the identity)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`"
