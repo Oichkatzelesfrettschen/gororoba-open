@@ -9352,6 +9352,146 @@ abandonment_outcomes = ["A verified replay on the identical inputs and algorithm
 inconclusive_outcomes = ["A held-out fold or epoch gives intervals that differ in sign or inclusion of zero; transfer stays unresolved and the one-fold result keeps its own evidence.", "An input or source identity fails admission; the comparison stays blocked and supplies no numerical verdict."]
 
 [[claim]]
+id = "C-1799"
+last_verified = "2026-12-13"
+statement = "On THEMIS-A seed 42 fold 0 of the E-281 preparation, the 19 window and 19 slot trend-blind cubic forms each have a lower mean ROC AUC increment over the six-feature baseline than the canonical associator in every calibration arm. Only slot member 1004 exceeds the canonical increment in every arm. These are point contrasts. The three-member bootstraps do not estimate uncertainty across all members."
+status = "Provisional"
+where_stated = "experiments/identifiability/associator_trend_blind_family_results.toml; data/output/audit/associator-trend-blind-families/slot/summary.json; data/output/audit/associator-trend-blind-families/window/summary.json"
+evidence_layer = "phenomenological_mapping"
+depth_status = "not_assessed"
+depth_rationale = "The statistical comparison tests detector features. It makes no claim about a physical multiplication law."
+fixed_hyperparameters = ["Six samples", "Three four-lag staples", "Two families with seeds 1000 through 1018", "Fold 0 of seed 42", "Ridge 1e-6"]
+lift_depth_convention = "maximum_interpretive_maps_per_branch"
+intervening_map_count = 14
+computational_stage_count = 14
+
+[[claim.intervening_maps]]
+name = "magnitude_augmentation"
+branch = "associator"
+description = "Augment each GSE magnetic vector with its Euclidean magnitude."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "overlapping_staple_embedding"
+branch = "associator"
+description = "Pack four consecutive augmented vectors into R16 and use three overlapping staples spanning six field samples."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "cayley_dickson_associator_norm"
+branch = "associator"
+description = "Compute the Euclidean norm of (ab)c-a(bc) using the 16D Cayley-Dickson multiplication table."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "norm_product_normalization"
+branch = "associator"
+description = "Divide by the product of staple norms plus 1e-30."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "magnitude_augmentation"
+branch = "bispectrum"
+description = "Take the four staple channels Bx, By, Bz and |B| of each of the six rows of the window."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "six_point_dft"
+branch = "bispectrum"
+description = "Compute the six-point discrete Fourier transform X[f] of each channel for f = 0 to 3."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "bispectrum_numbers"
+branch = "bispectrum"
+description = "Form per channel X0 |X1|^2, X0 |X2|^2 and the real and imaginary parts of X1 X1 conj(X2) and X1 X2 conj(X3): six real numbers per channel, 24 per window."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "projected_cubic_coefficients"
+branch = "trend_blind"
+description = "Project seeded Gaussian coefficients onto the trend and window or trend and slot null space, remove the same-support associator span and match its coefficient norm."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "normalized_contraction"
+branch = "trend_blind"
+description = "Contract three consecutive staples and divide the norm by the product of their norms plus 1e-30."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "geometric_feature_construction"
+branch = "logistic_models"
+description = "Construct the six baseline features of C-1741 (magnitude change and pair angle at k+3/k+4, six-sample cumulative and maximum rotation, calibrated PVI, maximum determinant magnitude of consecutive increment triples) from the E-281 preparation path."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "fixed_log_transform"
+branch = "logistic_models"
+description = "Apply ln(score + 1e-12) to the six baseline features and the associator score and store them as f32."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "column_selection"
+branch = "logistic_models"
+description = "Select the baseline columns, and per model the 24 bispectrum columns (S), one control column (R: a sampled trend-blind cubic form) and the associator column (A): each family fits B, B+A, B+S and B+S+A and repeats these four models with one control column per fit. The enumerated-family figures of the claim read B, B+A and B+R; the curvature figures also read the models that hold S."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "training_standardization"
+branch = "logistic_models"
+description = "Fit the mean and population standard deviation of each selected column on training rows with training-file multiplicities."
+kind = "computational"
+
+[[claim.intervening_maps]]
+name = "ridge_logistic_fit"
+branch = "logistic_models"
+description = "Fit an intercept and one slope per selected column with ridge 1e-6 and the shared Newton procedure; score held-out rows by ROC-AUC and take differences of ROC-AUC between nested models."
+kind = "computational"
+
+[[claim.fitted_parameters]]
+branch = "fixed_feature_scores"
+count = 0
+names = []
+training_boundary = "The associator, trend-blind and bispectrum columns have fixed coefficients; the seed sequence is fixed before any fit."
+
+[[claim.fitted_parameters]]
+branch = "daily_file_rms"
+count = 1
+names = ["increment_rms_daily_file"]
+training_boundary = "One scale per complete daily file, including future rows; the scale of a held-out file reads that file."
+
+[[claim.fitted_parameters]]
+branch = "pooled_training_rms"
+count = 1
+names = ["increment_rms_training"]
+training_boundary = "One pooled scale per training split or resampled training multiset."
+
+[[claim.fitted_parameters]]
+branch = "preceding_input_row_rms"
+count = 1
+names = ["increment_rms_preceding_256"]
+training_boundary = "One local RMS per score from 256 preceding parsed-row increments; the count describes one estimator instance."
+
+[[claim.fitted_parameters]]
+branch = "logistic_largest_model"
+count = 97
+names = ["intercept", "slope_dbdt", "slope_rot", "slope_cumrot6", "slope_maxrot6", "slope_pvi6", "slope_gram6", "slope_bis00", "slope_bis01", "slope_bis02", "slope_bis03", "slope_bis04", "slope_bis05", "slope_bis06", "slope_bis07", "slope_bis08", "slope_bis09", "slope_bis10", "slope_bis11", "slope_bis12", "slope_bis13", "slope_bis14", "slope_bis15", "slope_bis16", "slope_bis17", "slope_bis18", "slope_bis19", "slope_bis20", "slope_bis21", "slope_bis22", "slope_bis23", "slope_control", "slope_assoc", "mean_dbdt", "mean_rot", "mean_cumrot6", "mean_maxrot6", "mean_pvi6", "mean_gram6", "mean_bis00", "mean_bis01", "mean_bis02", "mean_bis03", "mean_bis04", "mean_bis05", "mean_bis06", "mean_bis07", "mean_bis08", "mean_bis09", "mean_bis10", "mean_bis11", "mean_bis12", "mean_bis13", "mean_bis14", "mean_bis15", "mean_bis16", "mean_bis17", "mean_bis18", "mean_bis19", "mean_bis20", "mean_bis21", "mean_bis22", "mean_bis23", "mean_control", "mean_assoc", "std_dbdt", "std_rot", "std_cumrot6", "std_maxrot6", "std_pvi6", "std_gram6", "std_bis00", "std_bis01", "std_bis02", "std_bis03", "std_bis04", "std_bis05", "std_bis06", "std_bis07", "std_bis08", "std_bis09", "std_bis10", "std_bis11", "std_bis12", "std_bis13", "std_bis14", "std_bis15", "std_bis16", "std_bis17", "std_bis18", "std_bis19", "std_bis20", "std_bis21", "std_bis22", "std_bis23", "std_control", "std_assoc"]
+training_boundary = "The largest model B+S+R+A fits an intercept, 32 slopes and 64 standardization parameters per arm and draw on the training multiset alone, in every family; every nested model fits the subset of its own columns, and every bootstrap draw refits all parameters."
+
+[claim.decisive_experiment]
+experiment_ids = ["E-281"]
+protocol_artifact = "experiments/identifiability/associator_trend_blind_family_predictions.toml"
+protocol_sha256 = "59985cdd8b8da307ca4941da8e5dd5794bf285a80a30028e331c3d8139e6fb17"
+description = "Compare mean and individual ROC AUC increments on the E-281 fold, using the 19 point records per family and arm."
+
+[claim.what_would_verify_refute]
+verification_outcomes = ["Both family means lie below the canonical gain and only one slot member exceeds it in every arm."]
+revision_outcomes = ["A correction changes the label mask or a contrast."]
+abandonment_outcomes = ["A replay changes the winning set or reverses either mean comparison."]
+inconclusive_outcomes = ["A different archive gives a different order."]
+
+[[claim]]
 id = "C-180"
 last_verified = "2026-02-01"
 statement = "Inner product preservation <ax,ay> =||a||^2 <x,y> holds EXACTLY at composition dimensions (dim <= 8) and FAILS at dim >= 16. Mean deviation decreases with dim: 0.106 (dim=16), 0.092 (dim=64), 0.062 (dim=128). This is equivalent to the norm composition property."
