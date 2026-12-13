@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-13T02:55:16Z"
+transition_key = "staples-associator-trend-blind-controls"
+source_claim_id = "C-1741"
+expected_prior_status = "Verified"
+experiment_verdict = "SurvivesChallenge"
+evidence_artifact_ids = ["LOCAL-ASSOCIATOR-TREND-BLIND-FAMILIES"]
+exercised_falsifier = "Does either family uniformly match the canonical ROC AUC increment over the original baseline?"
+proposed_claim_status = "Verified"
+rationale = "The comparison preserves the original positive increment. One slot member exceeds the canonical gain, limiting attribution to the associator."
+unresolved_assumptions = ["Correlated calibration arms on a single fold", "Only three members per family enter the bootstrap", "Physical interpretation remains untested"]
+actor = "research"
+reason = "Record the two trend-blind control families as a bounded refinement."
+expected_source_state_sha256 = "12d2afe6ad5a820dc0fe40e95a6c1ee67590ba6812a5b84ff7d8e22c215056e9"
+expected_claim_id_max = 1798
+
+[[successor]]
+proposal_key = "staples-trend-blind-cubic-families"
+statement = "On THEMIS-A seed 42 fold 0 of the E-281 preparation, the 19 window and 19 slot trend-blind cubic forms each have a lower mean ROC AUC increment over the six-feature baseline than the canonical associator in every calibration arm. Only slot member 1004 exceeds the canonical increment in every arm. These are point contrasts. The three-member bootstraps do not estimate uncertainty across all members."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Retained point records of staples-cubic-baselines, daily_file, frozen_training and prewindow_rolling, in data/output/audit/associator-trend-blind-families"
+required_falsifier = "Recompute every B+R minus B from the point records. A family mean reaching B+A minus B, a second winner, or slot 1004 failing to exceed it in any arm refutes the ordering."
+where_stated = ["experiments/identifiability/associator_trend_blind_family_results.toml", "data/output/audit/associator-trend-blind-families/slot/summary.json", "data/output/audit/associator-trend-blind-families/window/summary.json"]
+evidence_artifact_ids = ["LOCAL-ASSOCIATOR-TREND-BLIND-FAMILIES"]
+predecessor_relation_kind = "refines"

@@ -1,0 +1,98 @@
+--- a/crates/gororoba_cli_physics/src/bin/staples_cubic_baselines.rs
++++ b/crates/gororoba_cli_physics/src/bin/staples_cubic_baselines.rs
+@@ -1430,5 +1430,25 @@
+         .context("prepare the admitted E-281 dataset")?;
+     eprintln!("prepared {} rows, {} files", data.labels.len(), data.files.len());
+-    let controls = control_columns(&identity)?;
++    let mut controls = control_columns(&identity)?;
++    ensure!(
++        identity.controls == 6 && matches!(args.stage, Stage::Point),
++        "conditional point only"
++    );
++    let slot =
++        gororoba_cli_physics::staple_trend_blind::CubicFormFamily::trend_blind(SecondOrder::Slot)?;
++    let (res, proj) = slot.split_member(1004);
++    let form = |tensor| ControlColumn::Form {
++        tensor,
++        order: SecondOrder::Slot,
++    };
++    controls.clear();
++    controls.extend([
++        ControlColumn::ParityCurvature,
++        ControlColumn::SecondDifferenceEnergy,
++        ControlColumn::Tensor(enumerated_relabeled_tensors(0)?.remove(2)),
++        form(slot.member(1004)),
++        form(res),
++        form(proj),
++    ]);
+     let steady_response = steady_responses(&controls);
+     let family = match identity.control.second_order() {
+@@ -1477,5 +1497,24 @@
+     let test_counts_fixed = unit_counts(test_ids, data.files.len());
+     let test_rows = selected_rows(&data, &test_counts_fixed);
+-    let models = identity.models();
++    let mut models = identity.models();
++    models.clear();
++    for (name, cols) in [
++        ("B", vec![]),
++        ("B+A", vec![6]),
++        ("B+Cp", vec![31]),
++        ("B+Cp+R", vec![31, 33]),
++        ("B+C2", vec![32]),
++        ("B+C2+R", vec![32, 33]),
++        ("B+R", vec![33]),
++        ("B+1004", vec![34]),
++        ("B+residual", vec![35]),
++        ("B+projection", vec![36]),
++        ("B+Cp+A", vec![31, 6]),
++        ("B+S+Cp+C2", (7..33).collect()),
++        ("B+S+Cp+C2+R", (7..34).collect()),
++        ("B+S+Cp+C2+A", (7..33).chain([6]).collect()),
++    ] {
++        models.push((name.to_string(), (0..6).chain(cols).collect()));
++    }
+     match args.stage {
+         Stage::Point => {
+@@ -1497,4 +1536,7 @@
+                 let mut record = evaluate_arm(&data, &mut wide, arm, &models, &split, &identity)?;
+                 stamp(&mut record);
++                record["control_family"] = json!("conditional");
++                record["control_seeds"] =
++                    json!(["Cp", "C2", "0213", "slot1004", "residual", "projection"]);
+                 write_atomic(&path, &record)?;
+             }
+--- a/crates/gororoba_cli_physics/src/staple_trend_blind.rs
++++ b/crates/gororoba_cli_physics/src/staple_trend_blind.rs
+@@ -953,2 +953,32 @@
+     }
+ }
++
++
++impl CubicFormFamily {
++    pub fn split_member(&self, seed: u64) -> (RealCubicTensor, RealCubicTensor) {
++        let mut residual = self.member(seed);
++        let mut projection = self.member(seed);
++        for (columns, _) in &self.blocks {
++            let mut basis = vec![];
++            for direction in &self.excluded {
++                let mut part: Vec<f64> = columns.iter().map(|&i| direction[i]).collect();
++                remove_components(&mut part, &basis);
++                let n = norm(&part);
++                if n > 1e-10 {
++                    for v in &mut part {
++                        *v /= n;
++                    }
++                    basis.push(part);
++                }
++            }
++            assert_eq!(basis.len(), 2);
++            let mut block: Vec<f64> = columns.iter().map(|&i| residual.terms[i].3).collect();
++            remove_components(&mut block, &basis);
++            for (&col, r) in columns.iter().zip(block) {
++                residual.terms[col].3 = r;
++                projection.terms[col].3 -= r;
++            }
++        }
++        (residual, projection)
++    }
++}

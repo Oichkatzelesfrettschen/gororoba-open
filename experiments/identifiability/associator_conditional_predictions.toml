@@ -1,0 +1,6 @@
+scope = "THEMIS-A, E-281 seed 42 fold 0, 256-row warmup. Check every raw digest and retained row-to-label hash. Require control AUC agreement to 1e-6 before interpreting."
+bit_exchange = "Identity channel order and lag order 0213. Predict a positive ROC AUC increment over B+Cp, B+C2 and B+S+Cp+C2 separately in each calibration arm."
+ablation = "Remove the orthogonal projection of slot 1004 onto both same-support associators independently in each output component. Predict the residual gain over B falls below the canonical increment in every arm. Compare the projection alone as a control."
+bootstrap = "Predict positive mean conditional increment of A over B+S+R across all 19 slot members and separately across all 19 window members in at least 98 of 100 paired file refits per arm."
+spearman = "On the first 256 post-warmup six-sample windows of each admitted file, pool ranks with average ties. Predict descending mean Spearman correlation with parity curvature in the order class 0, slot members, class 2, class 4. Use all 192 enumerated and 19 slot forms. Any inversion or tie refutes."
+external = "For the 166 THEMIS-D dates of C-1754, freeze training on A before scoring D. Predict positive increments of A over B and B+Cp and of bit exchange over B+C2 in both years. The retrospective archive can test new contrasts but cannot establish untouched discovery."

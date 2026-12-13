@@ -1,0 +1,6 @@
+input = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=640&height=640&fov=0.28&projection=TAN&coordsys=icrs&ra=35.6392&dec=42.3491&format=fits"
+sha256 = "2407683dce2fff21068b97571f299399983ae6677e5397bc16ac003cc2b3ff5b"
+control = "Refit one projected exponential disk with the same sky, mask and foreground exponential dust screen as two disks. The original fit is unavailable."
+sample = "Center on request, PA 22 degrees east of north. Use finite four-pixel block medians within 360 arcsec along and 120 across. Exclude the central 60 arcsec along the major axis to limit bulge contamination."
+test = "Fit with robust least squares. Predict two disks lower BIC by over 10 and reduce median absolute residual at 30 to 90 arcsec from plane. Either miss refutes the joint prediction."
+limits = "Gaussian RSS BIC treats blocks as independent and is descriptive. A broad component may include scattered light or sky error."

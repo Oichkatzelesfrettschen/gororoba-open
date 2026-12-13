@@ -1,0 +1,48 @@
+prediction_commit = "d91cc377"
+verdict = "Both criteria hold on the common mask. Single-disk residuals cannot separate extraplanar light from model error. The fit does not identify a physical thick disk."
+evidence = "CDS Pan-STARRS DR1 r HiPS pixels, uncalibrated here. Both fits use the same foreground screen. The unavailable historical fit and its statements cannot be reconstructed."
+sample = "3625 finite 4x4 medians at block centers. 1812 in the outer band. Pixel scale 1.575003 arcsec, FITS reference pixel (320,320)."
+coordinates = "E = -(column-320)*scale, N = (row-320)*scale, one-based FITS. R = abs(N cos PA + E sin PA), z = N sin PA - E cos PA."
+model = "sky + exp(-tau exp(-abs(z-offset)/hd - R/rd)) times sum of I (R/L) K1(R/L) exp(-abs(z-offset)/H). K1 is the modified Bessel function of the second kind."
+solver = "SciPy 1.18.1 least_squares, soft_l1, x_scale=jac, f_scale=0.09238586 (1.4826 MAD above 100 arcsec). Minimum cost among starts. Residual images are data minus model in FITS row order, nan outside mask."
+parameters = ["sky","tau","hd","rd","offset","I1","L1","H1","I2","L2","H2"]
+lower = [-1,0,1,20,-10,0,20,2,0,20,20]
+upper = [1,15,25,800,10,100,500,20,100,500,120]
+initial = [0,2,5,200,0,8,110,12,1,130,25]
+starts_H2 = [25,45,85]
+statistics = ["RMS","median absolute residual","outer median absolute residual","n log(RSS/n) + k log(n)"]
+interpretation = "BIC drops 81.53, outer error drops 4.1 percent, whole-mask median error rises 0.4 percent. The robust optimum differs from the Gaussian optimum. Spatial correlation and unmodeled stars limit the descriptive BIC comparison."
+sensitivity = "Both primary amplitudes reach the cap and L2 reaches its floor. Raising both amplitude caps to 1000 and lowering the L2 floor to 5 gives BIC -8615.58 and -8708.77, outer errors 0.09514 and 0.09020. Now hd and H2 reach bounds. Scale estimates remain unstable."
+
+[single]
+image = "disk1.csv"
+fit = [-0.25313547,4.71686534,19.86550525,245.20148662,1.18375973,100,86.48324493,10.95374997]
+metrics = [0.30293651,0.10329254,0.09684174,-8592.61738]
+
+[double]
+image = "disk2.csv"
+fit = [-0.256805294,4.68194950,19.6848827,263.230510,1.32412850,100,91.1688848,10.4368177,36.7729989,20,24.3953334]
+metrics = [0.29853498,0.10372169,0.09290441,-8674.14256]
+
+[matched_restarts]
+scope = "Exploratory optimizer check after the primary result. Keep the image, mask, scale and bounds fixed. Minimize each loss separately and report the same RSS criterion at its optimum."
+starts = "Cross tau = 1,2,6 with H1 = 6,12,18. Pair the latter with H2 = 25,45,85 for two disks. All 36 runs converge."
+order = ["single","double"]
+soft_l1_bic = [-8592.61728,-8674.14199]
+soft_l1_outer = [0.09684174,0.09290337]
+linear_bic = [-8652.56040,-8738.28316]
+linear_outer = [0.10276089,0.09770144]
+limits = "Every winner reaches I1 = 100. Both two-disk winners reach L2 = 20. Three extra coefficients cost 3 log(3625) in the criterion. The reduction in squared residuals outweighs this cost for either loss. The same pixels and dust screen enter every restart."
+
+[spatial_holdout]
+design = "Exploratory six-fold test after the initial fit. Split signed major-axis distance by side (positive first), then absolute distance at 160 and 260 arcsec in increasing order. Hold out one contiguous strip at a time. Train with soft_l1, original bounds, tau start 2 and the three paired height starts. All 36 fits converge. The original common noise scale uses the whole image."
+metric = "Median absolute residual on held-out pixels. Pool the out-of-fold pixels before taking the final median."
+blocks = [603,606,603,603,605,605]
+outer_blocks = [301,303,303,301,303,301]
+single = [0.10982794,0.08666476,0.10444379,0.12198404,0.16117524,0.10557420]
+double = [0.09937265,0.08344135,0.11188944,0.13398903,0.15173146,0.11121325]
+single_outer = [0.13222111,0.08268492,0.07210247,0.12813688,0.16838088,0.07999316]
+double_outer = [0.10509556,0.07750095,0.07673626,0.14443204,0.15778957,0.07886996]
+pooled_single_double = [0.11251098,0.11366518]
+pooled_outer_single_double = [0.10365254,0.10150164]
+interpretation = "Two disks reduce the outer median by 2.08 percent pooled and in four of six strips. The pooled full-mask median rises 1.03 percent. Adjacent strips share a sky field. These folds test spatial prediction within one image."
