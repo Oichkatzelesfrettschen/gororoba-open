@@ -1841,8 +1841,8 @@ mod tests {
     fn consecutive_staples_of_a_linear_signal_have_vanishing_brackets() {
         // Proved at all levels by Tower.affineTrend in gororoba-math,
         // lean/GororobaMath/CayleyDickson/AffineStaples.lean, commit
-        // c35fc9685078dfc9fc0ae573025ba9f299804d4c, SHA-256
-        // b68d6b545b70080191b284e904ef51e68fa9b6c747ac99646196c1c9bc974815.
+        // f1e7357506a821e62e004369df917f7ce2d4633a, SHA-256
+        // 883d3a756b100466201ab3638b46c8e11b92730e6af98f54bc53ec3495ffcdc5.
         let (x, w) = ([2_i64, -3, 5, 7], [3_i64, 5, -2, 4]);
         for n in 4..=6_u32 {
             let table = CdMultTable::generate(1 << n);
