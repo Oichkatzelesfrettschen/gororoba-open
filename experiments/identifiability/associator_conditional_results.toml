@@ -30,3 +30,10 @@ max_abs_recombination_error = 0.0
 projection_squared_norm_fraction = 0.05480613861509979
 max_abs_block_inner_product = 1.4876988529977098e-14
 interpretation = "The removed and retained coefficients reconstruct each original term. The removed share measures squared coefficient norm. Evaluation on correlated windows and reduction to a norm need not preserve orthogonality."
+
+[affine_trend]
+repository = "gororoba-math"
+source = "lean/GororobaMath/CayleyDickson/AffineStaples.lean"
+theorem = "Tower.affineTrend"
+commit = "f1e7357506a821e62e004369df917f7ce2d4633a"
+sha256 = "883d3a756b100466201ab3638b46c8e11b92730e6af98f54bc53ec3495ffcdc5"

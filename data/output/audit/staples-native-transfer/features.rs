@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Shared timestamp-local geometry and exact-support cubic controls.
 
 use anyhow::{Result, ensure};

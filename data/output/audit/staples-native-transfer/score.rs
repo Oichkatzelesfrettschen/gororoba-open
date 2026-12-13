@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use anyhow::{Result, ensure};
 use gororoba_cli_physics::staple_logistic::weighted_auc;
 use serde::Deserialize;

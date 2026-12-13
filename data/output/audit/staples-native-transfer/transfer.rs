@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use anyhow::{Result, ensure};
 use std::{io::Write, path::Path};
 #[path = "../../../../crates/gororoba_cli_physics/src/bin/staples_causal_validation/admission.rs"]
