@@ -33,3 +33,16 @@ soft_l1_outer = [0.09684174,0.09290337]
 linear_bic = [-8652.56040,-8738.28316]
 linear_outer = [0.10276089,0.09770144]
 limits = "Every winner reaches I1 = 100. Both two-disk winners reach L2 = 20. Three extra coefficients cost 3 log(3625) in the criterion. The reduction in squared residuals outweighs this cost for either loss. The same pixels and dust screen enter every restart."
+
+[spatial_holdout]
+design = "Exploratory six-fold test after the initial fit. Split signed major-axis distance by side (positive first), then absolute distance at 160 and 260 arcsec in increasing order. Hold out one contiguous strip at a time. Train with soft_l1, original bounds, tau start 2 and the three paired height starts. All 36 fits converge. The original common noise scale uses the whole image."
+metric = "Median absolute residual on held-out pixels. Pool the out-of-fold pixels before taking the final median."
+blocks = [603,606,603,603,605,605]
+outer_blocks = [301,303,303,301,303,301]
+single = [0.10982794,0.08666476,0.10444379,0.12198404,0.16117524,0.10557420]
+double = [0.09937265,0.08344135,0.11188944,0.13398903,0.15173146,0.11121325]
+single_outer = [0.13222111,0.08268492,0.07210247,0.12813688,0.16838088,0.07999316]
+double_outer = [0.10509556,0.07750095,0.07673626,0.14443204,0.15778957,0.07886996]
+pooled_single_double = [0.11251098,0.11366518]
+pooled_outer_single_double = [0.10365254,0.10150164]
+interpretation = "Two disks reduce the outer median by 2.08 percent pooled and in four of six strips. The pooled full-mask median rises 1.03 percent. Adjacent strips share a sky field. These folds test spatial prediction within one image."

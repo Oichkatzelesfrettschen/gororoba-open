@@ -25,3 +25,12 @@ The matched starts and Gaussian comparison in experiments/ngc891/results.toml
 test sensitivity to the optimizer. The active bounds and common dust
 model prevent a unique physical interpretation. Spatial correlation
 limits the information criterion to a descriptive comparison.
+
+Supplemental checks after archive recovery
+
+The ledger reading asks for spatial holdouts and separate counts by
+probe. The six withheld strips improve in the outer band in four cases.
+The archived intake now passes all 684 hash checks. Its 166 derived file
+records reproduce the historical support. Both ranking methods agree on
+the 18 D scores and the E scores stay fixed. The archive and native
+studies share their training fit and most D dates.
