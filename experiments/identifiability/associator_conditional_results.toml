@@ -22,3 +22,11 @@ check = "In all arms the ROC AUC values for B, B+A, B+Cp, B+C2, B+Cp+A, B+R and 
 exchange_verdict = "Refuted. Lag exchange improves on B+Cp in every arm and lowers AUC beside C2 and beside S+Cp+C2 in every arm."
 ablation_verdict = "Refuted. The residual loses gain relative to the intact member in all arms but falls below A only in daily_file. The block projection alone falls below A throughout. Its removal does not generally erase the advantage."
 limits = "Calibration changes the signs of both conditional canonical contrasts. No interval or independent transfer estimate follows from these point results."
+
+[coefficient_check]
+member = 1004
+terms = 1848
+max_abs_recombination_error = 0.0
+projection_squared_norm_fraction = 0.05480613861509979
+max_abs_block_inner_product = 1.4876988529977098e-14
+interpretation = "The removed and retained coefficients reconstruct each original term. The removed share measures squared coefficient norm. Evaluation on correlated windows and reduction to a norm need not preserve orthogonality."

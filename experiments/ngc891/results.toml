@@ -23,3 +23,13 @@ metrics = [0.30293651,0.10329254,0.09684174,-8592.61738]
 image = "disk2.csv"
 fit = [-0.256805294,4.68194950,19.6848827,263.230510,1.32412850,100,91.1688848,10.4368177,36.7729989,20,24.3953334]
 metrics = [0.29853498,0.10372169,0.09290441,-8674.14256]
+
+[matched_restarts]
+scope = "Exploratory optimizer check after the primary result. Keep the image, mask, scale and bounds fixed. Minimize each loss separately and report the same RSS criterion at its optimum."
+starts = "Cross tau = 1,2,6 with H1 = 6,12,18. Pair the latter with H2 = 25,45,85 for two disks. All 36 runs converge."
+order = ["single","double"]
+soft_l1_bic = [-8592.61728,-8674.14199]
+soft_l1_outer = [0.09684174,0.09290337]
+linear_bic = [-8652.56040,-8738.28316]
+linear_outer = [0.10276089,0.09770144]
+limits = "Every winner reaches I1 = 100. Both two-disk winners reach L2 = 20. Three extra coefficients cost 3 log(3625) in the criterion. The reduction in squared residuals outweighs this cost for either loss. The same pixels and dust screen enter every restart."
