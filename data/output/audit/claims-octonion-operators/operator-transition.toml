@@ -1,0 +1,27 @@
+[transition]
+transition_key = "octonion-associator-and-inner-derivation"
+source_claim_id = "C-337"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["ASOT-0380"]
+experiment_ids = []
+exercised_falsifier = "All 21 distinct unordered imaginary basis pairs fail Leibniz for the historical operator. The three-commutator formula passes on all products and spans the kernel in each XOR shift."
+proposed_claim_status = "Verified"
+rationale = "The original operator equals minus twice the associator on octonions. Preserve that experiment separately. C-337 retains the derivation question with the operator of Baez equation (14) and new exact evidence."
+unresolved_assumptions = ["The historical higher-level numerical observations remain outside the octonion rank test."]
+actor = "codex"
+reason = "Separate the historical associator experiment from the corrected derivation formula."
+transition_timestamp = "2026-12-13T17:35:07Z"
+expected_source_state_sha256 = "b8db4982d1ab032ef17ccafaa2c8762c79e952a67d5b11d6d5b521810f2bcdea"
+expected_claim_id_max = 1799
+reserved_claim_ids = []
+
+[[successor]]
+proposal_key = "octonion-associator-operator"
+statement = "The historical operator [L_a,L_b] - L_[a,b] vanishes in associative algebras. On real octonions it equals minus twice the associator A(a,b,-). The 21 unordered distinct imaginary basis pairs give independent maps, each failing Leibniz."
+initial_status = "Verified"
+source_or_implementation_boundary = "The v48 paths identify the original experiment. The exact basis test supplies the octonion evidence."
+required_falsifier = "A failed coefficient identity, a basis-pair map satisfying Leibniz or rank below 21 refutes the octonion statement."
+where_stated = ["src/scripts/analysis/cd_algebraic_experiments_v48.py", "data/csv/cd_algebraic_experiments_v48.json", "crates/cd_kernel/tests/octonion_operators.rs"]
+evidence_artifact_ids = ["ASOT-0380"]
+predecessor_relation_kind = "source_split"
