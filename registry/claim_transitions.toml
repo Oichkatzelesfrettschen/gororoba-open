@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 243
+event_count = 244
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5257,4 +5257,27 @@ relation_kind = "refines"
 [[transition.successors]]
 proposal_key = "staples-associator-increment-follows-lag-trend-class-and-stencil-energies"
 canonical_claim_id = "C-1798"
+relation_kind = "refines"
+
+[[transition]]
+event_id = 244
+transition_key = "staples-associator-trend-blind-controls"
+source_claim_id = "C-1741"
+expected_prior_status = "Verified"
+experiment_verdict = "SurvivesChallenge"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "Does either family uniformly match the canonical ROC AUC increment over the original baseline?"
+rationale = "The comparison preserves the original positive increment. One slot member exceeds the canonical gain, limiting attribution to the associator."
+unresolved_assumptions = ["Correlated calibration arms on a single fold", "Only three members per family enter the bootstrap", "Physical interpretation remains untested"]
+evidence_artifact_ids = ["LOCAL-ASSOCIATOR-TREND-BLIND-FAMILIES"]
+experiment_ids = []
+actor = "research"
+reason = "Record the two trend-blind control families as a bounded refinement."
+transition_timestamp = "2026-12-13T02:55:16Z"
+transition_spec_sha256 = "10c60452c44da262ba44f975f6971a3f971ba8239907232d65d6e747ab1a220a"
+
+[[transition.successors]]
+proposal_key = "staples-trend-blind-cubic-families"
+canonical_claim_id = "C-1799"
 relation_kind = "refines"

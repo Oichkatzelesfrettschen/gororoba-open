@@ -1,0 +1,11 @@
+prediction = "associator_conditional_predictions.toml at edeec4db"
+verdict = "Refuted. Class 2 precedes slot members. The order of the means agrees with the historical gain ordering. The ranges overlap and the ranking does not identify a causal mechanism."
+inputs = "data/output/audit/staples-calibration-grouped-refits/results/dataset.json. All 813 raw file hashes and all 813 kept_index_label_sha256 values match. The regenerated Probe A catalog differs in serialization. The label audit covers 23456246 rows and 574716 positives."
+sample = "Take the first 517 finite triples in each file. Form four-lag staples from the three components and their magnitude. Use triples of consecutive staples starting at zero-based indices 256 through 511. Pool all 208128 windows."
+method = "For each normalized_score and ControlColumn::ParityCurvature, rank with average ties over the pool, subtract the mean rank and divide by its Euclidean norm. Dot each vector with the parity vector. Average correlations within each family without weighting."
+table = "associator_parity_ranks.csv"
+index = "Enumerated index = 24 * channel order + lag order. Class is absolute trend parity. Slot index is member seed. Each row gives its coefficient hash."
+order = ["class0","class2","slot","class4"]
+counts = [64,64,19,64]
+means = [0.982808796,0.976673202,0.974282726,0.965613433]
+limits = "Overlapping windows from the start of each day. This measures dependence on one statistic. It gives neither a file bootstrap nor a fresh holdout."

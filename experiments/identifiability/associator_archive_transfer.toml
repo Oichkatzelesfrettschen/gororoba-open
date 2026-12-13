@@ -1,0 +1,16 @@
+forecast = "associator_conditional_predictions.toml at edeec4db. Retrospective C-1754 intake with the four-field E-315 amendment. The unamended timestamp failure stands."
+archive = "9cab6bb3047a931dde66516dd36d59d9ef1d285ec0060cbad735a5f8aa10a22b"
+bytes = 80005650
+git_pointer_blob = "44ebc3176d5829b050a5e7151f9ab4bd84b72674"
+recovery = "Use the v1 Git LFS pointer for the stated digest and size. Verify its Git blob ID before git lfs smudge. Verify all 684 members against staples-causal-validation/source-archives/external-intake.sha256."
+derivation = "Under data/output/audit/external-crossing-intake-amendment use ledger.json. Select each body by original_sha256. In descending original byte offset order replace the four recorded timestamp fields on 2016-09-02 by AMENDMENT_QUARANTINED. Check every derived_sha256 and use the supplied file-map.csv."
+replay = "Use the native transfer replay instructions in associator_probe_transfer_results.toml with these bodies as the D root and V2 catalog. Use frozen.json from 167824af without refitting. All 166 D file records equal results/dataset.json provenance.files including support and label hashes. The nine-model scores use new coefficients relative to the historical study."
+evidence = "data/output/audit/staples-native-transfer/historical.json"
+verification = "4219790 decisions, 124834 positives. Standardized sorted ties and raw-slope average ranks agree on all 18 AUCs. Substituting archived D leaves the 18 E scores unchanged."
+years = [2015,2016]
+canonical_given_baseline = [0.00277564,0.00282301]
+canonical_given_parity = [0.00047637,0.00033425]
+exchange_given_second = [0.00045745,-0.00017223]
+canonical_given_joint = [-0.00016175,0.00018112]
+exchange_given_joint = [-0.00025153,-0.00002245]
+verdict = "The exchange contrast beside second differences fails the all-positive prediction in 2016. Both baseline and parity-adjusted canonical increments stay positive. Each contrast has the same sign as on native D despite 50148 additional decisions. The two runs share dates and fitted models."
