@@ -1,0 +1,5 @@
+claim_id = "C-203"
+expected_statement = "Inner derivation D(a,b)(c) = A(a,b,c) - A(b,a,c) is generically NOT a derivation. The Leibniz rule D(xy) = D(x)y + xD(y) fails for random (a,b) at ALL non-associative dims (8+). Max deviation is O(1) (6-9). This explains why C-178 found derivation map dimension 21 at dim=8 instead of 14 (G2): most D(a,b) maps are not actual derivations."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+statement = "The alternating associator map x -> A(a,b,x) - A(b,a,x) can fail Leibniz in the real octonions. All 21 unordered pairs of distinct imaginary basis units give failures. The original numerical survey also reports failures in higher dimensions."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`; crates/cd_kernel/tests/octonion_operators.rs"

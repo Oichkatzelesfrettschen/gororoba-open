@@ -1,0 +1,5 @@
+claim_id = "C-221"
+expected_statement = "Only trivial idempotents (0 and e_0) exist in CD algebras: e_0^2 = e_0 and 0^2 = 0 are EXACT at ALL dims 4-128. No non-trivial idempotent a^2=a found via random search (min||a^2-a||> 0.01 for random unit vectors) or Newton iteration (diverges to NaN at dim>=16). This is consistent with the absence of zero divisors at dim<=8 (since a^2=a implies a(a-e_0)=0)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
