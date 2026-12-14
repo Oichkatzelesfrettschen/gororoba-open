@@ -1,0 +1,32 @@
+{
+  "slot-daily_file": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  },
+  "slot-frozen_training": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  },
+  "slot-prewindow_rolling": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  },
+  "window-daily_file": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  },
+  "window-frozen_training": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  },
+  "window-prewindow_rolling": {
+    "draws": 100,
+    "positive": 100,
+    "meets_98": true
+  }
+}
