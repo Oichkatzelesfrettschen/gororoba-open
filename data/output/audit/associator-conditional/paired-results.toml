@@ -1,0 +1,21 @@
+# Conditional associator gains on THEMIS-A, seed 42, fold 0.
+# A draw wins if the mean of its 19 matched AUC differences is positive.
+# Each of the six cells must reach 98 wins. The cells reuse file draws.
+forecast = "experiments/identifiability/associator_conditional_predictions.toml"
+forecast_sha256 = "9414328ac0085e8286801c05e6ca69ba8806b9363156dcf40659e9f751dd6d30"
+scores = "paired-scores.tsv"
+scores_sha256 = "0b6fcd0db91dc0877d611b69bde861e048dc126a5868baf55088be09d246969a"
+summary = "paired-summary.json"
+summary_sha256 = "957f4161afcd216da6fe465989d100656056c53f50d08c6936b94f772caaed6f"
+runner = "paired-runner.exit"
+verifier = "paired-report.exit"
+audit_sha256 = "a830386f18d7a2e84ca1c1533f5fef0e13a12f551a7650887305800981ba8714"
+interpretation = "All six cells reach 100 of 100. The gain conditions on B, S and R. C-1799 remains provisional for the marginal ranking over B. Resampling stability does not establish physical causation."
+
+[certificate]
+repository = "gororoba-math"
+path = "lean/PairedScores.lean"
+commit = "3a4a524822c4fc542b31343293f2b791233e37d5"
+sha256 = "b74038851299996e291537691515c58ced52d072b81ffb4660c34bebc9ea4012"
+theorem = "PairedScores.verdict"
+scope = "Lean 4.35.0 checks the integer sums and the verdict over the supplied lists. Input identity and the correspondence between sums and lists require a separate check."
