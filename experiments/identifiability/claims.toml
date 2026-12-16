@@ -18,3 +18,31 @@ metric = "expanded_nuisance_identifiable_fraction"
 value = 0.00199202
 scope = "Selected 72-point synthetic boundary design recorded in results_summary.csv; physical Lifshitz forward model not yet substituted."
 falsifier = "A revised control/observable design retains substantial nuisance-orthogonal information after independently calibrated conventional cross-condition modes are admitted."
+
+[[claim]]
+id = "IDENT-003"
+statement = "One unit independent calibration row restores half a unit of efficient information against a unit target-shaped nuisance."
+status = "computational"
+metric = "efficient_information"
+value = 0.5
+scope = "Synthetic whitened scalar response in the planetary_selection example."
+falsifier = "The free response retains information or the anchored response differs from 0.5 by more than 1e-8."
+
+[claim.experiment]
+physical_state_space = "Synthetic host and planet triples"
+admissible_input_restrictions = "3000-7000 K, 1.8-4 Earth radii"
+evolution_operator = "Fixed temperature hinges and linear control"
+measurement_operator = "Exact temperature and perturbed radius"
+projection_operator = "Host temperature proxy"
+selection_operator = "Inverse recovery times geometric weights"
+aggregation_operator = "Weighted median loss and whole-host resampling"
+target_property = "Local response amplitude"
+nuisance_family = "One identical signature"
+calibration_constraints = "Unit independent row or separate interval [0,0.25]"
+noise_model = "Whitened scalar for discrimination, fixed offsets for synthetic radii"
+observation_rank = 1
+ambiguity_witnesses = ["Equal selected histograms", "Direct and sequential flux"]
+reconstruction_certificate = "Balance plus first edge"
+stability_bound = "Separate bounded profile distance 0.75"
+additional_channel_candidates = ["Independent mass", "Age", "XUV exposure history"]
+falsification_results = ["Unrestricted nuisance absorbs target", "Linear control favors line"]
