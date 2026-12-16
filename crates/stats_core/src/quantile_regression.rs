@@ -25,15 +25,42 @@ pub fn solve_quantile_regression(
     y: &[f64],      // [n]
     tau: f64,
 ) -> QuantileRegressionResult {
+    solve_weighted_quantile_regression(x, y, &vec![1.0; y.len()], tau)
+        .expect("quantile regression requires a valid problem and a converged solver")
+}
+
+/// Minimize weighted check loss with one strictly positive finite weight per row.
+/// An exact half tie can return any minimizer in the median interval.
+pub fn solve_weighted_quantile_regression(
+    x: &[Vec<f64>],
+    y: &[f64],
+    weights: &[f64],
+    tau: f64,
+) -> Result<QuantileRegressionResult, &'static str> {
     let n = y.len();
+    if n == 0
+        || x.len() != n
+        || weights.len() != n
+        || x[0].is_empty()
+        || !(tau > 0.0 && tau < 1.0)
+        || x.iter()
+            .any(|row| row.len() != x[0].len() || row.iter().any(|v| !v.is_finite()))
+        || y.iter().any(|v| !v.is_finite())
+        || weights.iter().any(|w| !w.is_finite() || *w <= 0.0)
+    {
+        return Err("invalid weighted quantile design");
+    }
     let p = x[0].len();
 
     // Objective: c'z
-    // c = [0 (p), tau (n), 1-tau (n)]
+    // Both signs of a residual carry the same observation weight.
     let mut c = vec![0.0; p + 2 * n];
     for i in 0..n {
-        c[p + i] = tau;
-        c[p + n + i] = 1.0 - tau;
+        c[p + i] = tau * weights[i];
+        c[p + n + i] = (1.0 - tau) * weights[i];
+        if c[p + i] == 0.0 || c[p + n + i] == 0.0 {
+            return Err("weighted objective underflow");
+        }
     }
 
     // Matrix A in CSC format
@@ -102,15 +129,24 @@ pub fn solve_quantile_regression(
         vec![],
     );
 
-    let settings = DefaultSettings::default();
-    let mut solver =
-        DefaultSolver::new(&p_mat, &c, &a_total_csc, &b_total, &total_cones, settings).unwrap();
+    let settings = DefaultSettings {
+        verbose: false,
+        ..DefaultSettings::default()
+    };
+    let mut solver = DefaultSolver::new(&p_mat, &c, &a_total_csc, &b_total, &total_cones, settings)
+        .map_err(|_| "invalid linear program")?;
 
     solver.solve();
 
-    let beta = solver.variables.x[0..p].to_vec();
+    if solver.solution.status != SolverStatus::Solved
+        || !solver.solution.obj_val.is_finite()
+        || solver.solution.x.iter().any(|v| !v.is_finite())
+    {
+        return Err("quantile solver did not converge");
+    }
+    let beta = solver.solution.x[0..p].to_vec();
 
-    QuantileRegressionResult { beta }
+    Ok(QuantileRegressionResult { beta })
 }
 
 /// Compute quantile periodogram at a single frequency.
@@ -134,6 +170,21 @@ pub fn quantile_periodogram_at_freq(signal: &[f64], freq: f64, tau: f64) -> f64 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn weighted_location_and_rejections() {
+        let x = vec![vec![1.0]; 3];
+        let y = [4., 2., 3.];
+        let fit = |w: &[f64], t| solve_weighted_quantile_regression(&x, &y, w, t);
+        assert!((fit(&[1., 5., 2.], 0.5).unwrap().beta[0] - 2.).abs() < 1e-6);
+        assert!((fit(&[1., 1., 1.], 0.8).unwrap().beta[0] - 4.).abs() < 1e-6);
+        for bad in [0., -1., f64::NAN, f64::INFINITY, f64::from_bits(1)] {
+            assert!(fit(&[1., bad, 1.], 0.5).is_err());
+        }
+        assert!(fit(&[1.], 0.5).is_err());
+        assert!(fit(&[1.; 3], 1.).is_err());
+        assert!(solve_weighted_quantile_regression(&[], &[], &[], 0.5).is_err());
+    }
 
     #[test]
     fn test_quantile_regression_simple() {
