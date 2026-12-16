@@ -11055,6 +11055,7 @@ version = "0.1.0"
 dependencies = [
  "approx",
  "clarabel",
+ "csv",
  "cubecl 0.10.0",
  "cubecl-wgpu 0.10.0",
  "cudarc 0.19.10",

@@ -1,0 +1,70 @@
+unmatched, ambiguous, missing DR3, alias, missing parameters, unsupported: [505, 0, 0, 0, 6, 31]
+largest host share=0.004464
+current rows=896 held=200 held_hosts=182
+flat loss=0.167908 target-minus-model=[-0.008498,0.007757]
+linear loss=0.166552 target-minus-model=[-0.004272,0.006244]
+smooth loss=0.168400 target-minus-model=[-0.004756,0.002732]
+hinge loss=0.167467 target-minus-model=[0.000000,0.000000]
+largest host share=0.003614
+creation rows=830 held=188 held_hosts=173
+flat loss=0.171924 target-minus-model=[-0.009808,0.007820]
+linear loss=0.170001 target-minus-model=[-0.004718,0.007255]
+smooth loss=0.171274 target-minus-model=[-0.004303,0.004119]
+hinge loss=0.171142 target-minus-model=[0.000000,0.000000]
+largest host share=0.003735
+inclusive rows=1071 held=233 held_hosts=214
+flat loss=0.177521 target-minus-model=[-0.013208,0.003182]
+linear loss=0.173604 target-minus-model=[-0.005089,0.003085]
+smooth loss=0.173703 target-minus-model=[-0.004686,0.002585]
+hinge loss=0.172562 target-minus-model=[0.000000,0.000000]
+largest host share=0.005148
+interior rows=777 held=172 held_hosts=159
+flat loss=0.139990 target-minus-model=[-0.005282,0.006095]
+linear loss=0.138809 target-minus-model=[-0.003048,0.005701]
+smooth loss=0.138972 target-minus-model=[-0.002664,0.004904]
+hinge loss=0.140053 target-minus-model=[0.000000,0.000000]
+largest host share=0.016435
+geometry rows=354 held=76 held_hosts=68
+formation loss=0.171819 target-minus-model=[-0.001010,0.000188]
+slow loss=0.171417 target-minus-model=[-0.000110,0.000072]
+median loss=0.171399 target-minus-model=[0.000000,0.000000]
+fast loss=0.171374 target-minus-model=[-0.000118,0.000167]
+cooling loss=0.171507 target-minus-model=[-0.000296,0.000091]
+migration loss=0.171326 target-minus-model=[-0.000283,0.000429]
+mixing loss=0.170963 target-minus-model=[-0.002419,0.003347]
+largest host share=0.011299
+unit rows=354 held=76 held_hosts=68
+formation loss=0.168404 target-minus-model=[-0.000049,0.000053]
+slow loss=0.168406 target-minus-model=[-0.000010,0.000009]
+median loss=0.168405 target-minus-model=[0.000000,0.000000]
+fast loss=0.168167 target-minus-model=[-0.000226,0.000691]
+cooling loss=0.168467 target-minus-model=[-0.001207,0.000938]
+migration loss=0.168346 target-minus-model=[-0.000610,0.000674]
+mixing loss=0.165595 target-minus-model=[-0.000108,0.005628]
+largest host share=0.016371
+impact rows=354 held=76 held_hosts=68
+formation loss=0.170822 target-minus-model=[-0.001086,0.000202]
+slow loss=0.170345 target-minus-model=[-0.000067,0.000113]
+median loss=0.170368 target-minus-model=[0.000000,0.000000]
+fast loss=0.170433 target-minus-model=[-0.000218,0.000110]
+cooling loss=0.170374 target-minus-model=[-0.000208,0.000170]
+migration loss=0.170394 target-minus-model=[-0.000108,0.000050]
+mixing loss=0.169973 target-minus-model=[-0.002382,0.003227]
+largest host share=0.016520
+lower rows=354 held=76 held_hosts=68
+formation loss=0.172226 target-minus-model=[-0.001647,0.000245]
+slow loss=0.172124 target-minus-model=[-0.001427,0.000217]
+median loss=0.171505 target-minus-model=[0.000000,0.000000]
+fast loss=0.172138 target-minus-model=[-0.001444,0.000188]
+cooling loss=0.171564 target-minus-model=[-0.000321,0.000196]
+migration loss=0.171524 target-minus-model=[-0.000111,0.000075]
+mixing loss=0.171560 target-minus-model=[-0.003315,0.003201]
+largest host share=0.016352
+upper rows=354 held=76 held_hosts=68
+formation loss=0.171903 target-minus-model=[-0.004391,0.000369]
+slow loss=0.169498 target-minus-model=[-0.000527,0.001290]
+median loss=0.169866 target-minus-model=[0.000000,0.000000]
+fast loss=0.169912 target-minus-model=[-0.000385,0.000338]
+cooling loss=0.170834 target-minus-model=[-0.001900,-0.000115]
+migration loss=0.170391 target-minus-model=[-0.001024,-0.000046]
+mixing loss=0.170983 target-minus-model=[-0.004585,0.002577]
