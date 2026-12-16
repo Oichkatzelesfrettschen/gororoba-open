@@ -25,8 +25,7 @@ pub fn solve_quantile_regression(
     y: &[f64],      // [n]
     tau: f64,
 ) -> QuantileRegressionResult {
-    solve_weighted_quantile_regression(x, y, &vec![1.0; y.len()], tau)
-        .expect("quantile regression requires a valid problem and a converged solver")
+    solve_lp(x, y, None, tau).expect("invalid quantile linear program")
 }
 
 /// Minimize weighted check loss with one strictly positive finite weight per row.
@@ -50,15 +49,30 @@ pub fn solve_weighted_quantile_regression(
     {
         return Err("invalid weighted quantile design");
     }
+    let max = weights.iter().copied().fold(0.0, f64::max);
+    let normalized = weights.iter().map(|w| w / max).collect::<Vec<_>>();
+    if normalized.iter().any(|w| *w <= f64::EPSILON) {
+        return Err("weight range exceeds floating-point resolution");
+    }
+    solve_lp(x, y, Some(&normalized), tau)
+}
+
+fn solve_lp(
+    x: &[Vec<f64>],
+    y: &[f64],
+    weights: Option<&[f64]>,
+    tau: f64,
+) -> Result<QuantileRegressionResult, &'static str> {
+    let n = y.len();
     let p = x[0].len();
 
     // Objective: c'z
     // Both signs of a residual carry the same observation weight.
     let mut c = vec![0.0; p + 2 * n];
     for i in 0..n {
-        c[p + i] = tau * weights[i];
-        c[p + n + i] = (1.0 - tau) * weights[i];
-        if c[p + i] == 0.0 || c[p + n + i] == 0.0 {
+        c[p + i] = tau * weights.map_or(1., |w| w[i]);
+        c[p + n + i] = (1.0 - tau) * weights.map_or(1., |w| w[i]);
+        if weights.is_some() && (c[p + i] == 0.0 || c[p + n + i] == 0.0) {
             return Err("weighted objective underflow");
         }
     }
@@ -130,7 +144,7 @@ pub fn solve_weighted_quantile_regression(
     );
 
     let settings = DefaultSettings {
-        verbose: false,
+        verbose: weights.is_none(),
         ..DefaultSettings::default()
     };
     let mut solver = DefaultSolver::new(&p_mat, &c, &a_total_csc, &b_total, &total_cones, settings)
@@ -138,6 +152,11 @@ pub fn solve_weighted_quantile_regression(
 
     solver.solve();
 
+    if weights.is_none() {
+        return Ok(QuantileRegressionResult {
+            beta: solver.variables.x[..p].to_vec(),
+        });
+    }
     if solver.solution.status != SolverStatus::Solved
         || !solver.solution.obj_val.is_finite()
         || solver.solution.x.iter().any(|v| !v.is_finite())
@@ -176,6 +195,7 @@ mod tests {
         let x = vec![vec![1.0]; 3];
         let y = [4., 2., 3.];
         let fit = |w: &[f64], t| solve_weighted_quantile_regression(&x, &y, w, t);
+        assert!(fit(&[1., 1e300, 1.], 0.5).is_err());
         assert!((fit(&[1., 5., 2.], 0.5).unwrap().beta[0] - 2.).abs() < 1e-6);
         assert!((fit(&[1., 1., 1.], 0.8).unwrap().beta[0] - 4.).abs() < 1e-6);
         for bad in [0., -1., f64::NAN, f64::INFINITY, f64::from_bits(1)] {

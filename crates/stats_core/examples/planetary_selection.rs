@@ -78,7 +78,7 @@ fn bootstrap(sample: &[Planet], draws: usize, seed: u64) -> Result<Vec<f64>, &'s
         .collect()
 }
 
-fn survey(sample: &[Planet]) -> Result<[f64; 4], &'static str> {
+fn survey(sample: &[Planet], validation: &[Planet]) -> Result<[f64; 4], &'static str> {
     let w = sample
         .iter()
         .map(Planet::weight)
@@ -86,28 +86,33 @@ fn survey(sample: &[Planet]) -> Result<[f64; 4], &'static str> {
     let y = sample.iter().map(|p| p.radius).collect::<Vec<_>>();
     let mut losses = [0.; 4];
     for (arm, loss) in losses.iter_mut().enumerate() {
-        let design = sample
-            .iter()
-            .map(|p| {
-                let t = (p.kelvin - 4000.) / 1000.;
-                match arm {
-                    0 => vec![1.],
-                    1 => vec![1., t],
-                    2 => vec![1., t.min(0.)],
-                    _ => vec![1., t.min(0.), (t - 2.5).max(0.)],
-                }
-            })
-            .collect::<Vec<_>>();
+        let features = |p: &Planet| {
+            let t = (p.kelvin - 4000.) / 1000.;
+            match arm {
+                0 => vec![1.],
+                1 => vec![1., t],
+                2 => vec![1., t.min(0.)],
+                _ => vec![1., t.min(0.), (t - 2.5).max(0.)],
+            }
+        };
+        let design = sample.iter().map(features).collect::<Vec<_>>();
+        if validation.is_empty() || design.is_empty() {
+            return Err("empty split");
+        }
+        let cols = design[0].len();
+        let matrix = DMatrix::from_fn(design.len(), cols, |i, j| design[i][j]);
+        if matrix.rank(1e-10) != cols {
+            return Err("insufficient temperature support");
+        }
         let fit = solve_weighted_quantile_regression(&design, &y, &w, 0.5)?;
-        *loss = design
-            .iter()
-            .zip(&y)
-            .zip(&w)
-            .map(|((row, r), weight)| {
-                let prediction = row.iter().zip(&fit.beta).map(|(x, b)| x * b).sum::<f64>();
-                weight * (r - prediction).abs()
-            })
-            .sum::<f64>();
+        for p in validation {
+            let prediction = features(p)
+                .iter()
+                .zip(&fit.beta)
+                .map(|(x, b)| x * b)
+                .sum::<f64>();
+            *loss += p.weight()? * (p.radius - prediction).abs();
+        }
         if !loss.is_finite() {
             return Err("nonfinite loss");
         }
@@ -132,13 +137,24 @@ fn main() -> Result<(), &'static str> {
             })
         })
         .collect::<Vec<_>>();
-    let losses = survey(&sample)?;
+    let losses = survey(&sample, &sample)?;
     assert!(losses[3] < losses[0].min(losses[1]).min(losses[2]));
+    let (held, train): (Vec<_>, Vec<_>) = sample
+        .iter()
+        .copied()
+        .map(|mut p| {
+            p.completeness = 0.2 + 0.1 * f64::from(p.host % 6);
+            p
+        })
+        .partition(|p| matches!(p.host, 1 | 5 | 9 | 13 | 15));
+    let out = survey(&train, &held)?;
+    assert!(out[3] < out[0].min(out[1]).min(out[2]));
+    println!("held-out losses {out:?}");
     let mut linear = sample.clone();
     for p in &mut linear {
         p.radius = 2.0 + (p.kelvin - 3000.) / 4000.;
     }
-    let control = survey(&linear)?;
+    let control = survey(&linear, &linear)?;
     assert!(control[1] < control[2].min(control[3]));
     let mut medians = bootstrap(&sample, 1000, 42)?;
     medians.sort_by(f64::total_cmp);
@@ -192,6 +208,18 @@ mod tests {
             ..p
         };
         // Weight ordering r,p,q reaches half on p. Radius ordering reaches half on q.
+        assert!(survey(&[p, q, r], &[p]).is_err());
+        assert_eq!(
+            median(&[
+                p,
+                q,
+                Planet {
+                    completeness: 0.1,
+                    ..r
+                }
+            ]),
+            Ok(3.)
+        );
         assert_eq!(median(&[r, p, q]), Ok(2.5));
         assert_eq!(median(&[q, p, r]), Ok(2.5));
         assert_eq!(

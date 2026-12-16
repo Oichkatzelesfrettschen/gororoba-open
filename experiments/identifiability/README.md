@@ -99,3 +99,11 @@ The general decoder, rank gain, testing, positive selection and pathway
 proofs live in gororoba-math at `lean/GororobaMath/ObservationFibers.lean`,
 commit `d90fe99bc93fde293a04f105f506b8394eadd63d`, SHA256
 `71dbc6347ab6e4e427cd65604afaba6b43527291f515d22ea113bb6e99ed26e3`.
+
+A second synthetic comparison varies completeness from 0.2 to 0.7 by
+host and holds out all planets of hosts 1, 5, 9, 13 and 15. It scores
+original weighted absolute loss on those five hosts after training on
+the other twelve. Reject an empty split or a design missing an independent
+column at singular value tolerance 1e-10. The solver rescales all positive
+weights together. A minimum to maximum ratio at or below machine epsilon
+withholds the fit. This guard alone cannot guarantee conditioning.
