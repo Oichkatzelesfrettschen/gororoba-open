@@ -55,7 +55,22 @@ struct Sample {
     w: f64,
     x: Vec<Vec<f64>>,
 }
-fn compare(label: &str, data: &[Sample], names: &[&str], target: usize) {
+fn compare(label: &str, data: &[Sample], names: &[&str], target: usize) -> Vec<(f64, f64)> {
+    let mut intervals = Vec::new();
+    let mut shares = BTreeMap::new();
+    for p in data {
+        assert!(
+            p.w.is_finite() && p.w > 0. && p.y.is_finite(),
+            "invalid observation"
+        );
+        *shares.entry(p.tic).or_insert(0.) += p.w;
+    }
+    let total = shares.values().sum::<f64>();
+    assert!(total.is_finite() && total > 0.);
+    println!(
+        "largest host share={:.6}",
+        shares.values().copied().fold(0., f64::max) / total
+    );
     let train: Vec<_> = data.iter().filter(|p| !p.tic.is_multiple_of(5)).collect();
     let mut held = BTreeMap::<Id, Vec<f64>>::new();
     let ys: Vec<_> = train.iter().map(|p| p.y).collect();
@@ -67,7 +82,9 @@ fn compare(label: &str, data: &[Sample], names: &[&str], target: usize) {
         assert_eq!(matrix.rank(1e-10), cols, "dependent predictors");
         let fit = solve_weighted_quantile_regression(&design, &ys, &weights, 0.5).unwrap();
         for p in data.iter().filter(|p| p.tic.is_multiple_of(5)) {
+            assert_eq!(fit.beta.len(), p.x[j].len());
             let pred: f64 = fit.beta.iter().zip(&p.x[j]).map(|(b, x)| b * x).sum();
+            assert!(pred.is_finite());
             let h = held
                 .entry(p.tic)
                 .or_insert_with(|| vec![0.; names.len() + 1]);
@@ -96,15 +113,29 @@ fn compare(label: &str, data: &[Sample], names: &[&str], target: usize) {
                 d += h[target] - h[j];
                 w += h[names.len()];
             }
+            assert!((d / w).is_finite());
             delta.push(d / w);
         }
         delta.sort_by(f64::total_cmp);
+        intervals.push((delta[24], delta[974]));
         println!(
             "{name} loss={:.6} target-minus-model=[{:.6},{:.6}]",
             sum(j) / sum(names.len()),
             delta[24],
             delta[974]
         );
+    }
+    intervals
+}
+fn check_labels(tics: impl Iterator<Item = Id>, sources: &BTreeMap<Id, BTreeSet<Id>>) {
+    let mut owner = BTreeMap::new();
+    for tic in tics {
+        if let Some(ids) = sources.get(&tic) {
+            assert_eq!(ids.len(), 1, "conflicting DR3 identities");
+            for g in ids {
+                assert_eq!(*owner.entry(*g).or_insert(tic), tic, "shared DR3 identity");
+            }
+        }
     }
 }
 fn matches_period(p: f64, r: &Row) -> bool {
@@ -211,7 +242,12 @@ fn main() {
             counts[2] += 1;
             continue;
         };
-        if sources[&tic].len() != 1 || aliases[&g].len() != 1 {
+        if sources[&tic].len() != 1
+            || aliases[&g].len() != 1
+            || by_tic[&tic]
+                .iter()
+                .any(|row| id(&row[2], "Gaia DR3 ").is_none())
+        {
             counts[3] += 1;
             continue;
         }
@@ -256,6 +292,7 @@ fn main() {
         curves[0].len(),
         counts.iter().sum::<usize>() + models[0].len()
     );
+    check_labels(curves[2].iter().map(|p| p.tic), &sources);
     for (name, data) in ["current", "creation", "inclusive", "interior"]
         .iter()
         .zip(curves)
@@ -371,5 +408,39 @@ mod controls {
         assert_eq!(shared, 6);
         let single: i32 = p.into_iter().zip(q).map(|(a, b)| a.min(b)).sum();
         assert!(shared > single.pow(2));
+    }
+
+    #[test]
+    #[should_panic(expected = "shared DR3 identity")]
+    fn aliased_hosts() {
+        let sources = BTreeMap::from([(5, BTreeSet::from([42])), (6, BTreeSet::from([42]))]);
+        check_labels([5, 6].into_iter(), &sources);
+    }
+    #[test]
+    fn signed_holdout_loss() {
+        let data = [1, 2, 3, 5, 5, 10].map(|tic| Sample {
+            tic,
+            y: 1.,
+            w: 1.,
+            x: vec![vec![f64::from(tic % 5 != 0)], vec![1.]],
+        });
+        let intervals = compare("test", &data, &["zero on held", "constant"], 1);
+        assert!(intervals[0].1 < -0.99);
+        assert_eq!(intervals[1], (0., 0.));
+    }
+    #[test]
+    #[should_panic(expected = "invalid observation")]
+    fn unsupported_weight() {
+        compare(
+            "test",
+            &[Sample {
+                tic: 5,
+                y: 1.,
+                w: f64::INFINITY,
+                x: vec![vec![1.]],
+            }],
+            &["flat"],
+            0,
+        );
     }
 }

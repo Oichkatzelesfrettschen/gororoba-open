@@ -187,3 +187,11 @@ Neither prediction survives. The hinge minus flat interval spans
 [-0.008498, 0.007757] on 182 hosts. Median rotation minus formation spans
 [-0.001010, 0.000188] on 68 hosts. These intervals omit training uncertainty
 and share a holdout. Reserve independent surveys for further predictions.
+
+The label guard rejects shared or conflicting known Gaia labels before
+temperature scoring. TIC-only rows remain subject to unknown aliases.
+The mass subset also rejects missing labels on companion records.
+Geometry combines TOI stellar radius with composite stellar mass.
+The outcome enters its own geometric weight. The largest whole-sample
+host share stays below 1.66 percent across these runs. This diagnostic
+cannot bound leverage in future catalogs or identify excluded planets.
