@@ -107,3 +107,83 @@ the other twelve. Reject an empty split or a design missing an independent
 column at singular value tolerance 1e-10. The solver rescales all positive
 weights together. A minimum to maximum ratio at or below machine epsilon
 withholds the fit. This guard alone cannot guarantee conditioning.
+
+### Frozen transit contrasts
+
+Yaptangco, Mulders and Parashivamurthy (arXiv:2612.13843v1) motivate
+a separate test on a contemporary catalog. The April 2025 snapshot, TLS
+decisions, 664 controls and injection records remain unavailable.
+The creation-date cut retains later revisions. Including FP, FA and APC
+tests disposition sensitivity only. Neither branch recovers TLS dropouts.
+
+Run the following queries in CSV format at
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync on the TOI and Planetary
+Systems Composite Parameters tables. The December 16, 2026 inputs have
+8,183 and 6,166 rows respectively. Verify these SHA256 digests before
+comparing with the retained output. A changed snapshot defines a new run.
+
+```sql
+select tid,toi,tfopwg_disp,st_tmag,st_teff,st_rad,pl_orbper,pl_rade,toi_created,rowupdate from toi order by tid,toi
+select pl_name,tic_id,gaia_dr3_id,pl_orbper,pl_rade,st_mass,st_masserr1,st_masserr2,st_age,st_met,pl_bmasse,pl_bmassprov,pl_insol from pscomppars where tic_id is not null order by pl_name
+```
+
+```text
+aafd64a8acc5956b54ebf665cd801fa47061bbf5d1d51b4683a3a04efd1e2abe  toi.csv
+b805ddf1491236a5249592f445122babed6e2c4f55e1d70662d5fa576b73b10d  ps.csv
+d649f00dfbb11e83a6bb7c724e085c0b12776a26faae4ec5762b0a877f31a971  dose.csv
+```
+
+Generate headerless dose.csv with fwl-mors 26.10.6 and Zenodo 15729101
+fs255_grid.tar.gz (SHA256
+622eba978edf3cbef891a3cfe4780c3cdbcae39899a758e8d39a7138a002a6b7).
+For i = 2 through 25 at Mstar = i/20 in solar units, generate Star
+tracks at rotation percentiles 5, 50 and 95 in order. Set AgeHZ to
+1000 Myr in paramsDefault for the auxiliary habitable zone calculation.
+The default 5000 exceeds the last track age 4930.71 at 1.25 solar masses.
+The first 69 rows agree byte for byte at both reference ages.
+Linearly interpolate LxTrack + LeuvTrack in AgeTrack on 1024 equal log
+intervals from 10 to 1000 Myr. Integrate by trapezoids in linear time
+and multiply by 31557600e6 seconds per Myr. Write mass, percentile,
+energy in erg, absolute fractional change at 512 intervals relative to
+1024, and the literal luminosity unit erg s^-1. The maximum change is
+0.00002137. Solar energies rise from 6.34e45 to 3.47e46 erg.
+The numerical check concerns quadrature only.
+
+Build with `cargo build -p stats_core --example transit_history --profile validation`.
+Run the binary from the directory holding all three files. Compare stdout
+with [the retained contrasts](transit-history.txt). Run the finite controls
+with `cargo test -p stats_core --example transit_history --profile validation`.
+They separate clipped counts with residues on a restricted domain, oscillator
+sampling times, relative phase and global sign, switching order at fixed
+histogram, and independent calibration of a target-shaped nuisance. Two
+ordered binary draws have equal-prior optimum error 6/18 versus the
+product-overlap lower bound 4/18. These are ideal mathematical controls.
+
+The frozen comparison holds out whole TIC hosts divisible by five.
+Unit-weight median fits predict log Earth radii from temperature with
+fixed 4000 and 6500 K hinges against flat, linear and quadratic rivals.
+The mass comparison requires unique reciprocal period matches within
+0.1 percent on the same TIC and one-to-one NASA Gaia DR3 labels.
+This checks catalog identity within the composite table only.
+Of 896 candidates, 505 lack a match, six lack parameters and 31 fail
+support checks. The 354 retained planets have common mass-error support.
+All fits use an intercept. The formation baseline uses log stellar mass.
+Each rival adds one freely signed predictor. The three rotation cases use
+-log(1 + E/1e46 erg divided by squared orbital distance in AU), interpolating
+energy in mass. This scales incident dose for a fixed circular orbit.
+Cooling uses inverse square root period with a negative sign, migration
+uses log period in days and mixing adds a cool-host indicator below 4000 K.
+These features test predictive shape. They cannot estimate escape rates,
+internal power, migration histories or mixture fractions.
+
+Compare Eq. 2 inverse geometry a/(Rstar-Rp) with unit weights, a/(0.9 Rstar)
+for the impact cut and the two reported stellar mass endpoints. Orbital
+distance neglects planet mass. The endpoint runs move all masses together.
+Every comparison conditions on inclusion and lacks detector completeness.
+The fixed fits use 1000 paired held-out host resamples with ChaCha8 seed
+355 and order statistics 25 and 975 of weighted absolute log loss differences.
+A preferred target requires a negative upper endpoint against every rival.
+Neither prediction survives. The hinge minus flat interval spans
+[-0.008498, 0.007757] on 182 hosts. Median rotation minus formation spans
+[-0.001010, 0.000188] on 68 hosts. These intervals omit training uncertainty
+and share a holdout. Reserve independent surveys for further predictions.
