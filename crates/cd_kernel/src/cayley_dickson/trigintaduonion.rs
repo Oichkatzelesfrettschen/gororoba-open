@@ -14,7 +14,7 @@
 //! product over the reals; in f64 the two paths differ by rounding only.
 
 use super::cariow_factorization::{
-    cariow2013_sedenion_mul, CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS,
+    CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS, cariow2013_sedenion_mul,
 };
 
 /// General real multiplications performed by [`Trigintaduonion::mul_optimized`].
@@ -150,7 +150,10 @@ mod tests {
             let opt = x.mul_optimized(&y);
             for k in 0..32 {
                 let diff = (std.data[k] - opt.data[k]).abs();
-                assert!(diff <= bound, "component {k}: diff {diff:e} > bound {bound:e}");
+                assert!(
+                    diff <= bound,
+                    "component {k}: diff {diff:e} > bound {bound:e}"
+                );
             }
         }
     }

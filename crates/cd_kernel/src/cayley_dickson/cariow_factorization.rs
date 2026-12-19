@@ -495,8 +495,16 @@ mod tests {
         let spd32 = cariow_speedup(32).unwrap();
         let spd64 = cariow_speedup(64).unwrap();
         assert!(spd16 > 2.0, "dim=16: 256/122 = 2.10x, got {:.2}", spd16);
-        assert!((spd32 - spd16).abs() < 1e-12, "dim=32: 1024/488 = 256/122, got {:.4}", spd32);
-        assert!((spd64 - spd16).abs() < 1e-12, "dim=64: 4096/1952 = 256/122, got {:.4}", spd64);
+        assert!(
+            (spd32 - spd16).abs() < 1e-12,
+            "dim=32: 1024/488 = 256/122, got {:.4}",
+            spd32
+        );
+        assert!(
+            (spd64 - spd16).abs() < 1e-12,
+            "dim=64: 4096/1952 = 256/122, got {:.4}",
+            spd64
+        );
     }
 
     #[test]
