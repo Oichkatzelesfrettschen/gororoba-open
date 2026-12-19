@@ -2,13 +2,13 @@
 //!
 //! # See also
 //!
-//! - `super::trigintaduonion` -- dim=32 standard multiply and schedule placeholder
+//! - `super::trigintaduonion` -- dim=32 standard multiply and the 488-multiply doubling path
 //! - `super::sedenion` -- dim=16 triad-based multiplication (baseline for count analysis)
 //! - `algebra_experimental::novel_algorithms::deep_factorization` -- heuristic block search
 //!
 //! # Background
 //!
-//! Standard Cayley-Dickson doubling: `(A,B)*(C,D) = (AC - DB*, DA + BC*)`
+//! Standard Cayley-Dickson doubling: `(A,B)*(C,D) = (AC - D*B, DA + BC*)`
 //! requires 4 sub-multiplications at each level. This gives:
 //!   S(n) = 4 * S(n/2),  S(2) = 4  =>  S(n) = n^2
 //!
@@ -24,33 +24,32 @@
 //! Cariow (2013): sedenion (16D) -- 122 mults vs 256 standard, implemented in
 //! `cariow2013_sedenion_mul` and Rocq-proved by
 //! C1636_Cariow2013SedenionSchedule::C1636_cariow2013_sedenion_mul_eq.
-//! Repo code (trigintaduonion.rs): dim=32 -- records a 498-multiplication target.
-//! The checked implementation still evaluates the standard four-sedenion split.
-//! The 498 number is a target claim, not a verified implementation count.
+//! dim=32: `trigintaduonion::mul_optimized` applies one doubling level over the
+//! 16D schedule, 4 * 122 = 488 mults vs 1024 standard. Its four sub-products
+//! each follow the schedule the Rocq theorem above proves equal to the 16D
+//! product, so the 32D path rests on that theorem and the doubling formula. A fixed 32D factorization of the full sign table
+//! may count lower; none is implemented.
 //!
-//! # Conditional count extrapolation for dim=64
+//! # Doubling bound for dim=64
 //!
-//! If C(n) is the Cariow multiplication count and C(32) = 498 (claimed), then the
-//! top-level application to dim=64 gives:
-//!   C(64) <= 3 * C(32) = 1494
-//! vs S(64) = 4096 standard: speedup <= 4096/1494 ~ 2.74x.
-//!
-//! This extrapolation is conditional on a real dim=32 schedule. The actual
-//! Cariow-64 count requires a full analysis of the 64D sign table. Until such
-//! analysis is complete, 1494 is only a claim boundary, not an implementation
-//! budget.
+//! One more doubling level over the 32D path gives C(64) <= 4 * 488 = 1952 vs
+//! S(64) = 4096. Each doubling level multiplies both counts by 4, so the ratio
+//! stays 256/122 ~ 2.10x at every dimension above 16 reached this way. No
+//! 64D routine is implemented; the count is a bound by construction.
 //!
 //! # Evidentiary classification
 //!
 //! - `standard_mult_count`: T (exact formula n^2, follows from CD doubling)
 //! - `cariow_pure_3x_bound`: C (optimistic invalid-generic recurrence marker)
 //! - `cariow2013_sedenion_mul`: T (Rocq-proved equality to the 16D CD product)
-//! - `cariow_repo_bound`: mixed (16D implemented; higher dimensions are targets)
+//! - `cariow_repo_bound`: mixed (16D and 32D implemented; 64D a doubling bound)
 
 pub const CARIOW2013_SEDENION_HADAMARD_MULTS: usize = 16;
 pub const CARIOW2013_SEDENION_SPARSE_CORRECTION_MULTS: usize = 106;
 pub const CARIOW2013_SEDENION_TOTAL_MULTS: usize =
     CARIOW2013_SEDENION_HADAMARD_MULTS + CARIOW2013_SEDENION_SPARSE_CORRECTION_MULTS;
+/// One Cayley-Dickson doubling level over the 16D schedule: four sub-products.
+pub const CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS: usize = 4 * CARIOW2013_SEDENION_TOTAL_MULTS;
 
 const CARIOW2013_BHAT_TERMS: &[(usize, usize, usize)] = &[
     (0, 0, 0),
@@ -255,10 +254,11 @@ pub fn standard_mult_count(dim: usize) -> usize {
 /// C(32) <= 324 vs S(32) = 1024 (invalid as a generic CD implementation count)
 /// C(64) <= 972 vs S(64) = 4096 (invalid as a generic CD implementation count)
 ///
-/// NOTE: The 498 target for dim=32 is greater than 324. That falsifies this pure
-/// recurrence as a generic implementation bound for Cayley-Dickson algebras at
-/// this level. Keep the function as an optimism marker for count tables; use
-/// `cariow_repo_bound` for implemented, published, or local target counts.
+/// NOTE: No 3-for-4 rule is known for the Cayley-Dickson doubling formula
+/// (conjugation and operand order block the Karatsuba rewrite), and the
+/// implemented dim=32 count is 488, above 324. Keep the function as an optimism
+/// marker for count tables; use `cariow_repo_bound` for implemented, published,
+/// or constructed counts.
 ///
 /// Evidentiary class: C (invalid-generic recurrence marker, not an implementation count).
 pub fn cariow_pure_3x_bound(dim: usize) -> usize {
@@ -272,26 +272,23 @@ pub fn cariow_pure_3x_bound(dim: usize) -> usize {
     3 * cariow_pure_3x_bound(dim / 2)
 }
 
-/// Published, implemented, or local Cariow target count.
+/// Published, implemented, or constructed Cariow-style count.
 ///
-/// For dim=64: C(64) <= 3 * C(32) = 3 * 498 = 1494, if a top-level Cariow
-/// reduction applies and each sub-problem uses a real dim=32 schedule.
+/// dim=32 is `trigintaduonion::mul_optimized`: four 16D sub-products, 488.
+/// dim=64 is one further doubling level, 4 * 488 = 1952, a bound by
+/// construction with no 64D routine behind it.
 ///
-/// This target is conditional on C(32) = 498 being achievable. The
-/// `trigintaduonion::mul_optimized` path does not achieve 498; it uses 4 sedenion
-/// multiplications = 4 * 256 = 1024 mults (the standard count).
-///
-/// Evidentiary class: dim=16 is implemented and Rocq-proved.  Other nontrivial
-/// dimensions are publication records or conditional targets until their
-/// schedules are implemented and checked.
+/// Evidentiary class: dim=16 is implemented and Rocq-proved; dim=32 is
+/// implemented and follows from the 16D theorem through the doubling formula;
+/// dim=8 is a publication record.
 pub fn cariow_repo_bound(dim: usize) -> Option<usize> {
     match dim {
         2 => Some(4),
         4 => Some(8),  // Karatsuba quaternion (standard result)
         8 => Some(26), // Cariow 2012 (published claim, evid C)
         16 => Some(CARIOW2013_SEDENION_TOTAL_MULTS), // Cariow 2013, implemented
-        32 => Some(498), // Recorded dim=32 target (evid C, not implemented)
-        64 => Some(3 * 498), // = 1494, conditional target (evid C)
+        32 => Some(CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS), // 488, implemented
+        64 => Some(4 * CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS), // 1952, doubling bound
         _ => None,     // Unknown for other dimensions
     }
 }
@@ -299,7 +296,8 @@ pub fn cariow_repo_bound(dim: usize) -> Option<usize> {
 /// Speedup ratio: standard / cariow_repo_bound.
 ///
 /// Only defined where `cariow_repo_bound` is known.
-/// Evidentiary class: C (same as cariow_repo_bound).
+/// Evidentiary class: follows `cariow_repo_bound`; at dim=64, where the count
+/// is an upper bound, the ratio is a lower bound on the attainable speedup.
 pub fn cariow_speedup(dim: usize) -> Option<f64> {
     cariow_repo_bound(dim).map(|c| standard_mult_count(dim) as f64 / c as f64)
 }
@@ -312,7 +310,7 @@ pub struct MultCountRecord {
     pub standard: usize,
     /// Pure 3x recursive bound C(n) = 3*C(n/2). Evid C.
     pub pure_3x_bound: usize,
-    /// Published, implemented, or local target count.
+    /// Published, implemented, or constructed count.
     /// None if not known.
     pub repo_bound: Option<usize>,
     /// Speedup = standard / repo_bound. None if repo_bound is None.
@@ -334,11 +332,11 @@ impl MultCountRecord {
 /// Print a table of multiplication counts for all known dimensions.
 pub fn print_mult_count_table() {
     println!("=== Cariow-Style CD Multiplication Count Analysis ===");
-    println!("  Evid T: standard exact; dim=16 Cariow schedule proved. Other targets are C.");
+    println!("  Evid T: standard exact; dim=16 Cariow schedule proved; dim=32 by doubling.");
     println!();
     println!(
         "{:>6}  {:>10}  {:>12}  {:>12}  {:>8}",
-        "dim", "standard", "pure_3x", "target", "speedup"
+        "dim", "standard", "pure_3x", "count", "speedup"
     );
     println!("{}", "-".repeat(56));
     for &d in &[2usize, 4, 8, 16, 32, 64] {
@@ -352,10 +350,9 @@ pub fn print_mult_count_table() {
     }
     println!();
     println!("NOTE: dim=16 uses the implemented Cariow 2013 schedule.");
-    println!("NOTE: target for dim=64 is 3*498=1494 (conditional, unverified).");
+    println!("NOTE: dim=32 is trigintaduonion::mul_optimized, 4*122=488 mults.");
+    println!("NOTE: dim=64 is a doubling bound, 4*488=1952, with no 64D routine.");
     println!("NOTE: pure_3x is an optimism marker, not a generic CD implementation count.");
-    println!("NOTE: C(32)=498 in trigintaduonion::mul_optimized is not implemented");
-    println!("  (the checked-in path falls back to 4*sedenion_multiply = 1024 mults).");
 }
 
 #[cfg(test)]
@@ -451,30 +448,21 @@ mod tests {
         }
     }
 
-    /// Target count for dim=32 matches the recorded trigintaduonion target (498).
-    ///
-    /// Evid C (conjecture; implementation does not yet achieve this).
+    /// The dim=32 count is the implemented four-sub-product path.
     #[test]
-    fn test_repo_bound_dim32_matches_claim() {
+    fn test_repo_bound_dim32_matches_implementation() {
+        assert_eq!(cariow_repo_bound(32), Some(488));
         assert_eq!(
             cariow_repo_bound(32),
-            Some(498),
-            "Recorded dim=32 target is 498 multiplications"
+            Some(crate::cayley_dickson::trigintaduonion::TRIGINTADUONION_OPTIMIZED_MULTS)
         );
     }
 
-    /// Conditional target for dim=64 is 3*498 = 1494.
-    ///
-    /// This is a target from applying one level of Cariow reduction at the top,
-    /// using the claimed C(32)=498 for each of 3 sub-problems.
-    /// Evid C.
+    /// The dim=64 count is one doubling level over the 32D path: 4*488 = 1952.
     #[test]
-    fn test_repo_bound_dim64_target() {
+    fn test_repo_bound_dim64_doubling() {
         let bound = cariow_repo_bound(64).unwrap();
-        assert_eq!(
-            bound, 1494,
-            "C(64) <= 3*C(32) = 3*498 = 1494 (conditional target)"
-        );
+        assert_eq!(bound, 1952, "C(64) <= 4*C(32) = 4*488 = 1952");
         assert!(
             bound < standard_mult_count(64),
             "Target {} should be < standard {} for dim=64",
@@ -483,18 +471,15 @@ mod tests {
         );
         let speedup = cariow_speedup(64).unwrap();
         assert!(
-            speedup > 2.5 && speedup < 3.0,
-            "Expected speedup ~2.74x for dim=64, got {:.2}x",
+            (speedup - 256.0 / 122.0).abs() < 1e-12,
+            "Expected speedup 256/122 for dim=64, got {:.4}x",
             speedup
         );
     }
 
-    /// Target speedup is always > 1 at all recorded dimensions.
-    ///
-    /// The speedup is not monotone: dim=32 (2.06x) is slightly below dim=16
-    /// (2.10x) because the recorded 498 for dim=32 exceeds the pure
-    /// 3*C(16)=366 target extrapolation. The dim=64 target gives 2.74x.
-    /// Evid C.
+    /// Speedup is above 1 at every recorded dimension. Doubling multiplies the
+    /// standard and the Cariow-style count by 4 alike, so dim=16, 32 and 64
+    /// share the ratio 256/122 ~ 2.10x.
     #[test]
     fn test_speedup_always_above_one() {
         for &d in &[4usize, 8, 16, 32, 64] {
@@ -506,13 +491,21 @@ mod tests {
                 spd
             );
         }
-        // Mixed status: dim=16 is implemented; dim=32 and dim=64 are targets.
+        // dim=16 and dim=32 are implemented; dim=64 is a doubling bound.
         let spd16 = cariow_speedup(16).unwrap();
         let spd32 = cariow_speedup(32).unwrap();
         let spd64 = cariow_speedup(64).unwrap();
         assert!(spd16 > 2.0, "dim=16: 256/122 = 2.10x, got {:.2}", spd16);
-        assert!(spd32 > 2.0, "dim=32: 1024/498 = 2.06x, got {:.2}", spd32);
-        assert!(spd64 > 2.5, "dim=64: 4096/1494 = 2.74x, got {:.2}", spd64);
+        assert!(
+            (spd32 - spd16).abs() < 1e-12,
+            "dim=32: 1024/488 = 256/122, got {:.4}",
+            spd32
+        );
+        assert!(
+            (spd64 - spd16).abs() < 1e-12,
+            "dim=64: 4096/1952 = 256/122, got {:.4}",
+            spd64
+        );
     }
 
     #[test]

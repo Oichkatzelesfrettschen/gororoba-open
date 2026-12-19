@@ -29,7 +29,7 @@ mul_into allocates two vectors per call. | Savant | Boundary: a workspace varian
 The Vats citation lacks a title and section. | Savant | Boundary: the DOI identifies the record; the bound is cited as a comparison only.
 "this crate" is a deictic the comment guide discourages. | grok | Fixed in feb0cd01: "no schedule in cd_kernel reproduces it".
 The row-twist test locks the count 106, not the set; a sign swap would keep the count. | grok | Boundary: set equality follows from the basis-pair tests of cariow2013_sedenion_mul against the explicit product and of the twist schedule against cd_multiply, since each monomial a_p b_(k^p) sits in one output.
-Two twisted convolutions can lower the count. | grok | Open hypothesis, refined: an unweighted sum cannot equal S anywhere (Savant's parity argument), but the weighted sum (T1 + T2)/2, a power-of-two scale, equals S where both twists agree with S; its cost 2 dim + #(T1 != T2) + #(both wrong) beats 108 at 16D only below 76 such entries. Untested.
+Two twisted convolutions can lower the count. | grok | Refuted by dominance: an unweighted sum never equals S (Savant's parity argument); the weighted sum (T1 + T2)/2 needs a correction wherever the two twists are not both right, at least mismatch(T1) entries, so it costs at least 2 dim + mismatch(T1), more than T1 alone. Savant's three-twist model with corrections stays open.
 
 Both readers prove claims 1, 2 and 4: the convolution, the -2T correction,
 the dim + mismatches count, and the row twist with
@@ -44,4 +44,5 @@ A second agy (gemini-4-neon-low) pass on the repair diff
 dfdcb184..4bafec06 found no defect.
 
 Builds and tests run on GitHub Actions; this host takes none. The repair
-head is feb0cd01.
+head is feb0cd01; the merge of origin/main resolves the index conflict
+with the record of pull request 354.
