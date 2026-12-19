@@ -15,8 +15,8 @@
 //! alone; letting all three twists vary lowers the correction count. The stored
 //! twists give 108 multiplications for 16D (Cariow 2013: 122) and 404 for 32D
 //! (four 16D sub-products: 488; the published count of Cariow and Cariowa,
-//! "An algorithm for multiplication of trigintaduonions", is 498 and is not
-//! reproduced in this crate). The stored counts are the best that
+//! "An algorithm for multiplication of trigintaduonions", is 498, and no
+//! schedule in cd_kernel reproduces it). The stored counts are the best that
 //! `search_twist` found: upper bounds on the minimum, not proved minima. The schedule
 //! uses only signs and powers of two, so it is exact over any ring that contains
 //! 1/2. Real-coefficient decompositions certified by interval methods reach lower
