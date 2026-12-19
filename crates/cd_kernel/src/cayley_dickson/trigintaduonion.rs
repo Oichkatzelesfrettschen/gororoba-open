@@ -11,7 +11,7 @@
 //! follows the schedule that
 //! `C1636_Cariow2013SedenionSchedule::C1636_cariow2013_sedenion_mul_eq` proves
 //! equal to the 16D Cayley-Dickson product; the basis-pair tests tie the Rust
-//! transcription to that schedule. Conjugation costs only sign flips, so over the
+//! code to the product itself. Conjugation costs only sign flips, so over the
 //! reals the 32D result equals the doubling product; in f64 the two paths differ
 //! by rounding only.
 
