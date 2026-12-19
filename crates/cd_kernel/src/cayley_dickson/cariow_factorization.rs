@@ -8,7 +8,7 @@
 //!
 //! # Background
 //!
-//! Standard Cayley-Dickson doubling: `(A,B)*(C,D) = (AC - DB*, DA + BC*)`
+//! Standard Cayley-Dickson doubling: `(A,B)*(C,D) = (AC - D*B, DA + BC*)`
 //! requires 4 sub-multiplications at each level. This gives:
 //!   S(n) = 4 * S(n/2),  S(2) = 4  =>  S(n) = n^2
 //!
@@ -26,8 +26,8 @@
 //! C1636_Cariow2013SedenionSchedule::C1636_cariow2013_sedenion_mul_eq.
 //! dim=32: `trigintaduonion::mul_optimized` applies one doubling level over the
 //! 16D schedule, 4 * 122 = 488 mults vs 1024 standard. Its four sub-products
-//! each equal the 16D product by the Rocq theorem above, so the 32D path needs
-//! no further schedule proof. A fixed 32D factorization of the full sign table
+//! each follow the schedule the Rocq theorem above proves equal to the 16D
+//! product, so the 32D path rests on that theorem and the doubling formula. A fixed 32D factorization of the full sign table
 //! may count lower; none is implemented.
 //!
 //! # Doubling bound for dim=64
@@ -296,7 +296,8 @@ pub fn cariow_repo_bound(dim: usize) -> Option<usize> {
 /// Speedup ratio: standard / cariow_repo_bound.
 ///
 /// Only defined where `cariow_repo_bound` is known.
-/// Evidentiary class: C (same as cariow_repo_bound).
+/// Evidentiary class: follows `cariow_repo_bound`; at dim=64, where the count
+/// is an upper bound, the ratio is a lower bound on the attainable speedup.
 pub fn cariow_speedup(dim: usize) -> Option<f64> {
     cariow_repo_bound(dim).map(|c| standard_mult_count(dim) as f64 / c as f64)
 }
@@ -309,7 +310,7 @@ pub struct MultCountRecord {
     pub standard: usize,
     /// Pure 3x recursive bound C(n) = 3*C(n/2). Evid C.
     pub pure_3x_bound: usize,
-    /// Published, implemented, or local target count.
+    /// Published, implemented, or constructed count.
     /// None if not known.
     pub repo_bound: Option<usize>,
     /// Speedup = standard / repo_bound. None if repo_bound is None.
@@ -335,7 +336,7 @@ pub fn print_mult_count_table() {
     println!();
     println!(
         "{:>6}  {:>10}  {:>12}  {:>12}  {:>8}",
-        "dim", "standard", "pure_3x", "target", "speedup"
+        "dim", "standard", "pure_3x", "count", "speedup"
     );
     println!("{}", "-".repeat(56));
     for &d in &[2usize, 4, 8, 16, 32, 64] {

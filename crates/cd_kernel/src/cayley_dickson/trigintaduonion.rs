@@ -8,10 +8,12 @@
 //! Cariow 2013 16D (sedenions) schedule in each of its four sub-products, so it
 //! performs 4 * 122 = 488 general real multiplications; multiplications by powers
 //! of two are excluded from the count, as in Cariow's own count. Each sub-product
-//! equals the 16D Cayley-Dickson product by
-//! `C1636_Cariow2013SedenionSchedule::C1636_cariow2013_sedenion_mul_eq`, and
-//! conjugation costs only sign flips, so the 32D result equals the doubling
-//! product over the reals; in f64 the two paths differ by rounding only.
+//! follows the schedule that
+//! `C1636_Cariow2013SedenionSchedule::C1636_cariow2013_sedenion_mul_eq` proves
+//! equal to the 16D Cayley-Dickson product; the basis-pair tests tie the Rust
+//! transcription to that schedule. Conjugation costs only sign flips, so over the
+//! reals the 32D result equals the doubling product; in f64 the two paths differ
+//! by rounding only.
 
 use super::cariow_factorization::{
     CARIOW2013_TRIGINTADUONION_DOUBLING_MULTS, cariow2013_sedenion_mul,
@@ -104,7 +106,8 @@ mod tests {
 
     /// The product is bilinear, so agreement on all 1024 basis pairs fixes it.
     /// Every intermediate value of the Hadamard path on basis inputs is a
-    /// multiple of 1/16 of magnitude at most 16, so the two paths agree bit for bit.
+    /// multiple of 1/16 of magnitude at most 16, so the two paths agree exactly
+    /// as real values (f64 equality, which identifies -0.0 with 0.0).
     #[test]
     fn test_mul_optimized_matches_standard_on_all_basis_pairs() {
         for i in 0..32 {
@@ -117,8 +120,8 @@ mod tests {
         }
     }
 
-    /// Small integer inputs keep every intermediate value a dyadic rational of
-    /// bounded size, so the two paths agree exactly.
+    /// Small integer inputs keep every intermediate value a dyadic rational far
+    /// below 2^53 in numerator, so the two paths agree exactly as real values.
     #[test]
     fn test_mul_optimized_exact_on_small_integers() {
         let mut rng = StdRng::seed_from_u64(0x32d);
@@ -133,8 +136,10 @@ mod tests {
         }
     }
 
-    /// On real inputs the two paths differ by rounding only:
-    /// |diff_k| <= 64 * eps * |x| * |y| for every component k.
+    /// On seeded uniform [-1, 1) inputs the two paths differ by rounding only,
+    /// and every component stays within 64 * eps * |x| * |y|. The constant is an
+    /// empirical margin for this sample, not a worst-case bound over all inputs;
+    /// a crude worst-case count for the Hadamard path is several hundred eps.
     #[test]
     fn test_mul_optimized_rounding_bound_on_random_inputs() {
         let mut rng = StdRng::seed_from_u64(0x1024);
@@ -162,7 +167,6 @@ mod tests {
     #[test]
     fn test_mul_optimized_multiplier_count() {
         assert_eq!(TRIGINTADUONION_OPTIMIZED_MULTS, 488);
-        assert!(TRIGINTADUONION_OPTIMIZED_MULTS < 32 * 32);
     }
 
     /// Wall-clock ratio of the two paths, printed for the record. The Hadamard
