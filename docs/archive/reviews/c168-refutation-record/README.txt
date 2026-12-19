@@ -11,8 +11,9 @@ claim transition plan and apply. This record follows the owner ruling to keep th
 record the refuted clause; finding 1 of the c1342-c168-status record rejected a whole-claim Refuted,
 and event 246 keeps that boundary.
 
-Reviewers. agy gemini-4-neon-low and opencode subq-savant-1.4-free, each read-only on one brief. The
-hosted Codex round is skipped: Codex usage is exhausted until 2026-12-21 (owner, 2026-12-18).
+Reviewers. agy gemini-4-neon-low and opencode subq-savant-1.4-free, each read-only on one brief, at
+tier T2 (review_tier.py), then the Advisor last. The hosted Codex round is skipped: Codex usage is
+exhausted until 2026-12-21 (owner, 2026-12-18).
 
 Findings.
 1. agy: a full table diff of control_plane.sqlite3 against main shows changes in eight tables, all
@@ -22,7 +23,12 @@ Findings.
 2. agy and savant: the regeneration drift of ten other export files at main was not recomputed
    read-only. Boundary: the canonical tables behind those exports carry zero row changes, and a
    control run on clean main reproduced the same ten files byte for byte, so the drift predates
-   event 246; it lands, if at all, as its own change.
+   event 246. registry/AGENTS.md step 4 asks for every regenerated export; the ten files carry
+   events 244 and 245 (C-1799, C-1800) of main, so they land as their own regeneration change,
+   recorded as open work in the workspace ledger.
+   The docs-publish workflow on main fails at 0099e982, before this change, at docs-rustdoc (exit
+   101) and then docs-redirect-check (target/site-docs/404.html absent); it publishes after a merge
+   and is not an admission check of a pull request.
 3. savant F2: the spec hash a7d8ad7e... was not recomputed in its session. Verified by agy:
    sha256sum of the committed spec equals transition_spec_sha256 in the TOML and in the database.
 4. savant F6: the spec timestamp 2026-12-19T17:45:18Z precedes the apply time by 15 s.
