@@ -23,6 +23,7 @@ pub mod simd;
 pub mod soa_cache;
 mod symmetry;
 pub mod trigintaduonion;
+pub mod twisted_dyadic;
 pub mod twisted_tower;
 mod zero_divisors;
 

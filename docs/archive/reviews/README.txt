@@ -39,3 +39,4 @@ during their review. Paths are repository-relative.
 - associator-trend-blind-family-controls/README.txt: Review record: gororoba_cli_physics: sampled trend-blind cubic control families of the associator increment (gororoba-open pull request 345)
 - trend-blind-review-g3-correction/README.txt: Review record: docs: correct the G3 disposition of the trend-blind review record (gororoba-open pull request 347)
 - cariow-trigintaduonion/README.txt: Review record: cd_kernel: evaluate trigintaduonion sub-products with the Cariow 2013 schedule (gororoba-open pull request 354)
+- twisted-dyadic/README.txt: Review record: cd_kernel: twisted-dyadic product schedules with 108 and 404 multiplications (gororoba-open pull request 356)
