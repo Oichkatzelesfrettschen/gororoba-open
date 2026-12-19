@@ -13,8 +13,11 @@
 //!
 //! Cariow's sedenion schedule (`cariow_factorization`) is the case of a row twist
 //! alone; letting all three twists vary lowers the correction count. The stored
-//! twists give 108 multiplications at dim 16 (Cariow 2013: 122) and 404 at
-//! dim 32 (Cariow and Cariowa: 498; four 16D sub-products: 488). The schedule
+//! twists give 108 multiplications for 16D (Cariow 2013: 122) and 404 for 32D
+//! (four 16D sub-products: 488; the published count of Cariow and Cariowa,
+//! "An algorithm for multiplication of trigintaduonions", is 498 and is not
+//! reproduced in this crate). The stored counts are the best that
+//! `search_twist` found: upper bounds on the minimum, not proved minima. The schedule
 //! uses only signs and powers of two, so it is exact over any ring that contains
 //! 1/2. Real-coefficient decompositions certified by interval methods reach lower
 //! ranks (sedenions at most 90, trigintaduonions at most 352; Vats, Zenodo
@@ -40,6 +43,8 @@ fn sign_of_bit(mask: u64, i: usize) -> f64 {
 }
 
 /// In-place unnormalized Walsh-Hadamard transform; additions only.
+// `fwht::wht_inplace` scales by 1/sqrt(dim), which is irrational for odd
+// log2(dim); the unnormalized form keeps every intermediate a dyadic-exact sum.
 fn fwht(values: &mut [f64]) {
     let n = values.len();
     let mut h = 1;
@@ -57,6 +62,10 @@ fn fwht(values: &mut [f64]) {
 
 /// Number of entries where the product sign table differs from the twist.
 pub fn twist_mismatch_count(dim: usize, eps_mask: u64, delta_mask: u64, eta_mask: u64) -> usize {
+    assert!(
+        dim.is_power_of_two() && (2..=64).contains(&dim),
+        "dim must be a power of two in 2..=64"
+    );
     let mut count = 0;
     for k in 0..dim {
         for p in 0..dim {
@@ -139,9 +148,9 @@ impl TwistedDyadicSchedule {
     }
 }
 
-/// Stored dim-16 (sedenions) twist: 92 corrections, 108 multiplications.
+/// Stored 16D (sedenions) twist: 92 corrections, 108 multiplications.
 pub const SEDENION_TWIST_MASKS: (u64, u64, u64) = (0xf297, 0x11c9, 0x55a1);
-/// Stored dim-32 (trigintaduonions) twist: 372 corrections, 404 multiplications.
+/// Stored 32D (trigintaduonions) twist: 372 corrections, 404 multiplications.
 pub const TRIGINTADUONION_TWIST_MASKS: (u64, u64, u64) = (0x6529d764, 0xa2847ba3, 0x4b36c843);
 
 /// The dim-16 schedule built from `SEDENION_TWIST_MASKS`.
@@ -169,11 +178,13 @@ pub fn trigintaduonion_schedule() -> &'static TwistedDyadicSchedule {
 /// (each a sign of a row or column sum), then flips single `eta` bits while
 /// the mismatch count falls. Returns `(mismatches, eps_mask, delta_mask, eta_mask)`.
 /// The result is an upper bound on the minimum, not a certified optimum.
+/// Panics unless `restarts >= 1`.
 // The loops read the sign table at (k, p) and the twist at k ^ p; an iterator
 // form would hide that XOR coupling.
 #[allow(clippy::needless_range_loop)]
 pub fn search_twist(dim: usize, restarts: usize, seed: u64) -> (usize, u64, u64, u64) {
     assert!(dim.is_power_of_two() && (2..=64).contains(&dim));
+    assert!(restarts >= 1, "search_twist needs at least one restart");
     let s: Vec<Vec<i32>> = (0..dim)
         .map(|k| (0..dim).map(|p| cd_basis_mul_sign(dim, p, k ^ p)).collect())
         .collect();
