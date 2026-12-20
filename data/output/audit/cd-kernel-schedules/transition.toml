@@ -1,0 +1,45 @@
+[transition]
+transition_timestamp = "2026-12-20T07:31:57Z"
+transition_key = "cd-kernel-cariow-composition-and-twisted-dyadic-schedules"
+source_claim_id = "C-1646"
+expected_prior_status = "Verified"
+experiment_verdict = "Replicates"
+evidence_artifact_ids = ["LOCAL-CD-KERNEL-CARIOW-32D-COMPOSITION", "LOCAL-CD-KERNEL-TWISTED-DYADIC-SCHEDULES"]
+exercised_falsifier = "Does the Rust transcription of the 16D Cariow schedule disagree with the Cayley-Dickson product on any of the 256 basis pairs, or does the row twist alone leave other than 106 sign-table corrections?"
+proposed_claim_status = "Verified"
+rationale = "cd_kernel reproduces the 16D schedule on every basis pair (cariow_factorization tests) and its count as the row-twist case of the twisted-dyadic model (106 corrections). Three successor claims record the 32D doubling composition built on it and the two twisted-dyadic schedules that lower its count."
+unresolved_assumptions = ["The 108 and 404 counts are the best a deterministic search found and are upper bounds on the minimum over sign-and-dyadic schedules, not proved minima", "No Rocq proof covers the 32D composition or the twisted-dyadic schedules; their equality to the product rests on exact basis-pair tests and bilinearity", "The published 498-multiplication trigintaduonion count of Cariow and Cariowa is not reproduced by any schedule in cd_kernel"]
+actor = "research"
+reason = "Register the trigintaduonion composition of gororoba-open PR 354 and the twisted-dyadic schedules of PR 356."
+expected_source_state_sha256 = "5ff8fa6c50a11384088b20977063c01b08d8b4ba3ce0bfa83f1076c9ebfb4d14"
+expected_claim_id_max = 1800
+
+[[successor]]
+proposal_key = "cariow-32d-doubling-composition-488"
+statement = "trigintaduonion::mul_optimized evaluates the 32D Cayley-Dickson product by one doubling level whose four 16D sub-products each use the Cariow 2013 sedenion schedule, 4 * 122 = 488 general multiplications against 1024 for the standard product, and agrees exactly with mul_standard on all 1024 basis pairs. 488 is a constructed count, an upper bound for 32D, not a minimum."
+initial_status = "Verified"
+source_or_implementation_boundary = "crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs mul_optimized over cariow_factorization::cariow2013_sedenion_mul, gororoba-open PR 354"
+required_falsifier = "A basis pair (p, q) of the 32D algebra on which mul_optimized differs from mul_standard, or a count of general multiplications in mul_optimized other than 488."
+where_stated = ["crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_matches_standard_on_all_basis_pairs", "crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_multiplier_count", "crates/cd_kernel/src/cayley_dickson/cariow_factorization.rs::test_repo_bound_dim32_matches_implementation"]
+evidence_artifact_ids = ["LOCAL-CD-KERNEL-CARIOW-32D-COMPOSITION"]
+predecessor_relation_kind = "refines"
+
+[[successor]]
+proposal_key = "twisted-dyadic-sedenion-schedule-108"
+statement = "The stored sign twist T[k][p] = eps_k delta_p eta_(k^p) of cd_kernel::twisted_dyadic leaves 92 sign-table corrections at dim 16, so its schedule uses 16 + 92 = 108 general multiplications (Cariow 2013: 122) and agrees exactly with the Cayley-Dickson product on all 256 sedenion basis pairs. 108 is the best count a deterministic search found: an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum."
+initial_status = "Verified"
+source_or_implementation_boundary = "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs sedenion_schedule with SEDENION_TWIST_MASKS, gororoba-open PR 356"
+required_falsifier = "A sedenion basis pair on which the schedule differs from cd_multiply, or a recount of sign-table mismatches for the stored masks other than 92."
+where_stated = ["crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::sedenion_schedule_matches_cd_product_on_all_basis_pairs", "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table", "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::row_twist_alone_reproduces_cariow_count"]
+evidence_artifact_ids = ["LOCAL-CD-KERNEL-TWISTED-DYADIC-SCHEDULES"]
+predecessor_relation_kind = "refines"
+
+[[successor]]
+proposal_key = "twisted-dyadic-trigintaduonion-schedule-404"
+statement = "The stored sign twist of cd_kernel::twisted_dyadic at dim 32 leaves 372 sign-table corrections, so its schedule uses 32 + 372 = 404 general multiplications (against 488 for the doubling over the 16D Cariow schedule and 1024 standard) and agrees exactly with the Cayley-Dickson product on all 1024 trigintaduonion basis pairs. 404 is an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum."
+initial_status = "Verified"
+source_or_implementation_boundary = "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs trigintaduonion_schedule with TRIGINTADUONION_TWIST_MASKS, gororoba-open PR 356"
+required_falsifier = "A trigintaduonion basis pair on which the schedule differs from cd_multiply, or a recount of sign-table mismatches for the stored masks other than 372."
+where_stated = ["crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::trigintaduonion_schedule_matches_cd_product_on_all_basis_pairs", "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table", "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::schedules_exact_on_small_integers"]
+evidence_artifact_ids = ["LOCAL-CD-KERNEL-TWISTED-DYADIC-SCHEDULES"]
+predecessor_relation_kind = "refines"

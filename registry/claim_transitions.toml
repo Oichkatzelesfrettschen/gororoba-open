@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 246
+event_count = 247
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5323,3 +5323,36 @@ reason = "Record the refutation of the sparsity inference of C-168 as a typed ev
 transition_timestamp = "2026-12-19T17:45:18Z"
 transition_spec_sha256 = "a7d8ad7ed59ae8a7f35390afaffe672f61f2372a1ef33fcf585ea0b8e4ca5db4"
 successors = []
+
+[[transition]]
+event_id = 247
+transition_key = "cd-kernel-cariow-composition-and-twisted-dyadic-schedules"
+source_claim_id = "C-1646"
+expected_prior_status = "Verified"
+experiment_verdict = "Replicates"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "Does the Rust transcription of the 16D Cariow schedule disagree with the Cayley-Dickson product on any of the 256 basis pairs, or does the row twist alone leave other than 106 sign-table corrections?"
+rationale = "cd_kernel reproduces the 16D schedule on every basis pair (cariow_factorization tests) and its count as the row-twist case of the twisted-dyadic model (106 corrections). Three successor claims record the 32D doubling composition built on it and the two twisted-dyadic schedules that lower its count."
+unresolved_assumptions = ["The 108 and 404 counts are the best a deterministic search found and are upper bounds on the minimum over sign-and-dyadic schedules, not proved minima", "No Rocq proof covers the 32D composition or the twisted-dyadic schedules; their equality to the product rests on exact basis-pair tests and bilinearity", "The published 498-multiplication trigintaduonion count of Cariow and Cariowa is not reproduced by any schedule in cd_kernel"]
+evidence_artifact_ids = ["LOCAL-CD-KERNEL-CARIOW-32D-COMPOSITION", "LOCAL-CD-KERNEL-TWISTED-DYADIC-SCHEDULES"]
+experiment_ids = []
+actor = "research"
+reason = "Register the trigintaduonion composition of gororoba-open PR 354 and the twisted-dyadic schedules of PR 356."
+transition_timestamp = "2026-12-20T07:31:57Z"
+transition_spec_sha256 = "8d168a418202be2f481e4ade29785927f95c1fd31704b5a3cfbc9c27582c4e03"
+
+[[transition.successors]]
+proposal_key = "cariow-32d-doubling-composition-488"
+canonical_claim_id = "C-1801"
+relation_kind = "refines"
+
+[[transition.successors]]
+proposal_key = "twisted-dyadic-sedenion-schedule-108"
+canonical_claim_id = "C-1802"
+relation_kind = "refines"
+
+[[transition.successors]]
+proposal_key = "twisted-dyadic-trigintaduonion-schedule-404"
+canonical_claim_id = "C-1803"
+relation_kind = "refines"
