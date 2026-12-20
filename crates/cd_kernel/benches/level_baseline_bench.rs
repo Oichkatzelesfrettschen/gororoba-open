@@ -190,13 +190,13 @@ fn bench_levels(c: &mut Criterion) {
 /// Nullity of `L_x` by partial-pivot elimination of the 16 x 16 matrix; the
 /// generic control of the folded criterion.
 fn generic_nullity16(x: &[f64; 16]) -> usize {
-    eliminate16(left_mult_operator(x, 16), x)
+    eliminate16(&mut left_mult_operator(x, 16), x)
 }
 
 /// Nullity of `L_x` with the matrix built from 16 flat products `x e_j`, the
 /// fastest generic route the crate offers.
 fn flat_nullity16(x: &[f64; 16]) -> usize {
-    let mut m = vec![0.0; 256];
+    let mut m = [0.0; 256];
     for j in 0..16 {
         let mut e = [0.0; 16];
         e[j] = 1.0;
@@ -204,10 +204,10 @@ fn flat_nullity16(x: &[f64; 16]) -> usize {
             m[i * 16 + j] = *v;
         }
     }
-    eliminate16(m, x)
+    eliminate16(&mut m, x)
 }
 
-fn eliminate16(mut m: Vec<f64>, x: &[f64; 16]) -> usize {
+fn eliminate16(m: &mut [f64], x: &[f64; 16]) -> usize {
     let scale = x
         .iter()
         .map(|v| v * v)
@@ -263,11 +263,9 @@ fn nullity_operands() -> Vec<[f64; 16]> {
 fn bench_nullity(c: &mut Criterion) {
     let xs = nullity_operands();
     for x in &xs {
-        assert_eq!(
-            generic_nullity16(x),
-            sedenion_left_nullity_folded_f64(x, 1e-12),
-            "{x:?}"
-        );
+        let folded = sedenion_left_nullity_folded_f64(x, 1e-12);
+        assert_eq!(generic_nullity16(x), folded, "{x:?}");
+        assert_eq!(flat_nullity16(x), folded, "{x:?}");
     }
     let mut group = c.benchmark_group("nullity_a4");
     group.throughput(Throughput::Elements(BATCH as u64));

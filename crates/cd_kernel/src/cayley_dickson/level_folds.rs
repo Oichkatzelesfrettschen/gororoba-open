@@ -15,6 +15,11 @@
 //! numbers or a finite field the composition algebras of dimension 2 to 8
 //! split and carry zero divisors, so these functions answer only for real
 //! and integer operands.
+//!
+//! The theorems are gororoba-math
+//! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`, sha256
+//! `a3a245b1956a6a19eddb318e13c7b525fbf22d6ffcdd713785968f636204282a`, at
+//! commit 74819e74a544f39af062bc52e9222047ff46138d.
 
 /// Dimensions the criterion covers: levels 0 to 4.
 const FOLDED_DIMENSIONS: [usize; 5] = [1, 2, 4, 8, 16];
@@ -49,18 +54,25 @@ pub fn left_nullity_folded_i64(x: &[i64]) -> Option<usize> {
 }
 
 /// Nullity of `L_x` for a real sedenion, with the criterion's equalities
-/// tested to `rel_tol` times the squared norm of `x`.
+/// tested to `rel_tol` after scaling `x` to largest coordinate 1.
 ///
-/// The zero operand (squared norm 0) has nullity 16.
+/// An operand within `rel_tol` of the zero-divisor set counts as a zero
+/// divisor, so the answer can differ from the exact nullity of a nearby
+/// operand that misses the criterion by less than the tolerance. The
+/// scaling keeps subnormal and very large operands in range. The zero
+/// operand has nullity 16, and an operand with a non-finite coordinate gets
+/// 0.
 pub fn sedenion_left_nullity_folded_f64(x: &[f64; 16], rel_tol: f64) -> usize {
-    let (a, b) = x.split_at(8);
+    let peak = x.iter().fold(0.0f64, |acc, v| acc.max(v.abs()));
+    if peak == 0.0 {
+        return 16;
+    }
+    let y = x.map(|v| v / peak);
+    let (a, b) = y.split_at(8);
     let dot = |u: &[f64], v: &[f64]| -> f64 { u.iter().zip(v).map(|(p, q)| p * q).sum() };
     let norm_a = dot(a, a);
     let norm_b = dot(b, b);
     let scale = norm_a + norm_b;
-    if scale == 0.0 {
-        return 16;
-    }
     let tol = rel_tol * scale;
     let root_tol = rel_tol * scale.sqrt();
     let criterion = a[0].abs() <= root_tol
@@ -78,6 +90,7 @@ mod tests {
     /// Exact rank of `L_x` by fraction-free elimination; the control.
     fn generic_left_nullity(x: &[i64]) -> usize {
         let dim = x.len();
+        assert!(x.iter().all(|v| v.unsigned_abs() <= 1 << 26));
         let xf: Vec<f64> = x.iter().map(|&v| v as f64).collect();
         let mut m = vec![vec![0i128; dim]; dim];
         for j in 0..dim {
@@ -99,7 +112,11 @@ mod tests {
             for row in m.iter_mut().skip(rank + 1) {
                 let factor = row[c];
                 for (entry, &above) in row[c + 1..].iter_mut().zip(&pivot[c + 1..]) {
-                    *entry = (pivot[c] * *entry - factor * above) / prev;
+                    let num = pivot[c]
+                        .checked_mul(*entry)
+                        .and_then(|p| p.checked_sub(factor.checked_mul(above)?))
+                        .expect("Bareiss step fits in i128");
+                    *entry = num / prev;
                 }
                 row[c] = 0;
             }
@@ -245,5 +262,27 @@ mod tests {
                 left_nullity_folded_i64(x)
             );
         }
+    }
+
+    #[test]
+    fn float_path_holds_at_extreme_scales() {
+        let mut zd = [0.0f64; 16];
+        zd[1] = 1.0;
+        zd[10] = 1.0;
+        let mut generic = zd;
+        generic[0] = 1.0;
+        for s in [1e-300, 1e-200, 1.0, 1e200, 1e300] {
+            assert_eq!(
+                sedenion_left_nullity_folded_f64(&zd.map(|v| v * s), 1e-12),
+                4
+            );
+            assert_eq!(
+                sedenion_left_nullity_folded_f64(&generic.map(|v| v * s), 1e-12),
+                0
+            );
+        }
+        let mut bad = zd;
+        bad[3] = f64::NAN;
+        assert_eq!(sedenion_left_nullity_folded_f64(&bad, 1e-12), 0);
     }
 }
