@@ -1,7 +1,7 @@
 Prediction record: registry hosted freshness checks
 
 Recorded 2026-12-20 before any run of this branch. Runs are diagnosis on
-the Google Cloud build machine build-ubuntu; the hosted jobs are the
+a Google Cloud build machine; the hosted jobs are the
 evidence.
 
 Inputs: validation-profile binaries governance-verify, markdown-registry,
@@ -32,7 +32,7 @@ Counts against: any check outcome opposite to its prediction; exactly the
 same five reports in a fresh clone (then a content difference, not
 absence, drives the failure).
 
-Outcome (2026-12-20, build-ubuntu, binaries built at 1dfc06a9 in 626 s; diagnosis, the hosted jobs are the evidence):
+Outcome (2026-12-20, a Google Cloud build machine, binaries built at 1dfc06a9 in 626 s; diagnosis, the hosted jobs are the evidence):
 
 1. Held. 574ce445: knowledge-atoms verify exit 1 (CONTROL_PLANE_CLAIMS render differs from canonical_body_sha256);
    verify-registry-mirror-freshness exit 1.
@@ -63,3 +63,20 @@ Dispositions:
 - Refuted: Makefile lines exceed 72 columns; the 72-column rule covers commit bodies, and every body wraps at 72 or less (agy computed it).
 - Refuted: commit messages carry AI attribution patterns; no line was cited, and agy's read of git log --format=fuller found none.
 - Refuted: the ARCHITECTURE.md arrow lost its alignment; the v stays in column 5 under the bar.
+
+Checks the hosted lane does not run, on the same build machine at 1dfc06a9 (which carries every TOML edit) with the
+regenerated knowledge_sources.toml, and on main 21469cd3:
+
+Check | main | head
+--- | --- | ---
+artifact-scrolls verify | 0 (scrolls=9 sections=57) | 0 (scrolls=9 sections=57)
+markdown-registry verify-corpus | 0 (stub) | 0 (stub)
+markdown-registry verify-toml-inventory | 0 (registered=170 on_disk=170) | 0 (registered=170 on_disk=170)
+
+The comment headers' advice was checked against the importer: gororoba-db reads only the [[document]] paths of
+registry/requirements_narrative.toml (crates/gororoba_db/src/bin/gororoba_db.rs, load_requirements_narrative_paths),
+and registry-emit reads body_markdown from the TOML itself, so "edit body_markdown, then make
+registry-export-markdown" is complete for a prose edit.
+
+The hosted Codex round is not requested on this head: the owner's ruling of 2026-12-18 holds Codex reviews until
+2026-12-21, so the free reader pair stands as the review.
