@@ -79,6 +79,10 @@ name = "flat_multiply_bench"
 harness = false
 
 [[bench]]
+name = "level_baseline_bench"
+harness = false
+
+[[bench]]
 name = "turboquant_iai"
 harness = false
 
