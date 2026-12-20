@@ -11,11 +11,13 @@ use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_m
 use std::hint::black_box;
 
 use cd_kernel::cayley_dickson::cariow_factorization::cariow2013_sedenion_mul;
+use cd_kernel::cayley_dickson::level_folds::sedenion_left_nullity_folded_f64;
 use cd_kernel::cayley_dickson::simd::pathion_multiply_flat;
 use cd_kernel::cayley_dickson::twisted_dyadic::{sedenion_schedule, trigintaduonion_schedule};
 use cd_kernel::cayley_dickson::{
-    Trigintaduonion, cd_multiply, octonion_multiply_flat, octonion_multiply_scalar_flat,
-    quaternion_multiply_flat, quaternion_multiply_scalar_flat, sedenion_multiply_flat,
+    Trigintaduonion, cd_multiply, left_mult_operator, octonion_multiply_flat,
+    octonion_multiply_scalar_flat, quaternion_multiply_flat, quaternion_multiply_scalar_flat,
+    sedenion_multiply_flat,
 };
 
 const BATCH: usize = 1024;
@@ -182,5 +184,89 @@ fn bench_levels(c: &mut Criterion) {
     );
 }
 
-criterion_group!(benches, bench_levels);
+/// Nullity of `L_x` by partial-pivot elimination of the 16 x 16 matrix; the
+/// generic control of the folded criterion.
+fn generic_nullity16(x: &[f64; 16]) -> usize {
+    let mut m = left_mult_operator(x, 16);
+    let scale = x
+        .iter()
+        .map(|v| v * v)
+        .sum::<f64>()
+        .sqrt()
+        .max(f64::MIN_POSITIVE);
+    let mut rank = 0;
+    for c in 0..16 {
+        let Some(p) =
+            (rank..16).max_by(|&i, &j| m[i * 16 + c].abs().total_cmp(&m[j * 16 + c].abs()))
+        else {
+            break;
+        };
+        if m[p * 16 + c].abs() <= 1e-9 * scale {
+            continue;
+        }
+        for k in 0..16 {
+            m.swap(rank * 16 + k, p * 16 + k);
+        }
+        let pivot = m[rank * 16 + c];
+        for r in rank + 1..16 {
+            let f = m[r * 16 + c] / pivot;
+            for k in c..16 {
+                m[r * 16 + k] -= f * m[rank * 16 + k];
+            }
+        }
+        rank += 1;
+    }
+    16 - rank
+}
+
+/// Half constructed zero divisors `e_i + s e_(8+j)` and half seeded generic
+/// elements.
+fn nullity_operands() -> Vec<[f64; 16]> {
+    let mut rng = SplitMix(6);
+    (0..BATCH)
+        .map(|n| {
+            let mut x = [0.0; 16];
+            if n % 2 == 0 {
+                let i = 1 + (n / 2) % 7;
+                let j = 1 + (i + (n / 14) % 6) % 7;
+                let j = if j == i { 1 + i % 7 } else { j };
+                x[i] = 1.0;
+                x[8 + j] = if n % 4 == 0 { 1.0 } else { -1.0 };
+            } else {
+                x.iter_mut().for_each(|v| *v = rng.next_f64());
+            }
+            x
+        })
+        .collect()
+}
+
+fn bench_nullity(c: &mut Criterion) {
+    let xs = nullity_operands();
+    for x in &xs {
+        assert_eq!(
+            generic_nullity16(x),
+            sedenion_left_nullity_folded_f64(x, 1e-12),
+            "{x:?}"
+        );
+    }
+    let mut group = c.benchmark_group("nullity_a4");
+    group.throughput(Throughput::Elements(BATCH as u64));
+    group.bench_function("generic_rank", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(generic_nullity16(black_box(x)));
+            }
+        })
+    });
+    group.bench_function("folded_criterion", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(sedenion_left_nullity_folded_f64(black_box(x), 1e-12));
+            }
+        })
+    });
+    group.finish();
+}
+
+criterion_group!(benches, bench_levels, bench_nullity);
 criterion_main!(benches);
