@@ -31,3 +31,20 @@ Predictions:
 Counts against: any check outcome opposite to its prediction; exactly the
 same five reports in a fresh clone (then a content difference, not
 absence, drives the failure).
+
+Outcome (2026-12-20, build-ubuntu, binaries built at 1dfc06a9 in 626 s; diagnosis, the hosted jobs are the evidence):
+
+1. Held. 574ce445: knowledge-atoms verify exit 1 (CONTROL_PLANE_CLAIMS render differs from canonical_body_sha256);
+   verify-registry-mirror-freshness exit 1.
+2. Held. 21469cd3: both freshness checks exit 0; governance-verify validate-all (new binary) exit 1 on
+   planning-requirements-authority and restored-registry-sources, naming the old guidance in each TOML.
+3. Held, with one deviation. Branch head: knowledge-atoms verify 0, mirror freshness 0, governance-verify
+   validate-all 0, markdown-registry verify-all 0, the new unit test passes, cargo clippy -p gororoba_cli_data
+   --all-targets --profile validation -D warnings passes. Deviation: validate-all and verify-all already passed
+   before build-knowledge-sources, so no check reads the document digests of registry/knowledge_sources.toml, which
+   main carried stale (168 records against 170 tracked Markdown files). The regenerated index is committed.
+4. Held. The --emit-legacy form in a fresh clone flags 151 paths, not five: 122 gitignored outputs absent from every
+   checkout (50 under reports/) and 29 tracked files whose bytes differ from the emitter output (5 root syntheses
+   such as docs/GRAND_SYNTHESIS.md, 23 under docs/external_sources/, one ticket). The earlier five-file reading came
+   from a checkout that held copies of the rest. The legacy emitter would overwrite the 29 tracked files, so their
+   disposition is an owner decision.
