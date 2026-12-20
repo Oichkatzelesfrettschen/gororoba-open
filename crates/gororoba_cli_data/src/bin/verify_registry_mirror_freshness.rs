@@ -563,7 +563,7 @@ fn main() -> Result<(), String> {
     }
 
     eprintln!(
-        "ERROR: generated registry/control-plane mirrors are stale. Regenerate with MARKDOWN_EXPORT=1 make registry-build registry-export-markdown."
+        "ERROR: generated registry/control-plane mirrors are stale. Regenerate with `cargo run -p xtask -- registry-emit-all-mirrors` (after `provenance export-control-plane`), or the full `MARKDOWN_EXPORT=1 make registry-export-markdown`. Never run `gororoba-db build` for this: it drops claim transition history."
     );
     for path in stale {
         eprintln!("{}", path.display());
