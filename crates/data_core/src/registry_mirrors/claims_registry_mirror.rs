@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1611
+//! Total claims: 1616
 //!
 //! ## C-001
 //!
@@ -1628,8 +1628,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Inner derivation D(a,b)(c) = A(a,b,c) - A(b,a,c) is generically NOT a derivation. The Leibniz rule D(xy) = D(x)y + xD(y) fails for random (a,b) at ALL non-associative dims (8+). Max deviation is O(1) (6-9). This explains why C-178 found derivation map dimension 21 at dim=8 instead of 14 (G2): most D(a,b) maps are not actual derivations.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
+//! - Statement: The alternating associator map x -> A(a,b,x) - A(b,a,x) can fail Leibniz in the real octonions. All 21 unordered pairs of distinct imaginary basis units give failures. The original numerical survey also reports failures in higher dimensions.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`; crates/cd_kernel/tests/octonion_operators.rs
 //! - What would verify/refute it:
 //!
 //! ## C-204
@@ -1772,8 +1772,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Only trivial idempotents (0 and e_0) exist in CD algebras: e_0^2 = e_0 and 0^2 = 0 are EXACT at ALL dims 4-128. No non-trivial idempotent a^2=a found via random search (min||a^2-a||> 0.01 for random unit vectors) or Newton iteration (diverges to NaN at dim>=16). This is consistent with the absence of zero divisors at dim<=8 (since a^2=a implies a(a-e_0)=0).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
+//! - Statement: In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly 0 and the identity. The historical random search and Newton iteration are numerical observations.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)
 //! - What would verify/refute it:
 //!
 //! ## C-222
@@ -1796,8 +1796,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Inner derivation space dimension: D(a,b)(x) = A(a,b,x) - A(b,a,x) spans a 0-dim space at dim=4 (quaternions are associative, all A=0), 21-dim space at dim=8 (octonions), confirming C-203. At dim=16 and dim=32, the space saturates at 50 (limited by n_pairs=50). The 21-dim space at dim=8 contains a 14-dim Lie algebra g2 (the actual derivation algebra), with the remaining 7 dimensions failing the Leibniz rule.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
+//! - Statement: Alternating associator maps span dimension 0 in the real quaternions and 21 in the real octonions. The octonion derivation subspace has dimension 14. The historical samples at dimensions 16 and 32 attain the sample limit of 50, which gives only a lower bound.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`; crates/cd_kernel/tests/octonion_operators.rs
 //! - What would verify/refute it:
 //!
 //! ## C-225
@@ -2700,8 +2700,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Inner derivation: D(a,b) = [L_a, L_b] - L_{[a,b]} = 0 at dim<=4 (associative) and D != 0 at dim>=8. At dim=8, D(a,b) generates the G2 Lie algebra of derivations of the octonions. At dim>=16, D(a,b) is nonzero but no longer a derivation of the algebra.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
+//! - Statement: In the real octonions the inner derivations D(a,b) = [L_a,L_b] + [L_a,R_b] + [R_a,R_b] satisfy Leibniz and span the 14-dimensional derivation algebra. Equivalently D(a,b)x = [[a,b],x] - 3 A(a,b,x), with A(a,b,x) = (ab)x - a(bx).
+//! - Where stated: crates/cd_kernel/tests/octonion_operators.rs; Baez, The Octonions, equation (14), arXiv:math/0105155v4
 //! - What would verify/refute it:
 //!
 //! ## C-338
@@ -3332,8 +3332,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
-//! - Statement: The only idempotent elements in any Cayley-Dickson algebra are 0 and 1 (the identity).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`
+//! - Statement: In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are 0 and 1.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LK), `data/csv/cd_algebraic_experiments_v58.json`; data/output/audit/claims-octonion-operators/README.md (algebraic proof)
 //! - What would verify/refute it:
 //!
 //! ## C-417
@@ -12895,3 +12895,43 @@
 //! - Statement: In runs that use the E-281 preparation path and its seed-42 fold-0 assignment on THEMIS-A, without the sealed-protocol and sample-order admission of E-281, in the three RMS arms (daily-file, training-file, preceding-256-increment), the 192 distinct score functions that relabeling the staple associator generates (24 lag orders by 8 channel classes) fall into three trend classes of 64 by the lag parity |L| of the inverse lag order, which sets the second-order response of the score to a linear trend. Every relabeling of |L| = 0 adds more ROC-AUC to the six-feature baseline than every relabeling of |L| = 4 (4096 of 4096 pairs in each arm), the classes |L| = 0 and |L| = 2 overlap, and 47 / 44 / 48 of the 191 other relabelings add more than the canonical assignment. The parity-curvature energy C_p (stencil 1, -1, -1, 1), a four-sample quadratic statistic, adds 0.00201563 / 0.00269074 / 0.00376996, and the second-difference energy C_2 (stencil 1, -2, 1) adds 0.00827629 / 0.00982318 / 0.01161841, which is 4.6 / 4.4 / 3.6 times the associator increment. Over 100 paired whole-file bootstrap draws the associator beside C_p and the 24 bispectrum columns adds -0.00026594 to 0.00000506 / -0.00027041 to 0.00004015 / -0.00002721 to 0.00012604 (2.5 to 97.5 percentiles), an interval that contains zero in every arm; beside C_p over the six-feature baseline alone the interval is -0.00017313 to 0.00014055 / -0.00027390 to 0.00009514 / 0.00001868 to 0.00030974, which excludes zero in the preceding-256-increment arm. The runs establish no predictive advantage specific to the canonical sign table and do not show that the sign table has no role. Conditional gains of a relabeled associator beside either stencil energy are unmeasured. Each feature row reads samples k to k+5 for a label at k+4, and the daily-file arm scales by the RMS of the complete held-out file. The result holds at one fold with one linear head; the three arms share the fold and the bootstrap draws and form one correlated result, and the enumerated family has point values without an interval.
 //! - Where stated: experiments/identifiability/associator_lag_order_results.toml; data/output/audit/associator-lag-order/lag_order_table.json; data/output/audit/c1741-cubic-and-lag-order-controls/source-map.toml; data/output/audit/c1741-cubic-and-lag-order-controls/C-1798-evidence.toml
 //! - What would verify/refute it: Verification: An independent replay of the committed class, curvature and bootstrap records reproduces the complete separation of the classes |L| = 0 and |L| = 4, the rank 47 / 44 / 48 and an interval of the associator beside C_p over the bispectrum baseline that contains zero in every arm.. Revision: A reproducible admission or calculation correction changes the population or an endpoint; preserve the original observation and register the corrected bounded successor.; A relabeled associator placed beside C_p or C_2 keeps a conditional gain whose interval excludes zero; retain the ordering and revise the redundancy reading for that coset.. Abandonment: A verified replay on the identical inputs and algorithm contradicts the separation of the two trend classes or the reported inclusion of zero; abandon that numerical claim after resolving implementation provenance.. Inconclusive: A held-out fold or epoch gives intervals that differ in sign or inclusion of zero; transfer stays unresolved and the one-fold result keeps its own evidence.; An input or source identity fails admission; the comparison stays blocked and supplies no numerical verdict.
+//!
+//! ## C-1799
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-13
+//! - Statement: On THEMIS-A seed 42 fold 0 of the E-281 preparation, the 19 window and 19 slot trend-blind cubic forms each have a lower mean ROC AUC increment over the six-feature baseline than the canonical associator in every calibration arm. Only slot member 1004 exceeds the canonical increment in every arm. These are point contrasts. The three-member bootstraps do not estimate uncertainty across all members.
+//! - Where stated: experiments/identifiability/associator_trend_blind_family_results.toml; data/output/audit/associator-trend-blind-families/slot/summary.json; data/output/audit/associator-trend-blind-families/window/summary.json
+//! - What would verify/refute it: Verification: Both family means lie below the canonical gain and only one slot member exceeds it in every arm.. Revision: A correction changes the label mask or a contrast.. Abandonment: A replay changes the winning set or reverses either mean comparison.. Inconclusive: A different archive gives a different order.
+//!
+//! ## C-1800
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-13
+//! - Statement: The historical operator [L_a,L_b] - L_[a,b] vanishes in associative algebras. On real octonions it equals minus twice the associator A(a,b,-). The 21 unordered distinct imaginary basis pairs give independent maps, each failing Leibniz.
+//! - Where stated: src/scripts/analysis/cd_algebraic_experiments_v48.py; data/csv/cd_algebraic_experiments_v48.json; crates/cd_kernel/tests/octonion_operators.rs
+//! - What would verify/refute it:
+//!
+//! ## C-1801
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-20
+//! - Statement: trigintaduonion::mul_optimized evaluates the 32D Cayley-Dickson product by one doubling level whose four 16D sub-products each use the Cariow 2013 sedenion schedule, 4 * 122 = 488 general multiplications against 1024 for the standard product, and agrees exactly with mul_standard on all 1024 basis pairs. 488 is a constructed count, an upper bound for 32D, not a minimum.
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_matches_standard_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_multiplier_count; crates/cd_kernel/src/cayley_dickson/cariow_factorization.rs::test_repo_bound_dim32_matches_implementation
+//! - What would verify/refute it:
+//!
+//! ## C-1802
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-20
+//! - Statement: The stored sign twist T[k][p] = eps_k delta_p eta_(k^p) of cd_kernel::twisted_dyadic leaves 92 sign-table corrections at dim 16, so its schedule uses 16 + 92 = 108 general multiplications (Cariow 2013: 122) and agrees exactly with the Cayley-Dickson product on all 256 sedenion basis pairs. 108 is the best count a deterministic search found: an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum.
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::sedenion_schedule_matches_cd_product_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::row_twist_alone_reproduces_cariow_count
+//! - What would verify/refute it:
+//!
+//! ## C-1803
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-20
+//! - Statement: The stored sign twist of cd_kernel::twisted_dyadic at dim 32 leaves 372 sign-table corrections, so its schedule uses 32 + 372 = 404 general multiplications (against 488 for the doubling over the 16D Cariow schedule and 1024 standard) and agrees exactly with the Cayley-Dickson product on all 1024 trigintaduonion basis pairs. 404 is an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum.
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::trigintaduonion_schedule_matches_cd_product_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::schedules_exact_on_small_integers
+//! - What would verify/refute it:
