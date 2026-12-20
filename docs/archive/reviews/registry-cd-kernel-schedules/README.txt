@@ -37,7 +37,11 @@ evidence-provenance, whose verify mode then passes.
 
 37cf13b1 sets formal_proof to pending on C-1801 to C-1803 (claim
 update-formal-proof), after which the re-export and both generators ran
-again and every verify mode passed. Status Verified follows
+again and every verify mode passed. A second agy pass on the repair diff
+5722bca2..5ca3a472 found that its free-text reason departs from
+formal_proof_field_schema_2026_05_09.md, which admits four pending
+reasons; c0967b62 sets pending:reviewed_pending (a triaged proof-debt
+target). The pass broke no other claim. Status Verified follows
 docs/engineering/research_epistemics.md: at the implementation layer the
 passing test is the decisive evidence.
 
