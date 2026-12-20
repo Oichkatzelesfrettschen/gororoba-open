@@ -41,3 +41,4 @@ during their review. Paths are repository-relative.
 - cariow-trigintaduonion/README.txt: Review record: cd_kernel: evaluate trigintaduonion sub-products with the Cariow 2013 schedule (gororoba-open pull request 354)
 - twisted-dyadic/README.txt: Review record: cd_kernel: twisted-dyadic product schedules with 108 and 404 multiplications (gororoba-open pull request 356)
 - registry-cd-kernel-schedules/README.txt: Review record: registry: claims for the 488, 108 and 404 multiplication schedules (gororoba-open pull request 357)
+- registry-regenerate-stale-mirrors/README.txt: Review record: registry: regenerate knowledge atoms and the claims mirror (gororoba-open pull request 358)
