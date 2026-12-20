@@ -17,19 +17,17 @@
 //! always split, and the dimension-2 algebra splits when -1 is a square. These
 //! functions answer only for real and integer operands.
 //!
-//! The theorems are gororoba-math
-//! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`, sha256
-//! `a3a245b1956a6a19eddb318e13c7b525fbf22d6ffcdd713785968f636204282a`, at
-//! commit 1865b8848fdbecf84a53530855b9d9e3ea20b9f1.
+//! Kernel-checked in gororoba-math
+//! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`.
 
 /// Dimensions the criterion covers: levels 0 to 4.
 const FOLDED_DIMENSIONS: [usize; 5] = [1, 2, 4, 8, 16];
 
 /// Nullity of `L_x` for an integer operand of dimension 1, 2, 4, 8 or 16.
 ///
-/// Returns `None` for any other dimension, and for an operand whose squared
-/// norm overflows `i128`. The zero operand has nullity equal to its
-/// dimension.
+/// Returns `None` for any other dimension, and for a sedenion whose half
+/// norms overflow `i128`; once they fit, the cross product fits by
+/// Cauchy-Schwarz. The zero operand has nullity equal to its dimension.
 pub fn left_nullity_folded_i64(x: &[i64]) -> Option<usize> {
     let dim = x.len();
     if !FOLDED_DIMENSIONS.contains(&dim) {
@@ -67,12 +65,12 @@ pub fn sedenion_left_nullity_folded_f64(x: &[f64; 16], rel_tol: f64) -> usize {
     if let Some(nullity) = criterion_in_range(x, rel_tol) {
         return nullity;
     }
+    if x.iter().any(|v| !v.is_finite()) {
+        return 0;
+    }
     let peak = x.iter().fold(0.0f64, |acc, v| acc.max(v.abs()));
     if peak == 0.0 {
         return 16;
-    }
-    if !peak.is_finite() {
-        return 0;
     }
     criterion_in_range(&x.map(|v| v / peak), rel_tol).unwrap_or(0)
 }
@@ -94,7 +92,8 @@ fn criterion_in_range(x: &[f64; 16], rel_tol: f64) -> Option<usize> {
     let criterion = a[0].abs() <= root_tol
         && b[0].abs() <= root_tol
         && dot(a, b).abs() <= tol
-        && (norm_a - norm_b).abs() <= tol;
+        && (norm_a - norm_b).abs() <= tol
+        && norm_a > tol;
     Some(if criterion { 4 } else { 0 })
 }
 
@@ -103,10 +102,12 @@ mod tests {
     use super::*;
     use crate::cayley_dickson::cd_multiply;
 
-    /// Exact rank of `L_x` by fraction-free elimination; the control.
+    /// Exact rank of `L_x` by fraction-free elimination; the control. Each
+    /// Bareiss step is checked, so an input whose minors overflow `i128`
+    /// panics instead of ranking wrongly.
     fn generic_left_nullity(x: &[i64]) -> usize {
         let dim = x.len();
-        assert!(x.iter().all(|v| v.unsigned_abs() <= 1 << 26));
+        assert!(x.iter().all(|v| v.unsigned_abs() <= 1 << 20));
         let xf: Vec<f64> = x.iter().map(|&v| v as f64).collect();
         let mut m = vec![vec![0i128; dim]; dim];
         for j in 0..dim {
@@ -300,5 +301,9 @@ mod tests {
         let mut bad = zd;
         bad[3] = f64::NAN;
         assert_eq!(sedenion_left_nullity_folded_f64(&bad, 1e-12), 0);
+        assert_eq!(sedenion_left_nullity_folded_f64(&[f64::NAN; 16], 1e-12), 0);
+        let mut e9 = [0.0f64; 16];
+        e9[9] = 1.0;
+        assert_eq!(sedenion_left_nullity_folded_f64(&e9, 1.0), 0);
     }
 }
