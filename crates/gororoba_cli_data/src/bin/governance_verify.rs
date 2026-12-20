@@ -367,6 +367,31 @@ fn sqlite_journal_mode(path: &Path) -> Result<String> {
         .with_context(|| format!("query PRAGMA journal_mode for {}", path.display()))
 }
 
+const MIRROR_REFRESH_COMMAND: &str = "make registry-export-markdown";
+const DATABASE_REBUILD_COMMAND: &str = "make registry-build";
+
+/// Mirror regeneration guidance names the export path alone. `make
+/// registry-build` runs `gororoba-db build`, which deletes the canonical
+/// database and reloads only manifest lanes, so claim transition history
+/// returns empty. The `registry-build-*` lane targets are other commands.
+fn regeneration_guidance_failures(rel: &str, text: &str) -> Vec<String> {
+    let mut failures = Vec::new();
+    if !text.contains(MIRROR_REFRESH_COMMAND) {
+        failures.push(format!(
+            "{rel}: missing mirror regeneration guidance `{MIRROR_REFRESH_COMMAND}`"
+        ));
+    }
+    let names_rebuild = text.match_indices(DATABASE_REBUILD_COMMAND).any(|(start, _)| {
+        !text[start + DATABASE_REBUILD_COMMAND.len()..].starts_with('-')
+    });
+    if names_rebuild {
+        failures.push(format!(
+            "{rel}: regeneration guidance names `{DATABASE_REBUILD_COMMAND}`, which runs gororoba-db build"
+        ));
+    }
+    failures
+}
+
 fn verify_planning_requirements_authority(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
     let narrative_files = [
@@ -380,11 +405,7 @@ fn verify_planning_requirements_authority(args: &CommonArgs) -> Result<()> {
     for rel in narrative_files {
         let path = root.join(rel);
         let text = read_ascii_text(&path).with_context(|| format!("read {}", path.display()))?;
-        if !text.contains("make registry-build registry-export-markdown") {
-            failures.push(format!(
-                "narrative compatibility file missing DB-backed regeneration guidance: {rel}"
-            ));
-        }
+        failures.extend(regeneration_guidance_failures(rel, &text));
         if text.contains("pending SQLite promotion") {
             failures.push(format!(
                 "narrative compatibility file still references stale migration wording: {rel}"
@@ -626,13 +647,7 @@ fn verify_restored_registry_sources(args: &CommonArgs) -> Result<()> {
                 "{rel}: missing authority/provenance guidance for restored source"
             ));
         }
-        if !text.contains("make registry-export-markdown")
-            && !text.contains("make registry-build registry-export-markdown")
-        {
-            failures.push(format!(
-                "{rel}: missing mirror regeneration guidance in restored source header"
-            ));
-        }
+        failures.extend(regeneration_guidance_failures(rel, &text));
     }
 
     let entrypoint_docs = read_ascii_text(&root.join("registry/entrypoint_docs.toml"))?;
@@ -3075,6 +3090,25 @@ mod tests {
             repo_root: root.to_path_buf(),
             db: PathBuf::from("registry/canonical/control_plane.sqlite3"),
         }
+    }
+
+    #[test]
+    fn regeneration_guidance_requires_export_and_rejects_database_rebuild() {
+        let current = "# HOW: run `make registry-export-markdown` to regenerate mirrors.\n";
+        assert!(regeneration_guidance_failures("current.toml", current).is_empty());
+
+        let rebuild = "# HOW: run `make registry-build registry-export-markdown`.\n";
+        let failures = regeneration_guidance_failures("rebuild.toml", rebuild);
+        assert_eq!(failures.len(), 2, "{failures:?}");
+        assert!(failures[0].contains("missing mirror regeneration guidance"));
+        assert!(failures[1].contains("runs gororoba-db build"));
+
+        let lane_target =
+            "# Run `make registry-export-markdown`; `make registry-build-semantic-atoms` rebuilds atoms.\n";
+        assert!(regeneration_guidance_failures("lane.toml", lane_target).is_empty());
+
+        let missing = "# Edit this file.\n";
+        assert_eq!(regeneration_guidance_failures("missing.toml", missing).len(), 1);
     }
 
     #[test]
