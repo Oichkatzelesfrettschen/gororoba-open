@@ -61,7 +61,7 @@
 .PHONY: clean clean-builds clean-artifacts clean-all host-profile
 .PHONY: check-ansi check-terminology check-path-hygiene
 .PHONY: validate-rust-integrity-claims validate-rust-integrity-test-inventory validate-rust-integrity-typed-policy
-.PHONY: validate-registry-control-plane validate-registry-markdown validate-registry-governance validate-registry-semantic-atoms validate-registry-evidence-provenance validate-registry-execution-planning
+.PHONY: validate-registry-control-plane validate-registry-markdown validate-registry-governance validate-registry-semantic-atoms validate-registry-evidence-provenance validate-registry-execution-planning validate-registry-knowledge-atoms validate-registry-mirror-freshness
 .PHONY: run-e183
 .PHONY: cpd-audit cpd-audit-strict cpd-audit-tooling cpd-audit-generated patch-static-mirror-headers cargo-cache-status cargo-cache-prune cargo-cache-smoke nanograv-timing-phase1-independent
 
@@ -747,7 +747,8 @@ $(HOST_PROFILE_CACHE): $(CORE_VALIDATION_STAMP)
 REGISTRY_VALIDATION_BINS := claims-verify registry-check test-inventory \
                             semantic-atoms evidence-provenance registry-integrity \
                             execution-planning governance-verify markdown-registry \
-                            provenance
+                            knowledge-atoms verify-registry-mirror-freshness \
+                            registry-emit provenance
 REGISTRY_BUNDLED_VALIDATION_BINS := $(filter-out registry-integrity,$(REGISTRY_VALIDATION_BINS))
 REGISTRY_VALIDATION_SOURCE_DEPS := $(shell find crates xtask -type f \( -name '*.rs' -o -name 'Cargo.toml' \) -print) \
                                    Cargo.toml Cargo.lock rust-toolchain.toml Makefile
@@ -2008,7 +2009,9 @@ validate-registry: require-ci-validation-authority registry-validation-tools \
                    validate-registry-semantic-atoms \
                    validate-registry-evidence-provenance \
                    validate-registry-integrity \
-                   validate-registry-execution-planning
+                   validate-registry-execution-planning \
+                   validate-registry-knowledge-atoms \
+                   validate-registry-mirror-freshness
 	@echo "OK: registry validation completed in one tool session."
 
 validate-registry-control-plane: registry-validation-tools
@@ -2022,6 +2025,17 @@ validate-registry-governance: registry-validation-tools
 
 validate-registry-semantic-atoms: registry-validation-tools
 	$(VALIDATION_TOOLS_DIR)/semantic-atoms --verify --repo-root .
+
+# A claim mutation changes the knowledge atoms and the Rust mirrors only when
+# knowledge-atoms build and the mirror emitter run after it; these two checks
+# fail the hosted lane when either generator was skipped.
+validate-registry-knowledge-atoms: registry-validation-tools
+	$(VALIDATION_TOOLS_DIR)/knowledge-atoms verify
+
+# verify-registry-mirror-freshness runs the registry-emit staged beside it.
+validate-registry-mirror-freshness: registry-validation-tools
+	$(VALIDATION_TOOLS_DIR)/verify-registry-mirror-freshness \
+		--out-dir crates/data_core/src/registry_mirrors --legacy-claims-sync true
 
 validate-registry-evidence-provenance: registry-validation-tools
 	$(VALIDATION_TOOLS_DIR)/evidence-provenance --verify --repo-root .
