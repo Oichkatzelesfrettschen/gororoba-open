@@ -22,6 +22,9 @@ use cd_kernel::cayley_dickson::{
 
 const BATCH: usize = 1024;
 
+/// A candidate product at dimension `D`.
+type Product<const D: usize> = dyn Fn(&[f64; D], &[f64; D]) -> [f64; D];
+
 /// SplitMix64, so the operands depend on the seed alone.
 struct SplitMix(u64);
 
@@ -71,7 +74,7 @@ fn run<const D: usize>(
     c: &mut Criterion,
     group_name: &str,
     pairs: &[([f64; D], [f64; D])],
-    candidates: &[(&str, &dyn Fn(&[f64; D], &[f64; D]) -> [f64; D])],
+    candidates: &[(&str, &Product<D>)],
 ) {
     for (name, f) in candidates {
         check(name, pairs, f);
@@ -187,7 +190,24 @@ fn bench_levels(c: &mut Criterion) {
 /// Nullity of `L_x` by partial-pivot elimination of the 16 x 16 matrix; the
 /// generic control of the folded criterion.
 fn generic_nullity16(x: &[f64; 16]) -> usize {
-    let mut m = left_mult_operator(x, 16);
+    eliminate16(left_mult_operator(x, 16), x)
+}
+
+/// Nullity of `L_x` with the matrix built from 16 flat products `x e_j`, the
+/// fastest generic route the crate offers.
+fn flat_nullity16(x: &[f64; 16]) -> usize {
+    let mut m = vec![0.0; 256];
+    for j in 0..16 {
+        let mut e = [0.0; 16];
+        e[j] = 1.0;
+        for (i, v) in sedenion_multiply_flat(x, &e).iter().enumerate() {
+            m[i * 16 + j] = *v;
+        }
+    }
+    eliminate16(m, x)
+}
+
+fn eliminate16(mut m: Vec<f64>, x: &[f64; 16]) -> usize {
     let scale = x
         .iter()
         .map(|v| v * v)
@@ -255,6 +275,13 @@ fn bench_nullity(c: &mut Criterion) {
         bench.iter(|| {
             for x in &xs {
                 black_box(generic_nullity16(black_box(x)));
+            }
+        })
+    });
+    group.bench_function("flat_rank", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(flat_nullity16(black_box(x)));
             }
         })
     });
