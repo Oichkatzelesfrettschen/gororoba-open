@@ -9509,6 +9509,27 @@ status_note = "2026-12-13: The v48 assertion above dimension eight remains histo
 where_stated = "src/scripts/analysis/cd_algebraic_experiments_v48.py; data/csv/cd_algebraic_experiments_v48.json; crates/cd_kernel/tests/octonion_operators.rs"
 
 [[claim]]
+id = "C-1801"
+last_verified = "2026-12-20"
+statement = "trigintaduonion::mul_optimized evaluates the 32D Cayley-Dickson product by one doubling level whose four 16D sub-products each use the Cariow 2013 sedenion schedule, 4 * 122 = 488 general multiplications against 1024 for the standard product, and agrees exactly with mul_standard on all 1024 basis pairs. 488 is a constructed count, an upper bound for 32D, not a minimum."
+status = "Verified"
+where_stated = "crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_matches_standard_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/trigintaduonion.rs::test_mul_optimized_multiplier_count; crates/cd_kernel/src/cayley_dickson/cariow_factorization.rs::test_repo_bound_dim32_matches_implementation"
+
+[[claim]]
+id = "C-1802"
+last_verified = "2026-12-20"
+statement = "The stored sign twist T[k][p] = eps_k delta_p eta_(k^p) of cd_kernel::twisted_dyadic leaves 92 sign-table corrections at dim 16, so its schedule uses 16 + 92 = 108 general multiplications (Cariow 2013: 122) and agrees exactly with the Cayley-Dickson product on all 256 sedenion basis pairs. 108 is the best count a deterministic search found: an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum."
+status = "Verified"
+where_stated = "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::sedenion_schedule_matches_cd_product_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::row_twist_alone_reproduces_cariow_count"
+
+[[claim]]
+id = "C-1803"
+last_verified = "2026-12-20"
+statement = "The stored sign twist of cd_kernel::twisted_dyadic at dim 32 leaves 372 sign-table corrections, so its schedule uses 32 + 372 = 404 general multiplications (against 488 for the doubling over the 16D Cariow schedule and 1024 standard) and agrees exactly with the Cayley-Dickson product on all 1024 trigintaduonion basis pairs. 404 is an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum."
+status = "Verified"
+where_stated = "crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::trigintaduonion_schedule_matches_cd_product_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::schedules_exact_on_small_integers"
+
+[[claim]]
 id = "C-181"
 last_verified = "2026-02-01"
 statement = "Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at any CD dimension. Relative deviation 1.7 (dim=4) to 2.6 (dim=64). The fundamental identity U_a(U_b(x)) = U_{U_a(b)}(x) also fails everywhere (deviation 1.7-3.0). CD algebras are Jordan-admissible but not Jordan algebras."
