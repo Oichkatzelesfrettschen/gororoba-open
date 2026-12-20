@@ -42,9 +42,24 @@ Outcome (2026-12-20, build-ubuntu, binaries built at 1dfc06a9 in 626 s; diagnosi
    validate-all 0, markdown-registry verify-all 0, the new unit test passes, cargo clippy -p gororoba_cli_data
    --all-targets --profile validation -D warnings passes. Deviation: validate-all and verify-all already passed
    before build-knowledge-sources, so no check reads the document digests of registry/knowledge_sources.toml, which
-   main carried stale (168 records against 170 tracked Markdown files). The regenerated index is committed.
+   main carried stale (168 records against the 170 Markdown files markdown-registry indexes; git ls-files counts 176 tracked). The regenerated index is committed.
 4. Held. The --emit-legacy form in a fresh clone flags 151 paths, not five: 122 gitignored outputs absent from every
    checkout (50 under reports/) and 29 tracked files whose bytes differ from the emitter output (5 root syntheses
    such as docs/GRAND_SYNTHESIS.md, 23 under docs/external_sources/, one ticket). The earlier five-file reading came
    from a checkout that held copies of the rest. The legacy emitter would overwrite the 29 tracked files, so their
    disposition is an owner decision.
+
+Review (tier T3: over 300 changed lines; one brief, local/reviews/registry-hosted-freshness-checks/brief.md):
+
+Reader | Head | Result
+--- | --- | ---
+agy (gemini-4-neon-low) | 33ac62b9 | claims 1 to 4 and 6 hold, 5 holds with the caveat that only a rebuild re-derives it; exit 5 came from this session's own title commit 669e2a45 during the run (state diff: HEAD 33ac62b9 to 669e2a45)
+opencode nemotron-3.5-lightning-free | 33ac62b9 | claims 1 to 5 hold, 6 left as hypothesis
+
+Dispositions:
+- Fixed in this record: "170 tracked Markdown files" read as tracked where markdown-registry indexes 170 and git tracks 176 (agy).
+- Boundary: "make  registry-build" with two spaces evades the substring check; no guarded header has that form (agy).
+- Boundary: artifact_scrolls.toml, book_docs.toml and knowledge_sources.toml may have no hosted freshness check; each needs its own check and falsifier, outside this change (agy conjecture).
+- Refuted: Makefile lines exceed 72 columns; the 72-column rule covers commit bodies, and every body wraps at 72 or less (agy computed it).
+- Refuted: commit messages carry AI attribution patterns; no line was cited, and agy's read of git log --format=fuller found none.
+- Refuted: the ARCHITECTURE.md arrow lost its alignment; the v stays in column 5 under the bar.
