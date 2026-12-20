@@ -1,4 +1,4 @@
-Prediction record: registry hosted freshness checks (PROC-118)
+Prediction record: registry hosted freshness checks
 
 Recorded 2026-12-20 before any run of this branch. Runs are diagnosis on
 the Google Cloud build machine build-ubuntu; the hosted jobs are the
