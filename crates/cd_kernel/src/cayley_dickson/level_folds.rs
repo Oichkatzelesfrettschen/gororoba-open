@@ -21,8 +21,9 @@ const FOLDED_DIMENSIONS: [usize; 5] = [1, 2, 4, 8, 16];
 
 /// Nullity of `L_x` for an integer operand of dimension 1, 2, 4, 8 or 16.
 ///
-/// Returns `None` for any other dimension. The zero operand has nullity equal
-/// to its dimension.
+/// Returns `None` for any other dimension, and for an operand whose squared
+/// norm overflows `i128`. The zero operand has nullity equal to its
+/// dimension.
 pub fn left_nullity_folded_i64(x: &[i64]) -> Option<usize> {
     let dim = x.len();
     if !FOLDED_DIMENSIONS.contains(&dim) {
@@ -35,14 +36,15 @@ pub fn left_nullity_folded_i64(x: &[i64]) -> Option<usize> {
         return Some(0);
     }
     let (a, b) = x.split_at(8);
-    let dot = |u: &[i64], v: &[i64]| -> i128 {
-        u.iter()
-            .zip(v)
-            .map(|(&p, &q)| i128::from(p) * i128::from(q))
-            .sum()
+    let dot = |u: &[i64], v: &[i64]| -> Option<i128> {
+        u.iter().zip(v).try_fold(0i128, |acc, (&p, &q)| {
+            acc.checked_add(i128::from(p).checked_mul(i128::from(q))?)
+        })
     };
-    let norm_a = dot(a, a);
-    let criterion = a[0] == 0 && b[0] == 0 && dot(a, b) == 0 && norm_a == dot(b, b) && norm_a != 0;
+    let norm_a = dot(a, a)?;
+    let norm_b = dot(b, b)?;
+    let cross = dot(a, b)?;
+    let criterion = a[0] == 0 && b[0] == 0 && cross == 0 && norm_a == norm_b && norm_a != 0;
     Some(if criterion { 4 } else { 0 })
 }
 
@@ -218,9 +220,17 @@ mod tests {
     }
 
     #[test]
-    fn other_dimensions_are_refused() {
+    fn other_dimensions_and_overflowing_norms_are_refused() {
         assert_eq!(left_nullity_folded_i64(&[0; 32]), None);
         assert_eq!(left_nullity_folded_i64(&[1; 3]), None);
+        assert_eq!(left_nullity_folded_i64(&[i64::MIN; 16]), None);
+        let mut x = [0i64; 16];
+        x[1..4].fill(i64::MAX);
+        assert_eq!(left_nullity_folded_i64(&x), None);
+        let mut y = [0i64; 16];
+        y[1] = i64::MAX;
+        y[10] = i64::MAX;
+        assert_eq!(left_nullity_folded_i64(&y), Some(4));
     }
 
     #[test]
