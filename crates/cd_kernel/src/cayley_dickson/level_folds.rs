@@ -11,10 +11,11 @@
 //! Proposition 12.1). The test reads the 16 coordinates in place of a rank
 //! of the 16 x 16 matrix `L_x`.
 //!
-//! Both theorems assume that every square is nonnegative. Over the complex
-//! numbers or a finite field the composition algebras of dimension 2 to 8
-//! split and carry zero divisors, so these functions answer only for real
-//! and integer operands.
+//! The theorems assume that every square is nonnegative. Over the complex
+//! numbers the composition algebras of dimension 2 to 8 split and carry zero
+//! divisors; over a finite field of odd order those of dimension 4 and 8
+//! always split, and the dimension-2 algebra splits when -1 is a square. These
+//! functions answer only for real and integer operands.
 //!
 //! The theorems are gororoba-math
 //! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`, sha256
