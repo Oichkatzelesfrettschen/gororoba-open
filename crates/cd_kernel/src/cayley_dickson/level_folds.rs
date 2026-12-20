@@ -54,32 +54,47 @@ pub fn left_nullity_folded_i64(x: &[i64]) -> Option<usize> {
 }
 
 /// Nullity of `L_x` for a real sedenion, with the criterion's equalities
-/// tested to `rel_tol` after scaling `x` to largest coordinate 1.
+/// tested to `rel_tol` relative to the squared norm of `x`.
 ///
 /// An operand within `rel_tol` of the zero-divisor set counts as a zero
 /// divisor, so the answer can differ from the exact nullity of a nearby
-/// operand that misses the criterion by less than the tolerance. The
-/// scaling keeps subnormal and very large operands in range. The zero
-/// operand has nullity 16, and an operand with a non-finite coordinate gets
-/// 0.
+/// operand that misses the criterion by less than the tolerance. An operand
+/// whose squared norm leaves the normal range is first scaled to largest
+/// coordinate 1. The zero operand has nullity 16, and an operand with a
+/// non-finite coordinate gets 0.
 pub fn sedenion_left_nullity_folded_f64(x: &[f64; 16], rel_tol: f64) -> usize {
+    if let Some(nullity) = criterion_in_range(x, rel_tol) {
+        return nullity;
+    }
     let peak = x.iter().fold(0.0f64, |acc, v| acc.max(v.abs()));
     if peak == 0.0 {
         return 16;
     }
-    let y = x.map(|v| v / peak);
-    let (a, b) = y.split_at(8);
+    if !peak.is_finite() {
+        return 0;
+    }
+    criterion_in_range(&x.map(|v| v / peak), rel_tol).unwrap_or(0)
+}
+
+/// The float criterion, or `None` when the squared norm lies outside
+/// [1e-280, 1e280] (zero, subnormal, overflowing or NaN), where the
+/// tolerances lose their meaning.
+fn criterion_in_range(x: &[f64; 16], rel_tol: f64) -> Option<usize> {
+    let (a, b) = x.split_at(8);
     let dot = |u: &[f64], v: &[f64]| -> f64 { u.iter().zip(v).map(|(p, q)| p * q).sum() };
     let norm_a = dot(a, a);
     let norm_b = dot(b, b);
     let scale = norm_a + norm_b;
+    if !(1e-280..=1e280).contains(&scale) {
+        return None;
+    }
     let tol = rel_tol * scale;
     let root_tol = rel_tol * scale.sqrt();
     let criterion = a[0].abs() <= root_tol
         && b[0].abs() <= root_tol
         && dot(a, b).abs() <= tol
         && (norm_a - norm_b).abs() <= tol;
-    if criterion { 4 } else { 0 }
+    Some(if criterion { 4 } else { 0 })
 }
 
 #[cfg(test)]
