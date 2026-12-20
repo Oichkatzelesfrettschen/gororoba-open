@@ -34,3 +34,22 @@ evidence-provenance: "derivation skeleton_count metadata mismatch".
 derivation_steps.toml is generated from the proof skeletons that the
 semantic-atoms run refreshed; e772533c regenerates it with
 evidence-provenance, whose verify mode then passes.
+
+37cf13b1 sets formal_proof to pending on C-1801 to C-1803 (claim
+update-formal-proof), after which the re-export and both generators ran
+again and every verify mode passed. Status Verified follows
+docs/engineering/research_epistemics.md: at the implementation layer the
+passing test is the decisive evidence.
+
+Boundary: knowledge-atoms verify and verify-registry-mirror-freshness fail
+on origin/main ff3a6292 as on this branch (the CONTROL_PLANE_CLAIMS render
+and claims_registry_mirror.rs were stale before this change). No CI job
+runs either, and the regeneration they name runs make registry-build,
+which AGENTS.md forbids; the conflict goes to the owner.
+
+One run of make validate-ci-registry on the build machine set the
+trusted-Actions variables by hand; AGENTS.md admits no local override, so
+that run counts as diagnosis only and the hosted job is the evidence.
+
+The hosted Codex round is skipped under the owner ruling of 2026-12-18 (no
+hosted Codex round until 2026-12-21).
