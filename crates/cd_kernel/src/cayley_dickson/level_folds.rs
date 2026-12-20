@@ -20,7 +20,7 @@
 //! The theorems are gororoba-math
 //! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`, sha256
 //! `a3a245b1956a6a19eddb318e13c7b525fbf22d6ffcdd713785968f636204282a`, at
-//! commit 74819e74a544f39af062bc52e9222047ff46138d.
+//! commit 1865b8848fdbecf84a53530855b9d9e3ea20b9f1.
 
 /// Dimensions the criterion covers: levels 0 to 4.
 const FOLDED_DIMENSIONS: [usize; 5] = [1, 2, 4, 8, 16];
