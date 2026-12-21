@@ -14,14 +14,156 @@
 //! The theorems assume that every square is nonnegative. Over the complex
 //! numbers the composition algebras of dimension 2 to 8 split and carry zero
 //! divisors; over a finite field of odd order those of dimension 4 and 8
-//! always split, and the dimension-2 algebra splits when -1 is a square. These
-//! functions answer only for real and integer operands.
+//! always split, and the dimension-2 algebra splits when -1 is a square. The
+//! integer and float functions answer only for real and integer operands.
+//!
+//! Over the prime field F_p, p odd, the levels 0 to 3 fold to three cases:
+//! the zero operand has nullity equal to its dimension, a nonzero operand of
+//! norm sum(x_i^2) = 0 has nullity half its dimension (Lean
+//! `CayleyDickson.Tower.two_mul_finrank_ker_mulLeft_of_dot_self_eq_zero`,
+//! gororoba-math `lean/GororobaMath/CayleyDickson/SplitNullCone.lean`), and
+//! an operand of nonzero norm has nullity 0, since `normInv x * (x * y) = y`
+//! (Lean `CayleyDickson.Tower.normInv_mul_mul_of_le_three`). The mod-p
+//! functions read the norm in place of a rank of the matrix `L_x`.
 //!
 //! Kernel-checked in gororoba-math
 //! `lean/GororobaMath/CayleyDickson/SedenionCriterion.lean`.
 
 /// Dimensions the criterion covers: levels 0 to 4.
 const FOLDED_DIMENSIONS: [usize; 5] = [1, 2, 4, 8, 16];
+
+/// Dimensions of the mod-p fold: levels 0 to 3.
+const SPLIT_DIMENSIONS: [usize; 4] = [1, 2, 4, 8];
+
+fn mul_mod(a: u64, b: u64, p: u64) -> u64 {
+    (u128::from(a) * u128::from(b) % u128::from(p)) as u64
+}
+
+fn add_mod(a: u64, b: u64, p: u64) -> u64 {
+    ((u128::from(a) + u128::from(b)) % u128::from(p)) as u64
+}
+
+fn pow_mod(mut base: u64, mut exp: u64, p: u64) -> u64 {
+    let mut acc = 1 % p;
+    base %= p;
+    while exp > 0 {
+        if exp & 1 == 1 {
+            acc = mul_mod(acc, base, p);
+        }
+        base = mul_mod(base, base, p);
+        exp >>= 1;
+    }
+    acc
+}
+
+/// Deterministic Miller-Rabin: the prime bases up to 37 decide every `u64`
+/// (Jaeschke 1993; Sorenson and Webster 2017).
+fn is_odd_prime(p: u64) -> bool {
+    const BASES: [u64; 12] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+    if p < 3 || p.is_multiple_of(2) {
+        return false;
+    }
+    for q in BASES {
+        if p == q {
+            return true;
+        }
+        if p.is_multiple_of(q) {
+            return false;
+        }
+    }
+    let s = (p - 1).trailing_zeros();
+    let d = (p - 1) >> s;
+    'witness: for a in BASES {
+        let mut x = pow_mod(a, d, p);
+        if x == 1 || x == p - 1 {
+            continue;
+        }
+        for _ in 1..s {
+            x = mul_mod(x, x, p);
+            if x == p - 1 {
+                continue 'witness;
+            }
+        }
+        return false;
+    }
+    true
+}
+
+/// Nullity of `L_x` over F_p for an operand of dimension 1, 2, 4 or 8, read
+/// as residues: the dimension at 0, half of it on the null cone
+/// sum(x_i^2) = 0, and 0 off it.
+///
+/// Returns `None` for any other dimension and for a modulus that is not an
+/// odd prime.
+pub fn left_nullity_folded_mod_p(x: &[u64], p: u64) -> Option<usize> {
+    let dim = x.len();
+    if !SPLIT_DIMENSIONS.contains(&dim) || !is_odd_prime(p) {
+        return None;
+    }
+    let mut zero = true;
+    let mut norm = 0u64;
+    for &v in x {
+        let r = v % p;
+        zero &= r == 0;
+        norm = add_mod(norm, mul_mod(r, r, p), p);
+    }
+    Some(if zero {
+        dim
+    } else if norm == 0 {
+        dim / 2
+    } else {
+        0
+    })
+}
+
+/// Nullity of `L_x` over F_p by Gaussian elimination; the control of
+/// [`left_nullity_folded_mod_p`], with the same refusals.
+///
+/// Column `j` of `L_x` is `x * e_j`, whose entry in row `k ^ j` is
+/// `x_k` times the sign of `e_k * e_j`, read from `cd_multiply` on unit
+/// vectors, so the entries stay exact for every residue.
+pub fn left_nullity_generic_mod_p(x: &[u64], p: u64) -> Option<usize> {
+    let dim = x.len();
+    if !SPLIT_DIMENSIONS.contains(&dim) || !is_odd_prime(p) {
+        return None;
+    }
+    let unit = |k: usize| -> Vec<f64> {
+        let mut e = vec![0.0; dim];
+        e[k] = 1.0;
+        e
+    };
+    let mut m = vec![vec![0u64; dim]; dim];
+    for j in 0..dim {
+        for (k, &v) in x.iter().enumerate() {
+            let product = crate::cayley_dickson::cd_multiply(&unit(k), &unit(j));
+            let r = v % p;
+            m[k ^ j][j] = if product[k ^ j] > 0.0 || r == 0 {
+                r
+            } else {
+                p - r
+            };
+        }
+    }
+    let mut rank = 0;
+    for c in 0..dim {
+        let Some(pivot) = (rank..dim).find(|&r| m[r][c] != 0) else {
+            continue;
+        };
+        m.swap(rank, pivot);
+        let lead = m[rank].clone();
+        let inverse = pow_mod(lead[c], p - 2, p);
+        for row in m.iter_mut().skip(rank + 1) {
+            let factor = mul_mod(row[c], inverse, p);
+            if factor != 0 {
+                for (entry, &above) in row[c..].iter_mut().zip(&lead[c..]) {
+                    *entry = add_mod(*entry, p - mul_mod(factor, above, p), p);
+                }
+            }
+        }
+        rank += 1;
+    }
+    Some(dim - rank)
+}
 
 /// Nullity of `L_x` for an integer operand of dimension 1, 2, 4, 8 or 16.
 ///
@@ -305,5 +447,109 @@ mod tests {
         let mut e9 = [0.0f64; 16];
         e9[9] = 1.0;
         assert_eq!(sedenion_left_nullity_folded_f64(&e9, 1.0), 0);
+    }
+    /// Every vector of F_p^dim, in lexicographic order from the zero vector.
+    fn every_vector(p: u64, dim: usize) -> Vec<Vec<u64>> {
+        let total = (0..dim).fold(1usize, |acc, _| acc * p as usize);
+        (0..total)
+            .map(|mut index| {
+                (0..dim)
+                    .map(|_| {
+                        let digit = (index % p as usize) as u64;
+                        index /= p as usize;
+                        digit
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    #[test]
+    fn mod_p_fold_matches_exact_rank_on_every_vector() {
+        // (p, dim, null-cone size including zero): q^(2m-1) + q^m - q^(m-1)
+        // for a split quadric of dimension 2m, 1 for an anisotropic one.
+        let fields = [
+            (3u64, 1usize, 1usize),
+            (5, 1, 1),
+            (3, 4, 33),
+            (3, 8, 2241),
+            (5, 2, 9),
+            (5, 4, 145),
+            (7, 2, 1),
+        ];
+        for (p, dim, null_count) in fields {
+            let mut null = 0;
+            for x in every_vector(p, dim) {
+                let norm = x.iter().map(|v| v * v).sum::<u64>() % p;
+                null += usize::from(norm == 0);
+                let folded = left_nullity_folded_mod_p(&x, p);
+                assert_eq!(folded, left_nullity_generic_mod_p(&x, p), "{p} {x:?}");
+                let expected = if x.iter().all(|&v| v == 0) {
+                    dim
+                } else if norm == 0 {
+                    dim / 2
+                } else {
+                    0
+                };
+                assert_eq!(folded, Some(expected), "{p} {x:?}");
+            }
+            assert_eq!(null, null_count, "{p} {dim}");
+        }
+    }
+
+    #[test]
+    fn mod_p_fold_matches_exact_rank_at_large_primes() {
+        // 998244353 = 119 * 2^23 + 1 with primitive root 3, so 3^((p-1)/4) is
+        // a square root of -1 and (y, i y) lies on the null cone.
+        let p = 998_244_353u64;
+        let i = pow_mod(3, (p - 1) / 4, p);
+        assert_eq!(mul_mod(i, i, p), p - 1);
+        let mut rng = SplitMix(0x5eed_f01d);
+        for dim in [2usize, 4, 8] {
+            for _ in 0..200 {
+                let y: Vec<u64> = (0..dim / 2).map(|_| rng.next() % p).collect();
+                let null: Vec<u64> = y
+                    .iter()
+                    .copied()
+                    .chain(y.iter().map(|&v| mul_mod(i, v, p)))
+                    .collect();
+                let any: Vec<u64> = (0..dim).map(|_| rng.next()).collect();
+                for x in [null, any] {
+                    assert_eq!(
+                        left_nullity_folded_mod_p(&x, p),
+                        left_nullity_generic_mod_p(&x, p),
+                        "{x:?}"
+                    );
+                }
+            }
+        }
+        let big = u64::MAX - 58; // the largest prime below 2^64
+        let x: Vec<u64> = (0..8).map(|_| rng.next()).collect();
+        assert_eq!(
+            left_nullity_folded_mod_p(&x, big),
+            left_nullity_generic_mod_p(&x, big)
+        );
+    }
+
+    #[test]
+    fn mod_p_mutant_disagrees_with_the_rank() {
+        let broken = every_vector(3, 4).iter().any(|x| {
+            let mutant = if x.iter().all(|&v| v == 0) { 4 } else { 0 };
+            Some(mutant) != left_nullity_generic_mod_p(x, 3)
+        });
+        assert!(broken);
+    }
+
+    #[test]
+    fn mod_p_refuses_other_moduli_and_dimensions() {
+        for p in [0u64, 1, 2, 9, 561, (1 << 32) + 1, u64::MAX] {
+            assert_eq!(left_nullity_folded_mod_p(&[1, 0], p), None, "{p}");
+            assert_eq!(left_nullity_generic_mod_p(&[1, 0], p), None, "{p}");
+        }
+        for p in [3u64, 37, 41, 2_147_483_647, u64::MAX - 58] {
+            assert!(left_nullity_folded_mod_p(&[1, 0], p).is_some(), "{p}");
+        }
+        assert_eq!(left_nullity_folded_mod_p(&[0; 16], 3), None);
+        assert_eq!(left_nullity_folded_mod_p(&[0; 3], 3), None);
     }
 }
