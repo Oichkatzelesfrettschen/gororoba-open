@@ -501,7 +501,14 @@ fn git_stdout(repo_root: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
         .arg(repo_root)
         .args(args)
         .output()
-        .map_err(|err| format!("run git {} in {}: {}", args.join(" "), repo_root.display(), err))?;
+        .map_err(|err| {
+            format!(
+                "run git {} in {}: {}",
+                args.join(" "),
+                repo_root.display(),
+                err
+            )
+        })?;
     if !output.status.success() {
         return Err(format!(
             "git {} in {} exited with {}",
@@ -517,8 +524,7 @@ fn git_stdout(repo_root: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
 // stage-relative paths only when repo_root is the work-tree top level.
 fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
     let top = git_stdout(repo_root, &["rev-parse", "--show-toplevel"])?;
-    let top = String::from_utf8(top)
-        .map_err(|err| format!("git top level is not UTF-8: {err}"))?;
+    let top = String::from_utf8(top).map_err(|err| format!("git top level is not UTF-8: {err}"))?;
     let top = PathBuf::from(top.trim_end())
         .canonicalize()
         .map_err(|err| format!("canonicalize git top level: {err}"))?;
