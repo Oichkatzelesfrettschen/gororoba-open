@@ -114,8 +114,8 @@ Last review (Advisor, on 78230c74) and its dispositions:
   78230c74 in a clean worktree exits 0 and leaves git status empty; tracked changes would count against it. Measured on
   the build machine: exit 0, 23 of 23 mirrors emitted, and five tracked files changed, so the prediction failed.
   The same run at origin/main b8c6198f changes the same five files, so the change is not this branch's:
-  - registry/canonical/control_plane.sqlite3: export-control-plane appends its run record, control_plane_runs 970 to
-    972 rows over the two runs of the target; every other table is unchanged, so the database changes on every run;
+  - registry/canonical/control_plane.sqlite3: one run of the target appends two rows to control_plane_runs (970 to
+    972); every other table's rows are unchanged, so the database changes on every run;
   - registry/markdown_governance.toml and its mirror: two manual narratives merged since the last regeneration
     (document count 168 to 170) renumber every later MDG entry;
   - registry/knowledge/derivation_steps.toml and proof_skeletons.toml: claim lists that lag the canonical claims
