@@ -9,11 +9,14 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 
 1. Edit through `gororoba-db` (crate `crates/gororoba_db/`) against
    `registry/canonical/control_plane.sqlite3`.
-2. Re-export: `cargo run -p gororoba_cli_provenance --bin provenance -- export-control-plane`.
-3. Regenerate `registry/conflict_markers.toml` and `registry/lacunae.toml`
-   from the canonical claims: `make registry-integrity`.
-4. Commit the SQLite delta, regenerated TOMLs and regenerated markdown in one
-   commit.
+2. Regenerate every derived set: `make registry-export-markdown`. It runs
+   `provenance export-control-plane`, rebuilds the knowledge atoms (through
+   `registry-artifact-scrolls`), regenerates `registry/conflict_markers.toml`
+   and `registry/lacunae.toml` (`registry-integrity`) and emits the Rust
+   mirrors, in that order; the hosted lane fails when the knowledge atoms or
+   the mirrors are stale.
+3. Commit the SQLite delta, regenerated TOMLs, knowledge atoms, Rust mirrors
+   and regenerated markdown in one commit.
 
 `registry/source_manifest.toml` lists the lanes that round-trip; unmigrated
 lanes it names stay hand-authored canonical inputs.
