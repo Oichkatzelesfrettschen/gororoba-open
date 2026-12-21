@@ -1,0 +1,23 @@
+Review record: cd_kernel checked modulus
+
+Tier T1 by workspace/review_tier.py (85 changed lines in 1 file, pinned
+bytes ruled out against gororoba-quantum and gororoba-math). Readers: agy on
+gemini-4-neon-low, then the Advisor. Reviewed head: 305297a2.
+
+1. OddPrime has a private field; OddPrime::new is the only constructor
+   outside the module. (agy) Disposition: survives, confirmed.
+2. The _mod_prime bodies equal the former _mod_p bodies with p.get().
+   (agy) Disposition: survives, confirmed.
+3. The u64 entry points keep signatures and refusals. (agy) Disposition:
+   survives, confirmed.
+4. checked_prime_matches_the_u64_modulus_on_every_vector compares
+   _mod_prime with _mod_p, which delegates to _mod_prime, so a wrong body
+   passes that test (the older mod-p tests still catch it through the
+   delegation). (agy) Disposition: fixed. The test, renamed
+   checked_prime_matches_the_three_cases_on_every_vector, compares the
+   folded and generic _mod_prime functions and the u64 fold with the
+   three-case value computed in the test.
+5. No clippy::all lint trips. (agy) Disposition: boundary; the hosted
+   clippy lane decides it.
+
+Findings: 5. Survives 3, fixed 1, boundary 1.
