@@ -5,8 +5,8 @@
 
 [knowledge_sources]
 generated_at = "deterministic"
-tracked_markdown_count = 168
-manual_source_count = 124
+tracked_markdown_count = 170
+manual_source_count = 126
 markdown_mirror_count = 0
 generated_markdown_count = 44
 artifact_report_count = 0
@@ -499,6 +499,24 @@ link_sample = ["[advisories].ignore", "data/output/audit/2026-04-30/04-gates/den
 
 [[document]]
 id = "DOC-0027"
+path = "docs/archive/reviews/octonion-operators/record.md"
+title = "Octonion operator and idempotent claims"
+kind = "manual_source"
+authoring_mode = "manual"
+generated = false
+status = "archived"
+migration_priority = "high"
+sha256 = "1cf7089a196a4e46b2a32ba869405256f626d2b6741e199f8d6132e6507ded60"
+size_bytes = 3624
+line_count = 69
+claim_ref_count = 3
+insight_ref_count = 0
+experiment_ref_count = 0
+link_count = 0
+link_sample = []
+
+[[document]]
+id = "DOC-0028"
 path = "docs/benchmark_cross_platform.md"
 title = "CD Kernel Cross-Platform Benchmark Results"
 kind = "manual_source"
@@ -517,7 +535,7 @@ link_count = 4
 link_sample = []
 
 [[document]]
-id = "DOC-0028"
+id = "DOC-0029"
 path = "docs/book/src/proofs/index.md"
 title = "Proof Inventory"
 kind = "generated_markdown"
@@ -536,7 +554,7 @@ link_count = 6
 link_sample = ["docs/THEOREMS.md", "docs/generated/THEOREMS_REGISTRY_MIRROR.md", "proofs/", "proofs/_RocqProject", "proofs/verified/*.v"]
 
 [[document]]
-id = "DOC-0029"
+id = "DOC-0030"
 path = "docs/db/ARCHITECTURE.md"
 title = "Three-Layer Registry Architecture"
 kind = "manual_source"
@@ -544,8 +562,8 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "e0a2f5e6b293bc0298285246836c5f7cb22fc8f2cb31645d3fb5f295c969b3bc"
-size_bytes = 7575
+sha256 = "8aad0ac3f6037f0b9f7430b3a018cb6f70e719ca70b5eff027aa8850f9934bfb"
+size_bytes = 7619
 line_count = 161
 claim_ref_count = 2
 insight_ref_count = 0
@@ -554,7 +572,7 @@ link_count = 16
 link_sample = ["db/migrations/", "next_actions.toml", "registry/", "registry/canonical/control_plane.sqlite3", "registry/source_manifest.toml", "requirements.toml", "roadmap.toml", "todo.toml"]
 
 [[document]]
-id = "DOC-0030"
+id = "DOC-0031"
 path = "docs/dependencies/upgrade_history.md"
 title = "Dependency upgrade history"
 kind = "manual_source"
@@ -572,7 +590,7 @@ link_count = 71
 link_sample = ["0.10.0", "0.10.1", "0.103.10", "0.103.13", "0.8.5", "0.8.6", "0.9.2", "0.9.3"]
 
 [[document]]
-id = "DOC-0031"
+id = "DOC-0032"
 path = "docs/engineering/cache_policy.md"
 title = "Build cache budget and sweep policy"
 kind = "manual_source"
@@ -581,17 +599,17 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "085141778ba0cd2132cb75c056fc0ea853f457c0ac250735d45acf10ba3f89b7"
-size_bytes = 4585
+sha256 = "1f57dc8bec665d6c0b16d873d299a2866cfed5808b57df3ae166877b8c671bab"
+size_bytes = 4615
 line_count = 100
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 43
-link_sample = [".cache/", ".cache/cargo-default/", ".cache/cbuild/", ".cache/exp-*-target/", ".cache/exp-<short-name>-target/", ".cache/gate-target", ".cache/gate-target/", ".cache/registry.sqlite3"]
+link_count = 44
+link_sample = [".cache/", ".cache/cargo-default/", ".cache/cbuild/", ".cache/exp-*-target/", ".cache/exp-<short-name>-target/", ".cache/gate-target", ".cache/gate-target/", ".cache=215G"]
 
 [[document]]
-id = "DOC-0032"
+id = "DOC-0033"
 path = "docs/engineering/casimir_optics_discrimination_contract.md"
 title = "Casimir, optics, and calibrated discrimination"
 kind = "manual_source"
@@ -610,7 +628,7 @@ link_count = 77
 link_sample = ["/2", "0.0065246449", "0.67018369", "0.9953610602", "1.0", "2*pi*R*d*P(d)/3", "2.7242957e-8", "5.0049074e-8"]
 
 [[document]]
-id = "DOC-0033"
+id = "DOC-0034"
 path = "docs/engineering/ci_validation.md"
 title = "CI validation"
 kind = "manual_source"
@@ -629,7 +647,7 @@ link_count = 13
 link_sample = [".cache/", "AGENTS.md"]
 
 [[document]]
-id = "DOC-0034"
+id = "DOC-0035"
 path = "docs/engineering/claim-family-evidence-adjudication.md"
 title = "Claim-family evidence adjudication"
 kind = "manual_source"
@@ -648,7 +666,7 @@ link_count = 18
 link_sample = ["data/output/audit/claim-family-evidence-adjudication/", "data/output/audit/discrimination-target-interpretation/", "plans/claim-family-evidence-adjudication.toml", "plans/external-execution-targets.toml"]
 
 [[document]]
-id = "DOC-0035"
+id = "DOC-0036"
 path = "docs/engineering/claim-theorem-identity-frontier-2026_08_04.md"
 title = "Claim theorem identity and falsification frontier"
 kind = "manual_source"
@@ -667,7 +685,7 @@ link_count = 45
 link_sample = ["registry/canonical/control_plane.sqlite3"]
 
 [[document]]
-id = "DOC-0036"
+id = "DOC-0037"
 path = "docs/engineering/claims-oracle-quarantine-report-2026-08-02.md"
 title = "P0 Oracle Quarantine and Claim Transition Report"
 kind = "manual_source"
@@ -686,7 +704,7 @@ link_count = 20
 link_sample = ["data/output/audit/2026-08-02/claim_transition_results.toml", "data/output/audit/2026-08-02/claim_transition_schema_blocker.toml", "data/output/audit/2026-08-02/negative_controls.toml", "data/output/audit/2026-08-02/publication_revalidation_results.toml", "data/output/audit/2026-08-02/validation_results.toml", "origin/main", "photon-graviton-ward-tcmt-source-contract-2026-08-02.md"]
 
 [[document]]
-id = "DOC-0037"
+id = "DOC-0038"
 path = "docs/engineering/clippy_allow_inventory_2026_05_09.md"
 title = "`#[allow(clippy::*)]` inventory (2026-05-09, DEBT-TEST-2 Phase A)"
 kind = "manual_source"
@@ -705,7 +723,7 @@ link_count = 22
 link_sample = [".abs_diff()", ".iter().enumerate()", "// allow:", "// allow: <reason>", "crates/data_core/src/catalogs/desi_bao.rs:134", "data/output/debt_baseline_2026_05_09.toml"]
 
 [[document]]
-id = "DOC-0038"
+id = "DOC-0039"
 path = "docs/engineering/comment_and_commit_style.md"
 title = "Comment and commit style"
 kind = "manual_source"
@@ -724,7 +742,7 @@ link_count = 34
 link_sample = ["// per Moreno (1997), \"Zero divisors of the Cayley-Dickson algebras over the reals\", J. Algebra 196, Theorem 1.16", "// per data/sources/moreno_1997_zd_paper.txt:1572", "// see DEBT-DUPLICATION class in plans/repo_debt_roadmap_2026_04_11.toml", "// see audit_2026_04_30.csv row 12", "data/external/papers", "landed in commit f79a37fa (cd_kernel/turboquant/cuda migration to gpu_cuda); PR #38 / branch session/wave-c2-cd-kernel-turboquant-cuda-2026-05-15 for cross-link", "registry/terminology_standards.toml"]
 
 [[document]]
-id = "DOC-0039"
+id = "DOC-0040"
 path = "docs/engineering/condition_bound_materials.md"
 title = "Condition-bound materials"
 kind = "manual_source"
@@ -743,7 +761,7 @@ link_count = 14
 link_sample = ["0.0", "docs/engineering/casimir_optics_discrimination_contract.md"]
 
 [[document]]
-id = "DOC-0040"
+id = "DOC-0041"
 path = "docs/engineering/cpd_top20_classification_2026_05_09.md"
 title = "CPD top-20 cluster classification (2026-05-09)"
 kind = "manual_source"
@@ -762,7 +780,7 @@ link_count = 46
 link_sample = ["// @generated", "crates/gororoba_cli_data/src/bin/cpd_report.rs", "data/output/audit/<date>/cpd_top20.txt", "plans/repo_debt_roadmap_2026_04_11.toml"]
 
 [[document]]
-id = "DOC-0041"
+id = "DOC-0042"
 path = "docs/engineering/cubecl_vulkan_cuda_parity_matrix.md"
 title = "cubecl + Vulkan + CUDA Parity Matrix (task #136)"
 kind = "manual_source"
@@ -781,7 +799,7 @@ link_count = 47
 link_sample = ["LbmSolver3DCuda::new_mrt().step()", "compute.rs", "crates/<crate>/tests/<kernel>_<backend>_parity.rs", "crates/cd_kernel/tests/turboquant_cubecl_parity.rs", "crates/gpu_parity_harness/", "crates/lbm_vulkan/shaders/lbm_d3q19.wgsl", "dark_halo_vulkan.rs", "lbm_3d_cuda/src/lib.rs"]
 
 [[document]]
-id = "DOC-0042"
+id = "DOC-0043"
 path = "docs/engineering/evidence_ledger_operating_contract_2026_08_01.md"
 title = "Evidence ledger operating contract"
 kind = "manual_source"
@@ -800,7 +818,7 @@ link_count = 67
 link_sample = [".githooks/pre-push", "docs/NEXT_ACTIONS.md", "docs/ROADMAP.md", "docs/engineering/scientific-frontier-map-2026_08_02.md", "docs/engineering/validation-workflow-rca-2026_08_02.md", "plans/repo_debt_taxonomy_roadmap_2026_06_04.toml", "proofs/", "provenance index --knowledge-sources registry/knowledge_sources.toml"]
 
 [[document]]
-id = "DOC-0043"
+id = "DOC-0044"
 path = "docs/engineering/experiment_manifest_schema.md"
 title = "Experiment reproducibility manifest schema"
 kind = "manual_source"
@@ -819,7 +837,7 @@ link_count = 72
 link_sample = ["crates/gororoba_cli_data/src/bin/experiment_manifest.rs", "data/artifacts/ARTIFACTS_MANIFEST.csv", "docs/engineering/evidence_ledger_operating_contract_2026_08_01.md", "registry/experiments.toml", "registry/project.toml", "registry/source_manifest.toml"]
 
 [[document]]
-id = "DOC-0044"
+id = "DOC-0045"
 path = "docs/engineering/experiments_missing_binary_disposition_2026_05_09.md"
 title = "Experiments without registered binaries: 2026-05-09 disposition"
 kind = "manual_source"
@@ -838,7 +856,7 @@ link_count = 29
 link_sample = ["crates/*/Cargo.toml [[bin]]", "crates/algebra_experimental/", "crates/gororoba_cli_data/src/bin/cpd_report.rs", "crates/gororoba_cli_data/src/bin/repo_audit.rs", "data/output/debt_baseline_2026_04_30.toml", "data/output/debt_baseline_2026_05_09.toml", "docs/engineering/sqlite_canonical_write_plane_design.md", "grep -c \"binary_registered = false\" registry/experiments.toml"]
 
 [[document]]
-id = "DOC-0045"
+id = "DOC-0046"
 path = "docs/engineering/formal_proof_field_schema_2026_05_09.md"
 title = "`formal_proof` field schema (DEBT-CLAIMS-PROOF design)"
 kind = "manual_source"
@@ -857,7 +875,7 @@ link_count = 55
 link_sample = ["2503.14738", "C1262_FlatBandFractionHalf.v#flat_band_d64_le_half", "claim_revisions.field_name", "crates/provenance_store/src/lib.rs::claim_update_status_note", "data/output/audit/<date>/formal_proof_backfill_distribution.toml", "data/output/debt_baseline_2026_05_09.toml", "proofs/<path>", "proofs/theories/"]
 
 [[document]]
-id = "DOC-0046"
+id = "DOC-0047"
 path = "docs/engineering/issue_127_build_time_codegen_scope.md"
 title = "Issue #127: Full Build-Time Data Generation Scope"
 kind = "manual_source"
@@ -876,7 +894,7 @@ link_count = 29
 link_sample = ["build.rs::emit_crystal_structures()", "build.rs::emit_mineral_metadata()", "character_tables.rs", "crates/materials_data/data/crystal/crystal_structures.toml", "crates/materials_data/data/optical/mineral_metadata.toml", "crates/materials_data/data/optical/sellmeier_models.toml", "crystal_symmetry.rs", "data/v1/"]
 
 [[document]]
-id = "DOC-0047"
+id = "DOC-0048"
 path = "docs/engineering/issue_136_lbm_d3q19_vulkan_scope.md"
 title = "LBM D3Q19 Vulkan + cubecl Port Scope (#136 follow-up)"
 kind = "manual_source"
@@ -895,7 +913,7 @@ link_count = 26
 link_sample = ["crates/lbm_3d/src/solver.rs", "crates/lbm_vulkan/shaders/lbm_d3q19.wgsl", "crates/lbm_vulkan/src/lbm_d3q19_cubecl.rs", "crates/lbm_vulkan/src/lbm_d3q19_vulkan.rs", "crates/lbm_vulkan/tests/lbm_d3q19_parity.rs", "crates/lbm_vulkan/tests/lbm_d3q19_vulkan_parity.rs", "docs/engineering/cubecl_vulkan_cuda_parity_matrix.md"]
 
 [[document]]
-id = "DOC-0048"
+id = "DOC-0049"
 path = "docs/engineering/issue_136_phase2_finalization.md"
 title = "Issue #136 Phase 2 Finalization Status"
 kind = "manual_source"
@@ -914,7 +932,7 @@ link_count = 10
 link_sample = ["docs/engineering/cubecl_vulkan_cuda_parity_matrix.md", "tests/turboquant_cubecl_parity.rs"]
 
 [[document]]
-id = "DOC-0049"
+id = "DOC-0050"
 path = "docs/engineering/local-governance-gate-evidence-2026_08_01.md"
 title = "Local governance gate evidence"
 kind = "manual_source"
@@ -933,7 +951,7 @@ link_count = 24
 link_sample = ["binaries.toml", "docs/engineering/evidence_ledger_operating_contract_2026_08_01.md", "docs/engineering/validation-workflow-rca-2026_08_02.md", "experiments.toml", "project.toml", "reports/gates/2026-08-01/233501/"]
 
 [[document]]
-id = "DOC-0050"
+id = "DOC-0051"
 path = "docs/engineering/magnonic-isolated-bundle-time-reversal.md"
 title = "Magnonic isolated bundles and time reversal"
 kind = "manual_source"
@@ -952,7 +970,7 @@ link_count = 41
 link_sample = ["2 pi S/N", "B = G^(-1/2)", "crates/quantum_core/tests/magnonic_source_projection.rs", "data/output/audit/magnonic-source-projection/adjudication.toml", "delta_eps_s=0.05/0.10", "r = 1/(2N)", "||B-I|| (||B||+1) <= eta/(1-eta)", "||B||^2 <= 1/(1-eta)"]
 
 [[document]]
-id = "DOC-0051"
+id = "DOC-0052"
 path = "docs/engineering/markdown-governance-ignored-boundary.md"
 title = "Markdown governance ignored boundary"
 kind = "manual_source"
@@ -971,7 +989,7 @@ link_count = 20
 link_sample = [".github/copilot-instructions.md", "REQUIREMENTS.md", "archive/root_cleanup_2026-04-03/**/.gemini/plans/*.md", "crates/brown_1972/*.md", "data/benchmarks/parity_report.md", "docs/*.md", "docs/book/src/**/*.md", "docs/monograph/*.md"]
 
 [[document]]
-id = "DOC-0052"
+id = "DOC-0053"
 path = "docs/engineering/materials-data-source-contract-2026_08_01.md"
 title = "Materials data source contract"
 kind = "manual_source"
@@ -990,7 +1008,7 @@ link_count = 29
 link_sample = ["OUT_DIR/generated_*.rs", "build.rs", "crates/materials_core", "crates/materials_core/data/crystal_symmetry.toml", "crates/materials_core/data/optical_constants.toml", "crates/materials_core/src/crystal_symmetry.rs", "crates/materials_core/src/optical_database.rs", "crates/materials_core/src/optical_database/"]
 
 [[document]]
-id = "DOC-0053"
+id = "DOC-0054"
 path = "docs/engineering/photon-graviton-ward-tcmt-source-contract-2026-08-02.md"
 title = "Photon-graviton Ward and TCMT source contract"
 kind = "manual_source"
@@ -1009,7 +1027,7 @@ link_count = 27
 link_sample = ["crates/gr_core/src/photon_graviton", "crates/gr_core/src/photon_graviton/tensor_types.rs", "crates/gr_core/src/photon_graviton_tcmt", "crates/optics_core/src/fano_tcmt.rs", "data/output/audit/2026-08-02/source_inventory.toml", "registry/source_lanes/web_references.toml", "ward.rs"]
 
 [[document]]
-id = "DOC-0054"
+id = "DOC-0055"
 path = "docs/engineering/pre_push_gate_optimization.md"
 title = "Pre-push validation optimization, 2026-05-11..12"
 kind = "manual_source"
@@ -1028,7 +1046,7 @@ link_count = 90
 link_sample = [".cache/gate-target/validation-tools/", ".cache/gate-target/validation-tools/cache-check.last", ".cache/gate-target/validation-tools/host-profile.sh", ".cache/gate-target/validation-tools/workspace-routing", ".cache/gate-target/validation-tools/xtask", ".cargo/config.toml", ".github/workflows/ci.yml", ".rs"]
 
 [[document]]
-id = "DOC-0055"
+id = "DOC-0056"
 path = "docs/engineering/registry_canonical_architecture.md"
 title = "Registry canonical architecture: a four-layer walkthrough"
 kind = "manual_source"
@@ -1047,7 +1065,7 @@ link_count = 200
 link_sample = [".gitignore", ".vo", "// @generated", "Calc/Bracket.vo", "STEM.evidence.json", "STEM.evidence.sig", "actions/attest-build-provenance", "ci/gororoba_math.pin"]
 
 [[document]]
-id = "DOC-0056"
+id = "DOC-0057"
 path = "docs/engineering/registry_sqlite_canonical_rca_2026_05_17.md"
 title = "RCA: book_docs.toml + schema_signatures.toml drift (2026-05-17)"
 kind = "manual_source"
@@ -1066,7 +1084,7 @@ link_count = 36
 link_sample = ["AGENTS.md", "bibliography.notes", "book_docs.toml", "plans/repo_debt_roadmap_2026_04_11.toml", "registry/", "registry/*", "registry/*.toml", "registry/binaries.toml"]
 
 [[document]]
-id = "DOC-0057"
+id = "DOC-0058"
 path = "docs/engineering/repo_audit_metric_taxonomy.md"
 title = "repo-audit metric taxonomy"
 kind = "manual_source"
@@ -1085,7 +1103,7 @@ link_count = 83
 link_sample = ["--sqlite registry/canonical/control_plane.sqlite3", ".rs", ".v", "/* SAFETY:", "// ...", "// SAFETY:", "/// ...", "^\\s*(?://|/\\*)\\s*(?:TODO|FIXME|XXX|HACK)\\b"]
 
 [[document]]
-id = "DOC-0058"
+id = "DOC-0059"
 path = "docs/engineering/repository-architecture-evidence-map-2026_08_10.md"
 title = "Repository architecture and evidence map"
 kind = "manual_source"
@@ -1104,7 +1122,7 @@ link_count = 115
 link_sample = [".cu", "bench_kernels.rs", "crates/lbm_3d/src/lattice.rs", "crates/lbm_3d/src/solver/bgk.rs", "crates/lbm_3d_cuda/cuda_source_ownership.toml", "crates/lbm_3d_cuda/src", "cs_sq = 1/3", "cuda_source_ownership.toml"]
 
 [[document]]
-id = "DOC-0059"
+id = "DOC-0060"
 path = "docs/engineering/research_epistemics.md"
 title = "Research epistemics"
 kind = "manual_source"
@@ -1123,7 +1141,7 @@ link_count = 25
 link_sample = ["Closed/Analogy", "Closed/Methodology-Insufficient", "Closed/Negative-Result", "Closed/Obstructed", "Qed.", "assessor_fraction=0.5", "docs/engineering/claim-theorem-identity-frontier-2026_08_04.md", "registry/AGENTS.md"]
 
 [[document]]
-id = "DOC-0060"
+id = "DOC-0061"
 path = "docs/engineering/rocq-proof-gate-evidence-2026_08_01.md"
 title = "Rocq proof gate evidence"
 kind = "manual_source"
@@ -1142,7 +1160,7 @@ link_count = 30
 link_sample = [".v", "1.97.0", "4.2.2", "5.4.0", "9.1.1", "Admitted.", "C1467_XORSignCocycle.v", "proofs/theories"]
 
 [[document]]
-id = "DOC-0061"
+id = "DOC-0062"
 path = "docs/engineering/scientific-frontier-map-2026_08_02.md"
 title = "Scientific frontier map and falsification queue"
 kind = "manual_source"
@@ -1161,7 +1179,7 @@ link_count = 59
 link_sample = ["/var/tmp/open_gororoba-research-20260802/", "C1539_MorSkewSymm.v", "C1638_OctonionDowncastNoZeroDivisors.v", "avx2_primitives.rs", "crates/gororoba_cli_data/src/bin/bartol_spdf_crossval.rs", "crates/gr_core/src/forces/chingon_bivector_drag.rs", "crates/gr_core/src/fractal_metric.rs", "crates/gr_core/src/nbody_integration.rs"]
 
 [[document]]
-id = "DOC-0062"
+id = "DOC-0063"
 path = "docs/engineering/sqlite_canonical_write_plane_design.md"
 title = "SQLite canonical-write-plane design for the registry layer"
 kind = "manual_source"
@@ -1180,7 +1198,7 @@ link_count = 79
 link_sample = ["1.0", "1.00", "Mxxx_fts5_triggers.sql", "aot.set_trailing(\"\\n\")", "claim.schema.json", "crates/gororoba_db/", "crates/gororoba_db/src/bin/gororoba_db.rs", "experiment.schema.json"]
 
 [[document]]
-id = "DOC-0063"
+id = "DOC-0064"
 path = "docs/engineering/staples-retained-result-audit.md"
 title = "Retained Staples result audit"
 kind = "manual_source"
@@ -1199,7 +1217,7 @@ link_count = 7
 link_sample = ["dataset.json", "replay.toml"]
 
 [[document]]
-id = "DOC-0064"
+id = "DOC-0065"
 path = "docs/engineering/theorem-identity-disambiguation-2026_08_04.md"
 title = "Theorem identity disambiguation"
 kind = "manual_source"
@@ -1218,7 +1236,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0065"
+id = "DOC-0066"
 path = "docs/engineering/unsafe_safety_methodology_2026_05_09.md"
 title = "Unsafe-block SAFETY-coverage methodology (DEBT-UNSAFE-1 reframe)"
 kind = "manual_source"
@@ -1237,7 +1255,7 @@ link_count = 12
 link_sample = ["crates/gororoba_cli_data/src/bin/repo_audit.rs", "crates/lbm_3d/src/solver.rs", "data/output/debt_baseline_2026_05_09.toml"]
 
 [[document]]
-id = "DOC-0066"
+id = "DOC-0067"
 path = "docs/engineering/validation-workflow-rca-2026_08_02.md"
 title = "Validation workflow RCA and operating model"
 kind = "manual_source"
@@ -1256,7 +1274,7 @@ link_count = 134
 link_sample = ["$(REPO_CARGO_TARGET_DIR)/validation-tools/", ".cache/gate-target", "/var/tmp/open_gororoba-validation-20260802/", "AGENTS.md", "agents.toml", "ci.yml", "crates/gororoba_cli_data/src/bin/claims_verify.rs", "crates/gororoba_cli_data/src/bin/evidence_provenance.rs"]
 
 [[document]]
-id = "DOC-0067"
+id = "DOC-0068"
 path = "docs/engineering/voyager2-bartol-amda-boundary-2026_08_01.md"
 title = "Voyager 2 Bartol to AMDA evidence boundary"
 kind = "manual_source"
@@ -1275,7 +1293,7 @@ link_count = 4
 link_sample = ["*_amda_merged_hourly.asc", "data/external/voyager2/", "docs/engineering/voyager2_v2_bartol_spdf_1990_1995_findings_2026_04_19.txt"]
 
 [[document]]
-id = "DOC-0068"
+id = "DOC-0069"
 path = "docs/engineering/worktree_build_cache.md"
 title = "Worktree build cache"
 kind = "manual_source"
@@ -1294,7 +1312,7 @@ link_count = 58
 link_sample = ["$(CURDIR)/.cache/gate-target", "$(HOME)/worktrees", ".cache/", ".cache/exp-<name>-target/", ".cache/gate-target/debug/.cache/gate-target", ".cargo/config.toml", ".rs", "<checkout>/.git"]
 
 [[document]]
-id = "DOC-0069"
+id = "DOC-0070"
 path = "docs/external_sources/BUNDY_2015_MANGA_OVERVIEW.md"
 title = "BUNDY_2015_MANGA_OVERVIEW"
 kind = "generated_markdown"
@@ -1313,7 +1331,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0070"
+id = "DOC-0071"
 path = "docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md"
 title = "C-010 Non-Local Algebraic Metamaterials Sources"
 kind = "generated_markdown"
@@ -1332,7 +1350,7 @@ link_count = 19
 link_sample = ["crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/crystal_bands.rs", "crates/algebra_analysis/src/homotopy_algebra.rs", "crates/algebra_analysis/src/reggiani.rs", "crates/cosmology_core/src/sersic.rs", "crates/quantum_core/src/magnonic_crystal.rs", "data/csv/c010_nonlocal_material_calibrations.csv", "papers/MANIFEST.toml"]
 
 [[document]]
-id = "DOC-0071"
+id = "DOC-0072"
 path = "docs/external_sources/C053_PATHION_METAMATERIAL_MAPPING_SOURCES.md"
 title = "C-053 Pathion Metamaterial Mapping Sources"
 kind = "generated_markdown"
@@ -1351,7 +1369,7 @@ link_count = 5
 link_sample = ["crates/gororoba_cli_physics/src/bin/c053_pathion_metamaterial_mapping.rs", "crates/gororoba_cli_physics/tests/c053_pathion_metamaterial_mapping.rs", "crates/materials_core/src/pathion_toy_mapping.rs", "data/csv/c053_pathion_tmm_summary.csv"]
 
 [[document]]
-id = "DOC-0072"
+id = "DOC-0073"
 path = "docs/external_sources/C071_FRB_ULTRAMETRIC_SOURCES.md"
 title = "C-071: FRB Ultrametric Structure -- Data Provenance"
 kind = "generated_markdown"
@@ -1370,7 +1388,7 @@ link_count = 12
 link_sample = ["crates/gororoba_cli_data/src/bin/frb_ultrametric.rs", "crates/stats_core/src/ultrametric.rs", "data/csv/c071_frb_ultrametric.csv", "data/csv/c071_frb_ultrametric_cat1.csv", "data/csv/c071_frb_ultrametric_cat2.csv", "data/external/chime_frb_cat1.csv", "data/external/chime_frb_cat2.csv"]
 
 [[document]]
-id = "DOC-0073"
+id = "DOC-0074"
 path = "docs/external_sources/DATASET_MANIFEST.md"
 title = "Dataset Manifest"
 kind = "generated_markdown"
@@ -1389,7 +1407,7 @@ link_count = 1
 link_sample = []
 
 [[document]]
-id = "DOC-0074"
+id = "DOC-0075"
 path = "docs/external_sources/DE_MARRAIS_PLACEHOLDER_III.md"
 title = "Placeholder Substructures III"
 kind = "generated_markdown"
@@ -1408,7 +1426,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0075"
+id = "DOC-0076"
 path = "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md"
 title = "Exceptional Cosmology Sources"
 kind = "manual_source"
@@ -1427,7 +1445,7 @@ link_count = 13
 link_sample = ["crates/cosmology_core/src/spectral.rs", "crates/gororoba_cli_data/src/bin/zd_spectral_dimension.rs", "data/results/spectral_dimension_manifold_coupling.csv", "docs/C037_NUMERICAL_COINCIDENCE_AUDIT.md", "docs/C041_F4_STRING_DIMENSION_COINCIDENCE_AUDIT.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "proofs/verified/C035_CasimirQuarter.v", "proofs/verified/C036_TrialityClusteringBound.v"]
 
 [[document]]
-id = "DOC-0076"
+id = "DOC-0077"
 path = "docs/external_sources/HELIOSPHERE_DATASET_PROGRESS_2026-03-09.md"
 title = "Heliosphere Dataset Progress 2026-03-09"
 kind = "generated_markdown"
@@ -1446,7 +1464,7 @@ link_count = 120
 link_sample = ["11.79x", "12.42x", "P10-J-HVM_PA-4-SUMM-MERGED-1HR-V1.0", "P11-J-HVM-PA-4-SUMM-MERGED-1HR-V1.0", "P11-S-HVM-PA-4-MERGED-ENC-1HR-V1.0", "cassini_1998_amda_cruise_hourly.asc", "cassini_1999_amda_cruise_hourly.asc", "cassini_2000_amda_cruise_hourly.asc"]
 
 [[document]]
-id = "DOC-0077"
+id = "DOC-0078"
 path = "docs/external_sources/INDEX.md"
 title = "External Sources"
 kind = "generated_markdown"
@@ -1465,7 +1483,7 @@ link_count = 70
 link_sample = ["docs/external_sources/*.md", "docs/external_sources/BUNDY_2015_MANGA_OVERVIEW.md", "docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md", "docs/external_sources/C053_PATHION_METAMATERIAL_MAPPING_SOURCES.md", "docs/external_sources/C071_FRB_ULTRAMETRIC_SOURCES.md", "docs/external_sources/DATASET_MANIFEST.md", "docs/external_sources/DE_MARRAIS_PLACEHOLDER_III.md", "docs/external_sources/HELIOSPHERE_DATASET_PROGRESS_2026-03-09.md"]
 
 [[document]]
-id = "DOC-0078"
+id = "DOC-0079"
 path = "docs/external_sources/INVERSE_CD_FORMALISM.md"
 title = "Inverse Cayley-Dickson Formalism"
 kind = "generated_markdown"
@@ -1484,7 +1502,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0079"
+id = "DOC-0080"
 path = "docs/external_sources/LELLI_2016_SPARC.md"
 title = "LELLI_2016_SPARC"
 kind = "generated_markdown"
@@ -1503,7 +1521,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0080"
+id = "DOC-0081"
 path = "docs/external_sources/LI_2020_SPARC_NFW_FITS.md"
 title = "LI_2020_SPARC_NFW_FITS"
 kind = "generated_markdown"
@@ -1522,7 +1540,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0081"
+id = "DOC-0082"
 path = "docs/external_sources/MERGUS_BRIDGE_SOURCES.md"
 title = "Mergus Bridge Sources"
 kind = "manual_source"
@@ -1541,7 +1559,7 @@ link_count = 1
 link_sample = []
 
 [[document]]
-id = "DOC-0082"
+id = "DOC-0083"
 path = "docs/external_sources/MOSTER_2013_SMHM.md"
 title = "MOSTER_2013_SMHM"
 kind = "generated_markdown"
@@ -1560,7 +1578,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0083"
+id = "DOC-0084"
 path = "docs/external_sources/NANOGRAV_15YR_PRIMARY_SOURCES.md"
 title = "NANOGrav 15-Year Primary Sources"
 kind = "manual_source"
@@ -1579,7 +1597,7 @@ link_count = 9
 link_sample = ["crates/gororoba_cli_data/src/nanograv_timing.rs", "crates/gororoba_cli_data/src/nanograv_timing_model.rs", "data/csv/nanograv_15yr_pairwise_hd_audit.csv", "data/csv/nanograv_15yr_propagation_pulsars.csv", "data/csv/nanograv_15yr_timing_inventory.csv", "data/csv/nanograv_15yr_timing_refit_preflight.csv", "reports/nanograv_15yr_propagation_audit.toml", "reports/nanograv_15yr_timing_inventory.toml"]
 
 [[document]]
-id = "DOC-0084"
+id = "DOC-0085"
 path = "docs/external_sources/NANOGRAV_TIMING_ENGINE_SOURCES.md"
 title = "NANOGrav Timing Engine Sources"
 kind = "manual_source"
@@ -1598,7 +1616,7 @@ link_count = 64
 link_sample = [".par", "DMJUMP@...", "FB0..FBn", "JUMP@...", "crates/gororoba_cli_data/src/bin/nanograv_timing_phase1_independent.rs", "crates/gororoba_cli_data/src/nanograv_timing_engine.rs", "crates/gororoba_cli_data/src/nanograv_timing_model.rs", "data/csv/nanograv_phase1_independent_avt_whitening_sweep.csv"]
 
 [[document]]
-id = "DOC-0085"
+id = "DOC-0086"
 path = "docs/external_sources/OMNI_DATA_AUDIT_2026-03-10.md"
 title = "OMNI Data Audit (2026-03-10)"
 kind = "generated_markdown"
@@ -1617,7 +1635,7 @@ link_count = 49
 link_sample = [".dat", "crates/data_core/src/catalogs/omni.rs", "data/external/omni2/omni2_1997_amda_hourly.csv", "data/external/omni2/omni2_1998_amda_hourly.csv", "data/external/omni2/omni2_1999_amda_hourly.csv", "data/external/omni2/omni2_2000_amda_hourly.csv", "data/external/omni2/omni2_2001_amda_hourly.csv", "data/external/omni2/omni2_2002_amda_hourly.csv"]
 
 [[document]]
-id = "DOC-0086"
+id = "DOC-0087"
 path = "docs/external_sources/OPEN_CLAIMS_SOURCES.md"
 title = "Open Claims Sources (Inbox)"
 kind = "generated_markdown"
@@ -1636,7 +1654,7 @@ link_count = 3
 link_sample = ["docs/CLAIMS_EVIDENCE_MATRIX.md", "docs/external_sources/", "docs/external_sources/*.md"]
 
 [[document]]
-id = "DOC-0087"
+id = "DOC-0088"
 path = "docs/external_sources/PIONEER_FLYBY_ANOMALY_SOURCES.md"
 title = "Pioneer and Flyby Anomaly Primary Sources"
 kind = "generated_markdown"
@@ -1655,7 +1673,7 @@ link_count = 11
 link_sample = ["10.1103/PhysRevD.65.082004", "10.1103/PhysRevLett.100.091102", "Pioneer merged/encounter", "data/external/flyby_anomaly/anderson_2008_flyby_catalog.csv", "data/external/pioneer_anomaly/pioneer_anomaly_benchmark.csv"]
 
 [[document]]
-id = "DOC-0088"
+id = "DOC-0089"
 path = "docs/external_sources/REGGIANI_MANIFOLD_CLAIMS.md"
 title = "Reggiani 2024 manifold identifications (C-005)"
 kind = "generated_markdown"
@@ -1674,7 +1692,7 @@ link_count = 3
 link_sample = ["docs/SEDENION_ATLAS.md", "tests/test_reggiani_alignment.py", "tests/test_reggiani_standard_zero_divisors.py"]
 
 [[document]]
-id = "DOC-0089"
+id = "DOC-0090"
 path = "docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md"
 title = "Sedenion Zero-Divisor Experimental Connections"
 kind = "generated_markdown"
@@ -1693,7 +1711,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0090"
+id = "DOC-0091"
 path = "docs/external_sources/SOHO_ARCHIVE_MIRROR_AUDIT_2026-03-09.md"
 title = "SOHO Archive Mirror Audit (2026-03-09)"
 kind = "generated_markdown"
@@ -1712,7 +1730,7 @@ link_count = 5
 link_sample = ["9.9881729"]
 
 [[document]]
-id = "DOC-0091"
+id = "DOC-0092"
 path = "docs/external_sources/WESTFALL_2019_MANGA_DRP.md"
 title = "WESTFALL_2019_MANGA_DRP"
 kind = "generated_markdown"
@@ -1731,7 +1749,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0092"
+id = "DOC-0093"
 path = "docs/external_sources/WHEEL_ALGEBRA_TAXONOMY.md"
 title = "Wheel Algebra Taxonomy"
 kind = "generated_markdown"
@@ -1750,7 +1768,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0093"
+id = "DOC-0094"
 path = "docs/external_sources/WOW_SIGNAL_SOURCES.md"
 title = "Wow! Signal Source Dossier"
 kind = "generated_markdown"
@@ -1769,7 +1787,7 @@ link_count = 9
 link_sample = ["data/csv/bl_6equj5_gbt_manifest.csv", "data/csv/wow1977_transcription.csv", "data/external/wow_1977_printout.jpg", "di_YYYYMMDD/spliced_blcNN_guppi_MJDTTTTT_TARGET_OBSNUM/"]
 
 [[document]]
-id = "DOC-0094"
+id = "DOC-0095"
 path = "docs/external_sources/X87_AVX_ACCUMULATION_SOURCES.md"
 title = "x87 / AVX Accumulation Sources"
 kind = "generated_markdown"
@@ -1788,7 +1806,7 @@ link_count = 18
 link_sample = ["26568.pdf", "26569.pdf", "2^-53 / 2^-64"]
 
 [[document]]
-id = "DOC-0095"
+id = "DOC-0096"
 path = "docs/external_sources/ysu_engine_gpu_patterns.md"
 title = "YSU-engine GPU Optimization Patterns: Technique Reference"
 kind = "generated_markdown"
@@ -1807,7 +1825,7 @@ link_count = 2
 link_sample = []
 
 [[document]]
-id = "DOC-0096"
+id = "DOC-0097"
 path = "docs/generated/THEOREMS_REGISTRY_MIRROR.md"
 title = "Theorems"
 kind = "generated_markdown"
@@ -1825,7 +1843,7 @@ link_count = 1050
 link_sample = ["proofs/theories/ADM.v", "proofs/theories/ADMAlgebraBridge.v", "proofs/theories/AlternatorTraceExclusion.v", "proofs/theories/ArchimedeanStratification.v", "proofs/theories/BaezNormedDivAlgebra.v", "proofs/theories/BekensteinEntropy.v", "proofs/theories/BellCHSH.v", "proofs/theories/BinaryEntropy.v"]
 
 [[document]]
-id = "DOC-0097"
+id = "DOC-0098"
 path = "docs/glossary.md"
 title = "gororoba-open glossary"
 kind = "manual_source"
@@ -1844,7 +1862,7 @@ link_count = 26
 link_sample = [".cache/registry.sqlite3", "VF=0.0", "cd_kernel/", "crates/gororoba_cli_data/src/bin/repo_utilities.rs", "data/output/audit/2026-04-30/", "registry/*.toml", "registry/canonical/control_plane.sqlite3", "registry/conflict_markers.toml"]
 
 [[document]]
-id = "DOC-0098"
+id = "DOC-0099"
 path = "docs/lions_commentary_cd_kernel.md"
 title = "Lion's Commentary on the Cayley-Dickson Kernel"
 kind = "manual_source"
@@ -1863,7 +1881,7 @@ link_count = 86
 link_sample = ["arith.rs", "associator.rs", "cariow_factorization.rs", "fast_associator.rs", "mod.rs", "predicates.rs", "sedenion.rs", "signature.rs"]
 
 [[document]]
-id = "DOC-0099"
+id = "DOC-0100"
 path = "docs/monograph/MERGED_MONOGRAPH.md"
 title = "Cayley-Dickson Zero-Divisor Dark Matter: A Unified Monograph"
 kind = "manual_source"
@@ -1881,7 +1899,7 @@ link_count = 5
 link_sample = ["C003_AssessorsBoxkites.v", "C031_HurwitzComplete.v", "C1007_CDPropertyLoss.v"]
 
 [[document]]
-id = "DOC-0100"
+id = "DOC-0101"
 path = "docs/physics/sedenion_standard_model.md"
 title = "Sedenion Standard Model: Algebraic Origin of Fermion Masses and Mixing"
 kind = "manual_source"
@@ -1899,7 +1917,7 @@ link_count = 276
 link_sample = [".djvu.txt", ".pdf", ".venv", "/Export", "/_next/data/.../title/<id>.json", "/page/<printed-page>/mode/1up", "10.1007/978-1-4612-3694-8_24", "10.1007/BF00233101"]
 
 [[document]]
-id = "DOC-0101"
+id = "DOC-0102"
 path = "docs/preregistered/README.md"
 title = "Preregistered Hypotheses"
 kind = "manual_source"
@@ -1917,7 +1935,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0102"
+id = "DOC-0103"
 path = "docs/reports/POST_RC1_32D_EVIDENCE_NOTE.md"
 title = "Post-RC1 32D Evidence Note"
 kind = "manual_source"
@@ -1935,7 +1953,7 @@ link_count = 24
 link_sample = ["block_size_sensitivity_32d.csv", "data_source_audit.json", "densified_null_audit_32d_4family.json", "densified_provenance_qa.json", "diagnostic_stack_densified_32d.csv", "heliosheath_5family_64d.json", "heliosheath_block_sweep_32d.csv", "invariance_fast_wind_no_ulysses_32d.csv"]
 
 [[document]]
-id = "DOC-0103"
+id = "DOC-0104"
 path = "docs/reports/POST_RC1_CROSS_DOMAIN_EVIDENCE_NOTE.md"
 title = "Cross-Domain Evidence Note: CD Associator as Phase-Geometry Diagnostic"
 kind = "manual_source"
@@ -1953,7 +1971,7 @@ link_count = 25
 link_sample = ["cassini.rs", "cluster.rs", "maven_mag.rs", "messenger.rs", "mms.rs", "psp_fields.rs", "rosetta.rs", "solar_orbiter_mag.rs"]
 
 [[document]]
-id = "DOC-0104"
+id = "DOC-0105"
 path = "docs/reports/RC1_EVIDENCE_NOTE.md"
 title = "RC1 Evidence Note"
 kind = "manual_source"
@@ -1971,7 +1989,7 @@ link_count = 31
 link_sample = ["42fd5622981c...", "47eb16fc1965...", "96347a0c62b9...", "boxkite_cpu.csv", "boxkite_parity.json", "boxkite_vulkan.csv", "data/output/heliosphere/ablations/", "data/output/heliosphere/ablations/boxkite_parity.json"]
 
 [[document]]
-id = "DOC-0105"
+id = "DOC-0106"
 path = "docs/reports/brown_1972_dissertation_roadmap_2026-03-27.md"
 title = "Brown 1972 Dissertation Roadmap (2026-03-27)"
 kind = "manual_source"
@@ -1989,7 +2007,7 @@ link_count = 45
 link_sample = ["6.4-6.7", "6.5 / 6.7", "6.9(i)/(ii)/(iii)", "Brown1972ChapterVII.v", "BrownAssessorEquivalence.v", "C1538_MorZDSymmetry.v", "CDFusedBilinear.v", "CDPowerAssociative.v"]
 
 [[document]]
-id = "DOC-0106"
+id = "DOC-0107"
 path = "docs/reports/cd_cross_domain_synthesis_2026_03_28.md"
 title = "Cayley-Dickson Associator: Cross-Domain Synthesis Report"
 kind = "manual_source"
@@ -2007,7 +2025,7 @@ link_count = 11
 link_sample = []
 
 [[document]]
-id = "DOC-0107"
+id = "DOC-0108"
 path = "docs/reports/cd_legacy_pre1954_roadmap_2026-03-27.md"
 title = "Cayley-Dickson Legacy Pre-1954 Roadmap (2026-03-27)"
 kind = "manual_source"
@@ -2025,7 +2043,7 @@ link_count = 5
 link_sample = ["~/Documents/Projects/CayleyDickson"]
 
 [[document]]
-id = "DOC-0108"
+id = "DOC-0109"
 path = "docs/reports/diii_d_project_proposal_draft.md"
 title = "DIII-D Project Information Form: Draft Proposal"
 kind = "manual_source"
@@ -2043,7 +2061,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0109"
+id = "DOC-0110"
 path = "docs/reports/enso_pasadena_outlook_2026_09_01.md"
 title = "ENSO and local precipitation outlook for Pasadena"
 kind = "manual_source"
@@ -2061,7 +2079,7 @@ link_count = 4
 link_sample = ["reports/enso_pasadena_outlook_2026-09-01.toml", "reports/enso_pasadena_source_snapshot_2026-09-01.toml"]
 
 [[document]]
-id = "DOC-0110"
+id = "DOC-0111"
 path = "docs/reports/fusion_enrollment_forms_ready_to_submit.md"
 title = "Fusion Data Access Forms -- Ready for Manual Submission"
 kind = "manual_source"
@@ -2079,7 +2097,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0111"
+id = "DOC-0112"
 path = "docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md"
 title = "bielefeld_jacobson_prefilled_form"
 kind = "manual_source"
@@ -2097,7 +2115,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0112"
+id = "DOC-0113"
 path = "docs/reports/root_promoted/cdaweb-voyager-datasets.md"
 title = "cdaweb-voyager-datasets"
 kind = "manual_source"
@@ -2115,7 +2133,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0113"
+id = "DOC-0114"
 path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md"
 title = "jacobson_googlebooks_accessible_berkeley"
 kind = "manual_source"
@@ -2133,7 +2151,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0114"
+id = "DOC-0115"
 path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md"
 title = "jacobson_googlebooks_accessible_virginia"
 kind = "manual_source"
@@ -2151,7 +2169,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0115"
+id = "DOC-0116"
 path = "docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md"
 title = "jacobson_googlebooks_classic_search_results"
 kind = "manual_source"
@@ -2169,7 +2187,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0116"
+id = "DOC-0117"
 path = "docs/reports/root_promoted/jacobson_googlebooks_search_results.md"
 title = "jacobson_googlebooks_search_results"
 kind = "manual_source"
@@ -2187,7 +2205,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0117"
+id = "DOC-0118"
 path = "docs/reports/root_promoted/leipzig_freudenthal_request_login.md"
 title = "leipzig_freudenthal_request_login"
 kind = "manual_source"
@@ -2205,7 +2223,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0118"
+id = "DOC-0119"
 path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
 title = "researchgate_huang_security_check"
 kind = "manual_source"
@@ -2223,7 +2241,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0119"
+id = "DOC-0120"
 path = "docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md"
 title = "ucsd_jacobson_chapter_detail"
 kind = "manual_source"
@@ -2241,7 +2259,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0120"
+id = "DOC-0121"
 path = "docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md"
 title = "sedenion_standard_model Commit Audit (2026-03-27)"
 kind = "manual_source"
@@ -2259,7 +2277,7 @@ link_count = 87
 link_sample = ["d28e79a2..HEAD", "docs/physics/sedenion_standard_model.md"]
 
 [[document]]
-id = "DOC-0121"
+id = "DOC-0122"
 path = "docs/reports/turboquant_architecture_2026-03-29.md"
 title = "TurboQuant Architecture Document"
 kind = "manual_source"
@@ -2277,7 +2295,7 @@ link_count = 1
 link_sample = ["crates/cd_kernel/src/turboquant/"]
 
 [[document]]
-id = "DOC-0122"
+id = "DOC-0123"
 path = "docs/reports/turboquant_cd_optimization_analysis.md"
 title = "TurboQuant x Cayley-Dickson Optimization Analysis"
 kind = "manual_source"
@@ -2295,7 +2313,7 @@ link_count = 13
 link_sample = ["algebra_analysis/src/moreno.rs", "cd_kernel/src/", "gororoba_algebra/src/construction/cd_tower.rs", "gororoba_algebra/src/gpu/avt_pack.rs", "lbm_3d_cuda/"]
 
 [[document]]
-id = "DOC-0123"
+id = "DOC-0124"
 path = "docs/reports/turboquant_claims_2026-03-28.md"
 title = "TurboQuant Claims Registry (2026-03-28)"
 kind = "manual_source"
@@ -2313,7 +2331,7 @@ link_count = 10
 link_sample = ["cd ~/Github/cratesgororobas/fwht && cargo test"]
 
 [[document]]
-id = "DOC-0124"
+id = "DOC-0125"
 path = "docs/requirements/algebra.md"
 title = "Requirements: Algebra Engine (Cayley-Dickson, de Marrais, Reggiani)"
 kind = "generated_markdown"
@@ -2331,7 +2349,7 @@ link_count = 11
 link_sample = ["1.97.0", "crates/cd_kernel/", "crates/gororoba_algebra/"]
 
 [[document]]
-id = "DOC-0125"
+id = "DOC-0126"
 path = "docs/requirements/analysis.md"
 title = "Requirements: Analysis (Topology + Embeddings)"
 kind = "generated_markdown"
@@ -2349,7 +2367,7 @@ link_count = 7
 link_sample = ["src/holo_tensor_net.py", "src/topology_analysis.py", "src/vis_advanced_projections.py", "src/vis_box_kites.py", "src/vis_hyper_mera*.py"]
 
 [[document]]
-id = "DOC-0126"
+id = "DOC-0127"
 path = "docs/requirements/astro.md"
 title = "Requirements: Astronomy Data Fetching"
 kind = "generated_markdown"
@@ -2367,7 +2385,7 @@ link_count = 5
 link_sample = ["data/external/PROVENANCE.local.json", "docs/BIBLIOGRAPHY.md", "docs/external_sources/DATASET_MANIFEST.md"]
 
 [[document]]
-id = "DOC-0127"
+id = "DOC-0128"
 path = "docs/requirements/cpp.md"
 title = "Requirements: C++ Kernels (Conan + CMake)"
 kind = "generated_markdown"
@@ -2385,7 +2403,7 @@ link_count = 6
 link_sample = ["cpp/"]
 
 [[document]]
-id = "DOC-0128"
+id = "DOC-0129"
 path = "docs/requirements/heliosphere.md"
 title = "Requirements: Heliosphere Data"
 kind = "generated_markdown"
@@ -2403,7 +2421,7 @@ link_count = 7
 link_sample = []
 
 [[document]]
-id = "DOC-0129"
+id = "DOC-0130"
 path = "docs/requirements/latex.md"
 title = "Requirements: LaTeX (PDF Build)"
 kind = "generated_markdown"
@@ -2421,7 +2439,7 @@ link_count = 6
 link_sample = ["docs/latex/", "docs/latex/out/"]
 
 [[document]]
-id = "DOC-0130"
+id = "DOC-0131"
 path = "docs/requirements/materials.md"
 title = "Requirements: Materials Datasets"
 kind = "generated_markdown"
@@ -2439,7 +2457,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0131"
+id = "DOC-0132"
 path = "docs/requirements/particle.md"
 title = "Requirements: Particle Data Workflows"
 kind = "generated_markdown"
@@ -2457,7 +2475,7 @@ link_count = 4
 link_sample = ["data/external/"]
 
 [[document]]
-id = "DOC-0132"
+id = "DOC-0133"
 path = "docs/requirements/rocq.md"
 title = "Requirements: Rocq Proof Checking"
 kind = "generated_markdown"
@@ -2475,7 +2493,7 @@ link_count = 15
 link_sample = ["Calc/Bracket.vo", "ConfineModel.v", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "confine_theorems_1024.v", "confine_theorems_2048.v", "confine_theorems_512.v", "crates/provenance_store/fixtures/flocq_manifest/rocq-9.3.json"]
 
 [[document]]
-id = "DOC-0133"
+id = "DOC-0134"
 path = "docs/research/crossing-detector-statistical-benefit.md"
 title = "Crossing-detector statistical benefit and operational utility"
 kind = "manual_source"
@@ -2494,7 +2512,7 @@ link_count = 26
 link_sample = ["data/output/audit/staples-causal-validation/findings.toml", "data/output/audit/staples-causal-validation/protocol.toml", "data/output/audit/staples-causal-validation/research/adopted-calibration-findings.toml", "frontier.csv", "frontier.svg", "mathematical-fixture.json", "plans/crossing-detector-operational-utility.toml", "report.json"]
 
 [[document]]
-id = "DOC-0134"
+id = "DOC-0135"
 path = "docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md"
 title = "NANOGrav 15-Year Cayley-Dickson Synthesis"
 kind = "manual_source"
@@ -2513,7 +2531,7 @@ link_count = 143
 link_sample = [".out", ".par", ".res", ".tim", "2.1.0", "J0709+0458_PINT_20230131.wb", "J1312+0051_PINT_20230131.wb", "J1713+0747_PINT_20230131.wb"]
 
 [[document]]
-id = "DOC-0135"
+id = "DOC-0136"
 path = "docs/tickets/TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md"
 title = "Ticket: Pioneer/Flyby Fractal Bridge"
 kind = "generated_markdown"
@@ -2531,7 +2549,7 @@ link_count = 7
 link_sample = ["best_fit.json", "crates/gr_core/src/fractal_metric.rs", "fit_grid.csv", "nbody_integration.rs"]
 
 [[document]]
-id = "DOC-0136"
+id = "DOC-0137"
 path = "docs/toolchain/heasarc-catalog-walker.md"
 title = "HEASARC Catalog-of-Catalogs Walker (plan P6A.S5.T1)"
 kind = "manual_source"
@@ -2549,7 +2567,7 @@ link_count = 24
 link_sample = ["/tables", "crates/data_core/src/catalogs/heasarc_enumerate.rs", "crates/data_core/src/formats/votable.rs", "data_servers.toml#heasarc_w3browse", "download_stack.rs", "registry/data_servers.toml", "registry/datasets.toml", "registry/heasarc_catalogs.toml"]
 
 [[document]]
-id = "DOC-0137"
+id = "DOC-0138"
 path = "docs/toolchain/mast-enumeration-policy.md"
 title = "MAST (STScI) Catalog Enumeration Policy (plan P6A.S5.T2)"
 kind = "manual_source"
@@ -2567,7 +2585,7 @@ link_count = 10
 link_sample = ["data_servers.toml#mast_s3_zarr", "hst_fetch.rs", "jwst_fetch.rs", "registry/data_servers.toml#mast_api", "registry/datasets.toml", "registry/mast_catalogs.toml"]
 
 [[document]]
-id = "DOC-0138"
+id = "DOC-0139"
 path = "docs/toolchain/nightly-2026-04-05-ice.md"
 title = "Nightly 2026-04-05 ICE Captures"
 kind = "manual_source"
@@ -2585,7 +2603,7 @@ link_count = 20
 link_sample = [".gitignore:52", "Cargo.toml:2", "Cargo.toml:441-721", "rust-toolchain.toml", "rust-toolchain.toml:2"]
 
 [[document]]
-id = "DOC-0139"
+id = "DOC-0140"
 path = "docs/toolchain/shell-retirement.md"
 title = "Shell Script Retirement Decision Log"
 kind = "manual_source"
@@ -2603,7 +2621,7 @@ link_count = 60
 link_sample = ["archive/root_cleanup_2026-04-03/scripts/download_papers.sh", "archive/root_cleanup_2026-04-03/tests/test_find_fermion_boson.sh", "bin/", "bin/build_fix.sh", "bin/check_gemini.sh", "bin/do_commit.sh", "bin/micromamba", "bin/run_quantum_container.sh"]
 
 [[document]]
-id = "DOC-0140"
+id = "DOC-0141"
 path = "experiments/identifiability/INTEGRATION_NOTES.md"
 title = "Integration notes"
 kind = "manual_source"
@@ -2621,7 +2639,7 @@ link_count = 33
 link_sample = ["README.md", "crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs", "forward physics -> sensitivity/Jacobian -> identifiability -> claim registry", "identifiability_compiler.rs", "|sin(theta_h)-sin(theta_h/2)| -> 0", "||P_N(h)-P_N(h/2)||_2 -> 0"]
 
 [[document]]
-id = "DOC-0141"
+id = "DOC-0142"
 path = "experiments/identifiability/README.md"
 title = "Identifiability experiment compiler"
 kind = "manual_source"
@@ -2629,17 +2647,17 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "d247aa84de868c9c875e36aa4deb528be1b5f64f649a5e36a7ff986886822d1a"
-size_bytes = 3645
-line_count = 53
+sha256 = "ba4a321a43f320523b4cfca7f9cd4d9c686f67b632fca3d59f726bdc3176e5e7"
+size_bytes = 12459
+line_count = 197
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 17
-link_sample = ["crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs", "results_summary.csv"]
+link_count = 24
+link_sample = ["crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs", "lean/GororobaMath/ObservationFibers.lean", "results_summary.csv"]
 
 [[document]]
-id = "DOC-0142"
+id = "DOC-0143"
 path = "experiments/identifiability/RESULTS_2026-09-09.md"
 title = "Results: 2026-09-09"
 kind = "manual_source"
@@ -2657,7 +2675,7 @@ link_count = 6
 link_sample = []
 
 [[document]]
-id = "DOC-0143"
+id = "DOC-0144"
 path = "experiments/identifiability/RESULTS_2026-09-10.md"
 title = "Executed next experiments \\u2014 2026-09-10"
 kind = "manual_source"
@@ -2675,7 +2693,25 @@ link_count = 48
 link_sample = ["0.000211", "0.00213", "0.00289", "0.00408", "0.00462", "0.00870", "0.00923", "0.01%"]
 
 [[document]]
-id = "DOC-0144"
+id = "DOC-0145"
+path = "experiments/identifiability/associator_paired_interim.md"
+title = "Conditional associator refits on THEMIS-A"
+kind = "manual_source"
+authoring_mode = "manual"
+generated = false
+status = "active"
+migration_priority = "medium"
+sha256 = "042373b9f90a122fa0600cf52f3d3b7e29b79df402656fbb7af7b34559ebc370"
+size_bytes = 3764
+line_count = 70
+claim_ref_count = 1
+insight_ref_count = 0
+experiment_ref_count = 0
+link_count = 3
+link_sample = []
+
+[[document]]
+id = "DOC-0146"
 path = "plans/README.md"
 title = "plans/"
 kind = "manual_source"
@@ -2693,7 +2729,7 @@ link_count = 18
 link_sample = ["../README_GPU_STEPS.md", "<topic>.md", "<topic>_<YYYY_MM_DD>.toml", "plans/", "plans/*.md", "plans/*.toml", "plans/archive/", "post_gate_optimization_2026_05_12.toml"]
 
 [[document]]
-id = "DOC-0145"
+id = "DOC-0147"
 path = "registry/AGENTS.md"
 title = "Registry agent guide"
 kind = "manual_source"
@@ -2711,7 +2747,7 @@ link_count = 21
 link_sample = ["AGENTS.md", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/conflict_markers.toml", "registry/lacunae.toml"]
 
 [[document]]
-id = "DOC-0146"
+id = "DOC-0148"
 path = "tools/vendor/cargo-geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2729,7 +2765,7 @@ link_count = 6
 link_sample = ["Cargo.toml"]
 
 [[document]]
-id = "DOC-0147"
+id = "DOC-0149"
 path = "tools/vendor/cargo-geiger/cargo-geiger-serde/README.md"
 title = "README"
 kind = "manual_source"
@@ -2747,7 +2783,7 @@ link_count = 1
 link_sample = []
 
 [[document]]
-id = "DOC-0148"
+id = "DOC-0150"
 path = "tools/vendor/cargo-geiger/cargo-geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2765,7 +2801,7 @@ link_count = 6
 link_sample = ["Cargo.toml"]
 
 [[document]]
-id = "DOC-0149"
+id = "DOC-0151"
 path = "tools/vendor/cargo-geiger/geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2783,7 +2819,7 @@ link_count = 7
 link_sample = ["README.md"]
 
 [[document]]
-id = "DOC-0150"
+id = "DOC-0152"
 path = "tools/vendor/cargo-geiger/test_crates/test1_package_with_no_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2801,7 +2837,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0151"
+id = "DOC-0153"
 path = "tools/vendor/cargo-geiger/test_crates/test2_package_with_shallow_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2819,7 +2855,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0152"
+id = "DOC-0154"
 path = "tools/vendor/cargo-geiger/test_crates/test3_package_with_nested_deps/README.md"
 title = "README Title"
 kind = "manual_source"
@@ -2837,7 +2873,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0153"
+id = "DOC-0155"
 path = "tools/vendor/cargo-geiger/test_crates/test4_workspace_with_top_level_package/README.md"
 title = "README Title"
 kind = "manual_source"
@@ -2855,7 +2891,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0154"
+id = "DOC-0156"
 path = "tools/vendor/cargo-geiger/test_crates/test6_cargo_lock_out_of_date/README_DIFFERENT_NAME.md"
 title = "README_DIFFERENT_NAME"
 kind = "manual_source"
@@ -2873,7 +2909,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0155"
+id = "DOC-0157"
 path = "tools/vendor/cargo-geiger/test_crates/test7_package_with_patched_dep/README_DIFFERENT_NAME.md"
 title = "README_DIFFERENT_NAME"
 kind = "manual_source"
@@ -2891,7 +2927,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0156"
+id = "DOC-0158"
 path = "tools/vendor/cargo-geiger/test_crates/test8_package_with_build_rs_no_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2909,7 +2945,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0157"
+id = "DOC-0159"
 path = "tools/vendor/cargo-geiger/test_crates/test9_package_with_git_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2927,7 +2963,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0158"
+id = "DOC-0160"
 path = "vendor/proc-macro-error2/CHANGELOG.md"
 title = "v2.0.1 (2024-09-06)"
 kind = "manual_source"
@@ -2945,7 +2981,7 @@ link_count = 69
 link_sample = ["1.61", "AsRef/AsMut<String> for MacroError", "From<&str/String>", "From<MacroError> for proc_macro/proc_macro2::TokenStream", "Result<T, &str/String>::abort_or_exit()", "build.rs", "v1.*"]
 
 [[document]]
-id = "DOC-0159"
+id = "DOC-0161"
 path = "vendor/proc-macro-error2/README.md"
 title = "Makes error reporting in procedural macros nice and easy"
 kind = "manual_source"
@@ -2963,7 +2999,7 @@ link_count = 40
 link_sample = [".expect", "1.61"]
 
 [[document]]
-id = "DOC-0160"
+id = "DOC-0162"
 path = "vendor/zarrs-0.23.14/README.md"
 title = "zar<ins>rs</ins>"
 kind = "manual_source"
@@ -2981,7 +3017,7 @@ link_count = 24
 link_sample = []
 
 [[document]]
-id = "DOC-0161"
+id = "DOC-0163"
 path = "vendor/zarrs-0.23.14/VENDORED.md"
 title = "Vendored zarrs 0.23.14"
 kind = "manual_source"
@@ -2999,7 +3035,7 @@ link_count = 22
 link_sample = ["Cargo.toml", "Cargo.toml.orig", "blosc_codec_via_blusc.rs", "src/array/codec/bytes_to_bytes/blosc/blosc_via_blusc.rs", "typesize.max(1)"]
 
 [[document]]
-id = "DOC-0162"
+id = "DOC-0164"
 path = "vendor/zarrs-0.23.14/doc/ecosystem.md"
 title = "ecosystem"
 kind = "manual_source"
@@ -3017,7 +3053,7 @@ link_count = 79
 link_sample = []
 
 [[document]]
-id = "DOC-0163"
+id = "DOC-0165"
 path = "vendor/zarrs-0.23.14/doc/status/chunk_grids.md"
 title = "chunk_grids"
 kind = "manual_source"
@@ -3035,7 +3071,7 @@ link_count = 8
 link_sample = ["zarrs.regular_bounded"]
 
 [[document]]
-id = "DOC-0164"
+id = "DOC-0166"
 path = "vendor/zarrs-0.23.14/doc/status/chunk_key_encodings.md"
 title = "chunk_key_encodings"
 kind = "manual_source"
@@ -3053,7 +3089,7 @@ link_count = 6
 link_sample = ["zarrs.default_suffix"]
 
 [[document]]
-id = "DOC-0165"
+id = "DOC-0167"
 path = "vendor/zarrs-0.23.14/doc/status/codecs.md"
 title = "codecs"
 kind = "manual_source"
@@ -3071,7 +3107,7 @@ link_count = 77
 link_sample = ["numcodecs.adler32", "numcodecs.bz2", "numcodecs.fixedscaleoffset", "numcodecs.fletcher32", "numcodecs.pcodec", "numcodecs.shuffle", "numcodecs.zarr3", "numcodecs.zfpy"]
 
 [[document]]
-id = "DOC-0166"
+id = "DOC-0168"
 path = "vendor/zarrs-0.23.14/doc/status/data_types.md"
 title = "data_types"
 kind = "manual_source"
@@ -3089,7 +3125,7 @@ link_count = 313
 link_sample = ["numpy.datetime64", "numpy.timedelta64", "zarrs.optional"]
 
 [[document]]
-id = "DOC-0167"
+id = "DOC-0169"
 path = "vendor/zarrs-0.23.14/doc/status/storage_transformers.md"
 title = "storage_transformers"
 kind = "manual_source"
@@ -3107,7 +3143,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0168"
+id = "DOC-0170"
 path = "vendor/zarrs-0.23.14/doc/status/stores.md"
 title = "stores"
 kind = "manual_source"

@@ -1,6 +1,6 @@
 # Authoritative source: `registry/claims_domains.toml`.
 # Source inputs: `docs/claims/CLAIMS_DOMAIN_MAP.csv` and `docs/claims/by_domain/*.md`.
-# Regenerate mirrors with: `make registry-build registry-export-markdown`.
+# Regenerate mirrors with: `make registry-export-markdown`.
 [claims_domains]
 updated = "2026-03-12"
 source_csv = "docs/claims/CLAIMS_DOMAIN_MAP.csv"

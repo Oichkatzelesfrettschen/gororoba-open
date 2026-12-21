@@ -11,7 +11,7 @@ files under `registry/` are maintained as compatibility and migration artifacts.
 ```
 LAYER 1: CANONICAL (SQLite)
     |
-    v  `make registry-build`
+    v  `make registry-export-markdown` (provenance export-control-plane)
 LAYER 2: COMPATIBILITY (legacy TOML imports plus DB-backed compatibility exports)
     |
     v  `gororoba-db` CLI

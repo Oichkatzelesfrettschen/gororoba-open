@@ -1,5 +1,5 @@
 # Authoritative source: `registry/navigator.toml`.
-# Regenerate mirrors with: `make registry-build registry-export-markdown`.
+# Regenerate mirrors with: `make registry-export-markdown`.
 [navigator]
 title = "Navigator"
 updated = "2026-02-09"

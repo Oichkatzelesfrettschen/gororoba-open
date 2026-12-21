@@ -845,7 +845,7 @@ tasks = [
 ]
 acceptance_hooks = [
     "make docs-freshness && make rust-semver-check",
-    "make registry-build registry-export-markdown  # docs regenerated from source",
+    "make registry-export-markdown  # docs regenerated from source",
     "bash -lc 'comm -23 <(rg --no-filename -o \"DEBT-[A-Z0-9-]+\" -g \"!*.lock\" -g \"!.cache/**\" -g \"!target/**\" . | sort -u) <(rg --no-filename -o \"DEBT-[A-Z0-9-]+\" plans/repo_debt_taxonomy_roadmap_2026_06_04.toml | sort -u) | tee /tmp/open_gororoba_orphan_debt_tags.txt; test ! -s /tmp/open_gororoba_orphan_debt_tags.txt'",
 ]
 risk_controls = [
