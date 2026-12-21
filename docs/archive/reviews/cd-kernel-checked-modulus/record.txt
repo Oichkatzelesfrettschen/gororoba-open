@@ -27,5 +27,13 @@ gemini-4-neon-low, then the Advisor. Reviewed heads: 305297a2, repair 30480120.
 7. The PR body stated a cargo-semver-checks result that had not run.
    (Advisor) Disposition: fixed; the body marks it not run.
 
-Findings: 7. Survives 4, fixed 2, boundary 1. The Advisor read last and
-found no defect in the code.
+8. Second local reader, opencode-go/subq-savant-1.4-free on head a0ec92a5
+   (owner workflow of 2026-12-21: local pair, then hosted Codex): claims 1,
+   3 and 4 hold; claim 2 unverified for lack of shell (agy confirmed it from
+   the diff); claim 5 boundary, a possible double_must_use. Disposition:
+   refuted for claim 5, since the hosted clippy -p cd_kernel lane passed on
+   a0ec92a5; no defect.
+
+Findings: 8. Survives 4, fixed 2, boundary 1, refuted 1. The Advisor read
+last and found no defect in the code. Hosted Codex round: requested after
+the usage window resets (owner workflow of 2026-12-21).
