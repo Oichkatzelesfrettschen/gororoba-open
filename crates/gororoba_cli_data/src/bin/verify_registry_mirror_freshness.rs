@@ -523,9 +523,12 @@ fn git_stdout(repo_root: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
 // git ls-files lists paths relative to the directory it runs in, so the tracked set matches the
 // stage-relative paths only when repo_root is the work-tree top level.
 fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
+    let repo_root = &repo_root
+        .canonicalize()
+        .map_err(|err| format!("canonicalize {}: {}", repo_root.display(), err))?;
     let top = git_stdout(repo_root, &["rev-parse", "--show-toplevel"])?;
     let top = String::from_utf8(top).map_err(|err| format!("git top level is not UTF-8: {err}"))?;
-    let top = PathBuf::from(top.trim_end())
+    let top = PathBuf::from(top.strip_suffix('\n').unwrap_or(&top))
         .canonicalize()
         .map_err(|err| format!("canonicalize git top level: {err}"))?;
     if top != repo_root {
@@ -715,6 +718,11 @@ mod tests {
                 .arg("-C")
                 .arg(&root)
                 .args(args)
+                .env_remove("GIT_DIR")
+                .env_remove("GIT_WORK_TREE")
+                .env_remove("GIT_INDEX_FILE")
+                .env("GIT_CONFIG_GLOBAL", "/dev/null")
+                .env("GIT_CONFIG_NOSYSTEM", "1")
                 .status()
                 .expect("run git");
             assert!(status.success(), "git {args:?}");
@@ -722,7 +730,7 @@ mod tests {
         git(&["init", "-q"]);
         put(&root, "docs/tracked.md", b"t");
         put(&root, "docs/untracked.md", b"u");
-        git(&["add", "docs/tracked.md"]);
+        git(&["add", "-f", "docs/tracked.md"]);
         let tracked = tracked_paths(&root).expect("tracked");
         assert_eq!(tracked, [PathBuf::from("docs/tracked.md")].into());
         let below = root.join("docs");
