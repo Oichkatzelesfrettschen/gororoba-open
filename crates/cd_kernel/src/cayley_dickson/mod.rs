@@ -13,6 +13,7 @@ pub mod boolean_permutation;
 pub mod boolean_phase;
 pub mod cariow_factorization;
 pub mod fast_associator;
+pub mod level_folds;
 pub mod predicates;
 pub mod sedenion;
 pub mod sedenion_membership;

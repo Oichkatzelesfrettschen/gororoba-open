@@ -1,0 +1,49 @@
+# PR 360 review reconciliation
+
+Reviewer: agy gemini-4-neon-low (agy 1.6.1), on head c0d3b0ca plus f8929ac2. Report: agy-neon-low.md.
+
+| # | Finding | Disposition | Evidence |
+|---|---|---|---|
+| 1a | The float path calls an operand within rel_tol of the zero-divisor set a zero divisor (1e7 counterexample) | survives as documentation: the tolerance is the contract; the doc comment now says so, and claim 4 narrows to operands that meet or miss the criterion by more than rel_tol | 3f692def level_folds.rs doc comment |
+| 1b | Subnormal input underflows the scale to 0 (returns 16); 1e200 input overflows to inf (returns 0) | survives, fixed: an operand whose squared norm leaves [1e-280, 1e280] is scaled by its largest coordinate first (49a31e35 moved the rescale off the hot path after 3f692def cost 29.2 us per 1024) | 3f692def, 49a31e35; test float_path_holds_at_extreme_scales (1e-300 to 1e300, NaN) |
+| 2a | flat_nullity16 is timed without a correctness check | survives, fixed: bench_nullity asserts flat_nullity16 equals the folded answer on every operand | 3f692def bench |
+| 2b | flat_nullity16 heap-allocates per element | survives, fixed: stack [f64; 256]; eliminate16 takes &mut [f64] | 3f692def bench |
+| 3 | generic_left_nullity: f64 round trip and unchecked i128 Bareiss | survives, fixed: inputs asserted below 2^26, each Bareiss step checked_mul/checked_sub with expect | 3f692def tests |
+| 4 | Module doc lacks the gororoba-math path, sha256 and commit | partly survives: the module doc names gororoba-math and the source path, as the verified_core modules do; the sha256 and the fully gated commit 1865b884 (green lean-full-gate and rocq, same digest) go in the PR body, since the repository cites by name in source comments | fe0a0a58, PR body |
+| C1 | A_5 scaled-pair fold via finrank_ker_mulLeft_mk_smul | open: theorem exists (ScaledPairAnnihilator.lean:167); next fold candidate | rg output |
+| C2 | A_5 complex-axis strata via turn_product and Balanced | open: names exist (LevelFiveNullity.lean:21, 29) | rg output |
+| C3 | Explicit kernel basis via finrank_ker_mulLeft_mk | open: theorem exists (SingularKernel.lean:710) | rg output |
+
+The overflow fix of f8929ac2 (checked i128 dot products) preceded the review; the reviewer confirmed it (claim 3).
+
+Second reader: opencode nemotron-3.5-lightning-free (the eight earlier free rows refused: free-limit or no-route; attempts.tsv), head 3f692def. Report: opencode/opencode%2Fnemotron-3.5-lightning-free.md.
+
+| # | Finding | Disposition | Evidence |
+|---|---|---|---|
+| N1-N3, N5, N6 | Claims 1, 2, 3, 5, 6 confirmed with no defect named | no change; restates the test names and counts | report |
+| N4 | Float and integer paths agree on exactly representable operands | refuted as stated: agy 1a gives a representable counterexample inside the tolerance; the doc comment now states the tolerance contract | agy-neon-low.md finding 1 |
+| NC | Conjecture: the criterion extends to 32D with nullity 2^(k-3) | refuted: the report calls 32D level 4 (it is level 5), and the A_5 nullities take more values than one (BDI section 14; LevelFiveNullity.lean) | lean/GororobaMath/CayleyDickson/LevelFiveNullity.lean |
+
+Third reader: opencode-go subq-savant-1.4-free, on the final code (49a31e35 plus the citation edit). Report: opencode-savant/opencode-go%2Fsubq-savant-1.4-free.md.
+
+| # | Finding | Disposition | Evidence |
+|---|---|---|---|
+| V1 | An all-NaN operand returns 16 (f64::max ignores NaN, so peak is 0) | survives, fixed: a non-finite coordinate returns 0 before the peak, on the slow path only | fe0a0a58; test with [NaN; 16] |
+| V2 | The float criterion lacks norm_a != 0: e_9 at rel_tol 1 returns 4 | survives, fixed: norm_a > tol joins the criterion | fe0a0a58; test with e_9 at rel_tol 1 |
+| V3 | The module doc cites an internal path | refuted: gororoba-open source comments cite gororoba-math by repository and path (crates/verified_core/src/*.rs, "Kernel-checked in gororoba-math ..."); the style rule's "internal-repo path" names a path inside this repository | rg "gororoba-math" crates |
+| V4 | The control's 2^26 bound does not keep cd_multiply exact in f64 | survives, fixed: bound 2^20, so each coordinate sum stays below 2^44 | fe0a0a58 |
+| V5 | Bareiss can overflow i128 at that bound | survives as documentation: each step is checked and panics, never ranks wrongly; the doc comment says so; the corpora use coordinates of at most 2 | fe0a0a58 |
+| V6 | The None doc overstates: only half norms are checked | survives, fixed: the doc names half norms and the Cauchy-Schwarz bound of the cross product | fe0a0a58 |
+| VC | A_4 folds every kernel computation (right nullity, partner graph); A_5 nullities 0, 4, 12 on pure two-unit operands, so no 0/4 fold there; one-half-zero A_5 operands fold by doubling_nullity | open: next fold candidates, consistent with agy C1 | exact_annihilator.rs:821-849 |
+
+## Advisor (last reviewer, 2026-12-20T22:52Z)
+
+| Item | Disposition |
+|---|---|
+| No completed hosted CI run on any head | open until the run on the final head completes; one push carries the remaining edits |
+| Repair commits unread | fixed: a third reader read the final code (table above) |
+| The second reader added no finding | fixed: the Savant read replaces it as the second reader |
+| T3 reader offer not made | made through the question tool after this record |
+| Records only in an ignored directory; stale rows 1b and 4 | fixed: this record; rows 1b and 4 updated |
+| Citation style unchecked against the repository rule | fixed: source comments follow the verified_core precedent; digest and gated commit in the PR body |
+| Bench product rows lack their commit | fixed: the PR body labels them 340196e1 |

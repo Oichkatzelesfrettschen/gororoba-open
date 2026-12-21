@@ -1,0 +1,20 @@
+# Brief: gororoba-open PR 360, folded sedenion nullity in cd_kernel
+
+Read first: the workspace root AGENTS.md (the workspace guide), then gororoba-infrastructure workspace/reference.md sections "Comments, commits and pull-request detail" and "Reviews and merges detail", then the repository AGENTS.md named below. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no jobs: limit yourself to reading (ls, cat, rg, git log, git diff, git show, command -v); run no build, test, cargo or Python.
+
+Material: the worktree the gororoba-open worktree of branch cd-kernel-level-folds (branch cd-kernel-level-folds), read through `git diff origin/main...HEAD` there (repository guide the gororoba-open worktree of branch cd-kernel-level-folds/AGENTS.md). Files: crates/cd_kernel/src/cayley_dickson/level_folds.rs (new), crates/cd_kernel/src/cayley_dickson/mod.rs, crates/cd_kernel/benches/level_baseline_bench.rs (new), crates/cd_kernel/Cargo.toml. The Lean theorems cited live in gororoba-math lean/GororobaMath/CayleyDickson/SedenionCriterion.lean.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. For every integer operand x of dimension 1, 2, 4, 8 or 16 whose squared half-norms fit in i128, left_nullity_folded_i64(x) equals 16 - rank(L_x) (dim - rank at lower dimensions), with L_x the left multiplication of cd_multiply. Status: proved in Lean for the Tower product (finrank_ker_mulLeft_mk_eq_four_iff, finrank_ker_mulLeft_mk_eq_zero_or_four, eq_zero_of_mul_eq_zero_of_le_three) over an ordered field; computed for cd_multiply on 4,244 sedenions and 2,000 lower operands by the module's tests. Falsifier: an integer operand where the two differ, or a mismatch between the Lean Tower product's half split and cd_kernel's coordinate layout (first 8 coordinates as the first half) that changes the criterion.
+2. The test control generic_left_nullity is an exact rank (fraction-free Bareiss over i128 with zero-column skipping). Status: hypothesis backed by the test passing. Falsifier: a matrix on which the integer divisions are inexact or the column skip gives a wrong rank.
+3. Overflow: every input either answers correctly or returns None; no panic and no wrapped arithmetic in release or debug. Status: hypothesis with a test. Falsifier: an input that panics or wraps.
+4. sedenion_left_nullity_folded_f64 with rel_tol agrees with the integer path on exactly representable operands. Status: computed (test float_and_integer_paths_agree). Falsifier: an exactly representable operand where they differ.
+5. The bench numbers in the PR body (folded 6.98 us vs flat rank 2.530 ms per 1024) compare like with like: the same operands, an equality check before timing, and no work optimized away. Status: measured once. Falsifier: a path the compiler can elide, or operands that favor one route.
+6. Comments obey the repository's comment rules (cite by name, no internal paths, SPDX header). Falsifier: a comment that breaks a rule of the gororoba-open worktree of branch cd-kernel-level-folds/AGENTS.md or docs/engineering/comment_and_commit_style.md.
+
+## Questions
+- Defects in code, tests, comments and the PR body (gh is not needed; the body is summarized in claim 5), with file:line.
+- Conjecture: which other A_4 or A_5 kernel computations admit the same kind of fold, with the theorem that would carry it.
+
+Report ranked by consequence, every finding tied to a file:line or theorem name and marked proved, computed, measured or hypothesis. Print it as your answer, under 120 lines.
