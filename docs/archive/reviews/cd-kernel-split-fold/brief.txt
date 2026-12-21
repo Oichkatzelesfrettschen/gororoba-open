@@ -1,0 +1,14 @@
+# Brief: gororoba-open PR 362, mod-p split fold at levels 0 to 3 (Rust)
+
+Read first: the workspace guide (workspace/AGENTS.md) (workspace guide), then AGENTS.md. Read only: change no file; run no cargo, build or test; never commit, push, stash, submit or start a cloud resource; spawn no subagents. A small hand computation is fine.
+
+Material: worktree the worktree, `git diff origin/main...HEAD` there: crates/cd_kernel/src/cayley_dickson/level_folds.rs. Helper: cd_multiply in crates/cd_kernel/src/cayley_dickson/ (find it with rg). Proofs cited: gororoba-math SplitNullCone.lean (two_mul_finrank_ker_mulLeft_of_dot_self_eq_zero: levels k <= 3, field with 2 != 0, trivial star, nonzero a with sum of squares 0 gives nullity 2^(k-1)) and AlternativeIdentities.lean (normInv_mul_mul_of_le_three: nonzero norm gives L_a injective).
+
+## Claims (justify or falsify each)
+1. left_nullity_folded_mod_p equals the nullity of L_x over F_p for dims 1, 2, 4, 8 and every odd prime p < 2^64. Falsifier: a vector where they differ, or a convention mismatch between cd_multiply and the Lean tower's norm.
+2. left_nullity_generic_mod_p builds L_x exactly: entry (k ^ j, j) is x_k times the sign of e_k * e_j read from cd_multiply on unit vectors, negation as p - r, elimination mod p with Fermat inverse. Falsifier: a wrong index, sign, or overflow (mul_mod and add_mod go through u128).
+3. is_odd_prime is a correct deterministic Miller-Rabin for every u64 with the 12 prime bases up to 37. Falsifier: a composite it accepts or a prime it refuses; an edge at p = 3..37, p near 2^64, s = trailing zeros.
+4. The tests decide claims 1 to 3 and are non-vacuous: every_vector enumeration, null-cone counts 1, 1, 33, 2241, 9, 145, 1, the (y, i y) family at 998244353 with i = 3^((p-1)/4), the refusal lists. Falsifier: a vacuous assertion or a wrong expected value.
+5. Repository rules: ASCII, warnings-as-errors (clippy all: manual_is_multiple_of, casts), comment voice (cite by name, no internal paths), SPDX. Falsifier: a rule of AGENTS.md broken, with its line.
+
+Report ranked by consequence, each finding with file:line, marked proved, computed or hypothesis, under 80 lines.
