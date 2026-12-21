@@ -2,7 +2,7 @@ Review record: cd_kernel checked modulus
 
 Tier T1 by workspace/review_tier.py (85 changed lines in 1 file, pinned
 bytes ruled out against gororoba-quantum and gororoba-math). Readers: agy on
-gemini-4-neon-low, then the Advisor. Reviewed head: 305297a2.
+gemini-4-neon-low, then the Advisor. Reviewed heads: 305297a2, repair 30480120.
 
 1. OddPrime has a private field; OddPrime::new is the only constructor
    outside the module. (agy) Disposition: survives, confirmed.
@@ -20,4 +20,12 @@ gemini-4-neon-low, then the Advisor. Reviewed head: 305297a2.
 5. No clippy::all lint trips. (agy) Disposition: boundary; the hosted
    clippy lane decides it.
 
-Findings: 5. Survives 3, fixed 1, boundary 1.
+6. Repair read of 30480120: the expected value is independent of the code
+   under test, cannot overflow for p <= 7, and covers all three cases.
+   (agy) Disposition: survives, confirmed; wrong bodies that fail only at
+   large p or unreduced inputs fall to the older mod-p tests.
+7. The PR body stated a cargo-semver-checks result that had not run.
+   (Advisor) Disposition: fixed; the body marks it not run.
+
+Findings: 7. Survives 4, fixed 2, boundary 1. The Advisor read last and
+found no defect in the code.
