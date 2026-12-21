@@ -484,38 +484,72 @@ fn collect_stage_files(stage_root: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
-// Generated Markdown stays untracked by the .gitignore allowlist, so a legacy output that git does not
-// track has no checked-in copy to compare; mirror-job outputs keep the full comparison.
-fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
+// .gitignore denies *.md and re-admits named paths, so a legacy output that git does not track has no
+// checked-in copy to compare; mirror-job outputs keep the full comparison.
+fn legacy_skip(
+    emit_legacy: bool,
+    mirror_outputs: &BTreeSet<PathBuf>,
+    tracked: &BTreeSet<PathBuf>,
+    relative: &Path,
+) -> bool {
+    emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative)
+}
+
+fn git_stdout(repo_root: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
     let output = Command::new("git")
         .arg("-C")
         .arg(repo_root)
-        .args(["ls-files", "-z"])
+        .args(args)
         .output()
-        .map_err(|err| format!("run git ls-files in {}: {}", repo_root.display(), err))?;
+        .map_err(|err| format!("run git {} in {}: {}", args.join(" "), repo_root.display(), err))?;
     if !output.status.success() {
         return Err(format!(
-            "git ls-files in {} exited with {}",
+            "git {} in {} exited with {}",
+            args.join(" "),
             repo_root.display(),
             output.status
         ));
     }
-    Ok(output
-        .stdout
+    Ok(output.stdout)
+}
+
+// git ls-files lists paths relative to the directory it runs in, so the tracked set matches the
+// stage-relative paths only when repo_root is the work-tree top level.
+fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
+    let top = git_stdout(repo_root, &["rev-parse", "--show-toplevel"])?;
+    let top = String::from_utf8(top)
+        .map_err(|err| format!("git top level is not UTF-8: {err}"))?;
+    let top = PathBuf::from(top.trim_end())
+        .canonicalize()
+        .map_err(|err| format!("canonicalize git top level: {err}"))?;
+    if top != repo_root {
+        return Err(format!(
+            "--repo-root {} is not the git top level {}",
+            repo_root.display(),
+            top.display()
+        ));
+    }
+    git_stdout(repo_root, &["ls-files", "-z"])?
         .split(|byte| *byte == 0)
         .filter(|path| !path.is_empty())
-        .map(|path| PathBuf::from(String::from_utf8_lossy(path).into_owned()))
-        .collect())
+        .map(|path| {
+            String::from_utf8(path.to_vec())
+                .map(PathBuf::from)
+                .map_err(|err| format!("tracked path is not UTF-8: {err}"))
+        })
+        .collect()
 }
 
 fn compare_stage_to_repo(
     stage_root: &Path,
     repo_root: &Path,
     skip: &dyn Fn(&Path) -> bool,
-) -> Result<Vec<PathBuf>, String> {
+) -> Result<(Vec<PathBuf>, usize), String> {
     let mut stale = Vec::new();
+    let mut skipped = 0;
     for relative in collect_stage_files(stage_root)? {
         if skip(&relative) {
+            skipped += 1;
             continue;
         }
         let staged = stage_root.join(&relative);
@@ -527,7 +561,7 @@ fn compare_stage_to_repo(
             stale.push(relative);
         }
     }
-    Ok(stale)
+    Ok((stale, skipped))
 }
 
 fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), String> {
@@ -595,17 +629,11 @@ fn main() -> Result<(), String> {
         }
     }
 
-    let skip_untracked_legacy = |relative: &Path| {
-        cli.emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative)
-    };
-    let skipped = collect_stage_files(stage_root)?
-        .iter()
-        .filter(|relative| skip_untracked_legacy(relative))
-        .count();
+    let skip = |relative: &Path| legacy_skip(cli.emit_legacy, &mirror_outputs, &tracked, relative);
+    let (stale, skipped) = compare_stage_to_repo(stage_root, &repo_root, &skip)?;
     if skipped > 0 {
         println!("skipped {skipped} untracked legacy outputs");
     }
-    let stale = compare_stage_to_repo(stage_root, &repo_root, &skip_untracked_legacy)?;
     if stale.is_empty() {
         println!("OK: generated registry/control-plane mirrors are fresh.");
         return Ok(());
@@ -646,9 +674,9 @@ mod tests {
             PathBuf::from("docs/tracked_fresh.md"),
         ]
         .into();
-        let skip =
-            |relative: &Path| !mirror_outputs.contains(relative) && !tracked.contains(relative);
-        let stale = compare_stage_to_repo(stage.path(), repo.path(), &skip).expect("compare");
+        let skip = |relative: &Path| legacy_skip(true, &mirror_outputs, &tracked, relative);
+        let (stale, skipped) =
+            compare_stage_to_repo(stage.path(), repo.path(), &skip).expect("compare");
         assert_eq!(
             stale,
             vec![
@@ -656,5 +684,42 @@ mod tests {
                 PathBuf::from("mirror/absent.rs"),
             ]
         );
+        assert_eq!(skipped, 1);
+
+        let no_legacy = |relative: &Path| legacy_skip(false, &mirror_outputs, &tracked, relative);
+        let (stale, skipped) =
+            compare_stage_to_repo(stage.path(), repo.path(), &no_legacy).expect("compare");
+        assert_eq!(
+            stale,
+            vec![
+                PathBuf::from("docs/tracked_stale.md"),
+                PathBuf::from("docs/untracked.md"),
+                PathBuf::from("mirror/absent.rs"),
+            ]
+        );
+        assert_eq!(skipped, 0);
+    }
+
+    #[test]
+    fn tracked_paths_refuses_a_root_below_the_top_level() {
+        let repo = tempdir().expect("repo");
+        let root = repo.path().canonicalize().expect("canonical root");
+        let git = |args: &[&str]| {
+            let status = Command::new("git")
+                .arg("-C")
+                .arg(&root)
+                .args(args)
+                .status()
+                .expect("run git");
+            assert!(status.success(), "git {args:?}");
+        };
+        git(&["init", "-q"]);
+        put(&root, "docs/tracked.md", b"t");
+        put(&root, "docs/untracked.md", b"u");
+        git(&["add", "docs/tracked.md"]);
+        let tracked = tracked_paths(&root).expect("tracked");
+        assert_eq!(tracked, [PathBuf::from("docs/tracked.md")].into());
+        let below = root.join("docs");
+        assert!(tracked_paths(&below).is_err());
     }
 }
