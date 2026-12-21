@@ -71,3 +71,21 @@ root below the git top level); clippy -D warnings passed; the hosted form exits 
 tracked paths and prints "skipped 146 untracked legacy outputs". A run with --repo-root docs stops earlier, in the
 mirror jobs ("read registry/insights.toml: No such file or directory"), so the git-root refusal is evidenced by the
 unit test, not by that run.
+
+Second review round (agy gemini-4-neon-low on f11acde3..a6548dc4, brief local/reviews/registry-legacy-tracked-only/brief-delta.md):
+claims 1, 2, 3 and 5 held. Dispositions:
+- Fixed: the git-root test inherited GIT_DIR, GIT_WORK_TREE and the global ignore rules; it now clears them, ignores
+  global and system config, and adds with -f.
+- Fixed: tracked_paths relied on its caller to canonicalize the root; it canonicalizes it.
+- Fixed: trim_end stripped any trailing whitespace from the top level; only the newline goes.
+A rerun with GIT_DIR=/nonexistent then failed the git-root test, since git_stdout kept the inherited variables, so
+an inherited GIT_DIR would have redirected tracked_paths too; git_stdout now clears them. At ba84aa04 the two tests
+pass with and without GIT_DIR=/nonexistent, and clippy -D warnings passes.
+
+make integrity: it passed --out-dir docs/generated, where git tracks none of the 23 *_registry_mirror.rs files the
+mirror jobs write, so its run listed 53 paths, the 30 tracked divergences and 23 missing mirror files. It now passes
+crates/data_core/src/registry_mirrors, the directory of the hosted lane; at ba84aa04 that invocation lists the same 30
+paths and skips 146. The hosted form exits 0.
+
+The hosted Codex round is not requested: the owner's ruling of 2026-12-18 holds Codex reviews until 2026-12-21
+(Pacific), and the review ran at 2026-12-20 Pacific, so the free reader pair stands as the review.
