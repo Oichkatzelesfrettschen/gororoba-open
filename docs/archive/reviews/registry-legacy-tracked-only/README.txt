@@ -132,3 +132,7 @@ Delta review of the step-2 correction (agy gemini-4-neon-low, 78230c74..7ea33cbd
 local/reviews/registry-legacy-tracked-only/brief-export-measure.md): all five claims held with file and line evidence
 (the run-row insert in the provenance store, the hosted lane's validate-registry targets, the step 2 and 3 wording,
 the single DOC-0147 hunk of knowledge_sources.toml, and no private fact); no further defect.
+
+Hosted Codex round: the hold ended on 2026-12-21 (Pacific), so the round was requested on 6d6578fb after the PR left
+draft; Codex reported no major issues on that commit (review summary state completed, no findings). This entry is the
+only change after it.
