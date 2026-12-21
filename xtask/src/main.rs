@@ -158,7 +158,6 @@ const XTASK_COMMANDS: &[(&str, &str)] = &[
         "ci-rust-shard-matrix",
         "Partition a routed Rust scope into complete CI job shards.",
     ),
-    ("ascii-check", "Check ASCII policy, optionally with --fix."),
     ("ascii-cleanup", "Normalize ASCII-policy text with --fix."),
     ("convos-chunk", "Chunk a conversation transcript."),
     ("terminology-gate", "Run the terminology gate."),
@@ -437,7 +436,6 @@ fn main() -> Result<()> {
                 std::iter::once("ci-rust-shard-matrix".to_string()).chain(args),
             )?,
         ),
-        "ascii-check" => run_ascii_check(args.any(|arg| arg == "--fix")),
         "ascii-cleanup" => run_ascii_cleanup(args.any(|arg| arg == "--fix")),
         "convos-chunk" => {
             let path = args.next().expect("convos-chunk requires path");
@@ -585,73 +583,6 @@ fn run_convos_chunk(path: &Path, chunk_lines: usize, prefix: &str) -> Result<()>
         let chunk_id = format!("{}-{:04}", prefix, i + 1);
         println!("{HEADER_STYLE}{}:{RESET} L{}-L{}", chunk_id, start, end);
     }
-    Ok(())
-}
-
-fn run_ascii_check(fix: bool) -> Result<()> {
-    println!("{HEADER_STYLE}--- Repo ANSI-safe UTF-8 Gate ---{RESET}");
-    let repo_root = env::current_dir()?;
-    let mut failures = Vec::new();
-
-    let skip_dirs = [".git", "target", "venv", "convos", "data", "reports"];
-
-    for entry in WalkDir::new(&repo_root) {
-        let entry = entry?;
-        let path = entry.path();
-        if path.is_dir() {
-            let name = path.file_name().unwrap_or_default().to_string_lossy();
-            if skip_dirs.iter().any(|&d| name == d) {
-                continue;
-            }
-        }
-        if !path.is_file() {
-            continue;
-        }
-
-        // Skip binaries by extension
-        let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
-        if ["png", "jpg", "pdf", "xlsx", "zip", "so", "o"].contains(&ext) {
-            continue;
-        }
-
-        let content = fs::read(path)?;
-        let mut non_ascii = false;
-        for &b in &content {
-            if b > 127 {
-                non_ascii = true;
-                break;
-            }
-        }
-
-        if non_ascii {
-            failures.push(path.to_owned());
-            let rel_path = path.strip_prefix(&repo_root)?.display();
-            if !fix {
-                println!("  {FAIL_STYLE}[FAIL]{RESET} {}", rel_path);
-            } else {
-                let mut fixed = Vec::with_capacity(content.len());
-                for &b in &content {
-                    if b <= 127 {
-                        fixed.push(b);
-                    } else {
-                        fixed.push(b'?');
-                    }
-                }
-                fs::write(path, fixed)?;
-                println!("  {OK_STYLE}[FIXED]{RESET} {}", rel_path);
-            }
-        }
-    }
-
-    if !failures.is_empty() && !fix {
-        println!(
-            "{FAIL_STYLE}Found {} files with non-ASCII characters.{RESET}",
-            failures.len()
-        );
-        bail!("ASCII check failed.");
-    }
-
-    println!("{OK_STYLE}ASCII check passed.{RESET}");
     Ok(())
 }
 
