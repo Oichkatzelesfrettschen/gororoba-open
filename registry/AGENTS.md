@@ -9,14 +9,15 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 
 1. Edit through `gororoba-db` (crate `crates/gororoba_db/`) against
    `registry/canonical/control_plane.sqlite3`.
-2. Regenerate every derived set: `make registry-export-markdown`. It runs
-   `provenance export-control-plane`, rebuilds the knowledge atoms (through
-   `registry-artifact-scrolls`), regenerates `registry/conflict_markers.toml`
-   and `registry/lacunae.toml` (`registry-integrity`) and emits the Rust
-   mirrors, in that order; the hosted lane fails when the knowledge atoms or
+2. Regenerate the derived sets: `make registry-export-markdown`. It runs
+   `provenance export-control-plane` first and the Rust mirror emitter last;
+   between them it refreshes the compatibility lanes, rebuilds the knowledge
+   atoms (through `registry-artifact-scrolls`) and regenerates
+   `registry/conflict_markers.toml` and `registry/lacunae.toml`
+   (`registry-integrity`). The hosted lane fails when the knowledge atoms or
    the mirrors are stale.
-3. Commit the SQLite delta, regenerated TOMLs, knowledge atoms, Rust mirrors
-   and regenerated markdown in one commit.
+3. Commit the SQLite delta and every file the target regenerated in one
+   commit.
 
 `registry/source_manifest.toml` lists the lanes that round-trip; unmigrated
 lanes it names stay hand-authored canonical inputs.
@@ -34,6 +35,6 @@ refuses when history exists unless `--allow-transition-history-loss` is passed.
 - `gororoba-db claim set-evidence --spec <contract.toml> --actor <actor> --reason <reason>`
 - `gororoba-db artifact record-retrieval --spec <receipt.toml>`
 
-Both append canonical history; follow steps 2-4 afterwards.
+Both append canonical history; follow steps 2 and 3 afterwards.
 `ClaimEvidenceSpec` in `provenance_store::claim_evidence` defines the fields;
 `depth_status = "not_assessed"` requires an omitted `lift_depth` and a rationale.
