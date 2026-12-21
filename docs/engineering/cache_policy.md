@@ -35,9 +35,9 @@ recent `--workspace` sweep has populated artifacts that should not persist.
 3. If still over budget, list per-crate occupancy with
    `du -sh .cache/gate-target/release/* | sort -h | tail -20` and remove the
    heaviest crates that are not in the current critical path.
-4. NEVER delete `.cache/registry.sqlite3` -- it is the build artifact for the
-   compatibility-export TOMLs. Regenerate it via `make registry-build` if it
-   becomes stale.
+4. The canonical registry, `registry/canonical/control_plane.sqlite3`, lives
+   outside `.cache/`, so no sweep reaches it. `make registry-export-markdown`
+   refreshes the compatibility exports from it.
 
 ## Experimental target directory convention
 

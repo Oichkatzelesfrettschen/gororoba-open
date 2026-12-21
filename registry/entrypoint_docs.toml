@@ -1,5 +1,5 @@
 # Authoritative source: `registry/entrypoint_docs.toml`.
-# Regenerate mirrors with: `make registry-build registry-export-markdown`.
+# Regenerate mirrors with: `make registry-export-markdown`.
 [entrypoint_docs]
 updated = "2026-03-12"
 document_count = 7

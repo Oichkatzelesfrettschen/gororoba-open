@@ -2,7 +2,7 @@
 # WHY: Tracks which knowledge/markdown domains are canonicalized into TOML and
 #      which mirror/policy steps remain active.
 # AUTHORITATIVE SOURCE: `registry/knowledge_migration_plan.toml`.
-# HOW: Edit this registry, then run `make registry-build registry-export-markdown`.
+# HOW: Edit this registry, then run `make registry-export-markdown`.
 
 [migration]
 status = "active"
