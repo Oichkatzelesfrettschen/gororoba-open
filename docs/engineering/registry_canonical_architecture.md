@@ -186,8 +186,8 @@ remain in `claim_evidence_revision_experiments`, including references replaced
 by later contract revisions. Append-only triggers reject history rewrites;
 transaction failure rolls back the live contract and revision together.
 Compatibility export overlays the typed fields on the rendered claim row.
-Re-export and run `make registry-integrity` after a batch, then commit the
-database and generated outputs together. Destructive imports refuse retained
+Run `make registry-export-markdown` after a batch, then commit the database
+and generated outputs together. Destructive imports refuse retained
 evidence history because compatibility exports cannot reconstruct its revisions.
 
 Typed export clears formatting positions on transplanted nested tables and
