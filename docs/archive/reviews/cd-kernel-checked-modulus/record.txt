@@ -35,5 +35,6 @@ gemini-4-neon-low, then the Advisor. Reviewed heads: 305297a2, repair 30480120.
    a0ec92a5; no defect.
 
 Findings: 8. Survives 4, fixed 2, boundary 1, refuted 1. The Advisor read
-last and found no defect in the code. Hosted Codex round: requested after
-the usage window resets (owner workflow of 2026-12-21).
+last and found no defect in the code. Hosted Codex round on b3b3309c, requested 2026-12-21T18:16Z after a live
+usage read (codex app-server account/rateLimits/read: 2 percent of the
+weekly window used): clean, no findings (receipt comment at 18:17:44Z).
