@@ -64,3 +64,10 @@ agy gemini-4-neon-low and opencode muse-ember-1.1-free on f11acde3. Dispositions
   so no verdict changes (opencode).
 - Boundary: no check asserts that mirror outputs and legacy outputs are disjoint; a collision keeps the full
   comparison, so it fails closed (both).
+
+Recheck after the fixes (2026-12-21, same build machine, head a6548dc4): cargo test -p gororoba_cli_data --bin
+verify-registry-mirror-freshness, 2 passed (the skip rule under both --emit-legacy settings, and the refusal of a
+root below the git top level); clippy -D warnings passed; the hosted form exits 0; the legacy form lists the same 30
+tracked paths and prints "skipped 146 untracked legacy outputs". A run with --repo-root docs stops earlier, in the
+mirror jobs ("read registry/insights.toml: No such file or directory"), so the git-root refusal is evidenced by the
+unit test, not by that run.
