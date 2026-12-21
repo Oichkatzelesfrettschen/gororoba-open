@@ -531,7 +531,7 @@ fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
     let top = PathBuf::from(top.strip_suffix('\n').unwrap_or(&top))
         .canonicalize()
         .map_err(|err| format!("canonicalize git top level: {err}"))?;
-    if top != repo_root {
+    if top != *repo_root {
         return Err(format!(
             "--repo-root {} is not the git top level {}",
             repo_root.display(),
