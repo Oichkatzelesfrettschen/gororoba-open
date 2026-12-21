@@ -14,8 +14,11 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
    between them it refreshes the compatibility lanes, rebuilds the knowledge
    atoms (through `registry-artifact-scrolls`) and regenerates
    `registry/conflict_markers.toml` and `registry/lacunae.toml`
-   (`registry-integrity`). The hosted lane fails when the knowledge atoms or
-   the mirrors are stale.
+   (`registry-integrity`). Each run appends its record to
+   `control_plane_runs`, so the database changes on every run. The hosted
+   lane runs `knowledge-atoms verify` and the mirror freshness check, not
+   this target, so a derived TOML that lags the database or the document tree
+   can pass it.
 3. Commit the SQLite delta and every file the target regenerated in one
    commit.
 

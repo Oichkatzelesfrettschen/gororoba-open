@@ -106,3 +106,24 @@ local/reviews/registry-legacy-tracked-only/brief-rule.md. Both confirmed claims 
   enumeration did not name; that is the owner's chosen one-target route (opencode).
 - Boundary: after an export the TOMLs are newer than the database file, so make registry-build would fire gororoba-db
   build; the export target never calls it, and the trap predates this change (opencode).
+
+Further readers (owner, 2026-12-21, question tool): none beyond the pair.
+
+Last review (Advisor, on 78230c74) and its dispositions:
+- Survives: run the target the rule now names. Prediction (recorded before the run): make registry-export-markdown at
+  78230c74 in a clean worktree exits 0 and leaves git status empty; tracked changes would count against it. Measured on
+  the build machine: exit 0, 23 of 23 mirrors emitted, and five tracked files changed, so the prediction failed.
+  The same run at origin/main b8c6198f changes the same five files, so the change is not this branch's:
+  - registry/canonical/control_plane.sqlite3: export-control-plane appends its run record, control_plane_runs 970 to
+    972 rows over the two runs of the target; every other table is unchanged, so the database changes on every run;
+  - registry/markdown_governance.toml and its mirror: two manual narratives merged since the last regeneration
+    (document count 168 to 170) renumber every later MDG entry;
+  - registry/knowledge/derivation_steps.toml and proof_skeletons.toml: claim lists that lag the canonical claims
+    (C-1799 to C-1803 appear).
+  The hosted lane passes on both commits because it runs knowledge-atoms verify and the mirror freshness check, not
+  this target. Step 2's sentence "the hosted lane fails when the knowledge atoms or the mirrors are stale" claimed
+  more than that; it now states the per-run append and that a derived TOML lagging the database or the document tree
+  can pass the lane. Regenerating the drift on main is outside this branch.
+- Survives: commit this record before the merge, then merge against the head CI reads.
+- Checked: git diff origin/main...HEAD holds no pool-row identifier; make -n registry-export-markdown calls
+  gororoba-db build zero times.
