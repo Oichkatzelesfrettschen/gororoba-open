@@ -131,8 +131,8 @@ Full rules: `docs/engineering/research_epistemics.md` and
 
 ## Text and comments
 
-- Checked-in text is emoji-free; UTF-8 prose, Greek letters and mathematical
-  symbols are welcome. `ansi-check --check` fails only emoji and control
+- Checked-in text is emoji-free with plain punctuation (straight quotes, `--`,
+  `...`); UTF-8 prose, Greek letters and mathematical symbols are welcome. `ansi-check --check` fails only emoji and control
   characters and omits U+2600..U+27BF and U+1FA70..U+1FAFF, so a green run does
   not prove a file emoji-free; review for it.
 - Bytes a tool reads as ASCII stay ASCII: `experiment-manifest` rejects an

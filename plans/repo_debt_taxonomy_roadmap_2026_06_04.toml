@@ -58,7 +58,7 @@ generated_files = "do_not_hand_edit"
 registry_mutation = "sqlite_canonical_then_export"
 documentation_updates = "update_source_registries_first_then_regenerate"
 hardcoded_demonstrations = "forbidden"
-ascii_only = true
+emoji_free_utf8 = true
 comment_hygiene = "no_task_pr_phase_or_deictic_refs_in_source"
 
 # ----------------------------------------------------------------------------
