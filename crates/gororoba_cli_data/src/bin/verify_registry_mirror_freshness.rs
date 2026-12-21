@@ -399,6 +399,8 @@ fn base_legacy_jobs(stage_root: &Path) -> Vec<Job> {
     ]
 }
 
+// docs/external_sources/*.md belong to `provenance export-external-sources`, which
+// `provenance verify-external-sources` checks, so no legacy job writes them.
 fn claims_sync_legacy_jobs(stage_root: &Path, repo_root: &Path) -> Vec<Job> {
     vec![
         Job {
@@ -427,10 +429,6 @@ fn claims_sync_legacy_jobs(stage_root: &Path, repo_root: &Path) -> Vec<Job> {
         },
         Job {
             command: "claim-tickets-legacy",
-            args: vec!["--repo-root".into(), stage_root.display().to_string()],
-        },
-        Job {
-            command: "external-sources-legacy",
             args: vec!["--repo-root".into(), stage_root.display().to_string()],
         },
         Job {
@@ -711,6 +709,18 @@ mod tests {
             ]
         );
         assert_eq!(skipped, 0);
+    }
+
+    #[test]
+    fn legacy_jobs_leave_external_sources_to_the_provenance_exporter() {
+        let stage = tempdir().expect("stage");
+        let commands: Vec<&str> = base_legacy_jobs(stage.path())
+            .into_iter()
+            .chain(claims_sync_legacy_jobs(stage.path(), stage.path()))
+            .map(|job| job.command)
+            .collect();
+        assert!(!commands.contains(&"external-sources-legacy"));
+        assert!(commands.contains(&"claim-tickets-legacy"));
     }
 
     #[test]

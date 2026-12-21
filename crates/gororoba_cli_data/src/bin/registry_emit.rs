@@ -717,17 +717,21 @@ fn emit_entrypoint_docs_mirror(args: EntrypointDocsMirrorArgs) -> Result<(), Str
     Ok(())
 }
 
+// README.md is hand-authored prose: its registry row keeps an older body for the mirror listing,
+// and the legacy emitter does not claim the file.
+const ENTRYPOINT_LEGACY_UNOWNED_PATHS: [&str; 4] = [
+    "crates/data_core/src/registry_mirrors/agents.rs",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.md",
+];
+
 fn emit_entrypoint_docs_legacy(args: EntrypointDocsLegacyArgs) -> Result<(), String> {
     let data = read_toml_value(&args.input)?;
     let docs = rows(&data, "document");
     for doc in docs {
         let rel_path = str_field(doc, "path");
-        if rel_path.is_empty()
-            || matches!(
-                rel_path.as_str(),
-                "crates/data_core/src/registry_mirrors/agents.rs" | "CLAUDE.md" | "GEMINI.md"
-            )
-        {
+        if rel_path.is_empty() || ENTRYPOINT_LEGACY_UNOWNED_PATHS.contains(&rel_path.as_str()) {
             continue;
         }
         let mut lines = generated_doc_header("registry/entrypoint_docs.toml");
@@ -1147,10 +1151,17 @@ fn emit_docs_root_narratives_mirror(args: DocsRootNarrativesMirrorArgs) -> Resul
 fn emit_docs_root_narratives_legacy(args: DocsRootNarrativesLegacyArgs) -> Result<(), String> {
     let data = read_toml_value(&args.input)?;
     let docs = narrative_docs(&data);
+    // A path that registry/research_narratives.toml also lists belongs to that lane, so this
+    // emitter leaves it to the research emitter.
+    let research = read_toml_value(&args.research_input)?;
+    let research_paths: std::collections::BTreeSet<String> = narrative_docs(&research)
+        .into_iter()
+        .map(|doc| str_field(doc, "source_markdown"))
+        .collect();
     let source = args.input.display().to_string();
     for doc in docs {
         let rel_path = str_field(doc, "source_markdown");
-        if rel_path.is_empty() {
+        if rel_path.is_empty() || research_paths.contains(&rel_path) {
             continue;
         }
         let path = args.repo_root.join(&rel_path);
@@ -1278,23 +1289,19 @@ fn emit_research_narratives_legacy(args: ResearchNarrativesLegacyArgs) -> Result
         if rel_path.is_empty() {
             continue;
         }
-        let path = args.repo_root.join(&rel_path);
-        let mut lines = generated_doc_header(&source);
+        // A row with an empty body records a hand-authored document; the emitter lists it in the
+        // index and leaves the file as authored.
         let body = raw_str_field(doc, "body_markdown");
-        if body.is_empty() {
-            lines.push(format!(
-                "# {}",
-                fallback_title(&rel_path, &str_field(doc, "title"))
-            ));
-            lines.push(String::new());
-            lines.push(
-                "(No body_markdown captured in registry/research_narratives.toml.)".to_string(),
-            );
-        } else {
+        if !body.is_empty() {
+            let mut lines = generated_doc_header(&source);
             lines.extend(body.lines().map(ToString::to_string));
+            lines.push(String::new());
+            write_output(
+                &args.repo_root.join(&rel_path),
+                &lines.join("\n"),
+                args.allow_unicode,
+            )?;
         }
-        lines.push(String::new());
-        write_output(&path, &lines.join("\n"), args.allow_unicode)?;
 
         let entry = format!(
             "- `{}` `{}`: `{}`",
@@ -2539,7 +2546,7 @@ fn emit_claim_tickets_legacy(args: ClaimTicketsLegacyArgs) -> Result<(), String>
         lines.push(String::new());
         lines.push(label_value_line("Owner:", &str_field(row, "owner")));
         lines.push(label_value_line("Created:", &str_field(row, "created")));
-        lines.push(format!("Status: {}", str_field(row, "status_raw")));
+        lines.push(label_value_line("Status:", &str_field(row, "status_raw")));
         lines.push(String::new());
         lines.push("## Goal".to_string());
         lines.push(String::new());
@@ -4221,5 +4228,104 @@ authors = [1]
             experiment_aliases(&input, &standalone_database).unwrap(),
             expected
         );
+    }
+}
+
+#[cfg(test)]
+mod legacy_ownership_tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    fn write_input(dir: &Path, name: &str, text: &str) -> PathBuf {
+        let path = dir.join(name);
+        fs::write(&path, text).unwrap();
+        path
+    }
+
+    #[test]
+    fn research_legacy_leaves_a_row_with_an_empty_body_to_its_author() {
+        let fixture = tempfile::tempdir().unwrap();
+        let input = write_input(
+            fixture.path(),
+            "research.toml",
+            "[research_narratives]\n\n[[document]]\nid = \"RN-1\"\nsource_markdown = \"docs/AUTHORED.md\"\nbody_markdown = \"\"\n\n[[document]]\nid = \"RN-2\"\nsource_markdown = \"docs/theory/EMITTED.md\"\nbody_markdown = \"# Emitted\"\n",
+        );
+        let repo_root = fixture.path().join("stage");
+        emit_research_narratives_legacy(ResearchNarrativesLegacyArgs {
+            repo_root: repo_root.clone(),
+            input,
+            allow_unicode: false,
+        })
+        .unwrap();
+        assert!(!repo_root.join("docs/AUTHORED.md").exists());
+        let emitted = fs::read_to_string(repo_root.join("docs/theory/EMITTED.md")).unwrap();
+        assert!(emitted.ends_with("# Emitted\n"));
+        let index = fs::read_to_string(repo_root.join("docs/theory/INDEX.md")).unwrap();
+        assert!(index.contains("docs/theory/EMITTED.md"));
+    }
+
+    #[test]
+    fn docs_root_legacy_leaves_a_path_the_research_lane_lists() {
+        let fixture = tempfile::tempdir().unwrap();
+        let input = write_input(
+            fixture.path(),
+            "docs_root.toml",
+            "[docs_root_narratives]\n\n[[document]]\nid = \"DRN-1\"\nsource_markdown = \"docs/SHARED.md\"\nbody_markdown = \"# Older body\"\n\n[[document]]\nid = \"DRN-2\"\nsource_markdown = \"docs/OWNED.md\"\nbody_markdown = \"# Owned\"\n",
+        );
+        let research_input = write_input(
+            fixture.path(),
+            "research.toml",
+            "[research_narratives]\n\n[[document]]\nid = \"RN-1\"\nsource_markdown = \"docs/SHARED.md\"\nbody_markdown = \"\"\n",
+        );
+        let repo_root = fixture.path().join("stage");
+        emit_docs_root_narratives_legacy(DocsRootNarrativesLegacyArgs {
+            repo_root: repo_root.clone(),
+            input,
+            research_input,
+            allow_unicode: false,
+        })
+        .unwrap();
+        assert!(!repo_root.join("docs/SHARED.md").exists());
+        assert!(repo_root.join("docs/OWNED.md").exists());
+    }
+
+    #[test]
+    fn entrypoint_legacy_leaves_the_readme_to_its_author() {
+        let fixture = tempfile::tempdir().unwrap();
+        let input = write_input(
+            fixture.path(),
+            "entrypoint.toml",
+            "[entrypoint_docs]\n\n[[document]]\npath = \"README.md\"\nbody_markdown = \"# Older body\"\n\n[[document]]\npath = \"curated/README.md\"\nbody_markdown = \"# Curated\"\n",
+        );
+        let repo_root = fixture.path().join("stage");
+        emit_entrypoint_docs_legacy(EntrypointDocsLegacyArgs {
+            repo_root: repo_root.clone(),
+            input,
+            allow_unicode: false,
+        })
+        .unwrap();
+        assert!(!repo_root.join("README.md").exists());
+        assert!(repo_root.join("curated/README.md").exists());
+    }
+
+    #[test]
+    fn claim_ticket_with_an_empty_status_ends_the_status_line_at_its_label() {
+        let fixture = tempfile::tempdir().unwrap();
+        let input = write_input(
+            fixture.path(),
+            "tickets.toml",
+            "[claim_tickets]\n\n[[ticket]]\nid = \"TICKET-1\"\ntitle = \"Ticket\"\nsource_markdown = \"docs/tickets/T.md\"\nstatus_raw = \"\"\n\n[[ticket]]\nid = \"TICKET-2\"\ntitle = \"Ticket\"\nsource_markdown = \"docs/tickets/U.md\"\nstatus_raw = \"OPEN\"\n",
+        );
+        let repo_root = fixture.path().join("stage");
+        emit_claim_tickets_legacy(ClaimTicketsLegacyArgs {
+            repo_root: repo_root.clone(),
+            input,
+            allow_unicode: false,
+        })
+        .unwrap();
+        let empty = fs::read_to_string(repo_root.join("docs/tickets/T.md")).unwrap();
+        assert!(empty.contains("\nStatus:\n"));
+        let open = fs::read_to_string(repo_root.join("docs/tickets/U.md")).unwrap();
+        assert!(open.contains("\nStatus: OPEN\n"));
     }
 }
