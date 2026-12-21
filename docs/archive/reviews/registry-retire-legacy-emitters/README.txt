@@ -46,3 +46,6 @@ Residual:
 - No added test shows that a stale generator-owned legacy path still fails --emit-legacy.
 - registry/source_lanes/web_references.toml titles the Perez 2022 row BIB-0214, the
 old Wow! numbering (registry/bibliography.toml: BIB-0216).
+
+Hosted round: one Codex round on head d15b8b13 with CI green there; it completed with no
+findings (codex-review-state:v1, status completed, has_any_findings false).
