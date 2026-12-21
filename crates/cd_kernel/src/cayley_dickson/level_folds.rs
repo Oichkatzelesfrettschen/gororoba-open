@@ -593,19 +593,32 @@ mod tests {
     }
 
     #[test]
-    fn checked_prime_matches_the_u64_modulus_on_every_vector() {
+    fn checked_prime_matches_the_three_cases_on_every_vector() {
         for (p, dim) in [(3u64, 1usize), (3, 4), (3, 8), (5, 2), (5, 4), (7, 2)] {
             let prime = OddPrime::new(p).expect("odd prime");
             assert_eq!(prime.get(), p);
             for x in every_vector(p, dim) {
+                let norm = x.iter().map(|&v| v * v).sum::<u64>() % p;
+                let expected = if x.iter().all(|&v| v == 0) {
+                    dim
+                } else if norm == 0 {
+                    dim / 2
+                } else {
+                    0
+                };
                 assert_eq!(
                     left_nullity_folded_mod_prime(&x, prime),
-                    left_nullity_folded_mod_p(&x, p),
+                    Some(expected),
                     "{p} {x:?}"
                 );
                 assert_eq!(
                     left_nullity_generic_mod_prime(&x, prime),
-                    left_nullity_generic_mod_p(&x, p),
+                    Some(expected),
+                    "{p} {x:?}"
+                );
+                assert_eq!(
+                    left_nullity_folded_mod_p(&x, p),
+                    Some(expected),
                     "{p} {x:?}"
                 );
             }
