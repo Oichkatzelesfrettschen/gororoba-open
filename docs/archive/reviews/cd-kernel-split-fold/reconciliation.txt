@@ -1,0 +1,16 @@
+Reconciliation: gororoba-open PR 362
+
+Prediction (board entry before any run):
+- The fold, the elimination and the three-case rule agree on every vector of seven fields, with null-cone counts 1, 1, 33, 2241, 9, 145 and 1.
+- The fold and the elimination agree at p = 998244353 and at p = 2^64 - 59.
+- Miller-Rabin refuses and accepts the listed moduli.
+- clippy -D warnings passes.
+Result: pending on the hosted chain.
+
+Findings:
+1. All four correctness claims hold: the norm convention of cd_multiply, the exact sign table, Miller-Rabin over the bases up to 37, and non-vacuous tests. Both readers re-derived the null-cone counts by hand. (agy, Savant) Disposition: survives as confirmation.
+2. The module doc cites the gororoba-math paths without sha256 and commit. (agy) Disposition: refuted as a defect. Here source comments cite by name and path, and the PR body carries both digests and the fully gated commit 59b098c8a, as on PR 360.
+3. Line 30 cites SedenionCriterion.lean by path without a theorem name. (Savant) Disposition: boundary. The line predates this change, and the theorem names stand in the paragraph above it.
+4. The cd_multiply convention against the Lean tower is unread at dimension 2, and clippy is unrun by the reader. (Savant) Disposition: boundary. agy read both conventions as (a c - star d b, d a + b star c) with the same norm, and the hosted clippy lane decides the second point.
+
+Findings: 4. Survives 1, refuted 1, boundary 2. No change to the code.
