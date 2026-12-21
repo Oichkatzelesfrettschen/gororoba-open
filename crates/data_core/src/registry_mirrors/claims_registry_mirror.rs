@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1616
+//! Total claims: 1617
 //!
 //! ## C-001
 //!
@@ -12934,4 +12934,12 @@
 //! - Last verified: 2026-12-20
 //! - Statement: The stored sign twist of cd_kernel::twisted_dyadic at dim 32 leaves 372 sign-table corrections, so its schedule uses 32 + 372 = 404 general multiplications (against 488 for the doubling over the 16D Cariow schedule and 1024 standard) and agrees exactly with the Cayley-Dickson product on all 1024 trigintaduonion basis pairs. 404 is an upper bound on the minimum over sign-and-dyadic schedules, not a proved minimum.
 //! - Where stated: crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::trigintaduonion_schedule_matches_cd_product_on_all_basis_pairs; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::multiplier_counts_from_the_sign_table; crates/cd_kernel/src/cayley_dickson/twisted_dyadic.rs::schedules_exact_on_small_integers
+//! - What would verify/refute it:
+//!
+//! ## C-1804
+//!
+//! - Status: `Refuted`
+//! - Last verified: 2026-12-21
+//! - Statement: The FOLDMERGE kernel, a homotopy contraction (p, i, h) of the sedenions onto the octonions, transfers an A-infinity structure to the octonions with m_1=0, m_2 the octonion product and m_3 a transferred associator correction.
+//! - Where stated: registry/reports_narratives.toml
 //! - What would verify/refute it:
