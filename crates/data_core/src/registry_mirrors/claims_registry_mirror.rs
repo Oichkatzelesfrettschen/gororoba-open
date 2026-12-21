@@ -12941,5 +12941,5 @@
 //! - Status: `Refuted`
 //! - Last verified: 2026-12-21
 //! - Statement: The FOLDMERGE kernel, a homotopy contraction (p, i, h) of the sedenions onto the octonions, transfers an A-infinity structure to the octonions with m_1=0, m_2 the octonion product and m_3 a transferred associator correction.
-//! - Where stated: registry/reports_narratives.toml
+//! - Where stated: registry/reports_narratives.toml (RPT-035)
 //! - What would verify/refute it:
