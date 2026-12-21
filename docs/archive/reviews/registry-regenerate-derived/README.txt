@@ -18,3 +18,9 @@ Readers on one brief (local/reviews/registry-regenerate-derived/brief.md), five 
 - opencode muse-ember-1.1-free: claims 2 and the HEAD-internal parts of 1, 3 and 5 held; its harness denied shell, so
   claim 4 and the diff-relative parts stayed unproven there, and agy's sqlite3 and git reads above settle them.
 Dispositions: no finding to fix.
+
+Further readers: the owner chose none (2026-12-21).
+
+Rerun on the head merged with main 1653d60b (build machine, merge fc89d0fd): make registry-export-markdown exits 0 and
+changes only registry/canonical/control_plane.sqlite3 (its run rows), so the four derived files stay current at that
+main.
