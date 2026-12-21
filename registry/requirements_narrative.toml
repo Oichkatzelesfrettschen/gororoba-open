@@ -1,6 +1,6 @@
 # Requirements narrative overlay (TOML-authored narrative compatibility lane).
 # WHY: Keeps the prose layer editable while structured requirements data lives in the canonical SQLite DB.
-# HOW: Edit body_markdown here; run `make registry-build registry-export-markdown`
+# HOW: Edit body_markdown here; run `make registry-export-markdown`
 #      to regenerate the emitted markdown files under docs/, apps/, and crate README targets.
 
 [requirements_narrative]
