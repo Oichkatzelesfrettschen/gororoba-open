@@ -495,11 +495,15 @@ fn legacy_skip(
     emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative)
 }
 
+// -C names the repository, so an inherited GIT_DIR, GIT_WORK_TREE or GIT_INDEX_FILE must not redirect git.
 fn git_stdout(repo_root: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
     let output = Command::new("git")
         .arg("-C")
         .arg(repo_root)
         .args(args)
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
         .output()
         .map_err(|err| {
             format!(
