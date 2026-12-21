@@ -89,3 +89,20 @@ paths and skips 146. The hosted form exits 0.
 
 The hosted Codex round is not requested: the owner's ruling of 2026-12-18 holds Codex reviews until 2026-12-21
 (Pacific), and the review ran at 2026-12-20 Pacific, so the free reader pair stands as the review.
+
+Mutation-workflow rule (owner decision, 2026-12-21, question tool: "One target"): registry/AGENTS.md step 2 names make
+registry-export-markdown in place of the export and registry-integrity steps, and the architecture guide's batch
+sentence names the same target; registry/knowledge_sources.toml carries the two files' new digests (generator run on
+the build machine; markdown-registry verify-all and governance-verify validate-all exit 0). Tier T3 (a rule's
+meaning): agy gemini-4-neon-low and opencode muse-ember-1.1-free on df024c54, brief
+local/reviews/registry-legacy-tracked-only/brief-rule.md. Both confirmed claims 1 to 5. Dispositions:
+- Fixed: "follow steps 2-4 afterwards" under Typed contracts named a step that no longer exists (both).
+- Fixed: step 2 listed four stages "in that order" and left out registry-refresh and the evidence-provenance stage;
+  it now names the first and last stages and what runs between them (opencode).
+- Fixed: "every derived set" overclaimed, since the execution-planning builder that the hosted lane also verifies
+  runs outside the target; step 2 reads "the derived sets" (opencode, hypothesis confirmed against Makefile
+  registry-build-execution-planning).
+- Boundary: step 3 now asks for every file the target regenerated, which by reference includes lanes the old
+  enumeration did not name; that is the owner's chosen one-target route (opencode).
+- Boundary: after an export the TOMLs are newer than the database file, so make registry-build would fire gororoba-db
+  build; the export target never calls it, and the trap predates this change (opencode).
