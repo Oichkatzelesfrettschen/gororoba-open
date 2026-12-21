@@ -127,3 +127,8 @@ Last review (Advisor, on 78230c74) and its dispositions:
 - Survives: commit this record before the merge, then merge against the head CI reads.
 - Checked: git diff origin/main...HEAD holds no pool-row identifier; make -n registry-export-markdown calls
   gororoba-db build zero times.
+
+Delta review of the step-2 correction (agy gemini-4-neon-low, 78230c74..7ea33cbd, brief
+local/reviews/registry-legacy-tracked-only/brief-export-measure.md): all five claims held with file and line evidence
+(the run-row insert in the provenance store, the hosted lane's validate-registry targets, the step 2 and 3 wording,
+the single DOC-0147 hunk of knowledge_sources.toml, and no private fact); no further defect.
