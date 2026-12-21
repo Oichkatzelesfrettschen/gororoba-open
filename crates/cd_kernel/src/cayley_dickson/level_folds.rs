@@ -56,8 +56,9 @@ fn pow_mod(mut base: u64, mut exp: u64, p: u64) -> u64 {
     acc
 }
 
-/// Deterministic Miller-Rabin: the prime bases up to 37 decide every `u64`
-/// (Jaeschke 1993; Sorenson and Webster 2017).
+/// Deterministic Miller-Rabin: the twelve prime bases up to 37 decide every
+/// `u64`, since the least strong pseudoprime to all of them exceeds 3.1e23
+/// (Sorenson and Webster, Math. Comp. 86 (2017), doi 10.1090/mcom/3134).
 fn is_odd_prime(p: u64) -> bool {
     const BASES: [u64; 12] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
     if p < 3 || p.is_multiple_of(2) {
@@ -542,7 +543,7 @@ mod tests {
 
     #[test]
     fn mod_p_refuses_other_moduli_and_dimensions() {
-        for p in [0u64, 1, 2, 9, 561, (1 << 32) + 1, u64::MAX] {
+        for p in [0u64, 1, 2, 9, 561, 3_215_031_751, (1 << 32) + 1, u64::MAX] {
             assert_eq!(left_nullity_folded_mod_p(&[1, 0], p), None, "{p}");
             assert_eq!(left_nullity_generic_mod_p(&[1, 0], p), None, "{p}");
         }
