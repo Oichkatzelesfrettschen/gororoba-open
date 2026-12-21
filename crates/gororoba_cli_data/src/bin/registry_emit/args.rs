@@ -369,6 +369,9 @@ pub(crate) struct DocsRootNarrativesLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/docs_root_narratives.toml")]
     pub(crate) input: PathBuf,
+    /// Research narratives registry; a path it lists is left to the research emitter.
+    #[arg(long, default_value = "registry/research_narratives.toml")]
+    pub(crate) research_input: PathBuf,
     #[arg(long, default_value_t = false)]
     pub(crate) allow_unicode: bool,
 }
