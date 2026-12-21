@@ -24,7 +24,25 @@ Decisions taken on the owner's standing instruction of 2026-12-21 (recommended r
   since gororoba-db has no contract command; registry/AGENTS.md names gororoba-db for edits.
 - The first data commit's key named a work-pool id; the second commit redoes the edit under a
   content-named key, and the squash merge keeps the first out of main.
-- The Nature DOI of the Majorana work (10.1038/s41586-024-08445-2) stays out of this change.
+- No DOI is added. OpenAlex resolves arXiv 2502.12252, the PDF the contract stores, to Aasen et
+  al., "Blueprint for fault-tolerant quantum computation with topological qubit arrays" (Physical
+  Review Research, DOI 10.1103/qx36-4rv1), and 10.1038/s41586-024-08445-2 to the Nature paper
+  "Interferometric single-shot parity measurement in InAs-Al hybrid devices": two works.
 
-Residual: registry/source_lanes/web_references.toml titles the Perez 2022 row BIB-0214, the
+Advisor (last reader): two blocking checks, both done locally and read-only.
+- Database delta: against origin/main the head has the same tables; outside the full-text index
+  tables, the dump differs only in external_source_dossiers and their values (XS-017, XS-022),
+  the SRC-MAJORANA-NATURE-2025 contract (canonical_url from the unresolvable DOI to the arXiv
+  abstract, one duplicate mirror row removed), four control_plane_runs rows and one export_runs
+  row. No transition, relation or revision-log table changes. The one work-pool-shaped string in
+  the dump (MATH-410) is present on main with the same count.
+- The acceptance exits come from the implementer's VM rounds; --emit-legacy and
+  verify-external-sources run in no hosted gate.
+
+Residual:
+- The contract SRC-MAJORANA-NATURE-2025 and its notes call the stored PDF the arXiv companion of
+  the Nature paper; arXiv 2502.12252 is the Aasen et al. blueprint. This change leaves that
+  labeling, which predates it, and makes the canonical URL match the stored file.
+- No added test shows that a stale generator-owned legacy path still fails --emit-legacy.
+- registry/source_lanes/web_references.toml titles the Perez 2022 row BIB-0214, the
 old Wow! numbering (registry/bibliography.toml: BIB-0216).
