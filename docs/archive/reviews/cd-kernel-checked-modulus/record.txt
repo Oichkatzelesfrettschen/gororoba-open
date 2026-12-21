@@ -1,0 +1,40 @@
+Review record: cd_kernel checked modulus
+
+Tier T1 by workspace/review_tier.py (85 changed lines in 1 file, pinned
+bytes ruled out against gororoba-quantum and gororoba-math). Readers: agy on
+gemini-4-neon-low, then the Advisor. Reviewed heads: 305297a2, repair 30480120.
+
+1. OddPrime has a private field; OddPrime::new is the only constructor
+   outside the module. (agy) Disposition: survives, confirmed.
+2. The _mod_prime bodies equal the former _mod_p bodies with p.get().
+   (agy) Disposition: survives, confirmed.
+3. The u64 entry points keep signatures and refusals. (agy) Disposition:
+   survives, confirmed.
+4. checked_prime_matches_the_u64_modulus_on_every_vector compares
+   _mod_prime with _mod_p, which delegates to _mod_prime, so a wrong body
+   passes that test (the older mod-p tests still catch it through the
+   delegation). (agy) Disposition: fixed. The test, renamed
+   checked_prime_matches_the_three_cases_on_every_vector, compares the
+   folded and generic _mod_prime functions and the u64 fold with the
+   three-case value computed in the test.
+5. No clippy::all lint trips. (agy) Disposition: boundary; the hosted
+   clippy lane decides it.
+
+6. Repair read of 30480120: the expected value is independent of the code
+   under test, cannot overflow for p <= 7, and covers all three cases.
+   (agy) Disposition: survives, confirmed; wrong bodies that fail only at
+   large p or unreduced inputs fall to the older mod-p tests.
+7. The PR body stated a cargo-semver-checks result that had not run.
+   (Advisor) Disposition: fixed; the body marks it not run.
+
+8. Second local reader, opencode-go/subq-savant-1.4-free on head a0ec92a5
+   (owner workflow of 2026-12-21: local pair, then hosted Codex): claims 1,
+   3 and 4 hold; claim 2 unverified for lack of shell (agy confirmed it from
+   the diff); claim 5 boundary, a possible double_must_use. Disposition:
+   refuted for claim 5, since the hosted clippy -p cd_kernel lane passed on
+   a0ec92a5; no defect.
+
+Findings: 8. Survives 4, fixed 2, boundary 1, refuted 1. The Advisor read
+last and found no defect in the code. Hosted Codex round on b3b3309c, requested 2026-12-21T18:16Z after a live
+usage read (codex app-server account/rateLimits/read: 2 percent of the
+weekly window used): clean, no findings (receipt comment at 18:17:44Z).

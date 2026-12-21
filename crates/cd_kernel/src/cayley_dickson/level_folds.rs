@@ -90,17 +90,38 @@ fn is_odd_prime(p: u64) -> bool {
     true
 }
 
+/// An odd prime below 2^64, tested once by [`OddPrime::new`]; the mod-p
+/// functions that take it skip the primality test.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct OddPrime(u64);
+
+impl OddPrime {
+    /// Returns `None` unless `p` is an odd prime.
+    #[must_use]
+    pub fn new(p: u64) -> Option<Self> {
+        is_odd_prime(p).then_some(Self(p))
+    }
+
+    /// The prime.
+    #[must_use]
+    pub const fn get(self) -> u64 {
+        self.0
+    }
+}
+
 /// Nullity of `L_x` over F_p for an operand of dimension 1, 2, 4 or 8, read
 /// as residues: the dimension at 0, half of it on the null cone
 /// sum(x_i^2) = 0, and 0 off it.
 ///
-/// Returns `None` for any other dimension and for a modulus that is not an
-/// odd prime.
-pub fn left_nullity_folded_mod_p(x: &[u64], p: u64) -> Option<usize> {
+/// Returns `None` for any other dimension. The prime comes checked, so a
+/// batch over one field runs the primality test once.
+#[must_use]
+pub fn left_nullity_folded_mod_prime(x: &[u64], p: OddPrime) -> Option<usize> {
     let dim = x.len();
-    if !SPLIT_DIMENSIONS.contains(&dim) || !is_odd_prime(p) {
+    if !SPLIT_DIMENSIONS.contains(&dim) {
         return None;
     }
+    let p = p.get();
     let mut zero = true;
     let mut norm = 0u64;
     for &v in x {
@@ -118,16 +139,18 @@ pub fn left_nullity_folded_mod_p(x: &[u64], p: u64) -> Option<usize> {
 }
 
 /// Nullity of `L_x` over F_p by Gaussian elimination; the control of
-/// [`left_nullity_folded_mod_p`], with the same refusals.
+/// [`left_nullity_folded_mod_prime`], with the same refusal.
 ///
 /// Column `j` of `L_x` is `x * e_j`, whose entry in row `k ^ j` is
 /// `x_k` times the sign of `e_k * e_j`, read from `cd_multiply` on unit
 /// vectors, so the entries stay exact for every residue.
-pub fn left_nullity_generic_mod_p(x: &[u64], p: u64) -> Option<usize> {
+#[must_use]
+pub fn left_nullity_generic_mod_prime(x: &[u64], p: OddPrime) -> Option<usize> {
     let dim = x.len();
-    if !SPLIT_DIMENSIONS.contains(&dim) || !is_odd_prime(p) {
+    if !SPLIT_DIMENSIONS.contains(&dim) {
         return None;
     }
+    let p = p.get();
     let unit = |k: usize| -> Vec<f64> {
         let mut e = vec![0.0; dim];
         e[k] = 1.0;
@@ -164,6 +187,21 @@ pub fn left_nullity_generic_mod_p(x: &[u64], p: u64) -> Option<usize> {
         rank += 1;
     }
     Some(dim - rank)
+}
+
+/// Nullity of `L_x` over F_p for an operand of dimension 1, 2, 4 or 8, read
+/// as residues: [`left_nullity_folded_mod_prime`] after the primality test.
+///
+/// Returns `None` for any other dimension and for a modulus that is not an
+/// odd prime.
+pub fn left_nullity_folded_mod_p(x: &[u64], p: u64) -> Option<usize> {
+    left_nullity_folded_mod_prime(x, OddPrime::new(p)?)
+}
+
+/// Nullity of `L_x` over F_p by Gaussian elimination, with the refusals of
+/// [`left_nullity_folded_mod_p`].
+pub fn left_nullity_generic_mod_p(x: &[u64], p: u64) -> Option<usize> {
+    left_nullity_generic_mod_prime(x, OddPrime::new(p)?)
 }
 
 /// Nullity of `L_x` for an integer operand of dimension 1, 2, 4, 8 or 16.
@@ -552,5 +590,51 @@ mod tests {
         }
         assert_eq!(left_nullity_folded_mod_p(&[0; 16], 3), None);
         assert_eq!(left_nullity_folded_mod_p(&[0; 3], 3), None);
+    }
+
+    #[test]
+    fn checked_prime_matches_the_three_cases_on_every_vector() {
+        for (p, dim) in [(3u64, 1usize), (3, 4), (3, 8), (5, 2), (5, 4), (7, 2)] {
+            let prime = OddPrime::new(p).expect("odd prime");
+            assert_eq!(prime.get(), p);
+            for x in every_vector(p, dim) {
+                let norm = x.iter().map(|&v| v * v).sum::<u64>() % p;
+                let expected = if x.iter().all(|&v| v == 0) {
+                    dim
+                } else if norm == 0 {
+                    dim / 2
+                } else {
+                    0
+                };
+                assert_eq!(
+                    left_nullity_folded_mod_prime(&x, prime),
+                    Some(expected),
+                    "{p} {x:?}"
+                );
+                assert_eq!(
+                    left_nullity_generic_mod_prime(&x, prime),
+                    Some(expected),
+                    "{p} {x:?}"
+                );
+                assert_eq!(
+                    left_nullity_folded_mod_p(&x, p),
+                    Some(expected),
+                    "{p} {x:?}"
+                );
+            }
+        }
+        let prime = OddPrime::new(3).expect("odd prime");
+        assert_eq!(left_nullity_folded_mod_prime(&[0; 16], prime), None);
+        assert_eq!(left_nullity_generic_mod_prime(&[0; 3], prime), None);
+    }
+
+    #[test]
+    fn checked_prime_refuses_what_the_u64_modulus_refuses() {
+        for p in [0u64, 1, 2, 9, 561, 3_215_031_751, (1 << 32) + 1, u64::MAX] {
+            assert_eq!(OddPrime::new(p), None, "{p}");
+        }
+        for p in [3u64, 37, 41, 2_147_483_647, u64::MAX - 58] {
+            assert_eq!(OddPrime::new(p).map(OddPrime::get), Some(p));
+        }
     }
 }
