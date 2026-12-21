@@ -1,5 +1,6 @@
 use clap::Parser;
 use std::{
+    collections::BTreeSet,
     env, fs,
     path::{Path, PathBuf},
     process::Command,
@@ -483,9 +484,40 @@ fn collect_stage_files(stage_root: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
-fn compare_stage_to_repo(stage_root: &Path, repo_root: &Path) -> Result<Vec<PathBuf>, String> {
+// Generated Markdown stays untracked by the .gitignore allowlist, so a legacy output that git does not
+// track has no checked-in copy to compare; mirror-job outputs keep the full comparison.
+fn tracked_paths(repo_root: &Path) -> Result<BTreeSet<PathBuf>, String> {
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(repo_root)
+        .args(["ls-files", "-z"])
+        .output()
+        .map_err(|err| format!("run git ls-files in {}: {}", repo_root.display(), err))?;
+    if !output.status.success() {
+        return Err(format!(
+            "git ls-files in {} exited with {}",
+            repo_root.display(),
+            output.status
+        ));
+    }
+    Ok(output
+        .stdout
+        .split(|byte| *byte == 0)
+        .filter(|path| !path.is_empty())
+        .map(|path| PathBuf::from(String::from_utf8_lossy(path).into_owned()))
+        .collect())
+}
+
+fn compare_stage_to_repo(
+    stage_root: &Path,
+    repo_root: &Path,
+    skip: &dyn Fn(&Path) -> bool,
+) -> Result<Vec<PathBuf>, String> {
     let mut stale = Vec::new();
     for relative in collect_stage_files(stage_root)? {
+        if skip(&relative) {
+            continue;
+        }
         let staged = stage_root.join(&relative);
         let actual = repo_root.join(&relative);
         let staged_bytes =
@@ -541,6 +573,13 @@ fn main() -> Result<(), String> {
         run_job(&bin, &repo_root, &job)?;
     }
 
+    let mirror_outputs: BTreeSet<PathBuf> = collect_stage_files(stage_root)?.into_iter().collect();
+    let tracked = if cli.emit_legacy {
+        tracked_paths(&repo_root)?
+    } else {
+        BTreeSet::new()
+    };
+
     if cli.emit_legacy {
         copy_dir_recursive(
             &repo_root.join("registry/knowledge/artifacts"),
@@ -556,7 +595,16 @@ fn main() -> Result<(), String> {
         }
     }
 
-    let stale = compare_stage_to_repo(stage_root, &repo_root)?;
+    let skip_untracked_legacy =
+        |relative: &Path| cli.emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative);
+    let skipped = collect_stage_files(stage_root)?
+        .iter()
+        .filter(|relative| skip_untracked_legacy(relative))
+        .count();
+    if skipped > 0 {
+        println!("skipped {skipped} untracked legacy outputs");
+    }
+    let stale = compare_stage_to_repo(stage_root, &repo_root, &skip_untracked_legacy)?;
     if stale.is_empty() {
         println!("OK: generated registry/control-plane mirrors are fresh.");
         return Ok(());
@@ -569,4 +617,42 @@ fn main() -> Result<(), String> {
         eprintln!("{}", path.display());
     }
     Err("stale mirrors detected".to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn put(root: &Path, relative: &str, bytes: &[u8]) {
+        let path = root.join(relative);
+        fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
+        fs::write(path, bytes).expect("write");
+    }
+
+    #[test]
+    fn untracked_legacy_outputs_are_skipped_and_the_rest_compared() {
+        let stage = tempdir().expect("stage");
+        let repo = tempdir().expect("repo");
+        put(stage.path(), "mirror/absent.rs", b"m");
+        put(stage.path(), "docs/untracked.md", b"u");
+        put(stage.path(), "docs/tracked_stale.md", b"new");
+        put(stage.path(), "docs/tracked_fresh.md", b"same");
+        put(repo.path(), "docs/tracked_stale.md", b"old");
+        put(repo.path(), "docs/tracked_fresh.md", b"same");
+        let mirror_outputs: BTreeSet<PathBuf> = [PathBuf::from("mirror/absent.rs")].into();
+        let tracked: BTreeSet<PathBuf> = [
+            PathBuf::from("docs/tracked_stale.md"),
+            PathBuf::from("docs/tracked_fresh.md"),
+        ]
+        .into();
+        let skip = |relative: &Path| !mirror_outputs.contains(relative) && !tracked.contains(relative);
+        let stale = compare_stage_to_repo(stage.path(), repo.path(), &skip).expect("compare");
+        assert_eq!(
+            stale,
+            vec![
+                PathBuf::from("docs/tracked_stale.md"),
+                PathBuf::from("mirror/absent.rs"),
+            ]
+        );
+    }
 }
