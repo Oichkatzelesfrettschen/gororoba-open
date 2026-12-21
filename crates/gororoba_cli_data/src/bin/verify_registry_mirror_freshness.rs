@@ -595,8 +595,9 @@ fn main() -> Result<(), String> {
         }
     }
 
-    let skip_untracked_legacy =
-        |relative: &Path| cli.emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative);
+    let skip_untracked_legacy = |relative: &Path| {
+        cli.emit_legacy && !mirror_outputs.contains(relative) && !tracked.contains(relative)
+    };
     let skipped = collect_stage_files(stage_root)?
         .iter()
         .filter(|relative| skip_untracked_legacy(relative))
@@ -645,7 +646,8 @@ mod tests {
             PathBuf::from("docs/tracked_fresh.md"),
         ]
         .into();
-        let skip = |relative: &Path| !mirror_outputs.contains(relative) && !tracked.contains(relative);
+        let skip =
+            |relative: &Path| !mirror_outputs.contains(relative) && !tracked.contains(relative);
         let stale = compare_stage_to_repo(stage.path(), repo.path(), &skip).expect("compare");
         assert_eq!(
             stale,
