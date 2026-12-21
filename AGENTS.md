@@ -135,6 +135,12 @@ Full rules: `docs/engineering/research_epistemics.md` and
   symbols are welcome. `ansi-check --check` fails only emoji and control
   characters and omits U+2600..U+27BF and U+1FA70..U+1FAFF, so a green run does
   not prove a file emoji-free; review for it.
+- Bytes a tool reads as ASCII stay ASCII: `experiment_manifest` rejects an
+  experiment manifest that holds a non-ASCII byte, and the registry exporters
+  `knowledge_atoms`, `execution_planning`, `artifact_scrolls`,
+  `semantic_atoms`, `evidence_provenance`, `csv_canonicalization` and
+  `synthesis_execution_contract` (binaries of `gororoba_cli_data`) assert
+  ASCII on the files they write.
 - Comments cite by name (paper and section, Rocq theorem identifier, registry
   ID), never by internal path such as `data/output/audit/...` or line number.
 - Canonical forms: "16D (sedenions)", "D3Q19 BGK", "Vulkan (ash)",

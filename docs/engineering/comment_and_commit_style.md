@@ -16,11 +16,12 @@ repository-specific forms.
 anti-emoji gate, not an ASCII gate: in `--check` mode it fails a file
 only on an emoji or on a control character other than tab, newline or
 carriage return. Smart quotes, en/em dashes, arrows, Greek letters,
-box-drawing and accented characters all pass it. Writing ASCII
-remains the house convention and `--fix` rewrites the typographic
-substitutes through `CHARACTER_POLICY_REPLACEMENTS`, NFKD
-normalization and combining-mark removal, but the gate does not
-enforce it, so a reviewer catches what the hook does not.
+box-drawing and accented characters all pass it, and the house
+convention welcomes them: checked-in text is emoji-free UTF-8, ASCII
+only where `AGENTS.md` names a tool that reads the bytes as ASCII.
+`--fix` rewrites typographic substitutes through
+`CHARACTER_POLICY_REPLACEMENTS`, NFKD normalization and
+combining-mark removal, so it suits only a file under such a contract.
 The emoji predicate covers six ranges -- Emoticons, Miscellaneous
 Symbols and Pictographs, Transport and Map, Supplemental Symbols and
 Pictographs, regional-indicator Flags, Variation Selectors -- and
