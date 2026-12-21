@@ -25,9 +25,12 @@ Outcome (2026-12-21, a Google Cloud build machine; base 024b3ffe and head 25638d
 checker built from the base, the head checker from the head):
 
 P1 failed as written: the base legacy form lists 176 paths, not 151. The 2026-12-20 output, read again with the
-same filter, also holds 176 lines; its count of 151 kept only docs/ and reports/ paths, so it left out ten
-untracked legacy .rs outputs under crates/data_core/src/registry_mirrors/, data/artifacts/, curated/, data/csv/,
-root README.md and root REQUIREMENTS.md.
+same filter, also holds 176 lines; its count of 151 kept only docs/ and reports/ paths, so it left out 25:
+10 legacy .rs outputs under crates/data_core/src/registry_mirrors/ (bibliography.rs, insights.rs and eight more,
+none of them a *_registry_mirror.rs file), 10 under data/artifacts/, 2 under curated/, 1 under data/csv/, and root
+README.md and REQUIREMENTS.md. Of the 25, root README.md is tracked, so the untracked count is 122 + 24 = 146 and
+the tracked count 29 + 1 = 30. The count of 151 in the registry-hosted-freshness-checks record carries the same
+filter.
 P2 failed on its counts and held on its mechanism: the head lists 30 paths and skips 146. git ls-files over the
 base list gives 30 tracked and 146 untracked, and the head list equals the tracked subset line for line, so no
 untracked path stays listed and no tracked path disappears. The 30th tracked path is root README.md, which the
@@ -43,3 +46,21 @@ docs/GRAND_SYNTHESIS.md, docs/GRAND_SYNTHESIS_PLAN.md, docs/NAVIGATOR.md, docs/S
 Formatting: the build machine's stable rustfmt wraps two closures of this change at max_width 100; those wraps
 are applied. Its other differences (governance_verify.rs, synthesis_execution_contract.rs,
 zd_spectral/dimension.rs) predate the change and come from nightly-only options in rustfmt.toml.
+
+Review (tier T2, workspace/review_tier.py: 137 changed lines; brief in local/reviews/registry-legacy-tracked-only/):
+agy gemini-4-neon-low and opencode muse-ember-1.1-free on f11acde3. Dispositions:
+- Fixed: a --repo-root below the work-tree top level made git ls-files list subdirectory-relative paths, so tracked
+  legacy outputs would be skipped; tracked_paths now refuses a root that is not the top level (opencode).
+- Fixed: a non-UTF-8 tracked name was decoded lossily and could never match; it now fails the run (both).
+- Fixed: the unit test re-declared the skip rule without the --emit-legacy gate; main and the test now share
+  legacy_skip, and the test checks both settings and the skipped count (both).
+- Fixed: the comment read as if .gitignore keeps all generated Markdown untracked; it now states the deny-and-re-admit
+  rule (opencode).
+- Fixed: the record named 12 of the 25 paths the earlier count left out; it now counts all 25 (opencode).
+- Fixed: the stage tree was walked twice; compare_stage_to_repo returns the skipped count (agy).
+- Boundary: a checkout without git now fails the legacy form; the comparison needs git's index, and the hosted
+  form never calls git (opencode).
+- Boundary: files copied from registry/knowledge/artifacts count as skipped when untracked; they equal their source,
+  so no verdict changes (opencode).
+- Boundary: no check asserts that mirror outputs and legacy outputs are disjoint; a collision keeps the full
+  comparison, so it fails closed (both).
