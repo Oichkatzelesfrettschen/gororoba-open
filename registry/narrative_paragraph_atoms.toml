@@ -26749,12 +26749,12 @@ paragraph_index = 4
 line_start = 9
 line_end = 25
 paragraph_kind = "prose"
-text = "- Target: published anomalous sunward acceleration benchmark for Pioneer 10/11 - Primary source: Anderson et al. (2002), \"Study of the anomalous acceleration of Pioneer 10 and 11\", Phys. Rev. D 65, 082004 - DOI: `10.1103/PhysRevD.65.082004` - Bibliography: `BIB-0317` - Governed artifact: `data/external/pioneer_anomaly/pioneer_anomaly_benchmark.csv` - Current scope: batch-1 benchmark rows with explicit interval bounds and published combined acceleration reference values - Important limitation: this is not a time-resolved Doppler residual series; it is a governed benchmark table for fit and falsification harnesses"
-text_sha256 = "99c21207ba86be66032d6ebe2e3ad4ce76a4ff749f985542bfea554e33a38544"
+text = "- Target: published anomalous sunward acceleration benchmark for Pioneer 10/11 - Primary source: Anderson et al. (2002), \"Study of the anomalous acceleration of Pioneer 10 and 11\", Phys. Rev. D 65, 082004 - DOI: `10.1103/PhysRevD.65.082004` - Bibliography: `BIB-0303` - Governed artifact: `data/external/pioneer_anomaly/pioneer_anomaly_benchmark.csv` - Current scope: batch-1 benchmark rows with explicit interval bounds and published combined acceleration reference values - Important limitation: this is not a time-resolved Doppler residual series; it is a governed benchmark table for fit and falsification harnesses"
+text_sha256 = "26faaa052c1cf4d0f9eeaae75cc10811c68ea95848c7ae32888c4c7cd184a2f6"
 claim_refs = []
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0317", "082004", "1", "10", "10.1103", "11", "2002", "65", "65.082004"]
+numeric_constants = ["0303", "082004", "1", "10", "10.1103", "11", "2002", "65", "65.082004"]
 key_tokens = ["Anderson", "BIB", "Bibliography", "Current", "DOI", "Doppler", "Governed", "Important", "Phys", "PhysRevD", "Pioneer", "Primary", "Rev", "Study", "Target", "acceleration", "al", "anomalous", "artifact", "batch", "benchmark", "bounds", "combined", "csv"]
 
 [[paragraph]]
@@ -26783,12 +26783,12 @@ paragraph_index = 6
 line_start = 29
 line_end = 45
 paragraph_kind = "prose"
-text = "- Target: observed asymptotic velocity jumps for the Anderson et al. Earth flybys - Primary source: Anderson et al. (2008), \"Anomalous Orbital-Energy Changes Observed during Spacecraft Flybys of Earth\", Phys. Rev. Lett. 100, 091102 - DOI: `10.1103/PhysRevLett.100.091102` - Bibliography: `BIB-0297` - Governed artifact: `data/external/flyby_anomaly/anderson_2008_flyby_catalog.csv` - Current scope: six canonical flyby events mirrored from the paper-backed values already used by `config::all_flybys()` - Important limitation: this batch treats the external CSV as the source-of-truth observation table; internal Rust config values must match it exactly or the audit fails"
-text_sha256 = "b8337b28d266bff3e7150195937154f267f2fd52dbb00357f9b8dee6da50e578"
+text = "- Target: observed asymptotic velocity jumps for the Anderson et al. Earth flybys - Primary source: Anderson et al. (2008), \"Anomalous Orbital-Energy Changes Observed during Spacecraft Flybys of Earth\", Phys. Rev. Lett. 100, 091102 - DOI: `10.1103/PhysRevLett.100.091102` - Bibliography: `BIB-0298` - Governed artifact: `data/external/flyby_anomaly/anderson_2008_flyby_catalog.csv` - Current scope: six canonical flyby events mirrored from the paper-backed values already used by `config::all_flybys()` - Important limitation: this batch treats the external CSV as the source-of-truth observation table; internal Rust config values must match it exactly or the audit fails"
+text_sha256 = "72d13241f156b1c341945e50aca1b95f4e58bf56d724208c5a39cac4a6b78c99"
 claim_refs = []
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0297", "091102", "10.1103", "100", "100.091102", "2008"]
+numeric_constants = ["0298", "091102", "10.1103", "100", "100.091102", "2008"]
 key_tokens = ["Anderson", "Anomalous", "BIB", "Bibliography", "CSV", "Changes", "Current", "DOI", "Earth", "Energy", "Flybys", "Governed", "Important", "Lett", "Observed", "Orbital", "Phys", "PhysRevLett", "Primary", "Rev", "Rust", "Spacecraft", "Target", "al"]
 
 [[paragraph]]
@@ -28840,12 +28840,12 @@ paragraph_index = 15
 line_start = 53
 line_end = 57
 paragraph_kind = "table_block"
-text = "| ID | Citation | DOI/URL | |----|----------|---------| | BIB-0212 | Ehman, J. R. (1997). \"The Big Ear Wow! Signal: What We Know and Don't Know About It After 20 Years.\" | bigear.org/wow20th.htm | | BIB-0213 | Gray, R. H. & Ellingsen, S. P. (2002). \"A Search for Periodic Emissions at the Wow Locale.\" ApJ 578, 967-971. | 10.1086/342646 | | BIB-0214 | Perez, K. et al. (2022). \"Breakthrough Listen Observations of the Wow! Signal Region.\" RNAAS 6, 197. | 10.3847/2515-5172/ac9631 |"
-text_sha256 = "979bc8a2b11ebe882be0816ff903aef2b4b4acac0e36717662623270c1b99c73"
+text = "| ID | Citation | DOI/URL | |----|----------|---------| | BIB-0214 | Ehman, J. R. (1997). \"The Big Ear Wow! Signal: What We Know and Don't Know About It After 20 Years.\" | bigear.org/wow20th.htm | | BIB-0215 | Gray, R. H. & Ellingsen, S. P. (2002). \"A Search for Periodic Emissions at the Wow Locale.\" ApJ 578, 967-971. | 10.1086/342646 | | BIB-0216 | Perez, K. et al. (2022). \"Breakthrough Listen Observations of the Wow! Signal Region.\" RNAAS 6, 197. | 10.3847/2515-5172/ac9631 |"
+text_sha256 = "1bfa0823dde386739d4855d57f8ec1a6fcac5bf1d70a152bb84e7a362f69c892"
 claim_refs = ["C-769", "C-773"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0212", "0213", "0214", "10.1086", "10.3847", "197", "1997", "20", "2002", "2022", "2515", "342646", "5172", "578", "6", "967", "971"]
+numeric_constants = ["0214", "0215", "0216", "10.1086", "10.3847", "197", "1997", "20", "2002", "2022", "2515", "342646", "5172", "578", "6", "967", "971"]
 key_tokens = ["About", "After", "ApJ", "BIB", "Big", "Breakthrough", "Citation", "DOI", "Don", "Ear", "Ehman", "Ellingsen", "Emissions", "Gray", "ID", "Know", "Listen", "Locale", "Observations", "Perez", "Periodic", "RNAAS", "Region", "Search"]
 
 [[paragraph]]
