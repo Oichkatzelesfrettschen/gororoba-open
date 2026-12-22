@@ -1,0 +1,37 @@
+Brief: bond scales as logarithms in the MPS canonical sweep
+===========================================================
+
+Read first: AGENTS.md, then mps_left_canonical, mps_scaled_coefficients and
+mps_cut_entropies in crates/quantum_core/src/tensor_networks.rs. Work
+read-only: change no file, commit nothing, build nothing (the build host runs
+no Cargo job for a reader), spawn no subagent.
+
+Material: the diff of branch mps-gauge-dynamic-range against origin/main.
+
+Claims under review
+
+1. (derived) The sweep returns the canonical form of the same state up to one
+   positive global scale: block column r equals
+   sum_l carry(:, l) exp(carry_log[l]) A(l, ., r), divided by
+   exp(column_log[r]), and carry = R of the QR of the scaled block, so the
+   factor exp(column_log[r]) returns at the next site. Falsifier: a dropped or
+   doubled factor, a wrong index, or a phase change.
+2. (derived) A term underflows only when another term of the same column is
+   larger by that factor, so no Schmidt value above the f64 resolution is
+   lost. Falsifier: a finite valid MPS whose cut entropies change by more
+   than 1e-10 against exact arithmetic. Try bond columns that cancel, zero
+   columns, chi_right above 2 * rows, and denormal entries.
+3. (tested) mps_opposed_gauges_on_both_bonds_of_a_site_keep_every_schmidt_value
+   fails on the old sweep (Err(InvalidState) for a GHZ chain) and passes on
+   the new one; 381 library tests of quantum_core pass and clippy with
+   warnings as errors is clean.
+4. (derived) The error contract is unchanged: a zero state, a malformed chain
+   and a non-finite entry are still rejected. Falsifier: an input that was an
+   error and now returns a value it should not, or the reverse.
+
+Report
+
+Read as a hostile, competent reviewer. For each claim answer holds, fails or
+undecided, with the line or a hand computation. Then list any wording in the
+comments that claims more than the code does. State a finding only with its
+evidence. End with one line, VERDICT: followed by land, fix or stop.
