@@ -16,7 +16,7 @@ pub fn download_orix_dataset(target_dir: &Path) -> Result<()> {
     }
 
     println!(
-        "<EMOJI+1F4E5> Downloading orix-data from: {}",
+        "Downloading orix-data from: {}",
         ORIX_DATA_URL
     );
     let agent = ureq::Agent::new_with_defaults();
@@ -70,6 +70,6 @@ pub fn download_orix_dataset(target_dir: &Path) -> Result<()> {
         }
     }
 
-    println!("<EMOJI+2705> orix-data extracted to: {:?}", target_dir);
+    println!("✓ orix-data extracted to: {:?}", target_dir);
     Ok(())
 }

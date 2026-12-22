@@ -12,7 +12,7 @@ use std::{fs::File, io::Write, path::Path};
 /// For Pathions (D=32), the Flat Band Fraction jumps to 4/7 (The Pathion Anomaly),
 /// altering the harmonic density and coupling strength.
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("<EMOJI+1F30C> Initializing ZD Harmonic Forcing Profile Generator...");
+    println!("Initializing ZD Harmonic Forcing Profile Generator...");
     println!("   Computing Halo Velocity Modulations from Sedenion & Pathion ZD Spectra.");
 
     let out_dir = Path::new("data/results");
@@ -90,7 +90,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     println!(
-        "<EMOJI+2705> ZD Harmonic Forcing Profiles generated at {}",
+        "✓ ZD Harmonic Forcing Profiles generated at {}",
         out_path.display()
     );
     println!("   - 16D Forcing utilizes the 7-mode Box-Kite spectrum (FBF = 1/2).");

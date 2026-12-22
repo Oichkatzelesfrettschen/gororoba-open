@@ -58,7 +58,7 @@ use std::f64::consts::PI;
 /// 2. Total Chern is 0
 /// 3. The flat band isolates to exactly fbf = 0.5 for sedenions, suppressing group velocity.
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("<EMOJI+1F30C> Initializing Magnonic Valley Chern Topology Explorer...");
+    println!("Initializing Magnonic Valley Chern Topology Explorer...");
     println!("   Mapping Cayley-Dickson ZD Graphs to Tight-Binding Reciprocal Space");
 
     let out_dir = Path::new("data/results");
@@ -170,7 +170,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     println!(
-        "<EMOJI+2705> Theorem 9.3 Verified: Under TRS, VCN(K) = -VCN(K') and Total Chern = 0."
+        "✓ Theorem 9.3 Verified: Under TRS, VCN(K) = -VCN(K') and Total Chern = 0."
     );
 
     // Now we break TRS using an effective magnetic field or imaginary hopping phase.
@@ -211,7 +211,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     println!(
-        "\n<EMOJI+2705> Magnonic exact analysis mapped to {}",
+        "\n✓ Magnonic exact analysis mapped to {}",
         out_path.display()
     );
 

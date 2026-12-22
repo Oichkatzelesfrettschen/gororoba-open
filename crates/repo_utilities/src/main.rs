@@ -207,8 +207,8 @@ struct CharacterPolicyArgs {
     #[arg(
         long = "placeholder-allowlist",
         default_values_t = vec![
-            String::from("bin/ascii_check.py"),
-            String::from("bin/ascii_placeholder_cleanup.py")
+            String::from("crates/repo_utilities/src/main.rs"),
+            String::from("crates/text_policy/src/lib.rs")
         ]
     )]
     placeholder_allowlist: Vec<String>,

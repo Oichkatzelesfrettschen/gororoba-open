@@ -191,7 +191,7 @@ mod tests {
             s_max
         );
         println!(
-            "<EMOJI+2705> 16D CHSH Bound strictly <= 2.0. Cayley-Dickson Algebra is classically local!"
+            "✓ 16D CHSH Bound strictly <= 2.0. Cayley-Dickson Algebra is classically local!"
         );
     }
 
@@ -208,7 +208,7 @@ mod tests {
             s_max
         );
         println!(
-            "<EMOJI+2705> 64D CHSH Bound strictly <= 2.0. No dimensional quantum anomaly detected."
+            "✓ 64D CHSH Bound strictly <= 2.0. No dimensional quantum anomaly detected."
         );
     }
 }
