@@ -1384,7 +1384,7 @@ id = "E-054"
 input = "Synthetically generated signal chunks (no external data)"
 input_path_refs = []
 lineage_id = "XL-052"
-method = "Project 1000 synthetic ON-source chunks (Gaussian noise + harmonic signal at SNR=0.1) and 1000 OFF-source chunks (pure noise) onto Leech Lattice via Babai CVP. Classify hole types, compute deep hole fractions. Two-proportion z-test for statistical significance."
+method = "Normalize 1000 synthetic ON-source chunks (uniform noise plus a harmonic signal at SNR=0.1) and 1000 OFF-source chunks (uniform noise) to the unit sphere and find the nearest Leech lattice vector of each exactly. Classify hole types and compare the deep hole fractions of the two arms with a two-proportion z-test. Every unit vector lies at squared distance exactly 1 from the lattice, so both fractions are 0."
 output = ["data/csv/moonshine_synth.csv"]
 output_path_refs = ["data/csv/moonshine_synth.csv"]
 reproducibility_class = "deterministic_replay"

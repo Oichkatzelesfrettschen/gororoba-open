@@ -13874,9 +13874,9 @@ where_stated = "STAR spin correlation paper https://doi.org/10.1038/s41586-025-0
 [[claim]]
 id = "C-777"
 last_verified = "2026-02-15"
-statement = "The nonzero region R1 for single-minus gluon amplitudes corresponds to the zero-imbalance locus of the associated sign-graph logic."
+statement = "In the region R1 the product formula for single-minus gluon amplitudes (arXiv:2602.12176, equation 39) is nonzero exactly on the sign assignments of imbalance 0. This is an identity of the formula: each factor is half the sum of two signs and vanishes exactly when they differ."
 status = "Verified"
-where_stated = "Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176)."
+where_stated = "`crates/gororoba_algebra/src/physics/amplitudes.rs`, Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176)."
 
 [[claim]]
 id = "C-778"
@@ -14023,10 +14023,10 @@ where_stated = "`crates/gororoba_cli_algebra/src/bin/chirality_lock_test.rs`, `C
 [[claim]]
 id = "C-796"
 last_verified = "2026-02-18"
-statement = "Signal chunks projected onto the Leech Lattice (Lambda_24) via Babai CVP show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test."
+statement = "Signal chunks projected onto the Leech Lattice (Lambda_24) by nearest-vector decoding show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test."
 status = "Refuted"
-status_note = "E-054 executed 2026-02-18. ON: 15/1000 deep (1.5%), OFF: 16/1000 deep (1.6%). z=-0.181, p=0.856. No significant difference at SNR=0.1. Moonshine Leech Lattice projection adds no discriminating power for structured vs noise signals at this SNR. | Legacy status token: Falsified"
-where_stated = "`crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/algebra_experimental/src/leech_lattice.rs`, `crates/algebra_experimental/src/golay_code.rs`"
+status_note = "E-054 replayed with the exact nearest-vector decoder: 0/1000 deep holes in the ON arm and 0/1000 in the OFF arm. Each chunk is normalized to the unit sphere, and every unit vector lies at squared distance exactly 1 from the Leech lattice, whose nonzero vectors have length at least 2, so every chunk is a shallow hole and the two fractions agree at every SNR. The counts of 2026-02-18, 15/1000 and 16/1000 (p=0.856), came from an earlier decoder whose basis generated a different lattice. | Legacy status token: Falsified"
+where_stated = "`crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/gororoba_algebra/src/construction/leech_lattice.rs`, `crates/gororoba_algebra/src/construction/golay_code.rs`"
 
 [[claim]]
 id = "C-797"

@@ -6220,8 +6220,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-15
-//! - Statement: The nonzero region R1 for single-minus gluon amplitudes corresponds to the zero-imbalance locus of the associated sign-graph logic.
-//! - Where stated: Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176).
+//! - Statement: In the region R1 the product formula for single-minus gluon amplitudes (arXiv:2602.12176, equation 39) is nonzero exactly on the sign assignments of imbalance 0. This is an identity of the formula: each factor is half the sum of two signs and vanishes exactly when they differ.
+//! - Where stated: `crates/gororoba_algebra/src/physics/amplitudes.rs`, Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176).
 //! - What would verify/refute it:
 //!
 //! ## C-778
@@ -6372,8 +6372,8 @@
 //!
 //! - Status: `Refuted`
 //! - Last verified: 2026-02-18
-//! - Statement: Signal chunks projected onto the Leech Lattice (Lambda_24) via Babai CVP show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test.
-//! - Where stated: `crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/algebra_experimental/src/leech_lattice.rs`, `crates/algebra_experimental/src/golay_code.rs`
+//! - Statement: Signal chunks projected onto the Leech Lattice (Lambda_24) by nearest-vector decoding show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test.
+//! - Where stated: `crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/gororoba_algebra/src/construction/leech_lattice.rs`, `crates/gororoba_algebra/src/construction/golay_code.rs`
 //! - What would verify/refute it:
 //!
 //! ## C-797
