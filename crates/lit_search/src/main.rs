@@ -1,9 +1,12 @@
 //! CLI for academic literature search.
 //!
 //! Usage:
-//!   lit-search "sedenion zero divisor" --limit 10 --tier all
-//!   lit-search --query-file queries.txt --parallel-queries --source openalex --source crossref
-//!   lit-search crawl "https://arxiv.org/abs/2301.00001"
+//!
+//! ```text
+//! lit-search "sedenion zero divisor" --limit 10 --tier all
+//! lit-search --query-file queries.txt --parallel-queries --source openalex --source crossref
+//! lit-search crawl "https://arxiv.org/abs/2301.00001"
+//! ```
 
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
