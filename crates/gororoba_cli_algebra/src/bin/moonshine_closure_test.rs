@@ -156,7 +156,7 @@ fn main() {
 
     // Divisibility census
     let census = divisibility_census();
-    println!("\n  j-coefficient divisibility by CD dimension:");
+    println!("\n  j-coefficient divisibility by CD dimension (2^11 | c_n for every even n):");
     for &(cd_dim, cd_name, div_count, total) in &census {
         let pct = if total > 0 {
             100.0 * div_count as f64 / total as f64

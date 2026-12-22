@@ -124,9 +124,10 @@ pub fn analyze_embeddings() -> EmbeddingAnalysis {
     }
 }
 
-/// Check whether j-coefficients have special relationships with CD dimensions.
+/// Divisibility of each tabulated c_n by each tower dimension 2^k.
 ///
-/// Tests divisibility: c_n mod cd_dim = 0 would indicate a natural embedding.
+/// The congruences in `moonshine_congruences` give 2^(3a + 8) | c_n for n = 2^a m, a >= 1,
+/// so every even n passes for 2^k <= 2048 whatever the tower is.
 pub fn j_coefficient_cd_divisibility() -> Vec<(usize, usize, u64, bool)> {
     let mut results = Vec::new();
 

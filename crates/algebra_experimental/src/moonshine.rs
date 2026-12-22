@@ -53,8 +53,8 @@ pub const J_COEFFICIENTS: [u64; 30] = [
     44656994071935,   // c_7
     401490886656000,  // c_8
     3176440229784420, // c_9
-    // c_10 onwards exceed u64 max (18446744073709551615)
-    // For larger coefficients we need BigUint
+    // c_14 is the first above u64::MAX; moonshine_congruences::j_coefficients computes
+    // every c_n.
     0,
     0,
     0,

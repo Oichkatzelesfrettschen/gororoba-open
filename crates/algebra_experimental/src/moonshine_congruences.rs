@@ -1,0 +1,210 @@
+//! Congruences and the product formula of the j-function coefficients, in exact integers.
+//!
+//! `J(q) = j(q) - 744 = q^-1 + sum c(n) q^n` comes from `E4^3 / Delta`. For `n = p^a m`
+//! with `a >= 1` and `p` prime to `m`, `c(n)` is divisible by `p` to the power
+//!
+//! ```text
+//! 3a + 8 (p = 2),  2a + 3 (p = 3),  a + 1 (p = 5),  a (p = 7),  a (p = 11).
+//! ```
+//!
+//! Every even `n` therefore has `2^11 | c(n)`. Divisibility of `c(n)` by a Cayley-Dickson
+//! dimension `2^k` follows from the 2-adic valuation of `n` and is a property of the
+//! modular function: it gives no evidence for a map between the tower and the Monster.
+//!
+//! # References
+//!
+//! - Lehner (1949), "Divisibility properties of the Fourier coefficients of the modular
+//!   invariant j(tau)" and "Further congruence properties of the Fourier coefficients of
+//!   the modular invariant j(tau)", Amer. J. Math. 71
+//! - Atkin (1967), "Proof of a conjecture of Ramanujan", Glasgow Math. J. 8 (p = 11)
+//! - Borcherds (1992), "Monstrous moonshine and monstrous Lie superalgebras", Invent.
+//!   Math. 109
+
+use num_bigint::BigInt;
+
+/// `c(0), c(1), ..., c(n)` of `J = j - 744`, with `c(0) = 0`.
+pub fn j_coefficients(n: usize) -> Vec<BigInt> {
+    let len = n + 2;
+    let divisor_power_sum = |k: usize, e: u32| -> BigInt {
+        (1..=k)
+            .filter(|d| k.is_multiple_of(*d))
+            .map(|d| BigInt::from(d).pow(e))
+            .sum()
+    };
+    let mut e4 = vec![BigInt::from(1)];
+    e4.extend((1..len).map(|k| divisor_power_sum(k, 3) * 240));
+    // prod (1 - q^k)^-24 satisfies k a(k) = 24 sum_{i=1..k} sigma_1(i) a(k - i).
+    let sigma: Vec<BigInt> = (0..len).map(|k| divisor_power_sum(k, 1)).collect();
+    let mut inverse = vec![BigInt::from(1)];
+    for k in 1..len {
+        let sum: BigInt = (1..=k).map(|i| &sigma[i] * &inverse[k - i]).sum();
+        inverse.push(sum * 24 / k);
+    }
+    let square = multiply(&e4, &e4);
+    let mut j = multiply(&multiply(&square, &e4), &inverse);
+    j.remove(0);
+    j[0] -= 744;
+    j
+}
+
+/// Product of two power series of equal length, truncated to that length.
+fn multiply(a: &[BigInt], b: &[BigInt]) -> Vec<BigInt> {
+    (0..a.len())
+        .map(|k| (0..=k).map(|i| &a[i] * &b[k - i]).sum())
+        .collect()
+}
+
+/// The exponent `e` with `p^e | c(n)` given by the congruences of the module text; 0 when
+/// `p` does not divide `n` or lies outside {2, 3, 5, 7, 11}.
+pub fn congruence_exponent(p: u32, n: usize) -> u32 {
+    let mut a = 0;
+    let mut m = n;
+    while p > 1 && m > 0 && m.is_multiple_of(p as usize) {
+        m /= p as usize;
+        a += 1;
+    }
+    match (a, p) {
+        (0, _) => 0,
+        (_, 2) => 3 * a + 8,
+        (_, 3) => 2 * a + 3,
+        (_, 5) => a + 1,
+        (_, 7 | 11) => a,
+        _ => 0,
+    }
+}
+
+/// The first `(a, b)` with `a, b <= degree` at which the coefficients of `p^a q^b` differ in
+///
+/// ```text
+/// (q - p) prod_{m, n >= 1} (1 - p^m q^n)^c(mn) = p q (J(p) - J(q)),
+/// ```
+///
+/// the denominator identity of the monster Lie algebra with the factor `m = 1, n = -1`
+/// taken out. `c` holds `c(0)` to `c(degree^2)`.
+///
+/// # Panics
+///
+/// When `c` is shorter than `degree^2 + 1`.
+pub fn product_formula_defect(c: &[BigInt], degree: usize) -> Option<(usize, usize)> {
+    assert!(
+        c.len() > degree * degree,
+        "coefficients to {}",
+        degree * degree
+    );
+    let zero = BigInt::from(0);
+    let mut product = vec![vec![zero.clone(); degree + 1]; degree + 1];
+    product[0][0] = BigInt::from(1);
+    for m in 1..=degree {
+        for n in 1..=degree {
+            let mut next = product.clone();
+            let mut binomial = BigInt::from(1);
+            for k in 1..=degree / m.max(n) {
+                binomial = binomial * (k - 1 - &c[m * n]) / k;
+                for a in k * m..=degree {
+                    for b in k * n..=degree {
+                        next[a][b] += &binomial * &product[a - k * m][b - k * n];
+                    }
+                }
+            }
+            product = next;
+        }
+    }
+    for a in 0..=degree {
+        for b in 0..=degree {
+            let mut left = zero.clone();
+            if b > 0 {
+                left += &product[a][b - 1];
+            }
+            if a > 0 {
+                left -= &product[a - 1][b];
+            }
+            let right = match (a, b) {
+                (0, 1) => BigInt::from(1),
+                (1, 0) => BigInt::from(-1),
+                (1, 1) => zero.clone(),
+                (a, 1) if a > 1 => c[a - 1].clone(),
+                (1, b) if b > 1 => -c[b - 1].clone(),
+                _ => zero.clone(),
+            };
+            if left != right {
+                return Some((a, b));
+            }
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::moonshine::{J_COEFFICIENTS, J_COEFFICIENTS_VALID, MONSTER_REP_DIMENSIONS};
+
+    const TERMS: usize = 512;
+
+    fn divides(p: u32, e: u32, c: &BigInt) -> bool {
+        c % BigInt::from(p).pow(e) == BigInt::from(0)
+    }
+
+    #[test]
+    fn test_series_matches_the_tabulated_coefficients() {
+        let c = j_coefficients(14);
+        assert_eq!(c[0], BigInt::from(0));
+        for (n, &value) in J_COEFFICIENTS[..J_COEFFICIENTS_VALID].iter().enumerate() {
+            assert_eq!(c[n + 1], BigInt::from(value));
+        }
+        assert!(c[13] <= BigInt::from(u64::MAX) && c[14] > BigInt::from(u64::MAX));
+    }
+
+    #[test]
+    fn test_congruences_hold_to_512() {
+        let c = j_coefficients(TERMS);
+        for p in [2, 3, 5, 7, 11] {
+            for (n, value) in c.iter().enumerate().skip(1) {
+                assert!(
+                    divides(p, congruence_exponent(p, n), value),
+                    "p = {p}, n = {n}"
+                );
+            }
+        }
+    }
+
+    /// The congruence depends on the index: read one place further, it fails for each prime.
+    #[test]
+    fn test_shifted_index_breaks_each_congruence() {
+        let c = j_coefficients(TERMS);
+        for p in [2, 3, 5, 7, 11] {
+            assert!(
+                (1..TERMS).any(|n| !divides(p, congruence_exponent(p, n), &c[n + 1])),
+                "p = {p}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_tower_dimensions_to_2048_divide_every_even_coefficient() {
+        let c = j_coefficients(TERMS);
+        for n in (2..=TERMS).step_by(2) {
+            assert!(divides(2, 11, &c[n]), "n = {n}");
+        }
+        assert!(divides(2, 2, &c[1]) && !divides(2, 3, &c[1]));
+    }
+
+    #[test]
+    fn test_product_formula_to_degree_12() {
+        let mut c = j_coefficients(144);
+        assert_eq!(product_formula_defect(&c, 12), None);
+        c[1] -= 1;
+        assert!(product_formula_defect(&c, 12).is_some());
+    }
+
+    /// Weight 2 of the moonshine module: 300 = dim Sym^2 of the 24-dimensional space, half
+    /// of the 196560 minimal vectors of the Leech lattice, and 24 * 2^12 twisted states.
+    #[test]
+    fn test_weight_two_dimension_splits_into_untwisted_and_twisted_parts() {
+        let untwisted: u64 = 24 * 25 / 2 + 196_560 / 2;
+        let twisted: u64 = 24 << 12;
+        assert_eq!((untwisted, twisted), (98_580, 98_304));
+        assert_eq!(untwisted + twisted, J_COEFFICIENTS[0]);
+        assert_eq!(untwisted + twisted, 1 + MONSTER_REP_DIMENSIONS[1]);
+    }
+}
