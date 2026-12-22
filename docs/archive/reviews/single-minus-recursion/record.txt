@@ -1,0 +1,47 @@
+Review record: single-minus gluon recursion against its product formula
+
+Pull request 374, branch amplitudes/single-minus-recursion, read at e03b14a8.
+Two readers read one brief (brief.txt beside this file): agy on
+gemini-4-neon-low, and the free opencode-go/subq-savant-1.4-free reader.
+Neither built the code or reached the text of arXiv:2602.12176.
+
+Claims
+
+1. The recursion has the stated shape. Both: holds against the brief.
+2. vertices computes V and V-bar. Both: holds.
+3. None on every wall. Both: narrowed, see finding 3.
+4. The tests can fail. Both: a recursion wrong only for n >= 9 passes.
+5. Imbalance 1 never occurs in R1. agy: proved. See finding 4.
+6. i64 is safe. Both: falsified, see finding 1.
+
+Findings and dispositions
+
+1. agy 1 and Savant F1, overflow without a stated bound: fixed. The functions
+   accept at most 24 momenta with components up to 2^26 and panic beyond; two
+   tests cover the bound.
+2. agy 2 and Savant F3, no test past n = 8: boundary. The code has no branch
+   on n past 2, and the pull request states the range.
+3. agy 3 and Savant F4, a partition of weight 0 reads none of its brackets, so
+   some walls give a value: fixed in the documentation. The value is the same
+   on both sides of such a wall.
+4. Savant F5, the equal-sign premise was sampled: fixed. The documentation of
+   enumerate_chambers holds agy's proof by the largest slope, for every n.
+5. Savant F2, the survey's hypothesis test is an identity of the formula:
+   fixed; the program says so. Claim C-777 changes in the registry.
+6. Savant F6, two-block terms vanish in the preamplitude: true, and the code
+   keeps the range of the paper.
+7. Savant F7, evaluate_r1_closed_form accepts values other than signs:
+   boundary, present before this change.
+8. Savant F8, "for any momenta": fixed.
+9. Savant F9, the survey printed NaN for n < 3: fixed, it exits with status 2.
+10. Savant F10 and agy, names of assignments and formula values: fixed in the
+   printed lines and in the documentation of region_one_signs.
+11. Savant, sg in the tests repeats the sign of a bracket: kept, as an
+   independent control.
+12. agy's count, 96 sign assignments reached at n = 6 against 95 in the brief:
+   both are lower bounds from sampling, and the change states neither.
+
+Measured
+
+cargo test -p gororoba_algebra --release --lib amplitudes: 8 tests pass.
+cargo clippy with warnings denied on the library and the survey: clean.

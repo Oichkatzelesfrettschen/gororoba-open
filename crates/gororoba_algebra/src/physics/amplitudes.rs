@@ -5,7 +5,7 @@
 //! is an integer, constant on the chambers cut out by the brackets of partial sums.
 //!
 //! `stripped_amplitude` evaluates the Berends-Giele recursion of the paper (equations 18
-//! to 22) in exact integers for any momenta. `evaluate_r1_closed_form` is its product
+//! to 22) in exact integers. `evaluate_r1_closed_form` is its product
 //! formula (equation 39), which holds in the region R1 with `omega_1 < 0` and every other
 //! `omega_a > 0`, where `omega` is the first component. The tests compare the two.
 
@@ -70,9 +70,15 @@ pub struct ChamberStats {
 /// Enumerates every assignment of the 2(n-2) signs and returns its statistics.
 ///
 /// The signs are treated as free. Momenta satisfy more relations: in R1 at least one `m`
-/// has `cumul_signs[m] = adj_signs[m]` (the vanishing of V, equation 40), so the 2^(n-2)
-/// assignments of imbalance 1 belong to no momenta. The counts are counts of assignments
-/// and give no frequency of kinematic chambers.
+/// has `cumul_signs[m] = adj_signs[m]`, so the 2^(n-2) assignments of imbalance 1 belong
+/// to no momenta. The counts are counts of assignments and give no frequency of kinematic
+/// chambers.
+///
+/// Proof: in R1 the adjacent sign is that of `s_(m+1) - s_m` for the slopes
+/// `s_a = y_a / omega_a`, and the partial-sum sign is that of `R_m - L_m`, the mean slopes
+/// (weights `omega_a`) of `m+1..n` and `2..m`. Let `s_k` be the largest slope. For `k = 2` or
+/// `k = n` the two signs agree at that end. Otherwise opposite signs at `k-1` and `k` give
+/// `R_k <= R_(k-1) < L_(k-1) <= L_k < R_k`.
 pub fn enumerate_chambers(n: usize) -> Vec<ChamberStats> {
     if n < 3 {
         return Vec::new();
@@ -131,6 +137,26 @@ pub fn compute_sign_graph_imbalance(adj_signs: &[i8], cumul_signs: &[i8]) -> f64
     }
 
     zero_count as f64 / len as f64
+}
+
+/// Largest number of momenta accepted; the recursion visits 2^(n-2) partitions or more.
+pub const MAX_GLUONS: usize = 24;
+
+/// Largest component accepted: 24 of them sum below 2^31, so a bracket stays below 2^63.
+pub const MAX_COMPONENT: i64 = 1 << 26;
+
+fn check_bounds(momenta: &[[i64; 2]]) {
+    assert!(
+        momenta.len() <= MAX_GLUONS,
+        "more than {MAX_GLUONS} momenta"
+    );
+    assert!(
+        momenta
+            .iter()
+            .flatten()
+            .all(|c| c.unsigned_abs() <= MAX_COMPONENT.unsigned_abs()),
+        "momentum component above {MAX_COMPONENT}"
+    );
 }
 
 /// `[a b]` for two momenta.
@@ -207,8 +233,15 @@ fn preamplitude(momenta: &[[i64; 2]]) -> Option<i64> {
 /// by the recursion of arXiv:2602.12176, equations 18 to 22.
 ///
 /// `None` when fewer than three momenta are given, when they do not sum to 0, or when a
-/// bracket that the recursion reads vanishes.
+/// bracket that the recursion reads vanishes. A partition whose weight is already 0 reads
+/// none of its own brackets, so some walls that leave the value unchanged give `Some`.
+///
+/// # Panics
+///
+/// For more than `MAX_GLUONS` momenta or a component above `MAX_COMPONENT` in absolute
+/// value; within the bounds every bracket fits `i64`.
 pub fn stripped_amplitude(momenta: &[[i64; 2]]) -> Option<i64> {
+    check_bounds(momenta);
     if momenta.len() < 3 || momenta.iter().copied().fold([0, 0], add) != [0, 0] {
         return None;
     }
@@ -216,8 +249,14 @@ pub fn stripped_amplitude(momenta: &[[i64; 2]]) -> Option<i64> {
 }
 
 /// The signs `sg[m, m+1]` and `sg[1, 2 + ... + m]` for `m = 2..n-1`, the arguments of
-/// `evaluate_r1_closed_form`. `None` for fewer than three momenta or on a wall.
+/// `evaluate_r1_closed_form`. `None` for fewer than three momenta or on a wall. The
+/// caller decides whether the momenta lie in R1.
+///
+/// # Panics
+///
+/// Under the bounds of `stripped_amplitude`.
 pub fn region_one_signs(momenta: &[[i64; 2]]) -> Option<(Vec<i8>, Vec<i8>)> {
+    check_bounds(momenta);
     if momenta.len() < 3 {
         return None;
     }
@@ -347,6 +386,25 @@ mod tests {
             }
             assert!(values.contains(&1) && values.contains(&-1), "n = {n}");
         }
+    }
+
+    #[test]
+    fn test_largest_momenta_stay_in_range() {
+        let c = MAX_COMPONENT;
+        let p = [
+            [c, c - 1],
+            [c - 1, -c],
+            [-c, c - 2],
+            [3 - c, 5 - c],
+            [-2, -2],
+        ];
+        assert!(stripped_amplitude(&p).is_some());
+    }
+
+    #[test]
+    #[should_panic(expected = "momentum component above")]
+    fn test_component_above_the_bound_panics() {
+        stripped_amplitude(&[[i64::MAX, 0], [0, i64::MAX], [-i64::MAX, -i64::MAX]]);
     }
 
     #[test]
