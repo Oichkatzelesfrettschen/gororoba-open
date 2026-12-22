@@ -1,0 +1,24 @@
+# Brief: gororoba-open PR 368, the Leech lattice basis and nearest-vector decoder
+
+Read first: the workspace `AGENTS.md`, then the repository `AGENTS.md`. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no builds: read with ls, cat, rg, git log, git diff and git show, and reason by hand or with a short calculation under 1 minute outside every repository. Print the report as your answer, under 120 lines.
+
+Material: a worktree of gororoba-open at d29871c7; the change is `git diff origin/main...HEAD`.
+
+Files: crates/gororoba_algebra/src/construction/leech_lattice.rs, golay_code.rs (one doc sentence), crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs. Coordinates are in units of 1/sqrt(8). A public definition of the lattice is Conway and Sloane, Sphere Packings, Lattices and Groups, chapter 4, section 11: x is in the lattice when all x_i are congruent to one m mod 2, the positions where (x_i - m)/2 is odd form a Golay codeword, and the coordinate sum is congruent to 4m mod 8.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. `leech_basis_sqrt8` spans the Leech lattice: determinant 2^36 in units of 1/sqrt(8), Gram/8 integral and even, no vector of scaled norm 2, 196560 of scaled norm 4. Status: computed (unit tests, and an independent Python run). Falsifier: a basis row outside the lattice, or a test that would pass for another even unimodular lattice or for a lattice of another determinant.
+2. `cvp` returns a nearest lattice point for every target, by a search over 8192 cosets (parity times Golay codeword) with a parity repair of the coordinate sum. Status: argued in comments, tested on multiples of basis rows and on random targets against minimal neighbors. Falsifier: a target for which another lattice point is strictly nearer, a coset for which the single-coordinate repair is not optimal, or a tie or rounding case that returns a point outside the lattice.
+3. The deep-hole threshold uses covering radius sqrt(2), so a target on the unit sphere never classifies as a deep hole and the filterbank experiment E-054 returns 0 deep events in both arms. Status: measured (0 of 1000 and 0 of 1000 with the repaired decoder; the retained CSV holds 15 and 16). Falsifier: a unit vector at squared distance at least 1.5 from every lattice point. The origin is at squared distance 1.
+4. The retained file data/csv/moonshine_synth.csv and registry claim C-796 still describe the earlier decoder; the pull request says so and leaves both for a later registry change. Falsifier: another file, test or document in the tree that states a number from the old decoder and is not named.
+5. Numeric safety: no overflow, panic or NaN path for the inputs the callers pass, and a stated behavior for non-finite input. Falsifier: such an input reachable from a public function.
+6. The cost of 8192 cosets times 24 coordinates per call is acceptable to every caller of `cvp`. Falsifier: a caller in the tree that calls it in a hot loop.
+
+## Questions to answer
+
+- Name any place where a docstring, comment or test name says more than the code or theorem establishes.
+- Name duplicated or simpler existing library lemmas, with file and line.
+- Conjecture where nothing is stated: one structural statement the change suggests, with its falsifier and cheapest test.
+
+Rank findings by consequence. Tie each to a file:line, a theorem name or a command with its output, and mark it proved, computed, measured or hypothesis. List the checks that passed.
