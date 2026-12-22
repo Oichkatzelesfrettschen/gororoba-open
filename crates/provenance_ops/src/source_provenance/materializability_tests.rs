@@ -289,13 +289,28 @@ fn retained_catalog(root: &Path, paths: &[&str]) -> Result<PathBuf> {
 }
 
 #[test]
-fn absent_untracked_path_is_skipped_once() -> Result<()> {
+fn absent_ignored_path_is_skipped_once() -> Result<()> {
     let root = tempfile::tempdir()?;
-    let registry = retained_catalog(root.path(), &["tracked.csv", "generated.csv"])?;
+    let registry = retained_catalog(root.path(), &["generated.csv", "tracked.csv"])?;
+    fs::write(root.path().join(".gitignore"), "/generated.csv\n")?;
     git(root.path(), &["init", "-q"])?;
     git(root.path(), &["add", "tracked.csv"])?;
     fs::remove_file(root.path().join("generated.csv"))?;
-    verify_artifact_source_of_truth(root.path(), &registry)?;
+    let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
+    assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    Ok(())
+}
+
+#[test]
+fn absent_path_neither_tracked_nor_ignored_fails() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["mistyped.csv", "tracked.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    fs::remove_file(root.path().join("mistyped.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("a path git neither tracks nor ignores must fail");
+    assert!(error.to_string().contains("mistyped.csv"), "{error}");
     Ok(())
 }
 
