@@ -34,3 +34,16 @@ the claim pins another commit than ci/gororoba_math.pin | Savant | Boundary: tha
 
 Neither reader found a fault in the elimination, the overflow bound, the
 operands on the null cone or the timed loops.
+
+The comment and schema findings are fixed in 83587fc7, the registry findings
+in bce40bfd. Both readers name four of the ten rows, so 5 and 9 findings
+make ten.
+
+The owner was offered further readers on bce40bfd and chose none
+(2026-12-22). The Advisor read that head with the dispositions above and
+overturned none. Its points:
+
+Point | Disposition
+--- | ---
+C-1805 refines C-812, but its norm is the sum of squares, so it says nothing about the split-signature algebra over the reals | Boundary: the schema lists the relation kinds without a definition. Over a field with a square root of -1, such as the complex numbers, the two algebras of dimension 8 are isomorphic. Over the reals the sum of squares has no zero, C-1805 gives nullity 0 there, and C-812 and its census of the split signature stand on their own
+the claim names its proofs by path and commit without digests | The digests at 9a8b4f0f: SplitNullCone.lean e5b77cb3930a0aadd0fd3813b823f411f793921b3071c31545793679a76c0ad8, AlternativeIdentities.lean 5f5d928d10765e3e23d7dbd0a8a4429878b4a06ee4301a4dd4bf0ca88af8be25
