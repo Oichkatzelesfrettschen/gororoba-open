@@ -263,23 +263,51 @@ fn max_component(values: impl Iterator<Item = Complex64>) -> f64 {
         .fold(0.0_f64, f64::max)
 }
 
+/// Binary exponent `e` of a positive finite value, with `2^e <= value < 2^(e + 1)`.
+fn binary_exponent(value: f64) -> i64 {
+    // Value times 2^54 is normal for every subnormal value.
+    const SUBNORMAL_SHIFT: i64 = 54;
+    let field = |x: f64| i64::from(u16::try_from((x.to_bits() >> 52) & 0x7ff).unwrap_or(0));
+    match field(value) {
+        0 => field(value * power_of_two(SUBNORMAL_SHIFT)) - 1023 - SUBNORMAL_SHIFT,
+        biased => biased - 1023,
+    }
+}
+
+/// The power `2^exponent` for an exponent of the normal `f64` range.
+fn power_of_two(exponent: i64) -> f64 {
+    debug_assert!((-1022..=1023).contains(&exponent));
+    f64::from_bits(u64::try_from(exponent + 1023).unwrap_or(0) << 52)
+}
+
+/// `value * 2^exponent`, exact unless the result leaves the normal range.
+fn scale_by_power_of_two(mut value: Complex64, mut exponent: i64) -> Complex64 {
+    while exponent != 0 && value != Complex64::new(0.0, 0.0) {
+        let step = exponent.clamp(-1022, 1023);
+        value *= power_of_two(step);
+        exponent -= step;
+    }
+    value
+}
+
 /// Left-canonical form of a validated MPS by a QR sweep, one matrix per site.
 ///
 /// Row `2 * left + physical` and column `right` index each matrix, whose
 /// columns are orthonormal, so the chain contracts to the original state up
 /// to one nonzero global factor and no entry of a partial contraction exceeds
-/// one. Every bond column carries its scale as a natural logarithm: the factor
-/// of input column `left` is added to the logarithm of the largest entry of
-/// each `(left, right)` slice, and each output column is formed relative to
-/// its own largest term. A bond gauge that cancels across sites therefore
-/// costs no dynamic range, including a site whose entries span more than the
-/// `f64` range (`diag(1e100, 1e-100)` on one bond and its inverse on the
-/// next). A term that underflows is smaller than another term of the same
-/// column by that factor. The dropped factor is irrelevant to every entropy,
-/// which normalizes its input.
+/// one. Every bond column carries its scale as a binary exponent outside the
+/// matrix, and each output column is formed relative to its own largest term.
+/// A bond gauge that cancels across sites therefore costs no dynamic range,
+/// including a site whose entries span more than the `f64` range
+/// (`diag(1e100, 1e-100)` on one bond and its inverse on the next). A term
+/// that underflows is smaller than another term of the same column by that
+/// factor. Powers of two scale without rounding, so terms that cancel exactly
+/// still cancel and a zero state stays zero. The dropped factor is irrelevant
+/// to every entropy, which normalizes its input.
 fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex64>>, EntropyError> {
     let mut carry = DMatrix::from_element(1, 1, Complex64::new(1.0, 0.0));
-    let mut carry_log = vec![0.0_f64];
+    // `None` marks a column of zeros.
+    let mut carry_exponent = vec![Some(0_i64)];
     let mut sites = Vec::with_capacity(state.n_qubits);
     for tensor in &state.tensors {
         let entry = |left: usize, physical: usize, right: usize| {
@@ -288,23 +316,25 @@ fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex6
         };
         let rows = carry.nrows();
         let mut block = DMatrix::<Complex64>::zeros(rows * 2, tensor.chi_right);
-        let mut column_log = vec![f64::NEG_INFINITY; tensor.chi_right];
+        let mut column_exponent = vec![None; tensor.chi_right];
         for right in 0..tensor.chi_right {
-            let slices: Vec<(usize, f64, f64)> = (0..tensor.chi_left)
-                .filter_map(|left| {
-                    let largest =
-                        max_component((0..2).map(|physical| entry(left, physical, right)));
-                    let log = carry_log[left] + largest.ln();
-                    (largest > 0.0 && log.is_finite()).then_some((left, largest, log))
-                })
-                .collect();
-            let reference = slices
-                .iter()
-                .fold(f64::NEG_INFINITY, |top, &(_, _, log)| top.max(log));
-            for &(left, largest, log) in &slices {
-                let weight = (log - reference).exp();
+            let slice_exponent = |left: usize| {
+                let largest = max_component((0..2).map(|physical| entry(left, physical, right)));
+                (largest > 0.0).then(|| binary_exponent(largest))
+            };
+            let Some(reference) = (0..tensor.chi_left)
+                .filter_map(|left| Some(carry_exponent[left]? + slice_exponent(left)?))
+                .max()
+            else {
+                continue;
+            };
+            for left in 0..tensor.chi_left {
+                let Some(exponent) = carry_exponent[left] else {
+                    continue;
+                };
                 for physical in 0..2 {
-                    let value = entry(left, physical, right) / largest * weight;
+                    let value =
+                        scale_by_power_of_two(entry(left, physical, right), exponent - reference);
                     for j in 0..rows {
                         block[(j * 2 + physical, right)] += carry[(j, left)] * value;
                     }
@@ -312,22 +342,22 @@ fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex6
             }
             let largest = max_component(block.column(right).iter().copied());
             if largest > 0.0 {
+                let exponent = binary_exponent(largest);
                 for z in block.column_mut(right).iter_mut() {
-                    *z /= largest;
+                    *z = scale_by_power_of_two(*z, -exponent);
                 }
-                column_log[right] = reference + largest.ln();
+                column_exponent[right] = Some(reference + exponent);
             }
         }
-        let top = column_log.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-        if !top.is_finite() {
+        let Some(top) = column_exponent.iter().copied().flatten().max() else {
             return Err(EntropyError::InvalidState);
-        }
-        for log in &mut column_log {
-            *log -= top;
+        };
+        for exponent in column_exponent.iter_mut().flatten() {
+            *exponent -= top;
         }
         let qr = block.qr();
         carry = qr.r();
-        carry_log = column_log;
+        carry_exponent = column_exponent;
         sites.push(qr.q());
     }
     Ok(sites)
@@ -819,6 +849,39 @@ mod tests {
         assert!((mps_prefix_entropy(&state, 1).unwrap() - ln2).abs() < 1e-10);
         assert!((state.measure_entropy(1) - ln2).abs() < 1e-10);
         assert!(!state.is_product_state(1e-10));
+    }
+
+    #[test]
+    fn mps_exact_cancellation_stays_a_zero_state() {
+        // Every contracted coefficient is 2 * 1000 - 1000 * 2 = 0 or 0.
+        let mut state = MatrixProductState::new_zero_state(2);
+        let real = |x: f64| faer::c64::new(x, 0.0);
+        state.tensors[0].chi_right = 2;
+        state.tensors[0].data = vec![real(2.0), real(1000.0), real(0.0), real(0.0)];
+        state.tensors[1].chi_left = 2;
+        state.tensors[1].data = vec![real(1000.0), real(0.0), real(-2.0), real(0.0)];
+        assert_eq!(mps_cut_entropies(&state), Err(EntropyError::InvalidState));
+    }
+
+    #[test]
+    fn binary_scaling_is_exact_over_the_f64_range() {
+        let smallest = f64::from_bits(1);
+        for (value, exponent) in [
+            (1.0, 0),
+            (0.75, -1),
+            (1000.0, 9),
+            (f64::MAX, 1023),
+            (f64::MIN_POSITIVE, -1022),
+            (smallest, -1074),
+        ] {
+            assert_eq!(binary_exponent(value), exponent);
+            let z = Complex64::new(value, -value);
+            let unit = scale_by_power_of_two(z, -exponent);
+            assert!((1.0..2.0).contains(&unit.re));
+            assert_eq!(scale_by_power_of_two(unit, exponent), z);
+        }
+        let one = Complex64::new(1.0, 0.0);
+        assert_eq!(scale_by_power_of_two(one, -5000), Complex64::new(0.0, 0.0));
     }
 
     #[test]
