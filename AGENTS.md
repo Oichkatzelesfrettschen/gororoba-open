@@ -70,7 +70,14 @@ governs where the two differ.
 - GPU call sites route through `gororoba_gpu_vulkan`, `gororoba_gpu_cubecl` and
   `gororoba_gpu_cuda`; see `crates/AGENTS.md`.
 - Generated code: `crates/data_core/src/registry_mirrors/` is generated; MUST
-  NOT be hand-edited.
+  NOT be hand-edited. The hosted freshness check regenerates 23 of its files,
+  the `*_registry_mirror.rs` ones, and `db-schema-drift-check` regenerates
+  `db_catalog.rs`. Exception: every other file there except `mod.rs` is a
+  static snapshot of a retired Markdown conversion, with no emitter and no
+  freshness check, whatever its header says; read the registry TOML for current
+  text. Retire a snapshot only once its text is confirmed at a named path or
+  the owner decides otherwise: delete the file, then run `markdown_to_rust` (it
+  rewrites `mod.rs`) and `repo-utilities path-hygiene --prune-baseline`.
 
 ## Proof tree
 

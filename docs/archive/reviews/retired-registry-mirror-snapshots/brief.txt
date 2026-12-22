@@ -1,0 +1,38 @@
+Brief: retirement of five registry mirror snapshots and the guide exception
+==========================================================================
+
+Read first: AGENTS.md at the root of this worktree. Work read-only: change no
+file, commit nothing, spawn no agent. The change is the branch
+retire-orphaned-registry-mirrors against origin/main (131ed01c); "git diff
+origin/main...HEAD" shows it. Five deleted files make up almost all of it.
+
+Each statement below is a claim. Justify or falsify it from the source, and
+cite file:line or a command with its output.
+
+1. No emitter writes the five deleted paths under
+   crates/data_core/src/registry_mirrors. Support: the MIRRORS array in
+   xtask/src/main.rs (run_registry_emit_all_mirrors), mirror_jobs in
+   crates/gororoba_cli_data/src/bin/verify_registry_mirror_freshness.rs, and
+   registry_emit.rs. Falsifier: a call that writes one of them, or a registry
+   row whose source path resolves to one.
+2. The remaining files split as AGENTS.md ("Generated code") says: 23 that the
+   hosted freshness check regenerates, db_catalog.rs that
+   db-schema-drift-check regenerates, mod.rs, and static snapshots without an
+   emitter. Falsifier: another file there with an emitter or a check, or one
+   of the 23 that the check does not stage.
+3. Nothing in the tree still reads, imports, links or lists a deleted file as
+   a live path. Falsifier: such a reference outside data/output/audit and
+   docs/archive.
+4. The retire procedure in AGENTS.md is complete: delete, run markdown_to_rust,
+   prune the path-hygiene baseline. Falsifier: a further generated file or
+   check that a snapshot's removal makes stale.
+5. docs/archive/reviews/retired-registry-mirror-snapshots/README.txt is
+   accurate: the commit, the blob ids, the two source registries it names, the
+   description of the ci_cd page, and the limits of its measure. Falsifier: a
+   blob or row that does not match.
+6. registry/knowledge_sources.toml changed only in the two rows that index
+   AGENTS.md and its CLAUDE.md link. Falsifier: another changed row.
+
+Report findings ranked by consequence, each marked measured, computed or
+hypothesis, or "no finding" per claim with what you checked. Print the report
+as your answer, under 80 lines.

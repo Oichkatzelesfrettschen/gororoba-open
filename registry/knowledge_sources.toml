@@ -40,14 +40,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "agents.toml"
-sha256 = "7ce430a36bf0c37d40f7965b8e93b5dee3b5cd3c03e32a16f1b728a90d2dea15"
-size_bytes = 13013
-line_count = 182
+sha256 = "aa921faaca2aaac5c284a4a16e512859f50c876aa219e0efe0369d48b94f0341"
+size_bytes = 13603
+line_count = 189
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 114
-link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
+link_count = 121
+link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
 id = "DOC-0003"
@@ -59,14 +59,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "7ce430a36bf0c37d40f7965b8e93b5dee3b5cd3c03e32a16f1b728a90d2dea15"
-size_bytes = 13013
-line_count = 182
+sha256 = "aa921faaca2aaac5c284a4a16e512859f50c876aa219e0efe0369d48b94f0341"
+size_bytes = 13603
+line_count = 189
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 114
-link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
+link_count = 121
+link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
 id = "DOC-0004"
