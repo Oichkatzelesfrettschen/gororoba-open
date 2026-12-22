@@ -35,3 +35,15 @@ Residual.
   freshness check reads only files its jobs write. registry/markdown_export
   holds 22 further copies that the export target leaves unchanged. Their audit is
   a separate work item.
+
+Local review (head 5f0fd87b, tier T2, one brief with five claims).
+- agy, gemini-4-neon-low: claims 1, 2, 4 and 5 hold, with C-771 and the contract
+  compared field by field against the database. Claim 3 falsified:
+  registry/knowledge_sources.toml also refreshes the digests of four documents
+  this branch leaves alone (DOC-0001, DOC-0002, DOC-0003, DOC-0039). Survives as a
+  record: #365 changed those documents on main without the export target, which
+  registry/AGENTS.md requires to run whole, and no hosted check reads that file.
+- opencode, nemotron-3.5-lightning-free: claims 3, 4 and 5 hold; claim 2 unproven,
+  since its sandbox refused sqlite3 (agy ran the comparison). It calls claim 1
+  falsified by docs_external_sources_wow_signal_sources.rs. Boundary: that file is
+  one of the unwritten mirrors the claim excludes and "Residual" names.
