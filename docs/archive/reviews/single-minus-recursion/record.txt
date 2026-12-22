@@ -16,9 +16,11 @@ Claims
 
 Findings and dispositions
 
-1. agy 1 and Savant F1, overflow without a stated bound: fixed. The functions
-   accept at most 24 momenta with components up to 2^26 and panic beyond; two
-   tests cover the bound.
+1. agy 1 and Savant F1, overflow without a stated bound: fixed in the
+   functions that read momenta. They accept at most 24 momenta with components
+   up to 2^26, so partial sums stay below 2^31 and brackets below 2^63. The
+   survey stores 4^(n-2) assignments and accepts n = 3 to 12; the library
+   function enumerate_chambers keeps its unbounded argument.
 2. agy 2 and Savant F3, no test past n = 8: boundary. The code has no branch
    on n past 2, and the pull request states the range.
 3. agy 3 and Savant F4, a partition of weight 0 reads none of its brackets, so
@@ -33,15 +35,20 @@ Findings and dispositions
 7. Savant F7, evaluate_r1_closed_form accepts values other than signs:
    boundary, present before this change.
 8. Savant F8, "for any momenta": fixed.
-9. Savant F9, the survey printed NaN for n < 3: fixed, it exits with status 2.
+9. Savant F9, the survey printed NaN for n < 3: fixed by the same range.
 10. Savant F10 and agy, names of assignments and formula values: fixed in the
    printed lines and in the documentation of region_one_signs.
 11. Savant, sg in the tests repeats the sign of a bracket: kept, as an
    independent control.
-12. agy's count, 96 sign assignments reached at n = 6 against 95 in the brief:
+12. Savant, the n = 4 identity also stands in the cd_kernel tests, and
+   region_one_signs reads the signs that vertices reads: kept. The kernel test
+   does not use the recursion, and the separate function is the independent
+   side of the comparison.
+13. agy's count, 96 sign assignments reached at n = 6 against 95 in the brief:
    both are lower bounds from sampling, and the change states neither.
 
 Measured
 
-cargo test -p gororoba_algebra --release --lib amplitudes: 8 tests pass.
+cargo test -p gororoba_algebra --release --lib amplitudes: 8 tests pass, in release
+and in debug, where integer overflow panics.
 cargo clippy with warnings denied on the library and the survey: clean.

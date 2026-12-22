@@ -14,8 +14,9 @@ fn main() {
     let args = Args::parse();
     let n = args.n;
 
-    if n < 3 {
-        eprintln!("the amplitude needs n >= 3");
+    // The survey stores 4^(n-2) assignments.
+    if !(3..=12).contains(&n) {
+        eprintln!("n must lie in 3..=12");
         std::process::exit(2);
     }
     println!("Surveying Amplitude Chambers for n={} gluons...", n);
