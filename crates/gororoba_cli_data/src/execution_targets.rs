@@ -3,6 +3,7 @@
 use anyhow::{Context, Result, bail};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeSet, fs, path::Path};
+use text_policy::clean_text;
 use toml::{Table, Value};
 
 /// Resolve workspace tests and benches together with retained external receipts.
@@ -233,25 +234,8 @@ fn value_to_string(value: &Value) -> String {
     }
 }
 
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        let code = ch as u32;
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if code < 32 {
-            out.push(' ');
-        } else if code <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{code:04X}"));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")

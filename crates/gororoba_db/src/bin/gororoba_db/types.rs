@@ -384,7 +384,7 @@ pub(crate) enum ClaimMutationAction {
         /// Claim id (e.g., C-441).
         #[arg(long)]
         id: String,
-        /// New status_note text. Plain ASCII; no smart quotes.
+        /// New status_note text. Emoji-free UTF-8; no smart quotes.
         #[arg(long)]
         status_note: String,
         /// Reviewer name. Defaults to $USER.
