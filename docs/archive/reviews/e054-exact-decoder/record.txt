@@ -39,6 +39,30 @@ Findings and dispositions
    with a 3.6 percent error of the legacy table: corrected here to 2.5
    percent, 23123279 against 22567393.
 
+Later readers
+
+The free opencode/subq-savant-1.4-free reader and grok, high effort, read
+c7bd8e79 with the dispositions above. Both recomputed the unit sphere bound,
+the C-777 identity and the 2.5 percent, and compared the four records with the
+store, the exports, the mirrors and the appendices.
+
+8. Both, the test that C-543 names still holds the wrong coefficient: pull
+   request 373 corrects it and merges first.
+9. Both, the C-796 note concluded "every chunk" from "each nonzero chunk":
+   fixed.
+10. grok, the filterbank and the synthesis table printed claim C-778, which is
+   a vorticity claim: fixed, C-796.
+11. grok, the compatibility text stored with C-796 keeps the old note:
+   boundary. The export overwrites it from the note column.
+12. grok, the store's row of lacuna L-785 keeps the old text: boundary.
+   registry/lacunae.toml is the source of that lane, and only
+   gororoba-db build reads it, which this repository forbids for a refresh.
+13. Savant, claim 5 of the brief predates the C-543 correction: accepted, the
+   changed claims are C-543, C-777 and C-796.
+14. Savant, no registry record states p = 1: accepted, the program prints it.
+15. Savant and grok, further files with the old percentages under
+   data/output/audit and reports: boundary, dated audit outputs.
+
 Measured
 
 On a cloud build machine: at 216adab9, after the merge of main,
