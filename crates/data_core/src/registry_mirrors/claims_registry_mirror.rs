@@ -4348,7 +4348,7 @@
 //!
 //! - Status: `Refuted`
 //! - Last verified: 2026-02-09
-//! - Statement: Legacy Monstrous Moonshine Claims Assessment: Four legacy CSVs claim connections between Cayley-Dickson algebras and the Monster group. Findings: (1) 'Spin Foam Amplitudes vs Monster Group Coefficients' column 'Spin Foam Amplitude' is exactly ln(n+1)/1000 -- a trivial logarithmic function unrelated to spin foams (Ponzano-Regge, Turaev-Viro, or EPRL models). (2) The 'Scaled Monster Coeffs' column correctly reproduces j-function coefficients c(1)..c(9) divided by 1e9, but c(10) has a 3.6% error (23123279 vs 22312779). (3) Comparing logarithmic growth (spin foam column) to exponential growth (j-coefficients ~ exp(4*pi*sqrt(n))) is mathematically meaningless. (4) The 'Monstrous Moonshine and Infinite-Dimensional Extensions' CSV claims Moonshine structure at CD dims 16384..262144 without exhibiting any vertex operator algebra, j-function coefficient match, or Monster group representation. (5) The Griess algebra dimension 196884 = 2^2 * 3^3 * 1823 is NOT a power of 2, so is NOT a CD algebra. (6) No j-function coefficient is a power of 2. The actual CD-Monster path goes through E8 -> Leech lattice (Borcherds), not through high-dimensional CD algebras.
+//! - Statement: Legacy Monstrous Moonshine Claims Assessment: Four legacy CSVs claim connections between Cayley-Dickson algebras and the Monster group. Findings: (1) 'Spin Foam Amplitudes vs Monster Group Coefficients' column 'Spin Foam Amplitude' is exactly ln(n+1)/1000 -- a trivial logarithmic function unrelated to spin foams (Ponzano-Regge, Turaev-Viro, or EPRL models). (2) The 'Scaled Monster Coeffs' column correctly reproduces j-function coefficients c(1)..c(9) divided by 1e9, but c(10) has a 2.5% error (23123279 vs 22567393). (3) Comparing logarithmic growth (spin foam column) to exponential growth (j-coefficients ~ exp(4*pi*sqrt(n))) is mathematically meaningless. (4) The 'Monstrous Moonshine and Infinite-Dimensional Extensions' CSV claims Moonshine structure at CD dims 16384..262144 without exhibiting any vertex operator algebra, j-function coefficient match, or Monster group representation. (5) The Griess algebra dimension 196884 = 2^2 * 3^3 * 1823 is NOT a power of 2, so is NOT a CD algebra. (6) No j-function coefficient is a power of 2. The actual CD-Monster path goes through E8 -> Leech lattice (Borcherds), not through high-dimensional CD algebras.
 //! - Where stated: `crates/algebra_analysis/src/legacy_crossval.rs` (test_moonshine_j_function_coefficients, test_moonshine_spin_foam_column_is_trivial, test_moonshine_cd_connection_assessment)
 //! - What would verify/refute it:
 //!
@@ -6220,8 +6220,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-15
-//! - Statement: The nonzero region R1 for single-minus gluon amplitudes corresponds to the zero-imbalance locus of the associated sign-graph logic.
-//! - Where stated: Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176).
+//! - Statement: In the region R1 the product formula for single-minus gluon amplitudes (arXiv:2602.12176, equation 39) is nonzero exactly on the sign assignments of imbalance 0. This is an identity of the formula: each factor is half the sum of two signs and vanishes exactly when they differ.
+//! - Where stated: `crates/gororoba_algebra/src/physics/amplitudes.rs`, Amplitude Imbalance Survey CLI (`crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs`), Single-minus gluon preprint (2602.12176).
 //! - What would verify/refute it:
 //!
 //! ## C-778
@@ -6372,8 +6372,8 @@
 //!
 //! - Status: `Refuted`
 //! - Last verified: 2026-02-18
-//! - Statement: Signal chunks projected onto the Leech Lattice (Lambda_24) via Babai CVP show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test.
-//! - Where stated: `crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/algebra_experimental/src/leech_lattice.rs`, `crates/algebra_experimental/src/golay_code.rs`
+//! - Statement: Signal chunks projected onto the Leech Lattice (Lambda_24) by nearest-vector decoding show statistically different deep hole fractions between structured (ON-source) and noise-only (OFF-source) pointings at p < 0.05 in a two-proportion z-test.
+//! - Where stated: `crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/gororoba_algebra/src/construction/leech_lattice.rs`, `crates/gororoba_algebra/src/construction/golay_code.rs`
 //! - What would verify/refute it:
 //!
 //! ## C-797

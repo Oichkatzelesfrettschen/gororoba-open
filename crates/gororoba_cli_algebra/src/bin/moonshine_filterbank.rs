@@ -224,7 +224,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("\nWrote {output}");
 
             // Verdict
-            println!("\n=== C-778 Verdict ===");
+            println!("\n=== C-796 Verdict ===");
             if p_value < 0.05 {
                 println!("CONFIRMED: Deep hole fraction differs (p={p_value:.6} < 0.05).");
                 println!("  Moonshine filter discriminates ON from OFF.");

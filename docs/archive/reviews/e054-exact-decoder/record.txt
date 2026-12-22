@@ -1,0 +1,76 @@
+Review record: E-054 replayed with the exact Leech decoder
+
+Pull request 375, branch registry/e054-exact-decoder. Two readers read one
+brief (brief.txt beside this file) at 216adab9: agy on gemini-4-neon-low, and
+the free opencode-go/subq-savant-1.4-free reader.
+
+Claims
+
+1. Every nonzero chunk is a shallow hole. Both: holds; agy proved it by the
+   triangle inequality and read the thresholds in the program.
+2. The counts and the digest agree everywhere. agy: falsified for files that
+   the export does not write, see finding 1.
+3. The records say what the replay shows. agy: narrowed, see findings 2 and 3.
+4. C-777 is an identity of the product formula. agy: holds.
+5. The large diffs are renumbered ids. agy: holds; without ids only C-777 and
+   C-796 change, and C-1797 to C-1804 were on main.
+
+Findings and dispositions
+
+1. agy 1, seven files still state 1.5 and 1.6 percent: boundary. The export
+   pipeline writes none of them. Last written on 2026-05-10:
+   crates/data_core/src/registry_mirrors/docs_insights.rs. On 2026-03-01: the
+   claims, experiments and insights appendices of docs/latex/arxiv, the arXiv
+   submission package. On 2026-06-10: the three files under
+   registry/markdown_export. They stand as snapshots of those
+   dates; pull request 376 has since removed
+   docs_insights.rs.
+2. agy 1, second part, "15/1000" in the C-796 note became a reference path in
+   the atoms and edges: fixed. The note writes the counts in words, and no
+   registry TOML holds the token.
+3. agy 2, a chunk of norm 0 is not normalized: fixed, the note and the I-093
+   summary say "nonzero chunk".
+4. agy 2, the title of I-093 says "at Low SNR": open. The sentence is true and
+   narrower than the summary, and gororoba-db has no command that corrects a
+   title.
+5. agy's check for the future, that a unit vector lies at squared distance 1:
+   present as a test since pull request 368. gororoba-math proves it for the
+   Leech lattice in pull request 388.
+6. Savant's report restates the records and names tests that exist.
+7. Pull request 373 found the wrong tenth coefficient of j in claim C-543,
+   with a 3.6 percent error of the legacy table: corrected here to 2.5
+   percent, 23123279 against 22567393.
+
+Later readers
+
+The free opencode/subq-savant-1.4-free reader and grok, high effort, read
+c7bd8e79 with the dispositions above. Both recomputed the unit sphere bound,
+the C-777 identity and the 2.5 percent, and compared the four records with the
+store, the exports, the mirrors and the appendices.
+
+8. Both, the test that C-543 names still holds the wrong coefficient: pull
+   request 373 (48c84ab7) corrected it on main.
+9. Both, the C-796 note concluded "every chunk" from "each nonzero chunk":
+   fixed.
+10. grok, the filterbank printed claim C-778, which is a vorticity claim:
+   fixed, C-796. The labels C-774 to C-778 in wow_sedenion_synthesis.rs follow
+   an older numbering and match no registry claim: open, left as they are.
+11. grok, the compatibility text stored with C-796 keeps the old note:
+   boundary. The export overwrites it from the note column.
+12. grok, the store's row of lacuna L-785 keeps the old text: boundary.
+   registry/lacunae.toml is the source of that lane, and only
+   gororoba-db build reads it, which this repository forbids for a refresh.
+13. Savant, claim 5 of the brief predates the C-543 correction: accepted, the
+   changed claims are C-543, C-777 and C-796.
+14. Savant, no registry record states p = 1: accepted, the program prints it.
+15. Savant and grok, further files with the old percentages under
+   data/output/audit and reports: boundary, dated audit outputs.
+
+Measured
+
+On a cloud build machine: at 216adab9, after the merge of main,
+make registry-export-markdown changed only conflict_markers.toml and
+lacunae.toml, which main had left stale. After the corrections of C-796,
+I-093 and C-543, the last at 48eb783b: make registry-export-markdown, generate-latex,
+make registry-verify-mirrors and make registry-verify-knowledge-atoms pass,
+and gororoba-db xref dangling finds none.

@@ -5,10 +5,10 @@
 updated = "deterministic"
 authoritative = true
 status = "active"
-lacuna_count = 317
-open_count = 146
+lacuna_count = 318
+open_count = 147
 high_priority_count = 186
-medium_priority_count = 125
+medium_priority_count = 126
 low_priority_count = 6
 origin_kind_count = 4
 
@@ -232,8 +232,8 @@ related_marker_ids = []
 id = "L-785"
 origin = "legacy_manual"
 area = "topology"
-title = "Moonshine filter needs higher SNR or different projection"
-description = "E-054 Leech Lattice CVP at SNR=0.1: ON (1.5% deep) vs OFF (1.6% deep), p=0.856. Monster Group symmetry does not discriminate at astrophysical SNR. Possible future work with turboSETI real data at higher SNR. DEFERRED: Research frontier requiring higher-SNR data not currently available."
+title = "Moonshine filter needs a projection that keeps chunk amplitude"
+description = "E-054 normalizes each chunk to the unit sphere, and every unit vector lies at squared distance exactly 1 from the Leech lattice, so the deep hole fraction is 0 in both arms at every SNR. Higher SNR cannot separate them. DEFERRED: a projection that keeps the chunk amplitude, or a statistic other than the hole class, would be a new hypothesis with its own prediction."
 priority = "low"
 status = "deferred"
 claim_refs = []
@@ -2681,6 +2681,18 @@ related_marker_ids = ["CM-0088"]
 historical_marker_ids = ["CM-0089", "CM-0090"]
 
 [[lacuna]]
+id = "L-CM-v1-4b3044da75294f6e2cf7c946c35a87dac672fd7bf2161e9fa0a0d5f06c2feb80"
+origin = "conflict_marker_scan"
+area = "consistency"
+title = "Resolve section_polarity_conflict in docs/PHASE1_REMAINING_ROADMAP.md"
+description = "Section contains both positive and negative validation language."
+priority = "medium"
+status = "open"
+claim_refs = ["C-657", "C-670"]
+source_refs = ["registry/docs_root_narratives.toml", "docs/PHASE1_REMAINING_ROADMAP.md"]
+related_marker_ids = ["CM-0117"]
+
+[[lacuna]]
 id = "L-CM-v1-4cb3255a9f1558438a140be87a4898a536dea081a5c9494b780dc900449b01af"
 origin = "conflict_marker_scan"
 area = "consistency"
@@ -3025,7 +3037,7 @@ related_marker_ids = ["CM-0025"]
 
 [[lacuna]]
 id = "L-CM-v1-7fa8e4bb6234dcef5162f8d88733391eeae7a9e22feb6692a005e2c83f34c7ad"
-origin = "conflict_marker_scan"
+origin = "conflict_marker_history"
 area = "consistency"
 title = "Resolve section_polarity_conflict in docs/PHASE1_REMAINING_ROADMAP.md"
 description = "Section contains both positive and negative validation language."
@@ -3033,7 +3045,7 @@ priority = "medium"
 status = "open"
 claim_refs = ["C-657", "C-670"]
 source_refs = ["registry/docs_root_narratives.toml", "docs/PHASE1_REMAINING_ROADMAP.md"]
-related_marker_ids = ["CM-0117"]
+related_marker_ids = []
 historical_marker_ids = ["CM-0117", "CM-0118"]
 
 [[lacuna]]

@@ -41961,735 +41961,735 @@ target_kind = "rust_source_path"
 id = "CED-05994"
 claim_id = "C-777"
 edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs"
+target_ref = "amplitudes.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-05995"
+claim_id = "C-777"
+edge_role = "where_stated"
+target_ref = "crates/gororoba_algebra/src/physics/amplitudes.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-05996"
+claim_id = "C-777"
+edge_role = "where_stated"
+target_ref = "crates/gororoba_cli_algebra/src/bin/amplitude_imbalance_survey.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-05997"
 claim_id = "C-778"
 edge_role = "cross_reference"
 target_ref = "E-038"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-05996"
+id = "CED-05998"
 claim_id = "C-778"
 edge_role = "where_stated"
 target_ref = "crates/cd_spin_bridge/src/qgp_model.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-05997"
+id = "CED-05999"
 claim_id = "C-778"
 edge_role = "where_stated"
 target_ref = "qgp_model.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-05998"
+id = "CED-06000"
 claim_id = "C-779"
 edge_role = "cross_reference"
 target_ref = "E-038"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-05999"
+id = "CED-06001"
 claim_id = "C-779"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/lhc_2025_qgp_synthesis.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06000"
+id = "CED-06002"
 claim_id = "C-779"
 edge_role = "where_stated"
 target_ref = "lhc_2025_qgp_synthesis.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06001"
+id = "CED-06003"
 claim_id = "C-780"
 edge_role = "cross_reference"
 target_ref = "E-056"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06002"
+id = "CED-06004"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "acoustic_metric.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06003"
+id = "CED-06005"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/lattice_hawking_sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06004"
+id = "CED-06006"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "crates/gr_core/src/acoustic_metric.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06005"
+id = "CED-06007"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "crates/gr_core/src/lattice_hawking.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06006"
+id = "CED-06008"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "lattice_hawking.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06007"
+id = "CED-06009"
 claim_id = "C-780"
 edge_role = "where_stated"
 target_ref = "lattice_hawking_sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06008"
+id = "CED-06010"
 claim_id = "C-781"
 edge_role = "cross_reference"
 target_ref = "E-057"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06009"
+id = "CED-06011"
 claim_id = "C-781"
 edge_role = "where_stated"
 target_ref = "algebra_entropy_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06010"
+id = "CED-06012"
 claim_id = "C-781"
 edge_role = "where_stated"
 target_ref = "crates/algebra_analysis/src/entropy_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06011"
+id = "CED-06013"
 claim_id = "C-781"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_algebra/src/bin/algebra_entropy_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06012"
+id = "CED-06014"
 claim_id = "C-781"
 edge_role = "where_stated"
 target_ref = "entropy_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06013"
+id = "CED-06015"
 claim_id = "C-782"
 edge_role = "cross_reference"
 target_ref = "C-706"
 target_kind = "claim_ref"
 
 [[edge]]
-id = "CED-06014"
+id = "CED-06016"
 claim_id = "C-782"
 edge_role = "cross_reference"
 target_ref = "E-058"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06015"
+id = "CED-06017"
 claim_id = "C-782"
 edge_role = "where_stated"
 target_ref = "chsh_betti_bridge.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06016"
+id = "CED-06018"
 claim_id = "C-782"
 edge_role = "where_stated"
 target_ref = "chsh_betti_sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06017"
+id = "CED-06019"
 claim_id = "C-782"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/chsh_betti_sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06018"
+id = "CED-06020"
 claim_id = "C-782"
 edge_role = "where_stated"
 target_ref = "crates/spectral_core/src/chsh_betti_bridge.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06019"
+id = "CED-06021"
 claim_id = "C-783"
 edge_role = "cross_reference"
 target_ref = "E-059"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06020"
+id = "CED-06022"
 claim_id = "C-783"
 edge_role = "verification_rule"
 target_ref = "107/65/0"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06021"
+id = "CED-06023"
 claim_id = "C-783"
 edge_role = "verification_rule"
 target_ref = "5.2527/5.0136/0.0"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06022"
+id = "CED-06024"
 claim_id = "C-783"
 edge_role = "verification_rule"
 target_ref = "5.2538/5.0158/0.0"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06023"
+id = "CED-06025"
 claim_id = "C-783"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/meltdown_pulsed_gate.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06024"
+id = "CED-06026"
 claim_id = "C-783"
 edge_role = "where_stated"
 target_ref = "crates/spectral_core/src/pde_surrogates.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06025"
+id = "CED-06027"
 claim_id = "C-783"
 edge_role = "where_stated"
 target_ref = "meltdown_pulsed_gate.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06026"
+id = "CED-06028"
 claim_id = "C-783"
 edge_role = "where_stated"
 target_ref = "pde_surrogates.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06027"
+id = "CED-06029"
 claim_id = "C-784"
 edge_role = "cross_reference"
 target_ref = "E-071"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06028"
-claim_id = "C-784"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06029"
-claim_id = "C-784"
-edge_role = "where_stated"
-target_ref = "data/csv/zd_resonance_real_distribution.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06030"
 claim_id = "C-784"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06031"
 claim_id = "C-784"
 edge_role = "where_stated"
-target_ref = "zd_resonance_real_distribution.csv"
+target_ref = "data/csv/zd_resonance_real_distribution.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06032"
+claim_id = "C-784"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06033"
+claim_id = "C-784"
+edge_role = "where_stated"
+target_ref = "zd_resonance_real_distribution.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06034"
 claim_id = "C-785"
 edge_role = "cross_reference"
 target_ref = "E-071"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06033"
-claim_id = "C-785"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06034"
-claim_id = "C-785"
-edge_role = "where_stated"
-target_ref = "data/csv/zd_resonance_real_distribution.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06035"
 claim_id = "C-785"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06036"
 claim_id = "C-785"
 edge_role = "where_stated"
-target_ref = "zd_resonance_real_distribution.csv"
+target_ref = "data/csv/zd_resonance_real_distribution.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06037"
+claim_id = "C-785"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06038"
+claim_id = "C-785"
+edge_role = "where_stated"
+target_ref = "zd_resonance_real_distribution.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06039"
 claim_id = "C-786"
 edge_role = "cross_reference"
 target_ref = "E-071"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06038"
-claim_id = "C-786"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06039"
-claim_id = "C-786"
-edge_role = "where_stated"
-target_ref = "data/csv/zd_resonance_real_distribution.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06040"
 claim_id = "C-786"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06041"
 claim_id = "C-786"
 edge_role = "where_stated"
-target_ref = "zd_resonance_real_distribution.csv"
+target_ref = "data/csv/zd_resonance_real_distribution.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06042"
+claim_id = "C-786"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06043"
+claim_id = "C-786"
+edge_role = "where_stated"
+target_ref = "zd_resonance_real_distribution.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06044"
 claim_id = "C-787"
 edge_role = "cross_reference"
 target_ref = "E-061"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06043"
+id = "CED-06045"
 claim_id = "C-787"
 edge_role = "verification_rule"
 target_ref = "L-band/large-scale"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06044"
-claim_id = "C-787"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06045"
-claim_id = "C-787"
-edge_role = "where_stated"
-target_ref = "data/csv/wow_followup_snr.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06046"
 claim_id = "C-787"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06047"
 claim_id = "C-787"
 edge_role = "where_stated"
-target_ref = "wow_followup_snr.csv"
+target_ref = "data/csv/wow_followup_snr.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06048"
+claim_id = "C-787"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06049"
+claim_id = "C-787"
+edge_role = "where_stated"
+target_ref = "wow_followup_snr.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06050"
 claim_id = "C-788"
 edge_role = "cross_reference"
 target_ref = "E-060"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06049"
-claim_id = "C-788"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06050"
-claim_id = "C-788"
-edge_role = "where_stated"
-target_ref = "data/csv/zd_resonance_real_distribution.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06051"
 claim_id = "C-788"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06052"
 claim_id = "C-788"
 edge_role = "where_stated"
-target_ref = "zd_resonance_real_distribution.csv"
+target_ref = "data/csv/zd_resonance_real_distribution.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06053"
+claim_id = "C-788"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06054"
+claim_id = "C-788"
+edge_role = "where_stated"
+target_ref = "zd_resonance_real_distribution.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06055"
 claim_id = "C-789"
 edge_role = "cross_reference"
 target_ref = "C-071"
 target_kind = "claim_ref"
 
 [[edge]]
-id = "CED-06054"
+id = "CED-06056"
 claim_id = "C-789"
 edge_role = "verification_rule"
 target_ref = "1/5045"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06055"
+id = "CED-06057"
 claim_id = "C-789"
 edge_role = "verification_rule"
 target_ref = "1/N"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06056"
-claim_id = "C-789"
-edge_role = "where_stated"
-target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06057"
-claim_id = "C-789"
-edge_role = "where_stated"
-target_ref = "data/csv/zd_resonance_real_distribution.csv"
-target_kind = "csv_artifact_path"
-
-[[edge]]
 id = "CED-06058"
 claim_id = "C-789"
 edge_role = "where_stated"
-target_ref = "rho_ghost_fft.rs"
+target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06059"
 claim_id = "C-789"
 edge_role = "where_stated"
-target_ref = "zd_resonance_real_distribution.csv"
+target_ref = "data/csv/zd_resonance_real_distribution.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
 id = "CED-06060"
+claim_id = "C-789"
+edge_role = "where_stated"
+target_ref = "rho_ghost_fft.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06061"
+claim_id = "C-789"
+edge_role = "where_stated"
+target_ref = "zd_resonance_real_distribution.csv"
+target_kind = "csv_artifact_path"
+
+[[edge]]
+id = "CED-06062"
 claim_id = "C-790"
 edge_role = "cross_reference"
 target_ref = "E-062"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06061"
+id = "CED-06063"
 claim_id = "C-790"
 edge_role = "where_stated"
 target_ref = "cwt_ghost_analysis.py"
 target_kind = "python_source_path"
 
 [[edge]]
-id = "CED-06062"
+id = "CED-06064"
 claim_id = "C-790"
 edge_role = "where_stated"
 target_ref = "cwt_ghost_validation.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
-id = "CED-06063"
+id = "CED-06065"
 claim_id = "C-790"
 edge_role = "where_stated"
 target_ref = "data/csv/cwt_ghost_validation.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
-id = "CED-06064"
+id = "CED-06066"
 claim_id = "C-790"
 edge_role = "where_stated"
 target_ref = "src/scripts/analysis/cwt_ghost_analysis.py"
 target_kind = "python_source_path"
 
 [[edge]]
-id = "CED-06065"
+id = "CED-06067"
 claim_id = "C-791"
 edge_role = "verification_rule"
 target_ref = "14/20"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06066"
+id = "CED-06068"
 claim_id = "C-791"
 edge_role = "verification_rule"
 target_ref = "N/A"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06067"
+id = "CED-06069"
 claim_id = "C-791"
 edge_role = "where_stated"
 target_ref = "alice_pbpb_raa_0to5pct_baseline.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
-id = "CED-06068"
+id = "CED-06070"
 claim_id = "C-791"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06069"
+id = "CED-06071"
 claim_id = "C-791"
 edge_role = "where_stated"
 target_ref = "data/external/cms_oo_raa/alice_pbpb_raa_0to5pct_baseline.csv"
 target_kind = "csv_artifact_path"
 
 [[edge]]
-id = "CED-06070"
+id = "CED-06072"
 claim_id = "C-791"
 edge_role = "where_stated"
 target_ref = "rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06071"
+id = "CED-06073"
 claim_id = "C-792"
 edge_role = "cross_reference"
 target_ref = "E-063"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06072"
+id = "CED-06074"
 claim_id = "C-792"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli/src/bin/zd_resonance/cuda.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06073"
+id = "CED-06075"
 claim_id = "C-792"
 edge_role = "where_stated"
 target_ref = "crates/spectral_core/src/ghost_spectral.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06074"
+id = "CED-06076"
 claim_id = "C-792"
 edge_role = "where_stated"
 target_ref = "cuda.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06075"
+id = "CED-06077"
 claim_id = "C-792"
 edge_role = "where_stated"
 target_ref = "ghost_spectral.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06076"
+id = "CED-06078"
 claim_id = "C-793"
 edge_role = "cross_reference"
 target_ref = "E-063"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06077"
+id = "CED-06079"
 claim_id = "C-793"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06078"
+id = "CED-06080"
 claim_id = "C-793"
 edge_role = "where_stated"
 target_ref = "crates/spectral_core/src/ghost_spectral.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06079"
+id = "CED-06081"
 claim_id = "C-793"
 edge_role = "where_stated"
 target_ref = "ghost_spectral.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06080"
+id = "CED-06082"
 claim_id = "C-793"
 edge_role = "where_stated"
 target_ref = "rho_ghost_fft.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06081"
+id = "CED-06083"
 claim_id = "C-794"
 edge_role = "cross_reference"
 target_ref = "E-052"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06082"
+id = "CED-06084"
 claim_id = "C-794"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_algebra/src/bin/pathion_sink_test.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06083"
+id = "CED-06085"
 claim_id = "C-794"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_engine/src/simulation/mod.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06084"
+id = "CED-06086"
 claim_id = "C-794"
 edge_role = "where_stated"
 target_ref = "mod.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06085"
+id = "CED-06087"
 claim_id = "C-794"
 edge_role = "where_stated"
 target_ref = "pathion_sink_test.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06086"
+id = "CED-06088"
 claim_id = "C-795"
 edge_role = "cross_reference"
 target_ref = "E-053"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06087"
+id = "CED-06089"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06088"
+id = "CED-06090"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "cayley_dickson.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06089"
+id = "CED-06091"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "chirality_lock_test.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06090"
+id = "CED-06092"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "crates/cd_kernel/src/cayley_dickson.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06091"
+id = "CED-06093"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "crates/cd_kernel/src/cayley_dickson/mod.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06092"
+id = "CED-06094"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_algebra/src/bin/chirality_lock_test.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06093"
+id = "CED-06095"
 claim_id = "C-795"
 edge_role = "where_stated"
 target_ref = "mod.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06094"
+id = "CED-06096"
 claim_id = "C-796"
 edge_role = "cross_reference"
 target_ref = "E-054"
 target_kind = "experiment_ref"
 
 [[edge]]
-id = "CED-06095"
-claim_id = "C-796"
-edge_role = "verification_rule"
-target_ref = "15/1000"
-target_kind = "generic_reference"
-
-[[edge]]
-id = "CED-06096"
-claim_id = "C-796"
-edge_role = "verification_rule"
-target_ref = "16/1000"
-target_kind = "generic_reference"
-
-[[edge]]
 id = "CED-06097"
 claim_id = "C-796"
 edge_role = "where_stated"
-target_ref = "crates/algebra_experimental/src/golay_code.rs"
+target_ref = "crates/gororoba_algebra/src/construction/golay_code.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06098"
 claim_id = "C-796"
 edge_role = "where_stated"
-target_ref = "crates/algebra_experimental/src/leech_lattice.rs"
+target_ref = "crates/gororoba_algebra/src/construction/leech_lattice.rs"
 target_kind = "rust_source_path"
 
 [[edge]]

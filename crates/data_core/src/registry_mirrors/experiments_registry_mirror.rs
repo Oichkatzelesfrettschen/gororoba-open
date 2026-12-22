@@ -914,7 +914,7 @@
 //! - Claims: C-796
 //!
 //! Method:
-//! Project 1000 synthetic ON-source chunks (Gaussian noise + harmonic signal at SNR=0.1) and 1000 OFF-source chunks (pure noise) onto Leech Lattice via Babai CVP. Classify hole types, compute deep hole fractions. Two-proportion z-test for statistical significance.
+//! Normalize 1000 synthetic ON-source chunks (uniform noise plus a harmonic signal at SNR=0.1) and 1000 OFF-source chunks (uniform noise) to the unit sphere and find the nearest Leech lattice vector of each exactly. Classify hole types and compare the deep hole fractions of the two arms with a two-proportion z-test. Every unit vector lies at squared distance exactly 1 from the lattice, so both fractions are 0.
 //!
 //! Run command:
 //! ```bash

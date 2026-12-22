@@ -3,7 +3,7 @@
 
 \section{Claims Evidence Matrix}\label{sec:claims-appendix}
 
-Total claims: 1609.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (129), Refuted (124), Superseded (32), Theoretical (3), Verified (1248).
+Total claims: 1617.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (132), Refuted (125), Superseded (32), Theoretical (3), Verified (1252).
 
 \begin{longtable}{|l|p{7cm}|l|l|l|}
 \hline
@@ -1684,7 +1684,23 @@ C-1795 & In the 128D Cayley-Dickson algebra, 6,942 of the 7,875 unordered pairs 
 \hline
 C-1796 & At every Cayley-Dickson dimension D = 2\textasciicircum{}n, a zero divisor has zero coordinates at e\_0 and e\_(D/2)... & Provisional & -- & data/output/audit/c1342-c168-status... \\
 \hline
+C-1797 & In runs that use the E-281 preparation path and its seed-42 fold-0 assignment on THEMIS-A, without... & Provisional & -- & experiments/identifiability/associa... \\
+\hline
+C-1798 & In runs that use the E-281 preparation path and its seed-42 fold-0 assignment on THEMIS-A, without... & Provisional & -- & experiments/identifiability/associa... \\
+\hline
+C-1799 & On THEMIS-A seed 42 fold 0 of the E-281 preparation, the 19 window and 19 slot trend-blind cubic... & Provisional & -- & experiments/identifiability/associa... \\
+\hline
 C-180 & Inner product preservation <ax,ay> =||a||\textasciicircum{}2 <x,y> holds EXACTLY at composition dimensions (dim <=... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+\hline
+C-1800 & The historical operator [L\_a,L\_b] - L\_[a,b] vanishes in associative algebras. On real octonions it... & Verified & -- & src/scripts/analysis/cd\_algebraic\_e... \\
+\hline
+C-1801 & trigintaduonion::mul\_optimized evaluates the 32D Cayley-Dickson product by one doubling level whose... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1802 & The stored sign twist T[k][p] = eps\_k delta\_p eta\_(k\textasciicircum{}p) of cd\_kernel::twisted\_dyadic leaves 92... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1803 & The stored sign twist of cd\_kernel::twisted\_dyadic at dim 32 leaves 372 sign-table corrections, so... & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+\hline
+C-1804 & The FOLDMERGE kernel, a homotopy contraction (p, i, h) of the sedenions onto the octonions,... & Refuted & -- & registry/reports\_narratives.toml... \\
 \hline
 C-181 & Quadratic representation U\_a(x) = 2a(ax) - (a\textasciicircum{}2)x is NOT an algebra endomorphism at any CD... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -1730,7 +1746,7 @@ C-201 & Iterated product norms:||a\textasciicircum{}n||=||a||\textasciicircum{}n
 \hline
 C-202 & Nucleus dimension: at dim<=4 (associative), Nuc(A) = entire algebra. At dim>=8, Nuc(A) = R*e\_0... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-203 & Inner derivation D(a,b)(c) = A(a,b,c) - A(b,a,c) is generically NOT a derivation. The Leibniz rule... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-203 & The alternating associator map x -> A(a,b,x) - A(b,a,x) can fail Leibniz in the real octonions. All... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-204 & Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -1766,13 +1782,13 @@ C-219 & Trace formula: Tr(L\_a) = Tr(R\_a) = dim * Re(a) holds EXACTLY at ALL CD
 \hline
 C-220 & Norm product ratio||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition algebras). At dim>=16,... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-221 & Only trivial idempotents (0 and e\_0) exist in CD algebras: e\_0\textasciicircum{}2 = e\_0 and 0\textasciicircum{}2 = 0 are EXACT at ALL... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-221 & In the standard real Cayley-Dickson tower at dimensions 4 through 128, the idempotents are exactly... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-222 & Commutant dimension dim(C(a)) = \{x : xa = ax\} is EXACTLY 2 at ALL CD dims 4-64 for generic unit a.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-223 & Associator trilinear ratio||A(a,b,c)||/(||a||*||b||*||c||) = 0 at dim=4 (associative). Mean ->... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-224 & Inner derivation space dimension: D(a,b)(x) = A(a,b,x) - A(b,a,x) spans a 0-dim space at dim=4... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-224 & Alternating associator maps span dimension 0 in the real quaternions and 21 in the real octonions.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-225 & Moufang identity (ma)(bm) = m((ab)m): satisfied by ALL basis elements at dim<=8 (Moufang loop). At... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -1998,7 +2014,7 @@ C-335 & Squaring Lipschitz constant: ||a\textasciicircum{}2 - b\textasciicircum{
 \hline
 C-336 & Trace of left multiplication: Tr(L\_a) = dim*Re(a) at ALL CD dims 2-128. Each diagonal entry... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-337 & Inner derivation: D(a,b) = [L\_a, L\_b] - L\_\{[a,b]\} = 0 at dim<=4 (associative) and D != 0 at dim>=8.... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-337 & In the real octonions the inner derivations D(a,b) = [L\_a,L\_b] + [L\_a,R\_b] + [R\_a,R\_b] satisfy... & Verified & -- & crates/cd\_kernel/tests/octonion\_ope... \\
 \hline
 C-338 & Pythagorean decomposition: ||a||\textasciicircum{}2 = Re(a)\textasciicircum{}2 + ||Im(a)||\textasciicircum{}2 at ALL CD dims 2-256. This is trivially... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
@@ -2156,7 +2172,7 @@ C-414 & Adjoint identity `L\_a\textasciicircum{}T = L\_\{conj(a)\}` holds univer
 \hline
 C-415 & Gram spectrum `L\_a L\_a\textasciicircum{}T` is a scalar multiple of identity ||a||\textasciicircum{}2 I iff dim <= 8; eigenvalues... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
-C-416 & The only idempotent elements in any Cayley-Dickson algebra are 0 and 1 (the identity). & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
+C-416 & In the standard Cayley-Dickson tower over an ordered field, the only idempotents at every level are... & Verified & -- & `src/scripts/analysis/cd\_algebraic\_... \\
 \hline
 C-417 & Hypothesis: Ray capture efficiency in fractal metamaterials correlates with Sedenion Zero Divisor... & Closed/Research-Program & -- & `docs/external\_sources/OPEN\_CLAIMS\_... \\
 \hline
@@ -2508,7 +2524,7 @@ C-590 & The imbalance index of the standard Cayley-Dickson tower converges towar
 \hline
 C-591 & CD Non-Commutativity Exhaustive Verification: All standard gamma signatures at dims 4, 8, and 16... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-592 &  & Verified & -- & multiple docs \\
+C-592 & Split-complex numbers (dim=2, gamma=+1) have exactly 2 simple zero-divisor products among the 4... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-593 & Mixed and split-quaternions are non-division algebras with zero-divisors; only standard quaternions... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -2584,7 +2600,7 @@ C-628 & The GPE ground state in a harmonic trap with g=0 (linear case) recovers 
 \hline
 C-629 & Repulsive interactions (g > 0) in the GPE raise the ground state energy above the linear (g=0)... & Verified & -- & `crates/quantum\_core/src/gross\_pita... \\
 \hline
-C-630 &  & Verified & -- & multiple docs \\
+C-630 & The 16-dimensional Cayley-Dickson algebra CdSignature::from\_gammas(\&[1, 1, 1, -1]) has 112 of its... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-631 & In the restricted simple-blade split-octonion census (blades of the form e\_i +/- e\_j), the... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -2878,7 +2894,7 @@ C-775 & The scalar relative polarization parameter P is insufficient to distingu
 \hline
 C-776 & Degenerate kinematic slices in QFT (short-range selection in spin correlation, half-collinear locus... & Verified & -- & STAR spin correlation paper... \\
 \hline
-C-777 & The nonzero region R1 for single-minus gluon amplitudes corresponds to the zero-imbalance locus of... & Verified & -- & Amplitude Imbalance Survey CLI... \\
+C-777 & In the region R1 the product formula for single-minus gluon amplitudes (arXiv:2602.12176, equation... & Verified & -- & `crates/gororoba\_algebra/src/physic... \\
 \hline
 C-778 & QGP vorticity induces a global spin polarization that can be modeled as a biased decoherence... & Verified & -- & QGP Imbalance Bridge... \\
 \hline
@@ -2916,7 +2932,7 @@ C-794 & A Pathionic heat sink (virtual dim-32 scalar absorber coupled to the Sed
 \hline
 C-795 & Macroscopic vortex handedness (helicity sign) is locked to the Sedenion Cayley-Dickson... & Refuted & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
 \hline
-C-796 & Signal chunks projected onto the Leech Lattice (Lambda\_24) via Babai CVP show statistically... & Refuted & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
+C-796 & Signal chunks projected onto the Leech Lattice (Lambda\_24) by nearest-vector decoding show... & Refuted & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
 \hline
 C-797 & Statistical hardening of ghost frequency analysis via 7 independent methods (MAD robust noise... & Verified & -- & `crates/spectral\_core/src/ghost\_spe... \\
 \hline
