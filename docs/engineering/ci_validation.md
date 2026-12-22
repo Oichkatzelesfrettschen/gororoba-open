@@ -58,19 +58,26 @@ local compatibility gate target.
 
 One CI workflow admits pull requests and main pushes, with superseded runs
 canceled per event and ref. Pull requests compile, test and lint the affected
-crates and run governance and documentation checks; benchmark, proof, paper,
-unsafe-survey, Casimir-audit and certificate jobs never run on a pull request.
-The policy job compares the inputs recorded in the native output manifest of
-the Casimir audit with the tree on every run, without a build. To refresh a
-stale manifest, push the input change, dispatch `ci` on the branch with
-`full=true`, and copy `native-output-manifest.toml` from
-`reports/validation/casimir-optics-discrimination-expected/` of the artifact
-`repository-validation-casimir-audit-reports`. A changed output digest in it is
-a finding to explain, and the audit job reports it.
+crates and run governance and documentation checks; benchmark, paper,
+unsafe-survey, Casimir-audit and certificate jobs never run on a pull request,
+and `proofs.yml` runs there on its own paths alone.
 Main pushes route those jobs by changed paths. The nightly schedule covers the
-whole workspace and the paper; the weekly schedule adds proofs, the unsafe
-survey, benchmarks, the Casimir audit and certificates. Explicit full dispatch
-covers everything.
+whole workspace, the paper and the Casimir audit; the weekly schedule adds
+proofs, the unsafe survey, benchmarks and certificates.
+
+The policy job compares the inputs recorded in the native output manifest of
+the Casimir audit with the tree on every run, without a build. When it reports
+a stale manifest, run `make casimir-optics-discrimination-input-refresh` and
+commit the manifest: the target rewrites the input digests in place. The next
+main push or night run replays the audit and fails if an output changed. For a
+change that can alter a result, commit the manifest alone as the last commit
+and dispatch `ci` on the branch before the merge; without `full`, the run
+routes by the last commit and takes the audit and governance jobs (14.5 minutes
+and 20 job-minutes on 2026-12-22). A changed output digest is a finding to
+explain, and the new files stand in the artifact
+`repository-validation-casimir-audit-reports`.
+
+Explicit full dispatch covers everything.
 Pull-request documentation checks render the registry-backed mdBook with a
 two-minute job budget. A separate workflow publishes the full default-feature
 Rust API and book site after successful main CI; Pages deployment requires

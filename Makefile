@@ -7,7 +7,7 @@
 .PHONY: heavy test-inventory
 .PHONY: rust-test rust-clippy rust-semver-check rust-smoke rust-regression miri-cd-kernel dep-audit cargo-deny-check mcp-smoke e027-validate studio-run studio-check profile-tensor-avt x87-strategy-bench x87-strategy-perf x87-strategy-hyperfine x87-strategy-flamegraph x87-givens-microbench x87-givens-microbench-perf jacobi-backend-sweep jacobi-backend-perf jacobi-backend-flamegraph jacobi-backend-samply jacobi-backend-samply-compare gpu-bench gpu-bench-ncu gpu-bench-nsys
 .PHONY: cpu-bench cpu-bench-perf cpu-bench-cachegrind cpu-bench-flamegraph parity-bench parity-report
-.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check casimir-optics-discrimination-input-check casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
+.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check casimir-optics-discrimination-input-check casimir-optics-discrimination-input-refresh casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
 .PHONY: gate-ci-registry gate-ci-rust gate-audit gate-audit-fast
 .PHONY: cache-status cache-sweep cache-sweep-soft cache-purge-exp cache-check cache-check-force
 .PHONY: v6-branch-transport-artifacts pathion-control-artifacts pathion-resonance-artifacts
@@ -481,6 +481,24 @@ casimir-optics-discrimination-input-check: require-ci-validation-authority
 	    { echo "ERROR: $(CASIMIR_NATIVE_MANIFEST) lists no complete source_model_input entries." >&2; exit 1; }; \
 	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
 	    { echo "ERROR: the native output manifest is stale; docs/engineering/ci_validation.md names the refresh route." >&2; exit 1; }
+
+# Rewrites the input digests, producer_sha256 and source_model_identity of the manifest from the tree, without a build.
+# The outputs keep their recorded digests, so the audit lane still has to confirm them.
+casimir-optics-discrimination-input-refresh:
+	@set -eu; \
+	paths="$$(awk '/^\[\[/ { inside = ($$0 == "[[source_model_input]]") } \
+	    inside && $$1 == "path" { gsub(/"/, "", $$3); print $$3 }' $(CASIMIR_NATIVE_MANIFEST))"; \
+	[ -n "$$paths" ]; \
+	digests="$$(sha256sum $$paths)"; \
+	identity="$$(for path in $$paths; do printf '%s\0' "$$path"; cat "$$path"; printf '\0'; done | sha256sum | cut -d ' ' -f 1)"; \
+	manifest="$$(printf '%s\n' "$$digests" | awk -v identity="$$identity" ' \
+	    NR == FNR { digest[$$2] = $$1; next } \
+	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]") } \
+	    $$1 == "producer" || (inside && $$1 == "path") { path = $$3; gsub(/"/, "", path) } \
+	    $$1 == "producer_sha256" || (inside && $$1 == "sha256") { $$0 = $$1 " = \"" digest[path] "\"" } \
+	    $$1 == "source_model_identity" { $$0 = $$1 " = \"sha256:" identity "\"" } \
+	    { print }' - $(CASIMIR_NATIVE_MANIFEST))"; \
+	printf '%s\n' "$$manifest" > $(CASIMIR_NATIVE_MANIFEST)
 
 casimir-optics-discrimination-output-check: require-ci-validation-authority
 	$(CARGO_ENV) cargo run --locked --profile validation -p gororoba_cli_physics \

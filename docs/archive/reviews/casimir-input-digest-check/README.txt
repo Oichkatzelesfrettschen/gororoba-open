@@ -30,7 +30,30 @@ Findings and dispositions
 7. Savant, check: the refresh route omits the directory inside the artifact:
    fixed.
 
-Findings: 7. Fixed 3, boundary 3, confirmation 1.
+A third reader, grok 4.7 high (owner's choice), read 473946cd and attacked the
+timing for iterative work, against measured run times.
+
+8. grok, a stale manifest blocks a pull request until a long run ends, since
+   the guide prescribes a dispatch with full=true: fixed. A make target
+   rewrites the digests from the tree in under a second; run on the stale
+   manifest of 2abe34d9 it gives the bytes the producer wrote in run
+   50959703008. A dispatch without full audits the tip where a result can
+   change; run 51114701054 took 14.5 minutes and 19.9 job-minutes.
+9. grok, the nightly schedule lacks the Casimir audit, so a push run that a
+   later push cancels leaves a gap until the weekly run: fixed. Each schedule
+   selects the lane.
+10. grok, the digest step adds about 5 seconds to the critical path: refuted.
+    The step takes 0 seconds on the hosted runner (run 51130209035).
+11. grok, the guide says that proof jobs never run on a pull request, and
+    proofs.yml does on its own paths: fixed in the guide.
+12. grok, the check trusts the list in the manifest, so a dropped entry passes:
+    boundary. The producer replay on main compares the whole file.
+13. grok, a narrower binding than the whole Cargo.toml and Cargo.lock, the
+    18.8-minute proofs workflow on pull requests that change Cargo.lock, and
+    the 10.9-minute light-4 shard: boundary. Each is separate work outside
+    this diff.
+
+Findings: 13. Fixed 6, boundary 5, refuted 1, confirmation 1.
 
 The recipe accepts the current manifest and rejects a stale one, a missing
 file, a missing digest, a missing path, a doubled digest, a malformed digest, a
