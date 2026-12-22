@@ -22795,7 +22795,7 @@ source_refs = ["BIB-0435", "registry/bibliography.toml::entry/434::BIB-0435"]
 [[artifact_ref]]
 id = "ASOT-3284"
 key = "doi:10.1086/342646"
-title = "BIB-0213 | Gray, R. H. & Ellingsen, S. P. (2002). \"A Search for Periodic Emissions at the Wow Locale.\" ApJ 578, 967-971. | 10.1086/342646"
+title = "BIB-0215 | Gray, R. H. & Ellingsen, S. P. (2002). \"A Search for Periodic Emissions at the Wow Locale.\" ApJ 578, 967-971. | 10.1086/342646"
 status = "citation_only_no_link"
 sha256 = ""
 retrieval_command = ""
@@ -23159,7 +23159,7 @@ source_refs = ["docs/external_sources/NANOGRAV_15YR_PRIMARY_SOURCES.md:27"]
 [[artifact_ref]]
 id = "ASOT-3310"
 key = "doi:10.3847/2515-5172/ac9631"
-title = "BIB-0214 | Perez, K. et al. (2022). \"Breakthrough Listen Observations of the Wow! Signal Region.\" RNAAS 6, 197. | 10.3847/2515-5172/ac9631"
+title = "BIB-0216 | Perez, K. et al. (2022). \"Breakthrough Listen Observations of the Wow! Signal Region.\" RNAAS 6, 197. | 10.3847/2515-5172/ac9631"
 status = "citation_only_no_link"
 sha256 = ""
 retrieval_command = ""

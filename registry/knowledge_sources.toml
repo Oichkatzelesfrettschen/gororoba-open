@@ -21,13 +21,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "8b52f492eba12433fbb8c84edd320c152cb07c13a6f8e2e733e156c7426f5ef9"
-size_bytes = 3215
+sha256 = "40e8287fe938a8553bd8b6643902e4c45aa245048415d95e98a03a233f8e6a24"
+size_bytes = 3325
 line_count = 42
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 21
+link_count = 22
 link_sample = [".github/workflows/ci.yml", ".gitignore", "AGENTS.md", "ci/check_rocq.sh", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "crates/provenance_store/", "proofs.yml"]
 
 [[document]]
@@ -40,14 +40,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "agents.toml"
-sha256 = "b14ad118aa1e3698ed6641f85d85c92bed011184954adcc5d147d9e69542534f"
-size_bytes = 12618
-line_count = 177
+sha256 = "a2d2faf7fd3129585d3c5385fe6323cbe3aabada615d7f5f8407f329d84ad28f"
+size_bytes = 13164
+line_count = 184
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 108
-link_sample = ["*.md", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md", "CLAUDE.md"]
+link_count = 120
+link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
 
 [[document]]
 id = "DOC-0003"
@@ -59,14 +59,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "b14ad118aa1e3698ed6641f85d85c92bed011184954adcc5d147d9e69542534f"
-size_bytes = 12618
-line_count = 177
+sha256 = "a2d2faf7fd3129585d3c5385fe6323cbe3aabada615d7f5f8407f329d84ad28f"
+size_bytes = 13164
+line_count = 184
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 108
-link_sample = ["*.md", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md", "CLAUDE.md"]
+link_count = 120
+link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
 
 [[document]]
 id = "DOC-0004"
@@ -732,14 +732,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "f2c41a476b2ba535f2119e93c96a58282ea2e261398152fbf894f8d4f94c08be"
-size_bytes = 8614
-line_count = 158
+sha256 = "1a3a3a56415a4e2b6170ef7b288f78e7d2f351e4e1c33d544677363554abc027"
+size_bytes = 8838
+line_count = 162
 claim_ref_count = 1
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 34
-link_sample = ["// per Moreno (1997), \"Zero divisors of the Cayley-Dickson algebras over the reals\", J. Algebra 196, Theorem 1.16", "// per data/sources/moreno_1997_zd_paper.txt:1572", "// see DEBT-DUPLICATION class in plans/repo_debt_roadmap_2026_04_11.toml", "// see audit_2026_04_30.csv row 12", "data/external/papers", "landed in commit f79a37fa (cd_kernel/turboquant/cuda migration to gpu_cuda); PR #38 / branch session/wave-c2-cd-kernel-turboquant-cuda-2026-05-15 for cross-link", "registry/terminology_standards.toml"]
+link_count = 37
+link_sample = ["...", "// per Moreno (1997), \"Zero divisors of the Cayley-Dickson algebras over the reals\", J. Algebra 196, Theorem 1.16", "// per data/sources/moreno_1997_zd_paper.txt:1572", "// see DEBT-DUPLICATION class in plans/repo_debt_roadmap_2026_04_11.toml", "// see audit_2026_04_30.csv row 12", "AGENTS.md", "data/external/papers", "landed in commit f79a37fa (cd_kernel/turboquant/cuda migration to gpu_cuda); PR #38 / branch session/wave-c2-cd-kernel-turboquant-cuda-2026-05-15 for cross-link"]
 
 [[document]]
 id = "DOC-0040"

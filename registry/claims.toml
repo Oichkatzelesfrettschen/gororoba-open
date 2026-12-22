@@ -13824,7 +13824,7 @@ last_verified = "2026-02-18"
 statement = "Breakthrough Listen ABACAD cadence at the Wow! signal locale produced no narrowband or wideband detections above threshold in either cadence group, establishing a modern non-detection baseline at 1-12 GHz with 2.5 million channel resolution."
 status = "Verified"
 status_note = "Published result from Perez et al. (2022); manifest CSV parsed correctly; ABACAD cadence filter tested"
-where_stated = "`data/csv/bl_6equj5_gbt_manifest.csv`, `docs/external_sources/WOW_SIGNAL_SOURCES.md`, BIB-0214 (Perez et al. 2022)"
+where_stated = "`data/csv/bl_6equj5_gbt_manifest.csv`, `docs/external_sources/WOW_SIGNAL_SOURCES.md`, BIB-0216 (Perez et al. 2022)"
 
 [[claim]]
 id = "C-772"
