@@ -268,63 +268,67 @@ fn max_component(values: impl Iterator<Item = Complex64>) -> f64 {
 /// Row `2 * left + physical` and column `right` index each matrix, whose
 /// columns are orthonormal, so the chain contracts to the original state up
 /// to one positive global scale and no entry of a partial contraction exceeds
-/// one. Each tensor is divided by its largest component, the triangular
-/// factor carried from the previous site is absorbed, and the columns of the
-/// product are equilibrated before the QR, so bond gauges that cancel across
-/// sites (`diag(1e100, 1e-100)` against its inverse) are never squared or
-/// multiplied into an underflowing partial product. The dropped scale is
-/// irrelevant to every entropy, which normalizes its input.
+/// one. Every bond column carries its scale as a natural logarithm: the factor
+/// of input column `left` is added to the logarithm of the largest entry of
+/// each `(left, right)` slice, and each output column is formed relative to
+/// its own largest term. A bond gauge that cancels across sites therefore
+/// costs no dynamic range, including a site whose entries span more than the
+/// `f64` range (`diag(1e100, 1e-100)` on one bond and its inverse on the
+/// next). A term that underflows is smaller than another term of the same
+/// column by that factor. The dropped scale is irrelevant to every entropy,
+/// which normalizes its input.
 fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex64>>, EntropyError> {
     let mut carry = DMatrix::from_element(1, 1, Complex64::new(1.0, 0.0));
+    let mut carry_log = vec![0.0_f64];
     let mut sites = Vec::with_capacity(state.n_qubits);
     for tensor in &state.tensors {
-        let entries: Vec<Complex64> = tensor
-            .data
-            .iter()
-            .map(|z| Complex64::new(z.re, z.im))
-            .collect();
-        let tensor_scale = max_component(entries.iter().copied());
+        let entry = |left: usize, physical: usize, right: usize| {
+            let z = tensor.data[(left * 2 + physical) * tensor.chi_right + right];
+            Complex64::new(z.re, z.im)
+        };
         let rows = carry.nrows();
         let mut block = DMatrix::<Complex64>::zeros(rows * 2, tensor.chi_right);
-        for j in 0..rows {
-            for physical in 0..2 {
-                for right in 0..tensor.chi_right {
-                    let mut sum = Complex64::new(0.0, 0.0);
-                    for left in 0..tensor.chi_left {
-                        let entry = entries[(left * 2 + physical) * tensor.chi_right + right];
-                        sum += carry[(j, left)] * (entry / tensor_scale);
+        let mut column_log = vec![f64::NEG_INFINITY; tensor.chi_right];
+        for right in 0..tensor.chi_right {
+            let slices: Vec<(usize, f64, f64)> = (0..tensor.chi_left)
+                .filter_map(|left| {
+                    let largest =
+                        max_component((0..2).map(|physical| entry(left, physical, right)));
+                    let log = carry_log[left] + largest.ln();
+                    (largest > 0.0 && log.is_finite()).then_some((left, largest, log))
+                })
+                .collect();
+            let reference = slices
+                .iter()
+                .fold(f64::NEG_INFINITY, |top, &(_, _, log)| top.max(log));
+            for &(left, largest, log) in &slices {
+                let weight = (log - reference).exp();
+                for physical in 0..2 {
+                    let value = entry(left, physical, right) / largest * weight;
+                    for j in 0..rows {
+                        block[(j * 2 + physical, right)] += carry[(j, left)] * value;
                     }
-                    block[(j * 2 + physical, right)] = sum;
                 }
             }
+            let largest = max_component(block.column(right).iter().copied());
+            if largest > 0.0 {
+                for z in block.column_mut(right).iter_mut() {
+                    *z /= largest;
+                }
+                column_log[right] = reference + largest.ln();
+            }
         }
-        let scale = max_component(block.iter().copied());
-        if scale == 0.0 || !scale.is_finite() {
+        let top = column_log.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        if !top.is_finite() {
             return Err(EntropyError::InvalidState);
         }
-        for z in block.iter_mut() {
-            *z /= scale;
-        }
-        let column_scale: Vec<f64> = (0..block.ncols())
-            .map(|column| {
-                let largest = max_component(block.column(column).iter().copied());
-                if largest > 0.0 { largest } else { 1.0 }
-            })
-            .collect();
-        for (column, &factor) in column_scale.iter().enumerate() {
-            for z in block.column_mut(column).iter_mut() {
-                *z /= factor;
-            }
+        for log in &mut column_log {
+            *log -= top;
         }
         let qr = block.qr();
-        let mut triangular = qr.r();
-        for (column, &factor) in column_scale.iter().enumerate() {
-            for z in triangular.column_mut(column).iter_mut() {
-                *z *= factor;
-            }
-        }
+        carry = qr.r();
+        carry_log = column_log;
         sites.push(qr.q());
-        carry = triangular;
     }
     Ok(sites)
 }
@@ -815,6 +819,30 @@ mod tests {
         assert!((mps_prefix_entropy(&state, 1).unwrap() - ln2).abs() < 1e-10);
         assert!((state.measure_entropy(1) - ln2).abs() < 1e-10);
         assert!(!state.is_product_state(1e-10));
+    }
+
+    #[test]
+    fn mps_opposed_gauges_on_both_bonds_of_a_site_keep_every_schmidt_value() {
+        let ln2 = 2.0_f64.ln();
+        for exponent in [1e100, 1e150] {
+            let mut ghz = MatrixProductState::new_zero_state(4);
+            ghz.apply_hadamard(0);
+            for site in 0..3 {
+                ghz.apply_cnot(site, site + 1);
+            }
+            apply_bond_gauge(&mut ghz, 0, &[exponent, 1.0 / exponent]);
+            apply_bond_gauge(&mut ghz, 1, &[1.0 / exponent, exponent]);
+            apply_bond_gauge(&mut ghz, 2, &[exponent, 1.0 / exponent]);
+            let entropies = mps_cut_entropies(&ghz).unwrap();
+            for (cut, &entropy) in entropies.iter().enumerate().take(4).skip(1) {
+                assert!(
+                    (entropy - ln2).abs() < 1e-10,
+                    "gauge {exponent:e} cut {cut} entropy {entropy}"
+                );
+            }
+            let middle = ghz.try_entanglement_entropy(&[1]).unwrap();
+            assert!((middle - ln2).abs() < 1e-10, "gauge {exponent:e} {middle}");
+        }
     }
 
     #[test]
