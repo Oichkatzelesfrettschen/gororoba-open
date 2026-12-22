@@ -13,7 +13,8 @@
 //! # Target features
 //!
 //! `wide::f64x4` selects its instructions at compile time from the enabled
-//! target features, and this module has no run-time dispatch. The default
+//! target features, with no run-time dispatch; the norm calls into
+//! `avx2_primitives` do dispatch at run time. The default
 //! `x86_64` target enables SSE2 alone, so an `f64x4` is two 128-bit halves;
 //! `-C target-feature=+avx2,+fma` or `-C target-cpu=native` gives one 256-bit
 //! register. Measured with `cargo bench -p cd_kernel --bench
@@ -740,14 +741,12 @@ pub fn cd_norm_sq_simd(a: &[f64]) -> f64 {
 }
 
 // ============================================================================
-// f32 quantized CD multiply -- 2x SIMD throughput via f32x8
+// f32 CD multiply, with scalar leaves
 // For high-dimensional CD (256D+) where f64 precision is unnecessary
 // ============================================================================
 
-// f32x8 reserved for future explicit SIMD optimization of f32 leaf operations
-
 /// f32 CD multiply (recursive doubling, f32 precision).
-/// At the leaf (dim <= 8), uses f32x8 which fits an entire octonion in one register.
+/// The leaves (dim <= 8) are scalar expressions; the compiler may vectorize them.
 pub fn cd_multiply_f32_into(a: &[f32], b: &[f32], out: &mut [f32], dim: usize) {
     debug_assert!(a.len() >= dim && b.len() >= dim && out.len() >= dim);
     match dim {

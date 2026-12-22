@@ -5,22 +5,22 @@ expected_prior_status = "Verified"
 experiment_verdict = "Replicates"
 evidence_artifact_ids = ["LOCAL-CD-KERNEL-SPLIT-NULL-CONE"]
 experiment_ids = []
-exercised_falsifier = "Does a nonzero octonion of zero norm over F_3 have left multiplication of nullity other than 4, or one of nonzero norm have nullity other than 0, under elimination of the 8 x 8 matrix?"
+exercised_falsifier = "Does a nonzero element of zero norm in dimension 2, 4 or 8 over a small prime field have left multiplication of nullity other than half the dimension, or one of nonzero norm have nullity other than 0, under elimination of its matrix on every vector?"
 proposed_claim_status = "Verified"
 rationale = "C-812 states that the split octonions have zero divisors. Over a field in which 2 is invertible the zero divisors of the algebras of dimension 1 to 8 are the nonzero elements of zero norm, and the successor gives the dimension of the annihilator: half the dimension of the algebra. The level_folds tests compare that value with an elimination on every vector of the small fields and on samples at large primes; gororoba-math proves it for every field in which 2 is not zero."
 unresolved_assumptions = ["The base field carries the identity involution, as in cd_multiply; a field with a conjugation of its own lies outside the claim."]
 actor = "research"
 reason = "Register the nullity rule of the split null cone beside the existence statement of C-812."
-transition_timestamp = "2026-12-22T10:43:16Z"
-expected_source_state_sha256 = "cb5cc315c9f4a226f4706b5ac434bffba6a6cab055a854326e6c0c3d849683de"
+transition_timestamp = "@STAMP@"
+expected_source_state_sha256 = "@FINGERPRINT@"
 expected_claim_id_max = 1804
 
 [[successor]]
 proposal_key = "split-null-cone-nullity"
-statement = "Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."
+statement = "Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."
 initial_status = "Verified"
-source_or_implementation_boundary = "crates/cd_kernel/src/cayley_dickson/level_folds.rs left_nullity_folded_mod_prime for the values over prime fields; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean (two_mul_finrank_ker_mulLeft_of_dot_self_eq_zero, finrank_ker_mulLeft_lt) for every field"
-required_falsifier = "A nonzero element of dimension at most 8 over a field with 2 invertible whose left nullity differs from d/2 at norm 0 or from 0 at nonzero norm."
-where_stated = ["crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector", "crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes", "gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73"]
+source_or_implementation_boundary = "crates/cd_kernel/src/cayley_dickson/level_folds.rs left_nullity_folded_mod_prime for the values over prime fields. gororoba-math at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73 for every field: SplitNullCone.lean proves the value at norm 0 (two_mul_finrank_ker_mulLeft_of_dot_self_eq_zero) and the bound at every level (finrank_ker_mulLeft_lt); AlternativeIdentities.lean gives nullity 0 at nonzero norm (normInv_mul_mul_of_le_three, a left inverse of the multiplication)."
+required_falsifier = "A nonzero element of dimension at most 8 over a field with 2 invertible whose left nullity differs from d/2 at norm 0 or from 0 at nonzero norm, or a nonzero element at any level over any field whose left nullity equals the dimension."
+where_stated = ["crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector", "crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes", "gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73", "gororoba-math lean/GororobaMath/CayleyDickson/AlternativeIdentities.lean::normInv_mul_mul_of_le_three at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73"]
 evidence_artifact_ids = ["LOCAL-CD-KERNEL-SPLIT-NULL-CONE"]
 predecessor_relation_kind = "refines"
