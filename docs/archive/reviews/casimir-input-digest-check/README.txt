@@ -1,10 +1,12 @@
 Review record: the Casimir audit manifest and its input check
 
-Pull request 381, branch casimir-audit-manifest, tier T2. Two readers, agy on
+Pull request 381, branch casimir-audit-manifest, tier T3 (it edits the ci
+workflow and the Makefile). Two readers, agy on
 gemini-4-neon-low and the free opencode-go/subq-savant-1.4-free reader, read
 two briefs: the manifest at a29ad817 (five claims) and the check at f0a56503
-(six claims). Hosted ci run 51114701054, a dispatch on the branch, passes
-validation-casimir-audit on the rebound manifest.
+(six claims). Hosted ci run 51114701054, a dispatch at a29ad817, passes
+validation-casimir-audit on the rebound manifest. The recipe reads 24 entries
+from it, and a pin search over three sibling repositories finds nothing.
 
 Owner decision (2026-12-22): a pull request compares the 24 recorded digests,
 and the 10-minute audit lane stays off pull requests as #259 set it.
