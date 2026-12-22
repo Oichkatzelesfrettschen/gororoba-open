@@ -148,3 +148,93 @@ fn bench_multiplatform_ablation() {
         println!("  {:>8} {:>12.3} {:>12.1}", n, ms, kvecs);
     }
 }
+
+/// Left multiplication by one fixed operand through the twisted-dyadic path
+/// against the dense matrix of `left_mult_operator` and the recursive product.
+/// Prints, per dimension: the time to build the 1 x dim^2 matrix of L_y both ways,
+/// and the time to apply L_y to a batch by dense matrix-vector product, by the
+/// twisted path and by `cd_multiply_into`.
+// The matrix of L_y is filled column by column from basis vectors.
+#[allow(clippy::needless_range_loop)]
+#[test]
+fn bench_twisted_left_operator() {
+    use cd_kernel::cayley_dickson::{
+        cd_multiply_into, cd_multiply_workspace_len,
+        twisted_dyadic::{TwistedDyadicSchedule, sedenion_schedule, trigintaduonion_schedule},
+    };
+
+    let operands = 64;
+    let batch = 4096;
+    let iters = 5;
+    let schedule_64 = TwistedDyadicSchedule::from_masks(64, 0, 0, 0);
+    println!("\n=== Twisted-dyadic left operator (f64) ===");
+    println!(
+        "  {:>4} {:>12} {:>12} {:>12} {:>12} {:>12}",
+        "Dim", "build dense", "build twist", "apply dense", "apply twist", "apply cd"
+    );
+    for schedule in [sedenion_schedule(), trigintaduonion_schedule(), &schedule_64] {
+        let dim = schedule.dim();
+        let ys = random_vectors_f64(operands, dim, 7);
+        let xs: Vec<f64> = random_vectors_f64(batch, dim, 11).concat();
+        let mut out = vec![0.0; batch * dim];
+        let mut workspace = vec![0.0; cd_multiply_workspace_len(dim)];
+        let min_of = |f: &mut dyn FnMut()| -> f64 {
+            (0..iters)
+                .map(|_| {
+                    let t0 = Instant::now();
+                    f();
+                    t0.elapsed().as_secs_f64() * 1e3
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        let mut sink = 0.0;
+        let build_dense = min_of(&mut || {
+            for y in &ys {
+                sink += cd_kernel::cayley_dickson::left_mult_operator(y, dim)[1];
+            }
+        });
+        let build_twist = min_of(&mut || {
+            let mut basis = vec![0.0; dim];
+            let mut col = vec![0.0; dim];
+            let mut m = vec![0.0; dim * dim];
+            for y in &ys {
+                let op = schedule.left_operator(y);
+                for j in 0..dim {
+                    basis.fill(0.0);
+                    basis[j] = 1.0;
+                    op.apply_into(&basis, &mut col);
+                    for (i, v) in col.iter().enumerate() {
+                        m[i * dim + j] = *v;
+                    }
+                }
+                sink += m[1];
+            }
+        });
+        let y = &ys[0];
+        let dense = cd_kernel::cayley_dickson::left_mult_operator(y, dim);
+        let apply_dense = min_of(&mut || {
+            for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
+                for (row, oi) in dense.chunks_exact(dim).zip(o.iter_mut()) {
+                    *oi = row.iter().zip(x).map(|(a, b)| a * b).sum();
+                }
+            }
+            sink += out[1];
+        });
+        let op = schedule.left_operator(y);
+        let apply_twist = min_of(&mut || {
+            op.apply_batch_into(&xs, &mut out);
+            sink += out[1];
+        });
+        let apply_cd = min_of(&mut || {
+            for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
+                cd_multiply_into(y, x, o, &mut workspace);
+            }
+            sink += out[1];
+        });
+        assert!(sink.is_finite());
+        println!(
+            "  {:>4} {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms",
+            dim, build_dense, build_twist, apply_dense, apply_twist, apply_cd
+        );
+    }
+}
