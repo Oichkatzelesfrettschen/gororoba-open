@@ -176,11 +176,16 @@ impl TwistedDyadicSchedule {
 /// Left multiplication `x -> y x` by one fixed operand through the twisted
 /// convolution.
 ///
+/// Every output equals `cd_multiply(y, x)` under f64 equality on operands
+/// whose intermediates stay dyadic-exact (integers below 2^53 over dim); the
+/// sign of a zero output can differ.
+///
 /// The transform of `delta * y`, its 1/dim scale and the correction
 /// coefficients `-2 t y_p` are computed once, so each applied vector costs two
 /// Walsh-Hadamard transforms (additions only), `dim` general multiplications
 /// and one per correction whose `y_p` is nonzero (at most the count
-/// `multiplier_count` reports), and allocates nothing.
+/// `multiplier_count` reports); the twists are sign flips. `apply_into` and
+/// `apply_batch_into` allocate nothing.
 #[derive(Clone, Debug)]
 pub struct TwistedLeftOperator<'a> {
     schedule: &'a TwistedDyadicSchedule,
@@ -199,7 +204,7 @@ impl TwistedLeftOperator<'_> {
         let s = self.schedule;
         assert!(x.len() == s.dim && out.len() == s.dim);
         for ((o, e), v) in out.iter_mut().zip(&s.eta).zip(x) {
-            *o = e * v;
+            *o = if *e < 0.0 { -*v } else { *v };
         }
         fwht(out);
         for (o, h) in out.iter_mut().zip(&self.transformed) {
@@ -220,6 +225,24 @@ impl TwistedLeftOperator<'_> {
         let mut out = vec![0.0; self.dim()];
         self.apply_into(x, &mut out);
         out
+    }
+
+    /// The matrix of the operator, row-major in the layout of
+    /// `left_mult_operator`: entry (i, j) is `(y e_j)_i`.
+    pub fn matrix(&self) -> Vec<f64> {
+        let n = self.dim();
+        let mut m = vec![0.0; n * n];
+        let mut basis = vec![0.0; n];
+        let mut col = vec![0.0; n];
+        for j in 0..n {
+            basis.fill(0.0);
+            basis[j] = 1.0;
+            self.apply_into(&basis, &mut col);
+            for (i, v) in col.iter().enumerate() {
+                m[i * n + j] = *v;
+            }
+        }
+        m
     }
 
     /// Applies the operator to each row of `xs`, a row-major batch of
@@ -424,25 +447,6 @@ mod tests {
         assert_eq!(twist_mismatch_count(16, e, d, h), m);
     }
 
-    /// Matrix of an operator from its action on each basis vector, row-major,
-    /// in the layout of `left_mult_operator`: entry (i, j) is `(L e_j)_i`.
-    // Basis vectors and matrix entries are built by index on purpose.
-    #[allow(clippy::needless_range_loop)]
-    fn path_matrix(op: &TwistedLeftOperator<'_>) -> Vec<f64> {
-        let n = op.dim();
-        let mut m = vec![0.0; n * n];
-        let mut basis = vec![0.0; n];
-        for j in 0..n {
-            basis.fill(0.0);
-            basis[j] = 1.0;
-            let col = op.apply(&basis);
-            for i in 0..n {
-                m[i * n + j] = col[i];
-            }
-        }
-        m
-    }
-
     fn matmul(a: &[f64], b: &[f64], n: usize) -> Vec<f64> {
         let mut c = vec![0.0; n * n];
         for i in 0..n {
@@ -494,7 +498,7 @@ mod tests {
             for i in 0..n {
                 let y = basis(n, i);
                 let op = schedule.left_operator(&y);
-                assert_eq!(path_matrix(&op), left_mult_operator(&y, n), "L_(e{i}) at {n}D");
+                assert_eq!(op.matrix(), left_mult_operator(&y, n), "L_(e{i}) at {n}D");
             }
         }
     }
@@ -535,7 +539,7 @@ mod tests {
                 let mut y: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-4i32..=4))).collect();
                 y[0] = 0.0;
                 let norm: f64 = y.iter().map(|v| v * v).sum();
-                let l = path_matrix(&schedule.left_operator(&y));
+                let l = schedule.left_operator(&y).matrix();
                 let gram = matmul(&transpose(&l, n), &l, n);
                 let yy = cd_multiply(&y, &y);
                 for j in 0..n {
@@ -560,11 +564,11 @@ mod tests {
         let schedule = trigintaduonion_schedule();
         let n = 32;
         let slice = [1usize, 3, 4, 5, 6, 7];
-        let j_mat = path_matrix(&schedule.left_operator(&basis(n, 26)));
+        let j_mat = schedule.left_operator(&basis(n, 26).matrix());
         let k_mats: Vec<Vec<f64>> = slice
             .iter()
             .map(|&a| {
-                let a_mat = path_matrix(&schedule.left_operator(&basis(n, a)));
+                let a_mat = schedule.left_operator(&basis(n, a).matrix());
                 let aj = matmul(&a_mat, &j_mat, n);
                 let ja = matmul(&j_mat, &a_mat, n);
                 aj.iter().zip(&ja).map(|(u, v)| -(u + v) / 2.0).collect()
@@ -593,7 +597,7 @@ mod tests {
                     *acc += x * v;
                 }
             }
-            let l = path_matrix(&schedule.left_operator(&y));
+            let l = schedule.left_operator(&y).matrix();
             let gram = matmul(&transpose(&l, n), &l, n);
             for i in 0..n {
                 for jj in 0..n {
