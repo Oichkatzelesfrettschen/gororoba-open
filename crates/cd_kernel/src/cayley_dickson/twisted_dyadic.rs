@@ -146,6 +146,91 @@ impl TwistedDyadicSchedule {
         self.mul_into(a, b, &mut out);
         out
     }
+
+    /// Precomputes left multiplication by `y` for repeated application.
+    pub fn left_operator(&self, y: &[f64]) -> TwistedLeftOperator<'_> {
+        let n = self.dim;
+        assert_eq!(y.len(), n, "operand length must equal the schedule dimension");
+        let mut transformed: Vec<f64> = (0..n).map(|p| self.delta[p] * y[p]).collect();
+        fwht(&mut transformed);
+        let scale = 1.0 / n as f64;
+        for value in &mut transformed {
+            *value *= scale;
+        }
+        // A correction whose y_p is zero contributes nothing to any x, so a
+        // sparse operand applies with fewer multiplications.
+        let corrections = self
+            .corrections
+            .iter()
+            .filter(|&&(_, p, _)| y[p] != 0.0)
+            .map(|&(k, p, t)| (k, k ^ p, -2.0 * t * y[p]))
+            .collect();
+        TwistedLeftOperator {
+            schedule: self,
+            transformed,
+            corrections,
+        }
+    }
+}
+
+/// Left multiplication `x -> y x` by one fixed operand through the twisted
+/// convolution.
+///
+/// The transform of `delta * y`, its 1/dim scale and the correction
+/// coefficients `-2 t y_p` are computed once, so each applied vector costs two
+/// Walsh-Hadamard transforms (additions only), `dim` general multiplications
+/// and one per correction whose `y_p` is nonzero (at most the count
+/// `multiplier_count` reports), and allocates nothing.
+#[derive(Clone, Debug)]
+pub struct TwistedLeftOperator<'a> {
+    schedule: &'a TwistedDyadicSchedule,
+    transformed: Vec<f64>,
+    /// `(k, q, c)`: add `c x_q` to output `k`, with `q = k ^ p` and `c = -2 t y_p`.
+    corrections: Vec<(usize, usize, f64)>,
+}
+
+impl TwistedLeftOperator<'_> {
+    pub fn dim(&self) -> usize {
+        self.schedule.dim
+    }
+
+    /// Writes `y x` into `out`.
+    pub fn apply_into(&self, x: &[f64], out: &mut [f64]) {
+        let s = self.schedule;
+        assert!(x.len() == s.dim && out.len() == s.dim);
+        for ((o, e), v) in out.iter_mut().zip(&s.eta).zip(x) {
+            *o = e * v;
+        }
+        fwht(out);
+        for (o, h) in out.iter_mut().zip(&self.transformed) {
+            *o *= *h;
+        }
+        fwht(out);
+        for (o, e) in out.iter_mut().zip(&s.eps) {
+            if *e < 0.0 {
+                *o = -*o;
+            }
+        }
+        for &(k, q, c) in &self.corrections {
+            out[k] += c * x[q];
+        }
+    }
+
+    pub fn apply(&self, x: &[f64]) -> Vec<f64> {
+        let mut out = vec![0.0; self.dim()];
+        self.apply_into(x, &mut out);
+        out
+    }
+
+    /// Applies the operator to each row of `xs`, a row-major batch of
+    /// `dim`-vectors, writing the rows of `out`.
+    pub fn apply_batch_into(&self, xs: &[f64], out: &mut [f64]) {
+        let n = self.dim();
+        assert!(xs.len().is_multiple_of(n) && out.len() == xs.len());
+        for (x, o) in xs.chunks_exact(n).zip(out.chunks_exact_mut(n)) {
+            self.apply_into(x, o);
+        }
+    }
 }
 
 /// Stored 16D (sedenions) twist: 92 corrections, 108 multiplications.
@@ -270,7 +355,7 @@ pub fn search_twist(dim: usize, restarts: usize, seed: u64) -> (usize, u64, u64,
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::cayley_dickson::arith::cd_multiply;
+    use crate::cayley_dickson::arith::{cd_multiply, left_mult_operator};
     use rand::{prelude::*, rngs::StdRng};
 
     // Basis vectors are built by index on purpose.
@@ -337,5 +422,189 @@ mod tests {
         let (m, e, d, h) = search_twist(16, 40, 12345);
         assert!(m <= 92, "search found {m}");
         assert_eq!(twist_mismatch_count(16, e, d, h), m);
+    }
+
+    /// Matrix of an operator from its action on each basis vector, row-major,
+    /// in the layout of `left_mult_operator`: entry (i, j) is `(L e_j)_i`.
+    // Basis vectors and matrix entries are built by index on purpose.
+    #[allow(clippy::needless_range_loop)]
+    fn path_matrix(op: &TwistedLeftOperator<'_>) -> Vec<f64> {
+        let n = op.dim();
+        let mut m = vec![0.0; n * n];
+        let mut basis = vec![0.0; n];
+        for j in 0..n {
+            basis.fill(0.0);
+            basis[j] = 1.0;
+            let col = op.apply(&basis);
+            for i in 0..n {
+                m[i * n + j] = col[i];
+            }
+        }
+        m
+    }
+
+    fn matmul(a: &[f64], b: &[f64], n: usize) -> Vec<f64> {
+        let mut c = vec![0.0; n * n];
+        for i in 0..n {
+            for k in 0..n {
+                let aik = a[i * n + k];
+                if aik != 0.0 {
+                    for j in 0..n {
+                        c[i * n + j] += aik * b[k * n + j];
+                    }
+                }
+            }
+        }
+        c
+    }
+
+    fn transpose(a: &[f64], n: usize) -> Vec<f64> {
+        let mut t = vec![0.0; n * n];
+        for i in 0..n {
+            for j in 0..n {
+                t[j * n + i] = a[i * n + j];
+            }
+        }
+        t
+    }
+
+    fn basis(n: usize, i: usize) -> Vec<f64> {
+        let mut v = vec![0.0; n];
+        v[i] = 1.0;
+        v
+    }
+
+    /// The stored 16D and 32D schedules, and the untwisted 64D schedule (all signs
+    /// +1, every negative entry of the sign table a correction): any twist gives
+    /// the exact product, so the 64D check needs no searched twist.
+    fn schedules_16_32_64() -> Vec<TwistedDyadicSchedule> {
+        vec![
+            sedenion_schedule().clone(),
+            trigintaduonion_schedule().clone(),
+            TwistedDyadicSchedule::from_masks(64, 0, 0, 0),
+        ]
+    }
+
+    /// L_y is linear in y and the map (y, x) -> y x is bilinear, so equality of
+    /// the path matrix with the dense L_(e_i) for every basis operand fixes it.
+    #[test]
+    fn left_operator_equals_dense_left_multiplication_on_every_basis_operand() {
+        for schedule in schedules_16_32_64() {
+            let n = schedule.dim();
+            for i in 0..n {
+                let y = basis(n, i);
+                let op = schedule.left_operator(&y);
+                assert_eq!(path_matrix(&op), left_mult_operator(&y, n), "L_(e{i}) at {n}D");
+            }
+        }
+    }
+
+    /// Integer operands and a row-major batch: every row equals the product.
+    #[test]
+    fn left_operator_batch_exact_on_small_integers() {
+        let mut rng = StdRng::seed_from_u64(0x5ee);
+        for schedule in schedules_16_32_64() {
+            let n = schedule.dim();
+            for _ in 0..16 {
+                let y: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+                let rows = 8;
+                let xs: Vec<f64> = (0..n * rows)
+                    .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                    .collect();
+                let op = schedule.left_operator(&y);
+                let mut out = vec![0.0; n * rows];
+                op.apply_batch_into(&xs, &mut out);
+                for (x, o) in xs.chunks_exact(n).zip(out.chunks_exact(n)) {
+                    assert_eq!(o, cd_multiply(&y, x).as_slice());
+                }
+            }
+        }
+    }
+
+    /// A5-622 through the path: for imaginary y, L_y^T L_y x = N(y) x + [y, y, x]
+    /// with [y, y, x] = (y y) x - y (y x), checked on every basis vector x at
+    /// 16D, 32D and 64D for integer y.
+    // Entries are compared by index across the Gram matrix and three vectors.
+    #[allow(clippy::needless_range_loop)]
+    #[test]
+    fn gram_identity_of_a5_622_through_the_path() {
+        let mut rng = StdRng::seed_from_u64(0x622);
+        for schedule in schedules_16_32_64() {
+            let n = schedule.dim();
+            for _ in 0..3 {
+                let mut y: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-4i32..=4))).collect();
+                y[0] = 0.0;
+                let norm: f64 = y.iter().map(|v| v * v).sum();
+                let l = path_matrix(&schedule.left_operator(&y));
+                let gram = matmul(&transpose(&l, n), &l, n);
+                let yy = cd_multiply(&y, &y);
+                for j in 0..n {
+                    let x = basis(n, j);
+                    let yyx = cd_multiply(&yy, &x);
+                    let y_yx = cd_multiply(&y, &cd_multiply(&y, &x));
+                    for i in 0..n {
+                        let rhs = norm * x[i] + yyx[i] - y_yx[i];
+                        assert_eq!(gram[i * n + j], rhs, "({i}, {j}) at {n}D");
+                    }
+                }
+            }
+        }
+    }
+
+    /// A5-612 through the path, on the real slice y = sum x_a e_a + t e_26 of the
+    /// 32D algebra, a in {1, 3, 4, 5, 6, 7}: with A_a = L_(e_a), J = L_(e_26) and
+    /// K_a = -(A_a J + J A_a)/2, L_y^T L_y = (r^2 + t^2) I + 2 t K(x),
+    /// K(x)^3 = r^2 K(x) and trace(K_a K_b) = 8 delta_ab, where r^2 = sum x_a^2.
+    #[test]
+    fn null_slice_identities_of_a5_612_through_the_path() {
+        let schedule = trigintaduonion_schedule();
+        let n = 32;
+        let slice = [1usize, 3, 4, 5, 6, 7];
+        let j_mat = path_matrix(&schedule.left_operator(&basis(n, 26)));
+        let k_mats: Vec<Vec<f64>> = slice
+            .iter()
+            .map(|&a| {
+                let a_mat = path_matrix(&schedule.left_operator(&basis(n, a)));
+                let aj = matmul(&a_mat, &j_mat, n);
+                let ja = matmul(&j_mat, &a_mat, n);
+                aj.iter().zip(&ja).map(|(u, v)| -(u + v) / 2.0).collect()
+            })
+            .collect();
+        for (ia, ka) in k_mats.iter().enumerate() {
+            for (ib, kb) in k_mats.iter().enumerate() {
+                let prod = matmul(ka, kb, n);
+                let trace: f64 = (0..n).map(|i| prod[i * n + i]).sum();
+                assert_eq!(trace, if ia == ib { 8.0 } else { 0.0 }, "trace K_a K_b");
+            }
+        }
+        let mut rng = StdRng::seed_from_u64(0x612);
+        for _ in 0..4 {
+            let xs: Vec<f64> = slice.iter().map(|_| f64::from(rng.random_range(-3i32..=3))).collect();
+            let t = f64::from(rng.random_range(-3i32..=3));
+            let r2: f64 = xs.iter().map(|v| v * v).sum();
+            let mut y = vec![0.0; n];
+            for (&a, &x) in slice.iter().zip(&xs) {
+                y[a] = x;
+            }
+            y[26] = t;
+            let mut k = vec![0.0; n * n];
+            for (km, &x) in k_mats.iter().zip(&xs) {
+                for (acc, v) in k.iter_mut().zip(km) {
+                    *acc += x * v;
+                }
+            }
+            let l = path_matrix(&schedule.left_operator(&y));
+            let gram = matmul(&transpose(&l, n), &l, n);
+            for i in 0..n {
+                for jj in 0..n {
+                    let id = if i == jj { r2 + t * t } else { 0.0 };
+                    assert_eq!(gram[i * n + jj], id + 2.0 * t * k[i * n + jj], "Gram ({i}, {jj})");
+                }
+            }
+            let k3 = matmul(&matmul(&k, &k, n), &k, n);
+            for (lhs, kv) in k3.iter().zip(&k) {
+                assert_eq!(*lhs, r2 * kv, "K^3 = r^2 K");
+            }
+        }
     }
 }
