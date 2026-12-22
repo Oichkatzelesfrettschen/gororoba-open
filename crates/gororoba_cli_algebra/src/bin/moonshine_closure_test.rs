@@ -1,5 +1,5 @@
 //! Moonshine Closure Test: representation closure, superpartner pairing,
-//! and Cayley-Dickson tower embedding analysis.
+//! and divisibility by Cayley-Dickson tower dimensions.
 //!
 //! Exercises three algebra_experimental modules:
 //! - representation_closure: greedy decomposition of j-coefficients into Monster irreps
@@ -116,8 +116,8 @@ fn main() {
     }
     println!();
 
-    // ------ Phase 4: CD tower embedding ------
-    println!("--- Phase 4: CD Tower Embedding ---");
+    // ------ Phase 4: divisibility by CD tower dimensions ------
+    println!("--- Phase 4: Divisibility by CD Tower Dimensions ---");
     println!("  CD tower dimensions:");
     for &(dim, name) in &CD_TOWER {
         println!("    {name:>12}: dim = {dim}");
@@ -137,7 +137,7 @@ fn main() {
     }
 
     let embedding = analyze_embeddings();
-    println!("\n  Embedding analysis:");
+    println!("\n  Divisions:");
     println!("    Total (rep, cd_dim) pairs: {}", embedding.results.len());
     println!("    Exact divisions: {}", embedding.num_exact);
     println!(
@@ -145,7 +145,7 @@ fn main() {
         embedding.resonant_dims
     );
 
-    // Show exact embeddings
+    // Show exact divisions
     let exact: Vec<_> = embedding.results.iter().filter(|r| r.exact).collect();
     if !exact.is_empty() {
         println!("\n  Exact divisions (rep_dim divides cd_dim or vice versa):");
@@ -159,7 +159,9 @@ fn main() {
 
     // Divisibility census
     let census = divisibility_census();
-    println!("\n  j-coefficient divisibility by CD dimension (2^11 | c_n for every even n):");
+    println!("\n  j-coefficient divisibility by CD dimension.");
+    println!("  The count follows v2(c_n): 2, 11, 1, 14, 3, 13, 0, 17, 2 for n = 1 to 9.");
+    println!("  Kolberg's congruences give every value but the one at n = 7:");
     for &(cd_dim, cd_name, div_count, total) in &census {
         let pct = if total > 0 {
             100.0 * div_count as f64 / total as f64

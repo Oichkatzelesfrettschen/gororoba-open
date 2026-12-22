@@ -1,8 +1,8 @@
 //! Monstrous Moonshine: j-function and Monster Group Connections.
 //!
 //! This module implements the j-invariant (Klein's modular function) and
-//! explores its deep connection to the Monster group - the largest sporadic
-//! simple Lie group.
+//! explores its deep connection to the Monster group, the largest sporadic
+//! finite simple group.
 //!
 //! # Monstrous Moonshine Conjecture (Theorem)
 //!
@@ -153,29 +153,6 @@ pub fn verify_monster_order_factorization() -> bool {
 
 /// Number of conjugacy classes in the Monster group.
 pub const MONSTER_CONJUGACY_CLASSES: usize = 194;
-
-/// Compute the first n j-function coefficients using the recursion.
-///
-/// The j-function satisfies modular transformation properties that
-/// lead to recursive formulas for its coefficients.
-///
-/// This uses the recursion from the Eisenstein series.
-pub fn compute_j_coefficients(n: usize) -> Vec<i128> {
-    if n == 0 {
-        return vec![];
-    }
-
-    // Use precomputed values for efficiency
-    let mut coeffs = Vec::with_capacity(n);
-    for &coeff in J_COEFFICIENTS.iter().take(n.min(J_COEFFICIENTS_VALID)) {
-        coeffs.push(coeff as i128);
-    }
-
-    // For n > J_COEFFICIENTS_VALID, we would need BigInt computation
-    // or a proper modular forms library
-
-    coeffs
-}
 
 /// Verify that j-coefficient c_1 = 196884 decomposes as 1 + 196883.
 ///

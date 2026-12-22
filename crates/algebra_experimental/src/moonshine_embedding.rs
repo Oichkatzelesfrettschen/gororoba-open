@@ -41,7 +41,7 @@ pub struct EmbeddingResult {
     pub rep_dim: u64,
     /// How many copies of the irrep fit in the CD dimension.
     pub copies: u64,
-    /// Remainder after embedding.
+    /// Remainder of the division.
     pub remainder: u64,
     /// Whether the division is exact (remainder = 0).
     pub exact: bool,
@@ -49,23 +49,23 @@ pub struct EmbeddingResult {
     pub size_ratio: f64,
 }
 
-/// Result of the full embedding analysis.
+/// Every division of an irrep dimension by a CD dimension, or the reverse.
 #[derive(Debug, Clone)]
 pub struct EmbeddingAnalysis {
-    /// Per-rep, per-CD-dim embedding results.
+    /// One division per irrep and CD dimension.
     pub results: Vec<EmbeddingResult>,
-    /// Number of exact embeddings found.
+    /// Number of exact divisions.
     pub num_exact: usize,
     /// CD dimensions with at least one exact division; the trivial representation, of
     /// dimension 1, puts every tower dimension here.
     pub resonant_dims: Vec<usize>,
 }
 
-/// Analyze how Monster irreps embed into CD tower dimensions.
+/// Divides every Monster irrep dimension by every CD dimension, or the reverse.
 ///
 /// For each (rep, cd_dim) pair, computes:
 /// - How many full copies fit (rep_dim / cd_dim or cd_dim / rep_dim)
-/// - Whether the embedding is exact (divides evenly)
+/// - Whether the division is exact
 /// - The size ratio
 pub fn analyze_embeddings() -> EmbeddingAnalysis {
     let reps: Vec<(usize, u64)> = MONSTER_REP_DIMENSIONS
@@ -84,7 +84,7 @@ pub fn analyze_embeddings() -> EmbeddingAnalysis {
         for &(rep_idx, rep_dim) in &reps {
             let cd_u64 = cd_dim as u64;
 
-            // Check both directions: rep into CD space, or CD into rep space
+            // Divide the larger dimension by the smaller one.
             let (copies, remainder, exact) = if rep_dim <= cd_u64 {
                 let c = cd_u64 / rep_dim;
                 let r = cd_u64 % rep_dim;
@@ -184,7 +184,7 @@ mod tests {
     }
 
     #[test]
-    fn test_trivial_rep_embeds_everywhere() {
+    fn test_dimension_one_divides_every_cd_dimension() {
         let analysis = analyze_embeddings();
         // Trivial rep (dim 1) divides every CD dimension exactly
         let trivial_exact: Vec<_> = analysis
@@ -195,7 +195,7 @@ mod tests {
         assert_eq!(
             trivial_exact.len(),
             CD_TOWER.len(),
-            "Trivial rep should embed exactly in all CD dimensions"
+            "dimension 1 divides every CD dimension"
         );
     }
 

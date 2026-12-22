@@ -168,7 +168,7 @@ mod tests {
     }
 
     #[test]
-    fn test_congruences_hold_to_512() {
+    fn test_congruences_hold_to_512_and_are_sharp_at_prime_powers() {
         let c = j_coefficients(TERMS);
         for p in [2, 3, 5, 7, 11] {
             for (n, value) in c.iter().enumerate().skip(1) {
@@ -176,6 +176,12 @@ mod tests {
                     divides(p, congruence_exponent(p, n), value),
                     "p = {p}, n = {n}"
                 );
+            }
+            let mut n = p as usize;
+            while n <= TERMS {
+                let next = congruence_exponent(p, n) + 1;
+                assert!(!divides(p, next, &c[n]), "p = {p}, n = {n}");
+                n *= p as usize;
             }
         }
     }

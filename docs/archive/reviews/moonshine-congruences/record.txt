@@ -45,6 +45,23 @@ Findings and dispositions
 10. Savant's conjecture, v2(c(2^a)) = 3a + 8: follows from Kolberg's
    congruence with m = 1.
 
+Third reader
+
+grok, high effort, read 693440ef with the dispositions above, recomputed the
+coefficients to n = 130 and refuted none of the six claims. It narrowed claim
+4 again.
+
+11. The printed census still explained every column by 2^11 | c(n): fixed. It
+   prints the valuations and names Kolberg's congruences.
+12. Claim C-543 repeats the wrong c(10) and its 3.6 percent: the registry
+   change of pull request 375 corrects it.
+13. "Embedding" in two comments, a test name and a heading: fixed. The public
+   type names stay.
+14. The module header called the Monster a Lie group: fixed.
+15. compute_j_coefficients copied the table and had no caller: removed.
+16. Its conjecture, equality at every p^a: a test now checks it for the five
+   primes and p^a <= 512; the general statement is open for p > 2.
+
 Measured
 
 cargo test -p algebra_experimental --release --lib moonshine: 26 tests pass.
