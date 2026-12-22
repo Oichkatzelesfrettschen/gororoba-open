@@ -1,0 +1,21 @@
+Reconciliation: bond scales as logarithms in the MPS canonical sweep
+====================================================================
+
+Brief: brief.txt in this directory. Readers on commit range origin/main to the
+source commit: agy with Gemini Neon low, and Nemotron 3.5 Lightning through
+opencode (the first six free rows were rate limited). Both ran no Cargo job.
+Both verdicts: land.
+
+Finding (agy): "one positive global scale" is too strong. The sweep discards
+the last 1 x 1 triangular factor, which can carry a sign or a phase.
+Disposition: fixed; the comment says one nonzero global factor. No entropy
+depends on it.
+
+Finding (agy): the test counts cannot be confirmed by reading.
+Disposition: the pull-request body carries the commands and results, and
+hosted validation runs on the final head.
+
+The other claims were traced by hand by both readers and hold: the column
+factors return at the next site, zero columns stay out of the next sum, a
+bond wider than twice the row count gives a rectangular triangular factor of
+matching width, and the zero state is still rejected.
