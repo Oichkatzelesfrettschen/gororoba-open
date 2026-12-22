@@ -1,0 +1,94 @@
+Review record: single-minus gluon recursion against its product formula
+
+Pull request 374, branch amplitudes/single-minus-recursion, read at e03b14a8.
+Two readers read one brief (brief.txt beside this file): agy on
+gemini-4-neon-low, and the free opencode-go/subq-savant-1.4-free reader.
+Neither built the code or reached the text of arXiv:2602.12176.
+
+Claims
+
+1. The recursion has the stated shape. Both: holds against the brief.
+2. vertices computes V and V-bar. Both: holds.
+3. None on every wall. Both: narrowed, see finding 3.
+4. The tests can fail. Both: a recursion wrong only for n >= 9 passes.
+5. Imbalance 1 never occurs in R1. agy: proved. See finding 4.
+6. i64 is safe. Both: falsified, see finding 1.
+
+Findings and dispositions
+
+1. agy 1 and Savant F1, overflow without a stated bound: fixed in the
+   functions that read momenta. They accept at most 24 momenta with components
+   up to 2^26, so partial sums stay below 2^31 and brackets below 2^63. The
+   survey stores 4^(n-2) assignments and accepts n = 3 to 12; the library
+   function enumerate_chambers keeps its unbounded argument.
+2. agy 2 and Savant F3, no test past n = 8: boundary. The code has no branch
+   on n past 2, and the pull request states the range.
+3. agy 3 and Savant F4, a partition of weight 0 reads none of its brackets, so
+   some walls give a value: fixed in the documentation. The value is the same
+   on both sides of such a wall.
+4. Savant F5, the equal-sign premise was sampled: fixed. The documentation of
+   enumerate_chambers holds agy's proof by the largest slope, for every n.
+5. Savant F2, the survey's hypothesis test is an identity of the formula:
+   fixed; the program says so. Claim C-777 changes in the registry.
+6. Savant F6, two-block terms vanish in the preamplitude: true, and the code
+   keeps the range of the paper.
+7. Savant F7, evaluate_r1_closed_form accepts values other than signs:
+   boundary, present before this change.
+8. Savant F8, "for any momenta": fixed.
+9. Savant F9, the survey printed NaN for n < 3: fixed by the same range.
+10. Savant F10 and agy, names of assignments and formula values: fixed in the
+   printed lines and in the documentation of region_one_signs.
+11. Savant, sg in the tests repeats the sign of a bracket: kept, as an
+   independent control.
+12. Savant, the n = 4 identity also stands in the cd_kernel tests, and
+   region_one_signs reads the signs that vertices reads: kept. The kernel test
+   does not use the recursion, and the separate function is the independent
+   side of the comparison.
+13. agy's count, 96 sign assignments reached at n = 6 against 95 in the brief:
+   both are lower bounds from sampling, and the change states neither.
+
+Third reader
+
+grok, high effort, read 760ed3f0 with the dispositions above and could not
+reach the paper. It recomputed the identities in Python and refuted no
+disposition but 11.
+
+14. Every test accepts a bracket of the opposite sign: valid, and the code had
+   that sign. The paper was opened afterwards: equation 5 with the definition
+   of z_ij gives [i j] = omega_i omega_j (z_i - z_j), and bracket computed its
+   negative, so the amplitude had the wrong sign for every odd n. Fixed. Three
+   tests now fail under the old sign: the three-point value at one fixed
+   point, the three-point formula, and equation 31, the five-point amplitude,
+   at up to 4000 momenta. The sign function of the tests is written apart from
+   bracket.
+15. The comment of a cd_kernel test gave the value set {1, 0, -1} for all
+   momenta: fixed. The five-point amplitude takes the values -2 to 2.
+16. Claim C-777: pull request 375 changes it, as item 5 says.
+17. evaluate_r1_closed_form with inputs other than signs: as item 7.
+18. The number of sign assignments that momenta in R1 reach, 2, 8, 28, 96 for
+   n = 3 to 6: open, lower bounds from sampling.
+
+Fourth reader
+
+The free opencode-go/subq-savant-1.4-free reader read f326d63c with the
+dispositions above.
+
+19. No test asserted None: fixed, for a wall, a nonzero sum and short lists.
+20. The value on both sides of a wall of finding 3 was asserted without a
+   reason: fixed. By induction on the block length every factor that the
+   function reads is constant near the point, so a weight of 0 stays 0.
+21. The proof text paired the mean slopes with the wrong index sets after the
+   sign change of finding 14: fixed.
+22. region_one_signs accepted momenta with a nonzero sum: fixed, None.
+23. The amplitude had no stated bound: fixed. grok's bound with every sign
+   aligned is 3643379152 at n = 24.
+
+Equations 18 to 22, 29 to 31, 39 and 40 of arXiv:2602.12176 were read against
+the code after this reading; the recursion, the vertex, the base cases and the
+product formula agree.
+
+Measured
+
+cargo test -p gororoba_algebra --release --lib amplitudes: 11 tests pass, in release
+and in debug, where integer overflow panics.
+cargo clippy with warnings denied on the library and the survey: clean.

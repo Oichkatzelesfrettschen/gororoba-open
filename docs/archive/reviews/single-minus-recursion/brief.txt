@@ -1,0 +1,22 @@
+# Brief: gororoba-open, the single-minus gluon recursion against its product formula
+
+Read first: workspace/AGENTS.md, then the worktree/AGENTS.md. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no builds: read with ls, cat, rg, git log, git diff and git show, and reason by hand or with a short calculation under 1 minute outside every repository. Print the report as your answer, under 120 lines.
+
+Material: worktree the worktree (public repository gororoba-open); the change is `git diff origin/main...HEAD`: crates/gororoba_algebra/src/physics/amplitudes.rs, with one message in the binary amplitude_imbalance_survey.rs. The source is arXiv:2602.12176 (equations 18 to 22, 30, 39, 40); read it at arxiv.org/abs/2602.12176 if your tools reach it, and otherwise mark what you could not check.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. `stripped_amplitude` is the recursion of equations 18 to 22: preamplitude 1 for one element, 0 for two, minus the sum over ordered partitions into at least 3 consecutive blocks of V times preamplitudes; the amplitude is minus the sum over partitions of 2..n into at least 1 block of (V - V-bar) times preamplitudes. Falsifier: a sign, a range or a partition count that differs.
+2. `vertices` computes V with Theta(-x) and V-bar with Theta(+x), x the ratio of the bracket of the partial sums to the adjacent bracket. Falsifier: a case where the running products disagree with the definition, for example after a zero factor.
+3. `None` is returned on every wall and never for generic momenta. Skipping `vertices` when `weight` is 0 cannot hide a wall that changes the value.
+4. The tests can fail: each identity test would catch a wrong recursion. Name a wrong recursion that all six tests accept.
+5. The text on `enumerate_chambers` is right: in R1 at least one m has equal signs, so the assignments of imbalance 1 never occur. Note that imbalance is the fraction of m with opposite signs.
+6. i64 arithmetic is safe for the inputs a caller can pass, or the docs state the bound.
+
+## Questions to answer
+
+- Name any docstring, comment or test name that says more than the code establishes.
+- Name duplicated or simpler existing helpers in crates/, with file and line.
+- Conjecture where nothing is stated: one structural statement the change suggests (for example the exact number of sign assignments R1 momenta reach: 2, 8, 28, 95 observed for n = 3 to 6 by sampling, a lower bound), with its falsifier and cheapest test.
+
+Rank findings by consequence. Tie each to a file:line or a command with its output, and mark it proved, computed, measured or hypothesis. List the checks that passed.
