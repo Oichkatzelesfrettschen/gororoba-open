@@ -3,6 +3,7 @@
 //! This crate contains 40 binaries covering claims management, data governance,
 //! dataset fetching, registry operations, publishing, and quality gates.
 
+pub mod equation_operators;
 pub mod execution_targets;
 
 // Re-export nanograv modules from data_core for backward compatibility.

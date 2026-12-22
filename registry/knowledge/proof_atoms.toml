@@ -160,7 +160,7 @@ inference_markers = ["A quantum field theory of a sedenion-valued scalar field c
 assumption_text = ""
 decision_rule_text = ""
 conclusion_text = "A quantum field theory of a sedenion-valued scalar field cannot be unitarily quantised in the standard Hilbert space framework. The \"sedenion soliton\" interpretation therefore requires a generalised (non-Hilbert) quantisation scheme that does not currently exist."
-excerpt = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim=16 ... || ||a*b|| = ||a|| * ||b|| fails for a, b <U+2208> S (sedenions) || A quantum field theory of a sedenion-valued scalar field cannot be unitarily quantised in the standard Hilbert space ..."
+excerpt = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim=16 ... || ||a*b|| = ||a|| * ||b|| fails for a, b ∈ S (sedenions) || A quantum field theory of a sedenion-valued scalar field cannot be unitarily quantised in the standard Hilbert space ..."
 claim_refs = ["C-031"]
 source_uid = "RN-043"
 source_group = "research_narrative"
@@ -178,12 +178,12 @@ step_count = 3
 supports_claim = false
 assumption_lines = []
 decision_lines = []
-conclusion_lines = ["The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure.", "**Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."]
-inference_markers = ["The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."]
+conclusion_lines = ["The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure.", "**Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."]
+inference_markers = ["The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."]
 assumption_text = ""
 decision_rule_text = ""
-conclusion_text = "The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure. | **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."
-excerpt = "The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6... || **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`. || ---"
+conclusion_text = "The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure. | **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."
+excerpt = "The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ... || **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`. || ---"
 claim_refs = []
 source_uid = "RN-043"
 source_group = "research_narrative"

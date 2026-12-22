@@ -6,6 +6,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, path::Path};
+use text_policy::ensure_clean_text;
 
 use crate::{
     CLI_APPLICATION_ID,
@@ -78,7 +79,7 @@ pub fn parse_theorem_identity_spec(raw: &str) -> Result<TheoremIdentitySpec> {
     if raw.trim().is_empty() {
         bail!("theorem identity specification is empty");
     }
-    validate_ascii("theorem identity specification", raw)?;
+    ensure_clean_text(raw, "theorem identity specification")?;
     let spec: TheoremIdentitySpec = toml::from_str(raw).context("parse theorem identity TOML")?;
     validate_identity_spec(&spec)?;
     Ok(spec)
@@ -87,11 +88,15 @@ pub fn parse_theorem_identity_spec(raw: &str) -> Result<TheoremIdentitySpec> {
 pub(crate) fn validate_identity_spec(spec: &TheoremIdentitySpec) -> Result<()> {
     for (field, value) in [
         ("binding_key", spec.binding_key.as_str()),
-        ("actor", spec.actor.as_str()),
-        ("reason", spec.reason.as_str()),
         ("applied_at", spec.applied_at.as_str()),
     ] {
         validate_nonempty_ascii(field, value)?;
+    }
+    for (field, value) in [
+        ("actor", spec.actor.as_str()),
+        ("reason", spec.reason.as_str()),
+    ] {
+        validate_nonempty_text(field, value)?;
     }
     DateTime::parse_from_rfc3339(&spec.applied_at).context("applied_at must be RFC3339")?;
     if spec.bindings.is_empty() {
@@ -106,15 +111,19 @@ pub(crate) fn validate_identity_spec(spec: &TheoremIdentitySpec) -> Result<()> {
             ("stable_id", binding.stable_id.as_str()),
             ("legacy_name", binding.legacy_name.as_str()),
             ("proof_path", binding.proof_path.as_str()),
+            ("initial_status", binding.initial_status.as_str()),
+        ] {
+            validate_nonempty_ascii(field, value)?;
+        }
+        for (field, value) in [
             ("title", binding.title.as_str()),
             ("statement", binding.statement.as_str()),
-            ("initial_status", binding.initial_status.as_str()),
             ("assumptions", binding.assumptions.as_str()),
             ("kernel_result", binding.kernel_result.as_str()),
             ("replay_command", binding.replay_command.as_str()),
             ("falsifier", binding.falsifier.as_str()),
         ] {
-            validate_nonempty_ascii(field, value)?;
+            validate_nonempty_text(field, value)?;
         }
         if !binding.stable_id.starts_with("THM-") {
             bail!("stable_id must start with THM-: {}", binding.stable_id);
@@ -141,7 +150,7 @@ pub(crate) fn validate_identity_spec(spec: &TheoremIdentitySpec) -> Result<()> {
             );
         }
         for reference in &binding.where_stated {
-            validate_nonempty_ascii("where_stated", reference)?;
+            validate_nonempty_text("where_stated", reference)?;
         }
         validate_distinct_nonempty_ascii(
             "evidence_artifact_ids",
@@ -439,6 +448,14 @@ fn validate_nonempty_ascii(field: &str, value: &str) -> Result<()> {
         bail!("{field} must not be empty");
     }
     validate_ascii(field, value)
+}
+
+fn validate_nonempty_text(field: &str, value: &str) -> Result<()> {
+    if value.trim().is_empty() {
+        bail!("{field} must not be empty");
+    }
+    ensure_clean_text(value, field)?;
+    Ok(())
 }
 
 fn validate_distinct_nonempty_ascii(

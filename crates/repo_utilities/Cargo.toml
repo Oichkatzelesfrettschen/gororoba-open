@@ -21,8 +21,8 @@ clap = { workspace = true, features = ["derive"] }
 regex = { workspace = true }
 sha2 = { workspace = true }
 serde_json = { workspace = true }
+text_policy = { workspace = true }
 toml = { workspace = true }
-unicode-normalization = { workspace = true }
 walkdir = { workspace = true }
 
 [dev-dependencies]

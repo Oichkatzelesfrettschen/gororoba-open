@@ -4,18 +4,16 @@
 //! Includes:
 //! - Cached `Regex` factories (`url_re`, `url_inline_re`, `doi_re`,
 //!   `bib_entry_re`) backed by `OnceLock`.
-//! - ASCII-only sanitization (`ascii_sanitize`, `assert_ascii`).
 //! - TOML emission helpers (`escape_toml`, `render_list`).
 //! - Lower-snake slug generator (`slug`).
 //!
-//! Every output is ASCII by construction: the policy enforced at the
-//! crate boundary (`assert_ascii`) is also the postcondition of
-//! `escape_toml` and `slug`.
+//! `escape_toml` cleans its text through `text_policy::clean_text`, so an
+//! emitted string is emoji-free UTF-8; `slug` emits lower-case ASCII.
 
 use std::sync::OnceLock;
 
-use anyhow::{Result, bail};
 use regex::Regex;
+use text_policy::clean_text;
 
 pub(super) fn url_re() -> &'static Regex {
     static URL_RE: OnceLock<Regex> = OnceLock::new();
@@ -43,21 +41,8 @@ pub(super) fn bib_entry_re() -> &'static Regex {
     })
 }
 
-pub(super) fn ascii_sanitize(text: &str) -> String {
-    text.chars()
-        .map(|ch| {
-            let code = ch as u32;
-            if code >= 128 || (code < 32 && !matches!(ch, '\n' | '\r' | '\t')) || code == 127 {
-                ' '
-            } else {
-                ch
-            }
-        })
-        .collect()
-}
-
 pub(super) fn escape_toml(text: &str) -> String {
-    let sanitized = ascii_sanitize(text);
+    let sanitized = clean_text(text);
     let escaped = sanitized
         .replace('\\', "\\\\")
         .replace('"', "\\\"")
@@ -77,13 +62,6 @@ pub(super) fn render_list(values: &[String]) -> String {
         .collect::<Vec<_>>()
         .join(", ");
     format!("[{body}]")
-}
-
-pub(super) fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    if !text.is_ascii() {
-        bail!("non-ASCII output in {context}");
-    }
-    Ok(())
 }
 
 pub(super) fn slug(text: &str) -> String {
