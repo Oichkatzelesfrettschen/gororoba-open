@@ -7,6 +7,8 @@
 //!
 //! For a quick probe, run `cargo run -p gororoba_structurable --example v_operator_report`.
 
+pub mod magic_square;
+
 use cd_kernel::cayley_dickson::{cd_conjugate, cd_multiply};
 use serde::{Deserialize, Serialize};
 use std::fmt;
