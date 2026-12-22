@@ -1,0 +1,5 @@
+claim_id = "C-812"
+expected_statement = "Split octonions are alternative but not division and possess zero divisors."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (O-002), CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs) (test_split_octonion_has_zero_divisors, test_split_octonion_zero_divisor_census)"
+statement = "Split octonions are alternative but not division and possess zero divisors."
+where_stated = "reports/hypercomplex_species_taxonomy_2026_02_14.toml (O-002); crates/gororoba_algebra/tests/test_split_octonion_geometry.rs::test_split_octonion_zero_divisor_census"
