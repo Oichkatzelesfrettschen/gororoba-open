@@ -5388,15 +5388,15 @@ expected_prior_status = "Verified"
 experiment_verdict = "Replicates"
 proposed_claim_status = "Verified"
 current_status = "Verified"
-exercised_falsifier = "Does a nonzero octonion of zero norm over F_3 have left multiplication of nullity other than 4, or one of nonzero norm have nullity other than 0, under elimination of the 8 x 8 matrix?"
+exercised_falsifier = "Does a nonzero element of zero norm in dimension 2, 4 or 8 over a small prime field have left multiplication of nullity other than half the dimension, or one of nonzero norm have nullity other than 0, under elimination of its matrix on every vector?"
 rationale = "C-812 states that the split octonions have zero divisors. Over a field in which 2 is invertible the zero divisors of the algebras of dimension 1 to 8 are the nonzero elements of zero norm, and the successor gives the dimension of the annihilator: half the dimension of the algebra. The level_folds tests compare that value with an elimination on every vector of the small fields and on samples at large primes; gororoba-math proves it for every field in which 2 is not zero."
 unresolved_assumptions = ["The base field carries the identity involution, as in cd_multiply; a field with a conjugation of its own lies outside the claim."]
 evidence_artifact_ids = ["LOCAL-CD-KERNEL-SPLIT-NULL-CONE"]
 experiment_ids = []
 actor = "research"
 reason = "Register the nullity rule of the split null cone beside the existence statement of C-812."
-transition_timestamp = "2026-12-22T10:43:16Z"
-transition_spec_sha256 = "cd4bf86f346f47c0debd6101ac534736b3bce80daf849cd52eca14626e71380b"
+transition_timestamp = "2026-12-22T11:23:11Z"
+transition_spec_sha256 = "f3414f52743d383cf3374da77076aa3a9eab846267ba79bc8e890200ee7d9dff"
 
 [[transition.successors]]
 proposal_key = "split-null-cone-nullity"

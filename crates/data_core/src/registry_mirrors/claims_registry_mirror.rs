@@ -6501,7 +6501,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Split octonions are alternative but not division and possess zero divisors.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (O-002), CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs) (test_split_octonion_has_zero_divisors, test_split_octonion_zero_divisor_census)
+//! - Where stated: reports/hypercomplex_species_taxonomy_2026_02_14.toml (O-002); crates/gororoba_algebra/tests/test_split_octonion_geometry.rs::test_split_octonion_zero_divisor_census
 //! - What would verify/refute it:
 //!
 //! ## C-813
@@ -12948,6 +12948,6 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-12-22
-//! - Statement: Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension.
-//! - Where stated: crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73
+//! - Statement: Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension.
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73; gororoba-math lean/GororobaMath/CayleyDickson/AlternativeIdentities.lean::normInv_mul_mul_of_le_three at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73
 //! - What would verify/refute it:
