@@ -249,3 +249,74 @@ fn staging_keeps_linkless_host_file_in_materialization_manifest() -> Result<()> 
     assert_eq!(observed.status, "citation_only_no_link");
     Ok(())
 }
+
+fn git(root: &Path, args: &[&str]) -> Result<()> {
+    let mut command = std::process::Command::new("git");
+    for (name, _) in std::env::vars_os() {
+        if name.as_encoded_bytes().starts_with(b"GIT_") {
+            command.env_remove(name);
+        }
+    }
+    let status = command.arg("-C").arg(root).args(args).status()?;
+    anyhow::ensure!(status.success(), "git {args:?} failed");
+    Ok(())
+}
+
+/// A catalog naming `paths` as retained, in a root that holds none of them.
+fn retained_catalog(root: &Path, paths: &[&str]) -> Result<PathBuf> {
+    for path in paths {
+        fs::write(root.join(path), CONTENTS)?;
+    }
+    let artifact = classify_one(
+        root,
+        paths,
+        &[],
+        &RetentionSet::from_paths(paths.iter().copied()),
+        HashMap::new(),
+    );
+    let registry = root.join("catalog.toml");
+    fs::write(
+        &registry,
+        render_artifact_registry(
+            std::slice::from_ref(&artifact),
+            &["ASOT-0001".to_string()],
+            &[],
+            &[],
+            "2026-01-01",
+        ),
+    )?;
+    Ok(registry)
+}
+
+#[test]
+fn absent_untracked_path_is_skipped_once() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["tracked.csv", "generated.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    verify_artifact_source_of_truth(root.path(), &registry)?;
+    Ok(())
+}
+
+#[test]
+fn absent_tracked_path_fails() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["tracked.csv", "generated.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    fs::remove_file(root.path().join("tracked.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("a missing tracked file must fail");
+    assert!(error.to_string().contains("tracked.csv"), "{error}");
+    Ok(())
+}
+
+#[test]
+fn absent_path_fails_without_a_git_index() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["generated.csv"])?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    assert!(verify_artifact_source_of_truth(root.path(), &registry).is_err());
+    Ok(())
+}

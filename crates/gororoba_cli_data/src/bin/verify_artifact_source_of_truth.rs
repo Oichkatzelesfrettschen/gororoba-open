@@ -24,15 +24,19 @@ fn main() -> Result<()> {
         cli.repo_root
     };
     let stats = source_provenance::verify_artifact_source_of_truth(&repo_root, &cli.registry)?;
+    for line in stats.skip_lines() {
+        println!("{line}");
+    }
     println!(
-        "OK: artifact source-of-truth verified. artifacts={} downloaded={} downloadable={} blocked={} citation_only={} unverified={} missing_minimum={}",
+        "OK: artifact source-of-truth verified. artifacts={} downloaded={} downloadable={} blocked={} citation_only={} unverified={} missing_minimum={} skipped_absent_paths={}",
         stats.artifact_count,
         stats.downloaded_count,
         stats.downloadable_count,
         stats.blocked_count,
         stats.citation_only_count,
         stats.unverified_count,
-        stats.missing_minimum_count
+        stats.missing_minimum_count,
+        stats.skipped_absent_paths.len()
     );
     Ok(())
 }

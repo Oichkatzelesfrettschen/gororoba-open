@@ -3,7 +3,7 @@ use chrono::Utc;
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     fs,
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
 };
 use text_policy::ensure_file_text;
 use toml::Value;
@@ -219,6 +219,18 @@ pub struct VerifySummary {
     pub citation_only_count: usize,
     pub unverified_count: usize,
     pub missing_minimum_count: usize,
+    /// Catalog paths absent from the checkout and from the git index, sorted
+    /// and unique.
+    pub skipped_absent_paths: Vec<String>,
+}
+
+impl VerifySummary {
+    /// One line per skipped path with the reason for the skip.
+    pub fn skip_lines(&self) -> impl Iterator<Item = String> {
+        self.skipped_absent_paths.iter().map(|path| {
+            format!("SKIP: {path}: absent from this checkout and not in the git index")
+        })
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -2047,6 +2059,27 @@ struct ValidationState {
     keys: HashSet<String>,
     counts: ArtifactCounts,
     failures: Vec<String>,
+    /// Git index of the verified root. An empty set means git confirmed
+    /// nothing, and then every absent path is a failure.
+    retention: RetentionSet,
+    skipped: BTreeSet<String>,
+}
+
+impl ValidationState {
+    /// Records a catalog path the checkout lacks. A path inside the root that
+    /// a readable git index does not hold is per-host materialization and is
+    /// skipped; every other absent path is a failure.
+    fn record_absent(&mut self, path: &str, failure: String) {
+        let contained = Path::new(path)
+            .components()
+            .all(|part| matches!(part, Component::Normal(_) | Component::CurDir));
+        let relative = path.trim_start_matches("./");
+        if contained && !self.retention.is_empty() && !self.retention.contains_tree(relative) {
+            self.skipped.insert(relative.to_string());
+        } else {
+            self.failures.push(failure);
+        }
+    }
 }
 
 fn validate_artifact_entry(
@@ -2276,15 +2309,17 @@ fn validate_artifact_entry(
         ));
     }
     if !canonical_path.is_empty() && !repo_root.join(&canonical_path).exists() {
-        state.failures.push(format!(
-            "{art_id}: canonical_download_path does not exist: {canonical_path}"
-        ));
+        state.record_absent(
+            &canonical_path,
+            format!("{art_id}: canonical_download_path does not exist: {canonical_path}"),
+        );
     }
     for path in &downloaded_paths {
         if !repo_root.join(path).exists() {
-            state
-                .failures
-                .push(format!("{art_id}: downloaded path missing on disk: {path}"));
+            state.record_absent(
+                path,
+                format!("{art_id}: downloaded path missing on disk: {path}"),
+            );
         }
     }
     if !minimum_met
@@ -2402,7 +2437,10 @@ pub fn verify_artifact_source_of_truth(
         })
         .unwrap_or_default();
 
-    let mut state = ValidationState::default();
+    let mut state = ValidationState {
+        retention: RetentionSet::from_git_index(repo_root),
+        ..Default::default()
+    };
     for (index, artifact) in artifacts.iter().enumerate() {
         validate_artifact_entry(
             index,
@@ -2436,6 +2474,7 @@ pub fn verify_artifact_source_of_truth(
         citation_only_count: state.counts.citation_only,
         unverified_count: state.counts.unverified,
         missing_minimum_count: state.counts.missing_minimum,
+        skipped_absent_paths: state.skipped.into_iter().collect(),
     })
 }
 
