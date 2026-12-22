@@ -809,7 +809,8 @@ fn test_gourlay_psi_zd_preservation() {
 /// stripped amplitude recursion from arXiv:2602.12176.
 ///
 /// The stripped amplitudes A_{1...n} in the half-collinear regime are
-/// piecewise-constant functions of the momenta z_i, taking values {+1,-1,0}.
+/// piecewise-constant integer functions of the momenta, with values {+1,-1,0} in the
+/// region with one negative frequency; at n = 5 the value 2 occurs outside it.
 /// They are built from products of sign functions sg_{ij} = sign(z_ij).
 ///
 /// Concrete formulas (eqs 29-32 of the paper):

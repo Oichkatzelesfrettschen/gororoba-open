@@ -1,13 +1,15 @@
 //! Stripped single-minus gluon tree amplitudes in the half-collinear regime.
 //!
 //! Guevara, Lupsasca, Skinner, Strominger and Weil, arXiv:2602.12176. Each momentum is a
-//! real two-vector, the vectors sum to 0, and `[i j]` is their determinant. The amplitude
-//! is an integer, constant on the chambers cut out by the brackets of partial sums.
+//! real two-vector `(omega, omega z)`, the vectors sum to 0, and
+//! `[i j] = omega_i omega_j (z_i - z_j)` (equation 5). The amplitude is an integer, constant
+//! on the chambers cut out by the brackets of partial sums; reversing the sign of the
+//! bracket multiplies it by `(-1)^n`.
 //!
 //! `stripped_amplitude` evaluates the Berends-Giele recursion of the paper (equations 18
-//! to 22) in exact integers. `evaluate_r1_closed_form` is its product
-//! formula (equation 39), which holds in the region R1 with `omega_1 < 0` and every other
-//! `omega_a > 0`, where `omega` is the first component. The tests compare the two.
+//! to 22) in exact integers. `evaluate_r1_closed_form` is its product formula (equation
+//! 39), which holds in the region R1 with `omega_1 < 0` and every other `omega_a > 0`. The
+//! tests compare the two with each other and with equations 29 to 31.
 
 /// The product formula for the amplitude in the region R1.
 ///
@@ -74,8 +76,8 @@ pub struct ChamberStats {
 /// to no momenta. The counts are counts of assignments and give no frequency of kinematic
 /// chambers.
 ///
-/// Proof: in R1 the adjacent sign is that of `s_(m+1) - s_m` for the slopes
-/// `s_a = y_a / omega_a`, and the partial-sum sign is that of `R_m - L_m`, the mean slopes
+/// Proof: in R1 the adjacent sign is that of `s_m - s_(m+1)` for the slopes
+/// `s_a = y_a / omega_a`, and the partial-sum sign is that of `L_m - R_m`, the mean slopes
 /// (weights `omega_a`) of `m+1..n` and `2..m`. Let `s_k` be the largest slope. For `k = 2` or
 /// `k = n` the two signs agree at that end. Otherwise opposite signs at `k-1` and `k` give
 /// `R_k <= R_(k-1) < L_(k-1) <= L_k < R_k`.
@@ -159,9 +161,9 @@ fn check_bounds(momenta: &[[i64; 2]]) {
     );
 }
 
-/// `[a b]` for two momenta.
+/// `[a b]` for two momenta `(omega, omega z)`: `omega_a omega_b (z_a - z_b)`.
 fn bracket(a: [i64; 2], b: [i64; 2]) -> i64 {
-    a[0] * b[1] - a[1] * b[0]
+    a[1] * b[0] - a[0] * b[1]
 }
 
 fn add(a: [i64; 2], b: [i64; 2]) -> [i64; 2] {
@@ -296,8 +298,47 @@ mod tests {
         momenta
     }
 
+    /// The sign of `omega_a omega_b (z_a - z_b)`, written apart from `bracket`.
     fn sg(a: [i64; 2], b: [i64; 2]) -> i64 {
-        bracket(a, b).signum()
+        (i128::from(a[1]) * i128::from(b[0]) - i128::from(a[0]) * i128::from(b[1])).signum() as i64
+    }
+
+    /// Two gluons of unit frequency with `z_1 = 1 > z_2 = 0` have `sg_12 = 1`, so the
+    /// three-point amplitude is 1 (equation 29).
+    #[test]
+    fn test_bracket_orientation() {
+        assert_eq!(stripped_amplitude(&[[1, 1], [1, 0], [-2, -1]]), Some(1));
+    }
+
+    /// Equation 31, the eight terms of the five-point amplitude, for arbitrary momenta.
+    #[test]
+    fn test_recursion_gives_the_five_point_amplitude() {
+        let mut rng = ChaCha8Rng::seed_from_u64(8);
+        let mut values = BTreeSet::new();
+        for _ in 0..10 * SAMPLES {
+            let p = sample(&mut rng, 5, false);
+            let Some(a) = stripped_amplitude(&p) else {
+                continue;
+            };
+            let s = |i: usize, j: usize| sg(p[i - 1], p[j - 1]);
+            let sum = |i: usize, j: usize| add(p[i - 1], p[j - 1]);
+            let (s1_23, s2_34) = (sg(p[0], sum(2, 3)), sg(p[1], sum(3, 4)));
+            let (s12_3, s23_4) = (sg(sum(1, 2), p[2]), sg(sum(2, 3), p[3]));
+            let s12_34 = sg(sum(1, 2), sum(3, 4));
+            if s1_23 * s2_34 * s12_3 * s23_4 * s12_34 == 0 {
+                continue;
+            }
+            let four_times = s(5, 1) * s(3, 4) * s2_34 + s(5, 1) * s(2, 3) * s23_4
+                - s(5, 1) * s2_34 * s23_4
+                + s(4, 5) * s(2, 3) * s1_23
+                + s(4, 5) * s(1, 2) * s12_3
+                - s(4, 5) * s1_23 * s12_3
+                + s(5, 1) * s(4, 5) * s12_34
+                + s(1, 2) * s(3, 4) * s12_34;
+            assert_eq!(4 * a, four_times, "{p:?}");
+            values.insert(a);
+        }
+        assert_eq!(values, BTreeSet::from([-2, -1, 0, 1, 2]));
     }
 
     #[test]

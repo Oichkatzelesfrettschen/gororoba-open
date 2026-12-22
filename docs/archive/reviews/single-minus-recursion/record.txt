@@ -47,8 +47,32 @@ Findings and dispositions
 13. agy's count, 96 sign assignments reached at n = 6 against 95 in the brief:
    both are lower bounds from sampling, and the change states neither.
 
+Third reader
+
+grok, high effort, read 760ed3f0 with the dispositions above and could not
+reach the paper. It recomputed the identities in Python and refuted no
+disposition but 11.
+
+14. Every test accepts a bracket of the opposite sign: valid, and the code had
+   that sign. The paper was opened afterwards: equation 5 with the definition
+   of z_ij gives [i j] = omega_i omega_j (z_i - z_j), and bracket computed its
+   negative, so the amplitude had the wrong sign for every odd n. Fixed. Two
+   tests now fail under the old sign: the three-point value at one fixed point,
+   and equation 31, the five-point amplitude, at up to 4000 momenta. The sign
+   function of the tests is written apart from bracket.
+15. The comment of a cd_kernel test gave the value set {1, 0, -1} for all
+   momenta: fixed. The five-point amplitude takes the values -2 to 2.
+16. Claim C-777: pull request 375 changes it, as item 5 says.
+17. evaluate_r1_closed_form with inputs other than signs: as item 7.
+18. The number of sign assignments that momenta in R1 reach, 2, 8, 28, 96 for
+   n = 3 to 6: open, lower bounds from sampling.
+
+Equations 18 to 22, 29 to 31, 39 and 40 of arXiv:2602.12176 were read against
+the code after this reading; the recursion, the vertex, the base cases and the
+product formula agree.
+
 Measured
 
-cargo test -p gororoba_algebra --release --lib amplitudes: 8 tests pass, in release
+cargo test -p gororoba_algebra --release --lib amplitudes: 10 tests pass, in release
 and in debug, where integer overflow panics.
 cargo clippy with warnings denied on the library and the survey: clean.
