@@ -66,6 +66,20 @@ impl RetentionSet {
         self.paths.contains(&repo_relative.replace('\\', "/"))
     }
 
+    /// Whether the index holds `repo_relative` as a file or holds any file
+    /// below it as a directory.
+    pub fn contains_tree(&self, repo_relative: &str) -> bool {
+        let path = repo_relative.replace('\\', "/");
+        let path = path.trim_end_matches('/');
+        let below = format!("{path}/");
+        self.paths.contains(path)
+            || self
+                .paths
+                .range(below.clone()..)
+                .next()
+                .is_some_and(|entry| entry.starts_with(&below))
+    }
+
     pub fn len(&self) -> usize {
         self.paths.len()
     }
