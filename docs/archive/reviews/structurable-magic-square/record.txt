@@ -1,0 +1,50 @@
+Review record: exact magic square from tensor products of A_i and A_j
+
+Pull request 372, branch structurable/magic-square. Two readers read one brief
+(brief.txt beside this file): agy on gemini-4-neon-low at 44529026, and the
+free opencode-go/subq-savant-1.4-free reader, whose copy moved to the next
+commit while it read. Neither built the code. agy recomputed the elimination
+in Python.
+
+Claims
+
+1. V and the identity are Allison's, decided on basis tuples. agy: holds.
+   Savant: holds, with the 1978 text unread.
+2. The bracket is that of Allison 1979. agy: holds. Savant: consistent, with
+   the paper unread. The papers were not opened for this change; the Jacobi
+   test decides that the bracket is a Lie bracket, and the module text rests
+   the isomorphism type on the theorem.
+3. The entries are those of the magic square. Both: dimension and Jacobi leave
+   the type open. Fixed in the module text.
+4. Jacobi covers every triple. Both: holds. Savant found a wrong report, see
+   finding 3.
+5. No overflow. Both: unproved. Boundary: the elimination panics past i128.
+6. Rational rank. Both: holds.
+7. Involution and skew elements. Both: holds.
+
+Findings and dispositions
+
+1. agy 1 and Savant 3, isomorphism type: fixed; the text names what the tests
+   decide.
+2. agy 2 and Savant 1, i128 bound: the panic is documented and explicit. agy
+   measured at most 50 bits on the slices it tried.
+3. Savant 4, a grading failure was reported as a triple with a repeated index:
+   fixed by the type JacobiDefect.
+4. agy 3, "reduced over the integers" and grade 0 closure: fixed.
+5. Savant 8, tests cover six of the pairs outside the square: the doc comment
+   states why the pair (4, 0) decides the rest, by subalgebras.
+6. Savant 11, SPDX header: fixed.
+7. Savant 12 and agy's list of rank, gcd and sign helpers: they are private to
+   tests or binaries, or need BigRational through algebra_analysis, which this
+   crate does not use.
+8. Savant 9, 2^30 tuples at (3, 3): the release run of the whole suite takes
+   under 2 s.
+9. agy's conjecture, that the slice at the doubling generator has rank 2^(i-1)
+   for i >= 4: open, computed by agy for i = 4 to 8.
+10. Savant's conjecture, structurable exactly for i, j <= 3: decided by the
+   tests on the square and by finding 5 outside it.
+
+Measured
+
+cargo test -p gororoba_structurable --release: 10 tests pass. cargo clippy
+with warnings denied: clean. Three sign changes each fail a test.

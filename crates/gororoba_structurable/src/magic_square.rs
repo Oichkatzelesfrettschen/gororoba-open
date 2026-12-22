@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Tensor products of Cayley-Dickson algebras as structurable algebras, in exact integers.
 //!
 //! `A = A_i (x) A_j` has the basis `e_a (x) e_b`, indexed by `p = a * 2^j + b`, and the
@@ -45,7 +46,7 @@ impl TensorAlgebra {
     ///
     /// # Panics
     ///
-    /// When `i + j` exceeds 8, where the table of `V` passes 2^24 entries.
+    /// When `i + j` exceeds 8, where the table of `V` would pass 2^24 entries.
     pub fn new(i: u32, j: u32) -> Self {
         assert!(i + j <= 8, "tensor algebra of dimension 2^{}", i + j);
         let (di, dj) = (1usize << i, 1usize << j);
@@ -153,6 +154,15 @@ impl Homogeneous {
     fn is_zero(&self) -> bool {
         self.coords.iter().all(|&c| c == 0)
     }
+}
+
+/// A failure found by `KantorAlgebra::jacobi_defect`, by basis index.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum JacobiDefect {
+    /// The bracket of the two has grade 2 or -2 and leaves the skew elements.
+    Grading(usize, usize),
+    /// The Jacobi sum of the three is nonzero.
+    Triple(usize, usize, usize),
 }
 
 /// The 5-graded algebra `S~ + A~ + span V + A + S` of a tensor algebra.
@@ -300,10 +310,10 @@ impl KantorAlgebra {
         t[s] + t[0] * self.algebra.c(index) * self.algebra.s(s, index)
     }
 
-    /// The first basis triple on which the Jacobi identity fails, or on which a bracket of
-    /// grade 2 or -2 leaves the skew elements. Grade 0 brackets are compared as operators;
-    /// `skew_products_close` and the structurable identity place them in the span of `V`.
-    pub fn jacobi_defect(&self) -> Option<[usize; 3]> {
+    /// The first failure of the grading or of the Jacobi identity on basis elements. Grade 0
+    /// brackets are compared as operators; `skew_products_close` and the structurable
+    /// identity place them in the span of `V`.
+    pub fn jacobi_defect(&self) -> Option<JacobiDefect> {
         let n = self.basis.len();
         let pairs: Vec<Option<Homogeneous>> = (0..n * n)
             .map(|k| self.bracket(&self.basis[k / n], &self.basis[k % n]))
@@ -314,7 +324,7 @@ impl KantorAlgebra {
                 && !b.is_zero()
                 && self.algebra.conj[b.index] > 0
             {
-                return Some([k / n, k % n, k % n]);
+                return Some(JacobiDefect::Grading(k / n, k % n));
             }
         }
         for a in 0..n {
@@ -336,7 +346,7 @@ impl KantorAlgebra {
                         }
                     }
                     if sum.iter().any(|&s| s != 0) {
-                        return Some([a, b, c]);
+                        return Some(JacobiDefect::Triple(a, b, c));
                     }
                 }
             }
@@ -432,6 +442,9 @@ mod tests {
         }
     }
 
+    /// `A_i (x) A_j` with `i >= 4` contains `A_4 (x) A_0` as a subalgebra with involution, so
+    /// the failure at `(4, 0)` and `(0, 4)` carries to every pair outside the square; the
+    /// other pairs check the code.
     #[test]
     fn test_sedenion_and_pathion_factors_are_not_structurable() {
         for (i, j) in [(4, 0), (0, 4), (4, 1), (4, 2), (4, 3), (5, 0)] {
