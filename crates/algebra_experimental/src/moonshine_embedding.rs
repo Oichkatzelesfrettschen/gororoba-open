@@ -1,15 +1,15 @@
-//! Embedding of Moonshine coefficients into Cayley-Dickson tower dimensions.
+//! Divisibility of Moonshine numbers by Cayley-Dickson tower dimensions.
 //!
-//! Tests whether the CD algebraic structure has natural "slots" for Monster
-//! irreducible representations. The CD tower dimensions span 2^4 through 2^13:
+//! Compares the dimensions of Monster irreducible representations and the coefficients
+//! of j with the tower dimensions 2^2 through 2^14, among them:
 //!   16 (Sedenion), 32 (Pathion), 64 (Chingon), 128 (Routon),
 //!   256 (Voudon), 512 (Eriston), 1024 (DekaVoudon),
 //!   2048 (Endekavoudon), 4096 (Dodekvoudon), 8192 (Dekatrisvoudon)
 //!
 //! The AVT (Alternativity Violation Tensor) at each dimension has a
-//! characteristic number of violations. If Monster irrep dimensions
-//! divide cleanly into AVT violation counts or CD basis dimensions,
-//! the embedding is "resonant".
+//! characteristic number of violations. An exact division records arithmetic of the
+//! two integers: it defines no map between a Monster module and a tower algebra, and
+//! `moonshine_congruences` accounts for the even coefficients of j.
 //!
 //! See BIB-0309 (Moreno 1998), BIB-0310 (Cawagas 2004) for CD structure
 //! and BIB-0314 (Conway & Norton 1979), BIB-0315 (Borcherds 1992) for Moonshine.
@@ -28,7 +28,7 @@ pub use super::{
     },
 };
 
-/// Result of embedding a single Monster irrep into a CD dimension.
+/// Division of one Monster irrep dimension by a CD dimension, or the reverse.
 #[derive(Debug, Clone)]
 pub struct EmbeddingResult {
     /// CD tower dimension.
@@ -43,7 +43,7 @@ pub struct EmbeddingResult {
     pub copies: u64,
     /// Remainder after embedding.
     pub remainder: u64,
-    /// Whether the embedding is exact (remainder = 0).
+    /// Whether the division is exact (remainder = 0).
     pub exact: bool,
     /// Ratio: rep_dim / cd_dim (measures how "large" the irrep is relative to CD).
     pub size_ratio: f64,
@@ -56,7 +56,8 @@ pub struct EmbeddingAnalysis {
     pub results: Vec<EmbeddingResult>,
     /// Number of exact embeddings found.
     pub num_exact: usize,
-    /// CD dimensions that can host at least one Monster irrep exactly.
+    /// CD dimensions with at least one exact division; the trivial representation, of
+    /// dimension 1, puts every tower dimension here.
     pub resonant_dims: Vec<usize>,
 }
 
@@ -127,7 +128,8 @@ pub fn analyze_embeddings() -> EmbeddingAnalysis {
 /// Divisibility of each tabulated c_n by each tower dimension 2^k.
 ///
 /// The congruences in `moonshine_congruences` give 2^(3a + 8) | c_n for n = 2^a m, a >= 1,
-/// so every even n passes for 2^k <= 2048 whatever the tower is.
+/// so every even n passes for 2^k <= 2048 whatever the tower is. The remaining entries
+/// follow from Kolberg's congruence for even n and from single coefficients for odd n.
 pub fn j_coefficient_cd_divisibility() -> Vec<(usize, usize, u64, bool)> {
     let mut results = Vec::new();
 

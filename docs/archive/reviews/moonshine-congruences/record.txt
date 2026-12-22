@@ -1,0 +1,46 @@
+Review record: j-function congruences and the 2^n divisibility census
+
+Pull request 373, branch moonshine/lehner-congruences. Two readers read one
+brief (brief.txt beside this file): agy on gemini-4-neon-low at 97d8a14a, and
+the free opencode-go/subq-savant-1.4-free reader, whose copy moved while it
+read. Neither built the code. agy recomputed c(1) to c(15) and the product
+formula in Python.
+
+Claims
+
+1. j_coefficients is exact. Both: holds.
+2. Exponents and citations. Both: hold; the papers were not opened.
+3. The product formula check. agy: falsified, see finding 1.
+4. The census. Both: narrowed, see finding 2.
+5. c(14) is the first coefficient above u64::MAX. agy: holds, computed.
+6. Weight-two split. agy: holds. Savant: arithmetic only, see finding 7.
+
+Findings and dispositions
+
+1. agy 1, the check could not see c(D^2) or c(D(D - 1)): fixed. The check now
+   compares the identity divided by its (m, n) = (1, -1) factor, and a test
+   changes c(1), c(12), c(132) and c(144) in turn.
+2. agy 2 and Savant 5, the columns at 4, 8, 4096 and 8192 follow the
+   valuation of c(n) and not that of n: fixed. Kolberg's congruence modulo
+   2^(3a + 13) gives c(6) the valuation 13; a test checks it to n = 512.
+3. agy 3 and Savant 6, text that reads divisibility as an embedding: fixed in
+   the module text and in the printed lines. The public type names stay.
+4. Savant 1, the trivial representation makes every dimension resonant: the
+   field documentation states it.
+5. Savant 4 and 10, the table length was explained by overflow: fixed.
+6. Savant 7, legacy_crossval.rs held wrong values for c(8) and c(10):
+   confirmed against j_coefficients and fixed. The other helpers it names use
+   usize or f64, or copy the table.
+7. Savant 9, the split tests a sum: the test text claims the dimensions alone.
+8. Savant 8, the derivation in the comment differed from the code: fixed with
+   finding 1.
+9. agy's conjecture, c(n) odd only for n = 7 mod 8: holds, since j = 1/Delta
+   mod 2 and Delta = sum q^((2k+1)^2) mod 2. A test checks it to n = 512.
+10. Savant's conjecture, v2(c(2^a)) = 3a + 8: follows from Kolberg's
+   congruence with m = 1.
+
+Measured
+
+cargo test -p algebra_experimental --release --lib moonshine: 25 tests pass.
+cargo test -p algebra_analysis --release --lib test_moonshine: 3 tests pass.
+cargo clippy -p algebra_experimental with warnings denied: clean.

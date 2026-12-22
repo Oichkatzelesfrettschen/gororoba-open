@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Congruences and the product formula of the j-function coefficients, in exact integers.
 //!
 //! `J(q) = j(q) - 744 = q^-1 + sum c(n) q^n` comes from `E4^3 / Delta`. For `n = p^a m`
@@ -5,6 +6,12 @@
 //!
 //! ```text
 //! 3a + 8 (p = 2),  2a + 3 (p = 3),  a + 1 (p = 5),  a (p = 7),  a (p = 11).
+//! ```
+//!
+//! For `p = 2` and odd `m` Kolberg's congruence fixes the next bits,
+//!
+//! ```text
+//! c(2^a m) = -2^(3a + 8) 3^(a - 1) sigma_7(m)  mod 2^(3a + 13).
 //! ```
 //!
 //! Every even `n` therefore has `2^11 | c(n)`. Divisibility of `c(n)` by a Cayley-Dickson
@@ -16,6 +23,8 @@
 //! - Lehner (1949), "Divisibility properties of the Fourier coefficients of the modular
 //!   invariant j(tau)" and "Further congruence properties of the Fourier coefficients of
 //!   the modular invariant j(tau)", Amer. J. Math. 71
+//! - Kolberg (1962), "Congruences for the coefficients of the modular invariant j(tau)",
+//!   Math. Scand. 10
 //! - Atkin (1967), "Proof of a conjecture of Ramanujan", Glasgow Math. J. 8 (p = 11)
 //! - Borcherds (1992), "Monstrous moonshine and monstrous Lie superalgebras", Invent.
 //!   Math. 109
@@ -76,11 +85,13 @@ pub fn congruence_exponent(p: u32, n: usize) -> u32 {
 /// The first `(a, b)` with `a, b <= degree` at which the coefficients of `p^a q^b` differ in
 ///
 /// ```text
-/// (q - p) prod_{m, n >= 1} (1 - p^m q^n)^c(mn) = p q (J(p) - J(q)),
+/// prod_{m, n >= 1} (1 - p^m q^n)^c(mn) = 1 - sum_{a, b >= 1} c(a + b - 1) p^a q^b.
 /// ```
 ///
-/// the denominator identity of the monster Lie algebra with the factor `m = 1, n = -1`
-/// taken out. `c` holds `c(0)` to `c(degree^2)`.
+/// This is the denominator identity of the monster Lie algebra,
+/// `p^-1 prod_{m >= 1, n} (1 - p^m q^n)^c(mn) = J(p) - J(q)`, divided by its factor
+/// `m = 1, n = -1`. `c` holds `c(0)` to `c(degree^2)`, and the check reads each of them that
+/// is a product `mn`.
 ///
 /// # Panics
 ///
@@ -109,24 +120,14 @@ pub fn product_formula_defect(c: &[BigInt], degree: usize) -> Option<(usize, usi
             product = next;
         }
     }
-    for a in 0..=degree {
-        for b in 0..=degree {
-            let mut left = zero.clone();
-            if b > 0 {
-                left += &product[a][b - 1];
-            }
-            if a > 0 {
-                left -= &product[a - 1][b];
-            }
+    for (a, row) in product.iter().enumerate() {
+        for (b, value) in row.iter().enumerate() {
             let right = match (a, b) {
-                (0, 1) => BigInt::from(1),
-                (1, 0) => BigInt::from(-1),
-                (1, 1) => zero.clone(),
-                (a, 1) if a > 1 => c[a - 1].clone(),
-                (1, b) if b > 1 => -c[b - 1].clone(),
-                _ => zero.clone(),
+                (0, 0) => BigInt::from(1),
+                (0, _) | (_, 0) => zero.clone(),
+                _ => -&c[a + b - 1],
             };
-            if left != right {
+            if *value != right {
                 return Some((a, b));
             }
         }
@@ -168,6 +169,23 @@ mod tests {
         }
     }
 
+    /// `sigma_7(3) = 4 * 547` gives `c(6)` the valuation 13, and `sigma_7(1) = 1` gives
+    /// `c(2^a)` the valuation `3a + 8`.
+    #[test]
+    fn test_kolberg_congruence_holds_to_512() {
+        let c = j_coefficients(TERMS);
+        for (n, value) in c.iter().enumerate().skip(2).step_by(2) {
+            let a = n.trailing_zeros();
+            let m = n >> a;
+            let sigma: BigInt = (1..=m)
+                .filter(|d| m.is_multiple_of(*d))
+                .map(|d| BigInt::from(d).pow(7))
+                .sum();
+            let term = (sigma * BigInt::from(3).pow(a - 1)) << (3 * a + 8);
+            assert!(divides(2, 3 * a + 13, &(value + term)), "n = {n}");
+        }
+    }
+
     /// The congruence depends on the index: read one place further, it fails for each prime.
     #[test]
     fn test_shifted_index_breaks_each_congruence() {
@@ -193,8 +211,21 @@ mod tests {
     fn test_product_formula_to_degree_12() {
         let mut c = j_coefficients(144);
         assert_eq!(product_formula_defect(&c, 12), None);
-        c[1] -= 1;
-        assert!(product_formula_defect(&c, 12).is_some());
+        for n in [1, 12, 132, 144] {
+            c[n] -= 1;
+            assert!(product_formula_defect(&c, 12).is_some(), "c({n})");
+            c[n] += 1;
+        }
+    }
+
+    /// Modulo 2, `E4 = 1` and `Delta = sum q^((2k + 1)^2)`, so `J` has exponents -1 mod 8.
+    #[test]
+    fn test_odd_coefficients_have_index_seven_modulo_eight() {
+        let c = j_coefficients(TERMS);
+        for (n, value) in c.iter().enumerate().skip(1) {
+            assert!(n % 8 == 7 || divides(2, 1, value), "n = {n}");
+        }
+        assert!(!divides(2, 1, &c[7]));
     }
 
     /// Weight 2 of the moonshine module: 300 = dim Sym^2 of the 24-dimensional space, half

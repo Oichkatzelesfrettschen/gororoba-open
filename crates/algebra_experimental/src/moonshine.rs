@@ -78,7 +78,7 @@ pub const J_COEFFICIENTS: [u64; 30] = [
     0,
 ];
 
-/// Number of valid coefficients in J_COEFFICIENTS (before overflow).
+/// Number of coefficients tabulated in J_COEFFICIENTS.
 pub const J_COEFFICIENTS_VALID: usize = 9;
 
 /// Dimensions of the first irreducible representations of the Monster group.
