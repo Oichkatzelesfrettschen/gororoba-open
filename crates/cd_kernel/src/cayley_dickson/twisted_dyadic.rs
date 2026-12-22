@@ -198,8 +198,9 @@ impl TwistedDyadicSchedule {
 ///
 /// Every output equals `cd_multiply(y, x)` under f64 equality on finite
 /// operands whose intermediates stay dyadic-exact (integers below 2^53 over
-/// dim); the sign of a zero output can differ, and a skipped zero `y_p` against
-/// an infinite `x_q` leaves the infinity where the product reads NaN.
+/// dim), and equals `mul_into(y, x)` bit for bit on finite operands except for
+/// the sign of a zero; an infinite operand turns the second transform into
+/// infinities of both signs, so both paths read NaN.
 ///
 /// The transform of `delta * y`, its 1/dim scale and the correction
 /// coefficients `-2 t y_p` are computed once, so each applied vector costs two
