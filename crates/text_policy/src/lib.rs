@@ -2,8 +2,9 @@
 //
 //! Emoji-free UTF-8 text rule.
 //!
-//! Text holds no emoji and no control character other than tab, newline and
-//! carriage return.
+//! Text holds no emoji, no control character other than tab, newline and
+//! carriage return, and no bidirectional override, which reorders the text a
+//! reader sees.
 //!
 //! Greek letters, mathematical symbols, arrows, box drawing and accented names
 //! are ordinary text. An emoji is a character with default emoji presentation,
@@ -37,7 +38,8 @@ pub fn first_violation(text: &str) -> Option<char> {
 }
 
 fn is_refused_control(ch: char) -> bool {
-    ch.is_control() && !matches!(ch, '\n' | '\r' | '\t')
+    (ch.is_control() && !matches!(ch, '\n' | '\r' | '\t'))
+        || matches!(ch, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}')
 }
 
 /// Reports whether `ch` alone is an emoji.
@@ -75,23 +77,17 @@ pub enum RegistryTextError {
     },
 }
 
-/// Applies [`ensure_clean_text`] to a TOML text and requires ASCII in every
-/// table key and in every string under an identifier key: an id, uid, key,
-/// digest, slug, status or path.
+/// Applies [`ensure_clean_text`] to a TOML text and to each decoded key and
+/// string, since an escape can spell a refused character, and requires ASCII in
+/// every key and in every string under an identifier key: an id, key, digest,
+/// slug, status, path or reference.
 pub fn ensure_registry_toml(text: &str, context: &str) -> Result<(), RegistryTextError> {
     ensure_clean_text(text, context)?;
     let table: toml::Table = toml::from_str(text).map_err(|source| RegistryTextError::NotToml {
         context: context.to_owned(),
         source,
     })?;
-    match non_ascii_identifier(&table) {
-        Some((key, value)) => Err(RegistryTextError::NonAsciiIdentifier {
-            key,
-            value,
-            context: context.to_owned(),
-        }),
-        None => Ok(()),
-    }
+    check_table(&table, context)
 }
 
 /// Applies [`ensure_registry_toml`] to a `.toml` file text and
@@ -109,39 +105,65 @@ pub fn ensure_file_text(path: &Path, text: &str) -> Result<(), RegistryTextError
 }
 
 fn is_identifier_key(key: &str) -> bool {
+    let key = key.strip_suffix("_json").unwrap_or(key);
     matches!(
         key.rsplit('_').next().unwrap_or(key),
         "id" | "ids"
             | "uid"
             | "uids"
+            | "uuid"
+            | "uuids"
             | "key"
             | "keys"
             | "sha256"
+            | "digest"
+            | "digests"
+            | "hash"
+            | "hashes"
+            | "fingerprint"
             | "slug"
             | "status"
             | "path"
             | "paths"
-    )
+            | "ref"
+            | "refs"
+            | "backing"
+    ) || matches!(key, "source_markdown" | "status_token")
 }
 
-fn non_ascii_identifier(table: &toml::Table) -> Option<(String, String)> {
-    table.iter().find_map(|(key, value)| {
-        if key.is_ascii() {
-            non_ascii_value(key, value)
-        } else {
-            Some((key.clone(), key.clone()))
+fn check_table(table: &toml::Table, context: &str) -> Result<(), RegistryTextError> {
+    for (key, value) in table {
+        ensure_clean_text(key, context)?;
+        if !key.is_ascii() {
+            return Err(non_ascii_identifier(key, key, context));
         }
-    })
+        check_value(key, value, context)?;
+    }
+    Ok(())
 }
 
-fn non_ascii_value(key: &str, value: &toml::Value) -> Option<(String, String)> {
+fn check_value(key: &str, value: &toml::Value, context: &str) -> Result<(), RegistryTextError> {
     match value {
-        toml::Value::String(text) if is_identifier_key(key) && !text.is_ascii() => {
-            Some((key.to_owned(), text.clone()))
+        toml::Value::String(text) => {
+            ensure_clean_text(text, context)?;
+            if is_identifier_key(key) && !text.is_ascii() {
+                return Err(non_ascii_identifier(key, text, context));
+            }
+            Ok(())
         }
-        toml::Value::Array(items) => items.iter().find_map(|item| non_ascii_value(key, item)),
-        toml::Value::Table(inner) => non_ascii_identifier(inner),
-        _ => None,
+        toml::Value::Array(items) => items
+            .iter()
+            .try_for_each(|item| check_value(key, item, context)),
+        toml::Value::Table(inner) => check_table(inner, context),
+        _ => Ok(()),
+    }
+}
+
+fn non_ascii_identifier(key: &str, value: &str, context: &str) -> RegistryTextError {
+    RegistryTextError::NonAsciiIdentifier {
+        key: key.to_owned(),
+        value: value.to_owned(),
+        context: context.to_owned(),
     }
 }
 
@@ -208,6 +230,7 @@ mod tests {
             ("1\u{20E3}", 0x20E3),
             ("ok\u{009B}31m", 0x9B),
             ("bell\u{0007}", 0x07),
+            ("a\u{202E}b", 0x202E),
         ] {
             let found = ensure_clean_text(text, "sample").expect_err("character must be reported");
             assert_eq!(found.code_point, code_point);
@@ -247,11 +270,29 @@ mod tests {
             "[[row]]\nequation_ids = ['EQA-λ']",
             "[row]\nsource_path = 'docs/λ.md'",
             "[row]\n'λ' = 1",
+            "[row]\nsymbol_refs = ['SYM-λ']",
+            "[row]\nbinary_digest = 'λ'",
         ] {
             assert!(
                 matches!(
                     ensure_registry_toml(text, "sample"),
                     Err(RegistryTextError::NonAsciiIdentifier { .. })
+                ),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
+    fn registry_toml_checks_decoded_strings() {
+        for text in [
+            "[row]\ntitle = \"\\U0001F600\"",
+            "[row]\nid = \"C-\\U00000007\"",
+        ] {
+            assert!(
+                matches!(
+                    ensure_registry_toml(text, "sample"),
+                    Err(RegistryTextError::Unclean(_))
                 ),
                 "{text}"
             );

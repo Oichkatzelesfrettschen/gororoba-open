@@ -13,9 +13,9 @@ repository-specific forms.
 ## Text hygiene gates
 
 `ansi-check` (alias `emoji-check`) and `terminology-gate` are the two
-text gates. `ansi-check --check` fails a file on an emoji or on a control
-character other than tab, newline or carriage return; every other UTF-8
-character passes. The house convention is emoji-free UTF-8 with plain
+text gates. `ansi-check --check` fails a file on an emoji, a control
+character other than tab, newline or carriage return, or a bidirectional
+override; every other UTF-8 character passes. The house convention is emoji-free UTF-8 with plain
 punctuation: arrows, Greek letters, box drawing and accented names are
 welcome, and quotes, dashes and ellipses stay straight quotes, `--` and
 `...`. `--fix` strips terminal escapes, makes punctuation plain, turns a
@@ -26,8 +26,8 @@ The crate `text_policy` holds the one emoji predicate, which the registry
 tools share: Unicode `Emoji_Presentation`, a pictograph at U+1F000 or
 above, and U+FE0F or U+20E3, which force emoji rendering. A symbol whose
 default presentation is text, such as U+2194 or U+2714, passes without
-U+FE0F. A new text check calls `text_policy::ensure_clean_text`, never
-`is_ascii`.
+U+FE0F. A new prose check calls `text_policy::ensure_clean_text`, never
+`is_ascii`; an identifier or path check keeps its ASCII test.
 
 ### Source code MUST contain (when domain-specific)
 

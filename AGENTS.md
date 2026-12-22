@@ -134,7 +134,7 @@ Full rules: `docs/engineering/research_epistemics.md` and
 - Checked-in text is emoji-free UTF-8 with plain punctuation (straight quotes,
   `--`, `...`); Greek letters, mathematical symbols, arrows, box drawing and
   accented names are welcome in prose, registry text and generated output.
-  `ansi-check --check` fails emoji and control characters. A text check calls
+  `ansi-check --check` fails emoji and control characters. A prose check calls
   `text_policy::ensure_clean_text`, never `is_ascii`.
 - ASCII binds identifiers alone: registry IDs, keys, digests, slugs, statuses
   and paths, which tools compare byte for byte

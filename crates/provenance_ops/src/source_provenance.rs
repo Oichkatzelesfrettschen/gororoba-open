@@ -5,7 +5,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::ensure_clean_text;
+use text_policy::ensure_file_text;
 use toml::Value;
 use walkdir::WalkDir;
 
@@ -1510,8 +1510,8 @@ pub fn stage_artifact_source_of_truth(
     let registry_text =
         render_artifact_registry(&artifacts, &ids, &source_tables, &source_files, &now);
     let report_text = render_reconciliation_report(&artifacts, &now);
-    ensure_clean_text(&registry_text, &out_registry.display().to_string())?;
-    ensure_clean_text(&report_text, &out_report.display().to_string())?;
+    ensure_file_text(out_registry, &registry_text)?;
+    ensure_file_text(out_report, &report_text)?;
     let downloaded_count = artifacts
         .iter()
         .filter(|artifact| artifact.status == "downloaded")
@@ -1969,7 +1969,7 @@ pub fn stage_source_truth_infrastructure(
         });
         let lane_text = render_lane(lane, &lane_artifacts, &generated_at);
         let lane_path = lane_dir.join(format!("{lane}.toml"));
-        ensure_clean_text(&lane_text, &lane_path.display().to_string())?;
+        ensure_file_text(&lane_path, &lane_text)?;
         set.stage(&lane_path, lane_text, "[[artifact_ref]]");
         let rel = lane_path
             .strip_prefix(repo_root)
@@ -1996,11 +1996,8 @@ pub fn stage_source_truth_infrastructure(
         lane_counts.values().copied().sum(),
         &generated_at,
     );
-    ensure_clean_text(
-        &infrastructure_text,
-        &out_infrastructure.display().to_string(),
-    )?;
-    ensure_clean_text(&report_text, &out_report.display().to_string())?;
+    ensure_file_text(out_infrastructure, &infrastructure_text)?;
+    ensure_file_text(out_report, &report_text)?;
     set.stage(out_infrastructure, infrastructure_text, "[[lane]]");
     set.stage(out_report, report_text, "[[lane]]");
     Ok(SourceInfrastructureSummary {

@@ -694,11 +694,7 @@ fn generate_reproducibility_appendix(
             out.push_str("\\endhead\n");
 
             for a in &m.artifact {
-                let hash_short = if a.sha256.len() >= 16 {
-                    &a.sha256[..16]
-                } else {
-                    &a.sha256
-                };
+                let hash_short = &a.sha256[..a.sha256.floor_char_boundary(16)];
                 let size_str = if a.size_bytes > 0 {
                     format!("{}", a.size_bytes)
                 } else {

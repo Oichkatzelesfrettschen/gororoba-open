@@ -246,7 +246,7 @@ fn style_text(text: &str, color: AnsiColor, bold: bool) -> String {
 }
 fn strip_ansi_sequences(text: &str) -> String {
     let csi = Regex::new(r"\x1B\[[0-?]*[ -/]*[@-~]").expect("valid ansi csi regex");
-    let osc = Regex::new(r"\x1B\][^\x07]*(\x07|\x1B\\)").expect("valid ansi osc regex");
+    let osc = Regex::new(r"\x1B\][^\x07\x1B]*(?:\x07|\x1B\\)").expect("valid ansi osc regex");
     let without_csi = csi.replace_all(text, "");
     let without_osc = osc.replace_all(&without_csi, "");
     without_osc.replace('\u{001b}', "")
@@ -1043,6 +1043,14 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hyperlink_escapes_leave_their_visible_text() {
+        assert_eq!(
+            strip_ansi_sequences("\x1B]8;;https://a\x1B\\link\x1B]8;;\x1B\\ end"),
+            "link end"
+        );
+    }
 
     #[test]
     fn character_fix_strips_escapes_and_keeps_unicode() {

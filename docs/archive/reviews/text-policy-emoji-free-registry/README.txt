@@ -50,6 +50,24 @@ Findings and dispositions
 11. Advisor. survives, fixed. The new module lacked an SPDX header, and the
    style guide held one British spelling.
 
+12. opencode-go/subq-savant-1.4-free, second free reader, head 9cb26aa5.
+   Nine findings, all survive, all fixed:
+   a. ensure_registry_toml checks decoded keys and strings, since an escape
+      can spell an emoji or a control character.
+   b. The identifier key set adds uuid, digest, hash, fingerprint, ref and
+      backing names, source_markdown and status_token, and reads a _json
+      suffix as the bare name; the 1372 files still hold 0 violations.
+   c. governance-verify and d. source_provenance apply the TOML rule to the
+      TOML files they read and write.
+   e. The terminal-hyperlink pattern of --fix ran across an escape and
+      deleted the visible text between two links; a test covers it. The
+      defect predates this change.
+   f. generate_latex cut a digest at byte 16.
+   g. Bidirectional overrides are refused.
+   h. experiment-manifest applies the TOML rule whatever the file name.
+   i. The guides say "prose check"; identifier checks keep is_ascii.
+   No finding on claims 2, 4 and 7 and on ascii_text.
+
 Measured before and after
 -------------------------
 
