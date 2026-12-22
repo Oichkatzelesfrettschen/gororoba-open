@@ -42,8 +42,9 @@ timing for iterative work, against measured run times.
 9. grok, the nightly schedule lacks the Casimir audit, so a push run that a
    later push cancels leaves a gap until the weekly run: fixed. Each schedule
    selects the lane.
-10. grok, the digest step adds about 5 seconds to the critical path: refuted.
-    The step takes 0 seconds on the hosted runner (run 51130209035).
+10. grok, the digest step adds about 5 seconds to the critical path: boundary.
+    It stands on that path and takes under one second on the hosted runner
+    (run 51130209035, one-second resolution).
 11. grok, the guide says that proof jobs never run on a pull request, and
     proofs.yml does on its own paths: fixed in the guide.
 12. grok and Savant, the check trusts the list in the manifest, so a dropped or
@@ -68,8 +69,15 @@ both hold all five claims.
     and the policy step and the replay reject a wrong one.
 17. Savant, the record calls the lane a 10-minute lane beside a 14.5-minute
     run: boundary. The job takes 9.9 minutes and the run 14.5.
+18. Advisor, no hosted run covers the later edits, the contract document names
+    one writer of the manifest, and the pull-request text describes a part of
+    the change: fixed. A dispatch with full=true runs on the final head.
 
-Findings: 17. Fixed 8, boundary 7, refuted 1, confirmation 1.
+grok could not read the visibility of the repository without a network; the
+GitHub API gives public for gororoba-open. The Advisor read d1ad5fd7 last and
+found no defect in the code.
+
+Findings: 18. Fixed 9, boundary 8, confirmation 1.
 
 The recipe accepts the current manifest and rejects a stale one, a missing
 file, a missing digest, a missing path, a doubled digest, a malformed digest, a

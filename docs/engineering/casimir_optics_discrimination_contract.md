@@ -287,8 +287,10 @@ The deterministic native producer writes `summary.toml`,
 `native-output-manifest.toml`, and the typed TSVs in
 `data/output/audit/casimir-optics-discrimination/`. The manifest binds every
 derived output to the producer, model sources, workspace and crate manifests,
-resolved dependency lockfile, and pinned Rust toolchain. The retained values
-include:
+resolved dependency lockfile, and pinned Rust toolchain.
+`make casimir-optics-discrimination-input-refresh` rewrites the input digests of
+the manifest alone, and the producer replay confirms its outputs. The retained
+values include:
 
 - `-0.4709381888912518 Pa` for the 20 nm Au capped
   `SiO2(50 nm)/Al2O3(50 nm)/Si` stack at a 200 nm gap;
