@@ -896,3 +896,33 @@ jobs:
             ${{ github.workspace }}/.cache/book-cbuild
             ${{ github.workspace }}/target/book-target
           key: ${{ steps.book-cache.outputs.cache-primary-key }}
+
+  # American spelling on the lines a pull request adds. This repository tracks no Python, so the job runs the checker of
+  # gororoba-math at the commit below. The merge commit's first parent is the base branch, so two commits of history
+  # hold the whole comparison.
+  spelling:
+    name: spelling
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Oichkatzelesfrettschen/gororoba-math
+          ref: e673db2e579623d08499ac5be5bfe3c31f8a9221
+          path: .cache/us-spelling
+          filter: blob:none
+          sparse-checkout: ci
+      - name: Install the pinned typos
+        run: |
+          python3 -m venv "$RUNNER_TEMP/typos"
+          "$RUNNER_TEMP/typos/bin/python" -m pip install --quiet --require-hashes --only-binary :all: -r .cache/us-spelling/ci/us_spelling_tools.txt
+          echo "$RUNNER_TEMP/typos/bin" >> "$GITHUB_PATH"
+      - name: Calibrate the check, then read the added lines
+        run: |
+          git rev-parse --quiet --verify 'HEAD^2' >/dev/null || { echo "HEAD is not the merge commit"; exit 2; }
+          python3 -I .cache/us-spelling/ci/check_us_spelling.py --self-test
+          python3 -I .cache/us-spelling/ci/check_us_spelling.py HEAD^1
