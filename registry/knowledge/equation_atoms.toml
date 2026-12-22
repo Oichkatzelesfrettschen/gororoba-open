@@ -5537,14 +5537,14 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0292"
-expression = "holds for Wick angle \\theta <U+2208> [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta=0) to Euclidean (\\theta=\\pi/2) time suppresses non-associativity-induced friction monotonically."
+expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta=0) to Euclidean (\\theta=\\pi/2) time suppresses non-associativity-induced friction monotonically."
 relation_operator = "="
-lhs_expression = "holds for Wick angle \\theta <U+2208> [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta"
+lhs_expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta"
 rhs_expression = "0) to Euclidean (\\theta=\\pi/2) time suppresses non-associativity-induced friction monotonically."
 equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["Euclidean", "H", "Lorentzian", "Rotating", "U", "Wick", "and", "angle", "associativity", "for", "friction", "from", "holds", "induced", "monotonically", "non", "pi", "suppresses", "theta", "time", "to"]
-numeric_constants = ["0", "2", "2208"]
+symbol_names = ["Euclidean", "H", "Lorentzian", "Rotating", "Wick", "and", "angle", "associativity", "for", "friction", "from", "holds", "induced", "monotonically", "non", "pi", "suppresses", "theta", "time", "to"]
+numeric_constants = ["0", "2"]
 domain_hint = "quantum"
 section_title = "1.3 Wick Rotation Bridge: from Algebraic Defects to Quantum Cosmology"
 source_uid = "RN-040"
@@ -5594,14 +5594,14 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0295"
-expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions <U+2265> 16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
-relation_operator = "="
-lhs_expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2"
-rhs_expression = "4 holds at all CD dimensions <U+2265> 16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
+expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions ≥ 16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
+relation_operator = ">="
+lhs_expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions"
+rhs_expression = "16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
 equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["CD", "Gap", "Rocq", "Testable", "U", "all", "at", "benchmarks", "by", "dimensions", "dims", "e_", "e_i", "e_k", "extending", "holds", "i", "oplushalf", "or", "phase_transition_crucible", "proofs", "to", "universality"]
-numeric_constants = ["1", "128", "16", "2", "2265", "256", "4", "64"]
+symbol_names = ["CD", "Gap", "Rocq", "Testable", "all", "at", "benchmarks", "by", "dimensions", "dims", "e_", "e_i", "e_k", "extending", "holds", "i", "oplushalf", "or", "phase_transition_crucible", "proofs", "to", "universality"]
+numeric_constants = ["1", "128", "16", "2", "256", "4", "64"]
 domain_hint = "general_relativity"
 section_title = "Novel conjectures (untested predictions)"
 source_uid = "RN-040"
@@ -5822,13 +5822,13 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0307"
-expression = "\\Delta_coherence = ||[<U+03A6>, \\partial_r <U+03A6>, <U+03A6>]||^2"
+expression = "\\Delta_coherence = ||[Φ, \\partial_r Φ, Φ]||^2"
 relation_operator = "="
 lhs_expression = "\\Delta_coherence"
-rhs_expression = "||[<U+03A6>, \\partial_r <U+03A6>, <U+03A6>]||^2"
+rhs_expression = "||[Φ, \\partial_r Φ, Φ]||^2"
 equation_kind = "differential_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Delta_coherence", "U", "partial_r"]
+symbol_names = ["Delta_coherence", "partial_r", "Φ"]
 numeric_constants = ["2"]
 domain_hint = "general_relativity"
 section_title = "The Sedenion Coherence-Failure Term"
@@ -5841,14 +5841,14 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0308"
-expression = "Gravastar compactness C = 2M/R <U+2208> [0.1, 0.9]"
+expression = "Gravastar compactness C = 2M/R ∈ [0.1, 0.9]"
 relation_operator = "="
 lhs_expression = "Gravastar compactness C"
-rhs_expression = "2M/R <U+2208> [0.1, 0.9]"
-equation_kind = "inequality_or_constraint"
+rhs_expression = "2M/R ∈ [0.1, 0.9]"
+equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["C", "Gravastar", "R", "U", "compactness"]
-numeric_constants = ["0.1", "0.9", "2208"]
+symbol_names = ["C", "Gravastar", "R", "compactness"]
+numeric_constants = ["0.1", "0.9"]
 domain_hint = "general_relativity"
 section_title = "The Match at D_eff = -1.5"
 source_uid = "RN-043"
@@ -5993,13 +5993,13 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0316"
-expression = "E-166 recovered D_f = 2.732 <U+00B1> 0.034 from LBM galaxy simulations"
+expression = "E-166 recovered D_f = 2.732 ± 0.034 from LBM galaxy simulations"
 relation_operator = "="
 lhs_expression = "E-166 recovered D_f"
-rhs_expression = "2.732 <U+00B1> 0.034 from LBM galaxy simulations"
-equation_kind = "inequality_or_constraint"
+rhs_expression = "2.732 ± 0.034 from LBM galaxy simulations"
+equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["D_f", "E", "LBM", "U", "from", "galaxy", "recovered", "simulations"]
+symbol_names = ["D_f", "E", "LBM", "from", "galaxy", "recovered", "simulations"]
 numeric_constants = ["0.034", "166", "2.732"]
 domain_hint = "general_relativity"
 section_title = "Phase 5 -- Cosmological Extension"

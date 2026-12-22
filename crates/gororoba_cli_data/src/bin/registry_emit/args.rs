@@ -151,9 +151,6 @@ pub(crate) struct ArtifactMarkdownArgs {
     /// Include generated/source-of-truth header.
     #[arg(long, default_value_t = true)]
     pub(crate) with_header: bool,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -167,9 +164,6 @@ pub(crate) struct BibliographyBibtexArgs {
     /// Output .bib file path.
     #[arg(long)]
     pub(crate) output: PathBuf,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -183,9 +177,6 @@ pub(crate) struct TodoMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/todo_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -196,8 +187,6 @@ pub(crate) struct TodoLegacyArgs {
     pub(crate) narrative: PathBuf,
     #[arg(long, default_value = "crates/data_core/src/registry_mirrors/todo.rs")]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -209,8 +198,6 @@ pub(crate) struct RoadmapMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/roadmap_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -224,8 +211,6 @@ pub(crate) struct RoadmapLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/roadmap.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -237,8 +222,6 @@ pub(crate) struct NextActionsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/next_actions_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -252,8 +235,6 @@ pub(crate) struct NextActionsLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/next_actions.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -267,9 +248,6 @@ pub(crate) struct KnowledgeMigrationPlanMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/knowledge_migration_plan_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -281,8 +259,6 @@ pub(crate) struct NavigatorMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/navigator_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -294,8 +270,6 @@ pub(crate) struct NavigatorLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/navigator.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -307,8 +281,6 @@ pub(crate) struct EntrypointDocsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/entrypoint_docs_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -317,8 +289,6 @@ pub(crate) struct EntrypointDocsLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/entrypoint_docs.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -330,8 +300,6 @@ pub(crate) struct RequirementsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/requirements_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -346,8 +314,6 @@ pub(crate) struct RequirementsLegacyArgs {
     /// to the primary requirements markdown.
     #[arg(long)]
     pub(crate) audit_tools: Option<PathBuf>,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -359,8 +325,6 @@ pub(crate) struct DocsRootNarrativesMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/docs_root_narratives_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -372,8 +336,6 @@ pub(crate) struct DocsRootNarrativesLegacyArgs {
     /// Research narratives registry; a path it lists is left to the research emitter.
     #[arg(long, default_value = "registry/research_narratives.toml")]
     pub(crate) research_input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -385,8 +347,6 @@ pub(crate) struct ResearchNarrativesMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/research_narratives_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -395,8 +355,6 @@ pub(crate) struct ResearchNarrativesLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/research_narratives.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -410,8 +368,6 @@ pub(crate) struct InsightsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/insights_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -427,8 +383,6 @@ pub(crate) struct InsightsLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/insights.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -442,8 +396,6 @@ pub(crate) struct ClaimsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/claims_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -457,8 +409,6 @@ pub(crate) struct ClaimsMatrixLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/claims_evidence_matrix.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -470,8 +420,6 @@ pub(crate) struct BibliographyMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/bibliography_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -483,8 +431,6 @@ pub(crate) struct BibliographyLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/bibliography.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -498,8 +444,6 @@ pub(crate) struct ExperimentsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/experiments_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -515,8 +459,6 @@ pub(crate) struct ExperimentsLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/experiments_portfolio_shortlist.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -528,8 +470,6 @@ pub(crate) struct TheoremsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/theorems_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -541,8 +481,6 @@ pub(crate) struct TheoremsLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/theorems.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -599,8 +537,6 @@ pub(crate) struct ControlPlaneDocsArgs {
         default_value = "crates/data_core/src/registry_mirrors/theorems.rs"
     )]
     pub(crate) theorems_legacy_output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -612,8 +548,6 @@ pub(crate) struct MarkdownGovernanceMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/markdown_governance_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -625,8 +559,6 @@ pub(crate) struct ClaimsTasksMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/claims_tasks_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -638,8 +570,6 @@ pub(crate) struct ClaimsTasksLegacyArgs {
         default_value = "crates/data_core/src/registry_mirrors/claims_tasks.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -651,8 +581,6 @@ pub(crate) struct ClaimsDomainsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/claims_domains_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -661,8 +589,6 @@ pub(crate) struct ClaimsDomainsLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/claims_domains.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -674,8 +600,6 @@ pub(crate) struct ClaimTicketsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/claim_tickets_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -684,8 +608,6 @@ pub(crate) struct ClaimTicketsLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/claim_tickets.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -697,8 +619,6 @@ pub(crate) struct ExternalSourcesMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/external_sources_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -707,8 +627,6 @@ pub(crate) struct ExternalSourcesLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/external_sources.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -720,8 +638,6 @@ pub(crate) struct BookDocsMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/book_docs_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -730,8 +646,6 @@ pub(crate) struct BookDocsLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/book_docs.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -743,8 +657,6 @@ pub(crate) struct DataArtifactNarrativesMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/data_artifact_narratives_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -755,8 +667,6 @@ pub(crate) struct DataArtifactNarrativesLegacyArgs {
     pub(crate) input: PathBuf,
     #[arg(long, default_value = "registry/artifact_scrolls.toml")]
     pub(crate) artifact_index: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -768,8 +678,6 @@ pub(crate) struct ReportsNarrativesMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/reports_narratives_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -778,8 +686,6 @@ pub(crate) struct ReportsNarrativesLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/reports_narratives.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -791,8 +697,6 @@ pub(crate) struct DocsConvosMirrorArgs {
         default_value = "crates/data_core/src/registry_mirrors/docs_convos_registry_mirror.rs"
     )]
     pub(crate) output: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -801,8 +705,6 @@ pub(crate) struct DocsConvosLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/docs_convos.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -811,8 +713,6 @@ pub(crate) struct MonographLegacyArgs {
     pub(crate) repo_root: PathBuf,
     #[arg(long, default_value = "registry/monograph.toml")]
     pub(crate) input: PathBuf,
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -829,9 +729,6 @@ pub(crate) struct EquationsTexArgs {
     /// Maximum equation count to emit.
     #[arg(long, default_value_t = 500usize)]
     pub(crate) max_equations: usize,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -851,9 +748,6 @@ pub(crate) struct DatasetPgfplotsArgs {
     /// Maximum points to emit.
     #[arg(long, default_value_t = 2000usize)]
     pub(crate) max_points: usize,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -864,9 +758,6 @@ pub(crate) struct MermaidArgs {
     /// Output .mmd path.
     #[arg(long)]
     pub(crate) output: PathBuf,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]
@@ -877,9 +768,6 @@ pub(crate) struct SvgArgs {
     /// Output .svg path.
     #[arg(long)]
     pub(crate) output: PathBuf,
-    /// Allow unicode output (default false to satisfy repository ASCII policy).
-    #[arg(long, default_value_t = false)]
-    pub(crate) allow_unicode: bool,
 }
 
 #[derive(Debug, Parser)]

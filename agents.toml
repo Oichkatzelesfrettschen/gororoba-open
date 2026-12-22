@@ -393,8 +393,8 @@ purpose = "toolchain and engineering standards"
 # return; curly quotes, dashes, arrows, Greek letters and box-drawing all pass.
 # The former keys ascii_only and ascii_preferred read as a rule against
 # non-ASCII text and caused agents to refuse legitimate mathematical notation.
-# Text is emoji-free UTF-8 with plain punctuation; ASCII binds only the byte
-# contracts AGENTS.md names ("Text and comments").
+# Text is emoji-free UTF-8 with plain punctuation; ASCII binds only the
+# identifiers and checksummed datasets AGENTS.md names ("Text and comments").
 emoji_blocked = true
 plain_punctuation = true
 warnings_as_errors = true

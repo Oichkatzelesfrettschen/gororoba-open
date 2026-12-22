@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, bail};
 use clap::Parser;
+use gororoba_cli_data::equation_operators::{spell_operators, split_relation};
 use provenance_store::ProvenanceStore;
 use regex::Regex;
 use std::{
@@ -7,6 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_file_text};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -162,23 +164,23 @@ fn main() -> Result<()> {
     let proof_atoms = load_proof_atoms(&repo_root.join(&args.proof_atoms_path))?;
     let proof_skeletons = build_proof_skeletons(&claims, &proof_atoms, &claim_source);
 
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.claims_atoms_out),
         &render_claim_atoms(&claims),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.claims_edges_out),
         &render_claim_edges(&claim_edges),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.equation_atoms_out),
         &render_equation_atoms_v2(&equation_atoms),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.symbol_table_out),
         &render_symbol_table(&symbol_rows),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.proof_skeletons_out),
         &render_proof_skeletons(&proof_skeletons),
     )?;
@@ -378,7 +380,7 @@ fn load_narrative_sources(repo_root: &Path) -> Result<Vec<NarrativeSource>> {
 fn extract_equation_atoms_v2(sources: &[NarrativeSource]) -> Result<Vec<EquationAtomV2>> {
     let heading_re = Regex::new(r"^(#{1,6})\s+(.+?)\s*$")?;
     let inline_math_re = Regex::new(r"\$([^$\n]{2,260})\$")?;
-    let alpha_re = Regex::new(r"[A-Za-z_\\]")?;
+    let alpha_re = Regex::new(r"[\p{Alphabetic}_\\]")?;
     let claim_id_re = Regex::new(r"\bC-\d{3,}\b")?;
     let mut atoms = Vec::new();
     let mut seen = BTreeSet::new();
@@ -386,7 +388,7 @@ fn extract_equation_atoms_v2(sources: &[NarrativeSource]) -> Result<Vec<Equation
     for source in sources {
         let mut section_title = "(root)".to_string();
         let mut in_code_fence = false;
-        let lines: Vec<String> = ascii_clean(&source.body)
+        let lines: Vec<String> = clean_text(&source.body)
             .lines()
             .map(ToOwned::to_owned)
             .collect();
@@ -1138,19 +1140,14 @@ fn extract_claim_links(text: &str) -> Result<Vec<String>> {
 }
 
 fn parse_relation(expr: &str) -> (String, String, String) {
-    for token in ["<=", ">=", "!=", "->", "="] {
-        if let Some((lhs, rhs)) = expr.split_once(token) {
-            let lhs_c = collapse(lhs);
-            let rhs_c = collapse(rhs);
-            if !lhs_c.is_empty() {
-                return (token.to_string(), lhs_c, rhs_c);
-            }
-        }
+    if let Some((relation, lhs, rhs)) = split_relation(expr) {
+        return (relation.to_string(), collapse(lhs), collapse(rhs));
     }
     ("implicit".to_string(), collapse(expr), String::new())
 }
 
 fn infer_equation_kind(expr: &str) -> String {
+    let expr = spell_operators(expr);
     let lowered = expr.to_lowercase();
     if expr.contains("->") {
         "mapping_relation".to_string()
@@ -1170,7 +1167,7 @@ fn infer_equation_kind(expr: &str) -> String {
 }
 
 fn extract_symbols(expr: &str) -> Result<(Vec<String>, Vec<String>)> {
-    let identifier_re = Regex::new(r"\b[A-Za-z_][A-Za-z0-9_]*\b")?;
+    let identifier_re = Regex::new(r"\b[\p{Alphabetic}_]\w*\b")?;
     let number_re = Regex::new(r"\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b")?;
     let latex_cmd_re = Regex::new(r"\\([A-Za-z]+)")?;
     let stopwords = BTreeSet::from([
@@ -1255,11 +1252,11 @@ fn symbol_category(symbol: &str) -> String {
         "operator_or_function".to_string()
     } else if symbol.starts_with("mathbb") {
         "set_marker".to_string()
-    } else if symbol.len() == 1 && symbol.chars().all(|ch| ch.is_ascii_alphabetic()) {
+    } else if symbol.chars().count() == 1 && symbol.chars().all(char::is_alphabetic) {
         "scalar_variable".to_string()
     } else if symbol.contains('_') {
         "indexed_symbol".to_string()
-    } else if symbol.chars().all(|ch| ch.is_ascii_uppercase()) {
+    } else if symbol.chars().all(char::is_uppercase) {
         "constant_or_group".to_string()
     } else {
         "identifier".to_string()
@@ -1301,41 +1298,16 @@ fn string_list(value: &Value, key: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_file_text(path, text)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("ERROR: Non-ASCII output in {context}: {:?}", sample);
-    }
-    Ok(())
-}
-
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if (ch as u32) < 32 {
-            out.push(' ');
-        } else if (ch as u32) <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{:04X}", ch as u32));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1350,7 +1322,7 @@ fn sorted_unique_regex(text: &str, regex: &Regex) -> Vec<String> {
 }
 
 fn esc(value: &str) -> String {
-    serde_json::to_string(&ascii_clean(value)).unwrap_or_else(|_| "\"\"".to_string())
+    serde_json::to_string(&clean_text(value)).unwrap_or_else(|_| "\"\"".to_string())
 }
 
 fn render_list(values: &[String]) -> String {

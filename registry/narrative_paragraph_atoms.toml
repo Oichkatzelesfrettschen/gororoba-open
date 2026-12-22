@@ -263,8 +263,8 @@ paragraph_index = 15
 line_start = 55
 line_end = 55
 paragraph_kind = "prose"
-text = "**Timeline**: 1-2 days (8 runs <U+00D7> ~15 min = 2 hours compute)"
-text_sha256 = "7bad4ce0173f7dcd7648df80795c83d2358b57be538a9ae2a2201e8edcf6f63d"
+text = "**Timeline**: 1-2 days (8 runs × ~15 min = 2 hours compute)"
+text_sha256 = "47d851a439d4cab6e7448a3c37c19270b153570588ec4b9e6396dc32a0f7d5a9"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -552,13 +552,13 @@ paragraph_index = 32
 line_start = 111
 line_end = 114
 paragraph_kind = "prose"
-text = "**Approach**: 1. **Imbalance Energy Scale**: <U+0394>E_F = characteristic energy per imbalanced edge - Use Harary-Zaslavsky balance index thermodynamics - Reference: Phase 1 Week 1 imbalance solver results"
-text_sha256 = "2dfb81e719403c7acab58882b37e9345d8911049f3ace54e50a5c694777363e5"
+text = "**Approach**: 1. **Imbalance Energy Scale**: ΔE_F = characteristic energy per imbalanced edge - Use Harary-Zaslavsky balance index thermodynamics - Reference: Phase 1 Week 1 imbalance solver results"
+text_sha256 = "82645ae852c5194252e9ec1e9367cb49ad9a97156c3be9782129a0238e0ae0e1"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0394", "1"]
-key_tokens = ["Approach", "E_F", "Energy", "Harary", "Imbalance", "Phase", "Reference", "Scale", "Use", "Week", "Zaslavsky", "balance", "characteristic", "edge", "energy", "imbalance", "imbalanced", "index", "per", "results", "solver", "thermodynamics"]
+numeric_constants = ["1"]
+key_tokens = ["Approach", "Energy", "Harary", "Imbalance", "Phase", "Reference", "Scale", "Use", "Week", "Zaslavsky", "balance", "characteristic", "edge", "energy", "imbalance", "imbalanced", "index", "per", "results", "solver", "thermodynamics"]
 
 [[paragraph]]
 id = "NPA-000033"
@@ -586,13 +586,13 @@ paragraph_index = 34
 line_start = 120
 line_end = 122
 paragraph_kind = "prose"
-text = "3. **Derivation**: lambda = <U+0394>E_F / (kT_effective) - Expected range: 0.5-5.0 for typical material parameters - Compare to Phase 1.4.1 optimal lambda from sweeps"
-text_sha256 = "f0704a32541b26d9221a8cccf1b57febf5b9d1f23e14f78adb3301f6b14d7af4"
+text = "3. **Derivation**: lambda = ΔE_F / (kT_effective) - Expected range: 0.5-5.0 for typical material parameters - Compare to Phase 1.4.1 optimal lambda from sweeps"
+text_sha256 = "7bba158ec3b9fa09d1dab1ec120ac25b3c9061e746ac0ccf2d9da2777100fe10"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.5", "0394", "1", "1.4", "3", "5.0"]
-key_tokens = ["Compare", "Derivation", "E_F", "Expected", "Phase", "kT_effective", "lambda", "material", "optimal", "parameters", "range", "sweeps", "typical"]
+numeric_constants = ["0.5", "1", "1.4", "3", "5.0"]
+key_tokens = ["Compare", "Derivation", "Expected", "Phase", "kT_effective", "lambda", "material", "optimal", "parameters", "range", "sweeps", "typical"]
 
 [[paragraph]]
 id = "NPA-000035"
@@ -807,12 +807,12 @@ paragraph_index = 47
 line_start = 169
 line_end = 172
 paragraph_kind = "prose"
-text = "**Tests**: 1. **Forward Check**: tau <U+2192> nu <U+2192> verify LBM effective viscosity matches 2. **Inverse Check**: nu <U+2192> tau <U+2192> verify BGK collision operator consistency 3. **Gradient Check**: Varying nu(x,y,z) <U+2192> verify local tau(x,y,z) correctness"
-text_sha256 = "9731a97f3c9bb74c2bcaefe15c1b8a11120b2353e8b5b1aca3cbf6b9b9c7b2af"
+text = "**Tests**: 1. **Forward Check**: tau → nu → verify LBM effective viscosity matches 2. **Inverse Check**: nu → tau → verify BGK collision operator consistency 3. **Gradient Check**: Varying nu(x,y,z) → verify local tau(x,y,z) correctness"
+text_sha256 = "42a455fdc3e2e19be343d1020ce6dda5878c8900459c256965f921ed0820dac9"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "2", "2192", "3"]
+numeric_constants = ["1", "2", "3"]
 key_tokens = ["BGK", "Check", "Forward", "Gradient", "Inverse", "LBM", "Tests", "Varying", "collision", "consistency", "correctness", "effective", "local", "matches", "nu", "operator", "tau", "verify", "viscosity"]
 
 [[paragraph]]
@@ -1283,12 +1283,12 @@ paragraph_index = 75
 line_start = 277
 line_end = 283
 paragraph_kind = "prose"
-text = "**Gate Criteria**: 1. **Phase 1 Completeness**: - <U+2713> Phase 1.1-1.3: Infrastructure (COMPLETE) - <U+2713> Phase 1.8: GPU LBM (COMPLETE) - <U+2610> Phase 1.4-1.6: Parameter sweeps + analysis (PENDING) - <U+2610> Phase 1.9: GPU percolation (PENDING) - <U+2610> Phase 1.11: Strong lambda validation (PENDING)"
-text_sha256 = "63eba08f7cba2f487c760be84f4970ee2b4bcb2bddad73dd82861f6d3db4cd23"
+text = "**Gate Criteria**: 1. **Phase 1 Completeness**: - ✓ Phase 1.1-1.3: Infrastructure (COMPLETE) - ✓ Phase 1.8: GPU LBM (COMPLETE) - ☐ Phase 1.4-1.6: Parameter sweeps + analysis (PENDING) - ☐ Phase 1.9: GPU percolation (PENDING) - ☐ Phase 1.11: Strong lambda validation (PENDING)"
+text_sha256 = "0eca98577b60fff11d2a9553c69321d07ea0bfbf278c3b3d8f596de93992a97b"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "1.1", "1.11", "1.3", "1.4", "1.6", "1.8", "1.9", "2610", "2713"]
+numeric_constants = ["1", "1.1", "1.11", "1.3", "1.4", "1.6", "1.8", "1.9"]
 key_tokens = ["COMPLETE", "Completeness", "Criteria", "GPU", "Gate", "Infrastructure", "LBM", "PENDING", "Parameter", "Phase", "Strong", "analysis", "lambda", "percolation", "sweeps", "validation"]
 
 [[paragraph]]
@@ -1300,12 +1300,12 @@ paragraph_index = 76
 line_start = 285
 line_end = 285
 paragraph_kind = "list_block"
-text = "2. **Test Coverage**: <U+2265>166 Phase 1 tests passing (target: 200+)"
-text_sha256 = "f2b288fc6219c6d220d6788207c97ee6e82291afa9529d7032335a5dd0bc68ec"
+text = "2. **Test Coverage**: ≥166 Phase 1 tests passing (target: 200+)"
+text_sha256 = "2be624ec928cc67a1d21161d4d1e76faedbfa8616e803ece9be7e7efa038ff89"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "166", "2", "200", "2265"]
+numeric_constants = ["1", "166", "2", "200"]
 key_tokens = ["Coverage", "Phase", "Test", "passing", "target", "tests"]
 
 [[paragraph]]
@@ -1776,12 +1776,12 @@ paragraph_index = 104
 line_start = 392
 line_end = 394
 paragraph_kind = "heading"
-text = "### Phase 1.10.3: Modify percolation-experiment for full GPU pipeline (Task #56) - End-to-end GPU: Sedenion field <U+2192> LBM <U+2192> percolation <U+2192> correlation - Single-kernel fusion for optimal performance"
-text_sha256 = "2080eaaaaa92863c3b0c56edb712270aca26921a8ab59200588faeeb0b84c076"
+text = "### Phase 1.10.3: Modify percolation-experiment for full GPU pipeline (Task #56) - End-to-end GPU: Sedenion field → LBM → percolation → correlation - Single-kernel fusion for optimal performance"
+text_sha256 = "3a0e49c19ebe10f54d4af39bdfa51bf0d1742893e3e78536cd89a17327f04810"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1.10", "2192", "3", "56"]
+numeric_constants = ["1.10", "3", "56"]
 key_tokens = ["End", "GPU", "LBM", "Modify", "Phase", "Sedenion", "Single", "Task", "correlation", "end", "experiment", "field", "full", "fusion", "kernel", "optimal", "percolation", "performance", "pipeline"]
 
 [[paragraph]]
@@ -1827,8 +1827,8 @@ paragraph_index = 107
 line_start = 400
 line_end = 401
 paragraph_kind = "prose"
-text = "**Objective**: Validate Thesis 1 at extreme coupling strengths (<U+03BB>=50, <U+03BB>=100) using 256^3 GPU-accelerated simulations."
-text_sha256 = "4825851c39ad770744dc3791dda3a2f9a4a2d25f07b1c20be25d836e89e7b3df"
+text = "**Objective**: Validate Thesis 1 at extreme coupling strengths (λ=50, λ=100) using 256^3 GPU-accelerated simulations."
+text_sha256 = "d3255d24bc9f8cb89dc91952041b8d44af7c23ca4fb55c2887f62a801f375da4"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -1844,8 +1844,8 @@ paragraph_index = 108
 line_start = 403
 line_end = 403
 paragraph_kind = "heading"
-text = "### Phase 1.11.1: <U+03BB>=50 Validation (PENDING - Task #57)"
-text_sha256 = "a7b4bc183aaebca7ee47d7f591d7e3a13ad98fa95a8b756f472ea4b9d23787b2"
+text = "### Phase 1.11.1: λ=50 Validation (PENDING - Task #57)"
+text_sha256 = "68392711b9d99f30a483a7153a16859e9a15b6c6bda74f3d962af046679cfa8c"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -1912,8 +1912,8 @@ paragraph_index = 112
 line_start = 423
 line_end = 425
 paragraph_kind = "prose"
-text = "**Deliverables**: - E-027-L050 experiment result - Registry: Claim C-663 \"Strong Lambda Validation (<U+03BB>=50)\""
-text_sha256 = "e38ac6177f34bbb575a84781b0413dc725efa2ca40597956a870153adff68aa5"
+text = "**Deliverables**: - E-027-L050 experiment result - Registry: Claim C-663 \"Strong Lambda Validation (λ=50)\""
+text_sha256 = "32723b53830bce8ba951391157b90f0f318b241338b71bd044c948a397ac60b4"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -1963,8 +1963,8 @@ paragraph_index = 115
 line_start = 431
 line_end = 431
 paragraph_kind = "heading"
-text = "### Phase 1.11.2: <U+03BB>=100 Validation (PENDING - Task #58)"
-text_sha256 = "f3a8967a62dfaef6932da473995b37d35863e4effa75932600d7228c87641226"
+text = "### Phase 1.11.2: λ=100 Validation (PENDING - Task #58)"
+text_sha256 = "5b77e7ea1ce22795e57ab4b1cf4bf32db2f89f381c2dd872aa243eb5818bee0d"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -1980,8 +1980,8 @@ paragraph_index = 116
 line_start = 433
 line_end = 433
 paragraph_kind = "prose"
-text = "**Configuration**: Same as <U+03BB>=50 but with lambda=100.0"
-text_sha256 = "ca6db403f1b1a017e41247ef9e9b2c3e81e559a8aadc6433a8e16709c7a81477"
+text = "**Configuration**: Same as λ=50 but with lambda=100.0"
+text_sha256 = "604ff1e73718c822f6706ac8f668ebe793ebbf60b6f9971bc3792313df71c7e0"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -2048,8 +2048,8 @@ paragraph_index = 120
 line_start = 446
 line_end = 448
 paragraph_kind = "prose"
-text = "**Deliverables**: - E-027-L100 experiment result - Registry: Claim C-664 \"Extreme Lambda Validation (<U+03BB>=100)\""
-text_sha256 = "a6e7591b1e7da901f5eabeee256aef706acdfc1e6c2a9854d45bfcf1c76d4deb"
+text = "**Deliverables**: - E-027-L100 experiment result - Registry: Claim C-664 \"Extreme Lambda Validation (λ=100)\""
+text_sha256 = "7ab4804d478dbe618347aac45cd1ea7cd10c31b1b5d06f2b59563c2c4df16812"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -2388,12 +2388,12 @@ paragraph_index = 140
 line_start = 513
 line_end = 517
 paragraph_kind = "prose"
-text = "**Quantitative**: - <U+2265>200 Phase 1 tests passing - Zero clippy warnings - GPU throughput <U+2265>280 Mcells/s maintained - E-027 p-values <0.05 for <U+03BB><U+2208>[1,10], <0.001 for <U+03BB>=50, <0.0001 for <U+03BB>=100"
-text_sha256 = "201f57765696d257e39451ea1b232398134d6fcef9183863cda8d122cbe0d419"
+text = "**Quantitative**: - ≥200 Phase 1 tests passing - Zero clippy warnings - GPU throughput ≥280 Mcells/s maintained - E-027 p-values <0.05 for λ∈[1,10], <0.001 for λ=50, <0.0001 for λ=100"
+text_sha256 = "bd9734918c73c69cfa36b0473cb76dfe916cc22db42b6bd9b0d463a1178815a1"
 claim_refs = ["C-657", "C-660", "C-661", "C-662", "C-663", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.0001", "0.001", "0.05", "027", "1", "10", "100", "200", "2208", "2265", "280", "50"]
+numeric_constants = ["0.0001", "0.001", "0.05", "027", "1", "10", "100", "200", "280", "50"]
 key_tokens = ["GPU", "Mcells", "Phase", "Quantitative", "Zero", "clippy", "maintained", "passing", "tests", "throughput", "values", "warnings"]
 
 [[paragraph]]
@@ -3697,12 +3697,12 @@ paragraph_index = 6
 line_start = 15
 line_end = 21
 paragraph_kind = "prose"
-text = "**Phase Status**: - Phase 0 (Tier 1 Foundation): <U+2713> COMPLETE - Phase 1 Weeks 1-3 (Infrastructure): <U+2713> COMPLETE (127 tests passing) - Phase 1 Week 4 (E-027 Experiment): <U+26A0> IN PROGRESS (partial validation) - Phase 1.8 (GPU LBM): <U+2713> COMPLETE (16x speedup, 280 Mcells/s) - Phase 1.4-1.7 (Parameter Sweeps + Analysis): <U+26A0> IN PROGRESS - Phase 1.9-1.11 (GPU Percolation + Strong Lambda): <U+2610> PENDING"
-text_sha256 = "856f056339b281e3d6de8b00384c5b752e624eba9d3360cd593a1726dfdcd9fd"
+text = "**Phase Status**: - Phase 0 (Tier 1 Foundation): ✓ COMPLETE - Phase 1 Weeks 1-3 (Infrastructure): ✓ COMPLETE (127 tests passing) - Phase 1 Week 4 (E-027 Experiment): ⚠ IN PROGRESS (partial validation) - Phase 1.8 (GPU LBM): ✓ COMPLETE (16x speedup, 280 Mcells/s) - Phase 1.4-1.7 (Parameter Sweeps + Analysis): ⚠ IN PROGRESS - Phase 1.9-1.11 (GPU Percolation + Strong Lambda): ☐ PENDING"
+text_sha256 = "d8fa9aa5975e51f4c65d6a6f93f5ed7f129fe41a98ed562dd0d598b3fc359b6f"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "027", "1", "1.11", "1.4", "1.7", "1.8", "1.9", "127", "2610", "2713", "280", "3", "4"]
+numeric_constants = ["0", "027", "1", "1.11", "1.4", "1.7", "1.8", "1.9", "127", "280", "3", "4"]
 key_tokens = ["Analysis", "COMPLETE", "Experiment", "Foundation", "GPU", "Infrastructure", "LBM", "Lambda", "Mcells", "PENDING", "PROGRESS", "Parameter", "Percolation", "Phase", "Status", "Strong", "Sweeps", "Tier", "Week", "Weeks", "partial", "passing", "speedup", "tests"]
 
 [[paragraph]]
@@ -3748,12 +3748,12 @@ paragraph_index = 9
 line_start = 27
 line_end = 58
 paragraph_kind = "code_block"
-text = "``` Phase 0: Foundation (COMPLETE 2026-02-06) <U+2514><U+2500>> cosmic_scheduler crate (38 tests) Phase 1 Week 1: Imbalance Solver (COMPLETE 2026-02-10) <U+2514><U+2500>> sign_imbalance signed_graph + balance (14 tests) Phase 1 Week 2: LBM Refactoring (COMPLETE 2026-02-11) <U+2514><U+2500>> lbm_3d two-phase system (61 tests) Phase 1 Week 3: Imbalance-Viscosity Bridge (COMPLETE 2026-02-11) <U+2514><U+2500>> ImbalanceViscosityBridge + SedenionField (22 tests) Phase 1 Week 4: E-027 Experiment (IN PROGRESS 2026-02-11..present) <U+251C><U+2500>> E-027 baseline run: FAILED (p=0.805 at 32^3, <U+03BB>=5.0) <U+251C><U+2500>> Phase 1.4.1 lambda sweep: IN PROGRESS <U+251C><U+2500>> Phase 1.4.3 grid sweep: PENDING <U+2514><U+2500>> Phase 1.5-1.6 analytical work: PENDING Phase 1.8: GPU LBM (COMPLETE 2026-02-12) <U+251C><U+2500>> lbm_3d_cuda crate (4 GPU tests, 424 equivalence tests) <U+251C><U+2500>> GPU-CPU equivalence: VERIFIED (tolerance 1e-3) <U+251C><U+2500>> Performance: 16x speedup, 280-285 Mcells/s plateau <U+2514><U+2500>> Commit 305ac498 (1845 lines added) Phase 1.9-1.11: GPU Percolation + Strong Lambda (PENDING) <U+251C><U+2500>> sign_imbalance_cuda crate: NOT STARTED <U+251C><U+2500>> GPU percolation detection: NOT STARTED <U+2514><U+2500>> Strong lambda validation (<U+03BB>=50, <U+03BB>=100): BLOCKED by 1.9 Phase 2-4: Future Theses (BLOCKED by Phase 1 completion) ```"
-text_sha256 = "fb2fef18ac11253943847262223eb630f92b05e2ef0d616293005499e699aea1"
+text = "``` Phase 0: Foundation (COMPLETE 2026-02-06) └─> cosmic_scheduler crate (38 tests) Phase 1 Week 1: Imbalance Solver (COMPLETE 2026-02-10) └─> sign_imbalance signed_graph + balance (14 tests) Phase 1 Week 2: LBM Refactoring (COMPLETE 2026-02-11) └─> lbm_3d two-phase system (61 tests) Phase 1 Week 3: Imbalance-Viscosity Bridge (COMPLETE 2026-02-11) └─> ImbalanceViscosityBridge + SedenionField (22 tests) Phase 1 Week 4: E-027 Experiment (IN PROGRESS 2026-02-11..present) ├─> E-027 baseline run: FAILED (p=0.805 at 32^3, λ=5.0) ├─> Phase 1.4.1 lambda sweep: IN PROGRESS ├─> Phase 1.4.3 grid sweep: PENDING └─> Phase 1.5-1.6 analytical work: PENDING Phase 1.8: GPU LBM (COMPLETE 2026-02-12) ├─> lbm_3d_cuda crate (4 GPU tests, 424 equivalence tests) ├─> GPU-CPU equivalence: VERIFIED (tolerance 1e-3) ├─> Performance: 16x speedup, 280-285 Mcells/s plateau └─> Commit 305ac498 (1845 lines added) Phase 1.9-1.11: GPU Percolation + Strong Lambda (PENDING) ├─> sign_imbalance_cuda crate: NOT STARTED ├─> GPU percolation detection: NOT STARTED └─> Strong lambda validation (λ=50, λ=100): BLOCKED by 1.9 Phase 2-4: Future Theses (BLOCKED by Phase 1 completion) ```"
+text_sha256 = "18053e5fdebf4ddeacbdfdf46c40521437106f01a54689c930a8da7d5560665d"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "0.805", "02", "027", "06", "1", "1.11", "1.4", "1.5", "1.6", "1.8", "1.9", "10", "100", "11", "12", "14", "1845", "1e-3", "2", "2026", "22", "2500", "2514", "280", "285", "3", "32", "38", "4", "424", "5.0", "50", "61"]
+numeric_constants = ["0", "0.805", "02", "027", "06", "1", "1.11", "1.4", "1.5", "1.6", "1.8", "1.9", "10", "100", "11", "12", "14", "1845", "1e-3", "2", "2026", "22", "280", "285", "3", "32", "38", "4", "424", "5.0", "50", "61"]
 key_tokens = ["BLOCKED", "Bridge", "COMPLETE", "CPU", "Commit", "Experiment", "FAILED", "Foundation", "Future", "GPU", "Imbalance", "ImbalanceViscosityBridge", "LBM", "Lambda", "Mcells", "NOT", "PENDING", "PROGRESS", "Percolation", "Performance", "Phase", "Refactoring", "STARTED", "SedenionField"]
 
 [[paragraph]]
@@ -3816,12 +3816,12 @@ paragraph_index = 13
 line_start = 66
 line_end = 67
 paragraph_kind = "prose"
-text = "**Status**: <U+2713> COMPLETE (2026-02-06) **Deliverables**: `crates/cosmic_scheduler` (38 tests passing)"
-text_sha256 = "28ed46380975949740b90cce8ad6a393be63e1ac9158d451006351882e799575"
+text = "**Status**: ✓ COMPLETE (2026-02-06) **Deliverables**: `crates/cosmic_scheduler` (38 tests passing)"
+text_sha256 = "7c9d82bee2c699baaedfb6d8ee0ea48549f60176e24edc9734b321ec8700933b"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["02", "06", "2026", "2713", "38"]
+numeric_constants = ["02", "06", "2026", "38"]
 key_tokens = ["COMPLETE", "Deliverables", "Status", "cosmic_scheduler", "crates", "passing", "tests"]
 
 [[paragraph]]
@@ -3867,12 +3867,12 @@ paragraph_index = 16
 line_start = 76
 line_end = 78
 paragraph_kind = "prose"
-text = "**Claims Verified**: - CRI-001: Ancient Compute 4-bit ISA timing extraction - CRI-002: LBM collision/streaming isomorphism (<U+03C6><U+2081>/<U+03C6><U+2082> phases)"
-text_sha256 = "ffda8ee9c551c404c7724e460f2046f22996603cb63255cb0d822ccd626fae34"
+text = "**Claims Verified**: - CRI-001: Ancient Compute 4-bit ISA timing extraction - CRI-002: LBM collision/streaming isomorphism (φ₁/φ₂ phases)"
+text_sha256 = "0bf4773a16978fdf177cff0dcc70ad95b157675e265bba01950e3e71edf180da"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["001", "002", "2081", "2082", "4"]
+numeric_constants = ["001", "002", "4"]
 key_tokens = ["Ancient", "CRI", "Claims", "Compute", "ISA", "LBM", "Verified", "bit", "collision", "extraction", "isomorphism", "phases", "streaming", "timing"]
 
 [[paragraph]]
@@ -3918,12 +3918,12 @@ paragraph_index = 19
 line_start = 84
 line_end = 87
 paragraph_kind = "prose"
-text = "**Status**: <U+2713> COMPLETE (2026-02-10) **Deliverables**: - `crates/sign_imbalance/src/signed_graph.rs` (237 lines) - `crates/sign_imbalance/src/balance.rs` (334 lines)"
-text_sha256 = "ea1d88cc97c0c09de1f14f42896e662ac4c84a21412b0cdbcdfb074949cf132b"
+text = "**Status**: ✓ COMPLETE (2026-02-10) **Deliverables**: - `crates/sign_imbalance/src/signed_graph.rs` (237 lines) - `crates/sign_imbalance/src/balance.rs` (334 lines)"
+text_sha256 = "5db578c5813a1040c9b8013e32220806779c11b5a1b49252010fc29cddde23d2"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["02", "10", "2026", "237", "2713", "334"]
+numeric_constants = ["02", "10", "2026", "237", "334"]
 key_tokens = ["COMPLETE", "Deliverables", "Status", "balance", "crates", "lines", "rs", "sign_imbalance", "signed_graph", "src"]
 
 [[paragraph]]
@@ -3935,8 +3935,8 @@ paragraph_index = 20
 line_start = 89
 line_end = 93
 paragraph_kind = "prose"
-text = "**Test Coverage**: 14 tests passing - Harary-Zaslavsky exact solver (8 nodes exhaustive) - Greedy O(n<U+00B2>) heuristic for large graphs - Simulated annealing for optimization - Edge signing and balance index computation"
-text_sha256 = "b59c268b7ce0f69dfb9192142ea338c8d15e14558d0f408200c3bc3744ac360a"
+text = "**Test Coverage**: 14 tests passing - Harary-Zaslavsky exact solver (8 nodes exhaustive) - Greedy O(n²) heuristic for large graphs - Simulated annealing for optimization - Edge signing and balance index computation"
+text_sha256 = "7e30be313610daf76b6e36ff0461a8b81bf28dc3a0d3b6ba05082fcee5767163"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4003,12 +4003,12 @@ paragraph_index = 24
 line_start = 104
 line_end = 108
 paragraph_kind = "prose"
-text = "**Status**: <U+2713> COMPLETE (2026-02-11) **Deliverables**: - `crates/lbm_3d` full refactoring - D3Q19 discrete velocity lattice - Two-phase collision/streaming split"
-text_sha256 = "34b9d7532f1bcf69b1da1aa57bfdd175501ee9ca59a4782558d57435b2f2d0e7"
+text = "**Status**: ✓ COMPLETE (2026-02-11) **Deliverables**: - `crates/lbm_3d` full refactoring - D3Q19 discrete velocity lattice - Two-phase collision/streaming split"
+text_sha256 = "2182882ecc3e2e454cff59e194bffce497ac0c8d22ea66e5610f2fe0f5adfda0"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["02", "11", "2026", "2713"]
+numeric_constants = ["02", "11", "2026"]
 key_tokens = ["COMPLETE", "D3Q19", "Deliverables", "Status", "Two", "collision", "crates", "discrete", "full", "lattice", "lbm_3d", "phase", "refactoring", "split", "streaming", "velocity"]
 
 [[paragraph]]
@@ -4037,12 +4037,12 @@ paragraph_index = 26
 line_start = 115
 line_end = 118
 paragraph_kind = "prose"
-text = "**Collision Operator**: BGK single-relaxation-time - <U+03C9> = 1/<U+03C4> (relaxation frequency) - <U+03C4> = 3<U+03BD> + 0.5 (Chapman-Enskog relation) - Equilibrium distribution: f^eq = w_i <U+03C1> (1 + 3u<U+00B7>c_i + ...)"
-text_sha256 = "2955a40cbe33cb843873f1d3a0df148d9544e6b7ff3d30b6867bd8ff5c4b577b"
+text = "**Collision Operator**: BGK single-relaxation-time - ω = 1/τ (relaxation frequency) - τ = 3ν + 0.5 (Chapman-Enskog relation) - Equilibrium distribution: f^eq = w_i ρ (1 + 3u·c_i + ...)"
+text_sha256 = "291a24e23abe49f723eb5f82b200f1219699584157e59b39eff67f060c6fcdbc"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.5", "1", "3"]
+numeric_constants = ["0.5", "1"]
 key_tokens = ["BGK", "Chapman", "Collision", "Enskog", "Equilibrium", "Operator", "c_i", "distribution", "eq", "frequency", "relation", "relaxation", "single", "time", "w_i"]
 
 [[paragraph]]
@@ -4105,12 +4105,12 @@ paragraph_index = 30
 line_start = 126
 line_end = 130
 paragraph_kind = "prose"
-text = "**Status**: <U+2713> COMPLETE (2026-02-11) **Deliverables**: - `crates/sign_imbalance/src/bridge.rs` (284 lines) - SedenionField 3D lattice abstraction - Imbalance-to-viscosity transformation"
-text_sha256 = "4e36ce7dcdbc039fd0da447b87d44ad4a6f89a97212abc40ccd060b389513601"
+text = "**Status**: ✓ COMPLETE (2026-02-11) **Deliverables**: - `crates/sign_imbalance/src/bridge.rs` (284 lines) - SedenionField 3D lattice abstraction - Imbalance-to-viscosity transformation"
+text_sha256 = "0c1c2034963b35a8e7d0829e7333607f8257a955c8461f7bc59d48600e00b467"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["02", "11", "2026", "2713", "284"]
+numeric_constants = ["02", "11", "2026", "284"]
 key_tokens = ["COMPLETE", "Deliverables", "Imbalance", "SedenionField", "Status", "abstraction", "bridge", "crates", "lattice", "lines", "rs", "sign_imbalance", "src", "transformation", "viscosity"]
 
 [[paragraph]]
@@ -4122,12 +4122,12 @@ paragraph_index = 31
 line_start = 132
 line_end = 136
 paragraph_kind = "prose"
-text = "**Test Coverage**: 22 tests passing (9 new + 13 framework) - Field creation tests (uniform, random, gradient) - Imbalance linearization (Harary-Zaslavsky per cell) - Bridge transformation (exponential coupling law) - Integration tests (field <U+2192> imbalance <U+2192> viscosity)"
-text_sha256 = "730041dfc22e36ed830abce334f06a2b92e07f26c2edb71cb3ee107c765090cd"
+text = "**Test Coverage**: 22 tests passing (9 new + 13 framework) - Field creation tests (uniform, random, gradient) - Imbalance linearization (Harary-Zaslavsky per cell) - Bridge transformation (exponential coupling law) - Integration tests (field → imbalance → viscosity)"
+text_sha256 = "c17595ed2aa0ae73f56c9a54f6ed3a11eb32f728f35e0e434c53d7c3857b4725"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["13", "2192", "22", "9"]
+numeric_constants = ["13", "22", "9"]
 key_tokens = ["Bridge", "Coverage", "Field", "Harary", "Imbalance", "Integration", "Test", "Zaslavsky", "cell", "coupling", "creation", "exponential", "field", "framework", "gradient", "imbalance", "law", "linearization", "new", "passing", "per", "random", "tests", "transformation"]
 
 [[paragraph]]
@@ -4139,13 +4139,13 @@ paragraph_index = 32
 line_start = 138
 line_end = 141
 paragraph_kind = "prose"
-text = "**Key Equation**: <U+03BD>(x) = <U+03BD>_base <U+00B7> exp(-<U+03BB> <U+00B7> (F(x) - 3/8)<U+00B2>) - <U+03BD>_base = 0.333 (lattice units, typical) - <U+03BB> = coupling strength (parameter to sweep) - 3/8 = imbalance attractor (equilibrium imbalance)"
-text_sha256 = "219f2eed4086dd1239f45e8b6bb0038ac68379cc4fcad70b4624543f843f0314"
+text = "**Key Equation**: ν(x) = ν_base · exp(-λ · (F(x) - 3/8)²) - ν_base = 0.333 (lattice units, typical) - λ = coupling strength (parameter to sweep) - 3/8 = imbalance attractor (equilibrium imbalance)"
+text_sha256 = "dc114c7251c77ff9d7775a379a742881cd2d384ceefaa3830a097bb7ba6f28aa"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.333", "3", "8"]
-key_tokens = ["Equation", "Key", "_base", "attractor", "coupling", "equilibrium", "exp", "imbalance", "lattice", "parameter", "strength", "sweep", "typical", "units"]
+key_tokens = ["Equation", "Key", "attractor", "coupling", "equilibrium", "exp", "imbalance", "lattice", "parameter", "strength", "sweep", "typical", "units"]
 
 [[paragraph]]
 id = "NPA-000244"
@@ -4156,13 +4156,13 @@ paragraph_index = 33
 line_start = 143
 line_end = 146
 paragraph_kind = "prose"
-text = "**Behavior**: - F = 3/8 <U+2192> <U+03BD> = <U+03BD>_base (minimal perturbation) - F <U+2192> 0 or F <U+2192> 1 <U+2192> <U+03BD> <U+2192> 0 (strong suppression) - Exponential form ensures smooth, non-negative viscosity"
-text_sha256 = "12519a4f1b803f08de0ea0aea017aa9f48dab2bcd8ff2a576af6f61ce549ea76"
+text = "**Behavior**: - F = 3/8 → ν = ν_base (minimal perturbation) - F → 0 or F → 1 → ν → 0 (strong suppression) - Exponential form ensures smooth, non-negative viscosity"
+text_sha256 = "8eda5b1eed18e4e59302af008055c8e9afc3607a9a7c50a5d2d5c717275cf12c"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "1", "2192", "3", "8"]
-key_tokens = ["Behavior", "Exponential", "_base", "ensures", "form", "minimal", "negative", "non", "perturbation", "smooth", "strong", "suppression", "viscosity"]
+numeric_constants = ["0", "1", "3", "8"]
+key_tokens = ["Behavior", "Exponential", "ensures", "form", "minimal", "negative", "non", "perturbation", "smooth", "strong", "suppression", "viscosity"]
 
 [[paragraph]]
 id = "NPA-000245"
@@ -4207,12 +4207,12 @@ paragraph_index = 36
 line_start = 152
 line_end = 153
 paragraph_kind = "prose"
-text = "**Status**: <U+2713> COMPLETE (2026-02-12, commit 305ac498) **Deliverables**: `crates/lbm_3d_cuda` (1845 lines)"
-text_sha256 = "f31ac0b476ed7e083b99be68d089ccc799e3629c6704b2b3edf5530d04b8f0c7"
+text = "**Status**: ✓ COMPLETE (2026-02-12, commit 305ac498) **Deliverables**: `crates/lbm_3d_cuda` (1845 lines)"
+text_sha256 = "f1c3fc357d4685621e9d01e6ddcbc32499d2ad28e037ac48a95e11ce6a022625"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["02", "12", "1845", "2026", "2713"]
+numeric_constants = ["02", "12", "1845", "2026"]
 key_tokens = ["COMPLETE", "Deliverables", "Status", "commit", "crates", "lbm_3d_cuda", "lines"]
 
 [[paragraph]]
@@ -4241,8 +4241,8 @@ paragraph_index = 38
 line_start = 157
 line_end = 161
 paragraph_kind = "heading"
-text = "#### Phase 1.8.1: GPU Solver Implementation - CUDA D3Q19 kernels via cudarc (runtime NVRTC compilation) - Fused collision-streaming (no explicit streaming kernel) - Spatially-varying viscosity (per-cell <U+03C4> field) - TwoPhaseSystem trait integration"
-text_sha256 = "52744162f0c25a714d2d72c692276f25baca27698c5a2c5aad4c39a340d0b3fa"
+text = "#### Phase 1.8.1: GPU Solver Implementation - CUDA D3Q19 kernels via cudarc (runtime NVRTC compilation) - Fused collision-streaming (no explicit streaming kernel) - Spatially-varying viscosity (per-cell τ field) - TwoPhaseSystem trait integration"
+text_sha256 = "eb58c5155bcffebfb3f5e4b4bbd4253adc2e2dfbb39d53447cd398007750475a"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4309,8 +4309,8 @@ paragraph_index = 42
 line_start = 179
 line_end = 183
 paragraph_kind = "heading"
-text = "#### Phase 1.8.3: GPU Performance Benchmarking - Comprehensive suite: 32<U+00B3>-256<U+00B3> <U+00D7> 2500-10K steps (20 configs) - CPU vs GPU for 32<U+00B3>, 64<U+00B3> - GPU-only exhaustive for 128<U+00B3>, 256<U+00B3>, 384<U+00B3> - 256<U+00B3> <U+00D7> 10K averaged: 560.6<U+00B1>16.9s (5 runs)"
-text_sha256 = "a3164ba358d8fa108e1a1fdcd4f6d0c0d2f9bd18d32afeda4eff4eb0bc7dd0cf"
+text = "#### Phase 1.8.3: GPU Performance Benchmarking - Comprehensive suite: 32³-256³ × 2500-10K steps (20 configs) - CPU vs GPU for 32³, 64³ - GPU-only exhaustive for 128³, 256³, 384³ - 256³ × 10K averaged: 560.6±16.9s (5 runs)"
+text_sha256 = "b417c68202101c17dd5f0bb04d73f675aae8d1bed35e7b5b73be90563a4a3dea"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4326,8 +4326,8 @@ paragraph_index = 43
 line_start = 185
 line_end = 191
 paragraph_kind = "prose"
-text = "**Performance Summary**: | Grid | Steps | CPU (s) | GPU (s) | Speedup | Throughput | |------|-------|---------|---------|---------|------------| | 32<U+00B3> | 2500 | 5.359 | 0.559 | 9.58x | 146 Mcells/s | | 64<U+00B3> | 2500 | 43.624 | 3.041 | 14.34x | 274 Mcells/s | | 128<U+00B3> | 2500 | 352.179 | 22.085 | 15.94x | 237 Mcells/s | | 256<U+00B3> | 10000 | N/A | 560.6<U+00B1>17| ~16x | 299 Mcells/s |"
-text_sha256 = "78a82ff3baa169799b8f8be54dfa05238f3977b50aa508d76c7f9d4aa054a6a5"
+text = "**Performance Summary**: | Grid | Steps | CPU (s) | GPU (s) | Speedup | Throughput | |------|-------|---------|---------|---------|------------| | 32³ | 2500 | 5.359 | 0.559 | 9.58x | 146 Mcells/s | | 64³ | 2500 | 43.624 | 3.041 | 14.34x | 274 Mcells/s | | 128³ | 2500 | 352.179 | 22.085 | 15.94x | 237 Mcells/s | | 256³ | 10000 | N/A | 560.6±17| ~16x | 299 Mcells/s |"
+text_sha256 = "d5b1feb669f3dd5c199bfdebf2aa2b79797da499d2d0ebd7e64f9350a8dd7d47"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4343,12 +4343,12 @@ paragraph_index = 44
 line_start = 193
 line_end = 197
 paragraph_kind = "prose"
-text = "**Key Findings**: - Asymptotic speedup: ~16x for grids <U+2265>128<U+00B3> - GPU throughput plateau: ~280-285 Mcells/s (compute-bound, not bandwidth) - 256<U+00B3> production runs feasible: <10 minutes per 10K-step evolution - Memory: 3 GB for 256<U+00B3> (well within 12 GB RTX 4070 Ti limit)"
-text_sha256 = "eb7cd2b341beb9be379a3f9f1ae94c4689637c16803362a9fa9f6aeefe37a7f9"
+text = "**Key Findings**: - Asymptotic speedup: ~16x for grids ≥128³ - GPU throughput plateau: ~280-285 Mcells/s (compute-bound, not bandwidth) - 256³ production runs feasible: <10 minutes per 10K-step evolution - Memory: 3 GB for 256³ (well within 12 GB RTX 4070 Ti limit)"
+text_sha256 = "5f3fbcb8c79b2de601d82de16eafbfb25780b7c167117353a107fa84abee012f"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["10", "12", "128", "2265", "256", "280", "285", "3", "4070"]
+numeric_constants = ["10", "12", "128", "256", "280", "285", "3", "4070"]
 key_tokens = ["Asymptotic", "Findings", "GB", "GPU", "Key", "Mcells", "Memory", "RTX", "Ti", "bandwidth", "bound", "compute", "evolution", "feasible", "grids", "limit", "minutes", "not", "per", "plateau", "production", "runs", "speedup", "step"]
 
 [[paragraph]]
@@ -4360,12 +4360,12 @@ paragraph_index = 45
 line_start = 199
 line_end = 202
 paragraph_kind = "prose"
-text = "**Registry**: - `registry/lbm_gpu_performance.toml` (139 lines, 9 canonical entries) - Hardware: NVIDIA RTX 4070 Ti (7680 CUDA cores, 504 GB/s) - Platform guidelines: CPU for <U+2264>64<U+00B3>, GPU strongly preferred for <U+2265>128<U+00B3>"
-text_sha256 = "51f6942dbb42c05842e02b01068d0a4adcf6437ca8fbae28a61b3f1c35377db2"
+text = "**Registry**: - `registry/lbm_gpu_performance.toml` (139 lines, 9 canonical entries) - Hardware: NVIDIA RTX 4070 Ti (7680 CUDA cores, 504 GB/s) - Platform guidelines: CPU for ≤64³, GPU strongly preferred for ≥128³"
+text_sha256 = "9ab85bd464e294868ef42d056440c3e831eff4ff93cfc8ecc7998fcf595dbd6f"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["128", "139", "2264", "2265", "4070", "504", "64", "7680", "9"]
+numeric_constants = ["128", "139", "4070", "504", "64", "7680", "9"]
 key_tokens = ["CPU", "CUDA", "GB", "GPU", "Hardware", "NVIDIA", "Platform", "RTX", "Registry", "Ti", "canonical", "cores", "entries", "guidelines", "lbm_gpu_performance", "lines", "preferred", "registry", "strongly", "toml"]
 
 [[paragraph]]
@@ -4411,8 +4411,8 @@ paragraph_index = 48
 line_start = 208
 line_end = 208
 paragraph_kind = "prose"
-text = "**Status**: <U+26A0> IN PROGRESS (partial results)"
-text_sha256 = "5d5e98b7b756ccb4038caa04da737524ea78770b3507670f7efaff04a6d4a8ff"
+text = "**Status**: ⚠ IN PROGRESS (partial results)"
+text_sha256 = "e637a446c95a2806c700bc17d1bb90b46a54250cf95d785efa1881fe21ae074f"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4445,12 +4445,12 @@ paragraph_index = 50
 line_start = 212
 line_end = 212
 paragraph_kind = "prose"
-text = "**Objective**: Systematically explore <U+03BB> <U+2208> [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]"
-text_sha256 = "43ce53239d8b1c3a4d25621a02eebc6d842d96f16f449ae1ab7d9ccc2f6f518d"
+text = "**Objective**: Systematically explore λ ∈ [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]"
+text_sha256 = "eafacecd7e702e0bd615e895851685a808cd5cfed113f8c9c61f258c3f48a0d8"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.1", "0.5", "1.0", "10.0", "2.0", "20.0", "2208", "5.0", "50.0"]
+numeric_constants = ["0.1", "0.5", "1.0", "10.0", "2.0", "20.0", "5.0", "50.0"]
 key_tokens = ["Objective", "Systematically", "explore"]
 
 [[paragraph]]
@@ -4479,8 +4479,8 @@ paragraph_index = 52
 line_start = 230
 line_end = 233
 paragraph_kind = "prose"
-text = "**Status**: **E-027 FAILED at <U+03BB>=5.0, 32<U+00B3> grid** - Correlation NOT significant (p=0.805 >> 0.05) - Null model also non-significant (p=0.901) - Likely causes: Grid too coarse (32<U+00B3>), lambda suboptimal"
-text_sha256 = "3955956ab4977c43779379129fc8a90ceaf5209fc0f0a77361ce5b0ecc9778e2"
+text = "**Status**: **E-027 FAILED at λ=5.0, 32³ grid** - Correlation NOT significant (p=0.805 >> 0.05) - Null model also non-significant (p=0.901) - Likely causes: Grid too coarse (32³), lambda suboptimal"
+text_sha256 = "bb28695f2e04feb917d097697b9b3c857ae2b8192f64280235a221a07771a263"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4496,8 +4496,8 @@ paragraph_index = 53
 line_start = 235
 line_end = 235
 paragraph_kind = "prose"
-text = "**Action Required**: Complete full lambda sweep at 64<U+00B3> resolution"
-text_sha256 = "424015fc1042c9bdd0be8bba530093191a35a9a40264c4c088790c6e5c735fd8"
+text = "**Action Required**: Complete full lambda sweep at 64³ resolution"
+text_sha256 = "209f428fcf9b1cbad5f334eb0aeb7da3cf9900d0b82f979dc8bdfe8a4cba2e16"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4513,8 +4513,8 @@ paragraph_index = 54
 line_start = 237
 line_end = 238
 paragraph_kind = "heading"
-text = "#### Phase 1.4.2: LBM Evolution Time (Task #40 - COMPLETE) - Key finding: 2500 steps sufficient for 64<U+00B3> convergence"
-text_sha256 = "9260ed95590734633d4e414199864b6b3cf61250b4979a620d0f87a31097e11b"
+text = "#### Phase 1.4.2: LBM Evolution Time (Task #40 - COMPLETE) - Key finding: 2500 steps sufficient for 64³ convergence"
+text_sha256 = "387b5111408acca3afdb4803e393a0ca3c57f4b8bb2b7d268403ef791d90c9d1"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4530,8 +4530,8 @@ paragraph_index = 55
 line_start = 240
 line_end = 242
 paragraph_kind = "heading"
-text = "#### Phase 1.4.3: Grid Resolution (Task #41 - PENDING) - Planned: 32<U+00B3>, 48<U+00B3>, 64<U+00B3>, 96<U+00B3>, 128<U+00B3> sweep - Fixed <U+03BB>=1.0 (will update based on 1.4.1 results)"
-text_sha256 = "491c906a8e2d1db920de4e8dcd74165b7d9c34f730281e65d12c18503785f4ae"
+text = "#### Phase 1.4.3: Grid Resolution (Task #41 - PENDING) - Planned: 32³, 48³, 64³, 96³, 128³ sweep - Fixed λ=1.0 (will update based on 1.4.1 results)"
+text_sha256 = "af196c0bd092314ac57bfd5455efdb2bc8f8803aa343da89efbd51d90e46aba6"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4581,13 +4581,13 @@ paragraph_index = 58
 line_start = 248
 line_end = 251
 paragraph_kind = "heading"
-text = "#### Phase 1.5.1: Analytical Lambda Derivation (Task #42) - Derive <U+03BB> from imbalance energy <U+0394>E_F and thermal energy kT_eff - Expected range: 0.5-5.0 for typical materials - Compare to empirical optimal <U+03BB> from Phase 1.4.1"
-text_sha256 = "b51fccda69427dcf6addce62c1cf8c16e20c3671201b746aac4cca14e7ac77d9"
+text = "#### Phase 1.5.1: Analytical Lambda Derivation (Task #42) - Derive λ from imbalance energy ΔE_F and thermal energy kT_eff - Expected range: 0.5-5.0 for typical materials - Compare to empirical optimal λ from Phase 1.4.1"
+text_sha256 = "7d252abc898e6cb4a9f8a1241033caeb8bee7fae55f7c109f28616c73ada96cf"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.5", "0394", "1", "1.4", "1.5", "42", "5.0"]
-key_tokens = ["Analytical", "Compare", "Derivation", "Derive", "E_F", "Expected", "Lambda", "Phase", "Task", "empirical", "energy", "imbalance", "kT_eff", "materials", "optimal", "range", "thermal", "typical"]
+numeric_constants = ["0.5", "1", "1.4", "1.5", "42", "5.0"]
+key_tokens = ["Analytical", "Compare", "Derivation", "Derive", "Expected", "Lambda", "Phase", "Task", "empirical", "energy", "imbalance", "kT_eff", "materials", "optimal", "range", "thermal", "typical"]
 
 [[paragraph]]
 id = "NPA-000270"
@@ -4615,8 +4615,8 @@ paragraph_index = 60
 line_start = 258
 line_end = 260
 paragraph_kind = "heading"
-text = "#### Phase 1.5.3: LBM-Tau Coupling Verification (Task #44) - Verify Chapman-Enskog: <U+03BD> = (<U+03C4> - 0.5) / 3 exactly - Poiseuille flow effective viscosity measurements"
-text_sha256 = "90968ef05d824e112306834cc42b899232766201bedb086c5428311c93375bd6"
+text = "#### Phase 1.5.3: LBM-Tau Coupling Verification (Task #44) - Verify Chapman-Enskog: ν = (τ - 0.5) / 3 exactly - Poiseuille flow effective viscosity measurements"
+text_sha256 = "a69b9f43610e24a29805d5c07e187539e047302f43acff63c1c9293162a66ccf"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4683,8 +4683,8 @@ paragraph_index = 64
 line_start = 270
 line_end = 272
 paragraph_kind = "heading"
-text = "#### Phase 1.6.1: Parameter Sweep Synthesis (Task #46) - Aggregate Phase 1.4 results - Recommend optimal (<U+03BB>, grid, steps) for Phase 1.11"
-text_sha256 = "4c55a3a1e257d1afbd4e9af3981cfec9cbc00f0eaf8f9d788389e87ef53d81d0"
+text = "#### Phase 1.6.1: Parameter Sweep Synthesis (Task #46) - Aggregate Phase 1.4 results - Recommend optimal (λ, grid, steps) for Phase 1.11"
+text_sha256 = "c13080be715cb1faabe7f77f74b00b5c52c7cb9af7bf930be571a23a8da1ba39"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4751,12 +4751,12 @@ paragraph_index = 68
 line_start = 282
 line_end = 287
 paragraph_kind = "prose"
-text = "**Gate Criteria**: 1. <U+2713> Phase 1.1-1.3: Infrastructure complete 2. <U+2713> Phase 1.8: GPU LBM complete 3. <U+26A0> Phase 1.4-1.6: Parameter sweeps + analysis IN PROGRESS 4. <U+2610> Phase 1.9: GPU percolation BLOCKED 5. <U+2610> Phase 1.11: Strong lambda validation BLOCKED"
-text_sha256 = "ae3c2d06fb6946bcc0c4837c7e9dc145b15c891b9bb1b413caa6e1cde4b5aa06"
+text = "**Gate Criteria**: 1. ✓ Phase 1.1-1.3: Infrastructure complete 2. ✓ Phase 1.8: GPU LBM complete 3. ⚠ Phase 1.4-1.6: Parameter sweeps + analysis IN PROGRESS 4. ☐ Phase 1.9: GPU percolation BLOCKED 5. ☐ Phase 1.11: Strong lambda validation BLOCKED"
+text_sha256 = "9fab543f651b3968f11d2a07f999fe63ec7b656fa65e115a641dcba3d204962b"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "1.1", "1.11", "1.3", "1.4", "1.6", "1.8", "1.9", "2", "2610", "2713", "3", "4", "5"]
+numeric_constants = ["1", "1.1", "1.11", "1.3", "1.4", "1.6", "1.8", "1.9", "2", "3", "4", "5"]
 key_tokens = ["BLOCKED", "Criteria", "GPU", "Gate", "Infrastructure", "LBM", "PROGRESS", "Parameter", "Phase", "Strong", "analysis", "complete", "lambda", "percolation", "sweeps", "validation"]
 
 [[paragraph]]
@@ -4785,12 +4785,12 @@ paragraph_index = 70
 line_start = 292
 line_end = 296
 paragraph_kind = "prose"
-text = "**Documentation**: - <U+2713> PHASE1_REMAINING_ROADMAP.md (comprehensive scope) - <U+2610> PARAMETER_SWEEP_SYNTHESIS.md (awaiting Phase 1.4 completion) - <U+2610> ANALYTICAL_SYNTHESIS.md (awaiting Phase 1.5 completion) - <U+2713> GPU benchmark documentation (README + registry)"
-text_sha256 = "6b351098553111e845366f51fc6b33ac88ed7816755fd9076cb4c41ddaa73221"
+text = "**Documentation**: - ✓ PHASE1_REMAINING_ROADMAP.md (comprehensive scope) - ☐ PARAMETER_SWEEP_SYNTHESIS.md (awaiting Phase 1.4 completion) - ☐ ANALYTICAL_SYNTHESIS.md (awaiting Phase 1.5 completion) - ✓ GPU benchmark documentation (README + registry)"
+text_sha256 = "381c80c44a20e9d244f740c79656ac62826878ec07fcc2630239d6c44771a14d"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1.4", "1.5", "2610", "2713"]
+numeric_constants = ["1.4", "1.5"]
 key_tokens = ["ANALYTICAL_SYNTHESIS", "Documentation", "GPU", "PARAMETER_SWEEP_SYNTHESIS", "PHASE1_REMAINING_ROADMAP", "Phase", "README", "awaiting", "benchmark", "completion", "comprehensive", "documentation", "md", "registry", "scope"]
 
 [[paragraph]]
@@ -4853,8 +4853,8 @@ paragraph_index = 74
 line_start = 304
 line_end = 307
 paragraph_kind = "heading"
-text = "#### Phase 1.9.1: Create sign_imbalance_cuda crate (Task #52) - GPU BFS for connected component detection - Parallel Welch's t-test for correlation - Target: 10-100x speedup vs CPU for 256<U+00B3>"
-text_sha256 = "3768cc6e4e9f977d83fe40edf89bb320ecbb410d0b56d5d829e47e1675b9e987"
+text = "#### Phase 1.9.1: Create sign_imbalance_cuda crate (Task #52) - GPU BFS for connected component detection - Parallel Welch's t-test for correlation - Target: 10-100x speedup vs CPU for 256³"
+text_sha256 = "c99268da4f7a6b5316c6462cb170ef889125dc081cbc1039c1fe0e5289dafcff"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -4955,12 +4955,12 @@ paragraph_index = 80
 line_start = 324
 line_end = 326
 paragraph_kind = "list_block"
-text = "- Task #54: stats_core_cuda (GPU Besag-Clifford) - Task #55: gororoba_gpu orchestration layer - Task #56: Full GPU pipeline (Sedenion <U+2192> LBM <U+2192> percolation)"
-text_sha256 = "50e6a15f9a5b6ce2e03d3946c61e5142a4df6adba7617851df3486398aa1b1c4"
+text = "- Task #54: stats_core_cuda (GPU Besag-Clifford) - Task #55: gororoba_gpu orchestration layer - Task #56: Full GPU pipeline (Sedenion → LBM → percolation)"
+text_sha256 = "beddca4495597344f442d0273a0bea25cd9259406203ea0a12a39daf45122182"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["2192", "54", "55", "56"]
+numeric_constants = ["54", "55", "56"]
 key_tokens = ["Besag", "Clifford", "Full", "GPU", "LBM", "Sedenion", "Task", "gororoba_gpu", "layer", "orchestration", "percolation", "pipeline", "stats_core_cuda"]
 
 [[paragraph]]
@@ -5023,8 +5023,8 @@ paragraph_index = 84
 line_start = 334
 line_end = 337
 paragraph_kind = "heading"
-text = "#### Phase 1.11.1: <U+03BB>=50 Validation (Task #57) - Configuration: 256<U+00B3> <U+00D7> 10K steps, <U+03BB>=50.0 - Target: p < 0.001 (very strong validation) - Runtime: ~10 minutes (GPU-accelerated)"
-text_sha256 = "649eee7d42cbc916eb011e6680cd58ccc5ec9ea216509aa7c60391df6f706b3f"
+text = "#### Phase 1.11.1: λ=50 Validation (Task #57) - Configuration: 256³ × 10K steps, λ=50.0 - Target: p < 0.001 (very strong validation) - Runtime: ~10 minutes (GPU-accelerated)"
+text_sha256 = "beaed7a41dfde0c71baff40f99f0219d4ea1594fde9bc0939a4810f24f42cf59"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5040,8 +5040,8 @@ paragraph_index = 85
 line_start = 339
 line_end = 343
 paragraph_kind = "heading"
-text = "#### Phase 1.11.2: <U+03BB>=100 Validation (Task #58) - Configuration: 256<U+00B3> <U+00D7> 10K steps, <U+03BB>=100.0 - Target: p < 0.0001 (extremely strong validation) - Risk: LBM instability from extreme viscosity gradients - Mitigation: Viscosity clamping + gradient smoothing"
-text_sha256 = "b7b590b3857c05d309a69e962020e176981022a9b961c4e4fb7c7b7f7ea500e8"
+text = "#### Phase 1.11.2: λ=100 Validation (Task #58) - Configuration: 256³ × 10K steps, λ=100.0 - Target: p < 0.0001 (extremely strong validation) - Risk: LBM instability from extreme viscosity gradients - Mitigation: Viscosity clamping + gradient smoothing"
+text_sha256 = "25cf39d619703639822b1148e35784aa485ecac5ea8a98061b8d24ca5900b039"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5346,8 +5346,8 @@ paragraph_index = 103
 line_start = 417
 line_end = 421
 paragraph_kind = "prose"
-text = "**Risk 2: GPU BFS Complexity (Phase 1.9)** - **Impact**: MEDIUM (delays strong lambda validation) - **Likelihood**: MEDIUM (CUDA BFS non-trivial) - **Mitigation**: Use established parallel BFS algorithms (e.g., Merrill-Garland) - **Fallback**: CPU percolation at 256<U+00B3> (feasible but slower)"
-text_sha256 = "cc32b9695a2cef8d2a6e36d6356f79bd72f5eb86a231b66136ef7a342a0b5b9e"
+text = "**Risk 2: GPU BFS Complexity (Phase 1.9)** - **Impact**: MEDIUM (delays strong lambda validation) - **Likelihood**: MEDIUM (CUDA BFS non-trivial) - **Mitigation**: Use established parallel BFS algorithms (e.g., Merrill-Garland) - **Fallback**: CPU percolation at 256³ (feasible but slower)"
+text_sha256 = "53544f17346ce5ea31b5fbf35593432bbee80c3eb1f4e4a7116d980736f06c31"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5380,8 +5380,8 @@ paragraph_index = 105
 line_start = 425
 line_end = 429
 paragraph_kind = "prose"
-text = "**Risk 3: LBM Instability at Strong Lambda** - **Impact**: MEDIUM (limits <U+03BB>=100 validation) - **Likelihood**: MEDIUM (extreme gradients) - **Mitigation**: Viscosity clamping + gradient smoothing - **Acceptance**: Document stability boundary as finding"
-text_sha256 = "1cfb47b2217383dbb81f9f7e9d8723da0e844a27f2b5e2a345967c67ded18e7a"
+text = "**Risk 3: LBM Instability at Strong Lambda** - **Impact**: MEDIUM (limits λ=100 validation) - **Likelihood**: MEDIUM (extreme gradients) - **Mitigation**: Viscosity clamping + gradient smoothing - **Acceptance**: Document stability boundary as finding"
+text_sha256 = "5786c53cf245124cfd587abbad76a2d0cf26913b57a9dfc6ba5364217e8e9baf"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5448,8 +5448,8 @@ paragraph_index = 109
 line_start = 441
 line_end = 444
 paragraph_kind = "prose"
-text = "1. **Complete Lambda Sweep** (Task #39): - Run 7 remaining <U+03BB> values at 64<U+00B3> resolution - Analyze results, identify optimal <U+03BB> - Update E-027 registry entries"
-text_sha256 = "6d7063046df9aa9ac7b63e368afc335f1e63ff793cfda1db23dc21de39acdea6"
+text = "1. **Complete Lambda Sweep** (Task #39): - Run 7 remaining λ values at 64³ resolution - Analyze results, identify optimal λ - Update E-027 registry entries"
+text_sha256 = "c36e0a1b91d984df45073424550720f643f90d8765d6793f2235af300402cd2a"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5465,8 +5465,8 @@ paragraph_index = 110
 line_start = 446
 line_end = 448
 paragraph_kind = "prose"
-text = "2. **Start Grid Resolution Sweep** (Task #41): - 32<U+00B3>, 48<U+00B3>, 64<U+00B3>, 96<U+00B3>, 128<U+00B3> with optimal <U+03BB> from step 1 - Validate correlation robustness across resolutions"
-text_sha256 = "a041af5b438d4b523770d37942c6ee81b661f0766d92691a96a05f4b3157b5f6"
+text = "2. **Start Grid Resolution Sweep** (Task #41): - 32³, 48³, 64³, 96³, 128³ with optimal λ from step 1 - Validate correlation robustness across resolutions"
+text_sha256 = "81352f69a8896560244547ff91a3e5eef4db604eb27e123921732d40ff454bac"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
@@ -5652,12 +5652,12 @@ paragraph_index = 121
 line_start = 486
 line_end = 491
 paragraph_kind = "prose"
-text = "**Quantitative (PASS/FAIL)**: - <U+2713> GPU throughput <U+2265>280 Mcells/s: ACHIEVED (285 Mcells/s) - <U+2610> E-027 p-value <0.05: FAILED (p=0.805 at one config) - <U+2610> 200+ Phase 1 tests passing: 140/200 (70%) - <U+2713> Zero clippy warnings: MAINTAINED - <U+2610> Strong lambda validation (<U+03BB>=50, p<0.001): BLOCKED"
-text_sha256 = "c25646b4d38e4c1fa22b8833071b6e749aa995a33b5eb5eb80006a16ec3c0d2b"
+text = "**Quantitative (PASS/FAIL)**: - ✓ GPU throughput ≥280 Mcells/s: ACHIEVED (285 Mcells/s) - ☐ E-027 p-value <0.05: FAILED (p=0.805 at one config) - ☐ 200+ Phase 1 tests passing: 140/200 (70%) - ✓ Zero clippy warnings: MAINTAINED - ☐ Strong lambda validation (λ=50, p<0.001): BLOCKED"
+text_sha256 = "bf9eb3cedf53b15e44850c9a9b40da4744c93c9e990c09715fe1e8e8a05dc754"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.001", "0.05", "0.805", "027", "1", "140", "200", "2265", "2610", "2713", "280", "285", "50", "70"]
+numeric_constants = ["0.001", "0.05", "0.805", "027", "1", "140", "200", "280", "285", "50", "70"]
 key_tokens = ["ACHIEVED", "BLOCKED", "FAIL", "FAILED", "GPU", "MAINTAINED", "Mcells", "PASS", "Phase", "Quantitative", "Strong", "Zero", "clippy", "config", "lambda", "one", "passing", "tests", "throughput", "validation", "value", "warnings"]
 
 [[paragraph]]
@@ -5669,12 +5669,12 @@ paragraph_index = 122
 line_start = 493
 line_end = 497
 paragraph_kind = "prose"
-text = "**Qualitative**: - <U+2713> GPU infrastructure operational: YES - <U+2610> Theory-experiment concordance: PENDING (Phase 1.5-1.6) - <U+2610> Parameter space topology understood: IN PROGRESS (Phase 1.4) - <U+2610> Thesis 1 validated with high confidence: NOT YET"
-text_sha256 = "b14124af3348c83d86b40201721068521856d195721ea72791974826957f2077"
+text = "**Qualitative**: - ✓ GPU infrastructure operational: YES - ☐ Theory-experiment concordance: PENDING (Phase 1.5-1.6) - ☐ Parameter space topology understood: IN PROGRESS (Phase 1.4) - ☐ Thesis 1 validated with high confidence: NOT YET"
+text_sha256 = "fee50181f47ab22960855b96e31c3b93cddf7257f93ebc5171a044e75dd5b4f2"
 claim_refs = ["C-001", "C-632", "C-657", "C-658", "C-659", "C-660", "C-664", "C-670"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "1.4", "1.5", "1.6", "2610", "2713"]
+numeric_constants = ["1", "1.4", "1.5", "1.6"]
 key_tokens = ["GPU", "NOT", "PENDING", "PROGRESS", "Parameter", "Phase", "Qualitative", "Theory", "Thesis", "YES", "YET", "concordance", "confidence", "experiment", "high", "infrastructure", "operational", "space", "topology", "understood", "validated"]
 
 [[paragraph]]

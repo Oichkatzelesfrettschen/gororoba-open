@@ -10,7 +10,7 @@ fn main() {
         eprintln!("usage: book-docs-emit [repository-root] [registry-path]");
         std::process::exit(2);
     }
-    if let Err(error) = book_docs::emit_legacy(Path::new(&root), Path::new(&input), false) {
+    if let Err(error) = book_docs::emit_legacy(Path::new(&root), Path::new(&input)) {
         eprintln!("{error}");
         std::process::exit(1);
     }

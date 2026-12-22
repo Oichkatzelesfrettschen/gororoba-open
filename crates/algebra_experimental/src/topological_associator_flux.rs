@@ -571,7 +571,7 @@ mod tests {
         );
 
         println!(
-            "<EMOJI+2705> {}D Invariant verified: 0: {}, 1: {}, sqrt2: {}",
+            "✓ {}D Invariant verified: 0: {}, 1: {}, sqrt2: {}",
             dim, actual_0, actual_1, actual_sqrt2
         );
     }

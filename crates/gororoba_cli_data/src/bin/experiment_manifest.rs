@@ -15,6 +15,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
+use text_policy::ensure_registry_toml;
 use toml::Value;
 
 const REPRODUCIBILITY_CLASSES: &[&str] = &[
@@ -74,12 +75,7 @@ fn main() -> Result<()> {
 fn verify_manifest(manifest_path: &Path, repo_root: &Path) -> Result<()> {
     let manifest_text = fs::read_to_string(manifest_path)
         .with_context(|| format!("read manifest {}", manifest_path.display()))?;
-    if !manifest_text.is_ascii() {
-        bail!(
-            "manifest {} contains non-ASCII bytes",
-            manifest_path.display()
-        );
-    }
+    ensure_registry_toml(&manifest_text, &manifest_path.display().to_string())?;
     let document: Value = toml::from_str(&manifest_text)
         .with_context(|| format!("parse manifest {}", manifest_path.display()))?;
     let experiment = experiment_table(&document)?;

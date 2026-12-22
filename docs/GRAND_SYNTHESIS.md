@@ -182,7 +182,7 @@ The interpretation of dark energy as a negative-dimension diffusion process (D_e
 
 ### 6.4 Black Hole Mass Multimodality (GWTC-3)
 
-The GWTC-3 confident event catalog shows a non-trivial BH mass distribution with a gap near 3-5 M<EMOJI+2609>. The mass-gap mechanism is not resolved by the repository. Sky position clustering (C-025) was refuted. The mass multimodality analysis (`src/scripts/analysis/gwtc3_mass_clumping_*.py`) confirms the gap's statistical significance but does not identify a cause.
+The GWTC-3 confident event catalog shows a non-trivial BH mass distribution with a gap near 3-5 M☉. The mass-gap mechanism is not resolved by the repository. Sky position clustering (C-025) was refuted. The mass multimodality analysis (`src/scripts/analysis/gwtc3_mass_clumping_*.py`) confirms the gap's statistical significance but does not identify a cause.
 
 ### 6.5 LBM Fractal Dimension in Galaxy Simulations (E-166)
 

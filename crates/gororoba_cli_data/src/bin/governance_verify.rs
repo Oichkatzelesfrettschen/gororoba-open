@@ -9,6 +9,7 @@ use std::{
     path::{Path, PathBuf},
     process, str,
 };
+use text_policy::ensure_file_text;
 use toml::Value;
 use walkdir::WalkDir;
 
@@ -381,9 +382,9 @@ fn regeneration_guidance_failures(rel: &str, text: &str) -> Vec<String> {
             "{rel}: missing mirror regeneration guidance `{MIRROR_REFRESH_COMMAND}`"
         ));
     }
-    let names_rebuild = text.match_indices(DATABASE_REBUILD_COMMAND).any(|(start, _)| {
-        !text[start + DATABASE_REBUILD_COMMAND.len()..].starts_with('-')
-    });
+    let names_rebuild = text
+        .match_indices(DATABASE_REBUILD_COMMAND)
+        .any(|(start, _)| !text[start + DATABASE_REBUILD_COMMAND.len()..].starts_with('-'));
     if names_rebuild {
         failures.push(format!(
             "{rel}: regeneration guidance names `{DATABASE_REBUILD_COMMAND}`, which runs gororoba-db build"
@@ -404,7 +405,7 @@ fn verify_planning_requirements_authority(args: &CommonArgs) -> Result<()> {
 
     for rel in narrative_files {
         let path = root.join(rel);
-        let text = read_ascii_text(&path).with_context(|| format!("read {}", path.display()))?;
+        let text = read_policy_text(&path).with_context(|| format!("read {}", path.display()))?;
         failures.extend(regeneration_guidance_failures(rel, &text));
         if text.contains("pending SQLite promotion") {
             failures.push(format!(
@@ -564,9 +565,10 @@ fn verify_temp_roots_policy(args: &CommonArgs) -> Result<()> {
 
 fn verify_simd_containment_policy(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
-    let cargo_toml = read_ascii_text(&root.join("Cargo.toml"))?;
-    let physics_cargo_toml = read_ascii_text(&root.join("crates/gororoba_cli_physics/Cargo.toml"))?;
-    let toolchain_toml = read_ascii_text(&root.join("rust-toolchain.toml"))?;
+    let cargo_toml = read_policy_text(&root.join("Cargo.toml"))?;
+    let physics_cargo_toml =
+        read_policy_text(&root.join("crates/gororoba_cli_physics/Cargo.toml"))?;
+    let toolchain_toml = read_policy_text(&root.join("rust-toolchain.toml"))?;
     let mut failures = Vec::new();
 
     // Stable pin uses default LLVM codegen only. The former Cranelift
@@ -589,7 +591,7 @@ fn verify_simd_containment_policy(args: &CommonArgs) -> Result<()> {
         );
     }
 
-    let readme = read_ascii_text(&root.join("README.md"))?;
+    let readme = read_policy_text(&root.join("README.md"))?;
     if readme.contains("Cranelift backend for dev (opt-level 2), LLVM for release")
         || readme.contains("Cranelift-oriented dev lane")
     {
@@ -641,7 +643,7 @@ fn verify_restored_registry_sources(args: &CommonArgs) -> Result<()> {
 
     for rel in RESTORED_REGISTRY_SOURCES {
         let path = root.join(rel);
-        let text = read_ascii_text(&path).with_context(|| format!("read {}", path.display()))?;
+        let text = read_policy_text(&path).with_context(|| format!("read {}", path.display()))?;
         if !text.contains("Authoritative source") && !text.contains("authoritative_toml") {
             failures.push(format!(
                 "{rel}: missing authority/provenance guidance for restored source"
@@ -650,7 +652,7 @@ fn verify_restored_registry_sources(args: &CommonArgs) -> Result<()> {
         failures.extend(regeneration_guidance_failures(rel, &text));
     }
 
-    let entrypoint_docs = read_ascii_text(&root.join("registry/entrypoint_docs.toml"))?;
+    let entrypoint_docs = read_policy_text(&root.join("registry/entrypoint_docs.toml"))?;
     if entrypoint_docs
         .contains("The TOML registry layer under `registry/` is the canonical control plane.")
     {
@@ -670,8 +672,9 @@ fn verify_restored_registry_sources(args: &CommonArgs) -> Result<()> {
 
 fn verify_parity_alias_policy(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
-    let contract_note =
-        read_ascii_text(&root.join("docs/engineering/simd_scalar_parity_contract_2026_04_06.txt"))?;
+    let contract_note = read_policy_text(
+        &root.join("docs/engineering/simd_scalar_parity_contract_2026_04_06.txt"),
+    )?;
     let mut failures = Vec::new();
 
     for (documented_command, source_rel, alias_signature) in PARITY_ALIAS_POLICIES {
@@ -682,7 +685,7 @@ fn verify_parity_alias_policy(args: &CommonArgs) -> Result<()> {
         }
 
         let source_path = root.join(source_rel);
-        let source_text = read_ascii_text(&source_path)
+        let source_text = read_policy_text(&source_path)
             .with_context(|| format!("read parity alias source {}", source_path.display()))?;
         if !source_text.contains(alias_signature) {
             failures.push(format!(
@@ -704,7 +707,7 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
     let mut failures = Vec::new();
 
     for rel in CLI_GPU_DEFAULT_EMPTY_MANIFESTS {
-        let text = read_ascii_text(&root.join(rel))
+        let text = read_policy_text(&root.join(rel))
             .with_context(|| format!("read heavy-feature policy manifest {}", rel))?;
         if !text.contains("[features]\ndefault = []") {
             failures.push(format!(
@@ -713,7 +716,7 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
         }
     }
 
-    let gororoba_cli = read_ascii_text(&root.join("crates/gororoba_cli/Cargo.toml"))?;
+    let gororoba_cli = read_policy_text(&root.join("crates/gororoba_cli/Cargo.toml"))?;
     if !gororoba_cli.contains("stats_core = { path = \"../stats_core\" }") {
         failures.push(
             "crates/gororoba_cli/Cargo.toml: stats_core must not enable `gpu` unconditionally"
@@ -727,7 +730,7 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
         );
     }
 
-    let gororoba_cli_warp = read_ascii_text(&root.join("crates/gororoba_cli_warp/Cargo.toml"))?;
+    let gororoba_cli_warp = read_policy_text(&root.join("crates/gororoba_cli_warp/Cargo.toml"))?;
     if !gororoba_cli_warp.contains("stats_core = { path = \"../stats_core\" }") {
         failures.push(
             "crates/gororoba_cli_warp/Cargo.toml: stats_core must not enable `gpu` unconditionally"
@@ -742,7 +745,7 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
     }
 
     for (rel, snippet) in GPU_REQUIRED_BINS {
-        let text = read_ascii_text(&root.join(rel))
+        let text = read_policy_text(&root.join(rel))
             .with_context(|| format!("read GPU required-features manifest {}", rel))?;
         if !text.contains(snippet) {
             failures.push(format!(
@@ -752,7 +755,7 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
     }
 
     for (rel, snippet) in GPU_REQUIRED_CFG_ITEMS {
-        let text = read_ascii_text(&root.join(rel))
+        let text = read_policy_text(&root.join(rel))
             .with_context(|| format!("read GPU cfg-gated source {}", rel))?;
         if !text.contains(snippet) {
             failures.push(format!(
@@ -762,9 +765,9 @@ fn verify_heavy_feature_policy(args: &CommonArgs) -> Result<()> {
     }
 
     let audit_note =
-        read_ascii_text(&root.join("docs/engineering/data_core_surface_audit_2026_04_06.txt"))?;
+        read_policy_text(&root.join("docs/engineering/data_core_surface_audit_2026_04_06.txt"))?;
     for (rel, note_snippet) in DOCUMENTED_GPU_DEFAULT_EXCEPTIONS {
-        let text = read_ascii_text(&root.join(rel))
+        let text = read_policy_text(&root.join(rel))
             .with_context(|| format!("read documented GPU default exception manifest {}", rel))?;
         if text.contains("[features]\ndefault = [\"gpu\"]") && !audit_note.contains(note_snippet) {
             failures.push(format!(
@@ -785,13 +788,9 @@ fn resolve_root(args: &CommonArgs) -> Result<PathBuf> {
     args.repo_root.canonicalize().context("resolve repo root")
 }
 
-fn read_ascii_text(path: &Path) -> Result<String> {
+fn read_policy_text(path: &Path) -> Result<String> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("non-ASCII content in {}: {:?}", path.display(), sample);
-    }
+    ensure_file_text(path, &text)?;
     Ok(text)
 }
 
@@ -2468,9 +2467,9 @@ fn verify_dataset_label_aliases(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
     let alias_path = root.join("registry/dataset_label_aliases.toml");
     let lineage_path = root.join("registry/experiment_lineage.toml");
-    read_ascii_text(&alias_path)?;
+    read_policy_text(&alias_path)?;
     if lineage_path.exists() {
-        read_ascii_text(&lineage_path)?;
+        read_policy_text(&lineage_path)?;
     }
     let alias_raw = load_toml(&alias_path)?;
     let experiments = load_control_plane_registry(
@@ -2795,7 +2794,7 @@ fn verify_experiment_reference_identity(args: &CommonArgs) -> Result<()> {
     let mut legacy_alias = BTreeMap::<String, String>::new();
     let mut non_experiment_tokens = BTreeSet::<(String, String)>::new();
     if alias_path.exists() {
-        read_ascii_text(&alias_path)?;
+        read_policy_text(&alias_path)?;
         let raw = load_toml(&alias_path)?;
         let rows = table_array(&raw, "alias");
         for row in rows {
@@ -3103,12 +3102,14 @@ mod tests {
         assert!(failures[0].contains("missing mirror regeneration guidance"));
         assert!(failures[1].contains("runs gororoba-db build"));
 
-        let lane_target =
-            "# Run `make registry-export-markdown`; `make registry-build-semantic-atoms` rebuilds atoms.\n";
+        let lane_target = "# Run `make registry-export-markdown`; `make registry-build-semantic-atoms` rebuilds atoms.\n";
         assert!(regeneration_guidance_failures("lane.toml", lane_target).is_empty());
 
         let missing = "# Edit this file.\n";
-        assert_eq!(regeneration_guidance_failures("missing.toml", missing).len(), 1);
+        assert_eq!(
+            regeneration_guidance_failures("missing.toml", missing).len(),
+            1
+        );
     }
 
     #[test]

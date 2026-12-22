@@ -88,11 +88,7 @@ fn main() {
             .cloned()
             .collect::<Vec<_>>()
             .join(" ");
-        let summary = if summary.len() > 500 {
-            format!("{}...", &summary[..497])
-        } else {
-            summary
-        };
+        let summary = text_policy::truncate_chars(&summary, 500);
 
         // Guess sprint from date
         let sprint = if date.contains("2026-02-08") {

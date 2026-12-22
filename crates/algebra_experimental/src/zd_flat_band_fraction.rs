@@ -196,7 +196,7 @@ mod tests {
             "Sedenions must have exactly 84 primitive ZD 2-blades"
         );
         assert!((fbf - 0.5).abs() < 1e-6, "FBF must be exactly 1/2 for 16D");
-        println!("<EMOJI+2705> 16D Topological Flat Band Proven");
+        println!("✓ 16D Topological Flat Band Proven");
     }
 
     #[test]
@@ -218,7 +218,7 @@ mod tests {
             (fbf - (4.0 / 7.0)).abs() < 1e-6,
             "FBF is exactly 4/7 for 32D! (Pathion Anomaly)"
         );
-        println!("<EMOJI+2705> 32D Pathion Anomaly Proven: FBF jumps from 1/2 to 4/7!");
+        println!("✓ 32D Pathion Anomaly Proven: FBF jumps from 1/2 to 4/7!");
     }
 
     #[test]
@@ -233,7 +233,7 @@ mod tests {
 
         assert!(n > 588, "Chingon ZD graph must be larger than Pathion");
         println!(
-            "<EMOJI+2705> 64D Chingon FBF evaluated successfully: {} / {} = {:.4}",
+            "✓ 64D Chingon FBF evaluated successfully: {} / {} = {:.4}",
             nullity, n, fbf
         );
     }

@@ -190,9 +190,7 @@ mod tests {
             "Algebra violated classical Bell Bound! S = {}",
             s_max
         );
-        println!(
-            "<EMOJI+2705> 16D CHSH Bound strictly <= 2.0. Cayley-Dickson Algebra is classically local!"
-        );
+        println!("✓ 16D CHSH Bound strictly <= 2.0. Cayley-Dickson Algebra is classically local!");
     }
 
     #[test]
@@ -207,8 +205,6 @@ mod tests {
             "Algebra violated classical Bell Bound! S = {}",
             s_max
         );
-        println!(
-            "<EMOJI+2705> 64D CHSH Bound strictly <= 2.0. No dimensional quantum anomaly detected."
-        );
+        println!("✓ 64D CHSH Bound strictly <= 2.0. No dimensional quantum anomaly detected.");
     }
 }

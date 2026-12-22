@@ -94,7 +94,7 @@ fn thermodynamic_phi(dim: usize, temp: f64) -> f64 {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("<EMOJI+1F30C> Initializing Hyperdimensional ADM/Warp Bridge...");
+    println!("Initializing Hyperdimensional ADM/Warp Bridge...");
     println!(
         "   Analyzing the Algebraic York Time Correction under Topo-Thermal Renormalization Flow."
     );
@@ -134,10 +134,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     for &dim in &dimensions {
         println!("===================================================");
-        println!(
-            "<EMOJI+1F525> ADM-Warp Analysis for Manifold Dimension: {}",
-            dim
-        );
+        println!("ADM-Warp Analysis for Manifold Dimension: {}", dim);
 
         for &t in &temperatures {
             let phi_t = thermodynamic_phi(dim, t);
@@ -172,7 +169,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     println!(
-        "<EMOJI+2705> Exact ADM Warp algebraic coupling generated at {}",
+        "✓ Exact ADM Warp algebraic coupling generated at {}",
         out_path.display()
     );
     Ok(())

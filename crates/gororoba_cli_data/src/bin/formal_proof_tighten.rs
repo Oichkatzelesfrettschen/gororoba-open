@@ -173,7 +173,7 @@ fn tighten(where_stated: &str) -> Option<(String, u8)> {
     if let Some(m) = url_re.find(where_stated) {
         let url = m.as_str();
         // Truncate to first 80 chars to keep the field reasonable.
-        let short = if url.len() > 80 { &url[..80] } else { url };
+        let short = &url[..url.floor_char_boundary(80)];
         return Some((format!("external:url:{}", short), 14));
     }
 

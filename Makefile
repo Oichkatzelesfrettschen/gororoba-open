@@ -540,7 +540,7 @@ supply-chain-gate: validate-supply-chain
 	@echo "DEPRECATED: make supply-chain-gate is a compatibility alias for make validate-supply-chain."
 
 # validate-static: lightweight hygiene and dependency checks.
-# Runs the cached ASCII/terminology check and cargo-machete without compiling
+# Runs the cached emoji/terminology check and cargo-machete without compiling
 # the workspace Rust test closure. Formatter convergence remains the explicit
 # `fmt-check` surface until its 59-file baseline is reconciled deliberately.
 validate-static:
@@ -610,7 +610,7 @@ test: rust-regression
 
 # Build repo_utilities once in the shared validation profile, then invoke the
 # binary directly. A separate release-profile build adds a second target tree
-# without improving the ASCII or terminology checks.
+# without improving the emoji or terminology checks.
 REPO_UTILITIES_BIN := $(REPO_CARGO_TARGET_DIR)/validation-tools/repo-utilities
 
 check: require-ci-validation-authority check-ansi check-terminology check-path-hygiene cuda-source-ownership

@@ -316,7 +316,8 @@ fn truncate_for_table(s: &str, max_len: usize) -> String {
     if s.len() <= max_len {
         escape_latex(s)
     } else {
-        let truncated = &s[..max_len.min(s.len())];
+        let max_len = s.floor_char_boundary(max_len);
+        let truncated = &s[..max_len];
         // Find last space to avoid cutting mid-word
         let cut = truncated.rfind(' ').unwrap_or(max_len);
         format!("{}...", escape_latex(&s[..cut]))
@@ -693,11 +694,7 @@ fn generate_reproducibility_appendix(
             out.push_str("\\endhead\n");
 
             for a in &m.artifact {
-                let hash_short = if a.sha256.len() >= 16 {
-                    &a.sha256[..16]
-                } else {
-                    &a.sha256
-                };
+                let hash_short = &a.sha256[..a.sha256.floor_char_boundary(16)];
                 let size_str = if a.size_bytes > 0 {
                     format!("{}", a.size_bytes)
                 } else {

@@ -269,14 +269,11 @@ fn cmd_import_knowledge(
             }
         }
         println!(
-            "  <EMOJI+2713> Imported {count} equation atoms from {}",
+            "  ✓ Imported {count} equation atoms from {}",
             eq_path.display()
         );
     } else {
-        println!(
-            "  <EMOJI+26A0> Equation atoms file not found: {}",
-            eq_path.display()
-        );
+        println!("  ⚠ Equation atoms file not found: {}", eq_path.display());
     }
 
     // Import proof skeletons
@@ -337,14 +334,11 @@ fn cmd_import_knowledge(
             }
         }
         println!(
-            "  <EMOJI+2713> Imported {count} proof skeletons from {}",
+            "  ✓ Imported {count} proof skeletons from {}",
             ps_path.display()
         );
     } else {
-        println!(
-            "  <EMOJI+26A0> Proof skeletons file not found: {}",
-            ps_path.display()
-        );
+        println!("  ⚠ Proof skeletons file not found: {}", ps_path.display());
     }
 
     // Import derivation steps
@@ -437,14 +431,11 @@ fn cmd_import_knowledge(
             }
         }
         println!(
-            "  <EMOJI+2713> Imported {count} derivation steps from {}",
+            "  ✓ Imported {count} derivation steps from {}",
             ds_path.display()
         );
     } else {
-        println!(
-            "  <EMOJI+26A0> Derivation steps file not found: {}",
-            ds_path.display()
-        );
+        println!("  ⚠ Derivation steps file not found: {}", ds_path.display());
     }
 
     println!("Knowledge import complete.");
@@ -514,14 +505,11 @@ fn cmd_import_planning(
             }
         }
         println!(
-            "  <EMOJI+2713> Imported {count} roadmap workstreams from {}",
+            "  ✓ Imported {count} roadmap workstreams from {}",
             rm_path.display()
         );
     } else {
-        println!(
-            "  <EMOJI+26A0> Roadmap file not found: {}",
-            rm_path.display()
-        );
+        println!("  ⚠ Roadmap file not found: {}", rm_path.display());
     }
 
     // Import todo
@@ -570,12 +558,9 @@ fn cmd_import_planning(
                 }
             }
         }
-        println!(
-            "  <EMOJI+2713> Imported {count} todo items from {}",
-            td_path.display()
-        );
+        println!("  ✓ Imported {count} todo items from {}", td_path.display());
     } else {
-        println!("  <EMOJI+26A0> Todo file not found: {}", td_path.display());
+        println!("  ⚠ Todo file not found: {}", td_path.display());
     }
 
     // Import next actions
@@ -625,14 +610,11 @@ fn cmd_import_planning(
             }
         }
         println!(
-            "  <EMOJI+2713> Imported {count} next actions from {}",
+            "  ✓ Imported {count} next actions from {}",
             na_path.display()
         );
     } else {
-        println!(
-            "  <EMOJI+26A0> Next actions file not found: {}",
-            na_path.display()
-        );
+        println!("  ⚠ Next actions file not found: {}", na_path.display());
     }
 
     println!("Planning import complete.");
@@ -651,7 +633,7 @@ fn cmd_import_requirements(
     let requirements_path = repo_root.join(&args.requirements);
     if !requirements_path.exists() {
         println!(
-            "  <EMOJI+26A0> Requirements file not found: {}",
+            "  ⚠ Requirements file not found: {}",
             requirements_path.display()
         );
         return Ok(());
@@ -823,7 +805,7 @@ fn cmd_import_requirements(
     }
 
     println!(
-        "  <EMOJI+2713> Imported {module_count} requirement modules and {gap_count} coverage gaps from {}",
+        "  ✓ Imported {module_count} requirement modules and {gap_count} coverage gaps from {}",
         requirements_path.display()
     );
     println!("Requirements import complete.");
@@ -841,10 +823,7 @@ fn cmd_import_narratives(
 
     let path = repo_root.join(&args.narratives);
     if !path.exists() {
-        println!(
-            "  <EMOJI+26A0> Narratives file not found: {}",
-            path.display()
-        );
+        println!("  ⚠ Narratives file not found: {}", path.display());
         return Ok(());
     }
 
@@ -898,7 +877,7 @@ fn cmd_import_narratives(
     }
 
     println!(
-        "  <EMOJI+2713> Imported {count} research narratives from {}",
+        "  ✓ Imported {count} research narratives from {}",
         path.display()
     );
     println!("Narrative import complete.");
@@ -2390,11 +2369,7 @@ fn cmd_archive_legacy(repo_root: &Path) -> Result<()> {
     ];
     for path in &archive_dirs {
         let full = repo_root.join(path);
-        let status = if full.exists() {
-            "<EMOJI+2713>"
-        } else {
-            "<EMOJI+2717>"
-        };
+        let status = if full.exists() { "✓" } else { "✗" };
         println!("    {status} {path}");
     }
 

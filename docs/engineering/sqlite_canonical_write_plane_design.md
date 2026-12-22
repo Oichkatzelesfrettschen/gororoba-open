@@ -74,7 +74,7 @@ struct MutationCommon {
     /// Entity identifier (e.g., C-441, I-001, E-201).
     #[arg(long)]
     id: String,
-    /// New status_note value. Plain text; ASCII only.
+    /// New status_note value. Emoji-free UTF-8, plain punctuation.
     #[arg(long)]
     status_note: Option<String>,
     /// Reviewer GitHub username; defaults to $USER.

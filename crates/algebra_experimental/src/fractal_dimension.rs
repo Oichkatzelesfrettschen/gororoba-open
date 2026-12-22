@@ -93,7 +93,7 @@ mod tests {
         assert!((df_64 - 2.2154).abs() < 1e-4);
 
         println!(
-            "<EMOJI+2705> Fractional Variance properly cascades: The geometry compacts as dimension increases!"
+            "✓ Fractional Variance properly cascades: The geometry compacts as dimension increases!"
         );
     }
 }

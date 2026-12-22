@@ -85,9 +85,9 @@ theorem_label = "Obstruction 3: Non-Associativity and Causality"
 claim_id = ""
 assumptions = []
 obligations = []
-derivation_steps = ["The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."]
+derivation_steps = ["The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."]
 decision_rule = ""
-conclusion = "The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure. | **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."
+conclusion = "The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure. | **Formal status:** This obstruction is kernel-checked via Rocq 9.1 in `proofs/verified/C011_AssociatorObstruction.v`."
 source_uid = "RN-043"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/SEDENION_GRAVASTAR_EQUIVALENCE.md"
