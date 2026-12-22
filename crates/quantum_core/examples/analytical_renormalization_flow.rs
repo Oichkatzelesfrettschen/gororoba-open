@@ -92,10 +92,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     for &dim in &dimensions {
         println!("===================================================");
-        println!(
-            "Analytical Sweep for Manifold Dimension: {}",
-            dim
-        );
+        println!("Analytical Sweep for Manifold Dimension: {}", dim);
 
         let v_d = flux_volume(dim);
 

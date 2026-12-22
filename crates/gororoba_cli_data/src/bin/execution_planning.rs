@@ -17,7 +17,7 @@ use std::{
 // gating the import keeps the non-test build warning-free.
 #[cfg(test)]
 use std::path::PathBuf;
-use text_policy::{clean_text, ensure_clean_text};
+use text_policy::{clean_text, ensure_file_text};
 use toml::Value;
 
 // Type definitions live in the `types` submodule (~165 lines).
@@ -236,7 +236,7 @@ fn verify_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
         }
     }
     for path in &required {
-        ensure_clean_text_file(path)?;
+        ensure_registry_file(path)?;
     }
 
     let claims = table_array(
@@ -2588,7 +2588,7 @@ fn sync_or_write_experiments_registry(repo_root: &Path, args: &Args, content: &s
 }
 
 fn write_checked(path: &Path, content: &str) -> Result<()> {
-    ensure_clean_text(content, &path.display().to_string())?;
+    ensure_file_text(path, content)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)
             .with_context(|| format!("create parent {}", parent.display()))?;
@@ -2597,9 +2597,9 @@ fn write_checked(path: &Path, content: &str) -> Result<()> {
     Ok(())
 }
 
-fn ensure_clean_text_file(path: &Path) -> Result<()> {
+fn ensure_registry_file(path: &Path) -> Result<()> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    ensure_clean_text(&text, &path.display().to_string())?;
+    ensure_file_text(path, &text)?;
     Ok(())
 }
 

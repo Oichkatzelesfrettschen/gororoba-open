@@ -45,7 +45,7 @@ U+FE0F. A new text check calls `text_policy::ensure_clean_text`, never
 
 - Bit-field / SoA layout commentary
   (`SoA: f[channel * n_cells + cell_idx]`).
-- Empirical numerical behaviour (`f32 GPU vs f64 CPU drifts ~1e-4
+- Empirical numerical behavior (`f32 GPU vs f64 CPU drifts ~1e-4
   relative per D3Q19 step at low Mach`).
 - Mathematical invariants and non-obvious workaround rationale.
 - Reference citation by name + chapter/section, not by line number

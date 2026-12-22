@@ -71,9 +71,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
-    println!(
-        "✓ Sweep complete. Data written to {}",
-        out_path.display()
-    );
+    println!("✓ Sweep complete. Data written to {}", out_path.display());
     Ok(())
 }

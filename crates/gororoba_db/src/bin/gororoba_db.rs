@@ -273,10 +273,7 @@ fn cmd_import_knowledge(
             eq_path.display()
         );
     } else {
-        println!(
-            "  ⚠ Equation atoms file not found: {}",
-            eq_path.display()
-        );
+        println!("  ⚠ Equation atoms file not found: {}", eq_path.display());
     }
 
     // Import proof skeletons
@@ -341,10 +338,7 @@ fn cmd_import_knowledge(
             ps_path.display()
         );
     } else {
-        println!(
-            "  ⚠ Proof skeletons file not found: {}",
-            ps_path.display()
-        );
+        println!("  ⚠ Proof skeletons file not found: {}", ps_path.display());
     }
 
     // Import derivation steps
@@ -441,10 +435,7 @@ fn cmd_import_knowledge(
             ds_path.display()
         );
     } else {
-        println!(
-            "  ⚠ Derivation steps file not found: {}",
-            ds_path.display()
-        );
+        println!("  ⚠ Derivation steps file not found: {}", ds_path.display());
     }
 
     println!("Knowledge import complete.");
@@ -518,10 +509,7 @@ fn cmd_import_planning(
             rm_path.display()
         );
     } else {
-        println!(
-            "  ⚠ Roadmap file not found: {}",
-            rm_path.display()
-        );
+        println!("  ⚠ Roadmap file not found: {}", rm_path.display());
     }
 
     // Import todo
@@ -570,10 +558,7 @@ fn cmd_import_planning(
                 }
             }
         }
-        println!(
-            "  ✓ Imported {count} todo items from {}",
-            td_path.display()
-        );
+        println!("  ✓ Imported {count} todo items from {}", td_path.display());
     } else {
         println!("  ⚠ Todo file not found: {}", td_path.display());
     }
@@ -629,10 +614,7 @@ fn cmd_import_planning(
             na_path.display()
         );
     } else {
-        println!(
-            "  ⚠ Next actions file not found: {}",
-            na_path.display()
-        );
+        println!("  ⚠ Next actions file not found: {}", na_path.display());
     }
 
     println!("Planning import complete.");
@@ -841,10 +823,7 @@ fn cmd_import_narratives(
 
     let path = repo_root.join(&args.narratives);
     if !path.exists() {
-        println!(
-            "  ⚠ Narratives file not found: {}",
-            path.display()
-        );
+        println!("  ⚠ Narratives file not found: {}", path.display());
         return Ok(());
     }
 
@@ -2390,11 +2369,7 @@ fn cmd_archive_legacy(repo_root: &Path) -> Result<()> {
     ];
     for path in &archive_dirs {
         let full = repo_root.join(path);
-        let status = if full.exists() {
-            "✓"
-        } else {
-            "✗"
-        };
+        let status = if full.exists() { "✓" } else { "✗" };
         println!("    {status} {path}");
     }
 

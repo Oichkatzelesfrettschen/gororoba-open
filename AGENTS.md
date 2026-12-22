@@ -136,9 +136,10 @@ Full rules: `docs/engineering/research_epistemics.md` and
   accented names are welcome in prose, registry text and generated output.
   `ansi-check --check` fails emoji and control characters. A text check calls
   `text_policy::ensure_clean_text`, never `is_ascii`.
-- ASCII binds identifiers alone: registry IDs, keys, digests and artifact paths,
-  which tools compare byte for byte, and the CSV scroll datasets of
-  `scrolls_core`, whose recorded row checksums hash the escaped cells.
+- ASCII binds identifiers alone: registry IDs, keys, digests, slugs, statuses
+  and paths, which tools compare byte for byte
+  (`text_policy::ensure_registry_toml` checks them), and the CSV scroll
+  datasets of `scrolls_core`, whose row checksums hash the escaped cells.
 - Comments cite by name (paper and section, Rocq theorem identifier, registry
   ID), never by internal path such as `data/output/audit/...` or line number.
 - Canonical forms: "16D (sedenions)", "D3Q19 BGK", "Vulkan (ash)",

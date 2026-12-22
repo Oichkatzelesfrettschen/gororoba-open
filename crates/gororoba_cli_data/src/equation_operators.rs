@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+//
 //! Relation and differential operators of equation text, in symbol and spelled form.
 
 /// Each relation under its canonical spelling, in the order a split tries them.

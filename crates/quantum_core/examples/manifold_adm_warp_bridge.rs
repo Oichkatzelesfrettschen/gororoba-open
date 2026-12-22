@@ -134,10 +134,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     for &dim in &dimensions {
         println!("===================================================");
-        println!(
-            "ADM-Warp Analysis for Manifold Dimension: {}",
-            dim
-        );
+        println!("ADM-Warp Analysis for Manifold Dimension: {}", dim);
 
         for &t in &temperatures {
             let phi_t = thermodynamic_phi(dim, t);

@@ -8,7 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::{clean_text, ensure_clean_text};
+use text_policy::{clean_text, ensure_file_text};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -223,7 +223,7 @@ fn verify(args: &VerifyArgs) -> Result<()> {
             failures.push(format!("missing registry: {}", path.display()));
             continue;
         }
-        if let Err(err) = ensure_clean_text_file(path) {
+        if let Err(err) = ensure_registry_file(path) {
             failures.push(err.to_string());
         }
     }
@@ -318,7 +318,7 @@ fn verify(args: &VerifyArgs) -> Result<()> {
             ));
             continue;
         }
-        if let Err(err) = ensure_clean_text_file(&scroll_file) {
+        if let Err(err) = ensure_registry_file(&scroll_file) {
             failures.push(err.to_string());
             continue;
         }
@@ -1170,16 +1170,16 @@ fn render_list(items: &[String]) -> String {
 }
 
 fn write_checked(path: &Path, text: &str) -> Result<()> {
-    ensure_clean_text(text, &path.display().to_string())?;
+    ensure_file_text(path, text)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn ensure_clean_text_file(path: &Path) -> Result<()> {
+fn ensure_registry_file(path: &Path) -> Result<()> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    ensure_clean_text(&text, &path.display().to_string())?;
+    ensure_file_text(path, &text)?;
     Ok(())
 }
 

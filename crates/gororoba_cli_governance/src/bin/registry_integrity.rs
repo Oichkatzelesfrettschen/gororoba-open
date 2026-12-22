@@ -8,7 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::{clean_text, ensure_clean_text};
+use text_policy::{clean_text, ensure_file_text};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -1061,7 +1061,7 @@ fn value_is_array(value: &Value, key: &str) -> bool {
 }
 
 fn write_checked(path: &Path, text: &str) -> Result<()> {
-    ensure_clean_text(text, &path.display().to_string())?;
+    ensure_file_text(path, text)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }

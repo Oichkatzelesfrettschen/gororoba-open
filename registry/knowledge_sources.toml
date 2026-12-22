@@ -40,13 +40,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "agents.toml"
-sha256 = "0be90d459889d3585d9b8dec7256ea63911503386d54b6fa458e6e7254820921"
-size_bytes = 12961
-line_count = 181
+sha256 = "c8c678a234e164f00e5cd9bf0bb89e61f09f9b742af4d1462572cf772c5d7ab4"
+size_bytes = 13012
+line_count = 182
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 113
+link_count = 114
 link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
 
 [[document]]
@@ -59,13 +59,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "0be90d459889d3585d9b8dec7256ea63911503386d54b6fa458e6e7254820921"
-size_bytes = 12961
-line_count = 181
+sha256 = "c8c678a234e164f00e5cd9bf0bb89e61f09f9b742af4d1462572cf772c5d7ab4"
+size_bytes = 13012
+line_count = 182
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 113
+link_count = 114
 link_sample = ["*.md", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0", "AGENTS.md"]
 
 [[document]]
@@ -732,8 +732,8 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "405e565bc5c3ad65872a6bab108eba3e530f5673763cfe83142331d6d9c42792"
-size_bytes = 8271
+sha256 = "8a154392f84079b75ec125196021e38248789a8c2b2088a9230e344df5d45314"
+size_bytes = 8270
 line_count = 153
 claim_ref_count = 1
 insight_ref_count = 1

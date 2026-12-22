@@ -10,7 +10,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::{clean_text, ensure_clean_text, truncate_chars};
+use text_policy::{clean_text, ensure_file_text, truncate_chars};
 use toml::Value;
 
 const MIN_PROOF_ATOM_COUNT: usize = 5;
@@ -230,9 +230,9 @@ fn verify(args: &VerifyArgs) -> Result<()> {
         if !path.exists() {
             bail!("ERROR: missing structured registry: {}", path.display());
         }
-        ensure_clean_text(
+        ensure_file_text(
+            path,
             &fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?,
-            &path.display().to_string(),
         )?;
     }
 
@@ -1480,7 +1480,7 @@ fn unique_ids(rows: &[Value], key: &str, failures: &mut Vec<String>, label: &str
 }
 
 fn write_checked(path: &Path, text: &str) -> Result<()> {
-    ensure_clean_text(text, &path.display().to_string())?;
+    ensure_file_text(path, text)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }

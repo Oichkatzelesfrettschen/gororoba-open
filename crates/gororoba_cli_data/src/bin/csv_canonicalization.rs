@@ -11,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-use text_policy::ensure_clean_text;
+use text_policy::ensure_file_text;
 use toml::Value;
 use walkdir::WalkDir;
 
@@ -901,7 +901,7 @@ fn run_verify_scroll_pipeline(repo_root: &Path, args: &VerifyScrollPipelineArgs)
     }
     let pipeline_text = fs::read_to_string(&pipeline_path)
         .with_context(|| format!("read {}", pipeline_path.display()))?;
-    ensure_clean_text(&pipeline_text, &pipeline_path.display().to_string())?;
+    ensure_file_text(&pipeline_path, &pipeline_text)?;
     let pipeline = parse_toml_text(&pipeline_text, &pipeline_path.display().to_string())?;
     let section = table_value(&pipeline, "csv_scroll_pipeline");
     let lanes = table_array(&pipeline, "lane")?;
@@ -2584,7 +2584,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 fn write_checked(path: &Path, content: &str) -> Result<()> {
-    ensure_clean_text(content, &path.display().to_string())?;
+    ensure_file_text(path, content)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("create {}", parent.display()))?;
     }

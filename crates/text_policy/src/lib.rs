@@ -11,7 +11,7 @@
 //! emoji rendering (U+FE0F, U+20E3). A symbol whose default presentation is
 //! text, such as U+2194 or U+2714, is an emoji only when U+FE0F follows it.
 
-use std::sync::LazyLock;
+use std::{path::Path, sync::LazyLock};
 
 use regex::Regex;
 
@@ -54,6 +54,94 @@ pub fn ensure_clean_text(text: &str, context: &str) -> Result<(), UncleanText> {
             context: context.to_owned(),
         }),
         None => Ok(()),
+    }
+}
+
+/// Reports why a registry TOML text is refused.
+#[derive(Debug, thiserror::Error)]
+pub enum RegistryTextError {
+    #[error(transparent)]
+    Unclean(#[from] UncleanText),
+    #[error("{context} is not TOML: {source}")]
+    NotToml {
+        context: String,
+        source: toml::de::Error,
+    },
+    #[error("non-ASCII identifier {value:?} under {key:?} in {context}")]
+    NonAsciiIdentifier {
+        key: String,
+        value: String,
+        context: String,
+    },
+}
+
+/// Applies [`ensure_clean_text`] to a TOML text and requires ASCII in every
+/// table key and in every string under an identifier key: an id, uid, key,
+/// digest, slug, status or path.
+pub fn ensure_registry_toml(text: &str, context: &str) -> Result<(), RegistryTextError> {
+    ensure_clean_text(text, context)?;
+    let table: toml::Table = toml::from_str(text).map_err(|source| RegistryTextError::NotToml {
+        context: context.to_owned(),
+        source,
+    })?;
+    match non_ascii_identifier(&table) {
+        Some((key, value)) => Err(RegistryTextError::NonAsciiIdentifier {
+            key,
+            value,
+            context: context.to_owned(),
+        }),
+        None => Ok(()),
+    }
+}
+
+/// Applies [`ensure_registry_toml`] to a `.toml` file text and
+/// [`ensure_clean_text`] to any other.
+pub fn ensure_file_text(path: &Path, text: &str) -> Result<(), RegistryTextError> {
+    let context = path.display().to_string();
+    if path
+        .extension()
+        .is_some_and(|extension| extension == "toml")
+    {
+        ensure_registry_toml(text, &context)
+    } else {
+        Ok(ensure_clean_text(text, &context)?)
+    }
+}
+
+fn is_identifier_key(key: &str) -> bool {
+    matches!(
+        key.rsplit('_').next().unwrap_or(key),
+        "id" | "ids"
+            | "uid"
+            | "uids"
+            | "key"
+            | "keys"
+            | "sha256"
+            | "slug"
+            | "status"
+            | "path"
+            | "paths"
+    )
+}
+
+fn non_ascii_identifier(table: &toml::Table) -> Option<(String, String)> {
+    table.iter().find_map(|(key, value)| {
+        if key.is_ascii() {
+            non_ascii_value(key, value)
+        } else {
+            Some((key.clone(), key.clone()))
+        }
+    })
+}
+
+fn non_ascii_value(key: &str, value: &toml::Value) -> Option<(String, String)> {
+    match value {
+        toml::Value::String(text) if is_identifier_key(key) && !text.is_ascii() => {
+            Some((key.to_owned(), text.clone()))
+        }
+        toml::Value::Array(items) => items.iter().find_map(|item| non_ascii_value(key, item)),
+        toml::Value::Table(inner) => non_ascii_identifier(inner),
+        _ => None,
     }
 }
 
@@ -147,5 +235,26 @@ mod tests {
             truncate_chars("\u{03BB}\u{03BB}\u{03BB}\u{03BB}\u{03BB}", 4),
             "\u{03BB}..."
         );
+    }
+
+    #[test]
+    fn registry_toml_takes_unicode_prose_and_ascii_identifiers() {
+        let prose = "[[row]]\nid = 'C-1'\ntitle = 'λ ≤ 1'";
+        assert!(ensure_registry_toml(prose, "sample").is_ok());
+        for text in [
+            "[[row]]\nid = 'C-١٢٣'",
+            "[[row]]\nid = \"C-\\U00000661\"",
+            "[[row]]\nequation_ids = ['EQA-λ']",
+            "[row]\nsource_path = 'docs/λ.md'",
+            "[row]\n'λ' = 1",
+        ] {
+            assert!(
+                matches!(
+                    ensure_registry_toml(text, "sample"),
+                    Err(RegistryTextError::NonAsciiIdentifier { .. })
+                ),
+                "{text}"
+            );
+        }
     }
 }

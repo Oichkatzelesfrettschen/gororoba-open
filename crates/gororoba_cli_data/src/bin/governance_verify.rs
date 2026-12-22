@@ -382,9 +382,9 @@ fn regeneration_guidance_failures(rel: &str, text: &str) -> Vec<String> {
             "{rel}: missing mirror regeneration guidance `{MIRROR_REFRESH_COMMAND}`"
         ));
     }
-    let names_rebuild = text.match_indices(DATABASE_REBUILD_COMMAND).any(|(start, _)| {
-        !text[start + DATABASE_REBUILD_COMMAND.len()..].starts_with('-')
-    });
+    let names_rebuild = text
+        .match_indices(DATABASE_REBUILD_COMMAND)
+        .any(|(start, _)| !text[start + DATABASE_REBUILD_COMMAND.len()..].starts_with('-'));
     if names_rebuild {
         failures.push(format!(
             "{rel}: regeneration guidance names `{DATABASE_REBUILD_COMMAND}`, which runs gororoba-db build"
@@ -566,7 +566,8 @@ fn verify_temp_roots_policy(args: &CommonArgs) -> Result<()> {
 fn verify_simd_containment_policy(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
     let cargo_toml = read_policy_text(&root.join("Cargo.toml"))?;
-    let physics_cargo_toml = read_policy_text(&root.join("crates/gororoba_cli_physics/Cargo.toml"))?;
+    let physics_cargo_toml =
+        read_policy_text(&root.join("crates/gororoba_cli_physics/Cargo.toml"))?;
     let toolchain_toml = read_policy_text(&root.join("rust-toolchain.toml"))?;
     let mut failures = Vec::new();
 
@@ -671,8 +672,9 @@ fn verify_restored_registry_sources(args: &CommonArgs) -> Result<()> {
 
 fn verify_parity_alias_policy(args: &CommonArgs) -> Result<()> {
     let root = resolve_root(args)?;
-    let contract_note =
-        read_policy_text(&root.join("docs/engineering/simd_scalar_parity_contract_2026_04_06.txt"))?;
+    let contract_note = read_policy_text(
+        &root.join("docs/engineering/simd_scalar_parity_contract_2026_04_06.txt"),
+    )?;
     let mut failures = Vec::new();
 
     for (documented_command, source_rel, alias_signature) in PARITY_ALIAS_POLICIES {
@@ -3100,12 +3102,14 @@ mod tests {
         assert!(failures[0].contains("missing mirror regeneration guidance"));
         assert!(failures[1].contains("runs gororoba-db build"));
 
-        let lane_target =
-            "# Run `make registry-export-markdown`; `make registry-build-semantic-atoms` rebuilds atoms.\n";
+        let lane_target = "# Run `make registry-export-markdown`; `make registry-build-semantic-atoms` rebuilds atoms.\n";
         assert!(regeneration_guidance_failures("lane.toml", lane_target).is_empty());
 
         let missing = "# Edit this file.\n";
-        assert_eq!(regeneration_guidance_failures("missing.toml", missing).len(), 1);
+        assert_eq!(
+            regeneration_guidance_failures("missing.toml", missing).len(),
+            1
+        );
     }
 
     #[test]

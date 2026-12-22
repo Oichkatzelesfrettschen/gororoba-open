@@ -577,7 +577,7 @@ fn validate_execution_commands(witness: &TheoremKernelWitness) -> Result<()> {
 fn validate_assumption_report(report: &str, assumptions: &[String]) -> Result<()> {
     let mut expected = BTreeSet::new();
     for assumption in assumptions {
-        text(assumption, "declared assumption")?;
+        ascii_text(assumption, "declared assumption")?;
         ensure!(
             expected.insert(assumption.as_str()),
             "duplicate declared assumption: {assumption}"
@@ -609,7 +609,7 @@ fn validate_assumption_report(report: &str, assumptions: &[String]) -> Result<()
             && let Some((name, _)) = line.split_once(':')
         {
             let name = name.trim();
-            text(name, "reported assumption")?;
+            ascii_text(name, "reported assumption")?;
             ensure!(
                 name.split_whitespace().count() == 1,
                 "invalid assumption report header: {name}"
@@ -726,7 +726,7 @@ pub(crate) fn validate_kernel_witness(
         (&witness.kernel_command, "kernel command"),
         (&witness.toolchain, "toolchain"),
     ] {
-        text(value, label)?;
+        ascii_text(value, label)?;
     }
     ensure!(
         matches!(

@@ -15,7 +15,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-use text_policy::ensure_clean_text;
+use text_policy::ensure_file_text;
 use toml::Value;
 
 const REPRODUCIBILITY_CLASSES: &[&str] = &[
@@ -75,7 +75,7 @@ fn main() -> Result<()> {
 fn verify_manifest(manifest_path: &Path, repo_root: &Path) -> Result<()> {
     let manifest_text = fs::read_to_string(manifest_path)
         .with_context(|| format!("read manifest {}", manifest_path.display()))?;
-    ensure_clean_text(&manifest_text, &manifest_path.display().to_string())?;
+    ensure_file_text(manifest_path, &manifest_text)?;
     let document: Value = toml::from_str(&manifest_text)
         .with_context(|| format!("parse manifest {}", manifest_path.display()))?;
     let experiment = experiment_table(&document)?;

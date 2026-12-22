@@ -5,7 +5,9 @@ Subject: pull request 369, branch text-policy-emoji-free-registry.
 Tier: T3 (over 300 changed lines).
 Readers: agy on gemini-4-neon-low, sandboxed, MCP servers off;
 opencode/nemotron-3.5-lightning-free, no MCP server. One brief of seven
-claims with falsifiers. Both read head c3cd984d.
+claims with falsifiers. Both read head c3cd984d; items 1 to 7 are resolved
+in 8f413f0a. The Advisor read 8f413f0a last; items 8 to 11 are its findings,
+resolved in the commit that adds them here.
 
 Findings and dispositions
 -------------------------
@@ -29,6 +31,24 @@ Findings and dispositions
    cpd_report, generate_latex and formal_proof_tighten.
 7. opencode reader: "no finding" on all seven claims. Items 1 to 3 refute
    that verdict on claims 1 and 4, so it carries no weight as assurance.
+
+8. Advisor. boundary. Two audit bundles list the earlier sha256 of files this
+   change edits: insight-reference-role-pilot/source-hashes.sha256
+   (artifact_operations.rs) and vacuum-composition/dependency-input-SHA256SUMS
+   (orix.rs). Both lists record inputs at capture time: main already differs
+   from them on 17 and 2 other listed files, and a hidden-file search finds
+   no script that recomputes them.
+9. Advisor. survives, fixed. The registry binaries' whole-file ASCII test had
+   been the only guard on identifiers, and \d in a pattern matches
+   non-ASCII digits. ensure_registry_toml parses each TOML file read or
+   written and requires ASCII in table keys and in id, uid, key, digest, slug,
+   status and path fields. A scan of 1372 tracked TOML files finds 0
+   violations; five bad identifiers are test cases. Theorem commands,
+   toolchain and assumption names check ASCII again.
+10. Advisor. survives, fixed. Shorter strings changed the line wrapping of 12
+   files under nightly rustfmt; they are formatted.
+11. Advisor. survives, fixed. The new module lacked an SPDX header, and the
+   style guide held one British spelling.
 
 Measured before and after
 -------------------------
