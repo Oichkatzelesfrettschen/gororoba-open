@@ -78,7 +78,7 @@ pub struct ChamberStats {
 ///
 /// Proof: in R1 the adjacent sign is that of `s_m - s_(m+1)` for the slopes
 /// `s_a = y_a / omega_a`, and the partial-sum sign is that of `L_m - R_m`, the mean slopes
-/// (weights `omega_a`) of `m+1..n` and `2..m`. Let `s_k` be the largest slope. For `k = 2` or
+/// (weights `omega_a`) of `2..m` and `m+1..n`. Let `s_k` be the largest slope. For `k = 2` or
 /// `k = n` the two signs agree at that end. Otherwise opposite signs at `k-1` and `k` give
 /// `R_k <= R_(k-1) < L_(k-1) <= L_k < R_k`.
 pub fn enumerate_chambers(n: usize) -> Vec<ChamberStats> {
@@ -236,12 +236,15 @@ fn preamplitude(momenta: &[[i64; 2]]) -> Option<i64> {
 ///
 /// `None` when fewer than three momenta are given, when they do not sum to 0, or when a
 /// bracket that the recursion reads vanishes. A partition whose weight is already 0 reads
-/// none of its own brackets, so some walls that leave the value unchanged give `Some`.
+/// none of its own brackets, so some walls give `Some`. The value is the same on both sides
+/// of such a wall: by induction on the block length each factor that is read is constant near
+/// the point, so the weight stays 0.
 ///
 /// # Panics
 ///
 /// For more than `MAX_GLUONS` momenta or a component above `MAX_COMPONENT` in absolute
-/// value; within the bounds every bracket fits `i64`.
+/// value. Within the bounds every bracket fits `i64`; the sum over partitions, with every
+/// sign aligned, stays below 2^32.
 pub fn stripped_amplitude(momenta: &[[i64; 2]]) -> Option<i64> {
     check_bounds(momenta);
     if momenta.len() < 3 || momenta.iter().copied().fold([0, 0], add) != [0, 0] {
@@ -251,15 +254,15 @@ pub fn stripped_amplitude(momenta: &[[i64; 2]]) -> Option<i64> {
 }
 
 /// The signs `sg[m, m+1]` and `sg[1, 2 + ... + m]` for `m = 2..n-1`, the arguments of
-/// `evaluate_r1_closed_form`. `None` for fewer than three momenta or on a wall. The
-/// caller decides whether the momenta lie in R1.
+/// `evaluate_r1_closed_form`. `None` for fewer than three momenta, for a nonzero sum or on
+/// a wall. The caller decides whether the momenta lie in R1.
 ///
 /// # Panics
 ///
 /// Under the bounds of `stripped_amplitude`.
 pub fn region_one_signs(momenta: &[[i64; 2]]) -> Option<(Vec<i8>, Vec<i8>)> {
     check_bounds(momenta);
-    if momenta.len() < 3 {
+    if momenta.len() < 3 || momenta.iter().copied().fold([0, 0], add) != [0, 0] {
         return None;
     }
     let mut partial = [0, 0];
@@ -308,6 +311,16 @@ mod tests {
     #[test]
     fn test_bracket_orientation() {
         assert_eq!(stripped_amplitude(&[[1, 1], [1, 0], [-2, -1]]), Some(1));
+    }
+
+    #[test]
+    fn test_walls_and_invalid_lists_give_none() {
+        let wall = [[1, 0], [2, 0], [1, 1], [-4, -1]];
+        let open_sum = [[1, 0], [0, 1], [1, 1]];
+        for p in [&wall[..], &open_sum[..], &wall[..2], &[]] {
+            assert_eq!(stripped_amplitude(p), None, "{p:?}");
+            assert_eq!(region_one_signs(p), None, "{p:?}");
+        }
     }
 
     /// Equation 31, the eight terms of the five-point amplitude, for arbitrary momenta.

@@ -68,12 +68,27 @@ disposition but 11.
 18. The number of sign assignments that momenta in R1 reach, 2, 8, 28, 96 for
    n = 3 to 6: open, lower bounds from sampling.
 
+Fourth reader
+
+The free opencode-go/subq-savant-1.4-free reader read f326d63c with the
+dispositions above.
+
+19. No test asserted None: fixed, for a wall, a nonzero sum and short lists.
+20. The value on both sides of a wall of finding 3 was asserted without a
+   reason: fixed. By induction on the block length every factor that the
+   function reads is constant near the point, so a weight of 0 stays 0.
+21. The proof text paired the mean slopes with the wrong index sets after the
+   sign change of finding 14: fixed.
+22. region_one_signs accepted momenta with a nonzero sum: fixed, None.
+23. The amplitude had no stated bound: fixed. grok's bound with every sign
+   aligned is 3643379152 at n = 24.
+
 Equations 18 to 22, 29 to 31, 39 and 40 of arXiv:2602.12176 were read against
 the code after this reading; the recursion, the vertex, the base cases and the
 product formula agree.
 
 Measured
 
-cargo test -p gororoba_algebra --release --lib amplitudes: 10 tests pass, in release
+cargo test -p gororoba_algebra --release --lib amplitudes: 11 tests pass, in release
 and in debug, where integer overflow panics.
 cargo clippy with warnings denied on the library and the survey: clean.
