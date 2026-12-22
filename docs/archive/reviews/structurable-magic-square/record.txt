@@ -55,9 +55,15 @@ in its own Python code, and all agree. It refuted no disposition.
    the documentation; it measured at most 4 bits for i, j <= 3.
 12. Dimension cannot separate the real forms of one complex algebra: the
    module text already rests the type on the theorem.
-13. The bracket against the 1979 paper: open. No reader opened the paper.
+13. The bracket against the 1979 paper: settled after the reading against
+   Definition 2.11 of De Medts and Meulewaeter (arXiv:2008.02700), which
+   states the brackets of Allison 1979, section 3. Every bracket agrees, with
+   V(h, 1) = L_h for hermitian h in the epsilon map. Their Definition 2.1
+   agrees with the V operator and the structurable identity.
 14. Its conjecture, that skew_products_close is false for every pair outside
    the square: open, computed by it for 6 pairs.
+15. The name of the dimension test says more than it checks: renamed. The
+   recursive sign function in the table: kept, the table is built once.
 
 Measured
 

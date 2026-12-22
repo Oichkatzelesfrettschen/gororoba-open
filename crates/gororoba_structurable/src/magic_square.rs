@@ -19,7 +19,8 @@
 //! Both sides are multilinear, so the equality on basis elements decides the identity.
 //!
 //! `KantorAlgebra` is the Lie algebra `K = S~ + A~ + span V + A + S` of Allison (1979)
-//! with `S` the skew elements of `A`, graded from -2 to 2. For `i, j <= 3` Allison's theorem
+//! with `S` the skew elements of `A`, graded from -2 to 2, with the brackets as De Medts
+//! and Meulewaeter state them (Definition 2.11). For `i, j <= 3` Allison's theorem
 //! makes it a real form of the Freudenthal-Tits magic square entry of the two composition
 //! algebras. The tests decide the structurable identity, the dimension and the Jacobi
 //! identity; the isomorphism type rests on the theorem.
@@ -29,6 +30,8 @@
 //! - Allison (1978), "A class of nonassociative algebras with involution containing the
 //!   class of Jordan algebras", Math. Ann. 237
 //! - Allison (1979), "Models of isotropic simple Lie algebras", Comm. Algebra 7
+//! - De Medts, Meulewaeter (2020), "Inner ideals and structurable algebras: Moufang sets,
+//!   triangles and hexagons", arXiv:2008.02700
 
 use cd_kernel::cayley_dickson::cd_basis_mul_sign;
 
@@ -246,7 +249,7 @@ impl KantorAlgebra {
         (0..a.dim).map(|z| a.s(s, z) * a.s(r, s ^ z)).collect()
     }
 
-    /// `T^e = T - V(T(1) + T(1)*, 1)`, the action of a grade 0 operator on `A~`.
+    /// `T^e = T - V(T(1) + T(1)*, 1)`, where `V(h, 1) = L_h` for `h = h*`, the action of a grade 0 operator on `A~`.
     fn epsilon(&self, index: usize, t: &[i64]) -> Vec<i64> {
         let scale = t[0] * (1 + self.algebra.c(index));
         t.iter()
@@ -427,7 +430,7 @@ mod tests {
     }
 
     #[test]
-    fn test_kantor_dimensions_give_the_magic_square() {
+    fn test_kantor_dimensions_are_those_of_the_magic_square() {
         for (i, j, dim) in SQUARE {
             let k = KantorAlgebra::new(TensorAlgebra::new(i, j));
             assert_eq!(k.dim(), dim, "({i}, {j})");
