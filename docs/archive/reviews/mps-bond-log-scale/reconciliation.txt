@@ -19,6 +19,14 @@ Finding (last local review): the GHZ test sits at maximum entropy, where a
 small scale error enters only at second order. Disposition: fixed; the test
 also weights one branch by 3, so the Schmidt probabilities are 0.1 and 0.9.
 
+Finding (hosted Codex round on ddd6e9a4): a scale kept as a natural logarithm
+rounds, so two terms that cancel exactly leave a residue near 1e-16, which the
+column normalization turns into a valid state. Disposition: fixed; the scales
+are binary exponents and every scaling is by a power of two, which is exact.
+mps_exact_cancellation_stays_a_zero_state holds the reported chain: it returns
+Ok with zero entropies on the logarithm version and Err(InvalidState) now. The
+claims of the brief about logarithms describe the first version.
+
 The other claims were traced by hand by both readers and hold: the column
 factors return at the next site, zero columns stay out of the next sum, a
 bond wider than twice the row count gives a rectangular triangular factor of
