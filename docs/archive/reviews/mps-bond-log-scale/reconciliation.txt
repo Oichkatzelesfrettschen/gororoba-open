@@ -27,6 +27,15 @@ mps_exact_cancellation_stays_a_zero_state holds the reported chain: it returns
 Ok with zero entropies on the logarithm version and Err(InvalidState) now. The
 claims of the brief about logarithms describe the first version.
 
+A second hosted round read 2bc807c6 and reported no findings. The watch script
+requested it: the fix had moved the head, and the script took the missing
+result for a stalled round.
+
+Finding (last local review): the source comment said a zero state stays zero,
+while a cancellation after a rounded QR step leaves a residue near machine
+precision. Disposition: fixed; the comment claims exactness for the scaling
+alone.
+
 The other claims were traced by hand by both readers and hold: the column
 factors return at the next site, zero columns stay out of the next sum, a
 bond wider than twice the row count gives a rectangular triangular factor of
