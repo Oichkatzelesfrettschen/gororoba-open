@@ -2,8 +2,11 @@
 //! the user names.
 //!
 //! Usage:
-//!   paper-fetcher 2603.03446 math/0403113v1 math.GM/0011260 https://example.org/paper.pdf
-//!   paper-fetcher --dest ~/papers arXiv:2503.14738
+//!
+//! ```text
+//! paper-fetcher 2603.03446 math/0403113v1 math.GM/0011260 https://example.org/paper.pdf
+//! paper-fetcher --dest ~/papers arXiv:2503.14738
+//! ```
 //!
 //! Without `--dest` the tool asks for the directory on the terminal; it has no
 //! default destination. Only `https` URLs are fetched. Two inputs that map to
