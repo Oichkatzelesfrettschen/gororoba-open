@@ -8,7 +8,7 @@
 //! 3a + 8 (p = 2),  2a + 3 (p = 3),  a + 1 (p = 5),  a (p = 7),  a (p = 11).
 //! ```
 //!
-//! For `p = 2` and odd `m` Kolberg's congruence (1962, equation 1.6) fixes the next bits,
+//! For `p = 2` and odd `m` Kolberg's congruence (stated in 1962, equation 1.6) fixes the next bits,
 //!
 //! ```text
 //! c(2^a m) = -2^(3a + 8) 3^(a - 1) sigma_7(m)  mod 2^(3a + 13).
@@ -31,7 +31,9 @@
 //!   invariant j(tau)" and "Further congruence properties of the Fourier coefficients of
 //!   the modular invariant j(tau)", Amer. J. Math. 71
 //! - Kolberg (1962), "Congruences for the coefficients of the modular invariant j(tau)",
-//!   Math. Scand. 10
+//!   Math. Scand. 10; the congruences modulo powers of 2 are proved in his "Congruences for
+//!   the coefficients of the modular invariant j(tau) modulo powers of 2", Univ. Bergen
+//!   Arb. naturv. r. 1961
 //! - Atkin (1967), "Proof of a conjecture of Ramanujan", Glasgow Math. J. 8 (p = 11)
 //! - Borcherds (1992), "Monstrous moonshine and monstrous Lie superalgebras", Invent.
 //!   Math. 109
