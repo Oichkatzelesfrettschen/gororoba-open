@@ -53,8 +53,8 @@ pub const J_COEFFICIENTS: [u64; 30] = [
     44656994071935,   // c_7
     401490886656000,  // c_8
     3176440229784420, // c_9
-    // c_14 is the first above u64::MAX; moonshine_congruences::j_coefficients computes
-    // every c_n.
+    // The entries from here on are not tabulated. moonshine_congruences::j_coefficients
+    // computes every c_n; c_14 is the first above u64::MAX.
     0,
     0,
     0,
@@ -207,7 +207,7 @@ pub fn known_moonshine_decompositions() -> Vec<MoonshineDecomposition> {
         MoonshineDecomposition {
             index: 3,
             coefficient: 864299970,
-            rep_indices: vec![0, 1, 1, 2, 3], // More complex decomposition
+            rep_indices: vec![0, 0, 1, 1, 2, 3], // 2 * 1 + 2 * 196883 + 21296876 + 842609326
             verified: true,
         },
     ]
@@ -389,6 +389,15 @@ mod tests {
     #[test]
     fn test_known_decompositions() {
         let decomps = known_moonshine_decompositions();
+        for d in &decomps {
+            let sum: u64 = d
+                .rep_indices
+                .iter()
+                .map(|&i| MONSTER_REP_DIMENSIONS[i])
+                .sum();
+            assert_eq!(sum, d.coefficient, "c_{}", d.index);
+            assert_eq!(d.coefficient, J_COEFFICIENTS[d.index - 1]);
+        }
 
         // Verify c_1 decomposition
         let c1_decomp = &decomps[0];

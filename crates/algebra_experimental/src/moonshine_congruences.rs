@@ -22,8 +22,9 @@
 //! ```
 //!
 //! Every even `n` therefore has `2^11 | c(n)`. Divisibility of `c(n)` by a Cayley-Dickson
-//! dimension `2^k` follows from the divisors of `n` and is a property of the modular
-//! function: it gives no evidence for a map between the tower and the Monster.
+//! dimension `2^k` is a property of the modular function, which these congruences decide for
+//! even `n` up to `k = 16`: it gives no evidence for a map between the tower and the
+//! Monster.
 //!
 //! # References
 //!
@@ -101,8 +102,9 @@ pub fn congruence_exponent(p: u32, n: usize) -> u32 {
 ///
 /// This is the denominator identity of the monster Lie algebra,
 /// `p^-1 prod_{m >= 1, n} (1 - p^m q^n)^c(mn) = J(p) - J(q)`, divided by its factor
-/// `m = 1, n = -1`. `c` holds `c(0)` to `c(degree^2)`, and the check reads each of them that
-/// is a product `mn`.
+/// `m = 1, n = -1`. `c` holds `c(0)` to `c(degree^2)`. The check reads `c(mn)` for
+/// `m, n <= degree` and `c(k)` for `k < 2 * degree`; `c(0) = 0` is taken for granted, and a
+/// change of any other entry stays unseen.
 ///
 /// # Panics
 ///
@@ -197,6 +199,19 @@ mod tests {
             let sigma = divisor_power_sum(m, 7);
             let term = (sigma * BigInt::from(3).pow(a - 1)) << (3 * a + 8);
             assert!(divides(2, 3 * a + 13, &(value + term)), "n = {n}");
+        }
+    }
+
+    /// `v2(c(2^a m)) = 3a + 8 + v2(sigma_7(m))` for odd `m`: the congruence above implies it
+    /// for `v2(sigma_7(m)) < 5`. Beyond that, first at `n = 42`, it is an observation.
+    #[test]
+    fn test_valuation_at_even_indices_to_512() {
+        let c = j_coefficients(TERMS);
+        for (n, value) in c.iter().enumerate().skip(2).step_by(2) {
+            let a = n.trailing_zeros();
+            let exponent =
+                3 * u64::from(a) + 8 + divisor_power_sum(n >> a, 7).trailing_zeros().unwrap_or(0);
+            assert_eq!(value.trailing_zeros(), Some(exponent), "n = {n}");
         }
     }
 

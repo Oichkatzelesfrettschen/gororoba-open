@@ -62,8 +62,28 @@ coefficients to n = 130 and refuted none of the six claims. It narrowed claim
 16. Its conjecture, equality at every p^a: a test now checks it for the five
    primes and p^a <= 512; the general statement is open for p > 2.
 
+Fourth reader
+
+The free opencode-go/subq-savant-1.4-free reader read 14dbddae with the
+dispositions above.
+
+17. The table of Monster decompositions gave c(3) five constituents whose sum
+   is 864299969 and marked it verified: fixed, the trivial representation
+   occurs twice. The test now sums every row.
+18. The product formula check does not read c(0) or an entry such as c(29) at
+   degree 12: the documentation names what it reads.
+19. The comment at the first empty table entry still read as an overflow:
+   fixed.
+20. "Follows from the divisors of n" is too broad for odd n: fixed.
+21. The two OEIS numbers: no change. A000521, A007240 and A014708 differ in
+   the constant term alone.
+22. Its conjecture, v2(c(2^a m)) = 3a + 8 + v2(sigma_7(m)) for odd m: holds
+   for every even n below 1100 in a separate Python expansion, with
+   v2(sigma_7(m)) up to 9. Kolberg's congruence implies it below 5; the rest
+   is open. A test checks it to n = 512.
+
 Measured
 
-cargo test -p algebra_experimental --release --lib moonshine: 26 tests pass.
+cargo test -p algebra_experimental --release --lib moonshine: 27 tests pass.
 cargo test -p algebra_analysis --release --lib test_moonshine: 3 tests pass.
 cargo clippy -p algebra_experimental with warnings denied: clean.
