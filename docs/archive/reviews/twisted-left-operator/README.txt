@@ -28,13 +28,21 @@ apply by coordinate in 64-lane chunks, dense / twisted (run 2) | 0.970 / 0.873 m
 lane-major twisted against vector-major dense of the same run | 0.873 / 1.616 ms (1.85x) | 0.619 / 1.654 ms (2.67x) | (5) faster: holds
 three-product doubling at 64D over the 32D schedule | exact on all 4096 basis pairs, 1400 products | same test | (6) holds
 
-The two runs drew different x86 hosts (dense vector-major 3.212 ms in run
-one, 1.616 ms in run two), so ratios compare within a run. Storing the
+Runs drew different x86 hosts (dense vector-major 3.212 ms in run one,
+1.616 ms in run two), so ratios compare within a run. Two replicates on head
+8ed9d679 (runs 50984052493 and 50984063641) put lane-major dense against
+lane-major twisted at D = 32 at 1.416 / 1.142 ms (1.24x) and 1.541 / 1.349 ms
+(1.14x) on x86, and 0.844 / 0.619 ms and 0.843 / 0.619 ms (1.36x) on arm.
+Across three runs the lane-major twisted path is the fastest variant at
+D = 32 on both runners; on x86 its margin over lane-major dense (1.11x to
+1.24x) reaches the predicted 1.2x in one run of three, and at 16D on x86 the
+order changes between runs (0.257 against 0.238, 0.356 against 0.365, 0.429
+against 0.393 ms), so 16D x86 stays undecided. Vector-major application
+runs 1.5x to 2.5x slower than the dense product across the runs. Storing the
 batch by coordinate is the larger lever: it speeds the dense product itself
-1.7x, and the twisted path is the fastest variant on both runners there.
-The owner ruled (2026-12-22) that the path lands for construction and that
-a route which beats the dense product be derived; the lane-major apply and
-the doubling are that derivation.
+1.7x to 2.1x. The owner ruled (2026-12-22) that the path lands for
+construction and that a route which beats the dense product be derived; the
+lane-major apply is that route at D = 32.
 
 The doubling: anticommuting imaginary units give w p = -p w + 2 p_0 w +
 2 w_0 p~ - 2 <p~, w~> e_0, and the conjugation anti-involution gives
@@ -44,7 +52,9 @@ plus 6m - 4 correction products. Over dense 8D it gives 800 products at 32D;
 over the stored 16D schedule, 416 at 32D, above the stored 404; over the
 stored 32D schedule, 1400 at 64D, against 1616 for four 32D sub-products.
 These are upper bounds for sign-and-dyadic schedules, not ranks; no source
-outside cd_kernel was examined for a prior statement of the step.
+outside cd_kernel was examined for a prior statement of the step. The
+doubling does not help at 32D (416 against the stored 404) and is untimed;
+its 64D gain is a multiplication count only.
 
 Finding | Reader | Disposition
 --- | --- | ---
@@ -54,10 +64,14 @@ The eta twist was a multiplication, uncounted. | agy | Fixed in ccad1964: a sign
 Skipping zero y_p can flip a zero's sign. | agy, vibe | Fixed: documented; f64 == cannot see it.
 The A5-612 test called matrix() on a Vec (E0599). | Savant | Fixed in e60220cf; the lib test target compiles and the A5-612 test passes.
 matrix() lacks a needless_range_loop allow. | Savant | Refuted: cargo clippy --all-targets -D warnings passes on that loop.
-A zero y_p against an infinite x_q leaves an infinity. | Savant | Refuted by vibe: the second transform turns infinities of both signs into NaN on both paths; the doc says so since bf3021f4.
+A zero y_p against an infinite x_q leaves an infinity. | Savant | Refuted: vibe measured mul_into and apply_into in agreement on every placement of one infinity; the doc scopes its contract to finite operands. The intermediate wording "both paths read NaN" overstated (with y = e_q and one infinite x_j, coordinate q ^ j stays infinite, per the Advisor) and was replaced.
 Only the cd_multiply_into loop carried a per-row black_box. | vibe | Fixed in bf3021f4.
 Claim 1 of the brief ("every y, x") overstates; equality with cd_multiply holds on the dyadic-exact scope. | vibe | Boundary: the doc scopes it; vibe measured apply_into bit-equal to mul_into on general finite inputs.
 lane_twist black_boxes each input chunk; lane_dense does not. | agy delta | Boundary: 64 barriers per run on the side predicted to win; the asymmetry works against the result.
+
+The Advisor read last and agreed with every disposition, with the
+correction to the non-finite wording above; it required three benchmark
+runs before any ratio near 1 is read, and the bounded doubling claim.
 
 Validation: GitHub Actions ci.yml on the final head, bench-cd-kernel as
 above. The local cargo clippy -p cd_kernel --all-targets -D warnings and the
