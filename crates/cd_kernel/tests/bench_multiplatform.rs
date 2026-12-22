@@ -151,13 +151,14 @@ fn bench_multiplatform_ablation() {
 
 /// Left multiplication by one fixed operand through the twisted-dyadic path
 /// against the dense matrix of `left_mult_operator` and the recursive product.
-/// Prints, per dimension: the time to build the 1 x dim^2 matrix of L_y both ways,
-/// and the time to apply L_y to a batch by dense matrix-vector product, by the
-/// twisted path and by `cd_multiply_into`.
-// The matrix of L_y is filled column by column from basis vectors.
-#[allow(clippy::needless_range_loop)]
+/// Prints, per dimension: the time to build the dim x dim matrices of L_y for 64
+/// operands both ways (each allocating its matrix), and the time to apply one L_y
+/// to a batch of 4096 vectors by dense matrix-vector product, by the twisted path
+/// and by `cd_multiply_into`. `black_box` keeps every output observed.
 #[test]
 fn bench_twisted_left_operator() {
+    use std::hint::black_box;
+
     use cd_kernel::cayley_dickson::{
         cd_multiply_into, cd_multiply_workspace_len,
         twisted_dyadic::{TwistedDyadicSchedule, sedenion_schedule, trigintaduonion_schedule},
@@ -187,27 +188,14 @@ fn bench_twisted_left_operator() {
                 })
                 .fold(f64::INFINITY, f64::min)
         };
-        let mut sink = 0.0;
         let build_dense = min_of(&mut || {
             for y in &ys {
-                sink += cd_kernel::cayley_dickson::left_mult_operator(y, dim)[1];
+                black_box(cd_kernel::cayley_dickson::left_mult_operator(black_box(y), dim));
             }
         });
         let build_twist = min_of(&mut || {
-            let mut basis = vec![0.0; dim];
-            let mut col = vec![0.0; dim];
-            let mut m = vec![0.0; dim * dim];
             for y in &ys {
-                let op = schedule.left_operator(y);
-                for j in 0..dim {
-                    basis.fill(0.0);
-                    basis[j] = 1.0;
-                    op.apply_into(&basis, &mut col);
-                    for (i, v) in col.iter().enumerate() {
-                        m[i * dim + j] = *v;
-                    }
-                }
-                sink += m[1];
+                black_box(schedule.left_operator(black_box(y)).matrix());
             }
         });
         let y = &ys[0];
@@ -218,20 +206,19 @@ fn bench_twisted_left_operator() {
                     *oi = row.iter().zip(x).map(|(a, b)| a * b).sum();
                 }
             }
-            sink += out[1];
+            black_box(&mut out);
         });
         let op = schedule.left_operator(y);
         let apply_twist = min_of(&mut || {
-            op.apply_batch_into(&xs, &mut out);
-            sink += out[1];
+            op.apply_batch_into(black_box(&xs), &mut out);
+            black_box(&mut out);
         });
         let apply_cd = min_of(&mut || {
             for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
-                cd_multiply_into(y, x, o, &mut workspace);
+                cd_multiply_into(y, black_box(x), o, &mut workspace);
             }
-            sink += out[1];
+            black_box(&mut out);
         });
-        assert!(sink.is_finite());
         println!(
             "  {:>4} {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms",
             dim, build_dense, build_twist, apply_dense, apply_twist, apply_cd
