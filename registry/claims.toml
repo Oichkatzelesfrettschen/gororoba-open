@@ -9540,6 +9540,14 @@ status = "Refuted"
 where_stated = "registry/reports_narratives.toml (RPT-035)"
 
 [[claim]]
+formal_proof = "external:gororoba-math:lean/GororobaMath/CayleyDickson/SplitNullCone.lean@9a8b4f0ff9c992d75f1946d251137ba530ca4a73#two_mul_finrank_ker_mulLeft_of_dot_self_eq_zero"
+id = "C-1805"
+last_verified = "2026-12-22"
+statement = "Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."
+status = "Verified"
+where_stated = "crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73"
+
+[[claim]]
 id = "C-181"
 last_verified = "2026-02-01"
 statement = "Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at any CD dimension. Relative deviation 1.7 (dim=4) to 2.6 (dim=64). The fundamental identity U_a(U_b(x)) = U_{U_a(b)}(x) also fails everywhere (deviation 1.7-3.0). CD algebras are Jordan-admissible but not Jordan algebras."

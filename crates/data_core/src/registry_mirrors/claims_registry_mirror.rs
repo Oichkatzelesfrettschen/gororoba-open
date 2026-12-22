@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1617
+//! Total claims: 1618
 //!
 //! ## C-001
 //!
@@ -12942,4 +12942,12 @@
 //! - Last verified: 2026-12-22
 //! - Statement: The FOLDMERGE kernel, a homotopy contraction (p, i, h) of the sedenions onto the octonions, transfers an A-infinity structure to the octonions with m_1=0, m_2 the octonion product and m_3 a transferred associator correction.
 //! - Where stated: registry/reports_narratives.toml (RPT-035)
+//! - What would verify/refute it:
+//!
+//! ## C-1805
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-22
+//! - Statement: Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension.
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73
 //! - What would verify/refute it:
