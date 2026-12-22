@@ -56,7 +56,7 @@
 //! - `registry/experiments.toml` - Add E-027-L001..E-027-L008 entries
 //! - Analysis: Identify optimal lambda for Phase 1.11 strong validation
 //!
-//! **Timeline**: 1-2 days (8 runs × ~15 min = 2 hours compute)
+//! **Timeline**: 1-2 days (8 runs <U+00D7> ~15 min = 2 hours compute)
 //!
 //! ---
 //!
@@ -113,7 +113,7 @@
 //! and thermal energy normalization.
 //!
 //! **Approach**:
-//! 1. **Imbalance Energy Scale**: ΔE_F = characteristic energy per imbalanced edge
+//! 1. **Imbalance Energy Scale**: <U+0394>E_F = characteristic energy per imbalanced edge
 //! >  - Use Harary-Zaslavsky balance index thermodynamics
 //! >  - Reference: Phase 1 Week 1 imbalance solver results
 //!
@@ -121,7 +121,7 @@
 //! >  - Relate to APT evolution temperature
 //! >  - Calibrate against E-027 empirical results
 //!
-//! 3. **Derivation**: lambda = ΔE_F / (kT_effective)
+//! 3. **Derivation**: lambda = <U+0394>E_F / (kT_effective)
 //! >  - Expected range: 0.5-5.0 for typical material parameters
 //! >  - Compare to Phase 1.4.1 optimal lambda from sweeps
 //!
@@ -171,9 +171,9 @@
 //! **Objective**: Verify Chapman-Enskog relation holds exactly: nu = (tau - 0.5) / 3
 //!
 //! **Tests**:
-//! 1. **Forward Check**: tau → nu → verify LBM effective viscosity matches
-//! 2. **Inverse Check**: nu → tau → verify BGK collision operator consistency
-//! 3. **Gradient Check**: Varying nu(x,y,z) → verify local tau(x,y,z) correctness
+//! 1. **Forward Check**: tau <U+2192> nu <U+2192> verify LBM effective viscosity matches
+//! 2. **Inverse Check**: nu <U+2192> tau <U+2192> verify BGK collision operator consistency
+//! 3. **Gradient Check**: Varying nu(x,y,z) <U+2192> verify local tau(x,y,z) correctness
 //!
 //! **Implementation**:
 //! ```ignore
@@ -280,13 +280,13 @@
 //!
 //! **Gate Criteria**:
 //! 1. **Phase 1 Completeness**:
-//! >  - ✓ Phase 1.1-1.3: Infrastructure (COMPLETE)
-//! >  - ✓ Phase 1.8: GPU LBM (COMPLETE)
-//! >  - ☐ Phase 1.4-1.6: Parameter sweeps + analysis (PENDING)
-//! >  - ☐ Phase 1.9: GPU percolation (PENDING)
-//! >  - ☐ Phase 1.11: Strong lambda validation (PENDING)
+//! >  - <U+2713> Phase 1.1-1.3: Infrastructure (COMPLETE)
+//! >  - <U+2713> Phase 1.8: GPU LBM (COMPLETE)
+//! >  - <U+2610> Phase 1.4-1.6: Parameter sweeps + analysis (PENDING)
+//! >  - <U+2610> Phase 1.9: GPU percolation (PENDING)
+//! >  - <U+2610> Phase 1.11: Strong lambda validation (PENDING)
 //!
-//! 2. **Test Coverage**: ≥166 Phase 1 tests passing (target: 200+)
+//! 2. **Test Coverage**: <U+2265>166 Phase 1 tests passing (target: 200+)
 //!
 //! 3. **Registry Completeness**:
 //! >  - All E-027 experiments registered
@@ -394,17 +394,17 @@
 //! - Multi-GPU support (if needed)
 //!
 //! ### Phase 1.10.3: Modify percolation-experiment for full GPU pipeline (Task #56)
-//! - End-to-end GPU: Sedenion field → LBM → percolation → correlation
+//! - End-to-end GPU: Sedenion field <U+2192> LBM <U+2192> percolation <U+2192> correlation
 //! - Single-kernel fusion for optimal performance
 //!
 //! ---
 //!
 //! ## Phase 1.11: Strong Lambda GPU Validation
 //!
-//! **Objective**: Validate Thesis 1 at extreme coupling strengths (λ=50, λ=100)
+//! **Objective**: Validate Thesis 1 at extreme coupling strengths (<U+03BB>=50, <U+03BB>=100)
 //! using 256^3 GPU-accelerated simulations.
 //!
-//! ### Phase 1.11.1: λ=50 Validation (PENDING - Task #57)
+//! ### Phase 1.11.1: <U+03BB>=50 Validation (PENDING - Task #57)
 //!
 //! **Configuration**:
 //! ```ignore
@@ -426,15 +426,15 @@
 //!
 //! **Deliverables**:
 //! - E-027-L050 experiment result
-//! - Registry: Claim C-663 "Strong Lambda Validation (λ=50)"
+//! - Registry: Claim C-663 "Strong Lambda Validation (<U+03BB>=50)"
 //!
 //! **Timeline**: 1 day (run + analysis)
 //!
 //! ---
 //!
-//! ### Phase 1.11.2: λ=100 Validation (PENDING - Task #58)
+//! ### Phase 1.11.2: <U+03BB>=100 Validation (PENDING - Task #58)
 //!
-//! **Configuration**: Same as λ=50 but with lambda=100.0
+//! **Configuration**: Same as <U+03BB>=50 but with lambda=100.0
 //!
 //! **Risk**: Very high lambda may cause LBM instability (extreme viscosity gradients)
 //!
@@ -449,7 +449,7 @@
 //!
 //! **Deliverables**:
 //! - E-027-L100 experiment result
-//! - Registry: Claim C-664 "Extreme Lambda Validation (λ=100)"
+//! - Registry: Claim C-664 "Extreme Lambda Validation (<U+03BB>=100)"
 //!
 //! **Timeline**: 1 day (run + analysis)
 //!
@@ -515,10 +515,10 @@
 //! ## Success Metrics
 //!
 //! **Quantitative**:
-//! - ≥200 Phase 1 tests passing
+//! - <U+2265>200 Phase 1 tests passing
 //! - Zero clippy warnings
-//! - GPU throughput ≥280 Mcells/s maintained
-//! - E-027 p-values <0.05 for λ∈[1,10], <0.001 for λ=50, <0.0001 for λ=100
+//! - GPU throughput <U+2265>280 Mcells/s maintained
+//! - E-027 p-values <0.05 for <U+03BB><U+2208>[1,10], <0.001 for <U+03BB>=50, <0.0001 for <U+03BB>=100
 //!
 //! **Qualitative**:
 //! - Theory-experiment concordance documented

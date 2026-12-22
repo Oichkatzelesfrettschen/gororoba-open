@@ -68,6 +68,15 @@ Findings and dispositions
    i. The guides say "prose check"; identifier checks keep is_ascii.
    No finding on claims 2, 4 and 7 and on ascii_text.
 
+13. Hosted Codex, one round, head 30585c14. survives, fixed. A script had
+   restored characters in five mirrors under data_core/src/registry_mirrors
+   that no emitter writes: docs_insights, docs_phase1_remaining_roadmap,
+   docs_synthesis_pipeline_progress, reports_convos_claim_candidates and one
+   archived ci_cd_architecture page. The root guide forbids a hand edit there,
+   so they hold the bytes of main again. Their converter is retired and their
+   text differs from what the present emitters write, so ansi-check
+   --strict-placeholders still exits 2 on these five files alone.
+
 Measured before and after
 -------------------------
 
