@@ -52,6 +52,7 @@ pub mod lepton_mass_hierarchy;
 pub mod majorana_braiding;
 pub mod matrix_representation;
 pub mod moonshine;
+pub mod moonshine_congruences;
 pub mod moonshine_embedding;
 pub mod neutrino_sector;
 pub mod novel_algorithms;
