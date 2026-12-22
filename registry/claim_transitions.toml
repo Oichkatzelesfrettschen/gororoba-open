@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 247
+event_count = 248
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5356,3 +5356,26 @@ relation_kind = "refines"
 proposal_key = "twisted-dyadic-trigintaduonion-schedule-404"
 canonical_claim_id = "C-1803"
 relation_kind = "refines"
+
+[[transition]]
+event_id = 248
+transition_key = "foldmerge-octonion-transfer-source-split"
+source_claim_id = "C-611"
+expected_prior_status = "Refuted"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Evaluate the minimal uncurved arity-three Stasheff identity with m_1=0 and the octonion product as m_2 on the triple (e_1,e_2,e_4)."
+rationale = "With m_1=0 every arity-three boundary term involving m_3 contains m_1, so the identity reduces to associativity of m_2. The C-611 fixture triple (e_1,e_2,e_4) generates the octonions and lies in no quaternion subalgebra, and its Cayley-Dickson associator is nonzero, kernel-checked for C-611 in THM-LEGACY-MinimalUncurvedObstruction (proofs/theories/MinimalUncurvedObstruction.v); the octonion product is the restriction of that product, so no A-infinity structure on the octonions has zero differential and the octonion product as m_2. RPT-035 proposes the FOLDMERGE transfer without fixing m_1 and m_2; this successor refutes the reading that keeps m_1=0 and the octonion product as m_2, the only reading under which a contraction of the sedenions onto the octonions as a subalgebra transfers the product."
+unresolved_assumptions = ["The candidate keeps the octonion product as m_2 and a zero differential on O; a transfer that deforms m_1 or m_2 on O lies outside this successor."]
+evidence_artifact_ids = ["LOCAL-CD-EVIDENCE-CONTRACTS"]
+experiment_ids = []
+actor = "gpt-ada-crosswalk"
+reason = "Record the FOLDMERGE transfer candidate of RPT-035 as a refuted source-level proposition beside C-611."
+transition_timestamp = "2026-12-22T01:22:05Z"
+transition_spec_sha256 = "50ca34f6e283d5acef774c87e818f852730075c87933306735e5371713dbc5db"
+
+[[transition.successors]]
+proposal_key = "foldmerge-octonion-transfer"
+canonical_claim_id = "C-1804"
+relation_kind = "source_split"
