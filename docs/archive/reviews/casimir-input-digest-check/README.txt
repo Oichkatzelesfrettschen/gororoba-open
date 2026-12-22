@@ -46,14 +46,30 @@ timing for iterative work, against measured run times.
     The step takes 0 seconds on the hosted runner (run 51130209035).
 11. grok, the guide says that proof jobs never run on a pull request, and
     proofs.yml does on its own paths: fixed in the guide.
-12. grok, the check trusts the list in the manifest, so a dropped entry passes:
-    boundary. The producer replay on main compares the whole file.
+12. grok and Savant, the check trusts the list in the manifest, so a dropped or
+    reordered entry passes: boundary. The producer replay on main compares the whole file.
 13. grok, a narrower binding than the whole Cargo.toml and Cargo.lock, the
     18.8-minute proofs workflow on pull requests that change Cargo.lock, and
     the 10.9-minute light-4 shard: boundary. Each is separate work outside
     this diff.
 
-Findings: 13. Fixed 6, boundary 5, refuted 1, confirmation 1.
+agy and Savant read the refresh target and the nightly routing at 15753a31;
+both hold all five claims.
+
+14. Savant, a failed git diff leaves every routed lane off, since bash turns
+    errexit off in a function that a condition calls, so the fallback that
+    selects every lane never runs: fixed in both routers. With a failing git
+    diff the old code exits 0 with each lane false, and the new code selects
+    the lanes and fails the step.
+15. Savant, that fallback would put the audit on a pull request: fixed. It
+    follows the event rule.
+16. Savant, an interrupted write or an unreadable file leaves a wrong manifest:
+    boundary. sha256sum reads each file first, git holds the last manifest,
+    and the policy step and the replay reject a wrong one.
+17. Savant, the record calls the lane a 10-minute lane beside a 14.5-minute
+    run: boundary. The job takes 9.9 minutes and the run 14.5.
+
+Findings: 17. Fixed 8, boundary 7, refuted 1, confirmation 1.
 
 The recipe accepts the current manifest and rejects a stale one, a missing
 file, a missing digest, a missing path, a doubled digest, a malformed digest, a
