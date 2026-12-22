@@ -68,10 +68,16 @@ A zero y_p against an infinite x_q leaves an infinity. | Savant | Refuted: vibe 
 Only the cd_multiply_into loop carried a per-row black_box. | vibe | Fixed in bf3021f4.
 Claim 1 of the brief ("every y, x") overstates; equality with cd_multiply holds on the dyadic-exact scope. | vibe | Boundary: the doc scopes it; vibe measured apply_into bit-equal to mul_into on general finite inputs.
 lane_twist black_boxes each input chunk; lane_dense does not. | agy delta | Boundary: 64 barriers per run on the side predicted to win; the asymmetry works against the result.
+Scaling the cached transform by 1/dim underflows a subnormal coefficient of y (y_0 = 2^-1074, x_0 = 1e300 gives 0 against 4.94e-24 from mul), breaking the documented agreement with mul_into. | Codex (hosted round, head a213b44d) | Fixed in ecdf185e: the scale follows the second transform as in mul_into; the regression test fails on the parent and passes after.
 
 The Advisor read last and agreed with every disposition, with the
 correction to the non-finite wording above; it required three benchmark
 runs before any ratio near 1 is read, and the bounded doubling claim.
+
+The hosted Codex round read head a213b44d and raised one finding, fixed in
+ecdf185e; the bench timings predate that change, which moves the 1/dim
+product from the cached transform to the output pass (dim multiplications
+by a power of two per applied vector).
 
 Validation: GitHub Actions ci.yml on the final head, bench-cd-kernel as
 above. The local cargo clippy -p cd_kernel --all-targets -D warnings and the
