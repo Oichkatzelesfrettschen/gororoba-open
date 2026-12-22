@@ -11,8 +11,8 @@ rationale = "C-812 states that the split octonions have zero divisors. Over a fi
 unresolved_assumptions = ["The base field carries the identity involution, as in cd_multiply; a field with a conjugation of its own lies outside the claim."]
 actor = "research"
 reason = "Register the nullity rule of the split null cone beside the existence statement of C-812."
-transition_timestamp = "@STAMP@"
-expected_source_state_sha256 = "@FINGERPRINT@"
+transition_timestamp = "2026-12-22T11:23:11Z"
+expected_source_state_sha256 = "a9ef419826659bed8c10d8042726a7fc65b7a5d36156428c39542edeab0c36e6"
 expected_claim_id_max = 1804
 
 [[successor]]

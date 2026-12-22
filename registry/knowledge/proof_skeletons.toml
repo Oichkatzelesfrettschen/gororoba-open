@@ -15347,7 +15347,7 @@ id = "PRS-00853"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-1805"
 claim_id = "C-1805"
-assumptions = ["Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."]
+assumptions = ["Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."]
 obligations = ["Establish evidence-backed status for C-1805."]
 derivation_steps = []
 decision_rule = ""
@@ -15358,7 +15358,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1805"]
-evidence_refs = ["crates/cd_kernel/src/cayley_dickson/level_folds.rs", "lean/GororobaMath/CayleyDickson/SplitNullCone.lean", "level_folds.rs"]
+evidence_refs = ["crates/cd_kernel/src/cayley_dickson/level_folds.rs", "lean/GororobaMath/CayleyDickson/AlternativeIdentities.lean", "lean/GororobaMath/CayleyDickson/SplitNullCone.lean", "level_folds.rs"]
 
 [[skeleton]]
 id = "PRS-00854"
@@ -26734,7 +26734,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-812"]
-evidence_refs = ["cayley_dickson.rs", "crates/cd_kernel/src/cayley_dickson.rs", "crates/cd_kernel/src/cayley_dickson/mod.rs", "hypercomplex_taxonomy.toml", "mod.rs", "registry/hypercomplex_taxonomy.toml"]
+evidence_refs = ["crates/gororoba_algebra/tests/test_split_octonion_geometry.rs", "hypercomplex_species_taxonomy_2026_02_14.toml", "reports/hypercomplex_species_taxonomy_2026_02_14.toml", "test_split_octonion_geometry.rs"]
 
 [[skeleton]]
 id = "PRS-01486"

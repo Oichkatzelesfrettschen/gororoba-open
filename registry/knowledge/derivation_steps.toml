@@ -56781,12 +56781,12 @@ claim_id = "C-1805"
 claim_refs = ["C-1805"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0 and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."
-text_sha256 = "44ac1a72ad84449cba5ad0c09a2897a610d07bd15de878ad4ca298d2413b6035"
+text = "Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension."
+text_sha256 = "61ff21755e1b8085da5b59894a83cf1970c4a42ee6eea395f5957cf4102378dd"
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["0", "1", "2", "4", "8"]
-key_tokens = ["Cayley", "Dickson", "Over", "a_i", "algebra", "below", "dimension", "element", "every", "field", "has", "left", "level", "multiplication", "nonzero", "norm", "not", "nullity", "otherwise", "over"]
+key_tokens = ["Cayley", "Dickson", "Over", "a_i", "algebra", "below", "dimension", "element", "every", "field", "happens", "has", "left", "level", "multiplication", "no", "nonzero", "norm", "not", "nullity"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
