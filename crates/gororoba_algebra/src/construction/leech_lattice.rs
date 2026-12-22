@@ -418,7 +418,7 @@ mod tests {
             keep(units);
             for k in 0..24 {
                 let mut x = units;
-                x[k] = -3 * x[k];
+                x[k] *= -3;
                 keep(x);
             }
         }
