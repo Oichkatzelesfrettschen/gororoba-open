@@ -474,9 +474,9 @@ CASIMIR_NATIVE_MANIFEST = data/output/audit/casimir-optics-discrimination/native
 # in casimir-optics-discrimination-output-check owns the outputs and source_model_identity.
 casimir-optics-discrimination-input-check: require-ci-validation-authority
 	@sums="$$(awk ' \
-	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]"); entries += inside; next } \
+	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]"); entries += inside; path = ""; next } \
 	    inside && $$1 == "path" { path = $$3; gsub(/"/, "", path) } \
-	    inside && $$1 == "sha256" { digest = $$3; gsub(/"/, "", digest); print digest "  " path; digests++ } \
+	    inside && $$1 == "sha256" { digest = $$3; gsub(/"/, "", digest); print digest "  " path; digests += path != ""; path = "" } \
 	    END { exit !(entries > 0 && entries == digests) }' $(CASIMIR_NATIVE_MANIFEST))" || \
 	    { echo "ERROR: $(CASIMIR_NATIVE_MANIFEST) lists no complete source_model_input entries." >&2; exit 1; }; \
 	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
