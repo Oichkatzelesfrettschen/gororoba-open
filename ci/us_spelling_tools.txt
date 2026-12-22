@@ -1,0 +1,6 @@
+# The dictionaries that ci/check_us_spelling.py reads, pinned because a release changes them.
+typos==1.44.0 \
+    --hash=sha256:7d78c219d802b124a9b90d7327665e6de20e3aba5f4ff31fb76e25c338a9475d \
+    --hash=sha256:95b91c20c914a0f728d3d0ad21e0fee3fd0bd0b7514d66b1d42f6047ebbb8646 \
+    --hash=sha256:28332344a2939f20707ad0265cc10da5b930015c75920725cdd6db9ab9bdb18b \
+    --hash=sha256:bf4241c469c14b7213a5ce2cf2a0692be21641be1a247dc126bec3f982195d6c
