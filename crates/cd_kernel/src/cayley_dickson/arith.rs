@@ -21,8 +21,9 @@
 //!
 //! # Why recursive instead of flat SIMD
 //!
-//! The flat SIMD multiply (`simd.rs::sedenion_multiply_flat`) is faster for
-//! fixed dims (4-16D) but requires compile-time dimension. The recursive
+//! The flat multiplies (`simd.rs::sedenion_multiply_flat` and its siblings)
+//! are faster for fixed dims (4-32D) but require compile-time dimension; the
+//! target features they need stand in `simd.rs`. The recursive
 //! multiply works for arbitrary power-of-2 dims (used for 32D+ exploration).
 //! Both paths produce identical results (validated by `test_simd_matches_scalar`).
 

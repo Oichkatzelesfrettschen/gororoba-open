@@ -74,6 +74,15 @@ The proof exists in published literature and the project accepts it as a
 referenced result without re-proving in Rocq. Citation is a paper key or
 arXiv id (e.g., `external:hurwitz_1898`, `external:moreno_1997`).
 
+### `external:gororoba-math:<path>@<commit>#<theorem>[,<theorem>]`
+
+The proof is a kernel-checked Lean theorem of gororoba-math outside its
+`rocq/open` tree. `<path>` is relative to that repository, `<commit>` is the
+full id of a commit whose gate passed, and each `<theorem>` stands in that
+file. A claim that needs a theorem of a second file names it in
+`where_stated` at the same commit. The commit is the record's own locator and
+is independent of `ci/gororoba_math.pin`, which serves the Rocq checks.
+
 ## Disposition rules
 
 1. **Newly-authored claims** SHOULD set `formal_proof` to one of the
