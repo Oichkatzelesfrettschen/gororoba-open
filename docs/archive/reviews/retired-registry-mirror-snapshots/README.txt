@@ -42,13 +42,16 @@ and does not judge meaning.
   ci_cd_architecture                      1227     1227
 
 registry/docs_root_narratives.toml holds the roadmap and the progress page,
-and registry/reports_narratives.toml holds the claim candidates.
+and registry/reports_narratives.toml holds the claim candidates: each of the
+784 table rows of the page has a registry row with the same source file, line
+and digest, and the same text once non-ASCII characters are dropped. The other
+19 differing lines name the same source files by an absolute path.
 
 docs_insights: registry/insights.toml holds a row for each of its 149 insight
 ids. The long-form text of I-012 to I-016 accounts for 1969 of the 2805
 sequences found only in the page; those rows keep a shorter text. The branch
-archive/meta holds that text at commit f7bfe3aa,
-archive/insights/I-012-to-I-016-long-form.txt.
+archive/meta holds the whole page at commit 80231aca,
+archive/insights/insights-narrative-page.txt.
 
 ci_cd_architecture: the page describes the Python pipeline of a backup of
 another project, taken on 2026-02-13. Nothing in this repository runs it.
@@ -67,6 +70,8 @@ Owner decisions, 2026-12-22
 ---------------------------
 
 - docs_insights: move the write-ups of I-012 to I-016 to an archive branch.
+  The branch archive/meta starts from the one archive branch on origin,
+  archive/political-observatory-2026-11-03, and holds the whole page.
 - ci_cd_architecture: Git history only.
 - AGENTS.md: land the exception for the static snapshots.
 - The other 297 snapshots stay; each group waits for its own decision.
@@ -88,3 +93,13 @@ beside this file.
    summaries of docs_insights, not its text, so the count stands.
 
 The owner chose no further readers.
+
+The Advisor read ebde9b80 last. Its findings:
+
+4. The archive branch held five write-ups, and other entries (I-006, I-011,
+   I-043) are also mostly unique. Fixed: the branch holds the whole page.
+5. The match of the claim candidates page rested on 12 of 70 differing lines.
+   Fixed: all 784 table rows are compared, as stated above.
+6. The guide's retire step invited a blanket retirement. Fixed: the step
+   requires text at a named path or an owner decision.
+7. The pull-request body named Git history alone for the insight text. Fixed.
