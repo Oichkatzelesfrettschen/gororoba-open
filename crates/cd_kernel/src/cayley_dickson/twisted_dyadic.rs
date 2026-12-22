@@ -60,6 +60,26 @@ fn fwht(values: &mut [f64]) {
     }
 }
 
+/// `fwht` over rows of `lanes` values: row `i` holds coordinate `i` of every lane.
+fn fwht_rows(values: &mut [f64], lanes: usize) {
+    let n = values.len() / lanes;
+    let mut h = 1;
+    while h < n {
+        for block in (0..n).step_by(2 * h) {
+            for i in block..block + h {
+                let (lo, hi) = values.split_at_mut((i + h) * lanes);
+                let x = &mut lo[i * lanes..(i + 1) * lanes];
+                for (p, q) in x.iter_mut().zip(&mut hi[..lanes]) {
+                    let (a, b) = (*p, *q);
+                    *p = a + b;
+                    *q = a - b;
+                }
+            }
+        }
+        h *= 2;
+    }
+}
+
 /// Number of entries where the product sign table differs from the twist.
 pub fn twist_mismatch_count(dim: usize, eps_mask: u64, delta_mask: u64, eta_mask: u64) -> usize {
     assert!(
@@ -226,6 +246,51 @@ impl TwistedLeftOperator<'_> {
         let mut out = vec![0.0; self.dim()];
         self.apply_into(x, &mut out);
         out
+    }
+
+    /// Applies the operator to `lanes` vectors stored by coordinate: `xs[q * lanes + j]`
+    /// is coordinate `q` of vector `j`, and `out` takes the same layout.
+    ///
+    /// Each butterfly, diagonal product and correction is one pass over a contiguous
+    /// row of `lanes` values, and every lane receives the operations of `apply_into` in
+    /// the same order, so each lane's result equals `apply_into` bit for bit.
+    pub fn apply_lanes_into(&self, xs: &[f64], lanes: usize, out: &mut [f64]) {
+        let s = self.schedule;
+        let n = s.dim;
+        assert!(lanes > 0 && xs.len() == n * lanes && out.len() == xs.len());
+        for ((orow, xrow), e) in out
+            .chunks_exact_mut(lanes)
+            .zip(xs.chunks_exact(lanes))
+            .zip(&s.eta)
+        {
+            if *e < 0.0 {
+                for (o, v) in orow.iter_mut().zip(xrow) {
+                    *o = -*v;
+                }
+            } else {
+                orow.copy_from_slice(xrow);
+            }
+        }
+        fwht_rows(out, lanes);
+        for (orow, h) in out.chunks_exact_mut(lanes).zip(&self.transformed) {
+            for o in orow {
+                *o *= *h;
+            }
+        }
+        fwht_rows(out, lanes);
+        for (orow, e) in out.chunks_exact_mut(lanes).zip(&s.eps) {
+            if *e < 0.0 {
+                for o in orow {
+                    *o = -*o;
+                }
+            }
+        }
+        for &(k, q, c) in &self.corrections {
+            let xrow = &xs[q * lanes..(q + 1) * lanes];
+            for (o, v) in out[k * lanes..(k + 1) * lanes].iter_mut().zip(xrow) {
+                *o += c * v;
+            }
+        }
     }
 
     /// The matrix of the operator, row-major in the layout of
@@ -488,6 +553,41 @@ mod tests {
             trigintaduonion_schedule().clone(),
             TwistedDyadicSchedule::from_masks(64, 0, 0, 0),
         ]
+    }
+
+    /// Lane-major application equals `apply_into` bit for bit on every lane, on
+    /// random reals, and equals the product on integers.
+    #[test]
+    fn lane_major_apply_matches_vector_apply_bit_for_bit() {
+        let mut rng = StdRng::seed_from_u64(0x1a4e);
+        for schedule in schedules_16_32_64() {
+            let n = schedule.dim();
+            let lanes = 13;
+            let y: Vec<f64> = (0..n).map(|_| rng.random_range(-1.0..1.0)).collect();
+            let op = schedule.left_operator(&y);
+            let vecs: Vec<Vec<f64>> = (0..lanes)
+                .map(|_| (0..n).map(|_| rng.random_range(-1.0..1.0)).collect())
+                .collect();
+            let mut xs = vec![0.0; n * lanes];
+            for (j, v) in vecs.iter().enumerate() {
+                for (q, x) in v.iter().enumerate() {
+                    xs[q * lanes + j] = *x;
+                }
+            }
+            let mut out = vec![0.0; n * lanes];
+            op.apply_lanes_into(&xs, lanes, &mut out);
+            for (j, v) in vecs.iter().enumerate() {
+                let want = op.apply(v);
+                for (k, w) in want.iter().enumerate() {
+                    assert_eq!(out[k * lanes + j].to_bits(), w.to_bits(), "lane {j}, row {k}, {n}D");
+                }
+            }
+            let yi: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+            let xi: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+            let mut out1 = vec![0.0; n];
+            schedule.left_operator(&yi).apply_lanes_into(&xi, 1, &mut out1);
+            assert_eq!(out1, cd_multiply(&yi, &xi));
+        }
     }
 
     /// L_y is linear in y and the map (y, x) -> y x is bilinear, so equality of
