@@ -23,7 +23,8 @@ Findings and dispositions
    claims, experiments and insights appendices of docs/latex/arxiv, the arXiv
    submission package. On 2026-06-10: the three files under
    registry/markdown_export. They stand as snapshots of those
-   dates; pull request 376 proposes to remove docs_insights.rs.
+   dates; pull request 376 has since removed
+   docs_insights.rs.
 2. agy 1, second part, "15/1000" in the C-796 note became a reference path in
    the atoms and edges: fixed. The note writes the counts in words, and no
    registry TOML holds the token.
@@ -48,7 +49,7 @@ the C-777 identity and the 2.5 percent, and compared the four records with the
 store, the exports, the mirrors and the appendices.
 
 8. Both, the test that C-543 names still holds the wrong coefficient: pull
-   request 373 corrects it and merges first.
+   request 373 (48c84ab7) corrected it on main.
 9. Both, the C-796 note concluded "every chunk" from "each nonzero chunk":
    fixed.
 10. grok, the filterbank printed claim C-778, which is a vorticity claim:
