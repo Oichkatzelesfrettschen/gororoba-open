@@ -8,9 +8,20 @@
 //! The CD associator requires 4 multiplications per triplet. For a sliding
 //! window of N vectors at dimension D, the total cost is O(4 * N * D * log D)
 //! multiplications. At 32D with 10K windows, that is ~2.6M multiply operations.
-//! Without SIMD, each multiply is a recursive tree of scalar FMAs. With SIMD,
-//! we pack 4 f64 or 8 f32 lanes per instruction, reducing wall time by 3-4x
-//! on AVX2 and 6-8x on AVX-512.
+//! Without SIMD, each multiply is a recursive tree of scalar FMAs.
+//!
+//! # Target features
+//!
+//! `wide::f64x4` selects its instructions at compile time from the enabled
+//! target features, with no run-time dispatch; the norm calls into
+//! `avx2_primitives` do dispatch at run time. The default
+//! `x86_64` target enables SSE2 alone, so an `f64x4` is two 128-bit halves;
+//! `-C target-feature=+avx2,+fma` or `-C target-cpu=native` gives one 256-bit
+//! register. Measured with `cargo bench -p cd_kernel --bench
+//! level_baseline_bench` on a Ryzen 5 5600X3D with rustc 1.97.0: AVX2 and FMA
+//! shorten the flat products by 1.37x at 16D and 1.39x at 32D. At 8D the
+//! default build runs the scalar flat product 1.15x faster than the
+//! `f64x4` one, and with AVX2 and FMA the `f64x4` one is 1.27x faster.
 //!
 //! # Architecture
 //!
@@ -730,14 +741,12 @@ pub fn cd_norm_sq_simd(a: &[f64]) -> f64 {
 }
 
 // ============================================================================
-// f32 quantized CD multiply -- 2x SIMD throughput via f32x8
+// f32 CD multiply, with scalar leaves
 // For high-dimensional CD (256D+) where f64 precision is unnecessary
 // ============================================================================
 
-// f32x8 reserved for future explicit SIMD optimization of f32 leaf operations
-
 /// f32 CD multiply (recursive doubling, f32 precision).
-/// At the leaf (dim <= 8), uses f32x8 which fits an entire octonion in one register.
+/// The leaves (dim <= 8) are scalar expressions; the compiler may vectorize them.
 pub fn cd_multiply_f32_into(a: &[f32], b: &[f32], out: &mut [f32], dim: usize) {
     debug_assert!(a.len() >= dim && b.len() >= dim && out.len() >= dim);
     match dim {
