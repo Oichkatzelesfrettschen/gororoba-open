@@ -905,7 +905,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 2
       - name: Install the pinned typos
@@ -915,5 +915,6 @@ jobs:
           echo "$RUNNER_TEMP/typos/bin" >> "$GITHUB_PATH"
       - name: Calibrate the check, then read the added lines
         run: |
+          git rev-parse --quiet --verify 'HEAD^2' >/dev/null || { echo "HEAD is not the merge commit"; exit 2; }
           python3 -I ci/check_us_spelling.py --self-test
           python3 -I ci/check_us_spelling.py HEAD^1
