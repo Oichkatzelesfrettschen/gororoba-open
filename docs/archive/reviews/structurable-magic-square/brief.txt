@@ -1,0 +1,23 @@
+# Brief: gororoba-open, exact magic square from tensor products of Cayley-Dickson algebras
+
+Read first: workspace/AGENTS.md, then the worktree/AGENTS.md. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no builds: read with ls, cat, rg, git log, git diff and git show, and reason by hand or with a short calculation under 1 minute outside every repository. Print the report as your answer, under 120 lines.
+
+Material: worktree the worktree (public repository gororoba-open); the change is `git diff origin/main...HEAD`: crates/gororoba_structurable/src/magic_square.rs (new) and one module line in lib.rs. Sign function: cd_kernel::cayley_dickson::cd_basis_mul_sign.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. The module's V(x, y) z and its identity are Allison's definition of a structurable algebra, and testing basis 5-tuples decides the identity. Falsifier: the definition in Allison 1978 differs, or needs a hypothesis the module omits (for example on the skew elements), or a step is not multilinear.
+2. `KantorAlgebra::bracket` is the bracket of Allison 1979, up to an isomorphism the docs would have to name. The epsilon and delta maps are stated from memory of the paper. Falsifier: a formula that differs from the paper in a way that changes the algebra, given that Jacobi holds on every basis triple for i, j <= 3.
+3. "For i, j <= 3 it is the entry of the Freudenthal-Tits magic square". The tests prove the dimension and the Jacobi identity, not the isomorphism type. Falsifier: a case where dimension and Jacobi admit another algebra and no cited theorem closes the gap.
+4. `jacobi_defect` covers every triple. It skips triples whose total grade leaves -2..=2, reads a, b, c with a <= b <= c, and drops an inner bracket whose grade leaves the range. Falsifier: a triple it skips on which Jacobi could fail.
+5. The arithmetic cannot overflow: i8 products of three terms in `v`, i64 brackets, i128 fraction-free elimination with content removal. Falsifier: an input within `i + j <= 8` that overflows. Overflow checks are on in this workspace.
+6. `independent_rows` returns the rank over the rationals. Falsifier: a pivot order for which an earlier reduced row reintroduces a nonzero entry at a pivot already cleared.
+7. `conj` is right for the tensor product, and `skew_indices` lists the -1 eigenspace.
+
+## Questions to answer
+
+- Name any place where a docstring, comment or test name says more than the code establishes.
+- Name duplicated or simpler existing helpers in crates/, with file and line (rank, gcd, tensor sign).
+- Conjecture where nothing is stated: one structural statement the change suggests, with its falsifier and cheapest test.
+
+Rank findings by consequence. Tie each to a file:line or a command with its output, and mark it proved, computed, measured or hypothesis. List the checks that passed.
