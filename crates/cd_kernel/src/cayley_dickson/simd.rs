@@ -18,9 +18,9 @@
 //! `-C target-feature=+avx2,+fma` or `-C target-cpu=native` gives one 256-bit
 //! register. Measured with `cargo bench -p cd_kernel --bench
 //! level_baseline_bench` on a Ryzen 5 5600X3D with rustc 1.97.0: AVX2 and FMA
-//! shorten the flat products by 1.29x at 16D and 1.39x at 32D. At 8D the
+//! shorten the flat products by 1.37x at 16D and 1.39x at 32D. At 8D the
 //! default build runs the scalar flat product 1.15x faster than the
-//! `f64x4` one, and with AVX2 and FMA the `f64x4` one is 1.20x faster.
+//! `f64x4` one, and with AVX2 and FMA the `f64x4` one is 1.27x faster.
 //!
 //! # Architecture
 //!
