@@ -171,12 +171,11 @@ impl TwistedDyadicSchedule {
     pub fn left_operator(&self, y: &[f64]) -> TwistedLeftOperator<'_> {
         let n = self.dim;
         assert_eq!(y.len(), n, "operand length must equal the schedule dimension");
+        // The 1/dim scale is applied after the second transform, as in `mul_into`:
+        // scaling the cached transform first underflows a subnormal coefficient
+        // that the product with x would bring back into the normal range.
         let mut transformed: Vec<f64> = (0..n).map(|p| self.delta[p] * y[p]).collect();
         fwht(&mut transformed);
-        let scale = 1.0 / n as f64;
-        for value in &mut transformed {
-            *value *= scale;
-        }
         // A correction whose y_p is zero contributes nothing to any x, so a
         // sparse operand applies with fewer multiplications.
         let corrections = self
@@ -201,8 +200,8 @@ impl TwistedDyadicSchedule {
 /// and on finite operands it equals `mul_into(y, x)` bit for bit except for the
 /// sign of a zero. Non-finite operands fall outside this contract.
 ///
-/// The transform of `delta * y`, its 1/dim scale and the correction
-/// coefficients `-2 t y_p` are computed once, so each applied vector costs two
+/// The transform of `delta * y` and the correction coefficients `-2 t y_p`
+/// are computed once, so each applied vector costs two
 /// Walsh-Hadamard transforms (additions only), `dim` general multiplications
 /// and one per correction whose `y_p` is nonzero (at most the count
 /// `multiplier_count` reports); the twists are sign flips. `apply_into` and
@@ -232,10 +231,9 @@ impl TwistedLeftOperator<'_> {
             *o *= *h;
         }
         fwht(out);
+        let scale = 1.0 / s.dim as f64;
         for (o, e) in out.iter_mut().zip(&s.eps) {
-            if *e < 0.0 {
-                *o = -*o;
-            }
+            *o = if *e < 0.0 { -*o } else { *o } * scale;
         }
         for &(k, q, c) in &self.corrections {
             out[k] += c * x[q];
@@ -278,11 +276,11 @@ impl TwistedLeftOperator<'_> {
             }
         }
         fwht_rows(out, lanes);
+        let scale = 1.0 / n as f64;
         for (orow, e) in out.chunks_exact_mut(lanes).zip(&s.eps) {
-            if *e < 0.0 {
-                for o in orow {
-                    *o = -*o;
-                }
+            let signed = if *e < 0.0 { -scale } else { scale };
+            for o in orow {
+                *o *= signed;
             }
         }
         for &(k, q, c) in &self.corrections {
@@ -553,6 +551,33 @@ mod tests {
             trigintaduonion_schedule().clone(),
             TwistedDyadicSchedule::from_masks(64, 0, 0, 0),
         ]
+    }
+
+    /// A subnormal coefficient of y survives: the scale follows the second
+    /// transform, so the operator agrees with `mul_into` bit for bit where a
+    /// cached scaled transform would underflow to zero.
+    #[test]
+    fn subnormal_operand_matches_mul_bit_for_bit() {
+        let schedule = trigintaduonion_schedule();
+        let n = schedule.dim();
+        let mut y = vec![0.0; n];
+        let mut x = vec![0.0; n];
+        y[0] = f64::from_bits(1);
+        x[0] = 1e300;
+        let want = schedule.mul(&y, &x);
+        assert!(want[0] > 0.0);
+        let op = schedule.left_operator(&y);
+        let got = op.apply(&x);
+        let mut lanes = vec![0.0; n];
+        op.apply_lanes_into(&x, 1, &mut lanes);
+        assert_eq!(got[0].to_bits(), want[0].to_bits());
+        // Bits agree except for the sign of a zero, which the skipped zero-y_p
+        // corrections can leave different.
+        for k in 0..n {
+            for v in [got[k], lanes[k]] {
+                assert!(v.to_bits() == want[k].to_bits() || (v == 0.0 && want[k] == 0.0), "row {k}");
+            }
+        }
     }
 
     /// Lane-major application equals `apply_into` bit for bit on every lane, on
