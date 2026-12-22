@@ -17,12 +17,12 @@
 //! is 70% complete, with GPU infrastructure operational and parameter sweeps in progress.
 //!
 //! **Phase Status**:
-//! - Phase 0 (Tier 1 Foundation): <U+2713> COMPLETE
-//! - Phase 1 Weeks 1-3 (Infrastructure): <U+2713> COMPLETE (127 tests passing)
-//! - Phase 1 Week 4 (E-027 Experiment): <U+26A0> IN PROGRESS (partial validation)
-//! - Phase 1.8 (GPU LBM): <U+2713> COMPLETE (16x speedup, 280 Mcells/s)
-//! - Phase 1.4-1.7 (Parameter Sweeps + Analysis): <U+26A0> IN PROGRESS
-//! - Phase 1.9-1.11 (GPU Percolation + Strong Lambda): <U+2610> PENDING
+//! - Phase 0 (Tier 1 Foundation): ✓ COMPLETE
+//! - Phase 1 Weeks 1-3 (Infrastructure): ✓ COMPLETE (127 tests passing)
+//! - Phase 1 Week 4 (E-027 Experiment): ⚠ IN PROGRESS (partial validation)
+//! - Phase 1.8 (GPU LBM): ✓ COMPLETE (16x speedup, 280 Mcells/s)
+//! - Phase 1.4-1.7 (Parameter Sweeps + Analysis): ⚠ IN PROGRESS
+//! - Phase 1.9-1.11 (GPU Percolation + Strong Lambda): ☐ PENDING
 //!
 //! ---
 //!
@@ -30,33 +30,33 @@
 //!
 //! ```ignore
 //! Phase 0: Foundation (COMPLETE 2026-02-06)
-//! <U+2514><U+2500>> cosmic_scheduler crate (38 tests)
+//! └─> cosmic_scheduler crate (38 tests)
 //!
 //! Phase 1 Week 1: Imbalance Solver (COMPLETE 2026-02-10)
-//! <U+2514><U+2500>> sign_imbalance signed_graph + balance (14 tests)
+//! └─> sign_imbalance signed_graph + balance (14 tests)
 //!
 //! Phase 1 Week 2: LBM Refactoring (COMPLETE 2026-02-11)
-//! <U+2514><U+2500>> lbm_3d two-phase system (61 tests)
+//! └─> lbm_3d two-phase system (61 tests)
 //!
 //! Phase 1 Week 3: Imbalance-Viscosity Bridge (COMPLETE 2026-02-11)
-//! <U+2514><U+2500>> ImbalanceViscosityBridge + SedenionField (22 tests)
+//! └─> ImbalanceViscosityBridge + SedenionField (22 tests)
 //!
 //! Phase 1 Week 4: E-027 Experiment (IN PROGRESS 2026-02-11..present)
-//! <U+251C><U+2500>> E-027 baseline run: FAILED (p=0.805 at 32^3, <U+03BB>=5.0)
-//! <U+251C><U+2500>> Phase 1.4.1 lambda sweep: IN PROGRESS
-//! <U+251C><U+2500>> Phase 1.4.3 grid sweep: PENDING
-//! <U+2514><U+2500>> Phase 1.5-1.6 analytical work: PENDING
+//! ├─> E-027 baseline run: FAILED (p=0.805 at 32^3, λ=5.0)
+//! ├─> Phase 1.4.1 lambda sweep: IN PROGRESS
+//! ├─> Phase 1.4.3 grid sweep: PENDING
+//! └─> Phase 1.5-1.6 analytical work: PENDING
 //!
 //! Phase 1.8: GPU LBM (COMPLETE 2026-02-12)
-//! <U+251C><U+2500>> lbm_3d_cuda crate (4 GPU tests, 424 equivalence tests)
-//! <U+251C><U+2500>> GPU-CPU equivalence: VERIFIED (tolerance 1e-3)
-//! <U+251C><U+2500>> Performance: 16x speedup, 280-285 Mcells/s plateau
-//! <U+2514><U+2500>> Commit 305ac498 (1845 lines added)
+//! ├─> lbm_3d_cuda crate (4 GPU tests, 424 equivalence tests)
+//! ├─> GPU-CPU equivalence: VERIFIED (tolerance 1e-3)
+//! ├─> Performance: 16x speedup, 280-285 Mcells/s plateau
+//! └─> Commit 305ac498 (1845 lines added)
 //!
 //! Phase 1.9-1.11: GPU Percolation + Strong Lambda (PENDING)
-//! <U+251C><U+2500>> sign_imbalance_cuda crate: NOT STARTED
-//! <U+251C><U+2500>> GPU percolation detection: NOT STARTED
-//! <U+2514><U+2500>> Strong lambda validation (<U+03BB>=50, <U+03BB>=100): BLOCKED by 1.9
+//! ├─> sign_imbalance_cuda crate: NOT STARTED
+//! ├─> GPU percolation detection: NOT STARTED
+//! └─> Strong lambda validation (λ=50, λ=100): BLOCKED by 1.9
 //!
 //! Phase 2-4: Future Theses (BLOCKED by Phase 1 completion)
 //! ```ignore
@@ -67,7 +67,7 @@
 //!
 //! ### Phase 0: Cosmic Scheduler (Tier 1 Foundation)
 //!
-//! **Status**: <U+2713> COMPLETE (2026-02-06)
+//! **Status**: ✓ COMPLETE (2026-02-06)
 //! **Deliverables**: `crates/cosmic_scheduler` (38 tests passing)
 //!
 //! **Key Achievement**: Extracted `PhaseScheduler` trait from ancient_compute 4-bit
@@ -79,20 +79,20 @@
 //!
 //! **Claims Verified**:
 //! - CRI-001: Ancient Compute 4-bit ISA timing extraction
-//! - CRI-002: LBM collision/streaming isomorphism (<U+03C6><U+2081>/<U+03C6><U+2082> phases)
+//! - CRI-002: LBM collision/streaming isomorphism (φ₁/φ₂ phases)
 //!
 //! ---
 //!
 //! ### Phase 1 Week 1: Imbalance Solver
 //!
-//! **Status**: <U+2713> COMPLETE (2026-02-10)
+//! **Status**: ✓ COMPLETE (2026-02-10)
 //! **Deliverables**:
 //! - `crates/sign_imbalance/src/signed_graph.rs` (237 lines)
 //! - `crates/sign_imbalance/src/balance.rs` (334 lines)
 //!
 //! **Test Coverage**: 14 tests passing
 //! - Harary-Zaslavsky exact solver (8 nodes exhaustive)
-//! - Greedy O(n<U+00B2>) heuristic for large graphs
+//! - Greedy O(n²) heuristic for large graphs
 //! - Simulated annealing for optimization
 //! - Edge signing and balance index computation
 //!
@@ -105,7 +105,7 @@
 //!
 //! ### Phase 1 Week 2: LBM 3D Refactoring
 //!
-//! **Status**: <U+2713> COMPLETE (2026-02-11)
+//! **Status**: ✓ COMPLETE (2026-02-11)
 //! **Deliverables**:
 //! - `crates/lbm_3d` full refactoring
 //! - D3Q19 discrete velocity lattice
@@ -117,9 +117,9 @@
 //! - Phase coordination tests: TwoPhaseSystem trait
 //!
 //! **Collision Operator**: BGK single-relaxation-time
-//! - <U+03C9> = 1/<U+03C4> (relaxation frequency)
-//! - <U+03C4> = 3<U+03BD> + 0.5 (Chapman-Enskog relation)
-//! - Equilibrium distribution: f^eq = w_i <U+03C1> (1 + 3u<U+00B7>c_i + ...)
+//! - ω = 1/τ (relaxation frequency)
+//! - τ = 3ν + 0.5 (Chapman-Enskog relation)
+//! - Equilibrium distribution: f^eq = w_i ρ (1 + 3u·c_i + ...)
 //!
 //! **Streaming**: Exact neighbor propagation along 19 velocities
 //!
@@ -127,7 +127,7 @@
 //!
 //! ### Phase 1 Week 3: Imbalance-Viscosity Bridge
 //!
-//! **Status**: <U+2713> COMPLETE (2026-02-11)
+//! **Status**: ✓ COMPLETE (2026-02-11)
 //! **Deliverables**:
 //! - `crates/sign_imbalance/src/bridge.rs` (284 lines)
 //! - SedenionField 3D lattice abstraction
@@ -137,23 +137,23 @@
 //! - Field creation tests (uniform, random, gradient)
 //! - Imbalance linearization (Harary-Zaslavsky per cell)
 //! - Bridge transformation (exponential coupling law)
-//! - Integration tests (field <U+2192> imbalance <U+2192> viscosity)
+//! - Integration tests (field → imbalance → viscosity)
 //!
-//! **Key Equation**: <U+03BD>(x) = <U+03BD>_base <U+00B7> exp(-<U+03BB> <U+00B7> (F(x) - 3/8)<U+00B2>)
-//! - <U+03BD>_base = 0.333 (lattice units, typical)
-//! - <U+03BB> = coupling strength (parameter to sweep)
+//! **Key Equation**: ν(x) = ν_base · exp(-λ · (F(x) - 3/8)²)
+//! - ν_base = 0.333 (lattice units, typical)
+//! - λ = coupling strength (parameter to sweep)
 //! - 3/8 = imbalance attractor (equilibrium imbalance)
 //!
 //! **Behavior**:
-//! - F = 3/8 <U+2192> <U+03BD> = <U+03BD>_base (minimal perturbation)
-//! - F <U+2192> 0 or F <U+2192> 1 <U+2192> <U+03BD> <U+2192> 0 (strong suppression)
+//! - F = 3/8 → ν = ν_base (minimal perturbation)
+//! - F → 0 or F → 1 → ν → 0 (strong suppression)
 //! - Exponential form ensures smooth, non-negative viscosity
 //!
 //! ---
 //!
 //! ### Phase 1.8: GPU LBM Infrastructure
 //!
-//! **Status**: <U+2713> COMPLETE (2026-02-12, commit 305ac498)
+//! **Status**: ✓ COMPLETE (2026-02-12, commit 305ac498)
 //! **Deliverables**: `crates/lbm_3d_cuda` (1845 lines)
 //!
 //! **Sub-Phases**:
@@ -161,7 +161,7 @@
 //! #### Phase 1.8.1: GPU Solver Implementation
 //! - CUDA D3Q19 kernels via cudarc (runtime NVRTC compilation)
 //! - Fused collision-streaming (no explicit streaming kernel)
-//! - Spatially-varying viscosity (per-cell <U+03C4> field)
+//! - Spatially-varying viscosity (per-cell τ field)
 //! - TwoPhaseSystem trait integration
 //!
 //! **Files**:
@@ -181,39 +181,39 @@
 //! - `tests/test_debug_init.rs` (66 lines)
 //!
 //! #### Phase 1.8.3: GPU Performance Benchmarking
-//! - Comprehensive suite: 32<U+00B3>-256<U+00B3> <U+00D7> 2500-10K steps (20 configs)
-//! - CPU vs GPU for 32<U+00B3>, 64<U+00B3>
-//! - GPU-only exhaustive for 128<U+00B3>, 256<U+00B3>, 384<U+00B3>
-//! - 256<U+00B3> <U+00D7> 10K averaged: 560.6<U+00B1>16.9s (5 runs)
+//! - Comprehensive suite: 32³-256³ × 2500-10K steps (20 configs)
+//! - CPU vs GPU for 32³, 64³
+//! - GPU-only exhaustive for 128³, 256³, 384³
+//! - 256³ × 10K averaged: 560.6±16.9s (5 runs)
 //!
 //! **Performance Summary**:
 //! | Grid | Steps | CPU (s) | GPU (s) | Speedup | Throughput |
 //! |------|-------|---------|---------|---------|------------|
-//! | 32<U+00B3>  | 2500  | 5.359   | 0.559   | 9.58x   | 146 Mcells/s |
-//! | 64<U+00B3>  | 2500  | 43.624  | 3.041   | 14.34x  | 274 Mcells/s |
-//! | 128<U+00B3> | 2500  | 352.179 | 22.085  | 15.94x  | 237 Mcells/s |
-//! | 256<U+00B3> | 10000 | N/A     | 560.6<U+00B1>17| ~16x    | 299 Mcells/s |
+//! | 32³  | 2500  | 5.359   | 0.559   | 9.58x   | 146 Mcells/s |
+//! | 64³  | 2500  | 43.624  | 3.041   | 14.34x  | 274 Mcells/s |
+//! | 128³ | 2500  | 352.179 | 22.085  | 15.94x  | 237 Mcells/s |
+//! | 256³ | 10000 | N/A     | 560.6±17| ~16x    | 299 Mcells/s |
 //!
 //! **Key Findings**:
-//! - Asymptotic speedup: ~16x for grids <U+2265>128<U+00B3>
+//! - Asymptotic speedup: ~16x for grids ≥128³
 //! - GPU throughput plateau: ~280-285 Mcells/s (compute-bound, not bandwidth)
-//! - 256<U+00B3> production runs feasible: <10 minutes per 10K-step evolution
-//! - Memory: 3 GB for 256<U+00B3> (well within 12 GB RTX 4070 Ti limit)
+//! - 256³ production runs feasible: <10 minutes per 10K-step evolution
+//! - Memory: 3 GB for 256³ (well within 12 GB RTX 4070 Ti limit)
 //!
 //! **Registry**:
 //! - `registry/lbm_gpu_performance.toml` (139 lines, 9 canonical entries)
 //! - Hardware: NVIDIA RTX 4070 Ti (7680 CUDA cores, 504 GB/s)
-//! - Platform guidelines: CPU for <U+2264>64<U+00B3>, GPU strongly preferred for <U+2265>128<U+00B3>
+//! - Platform guidelines: CPU for ≤64³, GPU strongly preferred for ≥128³
 //!
 //! ---
 //!
 //! ### Phase 1.4: E-027 Parameter Sweeps
 //!
-//! **Status**: <U+26A0> IN PROGRESS (partial results)
+//! **Status**: ⚠ IN PROGRESS (partial results)
 //!
 //! #### Phase 1.4.1: Lambda Scaling (Task #39 - IN PROGRESS)
 //!
-//! **Objective**: Systematically explore <U+03BB> <U+2208> [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
+//! **Objective**: Systematically explore λ ∈ [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
 //!
 //! **Current Results** (1/8 runs completed):
 //! ```ignore
@@ -231,28 +231,28 @@
 //! p_value = 0.900990099009901  # FAILED (>> 0.05)
 //! ```ignore
 //!
-//! **Status**: **E-027 FAILED at <U+03BB>=5.0, 32<U+00B3> grid**
+//! **Status**: **E-027 FAILED at λ=5.0, 32³ grid**
 //! - Correlation NOT significant (p=0.805 >> 0.05)
 //! - Null model also non-significant (p=0.901)
-//! - Likely causes: Grid too coarse (32<U+00B3>), lambda suboptimal
+//! - Likely causes: Grid too coarse (32³), lambda suboptimal
 //!
-//! **Action Required**: Complete full lambda sweep at 64<U+00B3> resolution
+//! **Action Required**: Complete full lambda sweep at 64³ resolution
 //!
 //! #### Phase 1.4.2: LBM Evolution Time (Task #40 - COMPLETE)
-//! - Key finding: 2500 steps sufficient for 64<U+00B3> convergence
+//! - Key finding: 2500 steps sufficient for 64³ convergence
 //!
 //! #### Phase 1.4.3: Grid Resolution (Task #41 - PENDING)
-//! - Planned: 32<U+00B3>, 48<U+00B3>, 64<U+00B3>, 96<U+00B3>, 128<U+00B3> sweep
-//! - Fixed <U+03BB>=1.0 (will update based on 1.4.1 results)
+//! - Planned: 32³, 48³, 64³, 96³, 128³ sweep
+//! - Fixed λ=1.0 (will update based on 1.4.1 results)
 //!
 //! ---
 //!
 //! ### Phase 1.5: Analytical Investigation (ALL PENDING)
 //!
 //! #### Phase 1.5.1: Analytical Lambda Derivation (Task #42)
-//! - Derive <U+03BB> from imbalance energy <U+0394>E_F and thermal energy kT_eff
+//! - Derive λ from imbalance energy ΔE_F and thermal energy kT_eff
 //! - Expected range: 0.5-5.0 for typical materials
-//! - Compare to empirical optimal <U+03BB> from Phase 1.4.1
+//! - Compare to empirical optimal λ from Phase 1.4.1
 //!
 //! #### Phase 1.5.2: Sedenion Field Spatial Structure (Task #43)
 //! - Autocorrelation function C(r)
@@ -260,7 +260,7 @@
 //! - Fractal dimension via box-counting
 //!
 //! #### Phase 1.5.3: LBM-Tau Coupling Verification (Task #44)
-//! - Verify Chapman-Enskog: <U+03BD> = (<U+03C4> - 0.5) / 3 exactly
+//! - Verify Chapman-Enskog: ν = (τ - 0.5) / 3 exactly
 //! - Poiseuille flow effective viscosity measurements
 //!
 //! #### Phase 1.5.4: Alternative Viscosity Laws (Task #45)
@@ -273,7 +273,7 @@
 //!
 //! #### Phase 1.6.1: Parameter Sweep Synthesis (Task #46)
 //! - Aggregate Phase 1.4 results
-//! - Recommend optimal (<U+03BB>, grid, steps) for Phase 1.11
+//! - Recommend optimal (λ, grid, steps) for Phase 1.11
 //!
 //! #### Phase 1.6.2: Analytical Investigation Synthesis (Task #47)
 //! - Integrate Phase 1.5 findings with E-027 empirical results
@@ -284,20 +284,20 @@
 //! ### Phase 1.7: Phase 2 Readiness Gate (Task #48 - PENDING)
 //!
 //! **Gate Criteria**:
-//! 1. <U+2713> Phase 1.1-1.3: Infrastructure complete
-//! 2. <U+2713> Phase 1.8: GPU LBM complete
-//! 3. <U+26A0> Phase 1.4-1.6: Parameter sweeps + analysis IN PROGRESS
-//! 4. <U+2610> Phase 1.9: GPU percolation BLOCKED
-//! 5. <U+2610> Phase 1.11: Strong lambda validation BLOCKED
+//! 1. ✓ Phase 1.1-1.3: Infrastructure complete
+//! 2. ✓ Phase 1.8: GPU LBM complete
+//! 3. ⚠ Phase 1.4-1.6: Parameter sweeps + analysis IN PROGRESS
+//! 4. ☐ Phase 1.9: GPU percolation BLOCKED
+//! 5. ☐ Phase 1.11: Strong lambda validation BLOCKED
 //!
 //! **Test Coverage**: 166+ Phase 1 tests (target: 200+)
 //! **Current**: ~140 tests (cosmic_scheduler 38 + lbm_3d 61 + sign_imbalance 22 + lbm_3d_cuda 4 + framework 15)
 //!
 //! **Documentation**:
-//! - <U+2713> PHASE1_REMAINING_ROADMAP.md (comprehensive scope)
-//! - <U+2610> PARAMETER_SWEEP_SYNTHESIS.md (awaiting Phase 1.4 completion)
-//! - <U+2610> ANALYTICAL_SYNTHESIS.md (awaiting Phase 1.5 completion)
-//! - <U+2713> GPU benchmark documentation (README + registry)
+//! - ✓ PHASE1_REMAINING_ROADMAP.md (comprehensive scope)
+//! - ☐ PARAMETER_SWEEP_SYNTHESIS.md (awaiting Phase 1.4 completion)
+//! - ☐ ANALYTICAL_SYNTHESIS.md (awaiting Phase 1.5 completion)
+//! - ✓ GPU benchmark documentation (README + registry)
 //!
 //! **Status**: BLOCKED by Phase 1.4-1.6 completion
 //!
@@ -308,7 +308,7 @@
 //! #### Phase 1.9.1: Create sign_imbalance_cuda crate (Task #52)
 //! - GPU BFS for connected component detection
 //! - Parallel Welch's t-test for correlation
-//! - Target: 10-100x speedup vs CPU for 256<U+00B3>
+//! - Target: 10-100x speedup vs CPU for 256³
 //!
 //! **Challenges**:
 //! - CUDA BFS non-trivial (requires atomics + level synchronization)
@@ -327,7 +327,7 @@
 //!
 //! - Task #54: stats_core_cuda (GPU Besag-Clifford)
 //! - Task #55: gororoba_gpu orchestration layer
-//! - Task #56: Full GPU pipeline (Sedenion <U+2192> LBM <U+2192> percolation)
+//! - Task #56: Full GPU pipeline (Sedenion → LBM → percolation)
 //!
 //! ---
 //!
@@ -335,13 +335,13 @@
 //!
 //! **Status**: BLOCKED by Phase 1.9 completion
 //!
-//! #### Phase 1.11.1: <U+03BB>=50 Validation (Task #57)
-//! - Configuration: 256<U+00B3> <U+00D7> 10K steps, <U+03BB>=50.0
+//! #### Phase 1.11.1: λ=50 Validation (Task #57)
+//! - Configuration: 256³ × 10K steps, λ=50.0
 //! - Target: p < 0.001 (very strong validation)
 //! - Runtime: ~10 minutes (GPU-accelerated)
 //!
-//! #### Phase 1.11.2: <U+03BB>=100 Validation (Task #58)
-//! - Configuration: 256<U+00B3> <U+00D7> 10K steps, <U+03BB>=100.0
+//! #### Phase 1.11.2: λ=100 Validation (Task #58)
+//! - Configuration: 256³ × 10K steps, λ=100.0
 //! - Target: p < 0.0001 (extremely strong validation)
 //! - Risk: LBM instability from extreme viscosity gradients
 //! - Mitigation: Viscosity clamping + gradient smoothing
@@ -422,12 +422,12 @@
 //! - **Impact**: MEDIUM (delays strong lambda validation)
 //! - **Likelihood**: MEDIUM (CUDA BFS non-trivial)
 //! - **Mitigation**: Use established parallel BFS algorithms (e.g., Merrill-Garland)
-//! - **Fallback**: CPU percolation at 256<U+00B3> (feasible but slower)
+//! - **Fallback**: CPU percolation at 256³ (feasible but slower)
 //!
 //! ### Moderate Risks
 //!
 //! **Risk 3: LBM Instability at Strong Lambda**
-//! - **Impact**: MEDIUM (limits <U+03BB>=100 validation)
+//! - **Impact**: MEDIUM (limits λ=100 validation)
 //! - **Likelihood**: MEDIUM (extreme gradients)
 //! - **Mitigation**: Viscosity clamping + gradient smoothing
 //! - **Acceptance**: Document stability boundary as finding
@@ -443,12 +443,12 @@
 //! ## Next Immediate Actions (Priority Order)
 //!
 //! 1. **Complete Lambda Sweep** (Task #39):
-//! >  - Run 7 remaining <U+03BB> values at 64<U+00B3> resolution
-//! >  - Analyze results, identify optimal <U+03BB>
+//! >  - Run 7 remaining λ values at 64³ resolution
+//! >  - Analyze results, identify optimal λ
 //! >  - Update E-027 registry entries
 //!
 //! 2. **Start Grid Resolution Sweep** (Task #41):
-//! >  - 32<U+00B3>, 48<U+00B3>, 64<U+00B3>, 96<U+00B3>, 128<U+00B3> with optimal <U+03BB> from step 1
+//! >  - 32³, 48³, 64³, 96³, 128³ with optimal λ from step 1
 //! >  - Validate correlation robustness across resolutions
 //!
 //! 3. **Begin Analytical Lambda Derivation** (Task #42):
@@ -488,17 +488,17 @@
 //! ## Success Metrics (Phase 1 Complete)
 //!
 //! **Quantitative (PASS/FAIL)**:
-//! - <U+2713> GPU throughput <U+2265>280 Mcells/s: ACHIEVED (285 Mcells/s)
-//! - <U+2610> E-027 p-value <0.05: FAILED (p=0.805 at one config)
-//! - <U+2610> 200+ Phase 1 tests passing: 140/200 (70%)
-//! - <U+2713> Zero clippy warnings: MAINTAINED
-//! - <U+2610> Strong lambda validation (<U+03BB>=50, p<0.001): BLOCKED
+//! - ✓ GPU throughput ≥280 Mcells/s: ACHIEVED (285 Mcells/s)
+//! - ☐ E-027 p-value <0.05: FAILED (p=0.805 at one config)
+//! - ☐ 200+ Phase 1 tests passing: 140/200 (70%)
+//! - ✓ Zero clippy warnings: MAINTAINED
+//! - ☐ Strong lambda validation (λ=50, p<0.001): BLOCKED
 //!
 //! **Qualitative**:
-//! - <U+2713> GPU infrastructure operational: YES
-//! - <U+2610> Theory-experiment concordance: PENDING (Phase 1.5-1.6)
-//! - <U+2610> Parameter space topology understood: IN PROGRESS (Phase 1.4)
-//! - <U+2610> Thesis 1 validated with high confidence: NOT YET
+//! - ✓ GPU infrastructure operational: YES
+//! - ☐ Theory-experiment concordance: PENDING (Phase 1.5-1.6)
+//! - ☐ Parameter space topology understood: IN PROGRESS (Phase 1.4)
+//! - ☐ Thesis 1 validated with high confidence: NOT YET
 //!
 //! **Timeline**:
 //! - Target: May 17, 2026 (Week 16)

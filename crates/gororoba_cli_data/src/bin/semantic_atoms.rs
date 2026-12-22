@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, bail};
 use clap::Parser;
+use gororoba_cli_data::equation_operators::{spell_operators, split_relation};
 use provenance_store::ProvenanceStore;
 use regex::Regex;
 use std::{
@@ -379,7 +380,7 @@ fn load_narrative_sources(repo_root: &Path) -> Result<Vec<NarrativeSource>> {
 fn extract_equation_atoms_v2(sources: &[NarrativeSource]) -> Result<Vec<EquationAtomV2>> {
     let heading_re = Regex::new(r"^(#{1,6})\s+(.+?)\s*$")?;
     let inline_math_re = Regex::new(r"\$([^$\n]{2,260})\$")?;
-    let alpha_re = Regex::new(r"[A-Za-z_\\]")?;
+    let alpha_re = Regex::new(r"[\p{Alphabetic}_\\]")?;
     let claim_id_re = Regex::new(r"\bC-\d{3,}\b")?;
     let mut atoms = Vec::new();
     let mut seen = BTreeSet::new();
@@ -1139,19 +1140,14 @@ fn extract_claim_links(text: &str) -> Result<Vec<String>> {
 }
 
 fn parse_relation(expr: &str) -> (String, String, String) {
-    for token in ["<=", ">=", "!=", "->", "="] {
-        if let Some((lhs, rhs)) = expr.split_once(token) {
-            let lhs_c = collapse(lhs);
-            let rhs_c = collapse(rhs);
-            if !lhs_c.is_empty() {
-                return (token.to_string(), lhs_c, rhs_c);
-            }
-        }
+    if let Some((relation, lhs, rhs)) = split_relation(expr) {
+        return (relation.to_string(), collapse(lhs), collapse(rhs));
     }
     ("implicit".to_string(), collapse(expr), String::new())
 }
 
 fn infer_equation_kind(expr: &str) -> String {
+    let expr = spell_operators(expr);
     let lowered = expr.to_lowercase();
     if expr.contains("->") {
         "mapping_relation".to_string()
@@ -1171,7 +1167,7 @@ fn infer_equation_kind(expr: &str) -> String {
 }
 
 fn extract_symbols(expr: &str) -> Result<(Vec<String>, Vec<String>)> {
-    let identifier_re = Regex::new(r"\b[A-Za-z_][A-Za-z0-9_]*\b")?;
+    let identifier_re = Regex::new(r"\b[\p{Alphabetic}_]\w*\b")?;
     let number_re = Regex::new(r"\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b")?;
     let latex_cmd_re = Regex::new(r"\\([A-Za-z]+)")?;
     let stopwords = BTreeSet::from([
@@ -1256,11 +1252,11 @@ fn symbol_category(symbol: &str) -> String {
         "operator_or_function".to_string()
     } else if symbol.starts_with("mathbb") {
         "set_marker".to_string()
-    } else if symbol.len() == 1 && symbol.chars().all(|ch| ch.is_ascii_alphabetic()) {
+    } else if symbol.chars().count() == 1 && symbol.chars().all(char::is_alphabetic) {
         "scalar_variable".to_string()
     } else if symbol.contains('_') {
         "indexed_symbol".to_string()
-    } else if symbol.chars().all(|ch| ch.is_ascii_uppercase()) {
+    } else if symbol.chars().all(char::is_uppercase) {
         "constant_or_group".to_string()
     } else {
         "identifier".to_string()

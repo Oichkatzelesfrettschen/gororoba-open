@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, bail};
 use clap::{Args, Parser, Subcommand};
+use gororoba_cli_data::equation_operators::{spell_operators, split_relation};
 use provenance_core::ClaimRecord;
 use provenance_store::ProvenanceStore;
 use regex::Regex;
@@ -796,7 +797,7 @@ fn extract_equations_from_source(doc: &SourceDoc) -> Result<Vec<EquationAtom>> {
         }
         if !candidate
             .chars()
-            .any(|ch| ch.is_ascii_alphabetic() || ch == '_')
+            .any(|ch| ch.is_alphabetic() || ch == '_')
         {
             continue;
         }
@@ -1528,6 +1529,7 @@ fn extract_bold_token(text: &str) -> Option<String> {
 }
 
 fn classify_equation(expr: &str) -> String {
+    let expr = spell_operators(expr);
     if expr.contains("->") {
         return "mapping_relation".to_string();
     }
@@ -1547,20 +1549,14 @@ fn classify_equation(expr: &str) -> String {
 }
 
 fn parse_relation(expr: &str) -> (String, String, String) {
-    for token in ["<=", ">=", "!=", "->", "="] {
-        if let Some((lhs, rhs)) = expr.split_once(token) {
-            let lhs_clean = collapse_ws(lhs);
-            let rhs_clean = collapse_ws(rhs);
-            if !lhs_clean.is_empty() {
-                return (token.to_string(), lhs_clean, rhs_clean);
-            }
-        }
+    if let Some((relation, lhs, rhs)) = split_relation(expr) {
+        return (relation.to_string(), collapse_ws(lhs), collapse_ws(rhs));
     }
     ("implicit".to_string(), collapse_ws(expr), String::new())
 }
 
 fn extract_symbol_roles(expr: &str) -> Result<(Vec<String>, Vec<String>)> {
-    let identifier_re = Regex::new(r"\b[A-Za-z_][A-Za-z0-9_]*\b")?;
+    let identifier_re = Regex::new(r"\b[\p{Alphabetic}_]\w*\b")?;
     let number_re = Regex::new(r"\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b")?;
     Ok((
         sorted_unique_regex(expr, &identifier_re),
