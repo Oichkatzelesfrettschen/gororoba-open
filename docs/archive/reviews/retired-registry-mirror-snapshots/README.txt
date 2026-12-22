@@ -46,7 +46,9 @@ and registry/reports_narratives.toml holds the claim candidates.
 
 docs_insights: registry/insights.toml holds a row for each of its 149 insight
 ids. The long-form text of I-012 to I-016 accounts for 1969 of the 2805
-sequences found only in the page; those rows keep a shorter text.
+sequences found only in the page; those rows keep a shorter text. The branch
+archive/meta holds that text at commit f7bfe3aa,
+archive/insights/I-012-to-I-016-long-form.txt.
 
 ci_cd_architecture: the page describes the Python pipeline of a backup of
 another project, taken on 2026-02-13. Nothing in this repository runs it.
@@ -60,3 +62,29 @@ the path-hygiene baseline loses one entry. Every part held.
 
 No tracked file of gororoba-open, gororoba-quantum or gororoba-math names the
 sha256 of any of the five files.
+
+Owner decisions, 2026-12-22
+---------------------------
+
+- docs_insights: move the write-ups of I-012 to I-016 to an archive branch.
+- ci_cd_architecture: Git history only.
+- AGENTS.md: land the exception for the static snapshots.
+- The other 297 snapshots stay; each group waits for its own decision.
+
+Review
+------
+
+Tier T3 (over 300 changed lines). Both readers read 8893a667 on brief.txt
+beside this file.
+
+1. agy, gemini-4-neon-low: no finding on claims 1 to 6.
+2. opencode-go/subq-savant-1.4-free, high effort, without Git access: no
+   defect. It left the blob ids of claim 5 and the exclusivity of claim 6
+   unverified. git rev-parse at 131ed01c prints the five blob ids above, and
+   the diff of registry/knowledge_sources.toml changes rows DOC-0002 and
+   DOC-0003 alone.
+3. The same reader notes that the brief counts two source registries and this
+   record names a third file. registry/insights.toml holds the ids and
+   summaries of docs_insights, not its text, so the count stands.
+
+The owner chose no further readers.
