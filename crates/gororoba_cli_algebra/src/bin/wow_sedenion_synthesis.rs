@@ -223,6 +223,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             for record in rdr.records() {
                 let rec = record?;
                 if let Ok(v) = rec[1].parse::<f64>() {
+                    if !v.is_finite() {
+                        let n = signal.len();
+                        return Err(format!("non-finite value after {n} samples").into());
+                    }
                     signal.push(v);
                 }
             }

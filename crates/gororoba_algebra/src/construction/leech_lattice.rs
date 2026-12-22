@@ -552,15 +552,23 @@ mod tests {
     }
 
     #[test]
-    fn test_cvp_is_exact_at_the_range_limit() {
-        let basis = LeechBasis::new();
-        // 2^41 e_0 in units of 1/sqrt(8) is a lattice vector: 2^41 is a multiple of 8.
-        let mut target = [0.0; 24];
-        target[0] = 2f64.powi(41) / 8f64.sqrt();
-        assert!(target[0] <= MAX_COORDINATE);
-        let result = basis.cvp(&target);
+    fn test_cvp_is_exact_near_the_range_limit() {
+        // The row (1, ..., 1, -3) translated by 2^41 (1, ..., 1), in units of 1/sqrt(8).
+        let mut x = [(1i64 << 41) + 1; 24];
+        x[23] -= 4;
+        assert!(is_leech_vector_sqrt8(&x));
+        let target = x.map(|v| v as f64 / 8f64.sqrt());
+        assert!(
+            target
+                .iter()
+                .all(|v| *v > MAX_COORDINATE / 2.0 && *v <= MAX_COORDINATE)
+        );
+        let result = LeechBasis::new().cvp(&target);
         assert_eq!(result.classification, HoleType::LatticePoint);
-        assert_eq!(result.nearest_point[1..], [0.0; 23]);
+        let found = result
+            .nearest_point
+            .map(|v| (v * 8f64.sqrt()).round() as i64);
+        assert_eq!(found, x);
     }
 
     #[test]
