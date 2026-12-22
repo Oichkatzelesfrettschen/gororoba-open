@@ -33,8 +33,10 @@ Findings and dispositions
 5. Savant 4 and 10, the table length was explained by overflow: fixed.
 6. Savant 7, legacy_crossval.rs held wrong values for c(8) and c(10):
    fixed; a separate Python expansion gives 401490886656000 and
-   22567393309593600. The other helpers it names use
-   usize or f64, or copy the table.
+   22567393309593600. The text on the c(10) error of the legacy CSV now says
+   2.5 percent. The file's earlier digest stands in the source list of the
+   audit insight-reference-role-pilot, a snapshot that no check reads. The
+   other helpers Savant names use usize or f64, or copy the table.
 7. Savant 9, the split tests a sum: the test text claims the dimensions alone.
 8. Savant 8, the derivation in the comment differed from the code: fixed with
    finding 1.

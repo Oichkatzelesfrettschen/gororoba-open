@@ -1260,10 +1260,10 @@ mod tests {
         }
 
         // Most entries match well but c(10) has a discrepancy
-        // CSV says 23123279.479... while j_coeffs[9]/1e9 = 22312779.956...
-        // This is a ~3.6% error -- likely a data entry mistake in the legacy CSV.
+        // CSV says 23123279.479... while j_coeffs[9]/1e9 = 22567393.309...
+        // This is a ~2.5% error -- likely a data entry mistake in the legacy CSV.
         eprintln!("Max relative error: {:.4e}", max_rel_err);
-        eprintln!("NOTE: c(10) has ~3.6% error in legacy CSV (23123279 vs 22312779)");
+        eprintln!("NOTE: c(10) has ~2.5% error in legacy CSV (23123279 vs 22567393)");
 
         // Verify the first 8 coefficients match to within 0.01%
         for n in 0..8 {
