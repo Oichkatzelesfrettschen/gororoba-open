@@ -21,9 +21,10 @@ Validation on the build VM at 58d0a3d7 with the database edits applied.
 - verify-registry-mirror-freshness, default and --emit-legacy forms: exit 0.
 - Known-bad input: one byte appended to docs/tickets/
   TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md, which the claim-tickets job owns, makes
-  the --emit-legacy form exit 1 and name that file. With the unit test
-  untracked_legacy_outputs_are_skipped_and_the_rest_compared this closes the
-  missing-regression residual of registry-retire-legacy-emitters.
+  the --emit-legacy form exit 1 and name that file. This control ran once, by
+  hand. The unit test untracked_legacy_outputs_are_skipped_and_the_rest_compared
+  already asserts that a stale tracked legacy output is reported, so this branch
+  adds no test for the residual of registry-retire-legacy-emitters.
 - verify-artifact-source-of-truth: exit 1 in a fresh clone, on generated data
   files under data/ that git does not track. The titles are outside what it
   reports. A host that holds those files: not run.
@@ -47,3 +48,5 @@ Local review (head 5f0fd87b, tier T2, one brief with five claims).
   since its sandbox refused sqlite3 (agy ran the comparison). It calls claim 1
   falsified by docs_external_sources_wow_signal_sources.rs. Boundary: that file is
   one of the unwritten mirrors the claim excludes and "Residual" names.
+- Advisor, last: nothing in the diff blocks; it asked for the exact wording on the
+  known-bad control above.
