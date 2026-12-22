@@ -217,7 +217,7 @@ fn bench_twisted_left_operator() {
         });
         let apply_cd = min_of(&mut || {
             for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
-                cd_multiply_into(y, black_box(x), o, &mut workspace);
+                cd_multiply_into(y, x, o, &mut workspace);
             }
             black_box(&mut out);
         });
