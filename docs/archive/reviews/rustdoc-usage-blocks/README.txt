@@ -13,8 +13,12 @@ The change moves the usage lines of `paper-fetcher` and `lit-search` into `text`
 
 | # | Reader | Finding | Disposition |
 |---|---|---|---|
-| 1 | agy, Savant | `crates/lit_search/src/main.rs:6` holds a quoted bare URL, so the claim that no other doc line fails is false | Fixed in bc1b26d4. The search behind the claim excluded a URL after a quotation mark. `cargo doc` skips that binary while it shares its name with the library, so the hosted log at beaa7a8a2 lists the `paper-fetcher` error alone |
+| 1 | agy, Savant | `crates/lit_search/src/main.rs:6` holds a quoted bare URL, so the claim that no other doc line fails is false | Fixed in bc1b26d4. The search behind the claim excluded a URL after a quotation mark. The hosted log at beaa7a8a2 lists the `paper-fetcher` error alone; an inference is that `cargo doc` skips a binary that shares its name with its library |
 
 ## Checks
 
-`rustdoc --edition=2024 -D warnings` on the module comment of each file: one `bare_urls` error on `main` and none on this branch. A second scan of every tracked Rust source outside `vendor/` and the generated mirrors finds no further bare URL in a doc comment.
+`rustdoc --edition=2024 -D warnings` on the module comment of each file: one `bare_urls` error on `main` and none on this branch. A second scan of every tracked Rust source outside `vendor/` and the generated mirrors finds one further line, `crates/data_core/src/catalogs/mms_fetch.rs:128`, which opens a code span that closes on a later line; the hosted log documents that crate without an error.
+
+## Advisor
+
+The Advisor read the diff after both readers and confirmed finding 1 and its disposition.
