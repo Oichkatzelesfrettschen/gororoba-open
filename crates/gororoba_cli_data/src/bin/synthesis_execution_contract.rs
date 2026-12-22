@@ -1,3 +1,4 @@
+use text_policy::{clean_text, ensure_emoji_free};
 use anyhow::{Context, Result, bail};
 use chrono::{NaiveDate, Timelike, Utc};
 use clap::Parser;
@@ -277,7 +278,7 @@ fn render_report(
     }
 
     let rendered = format!("{}\n", lines.join("\n"));
-    assert_ascii(&rendered, "synthesis execution contract output")?;
+    ensure_emoji_free(&rendered, "synthesis execution contract output")?;
     Ok(rendered)
 }
 
@@ -286,24 +287,13 @@ fn excerpt(text: &str, limit: usize) -> String {
     if normalized.is_empty() {
         return String::new();
     }
-    let trimmed = if normalized.len() > limit {
-        format!("{}\n...[truncated]...", &normalized[..limit])
+    let trimmed = if normalized.chars().count() > limit {
+        let kept: String = normalized.chars().take(limit).collect();
+        format!("{kept}\n...[truncated]...")
     } else {
         normalized
     };
-    ascii_safe(&trimmed)
-}
-
-fn ascii_safe(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
-        if ch.is_ascii() {
-            out.push(ch);
-        } else {
-            out.push('?');
-        }
-    }
-    out
+    clean_text(&trimmed)
 }
 
 fn shell_join(argv: &[&str]) -> String {
@@ -328,11 +318,4 @@ fn q(value: &str) -> String {
 
 fn bool_literal(value: bool) -> &'static str {
     if value { "true" } else { "false" }
-}
-
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    if !text.is_ascii() {
-        bail!("non-ASCII content in {}", context);
-    }
-    Ok(())
 }

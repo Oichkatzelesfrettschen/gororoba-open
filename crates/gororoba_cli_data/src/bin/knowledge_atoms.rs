@@ -9,6 +9,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_emoji_free, truncate_chars};
 use toml::Value;
 
 const MIN_PROOF_ATOM_COUNT: usize = 5;
@@ -191,19 +192,19 @@ fn build(args: &BuildArgs) -> Result<()> {
         ))
     });
 
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.claim_out),
         &render_claim_atoms(&claim_atoms),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.equation_out),
         &render_equation_atoms(&equation_atoms),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.proof_out),
         &render_proof_atoms(&proof_atoms),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.summary_out),
         &render_structured_corpora(&sources, &claim_atoms, &equation_atoms, &proof_atoms),
     )?;
@@ -228,7 +229,10 @@ fn verify(args: &VerifyArgs) -> Result<()> {
         if !path.exists() {
             bail!("ERROR: missing structured registry: {}", path.display());
         }
-        assert_ascii_file(path)?;
+        ensure_emoji_free(
+            &fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?,
+            &path.display().to_string(),
+        )?;
     }
 
     let claim = load_toml(&claim_path)?;
@@ -614,7 +618,7 @@ fn parse_claim_rows(doc: &SourceDoc) -> Result<Vec<ClaimAtom>> {
     let direct_claim_heading_re = Regex::new(r"^(C-\d{3})\s*:\s*(.+)$")?;
     let mut atoms = Vec::new();
     let mut claim_row_by_id: BTreeMap<String, usize> = BTreeMap::new();
-    let lines: Vec<String> = ascii_sanitize(&doc.body)
+    let lines: Vec<String> = clean_text(&doc.body)
         .lines()
         .map(ToOwned::to_owned)
         .collect();
@@ -723,7 +727,7 @@ fn extract_equations_from_source(doc: &SourceDoc) -> Result<Vec<EquationAtom>> {
     let mut seen = BTreeSet::new();
     let mut section_title = "(root)".to_string();
     let mut in_code_fence = false;
-    let lines: Vec<String> = ascii_sanitize(&doc.body)
+    let lines: Vec<String> = clean_text(&doc.body)
         .lines()
         .map(ToOwned::to_owned)
         .collect();
@@ -854,9 +858,9 @@ fn extract_proofs_from_source(doc: &SourceDoc) -> Result<Vec<ProofAtom>> {
     let mut atoms = Vec::new();
     for section in split_sections(&doc.body)? {
         let section_text = section.body_lines.join("\n");
-        let section_text_ascii = ascii_sanitize(&section_text);
+        let clean_section_text = clean_text(&section_text);
         let lowered_title = section.title.to_lowercase();
-        let lowered_body = section_text_ascii.to_lowercase();
+        let lowered_body = clean_section_text.to_lowercase();
         let is_candidate = proof_keywords
             .iter()
             .any(|token| lowered_title.contains(token))
@@ -900,7 +904,7 @@ fn extract_proofs_from_source(doc: &SourceDoc) -> Result<Vec<ProofAtom>> {
             &non_empty_lines
                 .iter()
                 .take(6)
-                .map(|line| truncate(line, 120))
+                .map(|line| truncate_chars(&collapse_ws(line), 120))
                 .collect::<Vec<_>>()
                 .join(" || "),
         );
@@ -913,14 +917,14 @@ fn extract_proofs_from_source(doc: &SourceDoc) -> Result<Vec<ProofAtom>> {
             section_level: section.level,
             line_start: section.line_start,
             line_end: section.line_end,
-            proof_kind: classify_proof_section(&section.title, &section_text_ascii),
+            proof_kind: classify_proof_section(&section.title, &clean_section_text),
             step_count: non_empty_lines.len(),
-            supports_claim: claim_id_re.is_match(&section_text_ascii),
+            supports_claim: claim_id_re.is_match(&clean_section_text),
             assumption_text: collapse_ws(&assumption_lines.join(" | ")),
             decision_rule_text: collapse_ws(&decision_lines.join(" | ")),
             conclusion_text: collapse_ws(&conclusion_lines.join(" | ")),
             excerpt,
-            claim_refs: sorted_unique_regex(&section_text_ascii, &claim_id_re),
+            claim_refs: sorted_unique_regex(&clean_section_text, &claim_id_re),
             assumption_lines,
             decision_lines,
             conclusion_lines,
@@ -941,7 +945,7 @@ fn build_fallback_proof_atom(doc: &SourceDoc) -> Result<Option<ProofAtom>> {
     let claim_id_re = Regex::new(r"\bC-\d{3,}\b")?;
     for section in split_sections(&doc.body)? {
         let section_text = section.body_lines.join("\n");
-        let section_text_ascii = ascii_sanitize(&section_text);
+        let clean_section_text = clean_text(&section_text);
         let non_empty_lines: Vec<String> = section
             .body_lines
             .iter()
@@ -989,12 +993,12 @@ fn build_fallback_proof_atom(doc: &SourceDoc) -> Result<Option<ProofAtom>> {
             &["therefore", "hence", "implies", "follows"],
             4,
         );
-        let claim_refs = sorted_unique_regex(&section_text_ascii, &claim_id_re);
+        let claim_refs = sorted_unique_regex(&clean_section_text, &claim_id_re);
         let excerpt = collapse_ws(
             &non_empty_lines
                 .iter()
                 .take(6)
-                .map(|line| truncate(line, 120))
+                .map(|line| truncate_chars(&collapse_ws(line), 120))
                 .collect::<Vec<_>>()
                 .join(" || "),
         );
@@ -1026,10 +1030,7 @@ fn build_fallback_proof_atom(doc: &SourceDoc) -> Result<Option<ProofAtom>> {
 
 fn split_sections(body: &str) -> Result<Vec<Section>> {
     let heading_re = Regex::new(r"^(#{1,6})\s+(.+?)\s*$")?;
-    let lines: Vec<String> = ascii_sanitize(body)
-        .lines()
-        .map(ToOwned::to_owned)
-        .collect();
+    let lines: Vec<String> = clean_text(body).lines().map(ToOwned::to_owned).collect();
     let mut sections = Vec::new();
     let mut current_title = "(root)".to_string();
     let mut current_level = 0usize;
@@ -1480,48 +1481,16 @@ fn unique_ids(rows: &[Value], key: &str, failures: &mut Vec<String>, label: &str
     }
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii_text(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_emoji_free(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii_file(path: &Path) -> Result<()> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    assert_ascii_text(&text, &path.display().to_string())
-}
-
-fn assert_ascii_text(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("ERROR: Non-ASCII output in {context}: {sample:?}");
-    }
-    Ok(())
-}
-
-fn ascii_sanitize(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        match ch {
-            '\u{2018}' | '\u{2019}' => out.push('\''),
-            '\u{201C}' | '\u{201D}' => out.push('"'),
-            '\u{2013}' | '\u{2014}' => out.push('-'),
-            '\u{2026}' => out.push_str("..."),
-            '\u{00A0}' => out.push(' '),
-            '\n' | '\r' | '\t' => out.push(ch),
-            _ if (ch as u32) < 32 => out.push(' '),
-            _ if (ch as u32) <= 127 => out.push(ch),
-            _ => out.push_str(&format!("<U+{:04X}>", ch as u32)),
-        }
-    }
-    out
-}
-
 fn collapse_ws(text: &str) -> String {
-    ascii_sanitize(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1668,15 +1637,6 @@ fn classify_proof_section(title: &str, body: &str) -> String {
         return "hypothesis_block".to_string();
     }
     "argument_section".to_string()
-}
-
-fn truncate(text: &str, max_chars: usize) -> String {
-    let out = collapse_ws(text);
-    if out.len() <= max_chars {
-        out
-    } else {
-        format!("{}...", &out[..max_chars - 3])
-    }
 }
 
 fn filter_lines(lines: &[String], markers: &[&str], limit: usize) -> Vec<String> {

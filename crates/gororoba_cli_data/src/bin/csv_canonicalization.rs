@@ -11,6 +11,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
+use text_policy::ensure_emoji_free;
 use toml::Value;
 use walkdir::WalkDir;
 
@@ -143,7 +144,7 @@ fn run_inventory(repo_root: &Path, args: &InventoryArgs) -> Result<()> {
 
     let rendered = render_csv_inventory(&docs)?;
     let out_path = repo_root.join(&args.out);
-    write_ascii(&out_path, &(rendered + "\n"))?;
+    write_checked(&out_path, &(rendered + "\n"))?;
     println!(
         "Wrote {} with {} CSV entries.",
         out_path.display(),
@@ -271,7 +272,7 @@ fn run_migrate(repo_root: &Path, args: &MigrateArgs) -> Result<()> {
         }
     }
     for (path, text) in rendered_by_path {
-        write_ascii(&path, &(text + "\n"))?;
+        write_checked(&path, &(text + "\n"))?;
     }
 
     let index_text = render_dataset_index(
@@ -282,7 +283,7 @@ fn run_migrate(repo_root: &Path, args: &MigrateArgs) -> Result<()> {
         &args.corpus_label,
     )?;
     let index_path = repo_root.join(&args.out_index);
-    write_ascii(&index_path, &(index_text + "\n"))?;
+    write_checked(&index_path, &(index_text + "\n"))?;
     println!(
         "Wrote {} with {} datasets.",
         index_path.display(),
@@ -624,7 +625,7 @@ fn run_project_split_policy(repo_root: &Path, args: &ProjectSplitPolicyArgs) -> 
     }
 
     let out_path = repo_root.join(&args.out);
-    write_ascii(
+    write_checked(
         &out_path,
         &(render_project_split_policy(&policy_rows, generated_paths.len(), canonical_paths.len())?
             + "\n"),
@@ -681,11 +682,11 @@ fn run_holdings(repo_root: &Path, args: &HoldingsArgs) -> Result<()> {
 
     let external_out = repo_root.join(&args.external_out);
     let archive_out = repo_root.join(&args.archive_out);
-    write_ascii(
+    write_checked(
         &external_out,
         &(render_holding_registry("external_csv_holding", "external", &external_rows)? + "\n"),
     )?;
-    write_ascii(
+    write_checked(
         &archive_out,
         &(render_holding_registry("archive_csv_holding", "archive", &archive_rows)? + "\n"),
     )?;
@@ -880,7 +881,7 @@ fn run_scroll_pipeline(repo_root: &Path, args: &ScrollPipelineArgs) -> Result<()
     });
 
     let out_path = repo_root.join(&args.out);
-    write_ascii(&out_path, &(render_scroll_pipeline(&lanes, &refs)? + "\n"))?;
+    write_checked(&out_path, &(render_scroll_pipeline(&lanes, &refs)? + "\n"))?;
     println!(
         "Wrote csv scroll pipeline registry: {} (lanes={} dataset_refs={})",
         out_path.display(),
@@ -900,7 +901,7 @@ fn run_verify_scroll_pipeline(repo_root: &Path, args: &VerifyScrollPipelineArgs)
     }
     let pipeline_text = fs::read_to_string(&pipeline_path)
         .with_context(|| format!("read {}", pipeline_path.display()))?;
-    assert_ascii(&pipeline_text, &pipeline_path.display().to_string())?;
+    ensure_emoji_free(&pipeline_text, &pipeline_path.display().to_string())?;
     let pipeline = parse_toml_text(&pipeline_text, &pipeline_path.display().to_string())?;
     let section = table_value(&pipeline, "csv_scroll_pipeline");
     let lanes = table_array(&pipeline, "lane")?;
@@ -1196,7 +1197,7 @@ fn run_migration_scope(repo_root: &Path, args: &MigrationScopeArgs) -> Result<()
         .count();
 
     let out_path = repo_root.join(&args.out);
-    write_ascii(
+    write_checked(
         &out_path,
         &(render_migration_scope(MigrationScopeInputs {
             inventory_path: &args.inventory.to_string_lossy(),
@@ -1705,7 +1706,7 @@ fn write_manifest(path: &Path, values: &[String]) -> Result<()> {
     } else {
         format!("{}\n", values.join("\n"))
     };
-    write_ascii(path, &payload)
+    write_checked(path, &payload)
 }
 
 fn source_paths(
@@ -2582,24 +2583,12 @@ fn sha256_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
-fn write_ascii(path: &Path, content: &str) -> Result<()> {
-    assert_ascii(content, &path.display().to_string())?;
+fn write_checked(path: &Path, content: &str) -> Result<()> {
+    ensure_emoji_free(content, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("create {}", parent.display()))?;
     }
     fs::write(path, content).with_context(|| format!("write {}", path.display()))?;
-    Ok(())
-}
-
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    let bad = text
-        .chars()
-        .filter(|ch| *ch as u32 > 127)
-        .collect::<BTreeSet<_>>();
-    if !bad.is_empty() {
-        let sample = bad.iter().take(20).collect::<String>();
-        bail!("ERROR: Non-ASCII output in {context}: {sample:?}");
-    }
     Ok(())
 }
 

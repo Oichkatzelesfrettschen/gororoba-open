@@ -4,6 +4,7 @@ use provenance_store::{ControlPlaneCompatKind, ProvenanceStore};
 use regex::Regex;
 use serde::Deserialize;
 use std::{collections::BTreeMap, fs, path::Path};
+use text_policy::ensure_emoji_free;
 use toml::Value;
 
 // Clap Cli/Commands enum + all *Args structs + Svg* deserialize
@@ -22,16 +23,7 @@ fn read_toml<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, String> {
     toml::from_str(&text).map_err(|err| format!("parse {}: {}", path.display(), err))
 }
 
-fn ensure_ascii(text: &str, context: &str) -> Result<(), String> {
-    let bad: Vec<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if bad.is_empty() {
-        return Ok(());
-    }
-    let sample: String = bad.into_iter().take(20).collect();
-    Err(format!("non-ASCII output in {}: {:?}", context, sample))
-}
-
-fn write_output(path: &Path, text: &str, allow_unicode: bool) -> Result<(), String> {
+fn write_output(path: &Path, text: &str) -> Result<(), String> {
     let mut final_text = text.to_string();
     if path.extension().and_then(|e| e.to_str()) == Some("rs") {
         // Prepend the rustfmt @generated marker so cargo fmt --all skips
@@ -56,9 +48,7 @@ fn write_output(path: &Path, text: &str, allow_unicode: bool) -> Result<(), Stri
         final_text = rustdoc;
     }
 
-    if !allow_unicode {
-        ensure_ascii(&final_text, &path.display().to_string())?;
-    }
+    ensure_emoji_free(&final_text, &path.display().to_string()).map_err(|err| err.to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|err| format!("mkdir {}: {}", parent.display(), err))?;
     }
@@ -267,7 +257,7 @@ fn emit_artifact_markdown(args: ArtifactMarkdownArgs) -> Result<(), String> {
         }
 
         let rendered = lines.join("\n");
-        write_output(&out_path, &rendered, args.allow_unicode)?;
+        write_output(&out_path, &rendered)?;
         written += 1;
     }
 
@@ -331,7 +321,7 @@ fn emit_todo_mirror(args: TodoMirrorArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted TODO markdown mirror from {} to {}.",
         args.input.display(),
@@ -349,7 +339,7 @@ fn emit_todo_legacy(args: TodoLegacyArgs) -> Result<(), String> {
     ];
     let mut lines = generated_doc_header("registry/todo.toml; registry/todo_narrative.toml");
     lines.extend(legacy_lines_from_body(&body, "TODO", &fallback));
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted TODO legacy markdown from {} and {} to {}.",
         args.input.display(),
@@ -427,7 +417,7 @@ fn emit_roadmap_mirror(args: RoadmapMirrorArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted roadmap markdown mirror from {} to {}.",
         args.input.display(),
@@ -445,7 +435,7 @@ fn emit_roadmap_legacy(args: RoadmapLegacyArgs) -> Result<(), String> {
     ];
     let mut lines = generated_doc_header("registry/roadmap.toml; registry/roadmap_narrative.toml");
     lines.extend(legacy_lines_from_body(&body, "ROADMAP", &fallback));
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted roadmap legacy markdown from {} and {} to {}.",
         args.input.display(),
@@ -490,7 +480,7 @@ fn emit_next_actions_mirror(args: NextActionsMirrorArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted next-actions markdown mirror from {} to {}.",
         args.input.display(),
@@ -509,7 +499,7 @@ fn emit_next_actions_legacy(args: NextActionsLegacyArgs) -> Result<(), String> {
     let mut lines =
         generated_doc_header("registry/next_actions.toml; registry/next_actions_narrative.toml");
     lines.extend(legacy_lines_from_body(&body, "NEXT ACTIONS", &fallback));
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted next-actions legacy markdown from {} and {} to {}.",
         args.input.display(),
@@ -585,7 +575,7 @@ fn emit_navigator_mirror(args: NavigatorMirrorArgs) -> Result<(), String> {
             lines.push(String::new());
         }
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted navigator markdown mirror from {} to {}.",
         args.input.display(),
@@ -675,7 +665,7 @@ fn emit_navigator_legacy(args: NavigatorLegacyArgs) -> Result<(), String> {
             lines.push(String::new());
         }
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted navigator legacy markdown from {} to {}.",
         args.input.display(),
@@ -708,7 +698,7 @@ fn emit_entrypoint_docs_mirror(args: EntrypointDocsMirrorArgs) -> Result<(), Str
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted entrypoint-docs markdown mirror from {} to {}.",
         args.input.display(),
@@ -747,11 +737,7 @@ fn emit_entrypoint_docs_legacy(args: EntrypointDocsLegacyArgs) -> Result<(), Str
             lines.push("(No body_markdown captured in registry/entrypoint_docs.toml.)".to_string());
         }
         lines.push(String::new());
-        write_output(
-            &args.repo_root.join(&rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
     }
     println!(
         "Emitted entrypoint legacy markdown from {} into {}.",
@@ -821,7 +807,7 @@ fn emit_requirements_mirror(args: RequirementsMirrorArgs) -> Result<(), String> 
         ));
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted requirements markdown mirror from {} to {}.",
         args.input.display(),
@@ -963,11 +949,7 @@ fn emit_requirements_legacy(args: RequirementsLegacyArgs) -> Result<(), String> 
         }
 
         lines.push(String::new());
-        write_output(
-            &args.repo_root.join(&rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
     }
     println!(
         "Emitted requirements legacy markdown from {} and {} into {}.",
@@ -1073,7 +1055,7 @@ fn emit_knowledge_migration_plan_mirror(
             lines.push(String::new());
         }
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted knowledge migration plan markdown mirror from {} to {}.",
         args.input.display(),
@@ -1139,7 +1121,7 @@ fn emit_docs_root_narratives_mirror(args: DocsRootNarrativesMirrorArgs) -> Resul
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted docs-root narratives markdown mirror from {} to {}.",
         args.input.display(),
@@ -1180,7 +1162,7 @@ fn emit_docs_root_narratives_legacy(args: DocsRootNarrativesLegacyArgs) -> Resul
             lines.extend(body.lines().map(ToString::to_string));
         }
         lines.push(String::new());
-        write_output(&path, &lines.join("\n"), args.allow_unicode)?;
+        write_output(&path, &lines.join("\n"))?;
     }
     println!(
         "Emitted legacy docs-root narratives from {} into {}.",
@@ -1252,7 +1234,7 @@ fn emit_research_narratives_mirror(args: ResearchNarrativesMirrorArgs) -> Result
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted research narratives markdown mirror from {} to {}.",
         args.input.display(),
@@ -1296,11 +1278,7 @@ fn emit_research_narratives_legacy(args: ResearchNarrativesLegacyArgs) -> Result
             let mut lines = generated_doc_header(&source);
             lines.extend(body.lines().map(ToString::to_string));
             lines.push(String::new());
-            write_output(
-                &args.repo_root.join(&rel_path),
-                &lines.join("\n"),
-                args.allow_unicode,
-            )?;
+            write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
         }
 
         let entry = format!(
@@ -1320,12 +1298,10 @@ fn emit_research_narratives_legacy(args: ResearchNarrativesLegacyArgs) -> Result
     write_output(
         &args.repo_root.join("docs/theory/INDEX.md"),
         &theory_index.join("\n"),
-        args.allow_unicode,
     )?;
     write_output(
         &args.repo_root.join("docs/engineering/INDEX.md"),
         &engineering_index.join("\n"),
-        args.allow_unicode,
     )?;
     println!(
         "Emitted legacy research narratives from {} into {}.",
@@ -1396,7 +1372,7 @@ fn emit_insights_mirror(args: InsightsMirrorArgs) -> Result<(), String> {
         lines.push(str_field(row, "summary"));
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted insights markdown mirror from {} to {}.",
         source_label,
@@ -1470,7 +1446,7 @@ fn emit_insights_legacy(args: InsightsLegacyArgs) -> Result<(), String> {
         lines.pop();
     }
     lines.push(String::new());
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted insights legacy markdown from {} and {} to {}.",
         source_label,
@@ -1517,7 +1493,7 @@ fn emit_claims_mirror(args: ClaimsMirrorArgs) -> Result<(), String> {
         ));
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claims markdown mirror from {} to {}.",
         source_label,
@@ -1563,7 +1539,7 @@ fn emit_claims_matrix_legacy(args: ClaimsMatrixLegacyArgs) -> Result<(), String>
         ));
     }
     lines.push(String::new());
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claims matrix legacy markdown from {} to {}.",
         source_label,
@@ -1613,7 +1589,7 @@ fn emit_bibliography_mirror(args: BibliographyMirrorArgs) -> Result<(), String> 
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted bibliography markdown mirror from {} to {}.",
         args.input.display(),
@@ -1680,7 +1656,7 @@ fn emit_bibliography_legacy(args: BibliographyLegacyArgs) -> Result<(), String> 
             lines.push(String::new());
         }
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted bibliography legacy markdown from {} to {}.",
         args.input.display(),
@@ -1802,7 +1778,7 @@ fn emit_experiments_mirror(args: ExperimentsMirrorArgs) -> Result<(), String> {
         lines.push("```".to_string());
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted experiments markdown mirror from {} to {}.",
         source_label,
@@ -1882,7 +1858,7 @@ fn emit_experiments_legacy(args: ExperimentsLegacyArgs) -> Result<(), String> {
         lines.pop();
     }
     lines.push(String::new());
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted experiments legacy markdown from {} and {} to {}.",
         source_label,
@@ -1895,7 +1871,7 @@ fn emit_experiments_legacy(args: ExperimentsLegacyArgs) -> Result<(), String> {
 fn emit_theorems_mirror(args: TheoremsMirrorArgs) -> Result<(), String> {
     let text =
         read_control_plane_compat_text(&args.canonical_db, ControlPlaneCompatKind::TheoremsMirror)?;
-    write_output(&args.output, &text, args.allow_unicode)?;
+    write_output(&args.output, &text)?;
     println!(
         "Emitted theorem markdown mirror from {} to {}.",
         args.canonical_db.display(),
@@ -1907,7 +1883,7 @@ fn emit_theorems_mirror(args: TheoremsMirrorArgs) -> Result<(), String> {
 fn emit_theorems_legacy(args: TheoremsLegacyArgs) -> Result<(), String> {
     let text =
         read_control_plane_compat_text(&args.canonical_db, ControlPlaneCompatKind::Theorems)?;
-    write_output(&args.output, &text, args.allow_unicode)?;
+    write_output(&args.output, &text)?;
     println!(
         "Emitted theorem legacy markdown from {} to {}.",
         args.canonical_db.display(),
@@ -1921,49 +1897,41 @@ fn emit_control_plane_docs(args: ControlPlaneDocsArgs) -> Result<(), String> {
         input: args.claims_input.clone(),
         canonical_db: args.canonical_db.clone(),
         output: args.claims_mirror_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_claims_matrix_legacy(ClaimsMatrixLegacyArgs {
         input: args.claims_input.clone(),
         canonical_db: args.canonical_db.clone(),
         output: args.claims_legacy_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_insights_mirror(InsightsMirrorArgs {
         input: args.insights_input.clone(),
         canonical_db: args.canonical_db.clone(),
         output: args.insights_mirror_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_insights_legacy(InsightsLegacyArgs {
         input: args.insights_input.clone(),
         canonical_db: args.canonical_db.clone(),
         narrative: args.insights_narrative.clone(),
         output: args.insights_legacy_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_experiments_mirror(ExperimentsMirrorArgs {
         input: args.experiments_input.clone(),
         canonical_db: args.canonical_db.clone(),
         output: args.experiments_mirror_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_experiments_legacy(ExperimentsLegacyArgs {
         input: args.experiments_input.clone(),
         canonical_db: args.canonical_db.clone(),
         narrative: args.experiments_narrative.clone(),
         output: args.experiments_legacy_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_theorems_mirror(TheoremsMirrorArgs {
         canonical_db: args.canonical_db.clone(),
         output: args.theorems_mirror_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     emit_theorems_legacy(TheoremsLegacyArgs {
         canonical_db: args.canonical_db.clone(),
         output: args.theorems_legacy_output.clone(),
-        allow_unicode: args.allow_unicode,
     })?;
     println!(
         "Emitted standard control-plane docs bundle from {}.",
@@ -2038,7 +2006,7 @@ fn emit_markdown_governance_mirror(args: MarkdownGovernanceMirrorArgs) -> Result
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted markdown-governance markdown mirror from {} to {}.",
         args.input.display(),
@@ -2083,7 +2051,6 @@ fn emit_body_markdown_docs(
     source: &str,
     body_missing_message: &str,
     rel_key: &str,
-    allow_unicode: bool,
 ) -> Result<(), String> {
     for doc in docs {
         let rel_path = str_field(doc, rel_key);
@@ -2107,7 +2074,7 @@ fn emit_body_markdown_docs(
             lines.extend(body.lines().map(ToString::to_string));
         }
         lines.push(String::new());
-        write_output(&repo_root.join(&rel_path), &lines.join("\n"), allow_unicode)?;
+        write_output(&repo_root.join(&rel_path), &lines.join("\n"))?;
     }
     Ok(())
 }
@@ -2185,7 +2152,7 @@ fn emit_claims_tasks_mirror(args: ClaimsTasksMirrorArgs) -> Result<(), String> {
             lines.push(String::new());
         }
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claims-tasks markdown mirror from {} to {}.",
         args.input.display(),
@@ -2248,7 +2215,7 @@ fn emit_claims_tasks_legacy(args: ClaimsTasksLegacyArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claims-tasks legacy markdown from {} to {}.",
         args.input.display(),
@@ -2328,7 +2295,7 @@ fn emit_claims_domains_mirror(args: ClaimsDomainsMirrorArgs) -> Result<(), Strin
         ));
     }
     lines.push(String::new());
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claims-domains markdown mirror from {} to {}.",
         args.input.display(),
@@ -2364,7 +2331,6 @@ fn emit_claims_domains_legacy(args: ClaimsDomainsLegacyArgs) -> Result<(), Strin
     write_output(
         &args.repo_root.join("docs/claims/INDEX.md"),
         &index_lines.join("\n"),
-        args.allow_unicode,
     )?;
 
     let mut csv_rows = vec![vec!["claim_id".to_string(), "domains".to_string()]];
@@ -2378,7 +2344,6 @@ fn emit_claims_domains_legacy(args: ClaimsDomainsLegacyArgs) -> Result<(), Strin
     write_output(
         &args.repo_root.join("docs/claims/CLAIMS_DOMAIN_MAP.csv"),
         &csv_text,
-        args.allow_unicode,
     )?;
 
     let mut entries_by_domain =
@@ -2426,11 +2391,7 @@ fn emit_claims_domains_legacy(args: ClaimsDomainsLegacyArgs) -> Result<(), Strin
             }
             lines.push(String::new());
         }
-        write_output(
-            &args.repo_root.join(rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(rel_path), &lines.join("\n"))?;
     }
     println!(
         "Emitted claims-domains legacy markdown/csv from {} into {}.",
@@ -2514,7 +2475,7 @@ fn emit_claim_tickets_mirror(args: ClaimTicketsMirrorArgs) -> Result<(), String>
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted claim-tickets markdown mirror from {} to {}.",
         args.input.display(),
@@ -2626,11 +2587,7 @@ fn emit_claim_tickets_legacy(args: ClaimTicketsLegacyArgs) -> Result<(), String>
             }
         }
         lines.push(String::new());
-        write_output(
-            &args.repo_root.join(&rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
         index_lines.push(format!("- `{}`: `{}`", str_field(row, "id"), rel_path));
     }
 
@@ -2638,7 +2595,6 @@ fn emit_claim_tickets_legacy(args: ClaimTicketsLegacyArgs) -> Result<(), String>
     write_output(
         &args.repo_root.join("docs/tickets/INDEX.md"),
         &index_lines.join("\n"),
-        args.allow_unicode,
     )?;
     println!(
         "Emitted claim-ticket legacy markdown from {} into {}.",
@@ -2744,7 +2700,7 @@ fn emit_external_sources_mirror(args: ExternalSourcesMirrorArgs) -> Result<(), S
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted external-sources markdown mirror from {} to {}.",
         args.input.display(),
@@ -2778,7 +2734,6 @@ fn emit_external_sources_legacy(args: ExternalSourcesLegacyArgs) -> Result<(), S
         "registry/external_sources.toml",
         "(No body_markdown captured in registry/external_sources.toml.)",
         "source_markdown",
-        args.allow_unicode,
     )?;
     let mut index_lines = generated_doc_header("registry/external_sources.toml");
     index_lines.push("# External Sources".to_string());
@@ -2793,7 +2748,6 @@ fn emit_external_sources_legacy(args: ExternalSourcesLegacyArgs) -> Result<(), S
     write_output(
         &args.repo_root.join("docs/external_sources/INDEX.md"),
         &index_lines.join("\n"),
-        args.allow_unicode,
     )?;
     println!(
         "Emitted external-sources legacy markdown from {} into {}.",
@@ -2847,7 +2801,7 @@ fn emit_book_docs_mirror(args: BookDocsMirrorArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted book-docs markdown mirror from {} to {}.",
         args.input.display(),
@@ -2857,7 +2811,7 @@ fn emit_book_docs_mirror(args: BookDocsMirrorArgs) -> Result<(), String> {
 }
 
 fn emit_book_docs_legacy(args: BookDocsLegacyArgs) -> Result<(), String> {
-    book_docs::emit_legacy(&args.repo_root, &args.input, args.allow_unicode)?;
+    book_docs::emit_legacy(&args.repo_root, &args.input)?;
     println!(
         "Emitted book-docs legacy markdown from {} into {}.",
         args.input.display(),
@@ -2944,7 +2898,7 @@ fn emit_data_artifact_narratives_mirror(
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted data-artifact narratives markdown mirror from {} to {}.",
         args.input.display(),
@@ -3006,11 +2960,7 @@ fn emit_data_artifact_narratives_legacy(
             }
         }
         lines.push(String::new());
-        write_output(
-            &args.repo_root.join(&rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
     }
     println!(
         "Emitted data-artifact narratives legacy markdown from {} into {}.",
@@ -3063,7 +3013,7 @@ fn emit_reports_narratives_mirror(args: ReportsNarrativesMirrorArgs) -> Result<(
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted reports narratives markdown mirror from {} to {}.",
         args.input.display(),
@@ -3081,7 +3031,6 @@ fn emit_reports_narratives_legacy(args: ReportsNarrativesLegacyArgs) -> Result<(
         "registry/reports_narratives.toml",
         "(No body_markdown captured in registry/reports_narratives.toml.)",
         "source_markdown",
-        args.allow_unicode,
     )?;
     println!(
         "Emitted reports narratives legacy markdown from {} into {}.",
@@ -3137,7 +3086,7 @@ fn emit_docs_convos_mirror(args: DocsConvosMirrorArgs) -> Result<(), String> {
         }
         lines.push(String::new());
     }
-    write_output(&args.output, &lines.join("\n"), args.allow_unicode)?;
+    write_output(&args.output, &lines.join("\n"))?;
     println!(
         "Emitted docs-convos markdown mirror from {} to {}.",
         args.input.display(),
@@ -3155,7 +3104,6 @@ fn emit_docs_convos_legacy(args: DocsConvosLegacyArgs) -> Result<(), String> {
         "registry/docs_convos.toml",
         "(No body_markdown captured in registry/docs_convos.toml.)",
         "source_markdown",
-        args.allow_unicode,
     )?;
     println!(
         "Emitted docs-convos legacy markdown from {} into {}.",
@@ -3186,11 +3134,7 @@ fn emit_monograph_legacy(args: MonographLegacyArgs) -> Result<(), String> {
             lines.extend(body.lines().map(ToString::to_string));
         }
         lines.push(String::new());
-        write_output(
-            &args.repo_root.join(&rel_path),
-            &lines.join("\n"),
-            args.allow_unicode,
-        )?;
+        write_output(&args.repo_root.join(&rel_path), &lines.join("\n"))?;
     }
     println!(
         "Emitted monograph legacy markdown from {} into {}.",
@@ -3425,7 +3369,7 @@ fn emit_bibliography_bibtex(args: BibliographyBibtexArgs) -> Result<(), String> 
         out.push_str("}\n\n");
     }
 
-    write_output(&args.output, &out, args.allow_unicode)?;
+    write_output(&args.output, &out)?;
     println!(
         "Emitted BibTeX bibliography from {} to {}.",
         args.input.display(),
@@ -3496,7 +3440,7 @@ fn emit_equations_tex(args: EquationsTexArgs) -> Result<(), String> {
         ));
     }
 
-    write_output(&args.output, &out, args.allow_unicode)?;
+    write_output(&args.output, &out)?;
     println!(
         "Emitted TeX equation report from {} to {}.",
         args.input.display(),
@@ -3609,7 +3553,7 @@ fn emit_dataset_pgfplots(args: DatasetPgfplotsArgs) -> Result<(), String> {
     out.push_str("\\end{axis}\n");
     out.push_str("\\end{tikzpicture}\n");
 
-    write_output(&args.output, &out, args.allow_unicode)?;
+    write_output(&args.output, &out)?;
     println!(
         "Emitted PGFPlots from {} to {}.",
         args.input.display(),
@@ -3699,7 +3643,7 @@ fn emit_mermaid(args: MermaidArgs) -> Result<(), String> {
         }
     }
 
-    write_output(&args.output, &out, args.allow_unicode)?;
+    write_output(&args.output, &out)?;
     println!(
         "Emitted Mermaid diagram from {} to {}.",
         args.input.display(),
@@ -3809,7 +3753,7 @@ fn emit_svg(args: SvgArgs) -> Result<(), String> {
     }
 
     out.push_str("</svg>\n");
-    write_output(&args.output, &out, args.allow_unicode)?;
+    write_output(&args.output, &out)?;
     println!(
         "Emitted SVG from {} to {}.",
         args.input.display(),
@@ -4254,7 +4198,6 @@ mod legacy_ownership_tests {
         emit_research_narratives_legacy(ResearchNarrativesLegacyArgs {
             repo_root: repo_root.clone(),
             input,
-            allow_unicode: false,
         })
         .unwrap();
         assert!(!repo_root.join("docs/AUTHORED.md").exists());
@@ -4282,7 +4225,6 @@ mod legacy_ownership_tests {
             repo_root: repo_root.clone(),
             input,
             research_input,
-            allow_unicode: false,
         })
         .unwrap();
         assert!(!repo_root.join("docs/SHARED.md").exists());
@@ -4301,7 +4243,6 @@ mod legacy_ownership_tests {
         emit_entrypoint_docs_legacy(EntrypointDocsLegacyArgs {
             repo_root: repo_root.clone(),
             input,
-            allow_unicode: false,
         })
         .unwrap();
         assert!(!repo_root.join("README.md").exists());
@@ -4320,7 +4261,6 @@ mod legacy_ownership_tests {
         emit_claim_tickets_legacy(ClaimTicketsLegacyArgs {
             repo_root: repo_root.clone(),
             input,
-            allow_unicode: false,
         })
         .unwrap();
         let empty = fs::read_to_string(repo_root.join("docs/tickets/T.md")).unwrap();

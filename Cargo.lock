@@ -928,6 +928,7 @@ dependencies = [
 name = "book_docs"
 version = "0.1.0"
 dependencies = [
+ "text_policy",
  "toml 1.1.2+spec-1.1.0",
 ]
 
@@ -4920,6 +4921,7 @@ dependencies = [
  "sha2 0.11.0",
  "stats_core",
  "tempfile",
+ "text_policy",
  "tokio",
  "toml 1.1.2+spec-1.1.0",
  "tracing-subscriber",
@@ -4945,6 +4947,7 @@ dependencies = [
  "repo_root",
  "serde_json",
  "sha2 0.11.0",
+ "text_policy",
  "toml 1.1.2+spec-1.1.0",
  "walkdir",
 ]
@@ -9299,6 +9302,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.0",
  "tempfile",
+ "text_policy",
  "toml 1.1.2+spec-1.1.0",
  "ureq",
  "url",
@@ -9322,6 +9326,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.0",
+ "text_policy",
  "toml 1.1.2+spec-1.1.0",
  "toml_edit",
  "url",
@@ -9956,8 +9961,8 @@ dependencies = [
  "serde_json",
  "sha2 0.11.0",
  "tempfile",
+ "text_policy",
  "toml 1.1.2+spec-1.1.0",
- "unicode-normalization",
  "walkdir",
 ]
 
@@ -11383,6 +11388,14 @@ dependencies = [
  "hashbrown 0.13.2",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "text_policy"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "thiserror 2.0.18",
 ]
 
 [[package]]

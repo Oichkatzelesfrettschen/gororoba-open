@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
+//! Emoji-free UTF-8 text rule.
+//!
+//! Greek letters, mathematical symbols, arrows, box drawing and accented names
+//! are ordinary text. An emoji is a character with default emoji presentation,
+//! a pictograph at U+1F000 or above, or one of the two code points that force
+//! emoji rendering (U+FE0F, U+20E3). A symbol whose default presentation is
+//! text, such as U+2194 or U+2714, is an emoji only when U+FE0F follows it.
+
+use std::sync::LazyLock;
+
+use regex::Regex;
+
+static EMOJI: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"[\p{Emoji_Presentation}\x{FE0F}\x{20E3}]|[\x{1F000}-\x{1FAFF}&&\p{Extended_Pictographic}]",
+    )
+    .expect("valid emoji character class")
+});
+
+/// Reports the first emoji of a text and the text it came from.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("emoji U+{code_point:04X} in {context}")]
+pub struct EmojiFound {
+    pub code_point: u32,
+    pub context: String,
+}
+
+/// Returns the first emoji of `text`.
+pub fn first_emoji(text: &str) -> Option<char> {
+    EMOJI
+        .find(text)
+        .and_then(|found| found.as_str().chars().next())
+}
+
+/// Reports whether `ch` alone is an emoji.
+pub fn is_emoji(ch: char) -> bool {
+    !ch.is_ascii() && EMOJI.is_match(ch.encode_utf8(&mut [0; 4]))
+}
+
+/// Accepts any UTF-8 text without an emoji; `context` names the text in the error.
+pub fn ensure_emoji_free(text: &str, context: &str) -> Result<(), EmojiFound> {
+    match first_emoji(text) {
+        Some(ch) => Err(EmojiFound {
+            code_point: ch as u32,
+            context: context.to_owned(),
+        }),
+        None => Ok(()),
+    }
+}
+
+/// Rewrites typographic quotes, dashes, ellipses and no-break spaces as plain
+/// punctuation, control characters other than tab, newline and carriage return
+/// as spaces, and an emoji as `<U+XXXX>`. Every other character passes
+/// unchanged, so the result satisfies [`ensure_emoji_free`].
+pub fn clean_text(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for ch in text.chars() {
+        match ch {
+            '\n' | '\r' | '\t' => out.push(ch),
+            '\u{2018}' | '\u{2019}' => out.push('\''),
+            '\u{201C}' | '\u{201D}' => out.push('"'),
+            '\u{2010}' | '\u{2011}' | '\u{2013}' => out.push('-'),
+            '\u{2014}' => out.push_str("--"),
+            '\u{2026}' => out.push_str("..."),
+            '\u{00A0}' => out.push(' '),
+            _ if ch.is_control() => out.push(' '),
+            _ if is_emoji(ch) => out.push_str(&format!("<U+{:04X}>", ch as u32)),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+/// Shortens `text` to at most `max_chars` characters, ending in `...` when cut.
+pub fn truncate_chars(text: &str, max_chars: usize) -> String {
+    if text.chars().count() <= max_chars {
+        return text.to_owned();
+    }
+    let kept: String = text.chars().take(max_chars.saturating_sub(3)).collect();
+    format!("{kept}...")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PLAIN: &str = "\u{03B1}\u{03A9} \u{2200}x \u{2208} \u{211D}, \u{2211} \u{2264} \u{2297}, \u{2192} \u{2194} \u{21A6}, \u{2500}\u{2502}\u{250C}, Erd\u{0151}s, \u{00A9} \u{2605} \u{2713} \u{26A0} \u{2714} \u{2764}, \u{6F22}\u{5B57}";
+
+    #[test]
+    fn unicode_text_is_not_emoji() {
+        assert_eq!(first_emoji(PLAIN), None);
+        assert_eq!(ensure_emoji_free(PLAIN, "sample"), Ok(()));
+        assert_eq!(clean_text(PLAIN), PLAIN);
+        assert_eq!(first_emoji("#*0123456789"), None);
+    }
+
+    #[test]
+    fn emoji_are_found_across_blocks() {
+        for (text, code_point) in [
+            ("a \u{1F600}", 0x1F600),
+            ("\u{2705}", 0x2705),
+            ("\u{274C}", 0x274C),
+            ("\u{2B50}", 0x2B50),
+            ("\u{231A}", 0x231A),
+            ("\u{2728}", 0x2728),
+            ("\u{1F56F}", 0x1F56F),
+            ("\u{1FAE0}", 0x1FAE0),
+            ("\u{1F1FA}\u{1F1F8}", 0x1F1FA),
+            ("\u{2764}\u{FE0F}", 0xFE0F),
+            ("1\u{20E3}", 0x20E3),
+        ] {
+            let found = ensure_emoji_free(text, "sample").expect_err("emoji must be reported");
+            assert_eq!(found.code_point, code_point);
+            assert_eq!(first_emoji(&clean_text(text)), None);
+        }
+    }
+
+    #[test]
+    fn clean_text_makes_punctuation_plain() {
+        assert_eq!(
+            clean_text("\u{201C}a\u{201D}\u{2014}b\u{2013}c\u{2026}\u{00A0}\u{2019}\u{0007}\n"),
+            "\"a\"--b-c... ' \n"
+        );
+        assert_eq!(clean_text("\u{2705}"), "<U+2705>");
+    }
+
+    #[test]
+    fn truncation_counts_characters() {
+        assert_eq!(
+            truncate_chars("\u{03BB}\u{03BB}\u{03BB}\u{03BB}", 4),
+            "\u{03BB}\u{03BB}\u{03BB}\u{03BB}"
+        );
+        assert_eq!(
+            truncate_chars("\u{03BB}\u{03BB}\u{03BB}\u{03BB}\u{03BB}", 4),
+            "\u{03BB}..."
+        );
+    }
+}

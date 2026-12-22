@@ -12,31 +12,21 @@ repository-specific forms.
 
 ## Text hygiene gates
 
-`ansi-check` and `terminology-gate` are the two text gates. `ansi-check` is an
-anti-emoji gate, not an ASCII gate: in `--check` mode it fails a file
-only on an emoji or on a control character other than tab, newline or
-carriage return. Smart quotes, en/em dashes, arrows, Greek letters,
-box-drawing and accented characters all pass it. The house convention
-is emoji-free UTF-8 with plain punctuation: arrows, Greek letters,
-box drawing and accented names are welcome, and quotes, dashes and
-ellipses stay straight quotes, `--` and `...`. ASCII binds only where
-`AGENTS.md` names a tool that reads the bytes as ASCII. `--fix`
-rewrites typographic substitutes through
-`CHARACTER_POLICY_REPLACEMENTS`, NFKD normalization and combining-mark
-removal, which also strips accents, so it suits only a file under such
-a contract.
-The emoji predicate covers six ranges -- Emoticons, Miscellaneous
-Symbols and Pictographs, Transport and Map, Supplemental Symbols and
-Pictographs, regional-indicator Flags, Variation Selectors -- and
-omits Miscellaneous Symbols (U+2600..U+26FF), Dingbats
-(U+2700..U+27BF) and Symbols and Pictographs Extended-A
-(U+1FA70..U+1FAFF), so a warning sign, check mark or cross mark
-passes. A green `ansi-check` is not proof that a file is emoji-free.
-The check skips binary and build-artifact extensions, everything
-under `data/external/papers`, files over 10 MB, and files that are
-not valid UTF-8. `terminology-gate` is a separate check over the
-eight banned legacy terms in `registry/terminology_standards.toml`
-and has nothing to say about encoding.
+`ansi-check` (alias `emoji-check`) and `terminology-gate` are the two
+text gates. `ansi-check --check` fails a file on an emoji or on a control
+character other than tab, newline or carriage return; every other UTF-8
+character passes. The house convention is emoji-free UTF-8 with plain
+punctuation: arrows, Greek letters, box drawing and accented names are
+welcome, and quotes, dashes and ellipses stay straight quotes, `--` and
+`...`. `--fix` strips terminal escapes, makes punctuation plain and
+rewrites an emoji as `<U+XXXX>`; it changes no other character.
+
+The crate `text_policy` holds the one emoji predicate, which the registry
+tools share: Unicode `Emoji_Presentation`, a pictograph at U+1F000 or
+above, and U+FE0F or U+20E3, which force emoji rendering. A symbol whose
+default presentation is text, such as U+2194 or U+2714, passes without
+U+FE0F. A new text check calls `text_policy::ensure_emoji_free`, never
+`is_ascii`.
 
 ### Source code MUST contain (when domain-specific)
 

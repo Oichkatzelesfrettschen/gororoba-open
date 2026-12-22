@@ -1,4 +1,5 @@
 use super::*;
+use text_policy::ensure_emoji_free;
 
 impl ProvenanceStore {
     /// Add lane membership atomically while retaining artifact metadata and evidence.
@@ -18,15 +19,13 @@ impl ProvenanceStore {
         if ids.is_empty() {
             bail!("artifact lane assignment requires at least one ID");
         }
-        for (field, value) in ids
-            .iter()
-            .map(|id| ("id", id.as_str()))
-            .chain(actor.map(|value| ("actor", value)))
-            .chain(reason.map(|value| ("reason", value)))
-        {
-            if value.trim().is_empty() || !value.is_ascii() {
-                bail!("artifact {field} must be a non-empty ASCII string");
+        for id in ids {
+            if id.trim().is_empty() || !id.is_ascii() {
+                bail!("artifact id must be a non-empty ASCII string");
             }
+        }
+        for (field, value) in [("artifact actor", actor), ("artifact reason", reason)] {
+            validate_optional_text(field, value)?;
         }
         let distinct_ids: BTreeSet<&str> = ids.iter().map(String::as_str).collect();
         let tx = self.conn.transaction()?;
@@ -89,7 +88,9 @@ impl ProvenanceStore {
             if value.trim().is_empty() {
                 bail!("local artifact {field_name} must not be empty");
             }
-            if !value.is_ascii() {
+            if matches!(field_name, "title" | "citation") {
+                ensure_emoji_free(value, field_name)?;
+            } else if !value.is_ascii() {
                 bail!("local artifact {field_name} must contain ASCII only");
             }
         }
@@ -135,15 +136,8 @@ impl ProvenanceStore {
                 bail!("artifact source references must be non-empty ASCII strings");
             }
         }
-        if let Some(actor) = actor
-            && (actor.trim().is_empty() || !actor.is_ascii())
-        {
-            bail!("artifact actor must be a non-empty ASCII string");
-        }
-        if let Some(reason) = reason
-            && (reason.trim().is_empty() || !reason.is_ascii())
-        {
-            bail!("artifact reason must be a non-empty ASCII string");
+        for (field, value) in [("artifact actor", actor), ("artifact reason", reason)] {
+            validate_optional_text(field, value)?;
         }
 
         let relative_paths = relative_paths.into_iter().collect::<Vec<_>>();
@@ -310,4 +304,14 @@ impl ProvenanceStore {
         )?;
         Ok(())
     }
+}
+
+fn validate_optional_text(field: &str, value: Option<&str>) -> Result<()> {
+    if let Some(value) = value {
+        if value.trim().is_empty() {
+            bail!("{field} must not be empty");
+        }
+        ensure_emoji_free(value, field)?;
+    }
+    Ok(())
 }

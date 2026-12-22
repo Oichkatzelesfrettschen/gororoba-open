@@ -17,6 +17,7 @@ use std::{
 // gating the import keeps the non-test build warning-free.
 #[cfg(test)]
 use std::path::PathBuf;
+use text_policy::{clean_text, ensure_emoji_free};
 use toml::Value;
 
 // Type definitions live in the `types` submodule (~165 lines).
@@ -182,21 +183,21 @@ fn build_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
         .unwrap_or(render_requirements(&req_modules, &req_gaps, &req_meta)?);
 
     sync_or_write_experiments_registry(repo_root, args, &experiments_text)?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.lineage_out),
         &(render_experiment_lineage(&lineage_rows, &lineage_edges)? + "\n"),
     )?;
-    write_ascii(&repo_root.join(&args.roadmap_out), &(roadmap_text + "\n"))?;
-    write_ascii(&repo_root.join(&args.todo_out), &(todo_text + "\n"))?;
-    write_ascii(
+    write_checked(&repo_root.join(&args.roadmap_out), &(roadmap_text + "\n"))?;
+    write_checked(&repo_root.join(&args.todo_out), &(todo_text + "\n"))?;
+    write_checked(
         &repo_root.join(&args.next_actions_out),
         &(next_actions_text + "\n"),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.requirements_out),
         &(requirements_text + "\n"),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.module_requirements_out),
         &(render_module_requirements(&module_rows, &package_rows, &command_rows)? + "\n"),
     )?;
@@ -235,7 +236,7 @@ fn verify_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
         }
     }
     for path in &required {
-        assert_ascii_file(path)?;
+        ensure_emoji_free_file(path)?;
     }
 
     let claims = table_array(
@@ -2583,11 +2584,11 @@ fn sync_or_write_experiments_registry(repo_root: &Path, args: &Args, content: &s
         )?;
         return Ok(());
     }
-    write_ascii(&experiments_out_path, content)
+    write_checked(&experiments_out_path, content)
 }
 
-fn write_ascii(path: &Path, content: &str) -> Result<()> {
-    assert_ascii_text(content, &path.display().to_string())?;
+fn write_checked(path: &Path, content: &str) -> Result<()> {
+    ensure_emoji_free(content, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)
             .with_context(|| format!("create parent {}", parent.display()))?;
@@ -2596,44 +2597,14 @@ fn write_ascii(path: &Path, content: &str) -> Result<()> {
     Ok(())
 }
 
-fn assert_ascii_file(path: &Path) -> Result<()> {
+fn ensure_emoji_free_file(path: &Path) -> Result<()> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    assert_ascii_text(&text, &path.display().to_string())
-}
-
-fn assert_ascii_text(text: &str, context: &str) -> Result<()> {
-    let mut bad = BTreeSet::new();
-    for ch in text.chars() {
-        if (ch != '\n' && ch != '\r' && ch != '\t') && ch as u32 > 127 {
-            bad.insert(ch);
-        }
-    }
-    if !bad.is_empty() {
-        let sample = bad.iter().take(20).collect::<String>();
-        bail!("ERROR: non-ASCII output in {context}: {sample:?}");
-    }
+    ensure_emoji_free(&text, &path.display().to_string())?;
     Ok(())
 }
 
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        let code = ch as u32;
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if code < 32 {
-            out.push(' ');
-        } else if code <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{code:04X}"));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -2780,7 +2751,7 @@ mod tests {
     #[test]
     fn integration_target_identity_preserves_package_and_autodiscovery() -> Result<()> {
         let fixture = make_test_workspace("integration_targets")?;
-        write_ascii(
+        write_checked(
             &fixture.root.join("crates/test_cli/tests/probe.rs"),
             "#[test] fn probe() {}\n",
         )?;
@@ -2831,7 +2802,7 @@ mod tests {
     #[test]
     fn external_target_requires_matching_identity_and_retained_digests() -> Result<()> {
         let fixture = make_test_workspace("external_targets")?;
-        write_ascii(
+        write_checked(
             &fixture.root.join("evidence/source.toml"),
             "scope = 'focused'\n",
         )?;
@@ -2840,12 +2811,12 @@ mod tests {
             "name = 'proof'\nversion = '1.0'\nexecutable = '/usr/bin/proof'\nexecutable_sha256 = '{}'\nsource_receipt = 'evidence/source.toml'\nsource_receipt_sha256 = '{source_hash}'\n",
             "a".repeat(64)
         );
-        write_ascii(&fixture.root.join("evidence/tool.toml"), &receipt)?;
+        write_checked(&fixture.root.join("evidence/tool.toml"), &receipt)?;
         let declaration = format!(
             "[[external_target]]\nname = 'proof'\nversion = '1.0'\nexecutable = '/usr/bin/proof'\nreceipt = 'evidence/tool.toml'\nreceipt_sha256 = '{}'\n",
             sha256_hex(receipt.as_bytes())
         );
-        write_ascii(
+        write_checked(
             &fixture.root.join("plans/external-execution-targets.toml"),
             &declaration,
         )?;
@@ -2856,22 +2827,22 @@ mod tests {
             &targets
         ));
         assert!(!execution_target_registered("proof", &targets));
-        write_ascii(
+        write_checked(
             &fixture.root.join("evidence/source.toml"),
             "scope = 'altered'\n",
         )?;
         assert!(load_external_execution_targets(&fixture.root).is_err());
-        write_ascii(
+        write_checked(
             &fixture.root.join("evidence/source.toml"),
             "scope = 'focused'\n",
         )?;
-        write_ascii(
+        write_checked(
             &fixture.root.join("evidence/tool.toml"),
             &receipt.replace("version = '1.0'", "version = '2.0'"),
         )?;
         assert!(load_external_execution_targets(&fixture.root).is_err());
-        write_ascii(&fixture.root.join("evidence/tool.toml"), &receipt)?;
-        write_ascii(
+        write_checked(&fixture.root.join("evidence/tool.toml"), &receipt)?;
+        write_checked(
             &fixture.root.join("plans/external-execution-targets.toml"),
             &declaration.replace("version = '1.0'", "version = '2.0'"),
         )?;
@@ -3020,14 +2991,14 @@ deterministic = true
         ));
         fs::create_dir_all(&root)?;
 
-        write_ascii(
+        write_checked(
             &root.join("Cargo.toml"),
             r#"[workspace]
 resolver = "3"
 members = ["crates/test_cli"]
 "#,
         )?;
-        write_ascii(
+        write_checked(
             &root.join("crates/test_cli/Cargo.toml"),
             r#"[package]
 name = "test_cli"
@@ -3043,16 +3014,16 @@ name = "x87_bench"
 path = "benches/x87_bench.rs"
 "#,
         )?;
-        write_ascii(
+        write_checked(
             &root.join("crates/test_cli/src/main.rs"),
             "fn main() { println!(\"mini-bin\"); }\n",
         )?;
-        write_ascii(
+        write_checked(
             &root.join("crates/test_cli/benches/x87_bench.rs"),
             "fn main() {}\n",
         )?;
 
-        write_ascii(
+        write_checked(
             &root.join("registry/claims.toml"),
             r#"[[claim]]
 id = "C-001"
@@ -3064,7 +3035,7 @@ formal_proof = "proofs/verified/C001_Test.v"
 status_note = "Mini proof"
 "#,
         )?;
-        write_ascii(
+        write_checked(
             &root.join("registry/insights.toml"),
             r#"[[insight]]
 id = "I-001"
@@ -3073,7 +3044,7 @@ status = "verified"
 claims = ["C-001"]
 "#,
         )?;
-        write_ascii(
+        write_checked(
             &root.join("registry/experiments.toml"),
             r#"[experiments]
 authoritative = true
@@ -3088,7 +3059,7 @@ claim_refs = ["C-001"]
 deterministic = true
 "#,
         )?;
-        write_ascii(
+        write_checked(
             &root.join("registry/binaries.toml"),
             r#"[[binary]]
 name = "mini-bin"
@@ -3100,8 +3071,8 @@ experiment = "E-001"
         // The proof tree sits under the fixture root at the gororoba-math
         // layout, so a recorded `proofs/` path resolves only through it.
         let tree_root = root.join("gororoba-math/rocq/open");
-        write_ascii(&tree_root.join("_RocqProject"), "verified/C001_Test.v\n")?;
-        write_ascii(
+        write_checked(&tree_root.join("_RocqProject"), "verified/C001_Test.v\n")?;
+        write_checked(
             &tree_root.join("verified/C001_Test.v"),
             "(* proof placeholder *)\n",
         )?;
@@ -3169,14 +3140,14 @@ fn verify_status_token(status: &str) -> String {
 fn extract_id_refs(text: &str) -> Vec<String> {
     dedup_sorted(
         id_ref_regex()
-            .find_iter(&ascii_clean(text))
+            .find_iter(&clean_text(text))
             .map(|m| m.as_str().to_string())
             .collect(),
     )
 }
 
 fn extract_paths(text: &str) -> Vec<String> {
-    let cleaned = ascii_clean(text);
+    let cleaned = clean_text(text);
     let mut out = Vec::new();
     let mut seen = BTreeSet::new();
     let mut push_path = |item: String| {

@@ -9,6 +9,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, path::Path};
+use text_policy::ensure_emoji_free;
 
 use crate::{ProvenanceStore, sha256_hex};
 
@@ -84,19 +85,17 @@ struct CorrectionEnvelope {
 }
 
 pub fn parse_theorem_link_correction_spec(raw: &str) -> Result<TheoremLinkCorrectionSpec> {
-    if raw.trim().is_empty() || !raw.is_ascii() {
-        bail!("theorem link correction specification must be nonempty ASCII TOML");
-    }
+    nonempty_text("theorem link correction specification", raw)?;
     let spec: TheoremLinkCorrectionSpec =
         toml::from_str(raw).context("parse theorem link correction TOML")?;
     for (field, value) in [
         ("correction_key", spec.correction_key.as_str()),
-        ("actor", spec.actor.as_str()),
-        ("reason", spec.reason.as_str()),
         ("applied_at", spec.applied_at.as_str()),
     ] {
         nonempty_ascii(field, value)?;
     }
+    nonempty_text("actor", &spec.actor)?;
+    nonempty_text("reason", &spec.reason)?;
     DateTime::parse_from_rfc3339(&spec.applied_at).context("applied_at must be RFC3339")?;
     if spec.corrections.is_empty() {
         bail!("theorem link correction requires at least one correction");
@@ -106,11 +105,11 @@ pub fn parse_theorem_link_correction_spec(raw: &str) -> Result<TheoremLinkCorrec
         for (field, value) in [
             ("stable_id", correction.stable_id.as_str()),
             ("proof_path", correction.proof_path.as_str()),
-            ("expected_title", correction.expected_title.as_str()),
-            ("title", correction.title.as_str()),
         ] {
             nonempty_ascii(field, value)?;
         }
+        nonempty_text("expected_title", &correction.expected_title)?;
+        nonempty_text("title", &correction.title)?;
         if !correction.stable_id.starts_with("THM-") {
             bail!("stable_id must start with THM-: {}", correction.stable_id);
         }
@@ -138,15 +137,21 @@ pub fn parse_theorem_link_correction_spec(raw: &str) -> Result<TheoremLinkCorrec
         match (&correction.expected_assumptions, &correction.assumptions) {
             (None, None) => {}
             (Some(expected), Some(assumptions)) => {
-                if !expected.is_ascii() {
-                    bail!("expected_assumptions must be ASCII");
-                }
-                nonempty_ascii("assumptions", assumptions)?;
+                ensure_emoji_free(expected, "expected_assumptions")?;
+                nonempty_text("assumptions", assumptions)?;
             }
             _ => bail!("expected_assumptions and assumptions must be supplied together"),
         }
     }
     Ok(spec)
+}
+
+fn nonempty_text(field: &str, value: &str) -> Result<()> {
+    if value.trim().is_empty() {
+        bail!("{field} must not be empty");
+    }
+    ensure_emoji_free(value, field)?;
+    Ok(())
 }
 
 fn nonempty_ascii(field: &str, value: &str) -> Result<()> {
@@ -740,6 +745,24 @@ mod tests {
         }
         let raw = toml::to_string(&correction_spec())?;
         assert!(parse_theorem_link_correction_spec(&format!("unknown_field = 1\n{raw}")).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn theorem_link_correction_accepts_unicode_prose_and_ascii_identifiers() -> Result<()> {
+        let mut spec = correction_spec();
+        spec.reason = "\u{2016}ab\u{2016} = \u{2016}a\u{2016}\u{2016}b\u{2016} for \u{03BB} \u{2208} \u{211D}, after Erd\u{0151}s".to_owned();
+        spec.corrections[0].title = "Norm multiplicativity over \u{211D}".to_owned();
+        let parsed = parse_theorem_link_correction_spec(&toml::to_string(&spec)?)?;
+        assert_eq!(parsed, spec);
+
+        let mut emoji = spec.clone();
+        emoji.reason = "done \u{2705}".to_owned();
+        assert!(parse_theorem_link_correction_spec(&toml::to_string(&emoji)?).is_err());
+
+        let mut identifier = spec;
+        identifier.correction_key = "\u{03BB}-key".to_owned();
+        assert!(parse_theorem_link_correction_spec(&toml::to_string(&identifier)?).is_err());
         Ok(())
     }
 

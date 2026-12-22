@@ -31,6 +31,7 @@ use std::{
     path::{Path, PathBuf},
     process, str,
 };
+use text_policy::{clean_text, ensure_emoji_free};
 use toml::Value;
 
 const IMMUTABLE_AGENT_OVERLAYS: &[&str] = &["CLAUDE.md", "GEMINI.md"];
@@ -390,7 +391,7 @@ fn build_knowledge_sources(repo_root: &Path, output: &Path) -> Result<()> {
         lines.push(format!("link_sample = {}", q_list(&row.link_sample)));
         lines.push(String::new());
     }
-    write_ascii(&repo_path(repo_root, output), &lines.join("\n"))?;
+    write_checked(&repo_path(repo_root, output), &lines.join("\n"))?;
     println!(
         "Wrote {} with {} markdown records.",
         output.display(),
@@ -517,7 +518,7 @@ fn build_governance(repo_root: &Path, knowledge_index: &Path, output: &Path) -> 
         lines.push(format!("notes = {}", q(&notes)));
         lines.push(String::new());
     }
-    write_ascii(&repo_path(repo_root, output), &lines.join("\n"))?;
+    write_checked(&repo_path(repo_root, output), &lines.join("\n"))?;
     println!(
         "Wrote {} with {} governance entries.",
         output.display(),
@@ -595,7 +596,7 @@ fn first_title(text: &str, fallback: &str) -> String {
         .captures(text)
         .and_then(|captures| captures.get(1).map(|value| value.as_str().trim()))
         .unwrap_or(fallback);
-    collapse_ascii(title)
+    collapse(title)
 }
 
 fn count_distinct_references(pattern: &str, text: &str) -> Result<usize> {
@@ -614,7 +615,7 @@ fn extract_link_sample(text: &str) -> (Vec<String>, usize) {
     for capture in backtick_re.captures_iter(text) {
         let token = capture
             .get(1)
-            .map(|value| collapse_ascii(value.as_str()))
+            .map(|value| collapse(value.as_str()))
             .unwrap_or_default();
         if token.is_empty() {
             continue;
@@ -719,27 +720,8 @@ fn sha256_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
-fn ascii_clean(text: &str) -> String {
-    let mut output = String::new();
-    for character in text.chars() {
-        let code = character as u32;
-        if matches!(character, '\n' | '\r' | '\t') {
-            output.push(character);
-        } else if code < 32 {
-            output.push(' ');
-        } else if code <= 127 {
-            output.push(character);
-        } else if code <= 0xffff {
-            output.push_str(&format!("\\u{code:04X}"));
-        } else {
-            output.push_str(&format!("\\U{code:08X}"));
-        }
-    }
-    output
-}
-
-fn collapse_ascii(text: &str) -> String {
-    ascii_clean(text)
+fn collapse(text: &str) -> String {
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -764,10 +746,8 @@ fn q_list(values: &[String]) -> String {
     )
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    if let Some(character) = text.chars().find(|character| (*character as u32) > 127) {
-        bail!("non-ASCII output in {}: {:?}", path.display(), character);
-    }
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_emoji_free(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("create {}", parent.display()))?;
     }

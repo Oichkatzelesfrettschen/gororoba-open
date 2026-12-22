@@ -8,6 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_emoji_free};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -183,7 +184,7 @@ fn build(args: &BuildArgs) -> Result<()> {
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
         )?;
-        write_ascii(&scroll_path, &scroll_text)?;
+        write_checked(&scroll_path, &scroll_text)?;
         index_rows.push(IndexRow {
             id: scroll_id.clone(),
             source_markdown,
@@ -199,7 +200,7 @@ fn build(args: &BuildArgs) -> Result<()> {
             dedup_fingerprint: fingerprint,
         });
     }
-    write_ascii(&repo_root.join(&args.index_out), &render_index(&index_rows))?;
+    write_checked(&repo_root.join(&args.index_out), &render_index(&index_rows))?;
     println!(
         "Wrote artifact scroll registries: scrolls={} index={} dir={}",
         index_rows.len(),
@@ -222,7 +223,7 @@ fn verify(args: &VerifyArgs) -> Result<()> {
             failures.push(format!("missing registry: {}", path.display()));
             continue;
         }
-        if let Err(err) = assert_ascii_file(path) {
+        if let Err(err) = ensure_emoji_free_file(path) {
             failures.push(err.to_string());
         }
     }
@@ -317,7 +318,7 @@ fn verify(args: &VerifyArgs) -> Result<()> {
             ));
             continue;
         }
-        if let Err(err) = assert_ascii_file(&scroll_file) {
+        if let Err(err) = ensure_emoji_free_file(&scroll_file) {
             failures.push(err.to_string());
             continue;
         }
@@ -575,7 +576,7 @@ fn render_scroll_toml(
     let heading_re = Regex::new(r"^(#{1,6})\s+(.+?)\s*$")?;
     let claim_re = Regex::new(r"\bC-\d{3,}\b")?;
     let source_path = table_str(doc, "source_markdown").trim().to_string();
-    let body = ascii_sanitize(table_str(doc, "body_markdown").trim_end_matches('\n'));
+    let body = clean_text(table_str(doc, "body_markdown").trim_end_matches('\n'));
     let sections = split_sections(&body, &heading_re)?;
     let key_terms = extract_key_terms(&body)?;
     let source_refs = extract_source_refs(&body)?;
@@ -593,7 +594,7 @@ fn render_scroll_toml(
 
     let mut section_rows = Vec::new();
     for (idx, section) in sections.iter().enumerate() {
-        let section_text = ascii_sanitize(section.lines.join("\n").trim_end_matches('\n'));
+        let section_text = clean_text(section.lines.join("\n").trim_end_matches('\n'));
         let section_claim_refs = sorted_unique_regex(&section_text, &claim_re);
         let section_equations: Vec<&Value> = equation_rows
             .iter()
@@ -913,10 +914,7 @@ fn render_index(rows: &[IndexRow]) -> String {
 }
 
 fn split_sections(text: &str, heading_re: &Regex) -> Result<Vec<Section>> {
-    let lines: Vec<String> = ascii_sanitize(text)
-        .lines()
-        .map(ToOwned::to_owned)
-        .collect();
+    let lines: Vec<String> = clean_text(text).lines().map(ToOwned::to_owned).collect();
     let mut sections = Vec::new();
     let mut current_title = "(root)".to_string();
     let mut current_level = 0usize;
@@ -979,7 +977,7 @@ fn extract_key_terms(text: &str) -> Result<Vec<String>> {
         "section",
     ]);
     let mut counts = BTreeMap::<String, usize>::new();
-    for token in identifier_re.find_iter(&ascii_sanitize(text)) {
+    for token in identifier_re.find_iter(&clean_text(text)) {
         let lowered = token.as_str().to_lowercase();
         if stopwords.contains(lowered.as_str()) || lowered.starts_with("http") || lowered.len() < 4
         {
@@ -1001,7 +999,7 @@ fn extract_source_refs(text: &str) -> Result<Vec<SourceRef>> {
     let mut seen = BTreeSet::new();
     for (idx, raw) in text.lines().enumerate() {
         let line_no = idx + 1;
-        let line = ascii_sanitize(raw).trim().to_string();
+        let line = clean_text(raw).trim().to_string();
         if line.is_empty() {
             continue;
         }
@@ -1126,26 +1124,8 @@ fn table_bool_from_table(value: &toml::map::Map<String, Value>, key: &str) -> Op
     value.get(key).and_then(Value::as_bool)
 }
 
-fn ascii_sanitize(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        match ch {
-            '\u{2018}' | '\u{2019}' => out.push('\''),
-            '\u{201C}' | '\u{201D}' => out.push('"'),
-            '\u{2013}' | '\u{2014}' => out.push('-'),
-            '\u{2026}' => out.push_str("..."),
-            '\u{00A0}' => out.push(' '),
-            '\n' | '\r' | '\t' => out.push(ch),
-            _ if (ch as u32) < 32 => out.push(' '),
-            _ if (ch as u32) <= 127 => out.push(ch),
-            _ => out.push_str(&format!("<U+{:04X}>", ch as u32)),
-        }
-    }
-    out
-}
-
 fn collapse_ws(text: &str) -> String {
-    ascii_sanitize(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1171,7 +1151,7 @@ fn sorted_unique_regex(text: &str, regex: &Regex) -> Vec<String> {
 }
 
 fn esc(value: &str) -> String {
-    serde_json::to_string(&ascii_sanitize(value)).unwrap_or_else(|_| "\"\"".to_string())
+    serde_json::to_string(&clean_text(value)).unwrap_or_else(|_| "\"\"".to_string())
 }
 
 fn render_list(items: &[String]) -> String {
@@ -1189,25 +1169,17 @@ fn render_list(items: &[String]) -> String {
     }
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii_text(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_emoji_free(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii_file(path: &Path) -> Result<()> {
+fn ensure_emoji_free_file(path: &Path) -> Result<()> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    assert_ascii_text(&text, &path.display().to_string())
-}
-
-fn assert_ascii_text(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("non-ASCII content in {context}: {:?}", sample);
-    }
+    ensure_emoji_free(&text, &path.display().to_string())?;
     Ok(())
 }
 

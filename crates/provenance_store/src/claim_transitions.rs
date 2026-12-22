@@ -9,6 +9,7 @@ use chrono::DateTime;
 use rusqlite::{OptionalExtension, Row, params};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+use text_policy::ensure_emoji_free;
 
 use crate::{
     CLI_APPLICATION_ID, ProvenanceStore, migrations::CANONICAL_CLAIM_STATUSES, scalar_count,
@@ -375,9 +376,7 @@ impl ProvenanceStore {
         if raw.is_empty() {
             bail!("claim transition specification is empty");
         }
-        if !raw.is_ascii() {
-            bail!("claim transition specification must contain ASCII only");
-        }
+        ensure_emoji_free(raw, "claim transition specification")?;
         toml::from_str(raw).context("parse claim transition TOML specification")
     }
 
@@ -1107,14 +1106,10 @@ fn validate_transition_request(request: &ClaimTransitionRequest) -> Result<()> {
             request.expected_prior_status.as_str(),
         ),
         ("experiment_verdict", request.experiment_verdict.as_str()),
-        ("exercised_falsifier", request.exercised_falsifier.as_str()),
         (
             "proposed_claim_status",
             request.proposed_claim_status.as_str(),
         ),
-        ("rationale", request.rationale.as_str()),
-        ("actor", request.actor.as_str()),
-        ("reason", request.reason.as_str()),
         (
             "transition_timestamp",
             request.transition_timestamp.as_str(),
@@ -1125,6 +1120,14 @@ fn validate_transition_request(request: &ClaimTransitionRequest) -> Result<()> {
         ),
     ] {
         validate_nonempty_ascii(field, value)?;
+    }
+    for (field, value) in [
+        ("exercised_falsifier", request.exercised_falsifier.as_str()),
+        ("rationale", request.rationale.as_str()),
+        ("actor", request.actor.as_str()),
+        ("reason", request.reason.as_str()),
+    ] {
+        validate_nonempty_text(field, value)?;
     }
     if request.expected_claim_id_max < 0 {
         bail!("expected_claim_id_max must not be negative");
@@ -1150,7 +1153,7 @@ fn validate_transition_request(request: &ClaimTransitionRequest) -> Result<()> {
         false,
     )?;
     validate_distinct_nonempty_ascii("experiment_ids", &request.experiment_ids, true)?;
-    validate_distinct_nonempty_ascii(
+    validate_distinct_nonempty_text(
         "unresolved_assumptions",
         &request.unresolved_assumptions,
         true,
@@ -1183,13 +1186,13 @@ fn validate_successor_specs(successors: &[SuccessorClaimSpec]) -> Result<()> {
 
 fn validate_successor_spec(successor: &SuccessorClaimSpec) -> Result<()> {
     validate_nonempty_ascii("successor.proposal_key", &successor.proposal_key)?;
-    validate_nonempty_ascii("successor.statement", &successor.statement)?;
+    validate_nonempty_text("successor.statement", &successor.statement)?;
     validate_nonempty_ascii("successor.initial_status", &successor.initial_status)?;
-    validate_nonempty_ascii(
+    validate_nonempty_text(
         "successor.source_or_implementation_boundary",
         &successor.source_or_implementation_boundary,
     )?;
-    validate_nonempty_ascii(
+    validate_nonempty_text(
         "successor.required_falsifier",
         &successor.required_falsifier,
     )?;
@@ -1204,7 +1207,7 @@ fn validate_successor_spec(successor: &SuccessorClaimSpec) -> Result<()> {
             successor.predecessor_relation_kind
         );
     }
-    validate_distinct_nonempty_ascii("successor.where_stated", &successor.where_stated, true)?;
+    validate_distinct_nonempty_text("successor.where_stated", &successor.where_stated, true)?;
     validate_distinct_nonempty_ascii(
         "successor.evidence_artifact_ids",
         &successor.evidence_artifact_ids,
@@ -1249,17 +1252,42 @@ fn validate_nonempty_ascii(field: &str, value: &str) -> Result<()> {
     Ok(())
 }
 
+fn validate_nonempty_text(field: &str, value: &str) -> Result<()> {
+    if value.trim().is_empty() {
+        bail!("{field} must not be empty");
+    }
+    ensure_emoji_free(value, field)?;
+    Ok(())
+}
+
 fn validate_distinct_nonempty_ascii(
     field: &str,
     values: &[String],
     allow_empty: bool,
+) -> Result<()> {
+    validate_distinct(field, values, allow_empty, validate_nonempty_ascii)
+}
+
+fn validate_distinct_nonempty_text(
+    field: &str,
+    values: &[String],
+    allow_empty: bool,
+) -> Result<()> {
+    validate_distinct(field, values, allow_empty, validate_nonempty_text)
+}
+
+fn validate_distinct(
+    field: &str,
+    values: &[String],
+    allow_empty: bool,
+    validate: fn(&str, &str) -> Result<()>,
 ) -> Result<()> {
     if !allow_empty && values.is_empty() {
         bail!("{field} must contain at least one value");
     }
     let mut seen = BTreeSet::new();
     for value in values {
-        validate_nonempty_ascii(field, value)?;
+        validate(field, value)?;
         if !seen.insert(value) {
             bail!("{field} contains a duplicate value: {value}");
         }
@@ -1757,6 +1785,26 @@ mod tests {
             allocate_successors_with_reservations(&specs, 10, &reserved).expect("allocation");
         assert_eq!(allocated[0].canonical_claim_id, "C-13");
         assert_eq!(skipped, ["C-11", "C-12"]);
+    }
+
+    #[test]
+    fn successor_prose_is_unicode_and_its_key_is_ascii() {
+        let mut spec = SuccessorClaimSpec {
+            proposal_key: "a".to_string(),
+            statement: "\u{03C3}(\u{03BB}) \u{2264} 1 on S\u{00B3}".to_string(),
+            initial_status: "Provisional".to_string(),
+            source_or_implementation_boundary: "boundary".to_string(),
+            required_falsifier: "a \u{03BB} with \u{03C3}(\u{03BB}) > 1".to_string(),
+            where_stated: vec!["G\u{00F6}del 1949".to_string()],
+            evidence_artifact_ids: vec![],
+            predecessor_relation_kind: "narrows".to_string(),
+        };
+        validate_successor_spec(&spec).expect("Unicode prose");
+        spec.statement = "\u{1F680}".to_string();
+        assert!(validate_successor_spec(&spec).is_err());
+        spec.statement = "statement".to_string();
+        spec.proposal_key = "\u{03BB}".to_string();
+        assert!(validate_successor_spec(&spec).is_err());
     }
 
     #[test]

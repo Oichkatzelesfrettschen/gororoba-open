@@ -11,81 +11,8 @@ use std::{
     sync::mpsc,
     time::Duration,
 };
-use unicode_normalization::UnicodeNormalization;
+use text_policy::{clean_text, first_emoji};
 use walkdir::WalkDir;
-
-const CHARACTER_POLICY_REPLACEMENTS: &[(&str, &str)] = &[
-    ("\u{2018}", "'"),
-    ("\u{2019}", "'"),
-    ("\u{201c}", "\""),
-    ("\u{201d}", "\""),
-    ("\u{2013}", "-"),
-    ("\u{2014}", "--"),
-    ("\u{2212}", "-"),
-    ("\u{207b}", "-"),
-    ("\u{2011}", "-"),
-    ("\u{00b7}", "*"),
-    ("\u{2202}", "\\partial"),
-    ("\u{2192}", "->"),
-    ("\u{21d2}", "=>"),
-    ("\u{2026}", "..."),
-    ("\u{00a0}", " "),
-    ("\u{221e}", "infty"),
-    ("\u{00d7}", "x"),
-    ("\u{00b2}", "^2"),
-    ("\u{00b3}", "^3"),
-    ("\u{00b9}", "^1"),
-    ("\u{2080}", "_0"),
-    ("\u{2081}", "_1"),
-    ("\u{2082}", "_2"),
-    ("\u{2083}", "_3"),
-    ("\u{2084}", "_4"),
-    ("\u{2085}", "_5"),
-    ("\u{2086}", "_6"),
-    ("\u{2087}", "_7"),
-    ("\u{2088}", "_8"),
-    ("\u{2089}", "_9"),
-    ("\u{00c5}", "Angstrom"),
-    ("\u{03b1}", "\\alpha"),
-    ("\u{03b2}", "\\beta"),
-    ("\u{03b3}", "\\gamma"),
-    ("\u{03b4}", "\\delta"),
-    ("\u{03b5}", "\\epsilon"),
-    ("\u{03b8}", "\\theta"),
-    ("\u{03bb}", "\\lambda"),
-    ("\u{03bc}", "\\mu"),
-    ("\u{03c0}", "\\pi"),
-    ("\u{03c8}", "\\psi"),
-    ("\u{03b6}", "\\zeta"),
-    ("\u{03b7}", "\\eta"),
-    ("\u{03ba}", "\\kappa"),
-    ("\u{03bd}", "\\nu"),
-    ("\u{03be}", "\\xi"),
-    ("\u{03c1}", "\\rho"),
-    ("\u{03c3}", "\\sigma"),
-    ("\u{03c4}", "\\tau"),
-    ("\u{03c6}", "\\phi"),
-    ("\u{03c7}", "\\chi"),
-    ("\u{03c9}", "\\omega"),
-    ("\u{0393}", "\\Gamma"),
-    ("\u{0394}", "\\Delta"),
-    ("\u{0398}", "\\Theta"),
-    ("\u{039b}", "\\Lambda"),
-    ("\u{03a3}", "\\Sigma"),
-    ("\u{03a9}", "\\Omega"),
-    ("\u{2206}", "\\Delta"),
-    ("\u{2248}", "~="),
-    ("\u{221d}", "~"),
-    ("\u{221a}", "sqrt"),
-    ("\u{222b}", "integral"),
-    ("\u{210f}", "hbar"),
-    ("\u{2295}", "\\oplus"),
-    ("\u{00f6}", "o"),
-    ("\u{00fc}", "u"),
-    ("\u{00e4}", "a"),
-    ("\u{00e9}", "e"),
-    ("\u{00f1}", "n"),
-];
 
 const CHARACTER_POLICY_SKIP_DIRS: &[&str] = &[
     ".git",
@@ -317,49 +244,6 @@ fn style_text(text: &str, color: AnsiColor, bold: bool) -> String {
     }
     format!("{}{}{}", style.render(), text, style.render_reset())
 }
-
-fn is_combining_mark(ch: char) -> bool {
-    matches!(
-        ch as u32,
-        0x0300..=0x036F | 0x1AB0..=0x1AFF | 0x1DC0..=0x1DFF | 0x20D0..=0x20FF | 0xFE20..=0xFE2F
-    )
-}
-fn is_emoji(ch: char) -> bool {
-    let val = ch as u32;
-    // Block: Emoticons, Transport, Misc Pictographs, Supplemental Pictographs, Flags, Variation Selectors
-    matches!(
-        val,
-        0x1F600..=0x1F64F | // Emoticons
-        0x1F300..=0x1F5FF | // Misc Symbols and Pictographs
-        0x1F680..=0x1F6FF | // Transport and Map
-        0x1F900..=0x1F9FF | // Supplemental Symbols and Pictographs
-        0x1F1E6..=0x1F1FF | // Flags
-        0xFE00..=0xFE0F     // Variation Selectors
-    )
-}
-
-fn sanitize_text(text: &str) -> String {
-    let mut current = text.to_string();
-    for (src, dst) in CHARACTER_POLICY_REPLACEMENTS {
-        current = current.replace(src, dst);
-    }
-    let normalized: String = current
-        .nfkd()
-        .filter(|ch| !is_combining_mark(*ch))
-        .collect();
-    let mut out = String::new();
-    for ch in normalized.chars() {
-        if ch.is_ascii() || (!is_emoji(ch) && (ch as u32) > 127) {
-            out.push(ch);
-        } else if is_emoji(ch) {
-            out.push_str(&format!("<EMOJI+{:04X}>", ch as u32));
-        } else {
-            out.push_str(&format!("<U+{:04X}>", ch as u32));
-        }
-    }
-    out
-}
-
 fn strip_ansi_sequences(text: &str) -> String {
     let csi = Regex::new(r"\x1B\[[0-?]*[ -/]*[@-~]").expect("valid ansi csi regex");
     let osc = Regex::new(r"\x1B\][^\x07]*(\x07|\x1B\\)").expect("valid ansi osc regex");
@@ -434,15 +318,15 @@ fn run_character_policy(args: CharacterPolicyArgs) -> Result<()> {
             continue;
         };
         let new_text = if args.fix {
-            let sanitized = sanitize_text(&text);
-            strip_ansi_sequences(&sanitized)
+            clean_text(&strip_ansi_sequences(&text))
         } else {
             text.clone()
         };
 
         if let Some(bad_ch) = new_text
             .chars()
-            .find(|&ch| (ch.is_control() && !matches!(ch, '\n' | '\r' | '\t')) || is_emoji(ch))
+            .find(|&ch| ch.is_control() && !matches!(ch, '\n' | '\r' | '\t'))
+            .or_else(|| first_emoji(&new_text))
         {
             failures.push(format!("{} (first bad char: U+{:04X})", rel, bad_ch as u32));
             continue;
@@ -1167,6 +1051,14 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn character_fix_strips_escapes_and_keeps_unicode() {
+        let fixed = clean_text(&strip_ansi_sequences(
+            "\x1B[31m\u{03B1}\u{2192}\u{221E}\x1B[0m Erd\u{0151}s \u{201C}q\u{201D}",
+        ));
+        assert_eq!(fixed, "\u{03B1}\u{2192}\u{221E} Erd\u{0151}s \"q\"");
+    }
 
     #[test]
     fn docs_redirect_cases_match_legacy_policy() {

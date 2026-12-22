@@ -7,6 +7,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_emoji_free};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -162,23 +163,23 @@ fn main() -> Result<()> {
     let proof_atoms = load_proof_atoms(&repo_root.join(&args.proof_atoms_path))?;
     let proof_skeletons = build_proof_skeletons(&claims, &proof_atoms, &claim_source);
 
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.claims_atoms_out),
         &render_claim_atoms(&claims),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.claims_edges_out),
         &render_claim_edges(&claim_edges),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.equation_atoms_out),
         &render_equation_atoms_v2(&equation_atoms),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.symbol_table_out),
         &render_symbol_table(&symbol_rows),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.proof_skeletons_out),
         &render_proof_skeletons(&proof_skeletons),
     )?;
@@ -386,7 +387,7 @@ fn extract_equation_atoms_v2(sources: &[NarrativeSource]) -> Result<Vec<Equation
     for source in sources {
         let mut section_title = "(root)".to_string();
         let mut in_code_fence = false;
-        let lines: Vec<String> = ascii_clean(&source.body)
+        let lines: Vec<String> = clean_text(&source.body)
             .lines()
             .map(ToOwned::to_owned)
             .collect();
@@ -1301,41 +1302,16 @@ fn string_list(value: &Value, key: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_emoji_free(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("ERROR: Non-ASCII output in {context}: {:?}", sample);
-    }
-    Ok(())
-}
-
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if (ch as u32) < 32 {
-            out.push(' ');
-        } else if (ch as u32) <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{:04X}", ch as u32));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1350,7 +1326,7 @@ fn sorted_unique_regex(text: &str, regex: &Regex) -> Vec<String> {
 }
 
 fn esc(value: &str) -> String {
-    serde_json::to_string(&ascii_clean(value)).unwrap_or_else(|_| "\"\"".to_string())
+    serde_json::to_string(&clean_text(value)).unwrap_or_else(|_| "\"\"".to_string())
 }
 
 fn render_list(values: &[String]) -> String {

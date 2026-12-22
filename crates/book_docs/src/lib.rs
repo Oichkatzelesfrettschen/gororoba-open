@@ -3,7 +3,7 @@
 use std::{fs, path::Path};
 use toml::Value;
 
-pub fn emit_legacy(repo_root: &Path, input: &Path, allow_unicode: bool) -> Result<(), String> {
+pub fn emit_legacy(repo_root: &Path, input: &Path) -> Result<(), String> {
     let source =
         fs::read_to_string(input).map_err(|error| format!("read {}: {error}", input.display()))?;
     let registry: Value =
@@ -62,19 +62,8 @@ pub fn emit_legacy(repo_root: &Path, input: &Path, allow_unicode: bool) -> Resul
         }
         lines.push(String::new());
         let output = lines.join("\n");
-        if !allow_unicode {
-            let invalid = output
-                .chars()
-                .filter(|character| !character.is_ascii())
-                .take(20)
-                .collect::<String>();
-            if !invalid.is_empty() {
-                return Err(format!(
-                    "non-ASCII output in {}: {invalid:?}",
-                    repo_root.join(path).display()
-                ));
-            }
-        }
+        text_policy::ensure_emoji_free(&output, &repo_root.join(path).display().to_string())
+            .map_err(|error| error.to_string())?;
         let destination = repo_root.join(path);
         if let Some(parent) = destination.parent() {
             fs::create_dir_all(parent)
@@ -118,7 +107,7 @@ mod tests {
         )
         .expect("write fixture registry");
 
-        emit_legacy(&root, &registry, false).expect("render book page");
+        emit_legacy(&root, &registry).expect("render book page");
         let rendered =
             fs::read_to_string(root.join("docs/book/src/example.md")).expect("read rendered page");
         assert_eq!(
@@ -138,7 +127,7 @@ mod tests {
         )
         .expect("write fixture registry");
 
-        assert!(emit_legacy(&root, &registry, false).is_err());
+        assert!(emit_legacy(&root, &registry).is_err());
         assert!(!root.join("docs/outside.md").exists());
         fs::remove_dir_all(root).expect("remove fixture directory");
     }

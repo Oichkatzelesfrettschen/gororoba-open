@@ -1,0 +1,13 @@
+[package]
+name = "text_policy"
+version = "0.1.0"
+edition = { workspace = true }
+license = "GPL-2.0-or-later"
+description = "Emoji-free UTF-8 text rule shared by the registry tools and the repository character gate."
+
+[dependencies]
+regex = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

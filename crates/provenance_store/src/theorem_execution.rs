@@ -12,6 +12,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
+use text_policy::ensure_emoji_free;
 
 use crate::{ProvenanceStore, TheoremLinkState, sha256_hex, theorem_link_correction::read_state};
 
@@ -101,10 +102,8 @@ struct KernelEvidenceEnvelope {
 }
 
 fn text(value: &str, label: &str) -> Result<()> {
-    ensure!(
-        !value.trim().is_empty() && value.is_ascii(),
-        "{label} must be nonempty ASCII"
-    );
+    ensure!(!value.trim().is_empty(), "{label} must not be empty");
+    ensure_emoji_free(value, label)?;
     Ok(())
 }
 

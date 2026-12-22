@@ -8,6 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_emoji_free};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -203,11 +204,11 @@ fn build_integrity_resolution(repo_root: &Path, args: &Args) -> Result<()> {
         &legacy_lacunae,
     )?;
 
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.conflict_out),
         &render_conflict_markers(&conflict_rows, &conflict_meta),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.lacunae_out),
         &render_lacunae(&lacunae_rows, &lacunae_meta),
     )?;
@@ -946,7 +947,7 @@ fn extract_claim_refs(text: &str) -> Result<Vec<String>> {
 fn token_set(text: &str) -> Result<BTreeSet<String>> {
     let word_re = Regex::new(r"\b[A-Za-z][A-Za-z0-9_]{2,}\b")?;
     Ok(word_re
-        .find_iter(&ascii_clean(text))
+        .find_iter(&clean_text(text))
         .map(|m| m.as_str().to_lowercase())
         .filter(|token| token.len() >= 4 && !STOPWORDS.contains(&token.as_str()))
         .collect())
@@ -975,7 +976,7 @@ struct Section {
 
 fn split_sections(text: &str) -> Result<Vec<Section>> {
     let heading_re = Regex::new(r"^(#{1,6})\s+(.+?)\s*$")?;
-    let lines = ascii_clean(text)
+    let lines = clean_text(text)
         .lines()
         .map(ToOwned::to_owned)
         .collect::<Vec<_>>();
@@ -1059,41 +1060,16 @@ fn value_is_array(value: &Value, key: &str) -> bool {
     value.get(key).and_then(Value::as_array).is_some()
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_emoji_free(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("ERROR: Non-ASCII output in {context}: {:?}", sample);
-    }
-    Ok(())
-}
-
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if (ch as u32) < 32 {
-            out.push(' ');
-        } else if (ch as u32) <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{:04X}", ch as u32));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1119,7 +1095,7 @@ fn sorted_unique_regex(text: &str, regex: &Regex) -> Vec<String> {
 }
 
 fn esc(value: &str) -> String {
-    serde_json::to_string(&ascii_clean(value)).unwrap_or_else(|_| "\"\"".to_string())
+    serde_json::to_string(&clean_text(value)).unwrap_or_else(|_| "\"\"".to_string())
 }
 
 fn render_list(values: &[String]) -> String {

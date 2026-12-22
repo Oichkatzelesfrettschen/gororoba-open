@@ -10,6 +10,7 @@ name = "book-docs-emit"
 path = "src/main.rs"
 
 [dependencies]
+text_policy = { workspace = true }
 toml = { workspace = true }
 
 [lints]
