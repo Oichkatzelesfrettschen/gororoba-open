@@ -5372,8 +5372,8 @@ evidence_artifact_ids = ["LOCAL-CD-EVIDENCE-CONTRACTS"]
 experiment_ids = []
 actor = "gpt-ada-crosswalk"
 reason = "Record the FOLDMERGE transfer candidate of RPT-035 as a refuted source-level proposition beside C-611."
-transition_timestamp = "2026-12-21T23:51:49Z"
-transition_spec_sha256 = "d30df7c6c1065616550491df8438010655613fe2f197cf7c427c0e942b343fcd"
+transition_timestamp = "2026-12-22T01:22:05Z"
+transition_spec_sha256 = "50ca34f6e283d5acef774c87e818f852730075c87933306735e5371713dbc5db"
 
 [[transition.successors]]
 proposal_key = "foldmerge-octonion-transfer"

@@ -38,9 +38,17 @@ Dispositions:
 8. Advisor: main moved by f4c061ad. Confirmed harmless: it touches no path
    under registry/.
 
-Verification at 31c6b720, transition replayed on 8e400394:
+Hosted Codex, one round on 07ebbd90: clean comment at 2026-12-22T01:14:54Z.
+
+Merge with 47580a24: pull request 370 edited the same database, so the merge
+takes main's bytes for the thirteen registry paths and replays the transition
+from its spec. The C-611 fingerprint is unchanged. The diff against main has
+the size of the reviewed one (15373 insertions, 15130 deletions); the
+timestamp, the spec digest and last_verified carry the new run.
+
+Verification at 31c6b720 and again on the merge:
 - registry-integrity --verify and registry-verify-artifact-scrolls: pass.
-- A comparison of the exports with 8e400394, after renumbering: the claim
+- A comparison of the exports with main, after renumbering: the claim
   atoms and evidence edges gain only the C-1804 rows; the knowledge files
   shift source_line and claim_refs.
-- GitHub Actions: 32 checks pass, 7 skip by path.
+- GitHub Actions at 31c6b720: 32 checks pass, 7 skip by path.

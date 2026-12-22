@@ -6173,7 +6173,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-18
 //! - Statement: Breakthrough Listen ABACAD cadence at the Wow! signal locale produced no narrowband or wideband detections above threshold in either cadence group, establishing a modern non-detection baseline at 1-12 GHz with 2.5 million channel resolution.
-//! - Where stated: `data/csv/bl_6equj5_gbt_manifest.csv`, `docs/external_sources/WOW_SIGNAL_SOURCES.md`, BIB-0214 (Perez et al. 2022)
+//! - Where stated: `data/csv/bl_6equj5_gbt_manifest.csv`, `docs/external_sources/WOW_SIGNAL_SOURCES.md`, BIB-0216 (Perez et al. 2022)
 //! - What would verify/refute it:
 //!
 //! ## C-772
@@ -12939,7 +12939,7 @@
 //! ## C-1804
 //!
 //! - Status: `Refuted`
-//! - Last verified: 2026-12-21
+//! - Last verified: 2026-12-22
 //! - Statement: The FOLDMERGE kernel, a homotopy contraction (p, i, h) of the sedenions onto the octonions, transfers an A-infinity structure to the octonions with m_1=0, m_2 the octonion product and m_3 a transferred associator correction.
 //! - Where stated: registry/reports_narratives.toml (RPT-035)
 //! - What would verify/refute it:

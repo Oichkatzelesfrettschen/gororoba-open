@@ -39,4 +39,4 @@ Repository rules a review checks here (`AGENTS.md` holds them in full):
 - Registry: `registry/canonical/control_plane.sqlite3` is the source of truth and `registry/*.toml` are its exports;
   a tracked markdown file needs its `.gitignore` exception and a `markdown-registry register` entry.
 - New automation and analysis code is Rust.
-- Checked-in text is ASCII and emoji-free.
+- Checked-in text is emoji-free; UTF-8 prose, Greek letters and mathematical symbols are welcome, apart from the ASCII byte contracts `AGENTS.md` names.
