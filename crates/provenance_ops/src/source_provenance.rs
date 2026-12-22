@@ -219,8 +219,8 @@ pub struct VerifySummary {
     pub citation_only_count: usize,
     pub unverified_count: usize,
     pub missing_minimum_count: usize,
-    /// Catalog paths absent from the checkout and from the git index, sorted
-    /// and unique.
+    /// Catalog paths absent from the checkout, outside the git index and
+    /// covered by an ignore rule, sorted and unique.
     pub skipped_absent_paths: Vec<String>,
 }
 
@@ -228,7 +228,7 @@ impl VerifySummary {
     /// One line per skipped path with the reason for the skip.
     pub fn skip_lines(&self) -> impl Iterator<Item = String> {
         self.skipped_absent_paths.iter().map(|path| {
-            format!("SKIP: {path}: absent from this checkout and not in the git index")
+            format!("SKIP: {path}: absent from this checkout, not in the git index and git-ignored")
         })
     }
 }
@@ -2062,23 +2062,43 @@ struct ValidationState {
     /// Git index of the verified root. An empty set means git confirmed
     /// nothing, and then every absent path is a failure.
     retention: RetentionSet,
-    skipped: BTreeSet<String>,
+    /// Absent paths outside the index, each with the failure it becomes
+    /// unless an ignore rule covers it.
+    untracked_absent: Vec<(String, String)>,
 }
 
 impl ValidationState {
     /// Records a catalog path the checkout lacks. A path inside the root that
-    /// a readable git index does not hold is per-host materialization and is
-    /// skipped; every other absent path is a failure.
+    /// a readable git index does not hold waits for the ignore rules; every
+    /// other absent path is a failure.
     fn record_absent(&mut self, path: &str, failure: String) {
         let contained = Path::new(path)
             .components()
             .all(|part| matches!(part, Component::Normal(_) | Component::CurDir));
         let relative = path.trim_start_matches("./");
         if contained && !self.retention.is_empty() && !self.retention.contains_tree(relative) {
-            self.skipped.insert(relative.to_string());
+            self.untracked_absent.push((relative.to_string(), failure));
         } else {
             self.failures.push(failure);
         }
+    }
+
+    /// Returns the absent paths that git ignores, which are per-host
+    /// materialization. A path git neither tracks nor ignores is a failure,
+    /// so a mistyped path or a file dropped from the index is reported.
+    fn resolve_untracked_absent(&mut self, repo_root: &Path) -> Result<Vec<String>> {
+        let paths = self
+            .untracked_absent
+            .iter()
+            .map(|(path, _)| path.as_str())
+            .collect::<Vec<_>>();
+        let ignored = artifact_retention::ignored_paths(repo_root, &paths)?;
+        for (path, failure) in std::mem::take(&mut self.untracked_absent) {
+            if !ignored.contains(&path) {
+                self.failures.push(failure);
+            }
+        }
+        Ok(ignored.into_iter().collect())
     }
 }
 
@@ -2450,6 +2470,7 @@ pub fn verify_artifact_source_of_truth(
             &mut state,
         );
     }
+    let skipped_absent_paths = state.resolve_untracked_absent(repo_root)?;
     verify_header_counts(
         head,
         coverage,
@@ -2474,7 +2495,7 @@ pub fn verify_artifact_source_of_truth(
         citation_only_count: state.counts.citation_only,
         unverified_count: state.counts.unverified,
         missing_minimum_count: state.counts.missing_minimum,
-        skipped_absent_paths: state.skipped.into_iter().collect(),
+        skipped_absent_paths,
     })
 }
 

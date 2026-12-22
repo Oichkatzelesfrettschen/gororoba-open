@@ -7,8 +7,9 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeSet,
     fs,
+    io::Write as _,
     path::{Path, PathBuf},
-    process::Command,
+    process::{Command, Stdio},
 };
 
 /// User agent the repository's fetch binaries already present, so a recorded
@@ -37,17 +38,7 @@ impl RetentionSet {
     /// tree, yields an empty set, which classifies every artifact as
     /// per-host rather than inventing retention that git cannot confirm.
     pub fn from_git_index(repo_root: &Path) -> Self {
-        let mut command = Command::new("git");
-        for (name, _) in std::env::vars_os() {
-            if name.as_encoded_bytes().starts_with(b"GIT_") {
-                command.env_remove(name);
-            }
-        }
-        let output = command
-            .arg("-C")
-            .arg(repo_root)
-            .args(["ls-files", "-z"])
-            .output();
+        let output = git_command(repo_root).args(["ls-files", "-z"]).output();
         let Ok(output) = output else {
             return Self::default();
         };
@@ -87,6 +78,67 @@ impl RetentionSet {
     pub fn is_empty(&self) -> bool {
         self.paths.is_empty()
     }
+}
+
+/// A git command on `repo_root` that inherited `GIT_` variables cannot
+/// redirect to another repository.
+fn git_command(repo_root: &Path) -> Command {
+    let mut command = Command::new("git");
+    for (name, _) in std::env::vars_os() {
+        if name.as_encoded_bytes().starts_with(b"GIT_") {
+            command.env_remove(name);
+        }
+    }
+    command.arg("-C").arg(repo_root);
+    command
+}
+
+/// The subset of `paths` that the repository's ignore rules exclude. A path a
+/// `!` rule re-admits is absent from the result, and the user's global
+/// excludes file does not take part.
+pub(super) fn ignored_paths(repo_root: &Path, paths: &[&str]) -> Result<BTreeSet<String>> {
+    if paths.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    let mut child = git_command(repo_root)
+        .args([
+            "-c",
+            "core.excludesFile=/dev/null",
+            "check-ignore",
+            "-z",
+            "--stdin",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .context("cannot run git check-ignore")?;
+    let mut input = Vec::new();
+    for path in paths {
+        input.extend_from_slice(path.as_bytes());
+        input.push(0);
+    }
+    let mut stdin = child
+        .stdin
+        .take()
+        .context("git check-ignore has no stdin")?;
+    let writer = std::thread::spawn(move || stdin.write_all(&input));
+    let output = child.wait_with_output()?;
+    // Exit 1 means that no path is ignored.
+    ensure!(
+        matches!(output.status.code(), Some(0 | 1)),
+        "git check-ignore failed: {}",
+        String::from_utf8_lossy(&output.stderr).trim()
+    );
+    ensure!(
+        writer.join().is_ok_and(|written| written.is_ok()),
+        "git check-ignore input failed"
+    );
+    Ok(String::from_utf8_lossy(&output.stdout)
+        .split('\0')
+        .filter(|entry| !entry.is_empty())
+        .map(str::to_owned)
+        .collect())
 }
 
 /// Content identity of one file as observed on the host running the export.
