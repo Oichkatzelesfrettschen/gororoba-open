@@ -301,9 +301,9 @@ fn scale_by_power_of_two(mut value: Complex64, mut exponent: i64) -> Complex64 {
 /// including a site whose entries span more than the `f64` range
 /// (`diag(1e100, 1e-100)` on one bond and its inverse on the next). A term
 /// that underflows is smaller than another term of the same column by that
-/// factor. Powers of two scale without rounding, so terms that cancel exactly
-/// still cancel and a zero state stays zero. The dropped factor is irrelevant
-/// to every entropy, which normalizes its input.
+/// factor. Powers of two scale without rounding, so the scaling itself never
+/// turns an exact cancellation into a residue; the QR steps still round. The
+/// dropped factor is irrelevant to every entropy, which normalizes its input.
 fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex64>>, EntropyError> {
     let mut carry = DMatrix::from_element(1, 1, Complex64::new(1.0, 0.0));
     // `None` marks a column of zeros.
