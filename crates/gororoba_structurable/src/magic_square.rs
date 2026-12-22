@@ -18,8 +18,10 @@
 //! Both sides are multilinear, so the equality on basis elements decides the identity.
 //!
 //! `KantorAlgebra` is the Lie algebra `K = S~ + A~ + span V + A + S` of Allison (1979)
-//! with `S` the skew elements of `A`, graded from -2 to 2. For `i, j <= 3` it is the
-//! entry of the Freudenthal-Tits magic square for the two composition algebras.
+//! with `S` the skew elements of `A`, graded from -2 to 2. For `i, j <= 3` Allison's theorem
+//! makes it a real form of the Freudenthal-Tits magic square entry of the two composition
+//! algebras. The tests decide the structurable identity, the dimension and the Jacobi
+//! identity; the isomorphism type rests on the theorem.
 //!
 //! # References
 //!
@@ -161,8 +163,12 @@ pub struct KantorAlgebra {
 }
 
 impl KantorAlgebra {
-    /// Basis of the graded space; the span of `V` is reduced over the integers, one shift
-    /// index at a time.
+    /// Basis of the graded space. Grade 0 takes a maximal rationally independent subset of
+    /// the `V(x, y)`, one shift index `x ^ y` at a time.
+    ///
+    /// # Panics
+    ///
+    /// When an elimination entry passes the `i128` range.
     pub fn new(algebra: TensorAlgebra) -> Self {
         let unit = |grade: i8, index: usize| Homogeneous {
             grade,
@@ -295,7 +301,8 @@ impl KantorAlgebra {
     }
 
     /// The first basis triple on which the Jacobi identity fails, or on which a bracket of
-    /// grade 2 or -2 leaves the skew elements.
+    /// grade 2 or -2 leaves the skew elements. Grade 0 brackets are compared as operators;
+    /// `skew_products_close` and the structurable identity place them in the span of `V`.
     pub fn jacobi_defect(&self) -> Option<[usize; 3]> {
         let n = self.basis.len();
         let pairs: Vec<Option<Homogeneous>> = (0..n * n)
@@ -348,7 +355,11 @@ fn independent_rows(rows: &[Vec<i64>]) -> Vec<usize> {
             let (a, b) = (basis[*pivot], v[*pivot]);
             if b != 0 {
                 for (x, y) in v.iter_mut().zip(basis) {
-                    *x = *x * a - y * b;
+                    *x = x
+                        .checked_mul(a)
+                        .zip(y.checked_mul(b))
+                        .and_then(|(l, r)| l.checked_sub(r))
+                        .expect("elimination entry within i128");
                 }
                 divide_by_content(&mut v);
             }
@@ -379,7 +390,7 @@ fn divide_by_content(v: &mut [i128]) {
 mod tests {
     use super::*;
 
-    /// Dimensions of the magic square: A1, A2, C3, F4, A2 + A2, A5, E6, D6, E7, E8.
+    /// Dimensions of the magic square, for the types A1, A2, C3, F4, A2 + A2, A5, E6, D6, E7, E8.
     const SQUARE: [(u32, u32, usize); 10] = [
         (0, 0, 3),
         (0, 1, 8),
