@@ -26,7 +26,6 @@ const OK_STYLE: Style = Style::new()
 const FAIL_STYLE: Style = Style::new()
     .fg_color(Some(Color::Ansi(AnsiColor::Red)))
     .bold();
-const WARN_STYLE: Style = Style::new().fg_color(Some(Color::Ansi(AnsiColor::Yellow)));
 const INFO_STYLE: Style = Style::new().fg_color(Some(Color::Ansi(AnsiColor::Blue)));
 const RESET: &str = "\x1b[0m";
 
@@ -158,8 +157,6 @@ const XTASK_COMMANDS: &[(&str, &str)] = &[
         "ci-rust-shard-matrix",
         "Partition a routed Rust scope into complete CI job shards.",
     ),
-    ("ascii-check", "Check ASCII policy, optionally with --fix."),
-    ("ascii-cleanup", "Normalize ASCII-policy text with --fix."),
     ("convos-chunk", "Chunk a conversation transcript."),
     ("terminology-gate", "Run the terminology gate."),
     ("cpd-file-list", "Write the CPD source-file list."),
@@ -437,8 +434,6 @@ fn main() -> Result<()> {
                 std::iter::once("ci-rust-shard-matrix".to_string()).chain(args),
             )?,
         ),
-        "ascii-check" => run_ascii_check(args.any(|arg| arg == "--fix")),
-        "ascii-cleanup" => run_ascii_cleanup(args.any(|arg| arg == "--fix")),
         "convos-chunk" => {
             let path = args.next().expect("convos-chunk requires path");
             let lines = args.next().and_then(|s| s.parse().ok()).unwrap_or(800);
@@ -585,157 +580,6 @@ fn run_convos_chunk(path: &Path, chunk_lines: usize, prefix: &str) -> Result<()>
         let chunk_id = format!("{}-{:04}", prefix, i + 1);
         println!("{HEADER_STYLE}{}:{RESET} L{}-L{}", chunk_id, start, end);
     }
-    Ok(())
-}
-
-fn run_ascii_check(fix: bool) -> Result<()> {
-    println!("{HEADER_STYLE}--- Repo ANSI-safe UTF-8 Gate ---{RESET}");
-    let repo_root = env::current_dir()?;
-    let mut failures = Vec::new();
-
-    let skip_dirs = [".git", "target", "venv", "convos", "data", "reports"];
-
-    for entry in WalkDir::new(&repo_root) {
-        let entry = entry?;
-        let path = entry.path();
-        if path.is_dir() {
-            let name = path.file_name().unwrap_or_default().to_string_lossy();
-            if skip_dirs.iter().any(|&d| name == d) {
-                continue;
-            }
-        }
-        if !path.is_file() {
-            continue;
-        }
-
-        // Skip binaries by extension
-        let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
-        if ["png", "jpg", "pdf", "xlsx", "zip", "so", "o"].contains(&ext) {
-            continue;
-        }
-
-        let content = fs::read(path)?;
-        let mut non_ascii = false;
-        for &b in &content {
-            if b > 127 {
-                non_ascii = true;
-                break;
-            }
-        }
-
-        if non_ascii {
-            failures.push(path.to_owned());
-            let rel_path = path.strip_prefix(&repo_root)?.display();
-            if !fix {
-                println!("  {FAIL_STYLE}[FAIL]{RESET} {}", rel_path);
-            } else {
-                let mut fixed = Vec::with_capacity(content.len());
-                for &b in &content {
-                    if b <= 127 {
-                        fixed.push(b);
-                    } else {
-                        fixed.push(b'?');
-                    }
-                }
-                fs::write(path, fixed)?;
-                println!("  {OK_STYLE}[FIXED]{RESET} {}", rel_path);
-            }
-        }
-    }
-
-    if !failures.is_empty() && !fix {
-        println!(
-            "{FAIL_STYLE}Found {} files with non-ASCII characters.{RESET}",
-            failures.len()
-        );
-        bail!("ASCII check failed.");
-    }
-
-    println!("{OK_STYLE}ASCII check passed.{RESET}");
-    Ok(())
-}
-
-fn run_ascii_cleanup(fix: bool) -> Result<()> {
-    println!("{HEADER_STYLE}--- ASCII Placeholder Cleanup ---{RESET}");
-    let repo_root = env::current_dir()?;
-    let mut token_map = BTreeMap::new();
-    token_map.insert("<U+00B1>", "+/-");
-    token_map.insert("<U+00B7>", "*");
-    token_map.insert("<U+039B>", "Lambda");
-    token_map.insert("<U+0393>", "Gamma");
-    token_map.insert("<U+03A3>", "Sigma");
-    token_map.insert("<U+03A8>", "\\Psi");
-    token_map.insert("<U+03A6>", "\\Phi");
-    token_map.insert("<U+03B7>", "eta");
-    token_map.insert("<U+03BD>", "\\nu");
-    token_map.insert("<U+03C1>", "\\rho");
-    token_map.insert("<U+03C4>", "\\tau");
-    token_map.insert("<U+03C6>", "\\phi");
-    token_map.insert("<U+03C9>", "omega");
-    token_map.insert("<U+2020>", "dagger");
-    token_map.insert("<U+2194>", "<->");
-    token_map.insert("<U+2193>", "down");
-    token_map.insert("<U+21A6>", "|->");
-    token_map.insert("<U+2202>", "\\partial");
-    token_map.insert("<U+2203>", "exists");
-    token_map.insert("<U+2207>", "\\nabla");
-    token_map.insert("<U+2208>", "in");
-    token_map.insert("<U+2218>", "circ");
-    token_map.insert("<U+221A>", "sqrt");
-    token_map.insert("<U+2212>", "-");
-    token_map.insert("<U+222B>", "int");
-    token_map.insert("<U+223C>", "~");
-    token_map.insert("<U+2248>", "approx");
-    token_map.insert("<U+2243>", "approx");
-    token_map.insert("<U+2264>", "<=");
-    token_map.insert("<U+2265>", ">=");
-    token_map.insert("<U+2282>", "subseteq");
-    token_map.insert("<U+2295>", "\\oplus");
-    token_map.insert("<U+2297>", "\\otimes");
-    token_map.insert("<U+22C6>", "\\star");
-    token_map.insert("<U+22A5>", "bot");
-    token_map.insert("<U+2609>", "_sun");
-
-    let skip_dirs = [".git", "target", "venv", "convos"];
-
-    for entry in WalkDir::new(&repo_root) {
-        let entry = entry?;
-        let path = entry.path();
-        if path.is_dir() {
-            let name = path.file_name().unwrap_or_default().to_string_lossy();
-            if skip_dirs.iter().any(|&d| name == d) {
-                continue;
-            }
-        }
-        if !path.is_file() {
-            continue;
-        }
-
-        let mut text = match fs::read_to_string(path) {
-            Ok(t) => t,
-            Err(_) => continue,
-        };
-
-        if !text.contains("<U+") {
-            continue;
-        }
-
-        let original = text.clone();
-        for (token, replacement) in &token_map {
-            text = text.replace(token, replacement);
-        }
-
-        if text != original {
-            let rel_path = path.strip_prefix(&repo_root)?.display();
-            if fix {
-                fs::write(path, &text)?;
-                println!("  {OK_STYLE}[FIXED]{RESET}   {}", rel_path);
-            } else {
-                println!("  {WARN_STYLE}[PENDING]{RESET} {}", rel_path);
-            }
-        }
-    }
-    println!("{OK_STYLE}Cleanup complete.{RESET}");
     Ok(())
 }
 
