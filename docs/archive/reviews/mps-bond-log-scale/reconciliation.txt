@@ -15,6 +15,10 @@ Finding (agy): the test counts cannot be confirmed by reading.
 Disposition: the pull-request body carries the commands and results, and
 hosted validation runs on the final head.
 
+Finding (last local review): the GHZ test sits at maximum entropy, where a
+small scale error enters only at second order. Disposition: fixed; the test
+also weights one branch by 3, so the Schmidt probabilities are 0.1 and 0.9.
+
 The other claims were traced by hand by both readers and hold: the column
 factors return at the next site, zero columns stay out of the next sum, a
 bond wider than twice the row count gives a rectangular triangular factor of

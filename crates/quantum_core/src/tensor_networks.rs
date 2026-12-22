@@ -823,25 +823,36 @@ mod tests {
 
     #[test]
     fn mps_opposed_gauges_on_both_bonds_of_a_site_keep_every_schmidt_value() {
-        let ln2 = 2.0_f64.ln();
-        for exponent in [1e100, 1e150] {
-            let mut ghz = MatrixProductState::new_zero_state(4);
-            ghz.apply_hadamard(0);
-            for site in 0..3 {
-                ghz.apply_cnot(site, site + 1);
-            }
-            apply_bond_gauge(&mut ghz, 0, &[exponent, 1.0 / exponent]);
-            apply_bond_gauge(&mut ghz, 1, &[1.0 / exponent, exponent]);
-            apply_bond_gauge(&mut ghz, 2, &[exponent, 1.0 / exponent]);
-            let entropies = mps_cut_entropies(&ghz).unwrap();
-            for (cut, &entropy) in entropies.iter().enumerate().take(4).skip(1) {
+        // Weight 3 on the |1111> branch gives Schmidt probabilities 0.1 and
+        // 0.9, where the entropy is first order in a relative scale error.
+        let tilted = -(0.1 * 0.1_f64.ln() + 0.9 * 0.9_f64.ln());
+        for (branch, expected) in [(1.0, 2.0_f64.ln()), (3.0, tilted)] {
+            for exponent in [1e100, 1e150] {
+                let mut ghz = MatrixProductState::new_zero_state(4);
+                ghz.apply_hadamard(0);
+                for site in 0..3 {
+                    ghz.apply_cnot(site, site + 1);
+                }
+                let width = ghz.tensors[0].chi_right;
+                for value in &mut ghz.tensors[0].data[width..] {
+                    *value = faer::c64::new(value.re * branch, value.im * branch);
+                }
+                apply_bond_gauge(&mut ghz, 0, &[exponent, 1.0 / exponent]);
+                apply_bond_gauge(&mut ghz, 1, &[1.0 / exponent, exponent]);
+                apply_bond_gauge(&mut ghz, 2, &[exponent, 1.0 / exponent]);
+                let entropies = mps_cut_entropies(&ghz).unwrap();
+                for (cut, &entropy) in entropies.iter().enumerate().take(4).skip(1) {
+                    assert!(
+                        (entropy - expected).abs() < 1e-10,
+                        "branch {branch} gauge {exponent:e} cut {cut} entropy {entropy}"
+                    );
+                }
+                let middle = ghz.try_entanglement_entropy(&[1]).unwrap();
                 assert!(
-                    (entropy - ln2).abs() < 1e-10,
-                    "gauge {exponent:e} cut {cut} entropy {entropy}"
+                    (middle - expected).abs() < 1e-10,
+                    "branch {branch} gauge {exponent:e} {middle}"
                 );
             }
-            let middle = ghz.try_entanglement_entropy(&[1]).unwrap();
-            assert!((middle - ln2).abs() < 1e-10, "gauge {exponent:e} {middle}");
         }
     }
 
