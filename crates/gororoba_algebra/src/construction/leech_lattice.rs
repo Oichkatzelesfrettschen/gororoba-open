@@ -113,7 +113,7 @@ pub fn is_leech_vector_sqrt8(x: &[i64; 24]) -> bool {
     let m = x[0].rem_euclid(2);
     x.iter().all(|v| v.rem_euclid(2) == m)
         && golay_code::is_golay_codeword(&x.map(|v| u8::from((v - m).rem_euclid(4) == 2)))
-        && x.iter().sum::<i64>().rem_euclid(8) == 4 * m
+        && x.iter().map(|v| v.rem_euclid(8)).sum::<i64>() % 8 == 4 * m
 }
 
 impl LeechBasis {
@@ -549,6 +549,14 @@ mod tests {
         let mut target = [0.0; 24];
         target[7] = 2.0 * MAX_COORDINATE;
         LeechBasis::new().cvp(&target);
+    }
+
+    #[test]
+    fn test_membership_over_the_i64_range() {
+        assert!(is_leech_vector_sqrt8(&[1 << 60; 24]));
+        assert!(is_leech_vector_sqrt8(&[i64::MIN; 24]));
+        // Sum 24 (2^63 - 1) = -24 = 0 modulo 8, where the odd class needs 4.
+        assert!(!is_leech_vector_sqrt8(&[i64::MAX; 24]));
     }
 
     #[test]

@@ -55,6 +55,12 @@ Findings and dispositions
 10. Advisor, the retained E-055 table predates the repair. Boundary: its row
     reads lattice 0, shallow 1, deep 0, which is the value the exact decoder
     gives for every nonzero chunk, so it stands.
+11. Hosted Codex round at dae486ee, is_leech_vector_sqrt8 overflows i64 on large
+    coordinates that satisfy the three conditions, such as 24 copies of 2^60.
+    Fixed in the commit that adds this entry: the sum runs over residues modulo
+    8. test_membership_over_the_i64_range panics on the former line and passes
+    on the new one (standalone build of the two modules with overflow checks,
+    rustc 1.98.1).
 
 Measured
 
