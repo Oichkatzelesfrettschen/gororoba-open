@@ -29,10 +29,11 @@ default presentation is text, such as U+2194 or U+2714, passes without
 U+FE0F. A new prose check calls `text_policy::ensure_clean_text`, never
 `is_ascii`; an identifier or path check keeps its ASCII test.
 
-The `spelling` job of `ci.yml` runs `ci/check_us_spelling.py` on the lines a
-pull request adds and fails on a British variant in prose or source.
-`ci/us_spelling_allow.txt` lists the quoted titles, names and upstream
-identifiers that pass.
+The `spelling` job of `ci.yml` runs gororoba-math's
+`ci/check_us_spelling.py`, at the commit the job names, on the lines a pull
+request adds and fails on a British variant in prose or source. Markdown code
+passes, and so does a quoted title, a name or an upstream identifier that
+`ci/us_spelling_allow.txt` lists as `text PHRASE`.
 
 ### Source code MUST contain (when domain-specific)
 
