@@ -148,3 +148,119 @@ fn bench_multiplatform_ablation() {
         println!("  {:>8} {:>12.3} {:>12.1}", n, ms, kvecs);
     }
 }
+
+/// Left multiplication by one fixed operand through the twisted-dyadic path
+/// against the dense matrix of `left_mult_operator` and the recursive product.
+/// Prints, per dimension: the time to build the dim x dim matrices of L_y for 64
+/// operands both ways (each allocating its matrix), and the time to apply one L_y
+/// to a batch of 4096 vectors by dense matrix-vector product, by the twisted path
+/// and by `cd_multiply_into`, and the same batch stored by coordinate in chunks of
+/// 64 lanes, applied densely and by `apply_lanes_into`. `black_box` keeps every
+/// output observed.
+#[test]
+fn bench_twisted_left_operator() {
+    use std::hint::black_box;
+
+    use cd_kernel::cayley_dickson::{
+        cd_multiply_into, cd_multiply_workspace_len,
+        twisted_dyadic::{TwistedDyadicSchedule, sedenion_schedule, trigintaduonion_schedule},
+    };
+
+    let operands = 64;
+    let batch = 4096;
+    let iters = 5;
+    let schedule_64 = TwistedDyadicSchedule::from_masks(64, 0, 0, 0);
+    println!("\n=== Twisted-dyadic left operator (f64) ===");
+    println!(
+        "  {:>4} {:>12} {:>12} {:>12} {:>12} {:>12} {:>12} {:>12}",
+        "Dim", "build dense", "build twist", "apply dense", "apply twist", "apply cd", "lane dense", "lane twist"
+    );
+    for schedule in [sedenion_schedule(), trigintaduonion_schedule(), &schedule_64] {
+        let dim = schedule.dim();
+        let ys = random_vectors_f64(operands, dim, 7);
+        let xs: Vec<f64> = random_vectors_f64(batch, dim, 11).concat();
+        let mut out = vec![0.0; batch * dim];
+        let mut workspace = vec![0.0; cd_multiply_workspace_len(dim)];
+        let min_of = |f: &mut dyn FnMut()| -> f64 {
+            (0..iters)
+                .map(|_| {
+                    let t0 = Instant::now();
+                    f();
+                    t0.elapsed().as_secs_f64() * 1e3
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        let build_dense = min_of(&mut || {
+            for y in &ys {
+                black_box(cd_kernel::cayley_dickson::left_mult_operator(black_box(y), dim));
+            }
+        });
+        let build_twist = min_of(&mut || {
+            for y in &ys {
+                black_box(schedule.left_operator(black_box(y)).matrix());
+            }
+        });
+        let y = &ys[0];
+        let dense = cd_kernel::cayley_dickson::left_mult_operator(y, dim);
+        let apply_dense = min_of(&mut || {
+            for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
+                for (row, oi) in dense.chunks_exact(dim).zip(o.iter_mut()) {
+                    *oi = row.iter().zip(x).map(|(a, b)| a * b).sum();
+                }
+            }
+            black_box(&mut out);
+        });
+        let op = schedule.left_operator(y);
+        let apply_twist = min_of(&mut || {
+            op.apply_batch_into(black_box(&xs), &mut out);
+            black_box(&mut out);
+        });
+        let apply_cd = min_of(&mut || {
+            for (x, o) in xs.chunks_exact(dim).zip(out.chunks_exact_mut(dim)) {
+                cd_multiply_into(y, x, o, &mut workspace);
+            }
+            black_box(&mut out);
+        });
+        // The same batch stored by coordinate in chunks of LANES vectors:
+        // chunk c holds x[q * LANES + j] = coordinate q of vector c * LANES + j.
+        const LANES: usize = 64;
+        let mut lanes_in = vec![0.0; batch * dim];
+        for (c, chunk) in lanes_in.chunks_exact_mut(LANES * dim).enumerate() {
+            for j in 0..LANES {
+                let v = &xs[(c * LANES + j) * dim..(c * LANES + j + 1) * dim];
+                for (q, x) in v.iter().enumerate() {
+                    chunk[q * LANES + j] = *x;
+                }
+            }
+        }
+        let lane_dense = min_of(&mut || {
+            for (xin, o) in lanes_in
+                .chunks_exact(LANES * dim)
+                .zip(out.chunks_exact_mut(LANES * dim))
+            {
+                for (orow, lrow) in o.chunks_exact_mut(LANES).zip(dense.chunks_exact(dim)) {
+                    orow.fill(0.0);
+                    for (l, xrow) in lrow.iter().zip(xin.chunks_exact(LANES)) {
+                        for (ov, xv) in orow.iter_mut().zip(xrow) {
+                            *ov += l * xv;
+                        }
+                    }
+                }
+            }
+            black_box(&mut out);
+        });
+        let lane_twist = min_of(&mut || {
+            for (xin, o) in lanes_in
+                .chunks_exact(LANES * dim)
+                .zip(out.chunks_exact_mut(LANES * dim))
+            {
+                op.apply_lanes_into(black_box(xin), LANES, o);
+            }
+            black_box(&mut out);
+        });
+        println!(
+            "  {:>4} {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms",
+            dim, build_dense, build_twist, apply_dense, apply_twist, apply_cd, lane_dense, lane_twist
+        );
+    }
+}

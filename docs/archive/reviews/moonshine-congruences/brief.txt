@@ -1,0 +1,22 @@
+# Brief: gororoba-open, j-function congruences and the 2^n divisibility census
+
+Read first: workspace/AGENTS.md, then the worktree/AGENTS.md. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no builds: read with ls, cat, rg, git log, git diff and git show, and reason by hand or with a short calculation under 1 minute outside every repository. Print the report as your answer, under 120 lines.
+
+Material: worktree the worktree (public repository gororoba-open); the change is `git diff origin/main...HEAD`: crates/algebra_experimental/src/moonshine_congruences.rs (new), with text changes in moonshine.rs, moonshine_embedding.rs and the binary moonshine_closure_test.rs.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. `j_coefficients` returns the exact c(n) of j - 744 with index n. Falsifier: a wrong recurrence, an inexact division by k, an off-by-one index, or a truncation error at the last term.
+2. `congruence_exponent` states the congruences of Lehner (2, 3, 5, 7) and Atkin (11) with the right exponents, and the citations carry them. Falsifier: a published statement with another exponent, or a wrong paper.
+3. `product_formula_defect` checks Borcherds' identity for all p^a q^b with a, b <= degree; the factor m = 1, n = -1 is handled right; c(mn) with n = 0 or m > 1, n = -1 contributes nothing. Falsifier: a coefficient the check cannot see, or a truncation that hides a mismatch.
+4. "Every even n has 2^11 | c(n)" accounts for the census of `moonshine_embedding`, so the census carries no information on the tower. Falsifier: a census column not explained by the valuation of n. Consider dimensions 4096, 8192 and 16384, and odd n.
+5. c_14 is the first coefficient above u64::MAX.
+6. The weight-two split: 300 + 98280 untwisted and 24 * 2^12 twisted.
+
+## Questions to answer
+
+- Name any docstring, comment, test name or remaining text in crates/algebra_experimental or crates/gororoba_cli_algebra that still reads 2^k divisibility as an embedding of the Monster in the tower, with file and line.
+- Name duplicated or simpler existing helpers in crates/, with file and line (sigma_k, E4, eta powers, big-integer series).
+- Conjecture where nothing is stated: one structural statement the change suggests, with its falsifier and cheapest test.
+
+Rank findings by consequence. Tie each to a file:line or a command with its output, and mark it proved, computed, measured or hypothesis. List the checks that passed.
