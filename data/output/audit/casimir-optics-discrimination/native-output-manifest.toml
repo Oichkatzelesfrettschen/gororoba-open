@@ -1,18 +1,18 @@
 schema_version = 1
 producer = "crates/gororoba_cli_physics/src/bin/casimir_optics_discrimination_audit.rs"
 producer_sha256 = "91cb5fcae807fc8c2ddc4d9aad4985dd80597e40d8385ae0ae4396735c4af69d"
-source_model_identity = "sha256:57c22fdaf7f3ebe2878250c8e4b70d5e45196aecb2c865349aa4f8e67e27656d"
+source_model_identity = "sha256:8c6ce9b08f4be8e2b6722df8ec639b1bf712466df54ffeab215afdeb82453232"
 source_model_identity_algorithm = "SHA-256 over path UTF-8, NUL, file bytes, NUL for source_model_input entries in manifest order"
 command = "cargo run -p gororoba_cli_physics --bin casimir-optics-discrimination-audit --profile validation"
 scope = "native model outputs; no laboratory observations"
 
 [[source_model_input]]
 path = "Cargo.toml"
-sha256 = "a99165d343e34785e3d6a367285260d7459df28151db837b6cb0e5c710ffb81f"
+sha256 = "396fd9721ec5fc0656ab4e4f22fe1dbdff9605f928f22a7cd9ab812350ce8bb0"
 
 [[source_model_input]]
 path = "Cargo.lock"
-sha256 = "667269a24805d0651b9d65ea4332871dc94ebe8dc795d9a8adea2c83e6647fff"
+sha256 = "15c5ae1f4b9ddda70388b4c6e4d3692c3bf39139323837b998683bac8214f1d1"
 
 [[source_model_input]]
 path = "rust-toolchain.toml"
@@ -20,7 +20,7 @@ sha256 = "c0864e4045ce7847ebe68e13423671c7007fbbe77d8b10ad5f5bacb8a1601ab3"
 
 [[source_model_input]]
 path = "crates/gororoba_cli_physics/Cargo.toml"
-sha256 = "b36a15a0238716f1f8950476ab3416729ab8682864a1a58854b31ece513a9f6d"
+sha256 = "2e47d93c5c772502b6c7fbe309a306d7f3fd548107cd0d1808b19b8c74f1f678"
 
 [[source_model_input]]
 path = "crates/gororoba_cli_physics/src/bin/casimir_optics_discrimination_audit.rs"
@@ -36,19 +36,19 @@ sha256 = "7ff25c137ef5c4757b7dd00c6041feb541923451b1b3252a8cbcfaed33f817d5"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database.rs"
-sha256 = "44193e84bf301eac4ce66ba240c9f1fda6a53ce07ef36201adad254e754985df"
+sha256 = "aeac03577a30ca78d3c68407c4489e2ff772363ecf7cd9b6ce5d2bf7bbdf97d2"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/metals_dl.rs"
-sha256 = "6734b9f349dbb57dc2562b48a5a3ffea8cc3810b614213a291ec68aaa62ba325"
+sha256 = "f962b31d891d24863432ab63bfac0a255b6a5708b488fb5afce47710bfc49bf0"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/oxides_tcos.rs"
-sha256 = "1f10caebd95b7cc8f6470ed0b12ae73c9bac0d8391d93b7cc30bdc630d671b34"
+sha256 = "50f649594ee8aa6c26bac967cd644ab4ffac8bf1fb7e85f077a88f2c7e8b21ae"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/semiconductors.rs"
-sha256 = "cc7063a3ffb9bb7c65be3f205cd549782c0917b82aef1ddce23715eabc113ed3"
+sha256 = "a4d7bec92b5f643b47e13d3cf2c1d742010abd11c1cb3e6575bb713f6e33024a"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/thin_film_coating.rs"
@@ -56,7 +56,7 @@ sha256 = "784b80fa5d94a73c82d8d8ad7f5a3d64e176c955241caad3e91a7b39fdcb1b81"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/tungstates.rs"
-sha256 = "840c0d5fd9ff37e13a637f6cb52b80583a62786f386dc7502e9dc8fe5ef406ba"
+sha256 = "21a07c46f5b74c5d2dc09b860f3873cf13b38b91862459c304a1e75e2a24b039"
 
 [[source_model_input]]
 path = "crates/materials_data/build.rs"
@@ -72,7 +72,7 @@ sha256 = "fbe72bf7d90476647b96d3901f0956a67097c89592dc3002a5f25c00f42ccb16"
 
 [[source_model_input]]
 path = "crates/materials_data/data/optical/lorentz_models.toml"
-sha256 = "9a0cb2e27b402e46d4a5cde77bbb7e487f3e6b8bf5c2cdcf782871ff084d87ea"
+sha256 = "82c9fb4e6334bb609f2562d64958fc0a306e4a589668da61c3adcfa8d52dd172"
 
 [[source_model_input]]
 path = "crates/materials_data/src/lib.rs"
@@ -100,7 +100,7 @@ sha256 = "33d4ee59ab29aa690ce4db7915057b4631ca3649a9fd967460a39941010b9aec"
 
 [[source_model_input]]
 path = "crates/stats_core/Cargo.toml"
-sha256 = "a2a7349de351863a55003cf4bcb088189c5ae2dd56a34ecf2e25233502577075"
+sha256 = "a6b792731fc428364bce41143859d93df1758557ba8de5c2b849a2fbb083b480"
 
 [[output]]
 path = "bounded_mimic.tsv"
