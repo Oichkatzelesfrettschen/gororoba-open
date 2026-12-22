@@ -9,14 +9,15 @@ const RELATIONS: [(&str, &[&str]); 5] = [
     ("=", &["="]),
 ];
 
-/// Splits `expr` at its first relation with a nonempty left side and returns
+/// Splits `expr` at the first occurrence of its first relation with a nonempty left side and returns
 /// the canonical relation with both sides.
 pub fn split_relation(expr: &str) -> Option<(&'static str, &str, &str)> {
     RELATIONS.iter().find_map(|(canonical, forms)| {
         forms
             .iter()
             .filter_map(|form| expr.split_once(form))
-            .find(|(lhs, _)| !lhs.trim().is_empty())
+            .filter(|(lhs, _)| !lhs.trim().is_empty())
+            .min_by_key(|(lhs, _)| lhs.len())
             .map(|(lhs, rhs)| (*canonical, lhs, rhs))
     })
 }
@@ -48,6 +49,11 @@ mod tests {
         assert_eq!(split_relation("a ≥ b"), Some((">=", "a ", " b")));
         assert_eq!(split_relation("f: x ↦ y"), Some(("->", "f: x ", " y")));
         assert_eq!(split_relation("a <= b = c"), Some(("<=", "a ", " b = c")));
+        assert_eq!(split_relation("a ≤ b <= c"), Some(("<=", "a ", " b <= c")));
+        assert_eq!(
+            split_relation("f: x ↦ y → z"),
+            Some(("->", "f: x ", " y → z"))
+        );
         assert_eq!(split_relation("= b"), None);
         assert_eq!(split_relation("x ∈ ℝ"), None);
     }

@@ -1,4 +1,4 @@
-use text_policy::{clean_text, ensure_emoji_free};
+use text_policy::{clean_text, ensure_clean_text};
 use anyhow::{Context, Result, bail};
 use chrono::{NaiveDate, Timelike, Utc};
 use clap::Parser;
@@ -278,7 +278,7 @@ fn render_report(
     }
 
     let rendered = format!("{}\n", lines.join("\n"));
-    ensure_emoji_free(&rendered, "synthesis execution contract output")?;
+    ensure_clean_text(&rendered, "synthesis execution contract output")?;
     Ok(rendered)
 }
 

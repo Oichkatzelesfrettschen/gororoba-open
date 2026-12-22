@@ -4,7 +4,7 @@ use provenance_store::{ControlPlaneCompatKind, ProvenanceStore};
 use regex::Regex;
 use serde::Deserialize;
 use std::{collections::BTreeMap, fs, path::Path};
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 use toml::Value;
 
 // Clap Cli/Commands enum + all *Args structs + Svg* deserialize
@@ -48,7 +48,7 @@ fn write_output(path: &Path, text: &str) -> Result<(), String> {
         final_text = rustdoc;
     }
 
-    ensure_emoji_free(&final_text, &path.display().to_string()).map_err(|err| err.to_string())?;
+    ensure_clean_text(&final_text, &path.display().to_string()).map_err(|err| err.to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|err| format!("mkdir {}: {}", parent.display(), err))?;
     }

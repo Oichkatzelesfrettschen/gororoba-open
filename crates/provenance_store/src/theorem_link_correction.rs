@@ -9,7 +9,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, path::Path};
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 
 use crate::{ProvenanceStore, sha256_hex};
 
@@ -137,7 +137,7 @@ pub fn parse_theorem_link_correction_spec(raw: &str) -> Result<TheoremLinkCorrec
         match (&correction.expected_assumptions, &correction.assumptions) {
             (None, None) => {}
             (Some(expected), Some(assumptions)) => {
-                ensure_emoji_free(expected, "expected_assumptions")?;
+                ensure_clean_text(expected, "expected_assumptions")?;
                 nonempty_text("assumptions", assumptions)?;
             }
             _ => bail!("expected_assumptions and assumptions must be supplied together"),
@@ -150,7 +150,7 @@ fn nonempty_text(field: &str, value: &str) -> Result<()> {
     if value.trim().is_empty() {
         bail!("{field} must not be empty");
     }
-    ensure_emoji_free(value, field)?;
+    ensure_clean_text(value, field)?;
     Ok(())
 }
 

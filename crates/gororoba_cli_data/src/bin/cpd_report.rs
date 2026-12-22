@@ -138,11 +138,7 @@ fn main() -> Result<()> {
             loc_str
         );
         let preview = dup.codefragment.replace('\n', " ");
-        let preview = if preview.len() > 90 {
-            format!("{}...", &preview[..87])
-        } else {
-            preview
-        };
+        let preview = text_policy::truncate_chars(&preview, 90);
         println!("       {:?}", preview);
     }
 

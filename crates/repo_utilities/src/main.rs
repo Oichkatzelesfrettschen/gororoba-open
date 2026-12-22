@@ -11,7 +11,7 @@ use std::{
     sync::mpsc,
     time::Duration,
 };
-use text_policy::{clean_text, first_emoji};
+use text_policy::{clean_text, first_violation, truncate_chars};
 use walkdir::WalkDir;
 
 const CHARACTER_POLICY_SKIP_DIRS: &[&str] = &[
@@ -323,11 +323,7 @@ fn run_character_policy(args: CharacterPolicyArgs) -> Result<()> {
             text.clone()
         };
 
-        if let Some(bad_ch) = new_text
-            .chars()
-            .find(|&ch| ch.is_control() && !matches!(ch, '\n' | '\r' | '\t'))
-            .or_else(|| first_emoji(&new_text))
-        {
+        if let Some(bad_ch) = first_violation(&new_text) {
             failures.push(format!("{} (first bad char: U+{:04X})", rel, bad_ch as u32));
             continue;
         }
@@ -633,11 +629,7 @@ fn run_terminology_gate(args: TerminologyArgs) -> Result<()> {
                 println!("    found:   {:?}", entry.pattern);
                 println!("    replace: {:?}", entry.replacement);
                 println!("    reason:  {}", entry.reason);
-                let display = if line_text.len() > 120 {
-                    format!("{}...", &line_text[..120])
-                } else {
-                    line_text.clone()
-                };
+                let display = truncate_chars(line_text, 123);
                 println!("    line:    {display}");
                 println!();
             }

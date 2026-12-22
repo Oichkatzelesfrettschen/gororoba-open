@@ -62,7 +62,7 @@ pub fn emit_legacy(repo_root: &Path, input: &Path) -> Result<(), String> {
         }
         lines.push(String::new());
         let output = lines.join("\n");
-        text_policy::ensure_emoji_free(&output, &repo_root.join(path).display().to_string())
+        text_policy::ensure_clean_text(&output, &repo_root.join(path).display().to_string())
             .map_err(|error| error.to_string())?;
         let destination = repo_root.join(path);
         if let Some(parent) = destination.parent() {

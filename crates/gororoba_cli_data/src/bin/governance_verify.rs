@@ -9,7 +9,7 @@ use std::{
     path::{Path, PathBuf},
     process, str,
 };
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 use toml::Value;
 use walkdir::WalkDir;
 
@@ -788,7 +788,7 @@ fn resolve_root(args: &CommonArgs) -> Result<PathBuf> {
 
 fn read_policy_text(path: &Path) -> Result<String> {
     let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
-    ensure_emoji_free(&text, &path.display().to_string())?;
+    ensure_clean_text(&text, &path.display().to_string())?;
     Ok(text)
 }
 

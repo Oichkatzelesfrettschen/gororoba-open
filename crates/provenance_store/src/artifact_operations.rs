@@ -1,5 +1,5 @@
 use super::*;
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 
 impl ProvenanceStore {
     /// Add lane membership atomically while retaining artifact metadata and evidence.
@@ -89,7 +89,7 @@ impl ProvenanceStore {
                 bail!("local artifact {field_name} must not be empty");
             }
             if matches!(field_name, "title" | "citation") {
-                ensure_emoji_free(value, field_name)?;
+                ensure_clean_text(value, field_name)?;
             } else if !value.is_ascii() {
                 bail!("local artifact {field_name} must contain ASCII only");
             }
@@ -311,7 +311,7 @@ fn validate_optional_text(field: &str, value: Option<&str>) -> Result<()> {
         if value.trim().is_empty() {
             bail!("{field} must not be empty");
         }
-        ensure_emoji_free(value, field)?;
+        ensure_clean_text(value, field)?;
     }
     Ok(())
 }

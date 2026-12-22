@@ -18,14 +18,15 @@ character other than tab, newline or carriage return; every other UTF-8
 character passes. The house convention is emoji-free UTF-8 with plain
 punctuation: arrows, Greek letters, box drawing and accented names are
 welcome, and quotes, dashes and ellipses stay straight quotes, `--` and
-`...`. `--fix` strips terminal escapes, makes punctuation plain and
-rewrites an emoji as `<U+XXXX>`; it changes no other character.
+`...`. `--fix` strips terminal escapes, makes punctuation plain, turns a
+refused control character or a no-break space into a space and rewrites
+an emoji as `<U+XXXX>`; it changes no other character.
 
 The crate `text_policy` holds the one emoji predicate, which the registry
 tools share: Unicode `Emoji_Presentation`, a pictograph at U+1F000 or
 above, and U+FE0F or U+20E3, which force emoji rendering. A symbol whose
 default presentation is text, such as U+2194 or U+2714, passes without
-U+FE0F. A new text check calls `text_policy::ensure_emoji_free`, never
+U+FE0F. A new text check calls `text_policy::ensure_clean_text`, never
 `is_ascii`.
 
 ### Source code MUST contain (when domain-specific)

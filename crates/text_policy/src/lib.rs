@@ -2,6 +2,9 @@
 //
 //! Emoji-free UTF-8 text rule.
 //!
+//! Text holds no emoji and no control character other than tab, newline and
+//! carriage return.
+//!
 //! Greek letters, mathematical symbols, arrows, box drawing and accented names
 //! are ordinary text. An emoji is a character with default emoji presentation,
 //! a pictograph at U+1F000 or above, or one of the two code points that force
@@ -19,19 +22,22 @@ static EMOJI: LazyLock<Regex> = LazyLock::new(|| {
     .expect("valid emoji character class")
 });
 
-/// Reports the first emoji of a text and the text it came from.
+/// Reports the first character of a text that the rule refuses.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("emoji U+{code_point:04X} in {context}")]
-pub struct EmojiFound {
+#[error("emoji or control character U+{code_point:04X} in {context}")]
+pub struct UncleanText {
     pub code_point: u32,
     pub context: String,
 }
 
-/// Returns the first emoji of `text`.
-pub fn first_emoji(text: &str) -> Option<char> {
-    EMOJI
-        .find(text)
-        .and_then(|found| found.as_str().chars().next())
+/// Returns the first emoji or control character of `text`.
+pub fn first_violation(text: &str) -> Option<char> {
+    text.chars()
+        .find(|&ch| is_refused_control(ch) || is_emoji(ch))
+}
+
+fn is_refused_control(ch: char) -> bool {
+    ch.is_control() && !matches!(ch, '\n' | '\r' | '\t')
 }
 
 /// Reports whether `ch` alone is an emoji.
@@ -39,10 +45,11 @@ pub fn is_emoji(ch: char) -> bool {
     !ch.is_ascii() && EMOJI.is_match(ch.encode_utf8(&mut [0; 4]))
 }
 
-/// Accepts any UTF-8 text without an emoji; `context` names the text in the error.
-pub fn ensure_emoji_free(text: &str, context: &str) -> Result<(), EmojiFound> {
-    match first_emoji(text) {
-        Some(ch) => Err(EmojiFound {
+/// Accepts UTF-8 text without an emoji or a control character other than tab,
+/// newline and carriage return; `context` names the text in the error.
+pub fn ensure_clean_text(text: &str, context: &str) -> Result<(), UncleanText> {
+    match first_violation(text) {
+        Some(ch) => Err(UncleanText {
             code_point: ch as u32,
             context: context.to_owned(),
         }),
@@ -53,7 +60,7 @@ pub fn ensure_emoji_free(text: &str, context: &str) -> Result<(), EmojiFound> {
 /// Rewrites typographic quotes, dashes, ellipses and no-break spaces as plain
 /// punctuation, control characters other than tab, newline and carriage return
 /// as spaces, and an emoji as `<U+XXXX>`. Every other character passes
-/// unchanged, so the result satisfies [`ensure_emoji_free`].
+/// unchanged, so the result satisfies [`ensure_clean_text`].
 pub fn clean_text(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for ch in text.chars() {
@@ -65,7 +72,7 @@ pub fn clean_text(text: &str) -> String {
             '\u{2014}' => out.push_str("--"),
             '\u{2026}' => out.push_str("..."),
             '\u{00A0}' => out.push(' '),
-            _ if ch.is_control() => out.push(' '),
+            _ if is_refused_control(ch) => out.push(' '),
             _ if is_emoji(ch) => out.push_str(&format!("<U+{:04X}>", ch as u32)),
             _ => out.push(ch),
         }
@@ -78,8 +85,9 @@ pub fn truncate_chars(text: &str, max_chars: usize) -> String {
     if text.chars().count() <= max_chars {
         return text.to_owned();
     }
-    let kept: String = text.chars().take(max_chars.saturating_sub(3)).collect();
-    format!("{kept}...")
+    let mark = &"..."[..max_chars.min(3)];
+    let kept: String = text.chars().take(max_chars - mark.len()).collect();
+    format!("{kept}{mark}")
 }
 
 #[cfg(test)]
@@ -90,14 +98,14 @@ mod tests {
 
     #[test]
     fn unicode_text_is_not_emoji() {
-        assert_eq!(first_emoji(PLAIN), None);
-        assert_eq!(ensure_emoji_free(PLAIN, "sample"), Ok(()));
+        assert_eq!(first_violation(PLAIN), None);
+        assert_eq!(ensure_clean_text(PLAIN, "sample"), Ok(()));
         assert_eq!(clean_text(PLAIN), PLAIN);
-        assert_eq!(first_emoji("#*0123456789"), None);
+        assert_eq!(first_violation("#*0123456789"), None);
     }
 
     #[test]
-    fn emoji_are_found_across_blocks() {
+    fn emoji_and_controls_are_found() {
         for (text, code_point) in [
             ("a \u{1F600}", 0x1F600),
             ("\u{2705}", 0x2705),
@@ -110,10 +118,12 @@ mod tests {
             ("\u{1F1FA}\u{1F1F8}", 0x1F1FA),
             ("\u{2764}\u{FE0F}", 0xFE0F),
             ("1\u{20E3}", 0x20E3),
+            ("ok\u{009B}31m", 0x9B),
+            ("bell\u{0007}", 0x07),
         ] {
-            let found = ensure_emoji_free(text, "sample").expect_err("emoji must be reported");
+            let found = ensure_clean_text(text, "sample").expect_err("character must be reported");
             assert_eq!(found.code_point, code_point);
-            assert_eq!(first_emoji(&clean_text(text)), None);
+            assert_eq!(first_violation(&clean_text(text)), None);
         }
     }
 
@@ -128,6 +138,7 @@ mod tests {
 
     #[test]
     fn truncation_counts_characters() {
+        assert_eq!(truncate_chars("abcd", 2), "..");
         assert_eq!(
             truncate_chars("\u{03BB}\u{03BB}\u{03BB}\u{03BB}", 4),
             "\u{03BB}\u{03BB}\u{03BB}\u{03BB}"

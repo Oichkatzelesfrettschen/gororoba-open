@@ -10,7 +10,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::{clean_text, ensure_emoji_free, truncate_chars};
+use text_policy::{clean_text, ensure_clean_text, truncate_chars};
 use toml::Value;
 
 const MIN_PROOF_ATOM_COUNT: usize = 5;
@@ -230,7 +230,7 @@ fn verify(args: &VerifyArgs) -> Result<()> {
         if !path.exists() {
             bail!("ERROR: missing structured registry: {}", path.display());
         }
-        ensure_emoji_free(
+        ensure_clean_text(
             &fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?,
             &path.display().to_string(),
         )?;
@@ -795,10 +795,7 @@ fn extract_equations_from_source(doc: &SourceDoc) -> Result<Vec<EquationAtom>> {
         {
             continue;
         }
-        if !candidate
-            .chars()
-            .any(|ch| ch.is_alphabetic() || ch == '_')
-        {
+        if !candidate.chars().any(|ch| ch.is_alphabetic() || ch == '_') {
             continue;
         }
         let symbol_count = candidate
@@ -1483,7 +1480,7 @@ fn unique_ids(rows: &[Value], key: &str, failures: &mut Vec<String>, label: &str
 }
 
 fn write_checked(path: &Path, text: &str) -> Result<()> {
-    ensure_emoji_free(text, &path.display().to_string())?;
+    ensure_clean_text(text, &path.display().to_string())?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }

@@ -9,7 +9,7 @@ use chrono::DateTime;
 use rusqlite::{OptionalExtension, Row, params};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 
 use crate::{
     CLI_APPLICATION_ID, ProvenanceStore, migrations::CANONICAL_CLAIM_STATUSES, scalar_count,
@@ -376,7 +376,7 @@ impl ProvenanceStore {
         if raw.is_empty() {
             bail!("claim transition specification is empty");
         }
-        ensure_emoji_free(raw, "claim transition specification")?;
+        ensure_clean_text(raw, "claim transition specification")?;
         toml::from_str(raw).context("parse claim transition TOML specification")
     }
 
@@ -1256,7 +1256,7 @@ fn validate_nonempty_text(field: &str, value: &str) -> Result<()> {
     if value.trim().is_empty() {
         bail!("{field} must not be empty");
     }
-    ensure_emoji_free(value, field)?;
+    ensure_clean_text(value, field)?;
     Ok(())
 }
 

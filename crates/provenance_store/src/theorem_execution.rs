@@ -12,7 +12,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 
 use crate::{ProvenanceStore, TheoremLinkState, sha256_hex, theorem_link_correction::read_state};
 
@@ -103,7 +103,15 @@ struct KernelEvidenceEnvelope {
 
 fn text(value: &str, label: &str) -> Result<()> {
     ensure!(!value.trim().is_empty(), "{label} must not be empty");
-    ensure_emoji_free(value, label)?;
+    ensure_clean_text(value, label)?;
+    Ok(())
+}
+
+fn ascii_text(value: &str, label: &str) -> Result<()> {
+    ensure!(
+        !value.trim().is_empty() && value.is_ascii(),
+        "{label} must be nonempty ASCII"
+    );
     Ok(())
 }
 
@@ -119,7 +127,8 @@ fn digest(value: &str, label: &str) -> Result<()> {
 }
 
 fn metadata(key: &str, actor: &str, reason: &str, applied_at: &str) -> Result<()> {
-    for (value, label) in [(key, "event key"), (actor, "actor"), (reason, "reason")] {
+    ascii_text(key, "event key")?;
+    for (value, label) in [(actor, "actor"), (reason, "reason")] {
         text(value, label)?;
     }
     DateTime::parse_from_rfc3339(applied_at).context("applied_at must be RFC3339")?;
@@ -212,7 +221,7 @@ impl<'a> EvidenceRoots<'a> {
 }
 
 fn local_file(roots: EvidenceRoots<'_>, relative: &str) -> Result<PathBuf> {
-    text(relative, "evidence path")?;
+    ascii_text(relative, "evidence path")?;
     let (root, inside) = roots.split(relative);
     ensure!(
         Path::new(inside)
@@ -451,7 +460,7 @@ fn labeled_assumption_reports(log: &str) -> Result<BTreeMap<String, &str>> {
             .split_once('\n')
             .context("assumption log has an incomplete declaration label")?;
         let name = name.trim();
-        text(name, "assumption-log declaration label")?;
+        ascii_text(name, "assumption-log declaration label")?;
         ensure!(
             name.split_whitespace().count() == 1,
             "assumption log has an invalid declaration label {name}"
@@ -703,7 +712,7 @@ pub(crate) fn validate_kernel_witness(
         witness.schema_version == 1,
         "unsupported theorem kernel witness schema"
     );
-    text(&witness.stable_id, "stable theorem identity")?;
+    ascii_text(&witness.stable_id, "stable theorem identity")?;
     ensure!(
         witness.stable_id.starts_with("THM-"),
         "invalid stable theorem identity"
@@ -851,7 +860,7 @@ pub(crate) fn validate_kernel_witness(
     let reports = labeled_assumption_reports(&assumptions)?;
     let mut names = BTreeSet::new();
     for declaration in &witness.declarations {
-        text(&declaration.name, "declaration name")?;
+        ascii_text(&declaration.name, "declaration name")?;
         text(&declaration.statement, "declaration statement")?;
         ensure!(
             names.insert(declaration.name.clone()),
@@ -1232,6 +1241,14 @@ fn inventory_result(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn event_metadata_takes_unicode_prose_and_an_ascii_key() {
+        let applied_at = "2026-12-21T00:00:00Z";
+        assert!(metadata("key", "Erd\u{0151}s", "\u{03BB} \u{2264} 1", applied_at).is_ok());
+        assert!(metadata("\u{03BB}-key", "actor", "reason", applied_at).is_err());
+        assert!(metadata("key", "actor", "escape \u{009B}31m", applied_at).is_err());
+    }
     use std::time::{SystemTime, UNIX_EPOCH};
 
     struct Fixture {

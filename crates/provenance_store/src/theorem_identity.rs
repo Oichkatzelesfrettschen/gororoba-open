@@ -6,7 +6,7 @@ use repo_root::ProofTree;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, path::Path};
-use text_policy::ensure_emoji_free;
+use text_policy::ensure_clean_text;
 
 use crate::{
     CLI_APPLICATION_ID,
@@ -79,7 +79,7 @@ pub fn parse_theorem_identity_spec(raw: &str) -> Result<TheoremIdentitySpec> {
     if raw.trim().is_empty() {
         bail!("theorem identity specification is empty");
     }
-    ensure_emoji_free(raw, "theorem identity specification")?;
+    ensure_clean_text(raw, "theorem identity specification")?;
     let spec: TheoremIdentitySpec = toml::from_str(raw).context("parse theorem identity TOML")?;
     validate_identity_spec(&spec)?;
     Ok(spec)
@@ -454,7 +454,7 @@ fn validate_nonempty_text(field: &str, value: &str) -> Result<()> {
     if value.trim().is_empty() {
         bail!("{field} must not be empty");
     }
-    ensure_emoji_free(value, field)?;
+    ensure_clean_text(value, field)?;
     Ok(())
 }
 

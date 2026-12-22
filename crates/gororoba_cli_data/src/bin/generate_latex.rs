@@ -316,7 +316,8 @@ fn truncate_for_table(s: &str, max_len: usize) -> String {
     if s.len() <= max_len {
         escape_latex(s)
     } else {
-        let truncated = &s[..max_len.min(s.len())];
+        let max_len = s.floor_char_boundary(max_len);
+        let truncated = &s[..max_len];
         // Find last space to avoid cutting mid-word
         let cut = truncated.rfind(' ').unwrap_or(max_len);
         format!("{}...", escape_latex(&s[..cut]))
