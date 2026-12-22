@@ -820,7 +820,7 @@
 //! - Sprint: 0
 //! - Claims: C-796
 //!
-//! The Leech Lattice Lambda_24 CVP projection does NOT distinguish structured from noise-only signals at SNR=0.1. E-054 showed ON (1.5% deep) vs OFF (1.6% deep) with p=0.856. The deep hole classification is dominated by Gaussian noise geometry in 24D, which overwhelms any signal structure. This is a NEGATIVE result: the Monster Group symmetry of the lattice does not provide practical signal discrimination at astrophysically relevant SNR levels.
+//! The Leech lattice nearest-vector projection does not distinguish structured from noise-only chunks at any signal-to-noise ratio. The projection normalizes each nonzero chunk to the unit sphere, and every unit vector lies at squared distance exactly 1 from the lattice, below the deep hole value 2, so the deep hole fraction is 0 in both arms of E-054 (0 of 1000 each). The Monster group symmetry of the lattice plays no part in this negative result. The fractions 1.5% and 1.6% (p=0.856) reported on 2026-02-18 came from a decoder whose basis generated a different lattice.
 //!
 //! ## I-094: Catalog spectral comparisons leave band and path-length specificity untested
 //!
