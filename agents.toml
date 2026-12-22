@@ -391,10 +391,12 @@ purpose = "toolchain and engineering standards"
 # The gate is anti-emoji, not anti-Unicode. `ansi-check --check` fails a file
 # only on an emoji or a control character other than tab, newline or carriage
 # return; curly quotes, dashes, arrows, Greek letters and box-drawing all pass.
-# The former key name was ascii_only, which read as a prohibition on all
+# The former keys ascii_only and ascii_preferred read as a rule against
 # non-ASCII text and caused agents to refuse legitimate mathematical notation.
+# Text is emoji-free UTF-8 with plain punctuation; ASCII binds only the byte
+# contracts AGENTS.md names ("Text and comments").
 emoji_blocked = true
-ascii_preferred = true
+plain_punctuation = true
 warnings_as_errors = true
 nightly_toolchain_required = true
 workspace_dependency_rule = "Define shared dependencies in root Cargo.toml; use workspace=true in crate manifests."

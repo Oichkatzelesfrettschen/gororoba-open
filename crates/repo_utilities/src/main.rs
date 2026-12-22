@@ -224,7 +224,7 @@ struct Cli {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
-    #[command(name = "ansi-check", visible_alias = "ascii-check")]
+    #[command(name = "ansi-check", visible_alias = "emoji-check")]
     AnsiCheck(CharacterPolicyArgs),
     TerminologyGate(TerminologyArgs),
     Doctor,
