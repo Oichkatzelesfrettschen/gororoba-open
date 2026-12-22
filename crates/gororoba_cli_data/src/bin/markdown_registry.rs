@@ -19,6 +19,8 @@
 //!   verify-inventory-toml-first  -- legacy command name; verifies the
 //!                                   compatibility registry matches disk state
 //!   verify-owner-map             -- owner map fields are structurally valid
+//!   verify-knowledge-sources     -- registry/knowledge_sources.toml equals
+//!                                   what build-knowledge-sources would write
 
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
@@ -63,6 +65,11 @@ enum Command {
     VerifyInventoryTomlFirst,
     /// Verify that all owner map entries have valid fields and all paths exist on disk
     VerifyOwnerMap,
+    /// Verify that the knowledge source index matches the Markdown it indexes
+    VerifyKnowledgeSources {
+        #[arg(long, default_value = "registry/knowledge_sources.toml")]
+        index: PathBuf,
+    },
     /// Run all registry document policy checks in a single process invocation.
     #[command(name = "verify-all", visible_alias = "verify-gate-all")]
     VerifyAll,
@@ -171,6 +178,7 @@ fn main() -> Result<()> {
     match cli.command {
         Command::VerifyInventoryTomlFirst => verify_inventory_toml_first(&repo_root),
         Command::VerifyOwnerMap => verify_owner_map(&repo_root),
+        Command::VerifyKnowledgeSources { index } => verify_knowledge_sources(&repo_root, &index),
         Command::VerifyAll => {
             let mut failures = Vec::new();
             for (label, result) in [
@@ -182,6 +190,13 @@ fn main() -> Result<()> {
                 (
                     "verify-research-narrative-root-docs",
                     verify_research_narrative_root_docs(&repo_root),
+                ),
+                (
+                    "verify-knowledge-sources",
+                    verify_knowledge_sources(
+                        &repo_root,
+                        Path::new("registry/knowledge_sources.toml"),
+                    ),
                 ),
             ] {
                 match result {
@@ -289,6 +304,18 @@ struct KnowledgeSourceRow {
 }
 
 fn build_knowledge_sources(repo_root: &Path, output: &Path) -> Result<()> {
+    let (rows, text) = render_knowledge_sources(repo_root)?;
+    write_checked(&repo_path(repo_root, output), &text)?;
+    println!(
+        "Wrote {} with {} markdown records.",
+        output.display(),
+        rows.len()
+    );
+    Ok(())
+}
+
+/// The index rows and file text for the Markdown on disk.
+fn render_knowledge_sources(repo_root: &Path) -> Result<(Vec<KnowledgeSourceRow>, String)> {
     let mut paths = list_markdown_files(repo_root)?;
     paths.sort();
 
@@ -391,11 +418,57 @@ fn build_knowledge_sources(repo_root: &Path, output: &Path) -> Result<()> {
         lines.push(format!("link_sample = {}", q_list(&row.link_sample)));
         lines.push(String::new());
     }
-    write_checked(&repo_path(repo_root, output), &lines.join("\n"))?;
+    let text = lines.join("\n");
+    Ok((rows, text))
+}
+
+fn verify_knowledge_sources(repo_root: &Path, index: &Path) -> Result<()> {
+    let index_path = repo_path(repo_root, index);
+    let committed = fs::read_to_string(&index_path)
+        .with_context(|| format!("read {}", index_path.display()))?;
+    let (expected, expected_text) = render_knowledge_sources(repo_root)?;
+    let value: Value =
+        toml::from_str(&committed).with_context(|| format!("parse {}", index_path.display()))?;
+    let mut recorded = load_knowledge_source_rows(&value)
+        .into_iter()
+        .map(|row| (row.path.clone(), row))
+        .collect::<BTreeMap<_, _>>();
+
+    let mut failures = Vec::new();
+    for row in &expected {
+        let Some(found) = recorded.remove(&row.path) else {
+            failures.push(format!("{}: no index row", row.path));
+            continue;
+        };
+        if found.sha256 != row.sha256 {
+            failures.push(format!("{}: sha256 differs", row.path));
+        }
+        if found.size_bytes != row.size_bytes {
+            failures.push(format!("{}: size_bytes differs", row.path));
+        }
+        if found.line_count != row.line_count {
+            failures.push(format!("{}: line_count differs", row.path));
+        }
+    }
+    failures.extend(
+        recorded
+            .keys()
+            .map(|path| format!("{path}: index row without a Markdown file")),
+    );
+    // Titles, counts, ids and duplicate rows are outside the per-path fields.
+    if failures.is_empty() && committed != expected_text {
+        failures.push("index text differs from the generator output".to_string());
+    }
+    if !failures.is_empty() {
+        bail!(
+            "{} is stale; run make registry-knowledge:\n{}",
+            index.display(),
+            failures.join("\n")
+        );
+    }
     println!(
-        "Wrote {} with {} markdown records.",
-        output.display(),
-        rows.len()
+        "OK: knowledge source index matches {} markdown files",
+        expected.len()
     );
     Ok(())
 }
@@ -1339,8 +1412,9 @@ fn verify_owner_map(repo_root: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::{
-        ROOT_RESEARCH_NARRATIVE_PATHS, list_markdown_files, research_narrative_root_doc_failures,
-        set_research_narrative_header,
+        ROOT_RESEARCH_NARRATIVE_PATHS, build_knowledge_sources, list_markdown_files,
+        research_narrative_root_doc_failures, set_research_narrative_header,
+        verify_knowledge_sources,
     };
     use std::{fs, path::Path};
 
@@ -1399,6 +1473,61 @@ source_markdown = "docs/GRAND_SYNTHESIS_PLAN.md"
         let failures = research_narrative_root_doc_failures(temp.path(), &value);
 
         assert!(failures.is_empty());
+    }
+
+    #[test]
+    fn knowledge_source_check_fails_on_a_stale_index_until_it_is_rebuilt() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        let init = std::process::Command::new("git")
+            .args(["init", "--quiet"])
+            .current_dir(root)
+            .status()
+            .unwrap();
+        assert!(init.success());
+        let index = Path::new("registry/knowledge_sources.toml");
+        let failure = || {
+            verify_knowledge_sources(root, index)
+                .unwrap_err()
+                .to_string()
+        };
+        let rebuild = || {
+            build_knowledge_sources(root, index).unwrap();
+            verify_knowledge_sources(root, index).unwrap();
+        };
+
+        fs::write(root.join("a.md"), "# a\nbody\n").unwrap();
+        rebuild();
+
+        let text = fs::read_to_string(root.join(index)).unwrap();
+        let digest = super::sha256_hex(b"# a\nbody\n");
+        fs::write(root.join(index), text.replace(&digest, &"0".repeat(64))).unwrap();
+        assert!(failure().contains("a.md: sha256 differs"));
+        rebuild();
+
+        fs::write(root.join(index), format!("{text}\n# trailing\n")).unwrap();
+        assert!(failure().contains("differs from the generator output"));
+        rebuild();
+
+        fs::write(root.join("a.md"), "# a\nBODY\n").unwrap();
+        let report = failure();
+        assert!(report.contains("a.md: sha256 differs"));
+        assert!(!report.contains("size_bytes"));
+        rebuild();
+
+        fs::write(root.join("a.md"), "# a\nBODY\nmore\n").unwrap();
+        let report = failure();
+        assert!(report.contains("a.md: size_bytes differs"));
+        assert!(report.contains("a.md: line_count differs"));
+        rebuild();
+
+        fs::write(root.join("b.md"), "# b\n").unwrap();
+        assert!(failure().contains("b.md: no index row"));
+        rebuild();
+
+        fs::remove_file(root.join("b.md")).unwrap();
+        assert!(failure().contains("b.md: index row without a Markdown file"));
+        rebuild();
     }
 
     #[test]
