@@ -22,7 +22,8 @@ Findings and dispositions
    crates/data_core/src/registry_mirrors/docs_insights.rs. On 2026-03-01: the
    claims, experiments and insights appendices of docs/latex/arxiv, the arXiv
    submission package. On 2026-06-10: the three files under
-   registry/markdown_export. They stand as snapshots of those dates.
+   registry/markdown_export. They stand as snapshots of those
+   dates; pull request 376 proposes to remove docs_insights.rs.
 2. agy 1, second part, "15/1000" in the C-796 note became a reference path in
    the atoms and edges: fixed. The note writes the counts in words, and no
    registry TOML holds the token.
@@ -50,8 +51,9 @@ store, the exports, the mirrors and the appendices.
    request 373 corrects it and merges first.
 9. Both, the C-796 note concluded "every chunk" from "each nonzero chunk":
    fixed.
-10. grok, the filterbank and the synthesis table printed claim C-778, which is
-   a vorticity claim: fixed, C-796.
+10. grok, the filterbank printed claim C-778, which is a vorticity claim:
+   fixed, C-796. The labels C-774 to C-778 in wow_sedenion_synthesis.rs follow
+   an older numbering and match no registry claim: open, left as they are.
 11. grok, the compatibility text stored with C-796 keeps the old note:
    boundary. The export overwrites it from the note column.
 12. grok, the store's row of lacuna L-785 keeps the old text: boundary.
@@ -68,6 +70,6 @@ Measured
 On a cloud build machine: at 216adab9, after the merge of main,
 make registry-export-markdown changed only conflict_markers.toml and
 lacunae.toml, which main had left stale. After the corrections of C-796,
-I-093 and C-543: make registry-export-markdown, generate-latex,
+I-093 and C-543, the last at 48eb783b: make registry-export-markdown, generate-latex,
 make registry-verify-mirrors and make registry-verify-knowledge-atoms pass,
 and gororoba-db xref dangling finds none.

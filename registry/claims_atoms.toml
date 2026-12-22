@@ -20442,7 +20442,7 @@ status_detail = "Refuted"
 hypothesis_class = "refuted_claim"
 last_verified = "2026-02-18"
 where_stated = "`crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs`, `crates/gororoba_algebra/src/construction/leech_lattice.rs`, `crates/gororoba_algebra/src/construction/golay_code.rs`"
-verification_rule = "E-054 replayed with the exact nearest-vector decoder: no deep hole among 1000 chunks in either arm. Each nonzero chunk is normalized to the unit sphere, and every unit vector lies at squared distance exactly 1 from the Leech lattice, whose nonzero vectors have length at least 2, so every chunk is a shallow hole and the two fractions agree at every SNR. The counts of 2026-02-18, 15 and 16 deep holes in 1000 chunks (p=0.856), came from an earlier decoder whose basis generated a different lattice. | Legacy status token: Falsified"
+verification_rule = "E-054 replayed with the exact nearest-vector decoder: no deep hole among 1000 chunks in either arm. Each nonzero chunk is normalized to the unit sphere, and every unit vector lies at squared distance exactly 1 from the Leech lattice, whose nonzero vectors have length at least 2, so every such chunk is a shallow hole and the two fractions agree at every SNR. The counts of 2026-02-18, 15 and 16 deep holes in 1000 chunks (p=0.856), came from an earlier decoder whose basis generated a different lattice. | Legacy status token: Falsified"
 where_stated_refs = ["crates/gororoba_algebra/src/construction/golay_code.rs", "crates/gororoba_algebra/src/construction/leech_lattice.rs", "crates/gororoba_cli_algebra/src/bin/moonshine_filterbank.rs", "golay_code.rs", "leech_lattice.rs", "moonshine_filterbank.rs"]
 verification_refs = []
 cross_refs = ["E-054"]

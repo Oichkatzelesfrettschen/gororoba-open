@@ -276,7 +276,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ("C-774 Control", "zd_resonance_control.csv"),
                 ("C-776 Pathion Sink", "pathion_sink_compare.csv"),
                 ("C-777 Chirality Lock", "chirality_matrix.csv"),
-                ("C-796 Moonshine", "moonshine_synth.csv"),
+                ("C-778 Moonshine", "moonshine_synth.csv"),
                 ("Pipeline", "wow_sedenion_report.csv"),
             ];
 
