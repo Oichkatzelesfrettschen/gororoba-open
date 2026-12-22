@@ -232,8 +232,8 @@ related_marker_ids = []
 id = "L-785"
 origin = "legacy_manual"
 area = "topology"
-title = "Moonshine filter needs higher SNR or different projection"
-description = "E-054 Leech Lattice CVP at SNR=0.1: ON (1.5% deep) vs OFF (1.6% deep), p=0.856. Monster Group symmetry does not discriminate at astrophysical SNR. Possible future work with turboSETI real data at higher SNR. DEFERRED: Research frontier requiring higher-SNR data not currently available."
+title = "Moonshine filter needs a projection that keeps chunk amplitude"
+description = "E-054 normalizes each chunk to the unit sphere, and every unit vector lies at squared distance exactly 1 from the Leech lattice, so the deep hole fraction is 0 in both arms at every SNR. Higher SNR cannot separate them. DEFERRED: a projection that keeps the chunk amplitude, or a statistic other than the hole class, would be a new hypothesis with its own prediction."
 priority = "low"
 status = "deferred"
 claim_refs = []
