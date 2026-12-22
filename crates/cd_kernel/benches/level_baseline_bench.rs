@@ -11,7 +11,10 @@ use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_m
 use std::hint::black_box;
 
 use cd_kernel::cayley_dickson::cariow_factorization::cariow2013_sedenion_mul;
-use cd_kernel::cayley_dickson::level_folds::sedenion_left_nullity_folded_f64;
+use cd_kernel::cayley_dickson::level_folds::{
+    OddPrime, left_nullity_folded_mod_prime, left_nullity_generic_mod_prime,
+    sedenion_left_nullity_folded_f64,
+};
 use cd_kernel::cayley_dickson::simd::pathion_multiply_flat;
 use cd_kernel::cayley_dickson::twisted_dyadic::{sedenion_schedule, trigintaduonion_schedule};
 use cd_kernel::cayley_dickson::{
@@ -293,5 +296,120 @@ fn bench_nullity(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_levels, bench_nullity);
+/// Nullity of `L_x` over F_p at dimension 8 with the signs of the 64 basis
+/// products read from a table; the fastest elimination route, since the crate's
+/// generic route multiplies unit vectors for every operand.
+fn table_nullity8(x: &[u64; 8], negative: &[[bool; 8]; 8], p: u64) -> usize {
+    let mut m = [[0u64; 8]; 8];
+    for j in 0..8 {
+        for k in 0..8 {
+            let r = x[k] % p;
+            m[k ^ j][j] = if negative[k][j] && r != 0 { p - r } else { r };
+        }
+    }
+    let mut rank = 0;
+    for c in 0..8 {
+        let Some(pivot) = (rank..8).find(|&r| m[r][c] != 0) else {
+            continue;
+        };
+        m.swap(rank, pivot);
+        let lead = m[rank];
+        let inverse = inverse_mod(lead[c], p);
+        for row in m.iter_mut().skip(rank + 1) {
+            let factor = row[c] * inverse % p;
+            for k in c..8 {
+                row[k] = (row[k] + (p - factor) * lead[k]) % p;
+            }
+        }
+        rank += 1;
+    }
+    8 - rank
+}
+
+/// The inverse of `a` modulo a prime `p` below 2^31.
+fn inverse_mod(a: u64, p: u64) -> u64 {
+    let (mut base, mut exponent, mut out) = (a % p, p - 2, 1);
+    while exponent > 0 {
+        if exponent & 1 == 1 {
+            out = out * base % p;
+        }
+        base = base * base % p;
+        exponent >>= 1;
+    }
+    out
+}
+
+/// One operand in four on the null cone sum(x_i^2) = 0 over F_32009, the rest
+/// uniform. The cone point is (y, i y) for i a square root of -1.
+fn mod_p_operands(p: u64) -> Vec<[u64; 8]> {
+    let root = (2..p)
+        .find(|r| r * r % p == p - 1)
+        .expect("p = 1 mod 4 has a square root of -1");
+    let mut rng = SplitMix(7);
+    (0..BATCH)
+        .map(|n| {
+            let mut x = [0u64; 8];
+            x.iter_mut()
+                .for_each(|v| *v = (rng.next_f64().abs() * p as f64) as u64);
+            if n % 4 == 0 {
+                for k in 0..4 {
+                    x[4 + k] = root * x[k] % p;
+                }
+            }
+            x
+        })
+        .collect()
+}
+
+fn bench_mod_p_nullity(c: &mut Criterion) {
+    let prime = OddPrime::new(32009).expect("32009 is prime");
+    let p = prime.get();
+    let mut negative = [[false; 8]; 8];
+    for (k, row) in negative.iter_mut().enumerate() {
+        for (j, sign) in row.iter_mut().enumerate() {
+            let (mut a, mut b) = ([0.0; 8], [0.0; 8]);
+            (a[k], b[j]) = (1.0, 1.0);
+            *sign = cd_multiply(&a, &b)[k ^ j] < 0.0;
+        }
+    }
+    let xs = mod_p_operands(p);
+    let mut null = 0;
+    for x in &xs {
+        let folded = left_nullity_folded_mod_prime(x, prime).expect("dimension 8 folds");
+        assert_eq!(
+            left_nullity_generic_mod_prime(x, prime),
+            Some(folded),
+            "{x:?}"
+        );
+        assert_eq!(table_nullity8(x, &negative, p), folded, "{x:?}");
+        null += usize::from(folded == 4);
+    }
+    assert!(null >= BATCH / 4, "the batch reaches the null cone");
+    let mut group = c.benchmark_group("nullity_a3_mod_p");
+    group.throughput(Throughput::Elements(BATCH as u64));
+    group.bench_function("generic_rank", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(left_nullity_generic_mod_prime(black_box(x), prime));
+            }
+        })
+    });
+    group.bench_function("table_rank", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(table_nullity8(black_box(x), &negative, p));
+            }
+        })
+    });
+    group.bench_function("folded_norm", |bench| {
+        bench.iter(|| {
+            for x in &xs {
+                black_box(left_nullity_folded_mod_prime(black_box(x), prime));
+            }
+        })
+    });
+    group.finish();
+}
+
+criterion_group!(benches, bench_levels, bench_nullity, bench_mod_p_nullity);
 criterion_main!(benches);
