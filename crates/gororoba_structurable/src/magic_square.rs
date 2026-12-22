@@ -30,6 +30,8 @@
 //! - Allison (1978), "A class of nonassociative algebras with involution containing the
 //!   class of Jordan algebras", Math. Ann. 237
 //! - Allison (1979), "Models of isotropic simple Lie algebras", Comm. Algebra 7
+//! - google-deepmind/formal-papers, `isStructurable_tensorProduct_of_isCompositionAlgebra`: a
+//!   Lean proof that the tensor product of two composition algebras is structurable
 //! - De Medts, Meulewaeter (2020), "Inner ideals and structurable algebras: Moufang sets,
 //!   triangles and hexagons", arXiv:2008.02700
 
