@@ -130,6 +130,12 @@ jobs:
         continue-on-error: true
         run: make --keep-going validation-resource-contract
 
+      - name: Compare the Casimir audit inputs with their recorded digests
+        id: casimir-inputs
+        if: always()
+        continue-on-error: true
+        run: make casimir-optics-discrimination-input-check
+
       - name: Report collected validation-policy failures
         if: always()
         env:
@@ -137,10 +143,11 @@ jobs:
           ACTIONLINT_OUTCOME: ${{ steps.actionlint.outcome }}
           COMPONENTS_OUTCOME: ${{ steps.components.outcome }}
           RESOURCE_CONTRACT_OUTCOME: ${{ steps.resource-contract.outcome }}
+          CASIMIR_INPUTS_OUTCOME: ${{ steps.casimir-inputs.outcome }}
         run: |
           set -euo pipefail
           failure_count=0
-          for outcome_variable in ACTIONLINT_INSTALL_OUTCOME ACTIONLINT_OUTCOME COMPONENTS_OUTCOME RESOURCE_CONTRACT_OUTCOME; do
+          for outcome_variable in ACTIONLINT_INSTALL_OUTCOME ACTIONLINT_OUTCOME COMPONENTS_OUTCOME RESOURCE_CONTRACT_OUTCOME CASIMIR_INPUTS_OUTCOME; do
             outcome="${!outcome_variable}"
             printf '%s=%s\n' "$outcome_variable" "$outcome"
             if [ "$outcome" = failure ]; then

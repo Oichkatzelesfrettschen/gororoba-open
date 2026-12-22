@@ -60,6 +60,12 @@ One CI workflow admits pull requests and main pushes, with superseded runs
 canceled per event and ref. Pull requests compile, test and lint the affected
 crates and run governance and documentation checks; benchmark, proof, paper,
 unsafe-survey, Casimir-audit and certificate jobs never run on a pull request.
+The policy job compares the inputs recorded in the native output manifest of
+the Casimir audit with the tree on every run, without a build. To refresh a
+stale manifest, push the input change, dispatch `ci` on the branch with
+`full=true`, and copy `native-output-manifest.toml` from the artifact
+`repository-validation-casimir-audit-reports`; a changed output digest in it
+is a finding to explain, and the audit job reports it.
 Main pushes route those jobs by changed paths. The nightly schedule covers the
 whole workspace and the paper; the weekly schedule adds proofs, the unsafe
 survey, benchmarks, the Casimir audit and certificates. Explicit full dispatch

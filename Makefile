@@ -7,7 +7,7 @@
 .PHONY: heavy test-inventory
 .PHONY: rust-test rust-clippy rust-semver-check rust-smoke rust-regression miri-cd-kernel dep-audit cargo-deny-check mcp-smoke e027-validate studio-run studio-check profile-tensor-avt x87-strategy-bench x87-strategy-perf x87-strategy-hyperfine x87-strategy-flamegraph x87-givens-microbench x87-givens-microbench-perf jacobi-backend-sweep jacobi-backend-perf jacobi-backend-flamegraph jacobi-backend-samply jacobi-backend-samply-compare gpu-bench gpu-bench-ncu gpu-bench-nsys
 .PHONY: cpu-bench cpu-bench-perf cpu-bench-cachegrind cpu-bench-flamegraph parity-bench parity-report
-.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
+.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check casimir-optics-discrimination-input-check casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
 .PHONY: gate-ci-registry gate-ci-rust gate-audit gate-audit-fast
 .PHONY: cache-status cache-sweep cache-sweep-soft cache-purge-exp cache-check cache-check-force
 .PHONY: v6-branch-transport-artifacts pathion-control-artifacts pathion-resonance-artifacts
@@ -368,7 +368,7 @@ validation-resource-contract-collectors:
 	benchmark_path_block="$$(sed -n '/benchmark) pattern=/p' .github/workflows/ci.yml)"; \
 	unsafe_survey_job_block="$$(sed -n '/^  unsafe-survey:/,/^  validation:/p' .github/workflows/ci.yml)"; \
 	frontier_check_block="$$(sed -n '/^casimir-optics-discrimination-frontier-check:/,/^$$/p' Makefile)"; \
-	for contract in 'ci-rust-shard-matrix' 'fallback_matrix=' 'CI_CARGO_TARGET_ARGS: $${{ matrix.cargo_target_args }}' 'CI_CARGO_FEATURES: $${{ matrix.cargo_features }}' 'matrix: $${{ fromJSON(needs.validation-core.outputs.rust_matrix) }}' 'make --jobs="$$WORKER_BUDGET" --keep-going "validate-ci-scoped-$${{ matrix.target }}"' 'timeout-minutes: 80' 'fail-fast: false' 'Report collected validation failures' 'Report aggregate validation admission' 'needs: [validation-policy, validation-core, algebra-lie, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]' 'LIE_RESULT:' 'RUN_LIE:' 'cargo test -p gororoba_algebra --no-default-features --features lie --lib' 'DOCS_RESULT:' 'RUN_DOCS:' 'CERTIFICATES_RESULT:' 'RUN_CERTIFICATES:' 'uses: ./.github/workflows/navier-stokes-certificates.yml' 'for lane in LIE GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES' 'uses: ./.github/workflows/bench-cd-kernel.yml' 'uses: ./.github/workflows/proofs.yml' 'uses: ./.github/workflows/paper.yml' 'uses: ./.github/workflows/unsafe-survey.yml' 'run_workspace_survey:' 'BENCHMARK_SELECTED:' 'PROOFS_SELECTED:' 'PAPER_SELECTED:' 'UNSAFE_SURVEY_SELECTED:' 'make --keep-going validation-resource-contract' 'make --jobs="$$WORKER_BUDGET" --keep-going casimir-optics-discrimination-audit-check'; do \
+	for contract in 'ci-rust-shard-matrix' 'fallback_matrix=' 'CI_CARGO_TARGET_ARGS: $${{ matrix.cargo_target_args }}' 'CI_CARGO_FEATURES: $${{ matrix.cargo_features }}' 'matrix: $${{ fromJSON(needs.validation-core.outputs.rust_matrix) }}' 'make --jobs="$$WORKER_BUDGET" --keep-going "validate-ci-scoped-$${{ matrix.target }}"' 'timeout-minutes: 80' 'fail-fast: false' 'Report collected validation failures' 'Report aggregate validation admission' 'needs: [validation-policy, validation-core, algebra-lie, validation-governance, validation-casimir-audit, rust-validation, benchmark, proofs, paper, unsafe-survey, docs-book-check, certificates]' 'LIE_RESULT:' 'RUN_LIE:' 'cargo test -p gororoba_algebra --no-default-features --features lie --lib' 'DOCS_RESULT:' 'RUN_DOCS:' 'CERTIFICATES_RESULT:' 'RUN_CERTIFICATES:' 'uses: ./.github/workflows/navier-stokes-certificates.yml' 'for lane in LIE GOVERNANCE CASIMIR_AUDIT DOCS CERTIFICATES' 'uses: ./.github/workflows/bench-cd-kernel.yml' 'uses: ./.github/workflows/proofs.yml' 'uses: ./.github/workflows/paper.yml' 'uses: ./.github/workflows/unsafe-survey.yml' 'run_workspace_survey:' 'BENCHMARK_SELECTED:' 'PROOFS_SELECTED:' 'PAPER_SELECTED:' 'UNSAFE_SURVEY_SELECTED:' 'make --keep-going validation-resource-contract' 'run: make casimir-optics-discrimination-input-check' 'CASIMIR_INPUTS_OUTCOME: $${{ steps.casimir-inputs.outcome }}' 'make --jobs="$$WORKER_BUDGET" --keep-going casimir-optics-discrimination-audit-check'; do \
 	    if ! grep -Fq -- "$$contract" .github/workflows/ci.yml; then echo "ERROR: main CI collector contract is missing: $$contract" >&2; status=1; fi; \
 	done; \
 	if ! printf '%s\n' "$$docs_book_check_block" | grep -Fq 'timeout-minutes: 2'; then echo "ERROR: pull-request book validation exceeds the two-minute budget." >&2; status=1; fi; \
@@ -467,6 +467,20 @@ validation-resource-contract-collectors:
 	exit "$$status"
 
 casimir-optics-discrimination-audit-check: casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check
+
+CASIMIR_NATIVE_MANIFEST = data/output/audit/casimir-optics-discrimination/native-output-manifest.toml
+
+# Compares each source_model_input digest of the manifest with the file it names, without a build. The producer replay
+# in casimir-optics-discrimination-output-check owns the outputs and source_model_identity.
+casimir-optics-discrimination-input-check: require-ci-validation-authority
+	@sums="$$(awk ' \
+	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]"); entries += inside; next } \
+	    inside && $$1 == "path" { path = $$3; gsub(/"/, "", path) } \
+	    inside && $$1 == "sha256" { digest = $$3; gsub(/"/, "", digest); print digest "  " path; digests++ } \
+	    END { exit !(entries > 0 && entries == digests) }' $(CASIMIR_NATIVE_MANIFEST))" || \
+	    { echo "ERROR: $(CASIMIR_NATIVE_MANIFEST) lists no complete source_model_input entries." >&2; exit 1; }; \
+	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
+	    { echo "ERROR: the native output manifest is stale; docs/engineering/ci_validation.md names the refresh route." >&2; exit 1; }
 
 casimir-optics-discrimination-output-check: require-ci-validation-authority
 	$(CARGO_ENV) cargo run --locked --profile validation -p gororoba_cli_physics \
