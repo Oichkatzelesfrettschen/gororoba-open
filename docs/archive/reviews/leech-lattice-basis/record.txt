@@ -1,0 +1,73 @@
+Review record: the Leech lattice basis and nearest-vector decoder
+
+Pull request 368, branch leech-lattice-basis. Tier T3 by the workspace guide
+(over 300 changed lines). Two readers read one brief (brief.txt beside this
+file) at d29871c7: agy on gemini-4-neon-low, and the free
+opencode/nemotron-3.5-lightning-free reader. Neither built the code; agy
+recomputed the determinant and the inner products in Python. The owner chose no
+further reader. The Advisor read 490b9d9e last.
+
+Claims
+
+1. leech_basis_sqrt8 spans the Leech lattice. Both: holds.
+2. cvp returns the closest vector. agy: holds for finite bounded input.
+   Nemotron: holds on the tests. Holds; the input bound is now stated and
+   checked.
+3. A unit vector is never a deep hole. Both: holds. Sharpened to distance
+   exactly 1.
+4. C-796 and the E-054 table are the only records of the earlier decoder. agy:
+   false. Boundary, see finding 2.
+5. Numeric safety. agy: false for NaN, infinities and large magnitudes.
+   Nemotron: "generally safe". agy survives, see finding 1.
+6. Cost. Both: acceptable for the two command-line callers.
+
+Findings and dispositions
+
+1. agy 1, NaN, infinite and large input returned the origin as a deep hole at
+   infinite distance. Fixed in 490b9d9e: cvp panics on NaN and above 2^40 in
+   absolute value, project_signal_chunk panics on a non-finite norm, and
+   "moonshine-filterbank analyze" returns an error. This refutes Nemotron's
+   verdict on claim 5.
+2. agy 2, further places that carry 1.5%, 1.6% and p = 0.856: insight I-093,
+   registry/lacunae.toml, the derived registry/knowledge tables and the
+   generated appendices. Boundary: they change through gororoba-db after pull
+   request 367, which edits the same registry files, together with C-796, the
+   E-054 table and the E-054 method text ("Gaussian noise", "Babai CVP").
+3. agy 3, analyze decoded every chunk twice. Fixed in 490b9d9e.
+4. agy question 1, two comments said Gaussian noise where the code draws
+   uniform noise. Fixed in 490b9d9e.
+5. agy conjecture, every unit vector lies at squared distance exactly 1.
+   Proved in the comment of project_signal_chunk: a nonzero lattice vector v has
+   |v| >= 2, so |u - v| >= |v| - 1 >= 1, and the origin attains 1. The test
+   test_unit_vectors_are_at_distance_one asserts it on 24 chunks.
+6. Nemotron conjecture, the single-coordinate repair may be suboptimal within a
+   coset. Refuted: a coset fixes each coordinate modulo 4 and the sum modulo 8,
+   so a repair moves some coordinate by an odd multiple of 4. That costs at
+   least the cheapest second choice, and every other move costs at least 0.
+7. Nemotron list of duplicated helpers (is_leech_vector_sqrt8,
+   is_golay_codeword, theta_series_coefficient, weight_enumerator). Refuted:
+   each is the single definition of its function.
+8. Advisor, "wow-sedenion-synthesis from-trace" reaches the new panic on a
+   non-finite sample. Fixed in 04935a5e with the error of analyze.
+9. Advisor, the range-limit test used one large coordinate and left the
+   exactness of the sum untested. Fixed in 04935a5e: 24 coordinates near 2^39.5
+   in the odd class.
+10. Advisor, the retained E-055 table predates the repair. Boundary: its row
+    reads lattice 0, shallow 1, deep 0, which is the value the exact decoder
+    gives for every nonzero chunk, so it stands.
+11. Hosted Codex round at dae486ee, is_leech_vector_sqrt8 overflows i64 on large
+    coordinates that satisfy the three conditions, such as 24 copies of 2^60.
+    Fixed in the commit that adds this entry: the sum runs over residues modulo
+    8. test_membership_over_the_i64_range panics on the former line and passes
+    on the new one (standalone build of the two modules with overflow checks,
+    rustc 1.98.1).
+
+Measured
+
+On a cloud build host (Ubuntu, rustc 1.97.0) at 04935a5e, for gororoba_algebra,
+algebra_experimental and gororoba_cli_algebra: cargo clippy --all-targets with
+warnings as errors exits 0, cargo fmt --check is clean on gororoba_algebra and
+gororoba_cli_algebra, and cargo test --lib --bins --tests passes 1325 tests with
+0 failures. "moonshine-filterbank synth" with the default parameters gives 0
+deep events of 1000 in both arms; the retained table, from the earlier decoder,
+holds 15 and 16.

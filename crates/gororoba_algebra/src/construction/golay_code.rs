@@ -2,8 +2,8 @@
 //!
 //! The extended binary Golay code `C_24` is a `\[24,12,8]` self-dual binary code.
 //! It has 4096 codewords, minimum Hamming distance 8, and is unique up to
-//! equivalence. It is the foundation for constructing the Leech lattice
-//! via Construction A.
+//! equivalence. The coordinates of the Leech lattice modulo 4 are read
+//! from its codewords.
 //!
 //! # Construction
 //! Generator matrix G = `[I_12 | P]` in systematic form, where P is the
