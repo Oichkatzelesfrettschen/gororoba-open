@@ -357,7 +357,7 @@ fn schmidt_entropy(values: &[f64]) -> Result<f64, EntropyError> {
     }
 }
 
-/// Dense coefficients of a validated MPS, up to one positive global scale,
+/// Dense coefficients of a validated MPS, up to one nonzero global factor,
 /// contracted from the left-canonical form so no partial product overflows
 /// or underflows through a bond gauge.
 fn mps_scaled_coefficients(state: &MatrixProductState) -> Result<Vec<Complex64>, EntropyError> {
