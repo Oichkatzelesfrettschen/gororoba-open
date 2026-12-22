@@ -129,7 +129,7 @@ pub fn analyze_embeddings() -> EmbeddingAnalysis {
 ///
 /// The congruences in `moonshine_congruences` give 2^(3a + 8) | c_n for n = 2^a m, a >= 1,
 /// so every even n passes for 2^k <= 2048 whatever the tower is. The remaining entries
-/// follow from Kolberg's congruence for even n and from single coefficients for odd n.
+/// follow from Kolberg's congruences (see `moonshine_congruences`).
 pub fn j_coefficient_cd_divisibility() -> Vec<(usize, usize, u64, bool)> {
     let mut results = Vec::new();
 

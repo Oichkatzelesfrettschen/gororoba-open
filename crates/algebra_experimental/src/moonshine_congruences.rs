@@ -8,15 +8,22 @@
 //! 3a + 8 (p = 2),  2a + 3 (p = 3),  a + 1 (p = 5),  a (p = 7),  a (p = 11).
 //! ```
 //!
-//! For `p = 2` and odd `m` Kolberg's congruence fixes the next bits,
+//! For `p = 2` and odd `m` Kolberg's congruence (1962, equation 1.6) fixes the next bits,
 //!
 //! ```text
 //! c(2^a m) = -2^(3a + 8) 3^(a - 1) sigma_7(m)  mod 2^(3a + 13).
 //! ```
 //!
+//! and for odd `n` his equations 1.10 to 1.12 fix the lowest bits,
+//!
+//! ```text
+//! c(n) = 20 sigma_7(n) mod 2^7 (n = 1 mod 8),  sigma_1(n) / 2 mod 2^3 (n = 3 mod 8),
+//! c(n) = -12 sigma_7(n) mod 2^8 (n = 5 mod 8).
+//! ```
+//!
 //! Every even `n` therefore has `2^11 | c(n)`. Divisibility of `c(n)` by a Cayley-Dickson
-//! dimension `2^k` follows from the 2-adic valuation of `n` and is a property of the
-//! modular function: it gives no evidence for a map between the tower and the Monster.
+//! dimension `2^k` follows from the divisors of `n` and is a property of the modular
+//! function: it gives no evidence for a map between the tower and the Monster.
 //!
 //! # References
 //!
@@ -31,15 +38,17 @@
 
 use num_bigint::BigInt;
 
+/// `sigma_e(k)`, the sum of the `e`-th powers of the divisors of `k`.
+fn divisor_power_sum(k: usize, e: u32) -> BigInt {
+    (1..=k)
+        .filter(|d| k.is_multiple_of(*d))
+        .map(|d| BigInt::from(d).pow(e))
+        .sum()
+}
+
 /// `c(0), c(1), ..., c(n)` of `J = j - 744`, with `c(0) = 0`.
 pub fn j_coefficients(n: usize) -> Vec<BigInt> {
     let len = n + 2;
-    let divisor_power_sum = |k: usize, e: u32| -> BigInt {
-        (1..=k)
-            .filter(|d| k.is_multiple_of(*d))
-            .map(|d| BigInt::from(d).pow(e))
-            .sum()
-    };
     let mut e4 = vec![BigInt::from(1)];
     e4.extend((1..len).map(|k| divisor_power_sum(k, 3) * 240));
     // prod (1 - q^k)^-24 satisfies k a(k) = 24 sum_{i=1..k} sigma_1(i) a(k - i).
@@ -177,12 +186,24 @@ mod tests {
         for (n, value) in c.iter().enumerate().skip(2).step_by(2) {
             let a = n.trailing_zeros();
             let m = n >> a;
-            let sigma: BigInt = (1..=m)
-                .filter(|d| m.is_multiple_of(*d))
-                .map(|d| BigInt::from(d).pow(7))
-                .sum();
+            let sigma = divisor_power_sum(m, 7);
             let term = (sigma * BigInt::from(3).pow(a - 1)) << (3 * a + 8);
             assert!(divides(2, 3 * a + 13, &(value + term)), "n = {n}");
+        }
+    }
+
+    #[test]
+    fn test_kolberg_congruences_for_odd_indices_hold_to_512() {
+        let c = j_coefficients(TERMS);
+        for (n, value) in c.iter().enumerate() {
+            let sigma = divisor_power_sum(n, 7);
+            let holds = match n % 8 {
+                1 => divides(2, 7, &(value - sigma * 20)),
+                3 => divides(2, 4, &(value * 2 - divisor_power_sum(n, 1))),
+                5 => divides(2, 8, &(value + sigma * 12)),
+                _ => true,
+            };
+            assert!(holds, "n = {n}");
         }
     }
 

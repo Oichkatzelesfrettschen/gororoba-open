@@ -9,7 +9,9 @@ formula in Python.
 Claims
 
 1. j_coefficients is exact. Both: holds.
-2. Exponents and citations. Both: hold; the papers were not opened.
+2. Exponents and citations. Both: hold. Kolberg 1962 was opened after the
+   reading: its equations 1.1 to 1.4 and 1.6 are the stated ones, and it says
+   that Lehner proved p = 11 for a <= 3. Atkin 1967 was not opened.
 3. The product formula check. agy: falsified, see finding 1.
 4. The census. Both: narrowed, see finding 2.
 5. c(14) is the first coefficient above u64::MAX. agy: holds, computed.
@@ -21,15 +23,17 @@ Findings and dispositions
    compares the identity divided by its (m, n) = (1, -1) factor, and a test
    changes c(1), c(12), c(132) and c(144) in turn.
 2. agy 2 and Savant 5, the columns at 4, 8, 4096 and 8192 follow the
-   valuation of c(n) and not that of n: fixed. Kolberg's congruence modulo
-   2^(3a + 13) gives c(6) the valuation 13; a test checks it to n = 512.
+   valuation of c(n) and not that of n: fixed. Kolberg's equations 1.6 and
+   1.10 to 1.12 give the bits at even n and at n = 1, 3, 5 mod 8; two tests
+   check them to n = 512.
 3. agy 3 and Savant 6, text that reads divisibility as an embedding: fixed in
    the module text and in the printed lines. The public type names stay.
 4. Savant 1, the trivial representation makes every dimension resonant: the
    field documentation states it.
 5. Savant 4 and 10, the table length was explained by overflow: fixed.
 6. Savant 7, legacy_crossval.rs held wrong values for c(8) and c(10):
-   confirmed against j_coefficients and fixed. The other helpers it names use
+   fixed; a separate Python expansion gives 401490886656000 and
+   22567393309593600. The other helpers it names use
    usize or f64, or copy the table.
 7. Savant 9, the split tests a sum: the test text claims the dimensions alone.
 8. Savant 8, the derivation in the comment differed from the code: fixed with
@@ -41,6 +45,6 @@ Findings and dispositions
 
 Measured
 
-cargo test -p algebra_experimental --release --lib moonshine: 25 tests pass.
+cargo test -p algebra_experimental --release --lib moonshine: 26 tests pass.
 cargo test -p algebra_analysis --release --lib test_moonshine: 3 tests pass.
 cargo clippy -p algebra_experimental with warnings denied: clean.
