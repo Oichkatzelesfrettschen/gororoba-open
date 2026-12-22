@@ -4,7 +4,7 @@
 # Compatibility export lane: source_contracts
 
 [external_sources]
-updated = "2026-12-21T19:50:50.963619910+00:00"
+updated = "2026-12-22T00:31:02.437652431+00:00"
 authoritative = true
 policy_version = "v1"
 
@@ -1472,9 +1472,9 @@ status = "active"
 retrieval_method = "curl -sL -A 'Mozilla/5.0' -o data/external/arxiv_2502.12252_microsoft_majorana_2025.pdf https://arxiv.org/pdf/2502.12252"
 attempt_deadline_utc = ""
 resolution_deadline_utc = ""
-blocker_note = "arXiv preprint companion to Nature 638, 651-655 (2025). Full Nature PDF behind paywall; arXiv version has complete content. This repository tracks no copy of the PDF; its bytes are filed in the documents repositories and identified by SHA-256 5f7dd9e1e0390c10cd41f1353baea8f068d3bb7f24c22669623199f5902c16f0."
+blocker_note = "The stored PDF is arXiv:2502.12252, published as Aasen et al., Blueprint for fault-tolerant quantum computation with topological qubit arrays, Physical Review Research (2025), doi:10.1103/qx36-4rv1. The Nature paper doi:10.1038/s41586-024-08445-2 (Nature 638, 651-655) is a different work; the contract id keeps its name. This repository tracks no copy of the PDF; its bytes are filed in the documents repositories and identified by SHA-256 5f7dd9e1e0390c10cd41f1353baea8f068d3bb7f24c22669623199f5902c16f0."
 evidence_refs = [
-  "Nature 638, 651-655 (2025)",
+  "doi:10.1103/qx36-4rv1",
   "arXiv:2502.12252",
 ]
 manual_manifest_refs = []
