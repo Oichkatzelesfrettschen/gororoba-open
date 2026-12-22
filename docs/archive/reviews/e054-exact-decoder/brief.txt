@@ -1,0 +1,20 @@
+# Brief: gororoba-open, E-054 replayed with the exact Leech decoder
+
+Read first: workspace/AGENTS.md, then the worktree/AGENTS.md. Work read-only: change no file; never commit, push, stash, submit to a provider or start a cloud resource; spawn no subagents. This host takes no builds: read with ls, cat, rg, git log, git diff, git show and sqlite3 -readonly, and reason by hand or with a short calculation under 1 minute outside every repository. Print the report as your answer, under 100 lines.
+
+Material: worktree the worktree (public repository gororoba-open); the change is `git diff origin/main...HEAD`. The store registry/canonical/control_plane.sqlite3 is authored through gororoba-db; claims.toml, experiments.toml, insights.toml, the mirrors under crates/data_core and docs/latex are exports. PC-0087, artifact_source_of_truth.toml, source_lanes/datasets.toml and lacunae.toml L-785 are edited by hand.
+
+## Claims under review (each is a claim, not a fact; justify or falsify it)
+
+1. After normalization to the unit sphere every chunk is a shallow hole: a unit vector lies at squared distance exactly 1 from the Leech lattice, because the nonzero vectors have length at least 2. Falsifier: a unit vector nearer to a nonzero lattice vector than to 0, or a program step (scaling, threshold) that breaks the premise. Program: crates, binary moonshine-filterbank, and leech_lattice.rs.
+2. The counts 0/1000 and 0/1000, p = 1 and the CSV digest d04cd920... agree in every file that states them. Falsifier: a file that still states 15/1000, 16/1000 or the digest ef67ea68..., other than a retention inventory or an archived record.
+3. C-796, I-093, E-054 and L-785 say what the replay shows and no more, and their status words still fit.
+4. C-777 now states an identity of the product formula: each factor (a + b)/2 of two signs vanishes exactly when they differ. Falsifier: imbalance defined otherwise in amplitudes.rs, or a status word that no longer fits.
+5. The large diffs in claims_evidence_edges.toml and derivation_steps.toml are renumbered ids, and the new rows C-1797 to C-1804 in claims_appendix.tex come from claims already on main. Falsifier: a changed claim, edge or step outside C-777, C-796 and the exports of earlier main commits.
+
+## Questions to answer
+
+- Name any other record that rests on the earlier decoder's numbers, with file and line.
+- Name a check that would have caught the wrong decoder in E-054 before it was recorded.
+
+Rank findings by consequence. Tie each to a file:line or a command with its output, and mark it proved, computed, measured or hypothesis. List the checks that passed.
