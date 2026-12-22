@@ -176,9 +176,10 @@ impl TwistedDyadicSchedule {
 /// Left multiplication `x -> y x` by one fixed operand through the twisted
 /// convolution.
 ///
-/// Every output equals `cd_multiply(y, x)` under f64 equality on operands
-/// whose intermediates stay dyadic-exact (integers below 2^53 over dim); the
-/// sign of a zero output can differ.
+/// Every output equals `cd_multiply(y, x)` under f64 equality on finite
+/// operands whose intermediates stay dyadic-exact (integers below 2^53 over
+/// dim); the sign of a zero output can differ, and a skipped zero `y_p` against
+/// an infinite `x_q` leaves the infinity where the product reads NaN.
 ///
 /// The transform of `delta * y`, its 1/dim scale and the correction
 /// coefficients `-2 t y_p` are computed once, so each applied vector costs two
@@ -564,11 +565,11 @@ mod tests {
         let schedule = trigintaduonion_schedule();
         let n = 32;
         let slice = [1usize, 3, 4, 5, 6, 7];
-        let j_mat = schedule.left_operator(&basis(n, 26).matrix());
+        let j_mat = schedule.left_operator(&basis(n, 26)).matrix();
         let k_mats: Vec<Vec<f64>> = slice
             .iter()
             .map(|&a| {
-                let a_mat = schedule.left_operator(&basis(n, a).matrix());
+                let a_mat = schedule.left_operator(&basis(n, a)).matrix();
                 let aj = matmul(&a_mat, &j_mat, n);
                 let ja = matmul(&j_mat, &a_mat, n);
                 aj.iter().zip(&ja).map(|(u, v)| -(u + v) / 2.0).collect()
