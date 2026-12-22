@@ -62,6 +62,8 @@ const LATTICE_EPSILON: f64 = 0.01;
 /// Threshold for deep hole classification (distance^2 > this).
 /// Covering radius = sqrt(2), so deep holes have dist^2 near 2.0.
 const DEEP_HOLE_THRESHOLD: f64 = 1.5;
+/// Largest coordinate magnitude `LeechBasis::cvp` accepts, `2^40`.
+const MAX_COORDINATE: f64 = 1_099_511_627_776.0;
 
 /// Leech lattice basis with an exact closest-vector decoder.
 pub struct LeechBasis {
@@ -130,7 +132,16 @@ impl LeechBasis {
     /// multiple of 4; when it misses `4m` modulo 8, the coordinate with the cheapest
     /// second choice moves by 4. The minimum over the 8192 pairs `(m, c)` is the closest
     /// vector, at most the covering radius `sqrt(2)` away.
+    ///
+    /// # Panics
+    ///
+    /// When a coordinate is NaN or exceeds `MAX_COORDINATE` in absolute value. Within that
+    /// range the rounded coordinates and their sum are exact integers in `f64`.
     pub fn cvp(&self, target: &Point24) -> CvpResult {
+        assert!(
+            target.iter().all(|x| x.abs() <= MAX_COORDINATE),
+            "cvp target outside [-{MAX_COORDINATE}, {MAX_COORDINATE}]"
+        );
         let t = target.map(|x| x * 8f64.sqrt());
         // For each coordinate and residue modulo 4: the nearest integer of that residue,
         // the second nearest, their squared distances.
@@ -215,8 +226,15 @@ impl Default for LeechBasis {
 /// If shorter, zero-pad. If longer, average consecutive samples
 /// to reduce to 24 dimensions.
 ///
-/// The result has norm 1 (or 0), so the origin is within squared distance 1 and
-/// `LeechBasis::cvp` never classifies it as `HoleType::DeepHole`.
+/// The result `u` has norm 1, or is 0 for a chunk of norm at most 1e-30. A nonzero
+/// lattice vector `v` has `|v| >= 2`, so `|u - v| >= |v| - 1 >= 1 = |u - 0|`: every unit
+/// vector lies at squared distance exactly 1 from the lattice, and `LeechBasis::cvp`
+/// classifies every one as `HoleType::ShallowHole`. The classification of a normalized
+/// chunk carries no information about the signal.
+///
+/// # Panics
+///
+/// When the norm of the averaged chunk is NaN or infinite.
 pub fn project_signal_chunk(chunk: &[f64]) -> Point24 {
     let mut point = [0.0f64; 24];
     if chunk.is_empty() {
@@ -243,6 +261,7 @@ pub fn project_signal_chunk(chunk: &[f64]) -> Point24 {
 
     // Normalize to unit sphere (if nonzero)
     let norm = norm_sq24(&point).sqrt();
+    assert!(norm.is_finite(), "signal chunk with a non-finite norm");
     if norm > 1e-30 {
         for v in &mut point {
             *v /= norm;
@@ -506,13 +525,48 @@ mod tests {
     }
 
     #[test]
-    fn test_unit_vectors_are_never_deep_holes() {
+    fn test_unit_vectors_are_at_distance_one() {
         let basis = LeechBasis::new();
         for i in 0..24 {
             let chunk: Vec<f64> = (0..48).map(|j| ((i * 48 + j) as f64).sin()).collect();
             let result = basis.cvp(&project_signal_chunk(&chunk));
-            assert!(result.distance_squared <= 1.0 + 1e-9);
+            assert!((result.distance_squared - 1.0).abs() < 1e-9);
+            assert_eq!(result.classification, HoleType::ShallowHole);
         }
+    }
+
+    #[test]
+    #[should_panic(expected = "cvp target outside")]
+    fn test_cvp_rejects_nan() {
+        let mut target = [0.0; 24];
+        target[7] = f64::NAN;
+        LeechBasis::new().cvp(&target);
+    }
+
+    #[test]
+    #[should_panic(expected = "cvp target outside")]
+    fn test_cvp_rejects_inexact_range() {
+        let mut target = [0.0; 24];
+        target[7] = 2.0 * MAX_COORDINATE;
+        LeechBasis::new().cvp(&target);
+    }
+
+    #[test]
+    fn test_cvp_is_exact_at_the_range_limit() {
+        let basis = LeechBasis::new();
+        // 2^41 e_0 in units of 1/sqrt(8) is a lattice vector: 2^41 is a multiple of 8.
+        let mut target = [0.0; 24];
+        target[0] = 2f64.powi(41) / 8f64.sqrt();
+        assert!(target[0] <= MAX_COORDINATE);
+        let result = basis.cvp(&target);
+        assert_eq!(result.classification, HoleType::LatticePoint);
+        assert_eq!(result.nearest_point[1..], [0.0; 23]);
+    }
+
+    #[test]
+    #[should_panic(expected = "non-finite norm")]
+    fn test_project_signal_rejects_nan() {
+        project_signal_chunk(&[1.0, f64::NAN]);
     }
 
     #[test]

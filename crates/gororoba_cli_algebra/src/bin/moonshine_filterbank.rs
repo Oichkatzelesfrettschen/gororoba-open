@@ -4,10 +4,15 @@
 //! them by deep hole type. The hypothesis: signal structure maps to Monster
 //! Group symmetry axes, and deep hole fractions differ between ON-source and
 //! OFF-source pointings.
+//!
+//! `project_signal_chunk` normalizes each chunk, and every unit vector lies at squared
+//! distance exactly 1 from the lattice, so every nonzero chunk is a shallow hole. The
+//! fractions of the two pointings agree at every signal-to-noise ratio, and the
+//! hypothesis fails for this projection.
 
 use algebra_experimental::{
     golay_code::{golay_codewords, weight_enumerator},
-    leech_lattice::{HoleStatistics, LeechBasis, project_signal_chunk},
+    leech_lattice::{CvpResult, HoleStatistics, LeechBasis, project_signal_chunk},
 };
 use clap::{Parser, Subcommand};
 use rand::prelude::*;
@@ -54,7 +59,7 @@ enum Cmd {
     },
 }
 
-/// Generate synthetic "ON-source" chunks: Gaussian noise + structured signal.
+/// Generate synthetic "ON-source" chunks: uniform noise on [-1, 1) + structured signal.
 fn generate_on_chunks(n: usize, snr: f64, rng: &mut ChaCha8Rng) -> Vec<Vec<f64>> {
     let mut chunks = Vec::with_capacity(n);
     for i in 0..n {
@@ -72,7 +77,7 @@ fn generate_on_chunks(n: usize, snr: f64, rng: &mut ChaCha8Rng) -> Vec<Vec<f64>>
     chunks
 }
 
-/// Generate synthetic "OFF-source" chunks: pure Gaussian noise.
+/// Generate synthetic "OFF-source" chunks: uniform noise on [-1, 1).
 fn generate_off_chunks(n: usize, rng: &mut ChaCha8Rng) -> Vec<Vec<f64>> {
     let mut chunks = Vec::with_capacity(n);
     for _ in 0..n {
@@ -85,15 +90,10 @@ fn generate_off_chunks(n: usize, rng: &mut ChaCha8Rng) -> Vec<Vec<f64>> {
     chunks
 }
 
-/// Project chunks onto Leech Lattice and collect statistics.
-fn project_and_classify(chunks: &[Vec<f64>], basis: &LeechBasis) -> HoleStatistics {
-    let mut results = Vec::with_capacity(chunks.len());
-    for chunk in chunks {
-        let point = project_signal_chunk(chunk);
-        let cvp = basis.cvp(&point);
-        results.push(cvp);
-    }
-    HoleStatistics::from_results(&results)
+/// Project chunks onto Leech Lattice and find the nearest lattice vector of each.
+fn project_and_decode(chunks: &[Vec<f64>], basis: &LeechBasis) -> Vec<CvpResult> {
+    let points: Vec<_> = chunks.iter().map(|c| project_signal_chunk(c)).collect();
+    basis.decode_batch(&points)
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -166,9 +166,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             // Project and classify
             println!("Projecting ON chunks...");
-            let on_stats = project_and_classify(&on_chunks, &basis);
+            let on_stats = HoleStatistics::from_results(&project_and_decode(&on_chunks, &basis));
             println!("Projecting OFF chunks...");
-            let off_stats = project_and_classify(&off_chunks, &basis);
+            let off_stats = HoleStatistics::from_results(&project_and_decode(&off_chunks, &basis));
 
             // Report
             println!("\n--- ON-source statistics ---");
@@ -251,6 +251,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             for result in rdr.records() {
                 let record = result?;
                 if let Ok(v) = record[0].parse::<f64>() {
+                    if !v.is_finite() {
+                        return Err(
+                            format!("non-finite value after {} samples", values.len()).into()
+                        );
+                    }
                     values.push(v);
                 }
             }
@@ -266,7 +271,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             println!("Generated {} chunks (50% overlap)", chunks.len());
 
-            let stats = project_and_classify(&chunks, &basis);
+            let results = project_and_decode(&chunks, &basis);
+            let stats = HoleStatistics::from_results(&results);
             println!(
                 "Lattice: {:.4}, Shallow: {:.4}, Deep: {:.4}",
                 stats.lattice_fraction(),
@@ -276,9 +282,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             let mut file = std::fs::File::create(&output)?;
             writeln!(file, "chunk_idx,classification,distance_sq")?;
-            for (idx, chunk) in chunks.iter().enumerate() {
-                let point = project_signal_chunk(chunk);
-                let cvp = basis.cvp(&point);
+            for (idx, cvp) in results.iter().enumerate() {
                 writeln!(
                     file,
                     "{idx},{:?},{:.10}",
