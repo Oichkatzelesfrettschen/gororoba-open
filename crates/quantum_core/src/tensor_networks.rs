@@ -267,7 +267,7 @@ fn max_component(values: impl Iterator<Item = Complex64>) -> f64 {
 ///
 /// Row `2 * left + physical` and column `right` index each matrix, whose
 /// columns are orthonormal, so the chain contracts to the original state up
-/// to one positive global scale and no entry of a partial contraction exceeds
+/// to one nonzero global factor and no entry of a partial contraction exceeds
 /// one. Every bond column carries its scale as a natural logarithm: the factor
 /// of input column `left` is added to the logarithm of the largest entry of
 /// each `(left, right)` slice, and each output column is formed relative to
@@ -275,7 +275,7 @@ fn max_component(values: impl Iterator<Item = Complex64>) -> f64 {
 /// costs no dynamic range, including a site whose entries span more than the
 /// `f64` range (`diag(1e100, 1e-100)` on one bond and its inverse on the
 /// next). A term that underflows is smaller than another term of the same
-/// column by that factor. The dropped scale is irrelevant to every entropy,
+/// column by that factor. The dropped factor is irrelevant to every entropy,
 /// which normalizes its input.
 fn mps_left_canonical(state: &MatrixProductState) -> Result<Vec<DMatrix<Complex64>>, EntropyError> {
     let mut carry = DMatrix::from_element(1, 1, Complex64::new(1.0, 0.0));
