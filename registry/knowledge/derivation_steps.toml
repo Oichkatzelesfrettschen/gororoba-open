@@ -241,8 +241,8 @@ claim_id = ""
 claim_refs = []
 step_index = 1
 step_kind = "conclusion"
-text = "The non-associativity of the sedenion product means that (<U+03A6>*\\partial_r <U+03A6>)_\\partial_t <U+03A6> = <U+03A6>_(\\partial_r <U+03A6>*\\partial_t <U+03A6>). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."
-text_sha256 = "410eec19718059e95a2b2aba79a5f84fc9ecd54daa992058c8f0f497bea3687f"
+text = "The non-associativity of the sedenion product means that (Φ*\\partial_r Φ)_\\partial_t Φ = Φ_(\\partial_r Φ*\\partial_t Φ). In a standard covariant field theory, the time-ordering of field operators must be causal (associative with respect to the causal structure). Non-associativity therefore introduces a form of acausality at the algebraic level that is distinct from the standard retarded propagator structure."
+text_sha256 = "0301fffd74f2ea1a79171fc9585edd594be5d03671fd394be7a3f04a4a6263df"
 equation_refs = []
 symbol_refs = []
 numeric_constants = []

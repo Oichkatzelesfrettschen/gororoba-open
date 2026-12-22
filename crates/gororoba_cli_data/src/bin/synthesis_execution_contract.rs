@@ -8,6 +8,7 @@ use std::{
     thread,
     time::Instant,
 };
+use text_policy::{clean_text, ensure_clean_text};
 
 const DEFAULT_DATE_TOKEN: &str = "2026_02_14";
 const DEFAULT_REPORT_TEMPLATE: &str = "reports/synthesis_execution_contract_{date_token}.toml";
@@ -136,13 +137,11 @@ fn run_contract(repo_root: &Path) -> Result<Vec<StepResult>> {
             argv: &["make", "registry-acceptance-gate"],
         },
     ];
-    let group_b = vec![
-        ContractStep {
-            step_id: "typed_policy_strict",
-            label: "registry-verify-typed-policy-error",
-            argv: &["make", "registry-verify-typed-policy-error"],
-        },
-    ];
+    let group_b = vec![ContractStep {
+        step_id: "typed_policy_strict",
+        label: "registry-verify-typed-policy-error",
+        argv: &["make", "registry-verify-typed-policy-error"],
+    }];
 
     let mut handles = Vec::new();
     for step in group_a.clone() {
@@ -228,14 +227,20 @@ fn render_report(
         "# Synthesis execution contract rollup.".to_string(),
         String::new(),
         "[report]".to_string(),
-        format!("id = {}", q(&format!("synthesis-execution-contract-{}", date_iso))),
+        format!(
+            "id = {}",
+            q(&format!("synthesis-execution-contract-{}", date_iso))
+        ),
         format!("date = {}", q(date_iso)),
         format!("date_token = {}", q(date_token)),
         "status = \"completed\"".to_string(),
         "target = \"synthesis-execution-contract\"".to_string(),
         format!("rollup_path = {}", q(rollup_path)),
         format!("overall_outcome = {}", q(overall_outcome)),
-        format!("all_commands_passed = {}", bool_literal(overall_outcome == "pass")),
+        format!(
+            "all_commands_passed = {}",
+            bool_literal(overall_outcome == "pass")
+        ),
         format!("success_count = {}", success_count),
         format!("failure_count = {}", failure_count),
         format!("skipped_count = {}", skipped_count),
@@ -248,11 +253,15 @@ fn render_report(
         "[summary]".to_string(),
         format!(
             "first_failure_step = {}",
-            q(first_failure.map(|result| result.step_id.as_str()).unwrap_or(""))
+            q(first_failure
+                .map(|result| result.step_id.as_str())
+                .unwrap_or(""))
         ),
         format!(
             "first_failure_command = {}",
-            q(first_failure.map(|result| result.command.as_str()).unwrap_or(""))
+            q(first_failure
+                .map(|result| result.command.as_str())
+                .unwrap_or(""))
         ),
         String::new(),
     ];
@@ -277,7 +286,7 @@ fn render_report(
     }
 
     let rendered = format!("{}\n", lines.join("\n"));
-    assert_ascii(&rendered, "synthesis execution contract output")?;
+    ensure_clean_text(&rendered, "synthesis execution contract output")?;
     Ok(rendered)
 }
 
@@ -286,24 +295,13 @@ fn excerpt(text: &str, limit: usize) -> String {
     if normalized.is_empty() {
         return String::new();
     }
-    let trimmed = if normalized.len() > limit {
-        format!("{}\n...[truncated]...", &normalized[..limit])
+    let trimmed = if normalized.chars().count() > limit {
+        let kept: String = normalized.chars().take(limit).collect();
+        format!("{kept}\n...[truncated]...")
     } else {
         normalized
     };
-    ascii_safe(&trimmed)
-}
-
-fn ascii_safe(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
-        if ch.is_ascii() {
-            out.push(ch);
-        } else {
-            out.push('?');
-        }
-    }
-    out
+    clean_text(&trimmed)
 }
 
 fn shell_join(argv: &[&str]) -> String {
@@ -328,11 +326,4 @@ fn q(value: &str) -> String {
 
 fn bool_literal(value: bool) -> &'static str {
     if value { "true" } else { "false" }
-}
-
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    if !text.is_ascii() {
-        bail!("non-ASCII content in {}", context);
-    }
-    Ok(())
 }

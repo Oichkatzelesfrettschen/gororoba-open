@@ -6,7 +6,7 @@ use verified_core::{
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("<EMOJI+1F30C> Initializing Non-Integer/Fractal Dimensional Action Sweep...");
+    println!("Initializing Non-Integer/Fractal Dimensional Action Sweep...");
 
     let steps = 1000;
     let out_dir = Path::new("data/results");
@@ -62,9 +62,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
-    println!(
-        "<EMOJI+2705> Sweep complete. Data written to {}",
-        out_path.display()
-    );
+    println!("✓ Sweep complete. Data written to {}", out_path.display());
     Ok(())
 }

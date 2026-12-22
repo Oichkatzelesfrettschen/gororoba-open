@@ -1,4 +1,4 @@
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result};
 use clap::Parser;
 use provenance_store::ProvenanceStore;
 use regex::Regex;
@@ -8,6 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use text_policy::{clean_text, ensure_file_text};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -208,19 +209,19 @@ fn build_evidence_provenance(repo_root: &Path, args: &Args) -> Result<()> {
         &artifact_rows,
     )?;
 
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.derivation_out),
         &render_derivation_steps(&derivation_rows, &derivation_meta),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.bibliography_out),
         &render_bibliography_normalized(&bibliography_rows, &bibliography_meta),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.provenance_out),
         &render_provenance_sources(&provenance_rows, &provenance_meta),
     )?;
-    write_ascii(
+    write_checked(
         &repo_root.join(&args.paragraph_out),
         &render_narrative_paragraph_atoms(&paragraph_rows, &paragraph_meta),
     )?;
@@ -756,7 +757,7 @@ fn build_provenance_sources(
         doc_ids.insert(doc_id.clone());
         let rows_before = rows.len();
         let source_markdown = collapse(table_str(&doc, "source_markdown"));
-        let body = ascii_clean(table_str(&doc, "body_markdown"));
+        let body = clean_text(table_str(&doc, "body_markdown"));
         let claim_refs = normalize_claim_refs(string_list(&doc, "claim_refs"), "")?;
         let mut urls = string_list(&doc, "url_refs")
             .into_iter()
@@ -1287,7 +1288,7 @@ fn classify_step(text: &str) -> String {
 fn split_derivation_chunks(values: Vec<String>) -> Vec<String> {
     let mut out = Vec::new();
     for raw in values {
-        let text = ascii_clean(&raw).replace('\r', "");
+        let text = clean_text(&raw).replace('\r', "");
         for chunk in text.split("||") {
             let line = collapse(chunk).trim_start_matches('-').trim().to_string();
             if !line.is_empty() {
@@ -1493,7 +1494,7 @@ fn paragraph_kind(text: &str) -> Result<String> {
 }
 
 fn split_blocks(text: &str) -> Vec<(usize, usize, String)> {
-    let lines = ascii_clean(text)
+    let lines = clean_text(text)
         .lines()
         .map(ToOwned::to_owned)
         .collect::<Vec<_>>();
@@ -1619,41 +1620,16 @@ fn table_int_in(value: &Value, table: &str, key: &str) -> i64 {
         .unwrap_or(-1)
 }
 
-fn write_ascii(path: &Path, text: &str) -> Result<()> {
-    assert_ascii(text, &path.display().to_string())?;
+fn write_checked(path: &Path, text: &str) -> Result<()> {
+    ensure_file_text(path, text)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("mkdir {}", parent.display()))?;
     }
     fs::write(path, text).with_context(|| format!("write {}", path.display()))
 }
 
-fn assert_ascii(text: &str, context: &str) -> Result<()> {
-    let bad: BTreeSet<char> = text.chars().filter(|ch| (*ch as u32) > 127).collect();
-    if !bad.is_empty() {
-        let sample: String = bad.iter().take(20).copied().collect();
-        bail!("ERROR: Non-ASCII output in {context}: {:?}", sample);
-    }
-    Ok(())
-}
-
-fn ascii_clean(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        if ch == '\n' || ch == '\r' || ch == '\t' {
-            out.push(ch);
-        } else if (ch as u32) < 32 {
-            out.push(' ');
-        } else if (ch as u32) <= 127 {
-            out.push(ch);
-        } else {
-            out.push_str(&format!("\\u{:04X}", ch as u32));
-        }
-    }
-    out
-}
-
 fn collapse(text: &str) -> String {
-    ascii_clean(text)
+    clean_text(text)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -1679,7 +1655,7 @@ fn sorted_unique_regex(text: &str, regex: &Regex) -> Vec<String> {
 }
 
 fn esc(value: &str) -> String {
-    serde_json::to_string(&ascii_clean(value)).unwrap_or_else(|_| "\"\"".to_string())
+    serde_json::to_string(&clean_text(value)).unwrap_or_else(|_| "\"\"".to_string())
 }
 
 fn render_list(values: &[String]) -> String {
