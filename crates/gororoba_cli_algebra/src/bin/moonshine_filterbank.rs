@@ -132,10 +132,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             // Test: known lattice point
             let mut lp = [0.0f64; 24];
-            lp[0] = 2.0; // Minimal norm vector component
+            lp[0] = 2f64.sqrt();
+            lp[1] = 2f64.sqrt();
             let cvp2 = basis.cvp(&lp);
             println!(
-                "CVP([2,0,...,0]): distance^2 = {:.6}, type = {:?}",
+                "CVP([sqrt(2),sqrt(2),0,...,0]): distance^2 = {:.6}, type = {:?}",
                 cvp2.distance_squared, cvp2.classification
             );
 

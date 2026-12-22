@@ -1,45 +1,33 @@
-//! Leech lattice (Lambda_24) via Construction A from the Golay code.
+//! Leech lattice (Lambda_24) from the extended binary Golay code.
 //!
-//! # What is the Leech lattice?
+//! # Coordinates
 //!
-//! The Leech lattice Lambda_24 is the unique densest sphere packing in 24
-//! dimensions (proven by Viazovska 2022 for R^24).  Its key invariants:
-//! - Minimum squared norm: 4 (no vectors of norm 2, unlike all other unimodular lattices in 24D)
-//! - Kissing number: 196560 (the most contact spheres possible in 24D)
-//! - Covering radius: sqrt(2)
-//! - Automorphism group: Co_0 (Conway's group), order 8315553613086720000
-//! - Deep holes: 23 types (one for each Niemeier lattice -- the other 23 even
-//!   unimodular 24D lattices)
-//!
-//! # Construction A from the Golay code
-//!
-//! Given a binary linear code C in GF(2)^24, Construction A produces a
-//! 24-dimensional lattice:
+//! In units of `1/sqrt(8)` the lattice consists of the integer vectors `x` for which
+//! some `m` in `{0, 1}` satisfies three conditions (Conway & Sloane, Ch. 4, Sec. 11):
 //!
 //! ```text
-//! Lambda(C) = { x in Z^24 : x mod 2 in C }
+//! x_k = m (mod 2) for every k
+//! ((x_k - m) / 2 mod 2)_k is a Golay codeword
+//! sum x_k = 4m (mod 8)
 //! ```
 //!
-//! For C = C_24 (the extended Golay code, `[24,12,8]`), this yields the Leech
-//! lattice after scaling by 1/2.  The generator matrix is therefore
-//! `(1/2) * [I_24 + 2*G_golay]` where G_golay = `[I_12 | P]` in systematic form.
+//! The Construction A lattice `{ x : x mod 2 in C_24 }` is a different lattice: it
+//! contains `2 e_k`, whose scaled squared norm is 1/2.
 //!
-//! This is why the two modules are co-located: `leech_lattice` depends on
-//! `golay_code` for the generator matrix and the codeword membership test.
+//! # Invariants
 //!
-//! # Why this matters for the CD tower
-//!
-//! The Monster group M (the largest sporadic simple group) acts on the Moonshine
-//! module V^natural, whose graded character involves the j-invariant.  The
-//! Leech lattice is the vertex operator algebra underlying this construction.
-//! The CD tower connects: O (8D) -> E8 root system -> Leech (24D) -> Monster.
-//! This chain is studied in `crates/algebra_experimental/src/moonshine_embedding.rs`.
+//! - Even and unimodular, with minimum squared norm 4; the other 23 even unimodular
+//!   lattices in 24 dimensions have vectors of squared norm 2
+//! - Kissing number: 196560
+//! - Covering radius: sqrt(2)
+//! - Automorphism group: Co_0 (Conway's group), order 8315553613086720000
+//! - Deep holes: 23 types, one for each of those 23 lattices
 //!
 //! # References
 //!
 //! - Conway & Sloane, "Sphere Packings, Lattices and Groups", Ch. 4 (1999)
-//! - Viazovska (2022), "The sphere packing problem in dimension 8 and 24"
-//! - Babai (1986), "On Lovasz' lattice reduction and the nearest lattice point problem"
+//! - Cohn, Kumar, Miller, Radchenko & Viazovska (2017), "The sphere packing problem in
+//!   dimension 24"
 //! - Conway (1969), "A characterisation of Leech's lattice"
 
 use super::golay_code;
@@ -61,7 +49,7 @@ pub enum HoleType {
 /// Result of the closest vector problem.
 #[derive(Debug, Clone)]
 pub struct CvpResult {
-    /// Nearest lattice point found by Babai's algorithm.
+    /// Nearest lattice point.
     pub nearest_point: Point24,
     /// Squared Euclidean distance to the nearest lattice point.
     pub distance_squared: f64,
@@ -75,182 +63,131 @@ const LATTICE_EPSILON: f64 = 0.01;
 /// Covering radius = sqrt(2), so deep holes have dist^2 near 2.0.
 const DEEP_HOLE_THRESHOLD: f64 = 1.5;
 
-/// Precomputed basis for efficient Babai nearest-plane CVP queries.
-///
-/// The Leech lattice basis is constructed via a simplified Construction A
-/// approach: we use an integer basis that generates all lattice vectors
-/// with the correct norm properties.
+/// Leech lattice basis with an exact closest-vector decoder.
 pub struct LeechBasis {
-    /// Lattice basis vectors (24x24 row-major).
+    /// Lattice basis vectors (24x24 row-major), minimum squared norm 4.
     basis: [Point24; 24],
-    /// Gram-Schmidt orthogonalized basis.
-    gs_basis: [Point24; 24],
-    /// Squared norms of Gram-Schmidt vectors.
-    gs_norms_sq: [f64; 24],
-    /// Gram-Schmidt coefficients: mu`[i]``[j]` for j < i.
-    mu: [[f64; 24]; 24],
-}
-
-/// Dot product of two 24D vectors.
-fn dot24(a: &Point24, b: &Point24) -> f64 {
-    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()
+    /// The 4096 Golay codewords that index the cosets searched by `cvp`.
+    codewords: Vec<[u8; 24]>,
 }
 
 /// Norm squared of a 24D vector.
 fn norm_sq24(a: &Point24) -> f64 {
-    dot24(a, a)
+    a.iter().map(|x| x * x).sum()
 }
 
-/// Subtract b from a: a - b.
-fn sub24(a: &Point24, b: &Point24) -> Point24 {
-    let mut r = [0.0; 24];
-    for i in 0..24 {
-        r[i] = a[i] - b[i];
-    }
-    r
-}
-
-/// Scale a vector: c * a.
-fn scale24(c: f64, a: &Point24) -> Point24 {
-    let mut r = [0.0; 24];
-    for i in 0..24 {
-        r[i] = c * a[i];
-    }
-    r
-}
-
-/// Add b to a: a + b.
-fn add24(a: &Point24, b: &Point24) -> Point24 {
-    let mut r = [0.0; 24];
-    for i in 0..24 {
-        r[i] = a[i] + b[i];
-    }
-    r
-}
-
-/// Construct the Leech lattice generator matrix via Construction A.
+/// Leech lattice basis in units of `1/sqrt(8)`, as exact integers.
 ///
-/// Construction A: Given the extended Golay code C_24, the Leech lattice is
-///   Lambda_24 = (1/sqrt(8)) * { x in Z^24 : x mod 2 in C_24 }
-///
-/// We use a simplified generator: the rows of (2*I_24) combined with
-/// Golay-code-based correction vectors. For practical CVP, we use a
-/// concrete basis that generates the correct lattice.
-///
-/// The standard basis from Conway & Sloane uses:
-///   - Row 0..11: 2*e_i + sum_j P`[i]``[j]` * e_{12+j}  (from Golay systematic form)
-///   - Row 12..23: 2*e_{12+j}                         (even coordinate shifts)
-///
-/// After scaling by 1/sqrt(8), this generates Lambda_24 with min norm 4/8 = 0.5.
-/// We instead work in the unscaled lattice where min norm = 4.
-fn build_leech_basis() -> [Point24; 24] {
-    let mut basis = [[0.0f64; 24]; 24];
-
-    // First 12 rows: encode Golay structure
-    // Each row has 2 in position i, plus P[i][j] in positions 12+j
-    for (i, row) in basis.iter_mut().enumerate().take(12) {
-        row[i] = 2.0;
-        for (j, &p) in golay_code::GOLAY_P_MATRIX[i].iter().enumerate() {
-            row[12 + j] = p as f64;
+/// Rows 0..=10 are `2 g_i` for the generators `g_i` of `[I_12 | P]`, row 11 is
+/// `(1, ..., 1, -3)`, rows 12..=22 are `4 e_k - 4 e_23` and row 23 is `8 e_23`.
+/// The determinant has absolute value `2^36 = sqrt(8)^24`. Row 11 replaces
+/// `2 g_11`, which equals twice row 11 plus an integer combination of the other rows.
+pub fn leech_basis_sqrt8() -> [[i64; 24]; 24] {
+    let mut rows = [[0i64; 24]; 24];
+    for (i, row) in rows.iter_mut().enumerate() {
+        match i {
+            0..=10 => {
+                row[i] = 2;
+                for (x, &p) in row[12..].iter_mut().zip(&golay_code::GOLAY_P_MATRIX[i]) {
+                    *x = 2 * i64::from(p);
+                }
+            }
+            11 => {
+                *row = [1; 24];
+                row[23] = -3;
+            }
+            23 => row[23] = 8,
+            _ => {
+                row[i] = 4;
+                row[23] = -4;
+            }
         }
     }
+    rows
+}
 
-    // Last 12 rows: 2*e_{12+j}
-    for (j, row) in basis.iter_mut().enumerate().skip(12) {
-        row[j] = 2.0;
-    }
-
-    basis
+/// Whether `x / sqrt(8)` is a Leech lattice vector.
+pub fn is_leech_vector_sqrt8(x: &[i64; 24]) -> bool {
+    let m = x[0].rem_euclid(2);
+    x.iter().all(|v| v.rem_euclid(2) == m)
+        && golay_code::is_golay_codeword(&x.map(|v| u8::from((v - m).rem_euclid(4) == 2)))
+        && x.iter().sum::<i64>().rem_euclid(8) == 4 * m
 }
 
 impl LeechBasis {
-    /// Create a new Leech lattice basis with precomputed Gram-Schmidt.
-    #[allow(clippy::needless_range_loop)]
+    /// Create the basis and the coset table of the decoder.
     pub fn new() -> Self {
-        let basis = build_leech_basis();
-
-        // Gram-Schmidt orthogonalization
-        // NOTE: clippy::needless_range_loop suppressed because these loops have
-        // inter-dependent index patterns (gs_basis[i] depends on gs_basis[j<i]).
-        let mut gs_basis = [[0.0f64; 24]; 24];
-        let mut gs_norms_sq = [0.0f64; 24];
-        let mut mu = [[0.0f64; 24]; 24];
-
-        for i in 0..24 {
-            gs_basis[i] = basis[i];
-
-            for j in 0..i {
-                if gs_norms_sq[j] > 1e-30 {
-                    mu[i][j] = dot24(&basis[i], &gs_basis[j]) / gs_norms_sq[j];
-                    let correction = scale24(mu[i][j], &gs_basis[j]);
-                    gs_basis[i] = sub24(&gs_basis[i], &correction);
-                }
-            }
-
-            gs_norms_sq[i] = norm_sq24(&gs_basis[i]);
-        }
-
         Self {
-            basis,
-            gs_basis,
-            gs_norms_sq,
-            mu,
+            basis: leech_basis_sqrt8().map(|row| row.map(|x| x as f64 / 8f64.sqrt())),
+            codewords: golay_code::golay_codewords(),
         }
     }
 
-    /// Babai nearest-plane CVP.
+    /// Exact closest lattice vector.
     ///
-    /// Given a target point t in R^24, find an approximate closest lattice
-    /// point by successively rounding Gram-Schmidt coordinates.
-    ///
-    /// Complexity: O(n^2) per query.
-    #[allow(clippy::needless_range_loop)]
+    /// A parity `m` and a codeword `c` fix each coordinate modulo 4 (units of
+    /// `1/sqrt(8)`), so each coordinate rounds independently. The rounded sum is a
+    /// multiple of 4; when it misses `4m` modulo 8, the coordinate with the cheapest
+    /// second choice moves by 4. The minimum over the 8192 pairs `(m, c)` is the closest
+    /// vector, at most the covering radius `sqrt(2)` away.
     pub fn cvp(&self, target: &Point24) -> CvpResult {
-        // Babai nearest-plane: work from the last GS vector backward
-        let b = *target;
-        let mut coeffs = [0.0f64; 24];
+        let t = target.map(|x| x * 8f64.sqrt());
+        // For each coordinate and residue modulo 4: the nearest integer of that residue,
+        // the second nearest, their squared distances.
+        let choices = t.map(|x| {
+            [0.0, 1.0, 2.0, 3.0].map(|r| {
+                let near = r + 4.0 * ((x - r) / 4.0).round();
+                let next = if x > near { near + 4.0 } else { near - 4.0 };
+                (near, next, (x - near).powi(2), (x - next).powi(2))
+            })
+        });
 
-        // Compute GS coordinates
-        for i in 0..24 {
-            if self.gs_norms_sq[i] > 1e-30 {
-                coeffs[i] = dot24(&b, &self.gs_basis[i]) / self.gs_norms_sq[i];
+        let mut best = (f64::INFINITY, [0.0; 24]);
+        for m in 0..2usize {
+            for word in &self.codewords {
+                let mut dist_sq = 0.0;
+                let mut sum = 0.0;
+                let mut swap = (f64::INFINITY, 0);
+                for (k, (choice, &c)) in choices.iter().zip(word).enumerate() {
+                    let (near, _, near_sq, next_sq) = choice[m + 2 * usize::from(c)];
+                    dist_sq += near_sq;
+                    sum += near;
+                    if next_sq - near_sq < swap.0 {
+                        swap = (next_sq - near_sq, k);
+                    }
+                }
+                let moved = (sum - 4.0 * m as f64).rem_euclid(8.0) != 0.0;
+                if moved {
+                    dist_sq += swap.0;
+                }
+                if dist_sq < best.0 {
+                    let mut point = [0.0; 24];
+                    for (k, x) in point.iter_mut().enumerate() {
+                        let choice = choices[k][m + 2 * usize::from(word[k])];
+                        *x = if moved && k == swap.1 {
+                            choice.1
+                        } else {
+                            choice.0
+                        };
+                    }
+                    best = (dist_sq, point);
+                }
             }
         }
 
-        // Round from last to first, adjusting for GS dependencies
-        let mut int_coeffs = [0i64; 24];
-        for i in (0..24).rev() {
-            let c = coeffs[i];
-            let rounded = c.round() as i64;
-            int_coeffs[i] = rounded;
-            let diff = c - rounded as f64;
-            // Propagate to earlier coefficients
-            for j in 0..i {
-                coeffs[j] -= diff * self.mu[i][j];
-            }
-        }
-
-        // Reconstruct the lattice point
-        let mut nearest = [0.0f64; 24];
-        for i in 0..24 {
-            let scaled = scale24(int_coeffs[i] as f64, &self.basis[i]);
-            nearest = add24(&nearest, &scaled);
-        }
-
-        let diff = sub24(target, &nearest);
-        let dist_sq = norm_sq24(&diff);
-
-        let classification = if dist_sq < LATTICE_EPSILON {
+        let nearest_point = best.1.map(|x| x / 8f64.sqrt());
+        let distance_squared = best.0 / 8.0;
+        let classification = if distance_squared < LATTICE_EPSILON {
             HoleType::LatticePoint
-        } else if dist_sq > DEEP_HOLE_THRESHOLD {
+        } else if distance_squared > DEEP_HOLE_THRESHOLD {
             HoleType::DeepHole
         } else {
             HoleType::ShallowHole
         };
 
         CvpResult {
-            nearest_point: nearest,
-            distance_squared: dist_sq,
+            nearest_point,
+            distance_squared,
             classification,
         }
     }
@@ -277,6 +214,9 @@ impl Default for LeechBasis {
 /// If the chunk length is exactly 24, use it directly.
 /// If shorter, zero-pad. If longer, average consecutive samples
 /// to reduce to 24 dimensions.
+///
+/// The result has norm 1 (or 0), so the origin is within squared distance 1 and
+/// `LeechBasis::cvp` never classifies it as `HoleType::DeepHole`.
 pub fn project_signal_chunk(chunk: &[f64]) -> Point24 {
     let mut point = [0.0f64; 24];
     if chunk.is_empty() {
@@ -402,32 +342,177 @@ pub fn theta_series_coefficient(norm: usize) -> Option<u64> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn test_leech_basis_construction() {
-        let basis = LeechBasis::new();
-        // All 24 GS norms should be positive (linearly independent)
+    fn dot(a: &[i64; 24], b: &[i64; 24]) -> i64 {
+        a.iter().zip(b).map(|(x, y)| x * y).sum()
+    }
+
+    fn scaled(x: &[i64; 24]) -> Point24 {
+        x.map(|v| v as f64 / 8f64.sqrt())
+    }
+
+    /// Fraction-free (Bareiss) determinant.
+    fn determinant(rows: &[[i64; 24]; 24]) -> i128 {
+        let mut a = rows.map(|row| row.map(i128::from));
+        let (mut sign, mut previous) = (1, 1);
+        for k in 0..23 {
+            let Some(pivot) = (k..24).find(|&i| a[i][k] != 0) else {
+                return 0;
+            };
+            if pivot != k {
+                a.swap(pivot, k);
+                sign = -sign;
+            }
+            let top = a[k];
+            for row in a.iter_mut().skip(k + 1) {
+                let lead = row[k];
+                for (x, t) in row.iter_mut().zip(&top).skip(k + 1) {
+                    *x = (*x * top[k] - lead * t) / previous;
+                }
+            }
+            previous = top[k];
+        }
+        sign * a[23][23]
+    }
+
+    /// Every integer vector of squared length `8 * norm`, `norm <= 4`, that passes
+    /// `is_leech_vector_sqrt8`.
+    ///
+    /// An even vector is `2y` with `|y|^2 = 2 norm <= 8`, and the odd support of `y` is a
+    /// codeword, so it is empty or one of the octads. An odd vector has 24 odd squares
+    /// summing to at most 32, so at most one entry is 3 or -3 and the rest are 1 or -1.
+    fn short_vectors(norm: i64) -> Vec<[i64; 24]> {
+        let mut found = Vec::new();
+        let mut keep = |x: [i64; 24]| {
+            if dot(&x, &x) == 8 * norm && is_leech_vector_sqrt8(&x) {
+                found.push(x);
+            }
+        };
         for i in 0..24 {
-            assert!(
-                basis.gs_norms_sq[i] > 0.0,
-                "GS norm {} should be positive, got {}",
-                i,
-                basis.gs_norms_sq[i]
-            );
+            for s in [-4, 4] {
+                let mut x = [0; 24];
+                x[i] = s;
+                keep(x);
+                for j in 0..i {
+                    for t in [-4, 4] {
+                        let mut y = x;
+                        y[j] = t;
+                        keep(y);
+                    }
+                }
+            }
+        }
+        for word in golay_code::golay_codewords() {
+            if golay_code::hamming_weight(&word) == 8 {
+                for signs in 0u32..256 {
+                    let mut bit = 0;
+                    keep(word.map(|c| {
+                        if c == 0 {
+                            return 0;
+                        }
+                        bit += 1;
+                        if signs >> (bit - 1) & 1 == 1 { -2 } else { 2 }
+                    }));
+                }
+            }
+            let units = word.map(|c| if c == 1 { -1 } else { 1 });
+            keep(units);
+            for k in 0..24 {
+                let mut x = units;
+                x[k] = -3 * x[k];
+                keep(x);
+            }
+        }
+        found
+    }
+
+    #[test]
+    fn test_basis_is_even_unimodular() {
+        let rows = leech_basis_sqrt8();
+        assert_eq!(determinant(&rows).abs(), 1 << 36);
+        for a in &rows {
+            assert!(is_leech_vector_sqrt8(a));
+            assert_eq!(dot(a, a) % 16, 0);
+            for b in &rows {
+                assert_eq!(dot(a, b) % 8, 0);
+            }
         }
     }
 
     #[test]
-    fn test_cvp_on_lattice_point() {
+    fn test_minimal_vectors() {
+        assert_eq!(short_vectors(1).len(), 0);
+        assert_eq!(short_vectors(2).len(), 0);
+        assert_eq!(short_vectors(3).len(), 0);
+        let minimal = short_vectors(4);
+        assert_eq!(Some(minimal.len() as u64), theta_series_coefficient(4));
+        // A unimodular lattice is its own dual, so integral products with every basis
+        // row put each vector in the span of the basis.
+        let rows = leech_basis_sqrt8();
+        for x in &minimal {
+            assert!(rows.iter().all(|row| dot(x, row) % 8 == 0));
+        }
+    }
+
+    #[test]
+    fn test_construction_a_vector_is_rejected() {
+        let mut x = [0; 24];
+        x[0] = 2;
+        assert!(!is_leech_vector_sqrt8(&x));
+    }
+
+    #[test]
+    fn test_cvp_returns_multiples_of_basis_rows() {
         let basis = LeechBasis::new();
-        // A lattice point (the first basis vector) should decode to itself
-        let point = basis.basis[0];
-        let result = basis.cvp(&point);
-        assert!(
-            result.distance_squared < 1e-10,
-            "Lattice point should have near-zero distance, got {}",
-            result.distance_squared
-        );
-        assert_eq!(result.classification, HoleType::LatticePoint);
+        for row in &leech_basis_sqrt8() {
+            for factor in -4..=4 {
+                let result = basis.cvp(&scaled(&row.map(|x| factor * x)));
+                assert!(result.distance_squared < 1e-20);
+                assert_eq!(result.classification, HoleType::LatticePoint);
+            }
+        }
+    }
+
+    #[test]
+    fn test_cvp_deep_hole() {
+        // Half of the norm-8 vector 8 e_0 / sqrt(8) is a deep hole.
+        let mut x = [0; 24];
+        x[0] = 4;
+        let result = LeechBasis::new().cvp(&scaled(&x));
+        assert!((result.distance_squared - 2.0).abs() < 1e-12);
+        assert_eq!(result.classification, HoleType::DeepHole);
+    }
+
+    #[test]
+    fn test_cvp_beats_every_minimal_neighbor() {
+        use rand::{RngExt, SeedableRng};
+        let mut rng = rand_chacha::ChaCha8Rng::seed_from_u64(24);
+        let basis = LeechBasis::new();
+        let minimal = short_vectors(4);
+        for _ in 0..20 {
+            let target: Point24 = std::array::from_fn(|_| rng.random_range(-3.0..3.0));
+            let result = basis.cvp(&target);
+            let offset: Point24 = std::array::from_fn(|k| target[k] - result.nearest_point[k]);
+            assert!((norm_sq24(&offset) - result.distance_squared).abs() < 1e-9);
+            assert!(result.distance_squared <= 2.0 + 1e-9);
+            let point = result
+                .nearest_point
+                .map(|x| (x * 8f64.sqrt()).round() as i64);
+            assert!(is_leech_vector_sqrt8(&point));
+            for u in &minimal {
+                let along: f64 = offset.iter().zip(&scaled(u)).map(|(x, y)| x * y).sum();
+                assert!(4.0 - 2.0 * along >= -1e-9);
+            }
+        }
+    }
+
+    #[test]
+    fn test_unit_vectors_are_never_deep_holes() {
+        let basis = LeechBasis::new();
+        for i in 0..24 {
+            let chunk: Vec<f64> = (0..48).map(|j| ((i * 48 + j) as f64).sin()).collect();
+            let result = basis.cvp(&project_signal_chunk(&chunk));
+            assert!(result.distance_squared <= 1.0 + 1e-9);
+        }
     }
 
     #[test]
@@ -532,37 +617,5 @@ mod tests {
         assert_eq!(stats.shallow_holes, 1);
         assert_eq!(stats.deep_holes, 1);
         assert!((stats.lattice_fraction() - 1.0 / 3.0).abs() < 1e-10);
-    }
-
-    #[test]
-    fn test_basis_rows_have_correct_norm() {
-        let basis = LeechBasis::new();
-        // The first 12 rows: 2*e_i + P row -> norm = 4 + sum(P[i][j]^2)
-        // For our basis, row norms should be 4 + (number of 1s in P row)
-        for i in 0..12 {
-            let norm = norm_sq24(&basis.basis[i]);
-            let p_weight: f64 = golay_code::GOLAY_P_MATRIX[i]
-                .iter()
-                .map(|&b| (b as f64) * (b as f64))
-                .sum();
-            let expected = 4.0 + p_weight;
-            assert!(
-                (norm - expected).abs() < 1e-10,
-                "Row {} norm = {}, expected {}",
-                i,
-                norm,
-                expected
-            );
-        }
-        // Last 12 rows: 2*e_j -> norm = 4
-        for j in 12..24 {
-            let norm = norm_sq24(&basis.basis[j]);
-            assert!(
-                (norm - 4.0).abs() < 1e-10,
-                "Row {} norm = {}, expected 4.0",
-                j,
-                norm
-            );
-        }
     }
 }
