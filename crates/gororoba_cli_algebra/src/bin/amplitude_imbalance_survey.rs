@@ -16,7 +16,10 @@ fn main() {
 
     println!("Surveying Amplitude Chambers for n={} gluons...", n);
     let stats = enumerate_chambers(n);
-    println!("Total potential chambers: {}", stats.len());
+    println!(
+        "Sign assignments, treated as free: {} (momenta reach only some of them)",
+        stats.len()
+    );
 
     let mut imbalance_map: HashMap<String, Vec<i8>> = HashMap::new();
 

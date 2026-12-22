@@ -1,7 +1,15 @@
-/// Single-minus gluon tree amplitude logic.
-///
-/// Implements the discrete sign-chamber evaluation for the half-collinear single-minus amplitude
-/// in region R1, as derived in the 2602.12176 preprint.
+//! Stripped single-minus gluon tree amplitudes in the half-collinear regime.
+//!
+//! Guevara, Lupsasca, Skinner, Strominger and Weil, arXiv:2602.12176. Each momentum is a
+//! real two-vector, the vectors sum to 0, and `[i j]` is their determinant. The amplitude
+//! is an integer, constant on the chambers cut out by the brackets of partial sums.
+//!
+//! `stripped_amplitude` evaluates the Berends-Giele recursion of the paper (equations 18
+//! to 22) in exact integers for any momenta. `evaluate_r1_closed_form` is its product
+//! formula (equation 39), which holds in the region R1 with `omega_1 < 0` and every other
+//! `omega_a > 0`, where `omega` is the first component. The tests compare the two.
+
+/// The product formula for the amplitude in the region R1.
 ///
 /// The amplitude A_n is given by:
 /// A_n = (1 / 2^(n-2)) * Product_{m=2}^{n-1} ( sg_{m, m+1} + sg_{1, 2...m} )
@@ -59,8 +67,12 @@ pub struct ChamberStats {
     pub imbalance: f64,
 }
 
-/// Enumerates all possible sign combinations for n gluons and returns stats.
-/// Total chambers = 2^(2*(n-2)).
+/// Enumerates every assignment of the 2(n-2) signs and returns its statistics.
+///
+/// The signs are treated as free. Momenta satisfy more relations: in R1 at least one `m`
+/// has `cumul_signs[m] = adj_signs[m]` (the vanishing of V, equation 40), so the 2^(n-2)
+/// assignments of imbalance 1 belong to no momenta. The counts are counts of assignments
+/// and give no frequency of kinematic chambers.
 pub fn enumerate_chambers(n: usize) -> Vec<ChamberStats> {
     if n < 3 {
         return Vec::new();
@@ -119,4 +131,258 @@ pub fn compute_sign_graph_imbalance(adj_signs: &[i8], cumul_signs: &[i8]) -> f64
     }
 
     zero_count as f64 / len as f64
+}
+
+/// `[a b]` for two momenta.
+fn bracket(a: [i64; 2], b: [i64; 2]) -> i64 {
+    a[0] * b[1] - a[1] * b[0]
+}
+
+fn add(a: [i64; 2], b: [i64; 2]) -> [i64; 2] {
+    [a[0] + b[0], a[1] + b[1]]
+}
+
+/// The vertex `V` and its conjugate for a list of block momenta: the products over the
+/// cuts `k` of `sg[k, k+1]`, kept where the sign of the bracket of the two partial sums is
+/// opposite (`V`) or equal (conjugate) to it. `None` on a wall, where a bracket vanishes.
+fn vertices(blocks: &[[i64; 2]]) -> Option<(i64, i64)> {
+    let mut right = blocks.iter().skip(1).copied().fold([0, 0], add);
+    let mut left = blocks[0];
+    let (mut v, mut conjugate) = (1, 1);
+    for pair in blocks.windows(2) {
+        let adjacent = bracket(pair[0], pair[1]).signum();
+        let partial = bracket(left, right).signum();
+        if adjacent == 0 || partial == 0 {
+            return None;
+        }
+        if adjacent == partial {
+            v = 0;
+            conjugate *= adjacent;
+        } else {
+            v *= adjacent;
+            conjugate = 0;
+        }
+        left = add(left, pair[1]);
+        right = [right[0] - pair[1][0], right[1] - pair[1][1]];
+    }
+    Some((v, conjugate))
+}
+
+/// The sum over the ordered partitions of `momenta` into at least `parts` consecutive
+/// blocks of `vertex(blocks)` times the preamplitudes of the blocks.
+fn partition_sum(momenta: &[[i64; 2]], parts: u32, vertex: fn((i64, i64)) -> i64) -> Option<i64> {
+    let cuts = momenta.len() - 1;
+    let mut total = 0;
+    for mask in 0u32..1 << cuts {
+        if mask.count_ones() + 1 < parts {
+            continue;
+        }
+        let mut blocks = Vec::new();
+        let mut weight = 1;
+        let mut start = 0;
+        for end in 1..=momenta.len() {
+            if end == momenta.len() || mask >> (end - 1) & 1 == 1 {
+                let block = &momenta[start..end];
+                weight *= preamplitude(block)?;
+                blocks.push(block.iter().copied().fold([0, 0], add));
+                start = end;
+            }
+        }
+        if weight != 0 {
+            total += weight * vertex(vertices(&blocks)?);
+        }
+    }
+    Some(total)
+}
+
+fn preamplitude(momenta: &[[i64; 2]]) -> Option<i64> {
+    match momenta.len() {
+        1 => Some(1),
+        2 => Some(0),
+        _ => partition_sum(momenta, 3, |(v, _)| v).map(|sum| -sum),
+    }
+}
+
+/// The stripped amplitude of the momenta `1, ..., n`, with the minus helicity on the first,
+/// by the recursion of arXiv:2602.12176, equations 18 to 22.
+///
+/// `None` when fewer than three momenta are given, when they do not sum to 0, or when a
+/// bracket that the recursion reads vanishes.
+pub fn stripped_amplitude(momenta: &[[i64; 2]]) -> Option<i64> {
+    if momenta.len() < 3 || momenta.iter().copied().fold([0, 0], add) != [0, 0] {
+        return None;
+    }
+    partition_sum(&momenta[1..], 1, |(v, conjugate)| v - conjugate).map(|sum| -sum)
+}
+
+/// The signs `sg[m, m+1]` and `sg[1, 2 + ... + m]` for `m = 2..n-1`, the arguments of
+/// `evaluate_r1_closed_form`. `None` for fewer than three momenta or on a wall.
+pub fn region_one_signs(momenta: &[[i64; 2]]) -> Option<(Vec<i8>, Vec<i8>)> {
+    if momenta.len() < 3 {
+        return None;
+    }
+    let mut partial = [0, 0];
+    let mut signs = (Vec::new(), Vec::new());
+    for pair in momenta[1..].windows(2) {
+        partial = add(partial, pair[0]);
+        let adjacent = bracket(pair[0], pair[1]).signum() as i8;
+        let cumulative = bracket(momenta[0], partial).signum() as i8;
+        if adjacent == 0 || cumulative == 0 {
+            return None;
+        }
+        signs.0.push(adjacent);
+        signs.1.push(cumulative);
+    }
+    Some(signs)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rand::prelude::*;
+    use rand_chacha::ChaCha8Rng;
+    use std::collections::BTreeSet;
+
+    const SAMPLES: usize = 400;
+
+    /// `n` momenta that sum to 0; in the region R1 when `region_one` is set.
+    fn sample(rng: &mut ChaCha8Rng, n: usize, region_one: bool) -> Vec<[i64; 2]> {
+        let low = if region_one { 1 } else { -60 };
+        let rest: Vec<[i64; 2]> = (1..n)
+            .map(|_| [rng.random_range(low..=60), rng.random_range(-60..=60)])
+            .collect();
+        let total = rest.iter().copied().fold([0, 0], add);
+        let mut momenta = vec![[-total[0], -total[1]]];
+        momenta.extend(rest);
+        momenta
+    }
+
+    fn sg(a: [i64; 2], b: [i64; 2]) -> i64 {
+        bracket(a, b).signum()
+    }
+
+    #[test]
+    fn test_recursion_gives_the_three_and_four_point_amplitudes() {
+        let mut rng = ChaCha8Rng::seed_from_u64(1);
+        let mut seen = 0;
+        for _ in 0..SAMPLES {
+            let p = sample(&mut rng, 3, false);
+            if let Some(a) = stripped_amplitude(&p) {
+                assert_eq!(a, sg(p[0], p[1]));
+                seen += 1;
+            }
+            let p = sample(&mut rng, 4, false);
+            if let Some(a) = stripped_amplitude(&p) {
+                let twice = sg(p[1], p[2]) * sg(p[3], p[0]) + sg(p[0], p[1]) * sg(p[2], p[3]);
+                assert_eq!(2 * a, twice);
+                seen += 1;
+            }
+        }
+        assert!(seen > SAMPLES);
+    }
+
+    #[test]
+    fn test_recursion_is_cyclic_and_has_reflection_parity() {
+        let mut rng = ChaCha8Rng::seed_from_u64(2);
+        for n in 3..=7 {
+            let mut nonzero = 0;
+            for _ in 0..SAMPLES {
+                let mut p = sample(&mut rng, n, false);
+                let Some(a) = stripped_amplitude(&p) else {
+                    continue;
+                };
+                nonzero += usize::from(a != 0);
+                p.rotate_left(1);
+                if let Some(b) = stripped_amplitude(&p) {
+                    assert_eq!(a, b, "n = {n}");
+                }
+                p.reverse();
+                if let Some(b) = stripped_amplitude(&p) {
+                    assert_eq!(a, if n % 2 == 0 { b } else { -b }, "n = {n}");
+                }
+            }
+            assert!(nonzero > 0, "n = {n}");
+        }
+    }
+
+    /// The sum over the positions of one gluon in the cyclic order of the others vanishes.
+    #[test]
+    fn test_recursion_satisfies_u1_decoupling() {
+        let mut rng = ChaCha8Rng::seed_from_u64(3);
+        for n in 3..=6 {
+            let mut checked = 0;
+            for _ in 0..SAMPLES {
+                let p = sample(&mut rng, n, false);
+                // Moving 2 through the fixed order 1, 3, ..., n.
+                let terms: Option<Vec<i64>> = (1..n)
+                    .map(|place| {
+                        let mut q = p.clone();
+                        let moved = q.remove(1);
+                        q.insert(place, moved);
+                        stripped_amplitude(&q)
+                    })
+                    .collect();
+                if let Some(terms) = terms {
+                    assert_eq!(terms.iter().sum::<i64>(), 0, "n = {n}");
+                    checked += 1;
+                }
+            }
+            assert!(checked > SAMPLES / 2, "n = {n}");
+        }
+    }
+
+    #[test]
+    fn test_product_formula_equals_the_recursion_in_region_one() {
+        let mut rng = ChaCha8Rng::seed_from_u64(4);
+        for n in 3..=8 {
+            let mut values = BTreeSet::new();
+            for _ in 0..SAMPLES {
+                let p = sample(&mut rng, n, true);
+                if let (Some(a), Some((adj, cumul))) =
+                    (stripped_amplitude(&p), region_one_signs(&p))
+                {
+                    assert_eq!(a, i64::from(evaluate_r1_closed_form(n, &adj, &cumul)));
+                    values.insert(a);
+                }
+            }
+            assert!(values.contains(&1) && values.contains(&-1), "n = {n}");
+        }
+    }
+
+    #[test]
+    fn test_product_formula_fails_outside_region_one() {
+        let mut rng = ChaCha8Rng::seed_from_u64(5);
+        let disagreements = (0..SAMPLES)
+            .filter(|_| {
+                let p = sample(&mut rng, 5, false);
+                match (stripped_amplitude(&p), region_one_signs(&p)) {
+                    (Some(a), Some((adj, cumul))) => {
+                        a != i64::from(evaluate_r1_closed_form(5, &adj, &cumul))
+                    }
+                    _ => false,
+                }
+            })
+            .count();
+        assert!(disagreements > 0);
+    }
+
+    /// Momenta reach fewer sign assignments than `enumerate_chambers` lists, and none of
+    /// imbalance 1.
+    #[test]
+    fn test_region_one_momenta_never_reach_imbalance_one() {
+        let mut rng = ChaCha8Rng::seed_from_u64(6);
+        for n in 3..=6 {
+            let mut reached = BTreeSet::new();
+            for _ in 0..20 * SAMPLES {
+                if let Some(signs) = region_one_signs(&sample(&mut rng, n, true)) {
+                    assert!(compute_sign_graph_imbalance(&signs.0, &signs.1) < 1.0);
+                    reached.insert(signs);
+                }
+            }
+            assert!(reached.len() < enumerate_chambers(n).len());
+            if n == 3 {
+                assert_eq!(reached.len(), 2);
+            }
+        }
+    }
 }
