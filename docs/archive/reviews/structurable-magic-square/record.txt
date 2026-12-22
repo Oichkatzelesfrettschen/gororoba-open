@@ -44,6 +44,21 @@ Findings and dispositions
 10. Savant's conjecture, structurable exactly for i, j <= 3: decided by the
    tests on the square and by finding 5 outside it.
 
+Third reader
+
+GLM 5.3 Flash through vibe read d907f5a1 with the dispositions above. It
+recomputed the V table, the identity on every basis 5-tuple, the ten
+dimensions, Jacobi on every basis triple and the rational rank (1206 matrices)
+in its own Python code, and all agree. It refuted no disposition.
+
+11. The (0, 0) bracket multiplies i64 coordinates without a check: fixed in
+   the documentation; it measured at most 4 bits for i, j <= 3.
+12. Dimension cannot separate the real forms of one complex algebra: the
+   module text already rests the type on the theorem.
+13. The bracket against the 1979 paper: open. No reader opened the paper.
+14. Its conjecture, that skew_products_close is false for every pair outside
+   the square: open, computed by it for 6 pairs.
+
 Measured
 
 cargo test -p gororoba_structurable --release: 10 tests pass. cargo clippy

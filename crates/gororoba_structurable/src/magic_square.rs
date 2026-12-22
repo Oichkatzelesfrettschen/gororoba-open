@@ -178,7 +178,8 @@ impl KantorAlgebra {
     ///
     /// # Panics
     ///
-    /// When an elimination entry passes the `i128` range.
+    /// When an elimination entry passes the `i128` range. The coordinates stay within a
+    /// few bits for `i, j <= 3`; `bracket` multiplies them in `i64` without a check.
     pub fn new(algebra: TensorAlgebra) -> Self {
         let unit = |grade: i8, index: usize| Homogeneous {
             grade,
