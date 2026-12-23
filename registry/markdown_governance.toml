@@ -6,9 +6,9 @@
 [markdown_governance]
 generated_at = "deterministic"
 authoritative = true
-document_count = 170
+document_count = 168
 generated_artifact_count = 30
-manual_narrative_count = 71
+manual_narrative_count = 69
 toml_generated_mirror_count = 14
 toml_manual_source_count = 55
 
@@ -974,7 +974,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/diii_d_project_proposal_draft.md"
+path = "docs/reports/enso_91103_outlook_2026_09_01.md"
 id = "MDG-0109"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -982,7 +982,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/enso_91103_outlook_2026_09_01.md"
+path = "docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md"
 id = "MDG-0110"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -990,7 +990,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/fusion_enrollment_forms_ready_to_submit.md"
+path = "docs/reports/root_promoted/cdaweb-voyager-datasets.md"
 id = "MDG-0111"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -998,7 +998,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md"
+path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md"
 id = "MDG-0112"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1006,7 +1006,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/cdaweb-voyager-datasets.md"
+path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md"
 id = "MDG-0113"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1014,7 +1014,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md"
+path = "docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md"
 id = "MDG-0114"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1022,7 +1022,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md"
+path = "docs/reports/root_promoted/jacobson_googlebooks_search_results.md"
 id = "MDG-0115"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1030,7 +1030,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md"
+path = "docs/reports/root_promoted/leipzig_freudenthal_request_login.md"
 id = "MDG-0116"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1038,7 +1038,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/jacobson_googlebooks_search_results.md"
+path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
 id = "MDG-0117"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1046,7 +1046,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/leipzig_freudenthal_request_login.md"
+path = "docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md"
 id = "MDG-0118"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1054,7 +1054,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
+path = "docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md"
 id = "MDG-0119"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1062,7 +1062,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md"
+path = "docs/reports/turboquant_architecture_2026-03-29.md"
 id = "MDG-0120"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1070,7 +1070,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md"
+path = "docs/reports/turboquant_cd_optimization_analysis.md"
 id = "MDG-0121"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1078,7 +1078,7 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/turboquant_architecture_2026-03-29.md"
+path = "docs/reports/turboquant_claims_2026-03-28.md"
 id = "MDG-0122"
 kind = "manual_source"
 mode = "manual_narrative"
@@ -1086,24 +1086,8 @@ header_required = false
 notes = "Manual narrative source retained until a canonical registry lane is assigned."
 
 [[document]]
-path = "docs/reports/turboquant_cd_optimization_analysis.md"
-id = "MDG-0123"
-kind = "manual_source"
-mode = "manual_narrative"
-header_required = false
-notes = "Manual narrative source retained until a canonical registry lane is assigned."
-
-[[document]]
-path = "docs/reports/turboquant_claims_2026-03-28.md"
-id = "MDG-0124"
-kind = "manual_source"
-mode = "manual_narrative"
-header_required = false
-notes = "Manual narrative source retained until a canonical registry lane is assigned."
-
-[[document]]
 path = "docs/requirements/algebra.md"
-id = "MDG-0125"
+id = "MDG-0123"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1111,7 +1095,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/analysis.md"
-id = "MDG-0126"
+id = "MDG-0124"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1119,7 +1103,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/astro.md"
-id = "MDG-0127"
+id = "MDG-0125"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1127,7 +1111,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/cpp.md"
-id = "MDG-0128"
+id = "MDG-0126"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1135,7 +1119,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/heliosphere.md"
-id = "MDG-0129"
+id = "MDG-0127"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1143,7 +1127,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/latex.md"
-id = "MDG-0130"
+id = "MDG-0128"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1151,7 +1135,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/materials.md"
-id = "MDG-0131"
+id = "MDG-0129"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1159,7 +1143,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/particle.md"
-id = "MDG-0132"
+id = "MDG-0130"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1167,7 +1151,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/requirements/rocq.md"
-id = "MDG-0133"
+id = "MDG-0131"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1175,7 +1159,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/research/crossing-detector-statistical-benefit.md"
-id = "MDG-0134"
+id = "MDG-0132"
 kind = "manual_source"
 mode = "toml_manual_source"
 header_required = false
@@ -1184,7 +1168,7 @@ notes = "Manual Markdown source with a declared TOML destination; mirror promoti
 
 [[document]]
 path = "docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md"
-id = "MDG-0135"
+id = "MDG-0133"
 kind = "manual_source"
 mode = "toml_manual_source"
 header_required = false
@@ -1193,7 +1177,7 @@ notes = "Manual Markdown source with a declared TOML destination; mirror promoti
 
 [[document]]
 path = "docs/tickets/TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md"
-id = "MDG-0136"
+id = "MDG-0134"
 kind = "generated_markdown"
 mode = "toml_generated_mirror"
 header_required = true
@@ -1201,7 +1185,7 @@ notes = "Generated Markdown mirror with an explicit immutable header."
 
 [[document]]
 path = "docs/toolchain/heasarc-catalog-walker.md"
-id = "MDG-0137"
+id = "MDG-0135"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1209,7 +1193,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "docs/toolchain/mast-enumeration-policy.md"
-id = "MDG-0138"
+id = "MDG-0136"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1217,7 +1201,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "docs/toolchain/nightly-2026-04-05-ice.md"
-id = "MDG-0139"
+id = "MDG-0137"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1225,7 +1209,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "docs/toolchain/shell-retirement.md"
-id = "MDG-0140"
+id = "MDG-0138"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1233,7 +1217,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "experiments/identifiability/INTEGRATION_NOTES.md"
-id = "MDG-0141"
+id = "MDG-0139"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1241,7 +1225,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "experiments/identifiability/README.md"
-id = "MDG-0142"
+id = "MDG-0140"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1249,7 +1233,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "experiments/identifiability/RESULTS_2026-09-09.md"
-id = "MDG-0143"
+id = "MDG-0141"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1257,7 +1241,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "experiments/identifiability/RESULTS_2026-09-10.md"
-id = "MDG-0144"
+id = "MDG-0142"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1265,7 +1249,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "experiments/identifiability/associator_paired_interim.md"
-id = "MDG-0145"
+id = "MDG-0143"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1273,7 +1257,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "plans/README.md"
-id = "MDG-0146"
+id = "MDG-0144"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1281,7 +1265,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "registry/AGENTS.md"
-id = "MDG-0147"
+id = "MDG-0145"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1289,7 +1273,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/README.md"
-id = "MDG-0148"
+id = "MDG-0146"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1297,7 +1281,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/cargo-geiger-serde/README.md"
-id = "MDG-0149"
+id = "MDG-0147"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1305,7 +1289,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/cargo-geiger/README.md"
-id = "MDG-0150"
+id = "MDG-0148"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1313,7 +1297,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/geiger/README.md"
-id = "MDG-0151"
+id = "MDG-0149"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1321,7 +1305,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test1_package_with_no_deps/README.md"
-id = "MDG-0152"
+id = "MDG-0150"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1329,7 +1313,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test2_package_with_shallow_deps/README.md"
-id = "MDG-0153"
+id = "MDG-0151"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1337,7 +1321,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test3_package_with_nested_deps/README.md"
-id = "MDG-0154"
+id = "MDG-0152"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1345,7 +1329,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test4_workspace_with_top_level_package/README.md"
-id = "MDG-0155"
+id = "MDG-0153"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1353,7 +1337,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test6_cargo_lock_out_of_date/README_DIFFERENT_NAME.md"
-id = "MDG-0156"
+id = "MDG-0154"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1361,7 +1345,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test7_package_with_patched_dep/README_DIFFERENT_NAME.md"
-id = "MDG-0157"
+id = "MDG-0155"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1369,7 +1353,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test8_package_with_build_rs_no_deps/README.md"
-id = "MDG-0158"
+id = "MDG-0156"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1377,7 +1361,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "tools/vendor/cargo-geiger/test_crates/test9_package_with_git_deps/README.md"
-id = "MDG-0159"
+id = "MDG-0157"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1385,7 +1369,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/proc-macro-error2/CHANGELOG.md"
-id = "MDG-0160"
+id = "MDG-0158"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1393,7 +1377,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/proc-macro-error2/README.md"
-id = "MDG-0161"
+id = "MDG-0159"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1401,7 +1385,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/README.md"
-id = "MDG-0162"
+id = "MDG-0160"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1409,7 +1393,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/VENDORED.md"
-id = "MDG-0163"
+id = "MDG-0161"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1417,7 +1401,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/ecosystem.md"
-id = "MDG-0164"
+id = "MDG-0162"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1425,7 +1409,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/chunk_grids.md"
-id = "MDG-0165"
+id = "MDG-0163"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1433,7 +1417,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/chunk_key_encodings.md"
-id = "MDG-0166"
+id = "MDG-0164"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1441,7 +1425,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/codecs.md"
-id = "MDG-0167"
+id = "MDG-0165"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1449,7 +1433,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/data_types.md"
-id = "MDG-0168"
+id = "MDG-0166"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1457,7 +1441,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/storage_transformers.md"
-id = "MDG-0169"
+id = "MDG-0167"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
@@ -1465,7 +1449,7 @@ notes = "Manual narrative source retained until a canonical registry lane is ass
 
 [[document]]
 path = "vendor/zarrs-0.23.14/doc/status/stores.md"
-id = "MDG-0170"
+id = "MDG-0168"
 kind = "manual_source"
 mode = "manual_narrative"
 header_required = false
