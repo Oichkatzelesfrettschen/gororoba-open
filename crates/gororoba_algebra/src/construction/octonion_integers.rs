@@ -266,11 +266,11 @@ pub fn is_in_coxeter_order(w: HalfIntOctonion, code: &[u8; 16]) -> bool {
     code.contains(&parity)
 }
 
-/// Test whether `w` lies in the right ideal `gen_bar * O_Z` for a norm-2 generator `gen`
-/// (`gen * gen_bar = 2`): equivalently `gen * w in 2 * O_Z`, i.e., `mul_quadrupled(gen, w)`
-/// is divisible by 4 and its quotient lies in `O_Z`.
-fn is_in_complement_ideal(gen: HalfIntOctonion, w: HalfIntOctonion, code: &[u8; 16]) -> bool {
-    let raw = gen.mul_quadrupled(w);
+/// Test whether `w` lies in the right ideal `generator_bar * O_Z` for a norm-2 generator
+/// (`generator * generator_bar = 2`): equivalently `generator * w in 2 * O_Z`, i.e.,
+/// `mul_quadrupled(generator, w)` is divisible by 4 and its quotient lies in `O_Z`.
+fn is_in_complement_ideal(generator: HalfIntOctonion, w: HalfIntOctonion, code: &[u8; 16]) -> bool {
+    let raw = generator.mul_quadrupled(w);
     let mut q = [0i32; 8];
     for (dst, &r) in q.iter_mut().zip(raw.iter()) {
         if r % 4 != 0 {
@@ -333,29 +333,30 @@ pub fn wilson_octonionic_leech_minimal_shell(swap_index: usize) -> WilsonLeechSh
     all.extend_from_slice(&units);
     all.extend_from_slice(&norm2);
 
-    let assign_cosets = |gen: HalfIntOctonion| -> (Vec<HalfIntOctonion>, BTreeMap<HalfIntOctonion, usize>) {
-        let mut reps: Vec<HalfIntOctonion> = Vec::with_capacity(16);
-        let mut ids = BTreeMap::new();
-        for &w in &all {
-            let mut found = None;
-            for (idx, &r) in reps.iter().enumerate() {
-                if is_in_complement_ideal(gen, w.sub(r), &code) {
-                    found = Some(idx);
-                    break;
+    let assign_cosets =
+        |generator: HalfIntOctonion| -> (Vec<HalfIntOctonion>, BTreeMap<HalfIntOctonion, usize>) {
+            let mut reps: Vec<HalfIntOctonion> = Vec::with_capacity(16);
+            let mut ids = BTreeMap::new();
+            for &w in &all {
+                let mut found = None;
+                for (idx, &r) in reps.iter().enumerate() {
+                    if is_in_complement_ideal(generator, w.sub(r), &code) {
+                        found = Some(idx);
+                        break;
+                    }
                 }
+                let cid = match found {
+                    Some(idx) => idx,
+                    None => {
+                        let idx = reps.len();
+                        reps.push(w);
+                        idx
+                    }
+                };
+                ids.insert(w, cid);
             }
-            let cid = match found {
-                Some(idx) => idx,
-                None => {
-                    let idx = reps.len();
-                    reps.push(w);
-                    idx
-                }
-            };
-            ids.insert(w, cid);
-        }
-        (reps, ids)
-    };
+            (reps, ids)
+        };
 
     // d in s_bar O_Z <=> s * d in 2 O_Z; d in s O_Z <=> s_bar * d in 2 O_Z.
     let (_reps_sbar, id_sbar) = assign_cosets(s);

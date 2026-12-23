@@ -457,10 +457,16 @@ mod tests {
     fn test_norm_multiplicative_subspace_survival_at_a4_and_a5() {
         let (sub4, out4) = check_norm_multiplicative_subspace_survival(4);
         assert!(sub4 < 1e-12, "9D A_4 subspace defect {sub4}");
-        assert!(out4 > 1.0, "outside A_4 subspace must break composition: {out4}");
+        assert!(
+            out4 > 1.0,
+            "outside A_4 subspace must break composition: {out4}"
+        );
 
         let (sub5, out5) = check_norm_multiplicative_subspace_survival(5);
         assert!(sub5 < 1e-12, "10D A_5 subspace defect {sub5}");
-        assert!(out5 > 1.0, "outside A_5 subspace must break composition: {out5}");
+        assert!(
+            out5 > 1.0,
+            "outside A_5 subspace must break composition: {out5}"
+        );
     }
 }
