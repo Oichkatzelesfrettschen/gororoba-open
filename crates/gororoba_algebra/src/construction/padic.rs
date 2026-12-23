@@ -371,9 +371,9 @@ fn checked_prime_power(p: u64, k: u32) -> AlgebraResult<u128> {
             "precision k must be >= 1".to_string(),
         ));
     }
-    (p as u128).checked_pow(k).ok_or_else(|| {
-        AlgebraError::NumericalError(format!("{p}^{k} overflows u128"))
-    })
+    (p as u128)
+        .checked_pow(k)
+        .ok_or_else(|| AlgebraError::NumericalError(format!("{p}^{k} overflows u128")))
 }
 
 /// Reduce a signed `i128` residue into `[0, modulus)`.
@@ -588,13 +588,9 @@ pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128
     }
     let pu = p as u128;
     let a_mod_p = rem_euclid_u128(a, pu);
-    let mut x = (1..pu)
-        .find(|&r| (r * r) % pu == a_mod_p)
-        .ok_or_else(|| {
-            AlgebraError::NumericalError(format!(
-                "{a} is not a nonzero quadratic residue modulo {p}"
-            ))
-        })?;
+    let mut x = (1..pu).find(|&r| (r * r) % pu == a_mod_p).ok_or_else(|| {
+        AlgebraError::NumericalError(format!("{a} is not a nonzero quadratic residue modulo {p}"))
+    })?;
 
     let mut cur_mod = pu;
     for _ in 1..k {
@@ -685,9 +681,7 @@ pub fn padic_quaternion_zd_witness(
         }
     }
     let (_, b0) = seed.ok_or_else(|| {
-        AlgebraError::NumericalError(format!(
-            "failed to find a^2 + b^2 + 1 = 0 (mod {p})"
-        ))
+        AlgebraError::NumericalError(format!("failed to find a^2 + b^2 + 1 = 0 (mod {p})"))
     })?;
     let target = -1i128 - (b0 as i128) * (b0 as i128);
     let a_lifted = hensel_lift_odd_prime_sqrt(target, p, k)?;
@@ -699,9 +693,7 @@ pub fn padic_quaternion_zd_witness(
 /// Construct a primitive zero-divisor pair `(o, conj(o))` in `A_3(Z / 2^k Z)`
 /// (2-adic octonions) for any `k >= 3`, using the 5-square Hensel lift
 /// `x_0^2 + 1^2 + 1^2 + 1^2 + 2^2 = x_0^2 + 7 = 0 (mod 2^k)`.
-pub fn two_adic_octonion_zd_witness(
-    k: u32,
-) -> AlgebraResult<(PadicModPkCd<8>, PadicModPkCd<8>)> {
+pub fn two_adic_octonion_zd_witness(k: u32) -> AlgebraResult<(PadicModPkCd<8>, PadicModPkCd<8>)> {
     let x0 = hensel_lift_2adic_sqrt_neg_seven(k)?;
     let o = PadicModPkCd::<8>::try_new(2, k, [x0 as i128, 1, 1, 1, 2, 0, 0, 0])?;
     let o_bar = o.conjugate();

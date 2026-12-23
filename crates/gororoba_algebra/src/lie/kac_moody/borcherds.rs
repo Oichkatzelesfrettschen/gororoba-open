@@ -193,14 +193,8 @@ mod tests {
             864_299_970,
             20_245_856_256,
         ]);
-        assert_eq!(
-            sys.root_multiplicity(BorcherdsRoot::new(1, -1)),
-            Some(1)
-        );
-        assert_eq!(
-            sys.root_multiplicity(BorcherdsRoot::new(1, 0)),
-            Some(0)
-        );
+        assert_eq!(sys.root_multiplicity(BorcherdsRoot::new(1, -1)), Some(1));
+        assert_eq!(sys.root_multiplicity(BorcherdsRoot::new(1, 0)), Some(0));
         assert_eq!(
             sys.root_multiplicity(BorcherdsRoot::new(1, 1)),
             Some(196_884)
@@ -209,10 +203,7 @@ mod tests {
             sys.root_multiplicity(BorcherdsRoot::new(2, 2)),
             Some(20_245_856_256)
         );
-        assert_eq!(
-            sys.root_multiplicity(BorcherdsRoot::new(2, -1)),
-            Some(0)
-        );
+        assert_eq!(sys.root_multiplicity(BorcherdsRoot::new(2, -1)), Some(0));
         let pos = sys.positive_roots_up_to(2, 2);
         assert_eq!(pos.len(), 5); // (1,-1), (1,1), (1,2), (2,1), (2,2)
     }
