@@ -1,7 +1,7 @@
 schema = "connection-data-redaction-v1"
 recorded_on = "2026-12-23"
 replacement = "[REDACTED]"
-scope = "Client addresses and Set-Cookie values in retained web captures; every other byte is unchanged."
+scope = "Client addresses, Set-Cookie values and one page token in retained web captures; every other byte is unchanged."
 
 [[capture]]
 path = "data/output/audit/qgp-fragmentation-grid-intake/lhapdf-index.headers"
@@ -113,9 +113,14 @@ bytes_retained = 832801
 
 [[capture]]
 path = "data/output/audit/qgp-primary-reference-intake/publisher-cujet.html"
-field = "client-address"
-replacements = 1
+field = "client-address, csrf-token"
+replacements = 2
 sha256_as_captured = "af9c698f8292b7641bb53dd7e401cdcee27650b554a64a052d2dbca32d648d10"
-sha256_retained = "fba58883d082d3e7a15fe4677d2079f4b862ff4368b0922a01cbf0f7ed8078f9"
+sha256_retained = "dc946b6cbb5f2128d7ab9ad02e890b8c8b01fb998beb4ad51a69628fc8ca564a"
 bytes_as_captured = 554229
-bytes_retained = 554228
+bytes_retained = 554206
+
+[[retired]]
+path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
+reason = "The capture holds a security-check page and no source text."
+sha256_as_captured = "01c7b25c9b1b8807551131004c3aff07f8cc6b4a0e9c65ef817308325721d5f6"
