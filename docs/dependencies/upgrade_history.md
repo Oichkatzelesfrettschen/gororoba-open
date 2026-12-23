@@ -39,7 +39,7 @@ Entries are most-recent-first.
     2026-05-09; the lockfile already pinned 0.103.13.
   - `grep -A2 'name = "rustls-webpki"' Cargo.lock` confirms version 0.103.13.
   - `cargo deny check advisories` reported "advisories ok" on 2026-05-09.
-- Reviewer: maintainer (auto-applied via lockfile drift between audit and review).
+- Reviewer: curator (auto-applied via lockfile drift between audit and review).
 
 ## 2026-05-09 -- image 0.25 default-features disabled (avif chain dropped)
 
@@ -63,7 +63,7 @@ Entries are most-recent-first.
   - `cargo deny check` afterwards.
   - Per-crate `cargo check` for `gororoba_cli_quantum`, `docpipe`,
     `lbm_vulkan`.
-- Reviewer: maintainer (Stage B B-G4).
+- Reviewer: curator (Stage B B-G4).
 
 ## 2026-05-09 -- rand 0.8.5 -> 0.8.6, 0.9.2 -> 0.9.3, 0.10.0 -> 0.10.1
 
@@ -94,7 +94,7 @@ Entries are most-recent-first.
     paste 1.0, all `unmaintained` not `unsound`).
   - `cargo build --workspace` to be re-verified after the multi-version
     bump (rand has minor API surface changes between 0.9 -> 0.10).
-- Reviewer: maintainer (security-driven, beyond Stage B scope).
+- Reviewer: curator (security-driven, beyond Stage B scope).
 
 ---
 
