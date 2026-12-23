@@ -1,6 +1,6 @@
 schema = "source-text-licenses-v1"
 recorded_on = "2026-12-23"
-rule = "A text stays in the tree when its license permits redistribution; otherwise its identifier, digest and size stand for it."
+rule = "A text, page or figure stays in the tree when its license permits redistribution; otherwise its identifier, digest and size stand for it. A row with the key open is an exception that awaits its resolution."
 
 [[text]]
 path = "data/output/audit/qgp-primary-reference-intake/dmeson-source.txt"
@@ -71,6 +71,99 @@ license_source = "https://arxiv.org/abs/2401.03757v2, read 2026-12-23"
 retained = true
 sha256 = "3c091b650143a517cdc751723993b49cd2acc6d91b033c5980ee61374af2de05"
 bytes = 75759
+
+[[page]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-cujet.html"
+title = "Saved article page of CUJET3.0"
+identifier = "doi:10.1007/JHEP02(2016)169"
+license = "CC-BY-4.0"
+license_source = "license link in the page"
+retained = true
+sha256 = "dc946b6cbb5f2128d7ab9ad02e890b8c8b01fb998beb4ad51a69628fc8ca564a"
+bytes = 554206
+
+[[figure]]
+path = "data/output/audit/magnonic-source-projection/source-figure5.png"
+title = "Emulating 2D Materials with Magnons, Figure 5"
+identifier = "arXiv:2601.03210v2"
+license = "CC-BY-4.0"
+license_source = "https://arxiv.org/abs/2601.03210v2, read 2026-12-23"
+retained = true
+sha256 = "8f2c66d6ecc28237afefca23ca899303639645a2f0ef0881ad8e9c688bb491c5"
+bytes = 314687
+
+[[figure]]
+path = "data/output/audit/magnonic-source-projection/source-figure5.ppm"
+title = "Emulating 2D Materials with Magnons, Figure 5"
+identifier = "arXiv:2601.03210v2"
+license = "CC-BY-4.0"
+license_source = "https://arxiv.org/abs/2601.03210v2, read 2026-12-23"
+retained = true
+sha256 = "c9775349b1d8b3b5e1b18b731bcbc3f488f126bc78d7db74341604121a993490"
+bytes = 2522673
+
+[[figure]]
+path = "data/output/audit/magnonic-source-projection/source-figure6.png"
+title = "Emulating 2D Materials with Magnons, Figure 6"
+identifier = "arXiv:2601.03210v2"
+license = "CC-BY-4.0"
+license_source = "https://arxiv.org/abs/2601.03210v2, read 2026-12-23"
+retained = true
+sha256 = "0ca0b8c7563625b6650dd6cb39bea0644af8f17b73e35143b2b6c71616ab0e3b"
+bytes = 585561
+
+[[figure]]
+path = "data/output/audit/magnonic-source-projection/source-figure6.ppm"
+title = "Emulating 2D Materials with Magnons, Figure 6"
+identifier = "arXiv:2601.03210v2"
+license = "CC-BY-4.0"
+license_source = "https://arxiv.org/abs/2601.03210v2, read 2026-12-23"
+retained = true
+sha256 = "184ff9149bc9bcfa3167aa45bd1a227705241a0c9d6e27dd8a608f21aaf5acd8"
+bytes = 9088103
+
+[[figure]]
+path = "data/output/audit/qgp-fragmentation-measure-identity/nlo2010-figure6.png"
+title = "Rendered Figure 6"
+identifier = "arXiv:1008.0540v1"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1008.0540v1, read 2026-12-23"
+retained = false
+sha256 = "9f8340d7da6549bb731e45d2c216437b4aa0cb34e92ae3e5a47333b486fa28f7"
+bytes = 447263
+
+[[figure]]
+path = "data/output/audit/qgp-cujet-source-curves/panel-a-native.stream"
+title = "Drawing commands of Figure 3(a), CUJET3.0 preprint"
+identifier = "arXiv:1508.00552v3"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
+retained = true
+sha256 = "dbd2d0af8a6c9981b1853e5b99c55db334e764bf03c3859cf1f7853cb611c010"
+bytes = 165788
+open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
+
+[[figure]]
+path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-abs.eps"
+title = "Figure 5 source plot"
+identifier = "arXiv:0909.3323v2"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
+retained = true
+sha256 = "3ec6d19edad5f78632b7b015f3aac49b907f8213997aa9361f44b69c3df734d0"
+bytes = 25824
+open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
+
+[[figure]]
+path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-sct.eps"
+title = "Figure 5 source plot"
+identifier = "arXiv:0909.3323v2"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
+retained = true
+sha256 = "348ee1c05971c9abdfade0a05a20652c95f86a6ab5539cf7383e312e571fd384"
+bytes = 881566
+open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
 
 [cited_table]
 identifier = "arXiv:1301.4361v3"
