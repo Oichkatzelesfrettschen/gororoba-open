@@ -355,18 +355,19 @@ unicode-normalization = "0.1" # NFKD folding for fuzzy citation comparison
 # Using the hdf5-metno fork; upstream `hdf5` 0.8.1 last released
 # 2021-11-21 and panics on any HDF5 2.x with "Invalid H5_VERSION".
 #
-# The pin tracks the system library, because hdf5-metno-sys parses
-# H5_VERSION out of H5pubconf.h and panics on a value its Version::parse
-# does not recognize. Arch and CachyOS ship HDF5 2.2.0, which the sys
-# crate behind hdf5-metno 0.12.4 (hdf5-metno-sys 0.11.3) rejects, so the
-# floor is 0.14. Raising the system HDF5 past what the pinned sys crate
-# parses breaks every build that touches the hdf5-export feature,
-# including the registry-validation tools the pre-push governance gate
-# builds.
+# The pin tracks two constraints. hdf5-metno-sys parses H5_VERSION out of
+# H5pubconf.h and panics on a value its Version::parse does not recognize, so
+# the sys crate behind the pinned release must know the installed HDF5 (2.x
+# on Arch and CachyOS); raising the system HDF5 past what it parses breaks
+# every build that touches the hdf5-export feature, including the
+# registry-validation tools the pre-push governance gate builds. Releases
+# before 0.15.5 overflow the stack in Datatype::to_descriptor on an enum
+# datatype over an integer wider than 8 bytes read from a file
+# (RUSTSEC-2026-0719), so the floor is 0.15.5.
 #
 # See https://github.com/aldanor/hdf5-rust for upstream activity and
 # https://github.com/metno/hdf5-rust for the fork.
-hdf5 = { package = "hdf5-metno", version = "0.14" }
+hdf5 = { package = "hdf5-metno", version = "0.15.5" }
 
 # NetCDF support (pure Rust, no C dependencies)
 # netcdf3: read/write NetCDF-3 classic format (BOUT++ grid files, legacy datasets)
