@@ -1,8 +1,8 @@
-report_schema_version = 1
-source_snapshot_sha256 = "727c75cc5b9ba6dabfa88f0c83d3b48518e8ff25142b971b83da85d61a087b80"
+report_schema_version = 2
+source_snapshot_sha256 = "12612d169de06c57873496bdc0ac60ae9249b26dacbc3fb4b79e4cb0f63d641c"
 
 [snapshot]
-schema_version = 2
+schema_version = 3
 instrument_id = "ENSO-LOCAL-PASADENA-v1"
 as_of = "2026-09-01T15:57:00-07:00"
 
@@ -185,7 +185,7 @@ operational_summary = [
     "OND: official category above at 33-50 percent (moderate_above_normal); 5.2 in normal precipitation.",
     "DJF: official category above at at least 50 percent (elevated_above_normal); 13.0 in normal precipitation.",
     "JFM: official category above at at least 50 percent (elevated_above_normal); 12.7 in normal precipitation.",
-    "Principal seasonal signal for Pasadena: JFM at elevated_above_normal. The CPC category, not this ordering, is the operational authority.",
+    "Principal seasonal signal for Pasadena, California: JFM at elevated_above_normal. The CPC category, not this ordering, is the operational authority.",
 ]
 caveat = [
     "CPC category probabilities are chances of seasonal terciles, not deterministic ZIP-code rainfall totals.",

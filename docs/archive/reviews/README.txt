@@ -44,3 +44,4 @@ during their review. Paths are repository-relative.
 - registry-regenerate-stale-mirrors/README.txt: Review record: registry: regenerate knowledge atoms and the claims mirror (gororoba-open pull request 358)
 - registry-split-null-cone/README.txt: Review record: cd_kernel: bench the mod-p nullity fold and record the split null cone (gororoba-open pull request 380)
 - us-spelling-gate/README.txt: Review record: ci: the spelling job, which runs the checker of gororoba-math
+- casimir-input-digest-check/README.txt: Review record: ci: rebind the Casimir audit manifest and check its input digests in the policy job (gororoba-open pull request 381)
