@@ -104,7 +104,7 @@ Replace the convenience Pasadena station transcription with a direct NCEI
 station extract. Then ingest NCEI's approximately 4 km ENSO-conditioned
 nClimGrid normals at the Pasadena forecast point. That product provides a defensible
 bridge between basin-scale ENSO state and local monthly precipitation
-climatology without pretending that one seasonal map resolves a postal code.
+climatology without pretending that one seasonal map resolves one city.
 
 Add daily and monthly observations from Pasadena, PRISM or nClimGrid, and the
 South Coast Drainage climate division. Decompose forecast error into:
