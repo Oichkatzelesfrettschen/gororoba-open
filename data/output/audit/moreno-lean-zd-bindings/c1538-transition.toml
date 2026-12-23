@@ -1,0 +1,16 @@
+[transition]
+transition_key = "c-1538-moreno-cor16-lean-annihilator-symmetry"
+source_claim_id = "C-1538"
+expected_prior_status = "Theoretical"
+experiment_verdict = "Replicates"
+evidence_artifact_ids = ["ASOT-2805", "LOCAL-MORENO-KERNEL-EQUALITY"]
+experiment_ids = []
+exercised_falsifier = "Does any pair (x, y) in the real Cayley-Dickson tower A_n (n >= 4) satisfy xy = 0 while yx != 0, x_bar*y != 0, x*y_bar != 0, or t(y) != 0 (for x != 0), or does any nonzero x satisfy x^2 = 0?"
+proposed_claim_status = "Verified"
+rationale = "gororoba-math lean/GororobaMath/CayleyDickson/AnnihilatorSymmetry.lean at commit 6e7b0a50622bd1749aa5dc5cc9ccc2f572bc5b1e (sha256 e6550036ba298ffe4b4b93af1caa8dfdee7155f8177f51d659edd0154945e034) proves CayleyDickson.Tower.mul_eq_zero_iff_rev (a * z = 0 iff z * a = 0) and CayleyDickson.Tower.re_eq_zero_of_mul_eq_zero (both nonzero factors of a zero product satisfy re k = 0) at every level k over any ordered domain including R, together with star_eq_neg_of_re_eq_zero, mul_star_eq_dot, and eq_zero_of_dot_self_eq_zero, from which the conjugate zero products and x^2 = 0 -> x = 0 follow in two steps. Rocq rocq/open/theories/C1538_MorZDSymmetry.v (zd_symmetry, zd_conj_vanishes, C1538_full) and crates/moreno_1997/src/lib.rs::test_corollary_1_6_four_way_zd_symmetry_and_prop_1_7_skew_kernel check the packaged four-way chain, zero trace, and non-vanishing square at 16D and 32D against Moreno (1997) arXiv:q-alg/9710013 thezero.tex lines 341-368 (sha256 ad9bf59860da8079a640648b7ac8bc2425042a746e0bb2711025ed46a6d3c928)."
+unresolved_assumptions = ["AnnihilatorSymmetry.lean states mul_eq_zero_iff_rev, re_eq_zero_of_mul_eq_zero, star_eq_neg_of_re_eq_zero, mul_star_eq_dot, and eq_zero_of_dot_self_eq_zero individually rather than bundling the four-way conjugate iff and x^2 = 0 -> x = 0 into one Lean theorem; the packaged corollary is verified by those Lean lemmas together with rocq/open/theories/C1538_MorZDSymmetry.v and crates/moreno_1997/src/lib.rs.", "The Lean proof requires an ordered commutative domain with trivial star (which includes R, Q, and Z); rings with a square root of -1 and 2 != 0 lie outside the claim."]
+actor = "research"
+reason = "Bind C-1538 to gororoba-math Lean AnnihilatorSymmetry.lean and crates/moreno_1997 regression test, transitioning Theoretical -> Verified."
+transition_timestamp = "2026-12-23T22:00:00Z"
+expected_source_state_sha256 = "ce1c877383ac52531b0a5725af8a38af01a6ff3a3a4c58f27cbfb32a3ce23c92"
+expected_claim_id_max = 1805
