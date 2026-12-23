@@ -1,0 +1,113 @@
+schema = "connection-data-redaction-v1"
+recorded_on = "2026-12-23"
+replacement = "[REDACTED]"
+scope = "Client addresses, Set-Cookie values and one page token in retained web captures; every other byte is unchanged. A capture that held a client address lists no digest of its original, since such a digest confirms a guessed address."
+
+[[capture]]
+path = "data/output/audit/qgp-fragmentation-grid-intake/lhapdf-index.headers"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "2aa902a26a41b8d051f331d83cd79a806a4c8a2ed2bbc7e576ff819719536a97"
+sha256_retained = "3fb7a3cadb617fec9915d39c3c89c59d8919b5de37c78fa93bff3367f33df27f"
+bytes_as_captured = 333
+bytes_retained = 237
+
+[[capture]]
+path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/linked-theory.log"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "4f8b6774129f173b95ef1732de7c5acaac6e355e0951c76fc8a5823bde7fe94c"
+sha256_retained = "d9f7082305cb922278816343619f64ddbe07fe5d84be5544ac5a835c03a73dda"
+bytes_as_captured = 1290
+bytes_retained = 1212
+
+[[capture]]
+path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/parent-discovery-2.log"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "8c64a215d787f84a104a85832ab3156b93cdd0fea5f9f69069d308776371584d"
+sha256_retained = "722bdc644fa34e9467fde55c21206f58896435fa4e1051daaf4e304f3699172e"
+bytes_as_captured = 1279
+bytes_retained = 1201
+
+[[capture]]
+path = "data/output/audit/qgp-fragmentation-grid-intake/wayback-cdx.headers"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "7df46298704016503b3097b31de936c3240bb9385cc655f69d6c9638f3961455"
+sha256_retained = "7bc476980815a1f00ba21a7eb6bc34f0cde374bcc2c26898c28500c5ba3a28aa"
+bytes_as_captured = 585
+bytes_retained = 554
+
+[[capture]]
+path = "data/output/audit/qgp-pp-spectrum-calibration/hepdata-record.headers"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "15030eb2a7e748f035041687139795a368a82ded6bd5af17c32816b2e646afe2"
+sha256_retained = "1c1f99386920ec4ddad034e3431c47d75fdd2b58ce647b155b7c2f4624b4d75e"
+bytes_as_captured = 1048
+bytes_retained = 926
+
+[[capture]]
+path = "data/output/audit/qgp-pp-spectrum-calibration/hepdata-search.headers"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "e9ad49b127a47f19f4bae5cde76e918f088662cd1ae1908d992707dfe6eca26d"
+sha256_retained = "5cc1a076011fcfcd9ce1be2f491887bcf450d18052b48eba5f34a3b1bec0c429"
+bytes_as_captured = 1042
+bytes_retained = 920
+
+[[capture]]
+path = "data/output/audit/qgp-pp-spectrum-calibration/pp-table4-yaml.headers"
+field = "set-cookie"
+replacements = 1
+sha256_as_captured = "a1c8eb065d00162432e39a422712ab8505e42b3c89928dde3d5381095de17b3a"
+sha256_retained = "11bf99f088499edb57f059b1cfe048d8fb9eb64af7ca80d17af81162e827d06c"
+bytes_as_captured = 1260
+bytes_retained = 1138
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice2760-correct-pii.html"
+field = "client-address"
+replacements = 1
+sha256_retained = "ebeff00fbb0a161bfbd4c959ee4ca5b1c82081a6d61c9ebe5b728e5d2b0494be"
+bytes_retained = 832801
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice2760-doi.html"
+field = "client-address"
+replacements = 1
+sha256_retained = "2b93da096cfa4e39b6eac6128ca89d1cc9beda99a9a71cc795379d343996f257"
+bytes_retained = 2722
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020-correct-pii.html"
+field = "client-address"
+replacements = 1
+sha256_retained = "2eca72c65ce5cf0f007ef0e89fea51f6498bd724e29abe43d92c9d4c9b7bc34a"
+bytes_retained = 832801
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020-doi.html"
+field = "client-address"
+replacements = 1
+sha256_retained = "0a2d4c8d7d69b621dd2a9f7fae39015b95c27633e81611dde45f16718dbd9587"
+bytes_retained = 2706
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020.html"
+field = "client-address"
+replacements = 1
+sha256_retained = "6a7dd932d069e8f4588fa33d2a37efe06e61c04f9588f06f38bec0758bc8a74a"
+bytes_retained = 832801
+
+[[capture]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-cujet.html"
+field = "client-address, csrf-token"
+replacements = 2
+sha256_retained = "dc946b6cbb5f2128d7ab9ad02e890b8c8b01fb998beb4ad51a69628fc8ca564a"
+bytes_retained = 554206
+
+[[retired]]
+path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
+reason = "The capture holds a security-check page and no source text."
