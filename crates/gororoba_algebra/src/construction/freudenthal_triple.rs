@@ -243,12 +243,16 @@ impl FreudenthalElement {
         sum.scale(1.0 / 6.0)
     }
 
-    /// Inner derivation `Phi_{u, v}(w) = T(u, v, w) + {u, w} v + {v, w} u` of the
+    /// Inner derivation `Phi_{u, v}(w) = T(u, v, w) + (1 / 6) ({u, w} v + {v, w} u)` of the
     /// Freudenthal triple system, generating the 133-dimensional Lie algebra `e_7`.
+    ///
+    /// With `{t(u), v} = (1 / 2) D_v q(u)` (one-sixth of Brown 1969's normalization), the
+    /// `1 / 6` coefficient on the symplectic rank-2 term is the unique value for which
+    /// `Phi_{u, v}` annihilates the quartic invariant `q` (`{t(w), Phi_{u, v}(w)} = 0`).
     pub fn inner_derivation(u: &Self, v: &Self, w: &Self) -> Self {
         let t = Self::triple_product(u, v, w);
-        let s1 = u.symplectic_form(w);
-        let s2 = v.symplectic_form(w);
+        let s1 = u.symplectic_form(w) / 6.0;
+        let s2 = v.symplectic_form(w) / 6.0;
         t.add(&v.scale(s1)).add(&u.scale(s2))
     }
 }
@@ -446,6 +450,12 @@ mod tests {
         assert!(
             symp_deriv.abs() < 1e-10,
             "inner derivation must preserve symplectic form, got {symp_deriv}"
+        );
+        // Quartic E_7-invariance: D_{Phi_{u,v}(a)} q(a) = 2 {t(a), Phi_{u,v}(a)} = 0.
+        let quartic_deriv = a.cubic_map().symplectic_form(&da);
+        assert!(
+            quartic_deriv.abs() < 1e-9,
+            "inner derivation must preserve quartic invariant, got {quartic_deriv}"
         );
 
         let summary = measure_freudenthal_inner_derivation_rank(1e-7);
