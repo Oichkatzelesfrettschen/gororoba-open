@@ -2073,8 +2073,9 @@ impl ValidationState {
     /// other absent path is a failure.
     fn record_absent(&mut self, path: &str, failure: String) {
         // One spelling per file: `.` segments and doubled separators drop out, and
-        // a parent, root or prefix component leaves the root. A leading `:` would
-        // reach git as pathspec magic.
+        // a parent, root or prefix component leaves the root. A leading `:` or a
+        // wildcard would reach git as pathspec syntax, and a path below an index
+        // entry belongs to a submodule, whose index this run does not read.
         let relative = Path::new(path)
             .components()
             .filter(|part| !matches!(part, Component::CurDir))
@@ -2084,7 +2085,12 @@ impl ValidationState {
             })
             .collect::<Option<Vec<_>>>()
             .map(|parts| parts.join("/"))
-            .filter(|relative| !relative.is_empty() && !relative.starts_with(':'));
+            .filter(|relative| {
+                !relative.is_empty()
+                    && !relative.starts_with(':')
+                    && !relative.contains(['*', '?', '['])
+                    && !self.retention.has_entry_above(relative)
+            });
         match relative {
             Some(relative)
                 if !self.retention.is_empty() && !self.retention.contains_tree(&relative) =>

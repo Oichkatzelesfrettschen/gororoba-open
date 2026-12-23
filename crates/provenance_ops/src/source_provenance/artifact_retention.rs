@@ -71,6 +71,15 @@ impl RetentionSet {
                 .is_some_and(|entry| entry.starts_with(&below))
     }
 
+    /// Whether the index holds a proper ancestor of `repo_relative` as an
+    /// entry: a file, or the gitlink of a submodule, whose contents this
+    /// index does not list.
+    pub fn has_entry_above(&self, repo_relative: &str) -> bool {
+        repo_relative
+            .match_indices('/')
+            .any(|(end, _)| self.paths.contains(&repo_relative[..end]))
+    }
+
     pub fn len(&self) -> usize {
         self.paths.len()
     }
@@ -95,8 +104,8 @@ fn git_command(repo_root: &Path) -> Command {
 
 /// The subset of `paths` that a rule of a tracked `.gitignore` excludes. A path a
 /// `!` rule re-admits is absent from the result. Rules from the user's excludes
-/// file, from `$GIT_DIR/info/exclude` and from an untracked `.gitignore` do not
-/// take part, since none of them reaches another clone. A root below the top
+/// file, from `$GIT_DIR/info/exclude`, from an untracked `.gitignore` and from a
+/// tracked one edited since it was staged do not take part, since none of them reaches another clone. A root below the top
 /// of its work tree yields the empty set: there the rule sources and the
 /// index paths are relative to different directories.
 ///
@@ -126,6 +135,9 @@ pub(super) fn ignored_paths(
         .args([
             "-c",
             "core.excludesFile=/dev/null",
+            // The verdict is the same on a case-folding host.
+            "-c",
+            "core.ignoreCase=false",
             "check-ignore",
             "-v",
             "-z",
@@ -160,18 +172,43 @@ pub(super) fn ignored_paths(
     // With -v and -z each match is four fields: rule source, line, pattern, path.
     let text = String::from_utf8_lossy(&output.stdout);
     let fields = text.split('\0').collect::<Vec<_>>();
-    let mut ignored = BTreeSet::new();
-    for record in fields.chunks_exact(4) {
-        let (source, pattern, path) = (record[0], record[2], record[3]);
-        let committed_rule = Path::new(source)
-            .file_name()
-            .is_some_and(|name| name == ".gitignore")
-            && retention.contains_tree(source);
-        if committed_rule && !pattern.starts_with('!') {
-            ignored.insert(path.to_owned());
-        }
+    let matches = fields
+        .chunks_exact(4)
+        .filter(|record| {
+            let source = record[0];
+            Path::new(source)
+                .file_name()
+                .is_some_and(|name| name == ".gitignore")
+                && !source.starts_with(':')
+                && retention.contains(source)
+                && !record[2].starts_with('!')
+        })
+        .collect::<Vec<_>>();
+    if matches.is_empty() {
+        return Ok(BTreeSet::new());
     }
-    Ok(ignored)
+    // A rule file edited since it was staged holds rules the index lacks.
+    let sources = matches
+        .iter()
+        .map(|record| record[0])
+        .collect::<BTreeSet<_>>();
+    let edited = git_command(repo_root)
+        .args(["diff-files", "--name-only", "-z", "--"])
+        .args(&sources)
+        .output()
+        .context("cannot run git diff-files")?;
+    ensure!(
+        edited.status.success(),
+        "git diff-files failed: {}",
+        String::from_utf8_lossy(&edited.stderr).trim()
+    );
+    let edited = String::from_utf8_lossy(&edited.stdout);
+    let edited = edited.split('\0').collect::<BTreeSet<_>>();
+    Ok(matches
+        .iter()
+        .filter(|record| !edited.contains(record[0]))
+        .map(|record| record[3].to_owned())
+        .collect())
 }
 
 /// Content identity of one file as observed on the host running the export.
