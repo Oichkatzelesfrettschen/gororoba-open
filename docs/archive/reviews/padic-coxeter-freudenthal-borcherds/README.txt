@@ -41,8 +41,15 @@ Worktree `HEAD` (`4444dfd7`) and `git status` verified intact after reader exit 
 | S6 | Brief C5 stated all 7 modified files carried SPDX headers; three pre-existing modified files (`padic.rs`, `construction/mod.rs`, `lie/kac_moody/mod.rs`) omit them (repo rule requires SPDX on new files only). | `Boundary:` all four new files carry `SPDX-License-Identifier: GPL-2.0-or-later`; existing modified files keep their original headers untouched per repository policy. |
 | S7 | Coverage gaps on `D = 8, 16, 32` / `k = 6` in `padic.rs`, `swap_index in 1..=7` and non-unit ring closure in `octonion_integers.rs`. | `Fixed in ce6fbb91`: added `k = 6` and `D = 8, 16, 32` tests, tested all seven swap indices `1..=7` in `wilson_octonionic_leech_minimal_shell`, and added non-unit Coxeter order closure tests. |
 
+## Hosted `@Codex review` round (read `2505881`)
+
+| # | Finding | Disposition |
+|---|---|---|
+| C1 | `octonion_integers.rs:77`: `norm_quadrupled` and `mul_quadrupled` accumulated in `i64`, overflowing on `HalfIntOctonion([0, i32::MIN, i32::MIN, i32::MIN, i32::MIN, 0, 0, 0])` (`4 * 2^62 = 2^64 > i64::MAX`). | Fixed in follow-up commit: widened both accumulators to `i128`, kept checked `i32::try_from`, and added regression test on four `i32::MIN` coordinates. |
+| C2 | `borcherds.rs:54`: `BorcherdsRoot::inner` computed `-(m_1 * n_2 + n_1 * m_2)` in `i128`, overflowing before negation on `(i64::MIN, i64::MIN)` (`2^126 + 2^126 = 2^127 > i128::MAX`). | Fixed in follow-up commit: negated each term before subtracting (`-(m_1 * n_2) - (n_1 * m_2)`) and added regression test asserting `ext.inner(ext) == i128::MIN`. |
+
 ## Validation summary
 
 - Initial head `4444dfd7`: 32/32 GitHub Actions CI checks passed.
 - Hardened head `ce6fbb91`: `rustfmt --edition 2024 --check` pass, ASCII-only (`NON_ASCII_COUNT: 0`), and 32/32 GitHub Actions CI checks passed.
-- Hosted `@Codex review` round: requested on final head with this review record committed.
+- Hosted `@Codex review` round on `2505881`: 2 P2 findings fixed in the follow-up commit (`rustfmt --edition 2024 --check`, ASCII-only, and full GitHub Actions CI re-validated).
