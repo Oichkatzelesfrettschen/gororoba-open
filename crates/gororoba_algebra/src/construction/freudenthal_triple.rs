@@ -192,7 +192,8 @@ impl FreudenthalElement {
     /// - `beta'  =  2 N(x) + beta * kappa`
     /// - `x'     =  2 (x^# x y) - 2 beta y^# + kappa * x`
     /// - `y'     =  2 alpha x^# - 2 (y^# x x) - kappa * y`
-    /// (Brown 1969, Sec. 4).
+    ///
+    /// Source: Brown (1969), Sec. 4.
     pub fn cubic_map(&self) -> Self {
         let x_adj = albert_adjoint(&self.x);
         let y_adj = albert_adjoint(&self.y);
