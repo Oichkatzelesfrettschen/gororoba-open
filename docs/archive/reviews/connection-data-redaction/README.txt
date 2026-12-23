@@ -29,9 +29,10 @@ Findings and dispositions
 9. The receipt gives the digest of a capture that held an address, and
    such a digest confirms a guessed address (Advisor). Fixed: those rows
    list the retained digest alone.
-10. Twenty reports of February 2026 give the digest of two captures that
+10. Twenty reports of February 2026 give the digests of 63 captures that
    held an address and have since left the tree (a scan of the commit
-   history). Fixed: they give the digest of the redacted bytes.
+   history). Fixed: they give the digests of the redacted bytes. An agy
+   delta read of 0c42cadd confirms the four claims and corrects the count.
 
 Hosted Codex round, head ab324d6c, one finding: run the full export target.
 Refuted: no control-plane row changes, and line 4 of
