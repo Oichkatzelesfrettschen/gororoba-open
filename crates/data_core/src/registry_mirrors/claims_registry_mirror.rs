@@ -11194,7 +11194,7 @@
 //!
 //! ## C-1538
 //!
-//! - Status: `Theoretical`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-23
 //! - Statement: Moreno Corollary 1.6 (ZD symmetry): In A_n (n>=4), xy=0 iff yx=0 iff x_bar*y=0 iff x*y_bar=0. If xy=0 and x!=0, then t(y)=0. x^2=0 implies x=0. Source: Moreno (1997) arXiv:q-alg/9710013v1.
 //! - Where stated: crates/moreno_1997/src/lib.rs (moreno_decomposition, Cor 1.6 background)
@@ -11202,7 +11202,7 @@
 //!
 //! ## C-1539
 //!
-//! - Status: `Theoretical`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-23
 //! - Statement: Moreno Proposition 1.7 (skew-symmetry): For x in circ-A_n (purely imaginary), L_x and R_x are skew-symmetric operators on A_n (with respect to the Euclidean inner product). Ker(L_x) = Ker(R_x). Source: Moreno (1997) arXiv:q-alg/9710013v1.
 //! - Where stated: crates/moreno_1997/src/lib.rs (l_a_squared, moreno_decomposition)
