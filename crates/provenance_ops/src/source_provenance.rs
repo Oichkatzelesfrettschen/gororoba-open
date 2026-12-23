@@ -2072,19 +2072,31 @@ impl ValidationState {
     /// a readable git index does not hold waits for the ignore rules; every
     /// other absent path is a failure.
     fn record_absent(&mut self, path: &str, failure: String) {
-        let contained = Path::new(path)
+        // One spelling per file: `.` segments and doubled separators drop out, and
+        // a parent, root or prefix component leaves the root. A leading `:` would
+        // reach git as pathspec magic.
+        let relative = Path::new(path)
             .components()
-            .all(|part| matches!(part, Component::Normal(_) | Component::CurDir));
-        let relative = path.trim_start_matches("./");
-        if contained && !self.retention.is_empty() && !self.retention.contains_tree(relative) {
-            self.untracked_absent.push((relative.to_string(), failure));
-        } else {
-            self.failures.push(failure);
+            .filter(|part| !matches!(part, Component::CurDir))
+            .map(|part| match part {
+                Component::Normal(name) => name.to_str(),
+                _ => None,
+            })
+            .collect::<Option<Vec<_>>>()
+            .map(|parts| parts.join("/"))
+            .filter(|relative| !relative.is_empty() && !relative.starts_with(':'));
+        match relative {
+            Some(relative)
+                if !self.retention.is_empty() && !self.retention.contains_tree(&relative) =>
+            {
+                self.untracked_absent.push((relative, failure));
+            }
+            _ => self.failures.push(failure),
         }
     }
 
-    /// Returns the absent paths that git ignores, which are per-host
-    /// materialization. A path git neither tracks nor ignores is a failure,
+    /// Returns the absent paths that a committed ignore rule covers, which are
+    /// per-host materialization. A path git neither tracks nor ignores is a failure,
     /// so a mistyped path or a file dropped from the index is reported.
     fn resolve_untracked_absent(&mut self, repo_root: &Path) -> Result<Vec<String>> {
         let paths = self
@@ -2092,7 +2104,7 @@ impl ValidationState {
             .iter()
             .map(|(path, _)| path.as_str())
             .collect::<Vec<_>>();
-        let ignored = artifact_retention::ignored_paths(repo_root, &paths)?;
+        let ignored = artifact_retention::ignored_paths(repo_root, &paths, &self.retention)?;
         for (path, failure) in std::mem::take(&mut self.untracked_absent) {
             if !ignored.contains(&path) {
                 self.failures.push(failure);

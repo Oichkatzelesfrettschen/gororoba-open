@@ -93,11 +93,33 @@ fn git_command(repo_root: &Path) -> Command {
     command
 }
 
-/// The subset of `paths` that the repository's ignore rules exclude. A path a
-/// `!` rule re-admits is absent from the result, and the user's global
-/// excludes file does not take part.
-pub(super) fn ignored_paths(repo_root: &Path, paths: &[&str]) -> Result<BTreeSet<String>> {
+/// The subset of `paths` that a rule of a tracked `.gitignore` excludes. A path a
+/// `!` rule re-admits is absent from the result. Rules from the user's excludes
+/// file, from `$GIT_DIR/info/exclude` and from an untracked `.gitignore` do not
+/// take part, since none of them reaches another clone. A root below the top
+/// of its work tree yields the empty set: there the rule sources and the
+/// index paths are relative to different directories.
+///
+/// `git check-ignore` reads each path as a pathspec and has no literal mode,
+/// so the caller passes no path that begins with `:`.
+pub(super) fn ignored_paths(
+    repo_root: &Path,
+    paths: &[&str],
+    retention: &RetentionSet,
+) -> Result<BTreeSet<String>> {
     if paths.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    let prefix = git_command(repo_root)
+        .args(["rev-parse", "--show-prefix"])
+        .output()
+        .context("cannot run git rev-parse")?;
+    ensure!(
+        prefix.status.success(),
+        "git rev-parse failed: {}",
+        String::from_utf8_lossy(&prefix.stderr).trim()
+    );
+    if !prefix.stdout.iter().all(u8::is_ascii_whitespace) {
         return Ok(BTreeSet::new());
     }
     let mut child = git_command(repo_root)
@@ -105,6 +127,7 @@ pub(super) fn ignored_paths(repo_root: &Path, paths: &[&str]) -> Result<BTreeSet
             "-c",
             "core.excludesFile=/dev/null",
             "check-ignore",
+            "-v",
             "-z",
             "--stdin",
         ])
@@ -124,7 +147,7 @@ pub(super) fn ignored_paths(repo_root: &Path, paths: &[&str]) -> Result<BTreeSet
         .context("git check-ignore has no stdin")?;
     let writer = std::thread::spawn(move || stdin.write_all(&input));
     let output = child.wait_with_output()?;
-    // Exit 1 means that no path is ignored.
+    // Exit 1 means that no rule matches any path.
     ensure!(
         matches!(output.status.code(), Some(0 | 1)),
         "git check-ignore failed: {}",
@@ -134,11 +157,21 @@ pub(super) fn ignored_paths(repo_root: &Path, paths: &[&str]) -> Result<BTreeSet
         writer.join().is_ok_and(|written| written.is_ok()),
         "git check-ignore input failed"
     );
-    Ok(String::from_utf8_lossy(&output.stdout)
-        .split('\0')
-        .filter(|entry| !entry.is_empty())
-        .map(str::to_owned)
-        .collect())
+    // With -v and -z each match is four fields: rule source, line, pattern, path.
+    let text = String::from_utf8_lossy(&output.stdout);
+    let fields = text.split('\0').collect::<Vec<_>>();
+    let mut ignored = BTreeSet::new();
+    for record in fields.chunks_exact(4) {
+        let (source, pattern, path) = (record[0], record[2], record[3]);
+        let committed_rule = Path::new(source)
+            .file_name()
+            .is_some_and(|name| name == ".gitignore")
+            && retention.contains_tree(source);
+        if committed_rule && !pattern.starts_with('!') {
+            ignored.insert(path.to_owned());
+        }
+    }
+    Ok(ignored)
 }
 
 /// Content identity of one file as observed on the host running the export.
