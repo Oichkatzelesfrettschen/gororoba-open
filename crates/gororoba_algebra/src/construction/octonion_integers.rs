@@ -25,6 +25,7 @@
 
 use cd_kernel::cayley_dickson::cd_basis_mul_sign_iter;
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::{Add, Neg, Sub};
 
 /// Octonion stored as doubled integer coordinates `c_i` representing `c_i / 2`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -47,33 +48,6 @@ impl HalfIntOctonion {
             self.0[0], -self.0[1], -self.0[2], -self.0[3], -self.0[4], -self.0[5], -self.0[6],
             -self.0[7],
         ])
-    }
-
-    /// Sum of two half-integer octonions.
-    pub fn add(self, other: Self) -> Self {
-        let mut out = [0i32; 8];
-        for (o, (a, b)) in out.iter_mut().zip(self.0.iter().zip(other.0.iter())) {
-            *o = a + b;
-        }
-        Self(out)
-    }
-
-    /// Difference of two half-integer octonions.
-    pub fn sub(self, other: Self) -> Self {
-        let mut out = [0i32; 8];
-        for (o, (a, b)) in out.iter_mut().zip(self.0.iter().zip(other.0.iter())) {
-            *o = a - b;
-        }
-        Self(out)
-    }
-
-    /// Negation.
-    pub fn neg(self) -> Self {
-        let mut out = [0i32; 8];
-        for (o, a) in out.iter_mut().zip(self.0.iter()) {
-            *o = -a;
-        }
-        Self(out)
     }
 
     /// Trace `Tr(x) = 2 Re(x) = c_0` (always integral for doubled half-integers).
@@ -122,6 +96,42 @@ impl HalfIntOctonion {
     /// Convert to floating-point octonion coordinates `c_i / 2.0`.
     pub fn to_f64_octonion(self) -> [f64; 8] {
         std::array::from_fn(|i| f64::from(self.0[i]) * 0.5)
+    }
+}
+
+impl Add for HalfIntOctonion {
+    type Output = Self;
+
+    fn add(self, other: Self) -> Self {
+        let mut out = [0i32; 8];
+        for (o, (a, b)) in out.iter_mut().zip(self.0.iter().zip(other.0.iter())) {
+            *o = a + b;
+        }
+        Self(out)
+    }
+}
+
+impl Sub for HalfIntOctonion {
+    type Output = Self;
+
+    fn sub(self, other: Self) -> Self {
+        let mut out = [0i32; 8];
+        for (o, (a, b)) in out.iter_mut().zip(self.0.iter().zip(other.0.iter())) {
+            *o = a - b;
+        }
+        Self(out)
+    }
+}
+
+impl Neg for HalfIntOctonion {
+    type Output = Self;
+
+    fn neg(self) -> Self {
+        let mut out = [0i32; 8];
+        for (o, a) in out.iter_mut().zip(self.0.iter()) {
+            *o = -a;
+        }
+        Self(out)
     }
 }
 
