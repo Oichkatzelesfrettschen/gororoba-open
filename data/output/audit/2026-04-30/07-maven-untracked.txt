@@ -15,7 +15,7 @@ data/external/crossing_lists/maven_bs_2015_regime.txt: ASCII text
 2015-03-01/10:40:00 2015-03-01/10:41:00
 === git log all paths --oneline ===
 === ls -la ===
--rw-r--r-- 1 eirikr eirikr 5619 Apr 15 18:49 data/external/crossing_lists/maven_bs_2015_regime.txt
+-rw-r--r-- 1 worker worker 5619 Apr 15 18:49 data/external/crossing_lists/maven_bs_2015_regime.txt
 === references in registry/docs/scripts/crates ===
 crates/gororoba_cli_physics/src/bin/heliosphere_maven_crossing_gen.rs
 registry/experiments.toml

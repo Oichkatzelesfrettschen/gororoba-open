@@ -102,5 +102,5 @@ experiment_revisions = 0
 status_note = 1
 
 [[revisions.top_actors]]
-actor = "eirikr"
+actor = "worker"
 revisions = 1

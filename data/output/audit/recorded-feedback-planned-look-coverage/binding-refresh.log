@@ -65,14 +65,14 @@
    Compiling sha2 v0.11.0
    Compiling icu_normalizer v2.2.0
    Compiling icu_properties v2.2.0
-   Compiling provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
+   Compiling provenance_core v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
    Compiling chrono v0.4.41
    Compiling idna_adapter v1.2.1
    Compiling idna v1.1.0
    Compiling url v2.5.8
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
     Finished `dev` profile [optimized + debuginfo] target(s) in 16.02s
-     Running `.cache/exp-feedback-target/debug/examples/refresh_quantum_bindings /home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba /tmp/quantum-bindings-original.json`
+     Running `.cache/exp-feedback-target/debug/examples/refresh_quantum_bindings /home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba /tmp/quantum-bindings-original.json`
 mathematical_sources=14
 mathematical_declarations=289
 retained_coherence_application_declarations=27

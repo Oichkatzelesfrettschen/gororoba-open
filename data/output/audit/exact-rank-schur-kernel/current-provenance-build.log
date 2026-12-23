@@ -246,31 +246,31 @@
    Compiling pulp-wasm-simd-flag v0.1.0
    Compiling rustc-hash v2.1.2
    Compiling wide v1.2.0
-   Compiling cd_kernel v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/cd_kernel)
+   Compiling cd_kernel v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/cd_kernel)
    Compiling dyn-stack v0.13.2
    Compiling getopts v0.2.24
    Compiling ureq v3.3.0
    Compiling sharded-slab v0.1.7
-   Compiling fwht v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/fwht)
+   Compiling fwht v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/fwht)
    Compiling bitvec v1.0.1
    Compiling csv v1.4.0
    Compiling snafu v0.9.0
    Compiling gauss-quad v0.3.1
-   Compiling verified_core v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/verified_core)
+   Compiling verified_core v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/verified_core)
    Compiling async-tungstenite v0.32.1
    Compiling zip v8.5.0
    Compiling lexical-core v1.0.6
    Compiling futures v0.3.32
    Compiling html5ever v0.39.0
    Compiling aligned-vec v0.6.4
-   Compiling provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
+   Compiling provenance_core v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
    Compiling chromiumoxide_cdp v0.9.1
    Compiling rc4 v0.2.0
    Compiling rusqlite_migration v2.5.0
    Compiling unicode-normalization v0.1.25
    Compiling xattr v1.6.1
    Compiling rand_distr v0.6.0
-   Compiling gororoba_gpu_bridge v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_gpu_bridge)
+   Compiling gororoba_gpu_bridge v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_gpu_bridge)
    Compiling rand_chacha v0.10.0
    Compiling clap_derive v4.6.0
    Compiling cbc v0.1.2
@@ -290,19 +290,19 @@
    Compiling unicode-bidi v0.3.18
    Compiling walkdir v2.5.0
    Compiling clap v4.6.0
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
    Compiling tar v0.4.45
    Compiling hifitime v4.2.6
    Compiling backon v1.6.0
-   Compiling gororoba_contracts v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_contracts)
+   Compiling gororoba_contracts v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_contracts)
    Compiling scraper v0.26.0
    Compiling memmap2 v0.9.11
    Compiling tracing-subscriber v0.3.23
    Compiling cdf v0.1.4
    Compiling tempfile v3.27.0
-   Compiling data_core v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/data_core)
-   Compiling provenance_ops v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_ops)
+   Compiling data_core v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/data_core)
+   Compiling provenance_ops v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_ops)
    Compiling chromiumoxide v0.9.1
-   Compiling lit_search v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/lit_search)
-   Compiling gororoba_cli_provenance v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_cli_provenance)
+   Compiling lit_search v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/lit_search)
+   Compiling gororoba_cli_provenance v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_cli_provenance)
     Finished `dev` profile [optimized + debuginfo] target(s) in 2m 57s

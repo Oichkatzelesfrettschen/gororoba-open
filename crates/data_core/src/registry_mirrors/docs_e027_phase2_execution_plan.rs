@@ -33,7 +33,7 @@
 //! **Duration**: 4-5 GPU hours
 //! **Command**:
 //! ```ignore
-//! cd /home/eirikr/Github/open_gororoba
+//! cd /home/worker/Github/open_gororoba
 //!
 //! # Create output directory
 //! mkdir -p data/e027/lambda_sweep_phase2_128

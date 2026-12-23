@@ -155,49 +155,49 @@ gate = "Declare the Brown 1972 provenance phase complete only after the historic
 
 [[command_outcome]]
 id = "manifest-pdf-path-absent"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "test -f data/external/papers/brown_1972_structure_of_zero_divisors_cayley_dickson.pdf"
 exit_code = 1
 result = "expected_bounded_path_miss"
 
 [[command_outcome]]
 id = "manifest-text-path-absent"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "test -f data/external/papers/brown_1972_structure_of_zero_divisors_cayley_dickson.txt"
 exit_code = 1
 result = "expected_bounded_path_miss"
 
 [[command_outcome]]
 id = "observed-pdf-hash"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "sha256sum data/papers/corpus/brown_1972_structure_of_zero_divisors_cayley_dickson.pdf data/papers/corpus/brown_1972_structure_of_zero_divisors_cayley_dickson.txt"
 exit_code = 0
 result = "PDF_616df668e92555c458abd965474548a23e2cff64c1d03bbbbfd3dedf93c39e68; text_0598c448fea2492f4c26dca0450f5ab31eb8fc3555de0ef5bb5ea84f8002dd48"
 
 [[command_outcome]]
 id = "pdf-metadata"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "pdfinfo data/papers/corpus/brown_1972_structure_of_zero_divisors_cayley_dickson.pdf"
 exit_code = 0
 result = "title_author_pages_match_manifest"
 
 [[command_outcome]]
 id = "intake-byte-compare"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "cmp -s data/papers/intake/2026_02_15_cayley_dickson_sources/core_download_brown_229066012.bin data/papers/corpus/brown_1972_structure_of_zero_divisors_cayley_dickson.pdf"
 exit_code = 0
 result = "retained_intake_capture_equals_corpus_pdf"
 
 [[command_outcome]]
 id = "rescue-pdf-identity-scan"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "find /srv/fast/rescued-tmp-2026-03 -type f -iname '*.pdf' -print0 | xargs -0 -r -n1 sh -c 'pdftotext -f 1 -l 2 \"$1\" - 2>/dev/null | grep -Eqi \"Harmon Caril Brown|Structure of zero divisors, and other algebraic structures, in higher dimensional real Cayley-Dickson algebras\" && printf \"%s\\n\" \"$1\"' sh | wc -l"
 exit_code = 0
 result = "44 PDFs scanned; 0 Brown identity matches"
 
 [[command_outcome]]
 id = "rescue-pdf-full-hash-scan"
-cwd = "/home/eirikr/Github/open_gororoba"
+cwd = "/home/worker/Github/open_gororoba"
 command = "find /srv/fast/rescued-tmp-2026-03 -type f -iname '*.pdf' -size 3539055c -print0 | xargs -0 -r sha256sum | grep -F '616df668e92555c458abd965474548a23e2cff64c1d03bbbbfd3dedf93c39e68'"
 exit_code = 1
 result = "expected grep no-match; 0 size-matched PDFs and 0 full-SHA matches"
@@ -247,7 +247,7 @@ result = "baseline invariant failure because the isolated checkout lacks ignored
 [[command_outcome]]
 id = "gororoba-db-audit-signatures-canonical-root"
 cwd = "/var/tmp/open_gororoba-brown-1972-pdf-provenance-registration"
-command = "CARGO_TARGET_DIR=/tmp/open_gororoba-cargo-build/brown-1972-provenance cargo run --locked -p gororoba_db --bin gororoba-db -- --repo-root /home/eirikr/Github/open_gororoba --db /var/tmp/open_gororoba-brown-1972-pdf-provenance-registration/registry/canonical/control_plane.sqlite3 audit-cmd signatures"
+command = "CARGO_TARGET_DIR=/tmp/open_gororoba-cargo-build/brown-1972-provenance cargo run --locked -p gororoba_db --bin gororoba-db -- --repo-root /home/worker/Github/open_gororoba --db /var/tmp/open_gororoba-brown-1972-pdf-provenance-registration/registry/canonical/control_plane.sqlite3 audit-cmd signatures"
 exit_code = 1
 result = "baseline invariant failure: 13 artifacts lack lane assignments and papers/MANIFEST.toml plus papers/ paths are absent; Brown's observed corpus PDF is not among the canonical-root diagnostics"
 

@@ -27,7 +27,7 @@ semantic_limit = "cflow and cscope parse Rust lexically and do not prove Rust mo
 [source_files]
 mie_poles = "48ab35c58f8448a680e7795ed4e46677af5e20b74d5bf54d4e21a67d44299847"
 p2b_fit = "5d01367709d76685195d2fcf6eeade6a6ab05b7115ea8c4c3596bb8f2654a120"
-runner = "b6030dfda7b811b7c2057c8d1888d49d1cbaafa71b6a4a547000d3ed02f3a203"
+runner = "152758c6df9e83662ffeff52995f4690234f591b5b965036daa0d627e560a4c1"
 fano_tcmt = "54c5dc72cab2eaa3b0b3662e64e545b957545ee1e82acf78430839554a61f44f"
 mie_cylinder = "8f3c413ba6bd8b5af88101432ec431a40a44b1f9ed93a3e1d61548b9efc3bb60"
 bessel = "32421ea91835c8b3064043c34cf3e92247f893a3aeda4d95401754d43bdf8fdf"
@@ -38,7 +38,7 @@ production_binary = "RUSTC_WRAPPER= TMPDIR=.cache/p2b-tmp CARGO_TARGET_DIR=.cach
 independent_generator = "python3 data/output/audit/2026-08-04/p2b-independent-pole-generator.txt /var/tmp/open_gororoba-p2b-independent-poles.txt"
 independent_generator_sha256 = "adab3bab5eb14b02b116617be29dec3b2b2a98167cc5574617d7c1a76e01e8d5"
 independent_output_sha256 = "810dd48dcea5b13f7c8b8f6ba3250400d908e62483ed8c0e01d3c76f54642b0e"
-production_evidence_sha256 = "47667c6067c2e16c16ae9051427833848370980681c2494c772c7c32ccae0ceb"
+production_evidence_sha256 = "bb20165fdd21c5825e587aedd11c69cd65a9b15be5e233f7dbe6a3e564951567"
 
 [call_graph]
 root_search = "runner::main -> build_root_searches -> root_search_record -> mie_poles::search_roots -> stable_root_count -> contour_count -> outgoing_determinant -> boundary_matrix -> state_value -> basis_value -> bessel and Hankel functions"

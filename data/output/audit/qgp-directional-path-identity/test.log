@@ -1,6 +1,6 @@
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
     Finished `validation` profile [optimized + debuginfo] target(s) in 3.39s
-     Running tests/directional_path_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/directional_path_identity-ab3a70bf5068642f)
+     Running tests/directional_path_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/directional_path_identity-ab3a70bf5068642f)
 
 running 6 tests
 impact_parameter_fm,grid,Lx_fm,Ly_fm,path_eccentricity,Dx_per_fm,Nx,Dy_per_fm,Ny

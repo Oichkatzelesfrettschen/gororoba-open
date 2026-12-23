@@ -1,12 +1,12 @@
 === cargo deny check ===
 warning[license-not-encountered]: license was not encountered
-   ┌─ /home/eirikr/Github/open_gororoba/deny.toml:35:6
+   ┌─ /home/worker/Github/open_gororoba/deny.toml:35:6
    │
 35 │     "GPL-3.0",
    │      ━━━━━━━ unmatched license allowance
 
 warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
-   ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:75:1
+   ┌─ /home/worker/Github/open_gororoba/Cargo.lock:75:1
    │  
 75 │ ╭ bitflags 1.3.2 registry+https://github.com/rust-lang/crates.io-index
 76 │ │ bitflags 2.11.0 registry+https://github.com/rust-lang/crates.io-index
@@ -723,7 +723,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
          └── winit v0.30.13 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'block-buffer'
-   ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:80:1
+   ┌─ /home/worker/Github/open_gororoba/Cargo.lock:80:1
    │  
 80 │ ╭ block-buffer 0.10.4 registry+https://github.com/rust-lang/crates.io-index
 81 │ │ block-buffer 0.12.0 registry+https://github.com/rust-lang/crates.io-index
@@ -1108,7 +1108,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'block-buffer'
                  └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'core-foundation'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:165:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:165:1
     │  
 165 │ ╭ core-foundation 0.9.4 registry+https://github.com/rust-lang/crates.io-index
 166 │ │ core-foundation 0.10.1 registry+https://github.com/rust-lang/crates.io-index
@@ -1474,7 +1474,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'core-foundation'
           └── rustls-platform-verifier v0.6.2 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:175:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:175:1
     │  
 175 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
 176 │ │ cpufeatures 0.3.0 registry+https://github.com/rust-lang/crates.io-index
@@ -1910,7 +1910,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
               └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:191:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:191:1
     │  
 191 │ ╭ crypto-common 0.1.7 registry+https://github.com/rust-lang/crates.io-index
 192 │ │ crypto-common 0.2.1 registry+https://github.com/rust-lang/crates.io-index
@@ -2309,7 +2309,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
                   └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'darling'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:200:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:200:1
     │  
 200 │ ╭ darling 0.14.4 registry+https://github.com/rust-lang/crates.io-index
 201 │ │ darling 0.20.11 registry+https://github.com/rust-lang/crates.io-index
@@ -2496,7 +2496,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'darling'
               └── gororoba_cli_warp v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'darling_core'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:202:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:202:1
     │  
 202 │ ╭ darling_core 0.14.4 registry+https://github.com/rust-lang/crates.io-index
 203 │ │ darling_core 0.20.11 registry+https://github.com/rust-lang/crates.io-index
@@ -2689,7 +2689,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'darling_core'
           └── darling v0.20.11 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'darling_macro'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:204:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:204:1
     │  
 204 │ ╭ darling_macro 0.14.4 registry+https://github.com/rust-lang/crates.io-index
 205 │ │ darling_macro 0.20.11 registry+https://github.com/rust-lang/crates.io-index
@@ -2878,7 +2878,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'darling_macro'
                   └── gororoba_cli_warp v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'digest'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:224:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:224:1
     │  
 224 │ ╭ digest 0.10.7 registry+https://github.com/rust-lang/crates.io-index
 225 │ │ digest 0.11.2 registry+https://github.com/rust-lang/crates.io-index
@@ -3261,7 +3261,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'digest'
               └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'embedded-hal'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:249:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:249:1
     │  
 249 │ ╭ embedded-hal 0.2.7 registry+https://github.com/rust-lang/crates.io-index
 250 │ │ embedded-hal 1.0.0 registry+https://github.com/rust-lang/crates.io-index
@@ -3337,7 +3337,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'embedded-hal'
           └── embassy-time v0.4.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'equator'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:257:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:257:1
     │  
 257 │ ╭ equator 0.2.2 registry+https://github.com/rust-lang/crates.io-index
 258 │ │ equator 0.4.2 registry+https://github.com/rust-lang/crates.io-index
@@ -3866,7 +3866,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'equator'
               └── gororoba_cli_physics v0.1.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'equator-macro'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:260:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:260:1
     │  
 260 │ ╭ equator-macro 0.2.1 registry+https://github.com/rust-lang/crates.io-index
 261 │ │ equator-macro 0.4.2 registry+https://github.com/rust-lang/crates.io-index
@@ -4398,7 +4398,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'equator-macro'
                   └── gororoba_cli_physics v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'foldhash'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:289:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:289:1
     │  
 289 │ ╭ foldhash 0.1.5 registry+https://github.com/rust-lang/crates.io-index
 290 │ │ foldhash 0.2.0 registry+https://github.com/rust-lang/crates.io-index
@@ -4901,7 +4901,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'foldhash'
       └── polars-utils v0.53.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:322:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:322:1
     │  
 322 │ ╭ getrandom 0.2.17 registry+https://github.com/rust-lang/crates.io-index
 323 │ │ getrandom 0.3.4 registry+https://github.com/rust-lang/crates.io-index
@@ -6132,7 +6132,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
               └── gororoba_cli_provenance v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'gif'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:325:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:325:1
     │  
 325 │ ╭ gif 0.12.0 registry+https://github.com/rust-lang/crates.io-index
 326 │ │ gif 0.14.1 registry+https://github.com/rust-lang/crates.io-index
@@ -6330,7 +6330,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'gif'
               └── docpipe v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'hashbrown'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:354:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:354:1
     │  
 354 │ ╭ hashbrown 0.15.5 registry+https://github.com/rust-lang/crates.io-index
 355 │ │ hashbrown 0.16.1 registry+https://github.com/rust-lang/crates.io-index
@@ -6830,7 +6830,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'hashbrown'
               └── rusqlite v0.39.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'image'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:393:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:393:1
     │  
 393 │ ╭ image 0.24.9 registry+https://github.com/rust-lang/crates.io-index
 394 │ │ image 0.25.10 registry+https://github.com/rust-lang/crates.io-index
@@ -7028,7 +7028,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'image'
           └── docpipe v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'itertools'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:406:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:406:1
     │  
 406 │ ╭ itertools 0.11.0 registry+https://github.com/rust-lang/crates.io-index
 407 │ │ itertools 0.13.0 registry+https://github.com/rust-lang/crates.io-index
@@ -7217,7 +7217,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'itertools'
                   └── pdfium-render v0.9.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'jni-sys'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:416:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:416:1
     │  
 416 │ ╭ jni-sys 0.3.1 registry+https://github.com/rust-lang/crates.io-index
 417 │ │ jni-sys 0.4.1 registry+https://github.com/rust-lang/crates.io-index
@@ -7580,7 +7580,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'jni-sys'
               └── ndk v0.9.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'libloading'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:442:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:442:1
     │  
 442 │ ╭ libloading 0.8.9 registry+https://github.com/rust-lang/crates.io-index
 443 │ │ libloading 0.9.0 registry+https://github.com/rust-lang/crates.io-index
@@ -7999,7 +7999,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'libloading'
               └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'lopdf'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:457:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:457:1
     │  
 457 │ ╭ lopdf 0.38.0 registry+https://github.com/rust-lang/crates.io-index
 458 │ │ lopdf 0.39.0 registry+https://github.com/rust-lang/crates.io-index
@@ -8021,7 +8021,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'lopdf'
       └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'md-5'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:472:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:472:1
     │  
 472 │ ╭ md-5 0.10.6 registry+https://github.com/rust-lang/crates.io-index
 473 │ │ md-5 0.11.0 registry+https://github.com/rust-lang/crates.io-index
@@ -8044,7 +8044,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'md-5'
       └── gororoba_cli_data v0.1.0
 
 warning[duplicate]: found 2 duplicate entries for crate 'nalgebra'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:487:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:487:1
     │  
 487 │ ╭ nalgebra 0.33.3 registry+https://github.com/rust-lang/crates.io-index
 488 │ │ nalgebra 0.34.2 registry+https://github.com/rust-lang/crates.io-index
@@ -8410,7 +8410,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'nalgebra'
       └── verified_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'nalgebra-macros'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:489:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:489:1
     │  
 489 │ ╭ nalgebra-macros 0.2.2 registry+https://github.com/rust-lang/crates.io-index
 490 │ │ nalgebra-macros 0.3.0 registry+https://github.com/rust-lang/crates.io-index
@@ -8778,7 +8778,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'nalgebra-macros'
           └── verified_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'ndarray'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:500:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:500:1
     │  
 500 │ ╭ ndarray 0.16.1 registry+https://github.com/rust-lang/crates.io-index
 501 │ │ ndarray 0.17.2 registry+https://github.com/rust-lang/crates.io-index
@@ -9125,7 +9125,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'ndarray'
           └── gororoba_cli_physics v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'ordered-float'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:547:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:547:1
     │  
 547 │ ╭ ordered-float 2.10.1 registry+https://github.com/rust-lang/crates.io-index
 548 │ │ ordered-float 5.3.0 registry+https://github.com/rust-lang/crates.io-index
@@ -9454,7 +9454,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'ordered-float'
               └── (dev) sign_imbalance v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'phf'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:573:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:573:1
     │  
 573 │ ╭ phf 0.12.1 registry+https://github.com/rust-lang/crates.io-index
 574 │ │ phf 0.13.1 registry+https://github.com/rust-lang/crates.io-index
@@ -9505,7 +9505,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'phf'
                   └── scraper v0.26.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'phf_shared'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:578:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:578:1
     │  
 578 │ ╭ phf_shared 0.12.1 registry+https://github.com/rust-lang/crates.io-index
 579 │ │ phf_shared 0.13.1 registry+https://github.com/rust-lang/crates.io-index
@@ -9571,7 +9571,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'phf_shared'
       └── string_cache_codegen v0.6.1 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'png'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:590:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:590:1
     │  
 590 │ ╭ png 0.17.16 registry+https://github.com/rust-lang/crates.io-index
 591 │ │ png 0.18.1 registry+https://github.com/rust-lang/crates.io-index
@@ -9771,7 +9771,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'png'
               └── docpipe v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'r-efi'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:642:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:642:1
     │  
 642 │ ╭ r-efi 5.3.0 registry+https://github.com/rust-lang/crates.io-index
 643 │ │ r-efi 6.0.0 registry+https://github.com/rust-lang/crates.io-index
@@ -10550,7 +10550,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'r-efi'
                   └── gororoba_cli_provenance v0.1.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'rand'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:645:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:645:1
     │  
 645 │ ╭ rand 0.8.5 registry+https://github.com/rust-lang/crates.io-index
 646 │ │ rand 0.9.2 registry+https://github.com/rust-lang/crates.io-index
@@ -11385,7 +11385,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'rand'
       └── verified_core v0.1.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'rand_chacha'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:648:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:648:1
     │  
 648 │ ╭ rand_chacha 0.3.1 registry+https://github.com/rust-lang/crates.io-index
 649 │ │ rand_chacha 0.9.0 registry+https://github.com/rust-lang/crates.io-index
@@ -12195,7 +12195,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'rand_chacha'
       └── stats_core v0.1.0 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'rand_core'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:651:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:651:1
     │  
 651 │ ╭ rand_core 0.6.4 registry+https://github.com/rust-lang/crates.io-index
 652 │ │ rand_core 0.9.5 registry+https://github.com/rust-lang/crates.io-index
@@ -13152,7 +13152,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'rand_core'
           └── diffusionx v0.11.3 (*)
 
 warning[duplicate]: found 3 duplicate entries for crate 'rand_distr'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:654:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:654:1
     │  
 654 │ ╭ rand_distr 0.4.3 registry+https://github.com/rust-lang/crates.io-index
 655 │ │ rand_distr 0.5.1 registry+https://github.com/rust-lang/crates.io-index
@@ -13682,7 +13682,7 @@ warning[duplicate]: found 3 duplicate entries for crate 'rand_distr'
       └── stats_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'rand_xoshiro'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:658:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:658:1
     │  
 658 │ ╭ rand_xoshiro 0.7.0 registry+https://github.com/rust-lang/crates.io-index
 659 │ │ rand_xoshiro 0.8.0 registry+https://github.com/rust-lang/crates.io-index
@@ -14006,7 +14006,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'rand_xoshiro'
               └── (dev) verified_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'redox_syscall'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:671:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:671:1
     │  
 671 │ ╭ redox_syscall 0.5.18 registry+https://github.com/rust-lang/crates.io-index
 672 │ │ redox_syscall 0.7.3 registry+https://github.com/rust-lang/crates.io-index
@@ -14310,7 +14310,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'redox_syscall'
                               └── gororoba_cli_warp v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'rustc-hash'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:686:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:686:1
     │  
 686 │ ╭ rustc-hash 1.1.0 registry+https://github.com/rust-lang/crates.io-index
 687 │ │ rustc-hash 2.1.2 registry+https://github.com/rust-lang/crates.io-index
@@ -14332,7 +14332,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'rustc-hash'
                   └── gororoba_cli_provenance v0.1.0
 
 warning[duplicate]: found 2 duplicate entries for crate 'safe_arch'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:702:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:702:1
     │  
 702 │ ╭ safe_arch 0.7.4 registry+https://github.com/rust-lang/crates.io-index
 703 │ │ safe_arch 1.0.0 registry+https://github.com/rust-lang/crates.io-index
@@ -14713,7 +14713,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'safe_arch'
           └── materials_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'sha2'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:730:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:730:1
     │  
 730 │ ╭ sha2 0.10.9 registry+https://github.com/rust-lang/crates.io-index
 731 │ │ sha2 0.11.0 registry+https://github.com/rust-lang/crates.io-index
@@ -15077,7 +15077,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'sha2'
           └── gororoba_cli_data v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'strsim'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:772:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:772:1
     │  
 772 │ ╭ strsim 0.10.0 registry+https://github.com/rust-lang/crates.io-index
 773 │ │ strsim 0.11.1 registry+https://github.com/rust-lang/crates.io-index
@@ -15448,7 +15448,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'strsim'
       └── lit_search v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'strum_macros'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:775:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:775:1
     │  
 775 │ ╭ strum_macros 0.27.2 registry+https://github.com/rust-lang/crates.io-index
 776 │ │ strum_macros 0.28.0 registry+https://github.com/rust-lang/crates.io-index
@@ -15499,7 +15499,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'strum_macros'
               └── gororoba_cli_warp v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'syn'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:779:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:779:1
     │  
 779 │ ╭ syn 1.0.109 registry+https://github.com/rust-lang/crates.io-index
 780 │ │ syn 2.0.117 registry+https://github.com/rust-lang/crates.io-index
@@ -17141,7 +17141,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'syn'
           └── zerovec v0.11.6 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:792:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:792:1
     │  
 792 │ ╭ thiserror 1.0.69 registry+https://github.com/rust-lang/crates.io-index
 793 │ │ thiserror 2.0.18 registry+https://github.com/rust-lang/crates.io-index
@@ -17656,7 +17656,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
       └── unpdf v0.2.4 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:794:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:794:1
     │  
 794 │ ╭ thiserror-impl 1.0.69 registry+https://github.com/rust-lang/crates.io-index
 795 │ │ thiserror-impl 2.0.18 registry+https://github.com/rust-lang/crates.io-index
@@ -18173,7 +18173,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
           └── unpdf v0.2.4 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'ttf-parser'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:828:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:828:1
     │  
 828 │ ╭ ttf-parser 0.20.0 registry+https://github.com/rust-lang/crates.io-index
 829 │ │ ttf-parser 0.25.1 registry+https://github.com/rust-lang/crates.io-index
@@ -18380,7 +18380,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'ttf-parser'
                               └── gororoba_cli v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'web-time'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:891:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:891:1
     │  
 891 │ ╭ web-time 0.2.4 registry+https://github.com/rust-lang/crates.io-index
 892 │ │ web-time 1.1.0 registry+https://github.com/rust-lang/crates.io-index
@@ -18737,7 +18737,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'web-time'
               └── gororoba_cli_physics v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'wide'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:898:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:898:1
     │  
 898 │ ╭ wide 0.7.33 registry+https://github.com/rust-lang/crates.io-index
 899 │ │ wide 1.2.0 registry+https://github.com/rust-lang/crates.io-index
@@ -19116,7 +19116,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'wide'
       └── materials_core v0.1.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows-link'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:911:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:911:1
     │  
 911 │ ╭ windows-link 0.1.3 registry+https://github.com/rust-lang/crates.io-index
 912 │ │ windows-link 0.2.1 registry+https://github.com/rust-lang/crates.io-index
@@ -20026,7 +20026,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows-link'
           └── windows-future v0.3.2 (*)
 
 warning[duplicate]: found 5 duplicate entries for crate 'windows-sys'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:917:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:917:1
     │  
 917 │ ╭ windows-sys 0.42.0 registry+https://github.com/rust-lang/crates.io-index
 918 │ │ windows-sys 0.45.0 registry+https://github.com/rust-lang/crates.io-index
@@ -21103,7 +21103,7 @@ warning[duplicate]: found 5 duplicate entries for crate 'windows-sys'
                   └── hdf5-metno v0.12.4 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows-targets'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:922:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:922:1
     │  
 922 │ ╭ windows-targets 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 923 │ │ windows-targets 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -21525,7 +21525,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows-targets'
                   └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_aarch64_gnullvm'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:925:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:925:1
     │  
 925 │ ╭ windows_aarch64_gnullvm 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 926 │ │ windows_aarch64_gnullvm 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -21962,7 +21962,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_aarch64_gnullvm
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_aarch64_msvc'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:927:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:927:1
     │  
 927 │ ╭ windows_aarch64_msvc 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 928 │ │ windows_aarch64_msvc 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -22399,7 +22399,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_aarch64_msvc'
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_i686_gnu'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:929:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:929:1
     │  
 929 │ ╭ windows_i686_gnu 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 930 │ │ windows_i686_gnu 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -22836,7 +22836,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_i686_gnu'
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_i686_msvc'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:932:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:932:1
     │  
 932 │ ╭ windows_i686_msvc 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 933 │ │ windows_i686_msvc 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -23273,7 +23273,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_i686_msvc'
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_gnu'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:934:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:934:1
     │  
 934 │ ╭ windows_x86_64_gnu 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 935 │ │ windows_x86_64_gnu 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -23710,7 +23710,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_gnu'
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_gnullvm'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:936:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:936:1
     │  
 936 │ ╭ windows_x86_64_gnullvm 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 937 │ │ windows_x86_64_gnullvm 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -24147,7 +24147,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_gnullvm'
                       └── polars-time v0.53.0 (*)
 
 warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_msvc'
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:938:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:938:1
     │  
 938 │ ╭ windows_x86_64_msvc 0.42.2 registry+https://github.com/rust-lang/crates.io-index
 939 │ │ windows_x86_64_msvc 0.52.6 registry+https://github.com/rust-lang/crates.io-index
@@ -24584,7 +24584,7 @@ warning[duplicate]: found 2 duplicate entries for crate 'windows_x86_64_msvc'
                       └── polars-time v0.53.0 (*)
 
 error[unmaintained]: core2 is unmaintained, all versions yanked
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:171:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:171:1
     │
 171 │ core2 0.4.0 registry+https://github.com/rust-lang/crates.io-index
     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unmaintained advisory detected
@@ -24617,7 +24617,7 @@ error[unmaintained]: core2 is unmaintained, all versions yanked
                           └── docpipe v0.1.0 (*)
 
 error[vulnerability]: Reachable panic in certificate revocation list parsing
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:698:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:698:1
     │
 698 │ rustls-webpki 0.103.10 registry+https://github.com/rust-lang/crates.io-index
     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
@@ -24819,7 +24819,7 @@ error[vulnerability]: Reachable panic in certificate revocation list parsing
       └── rustls-platform-verifier v0.6.2 (*)
 
 warning[yanked]: detected yanked crate (try `cargo update -p fastrand`)
-    ┌─ /home/eirikr/Github/open_gororoba/Cargo.lock:273:1
+    ┌─ /home/worker/Github/open_gororoba/Cargo.lock:273:1
     │
 273 │ fastrand 2.4.0 registry+https://github.com/rust-lang/crates.io-index
     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version

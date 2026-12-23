@@ -9,7 +9,7 @@ fits_or_simulations = 0
 [discovery]
 searched = ["Primary checkout data/papers recursive filename inventory including ignored files", "Isolated worktree data/papers recursive filename inventory including ignored files", "Retained QGP source/history receipts"]
 local_result = "The named inventories contain the2411.13258 proceedings, but yield zero matching filenames for1703.10852 or2212.01324 or their source titles."
-proceedings_path = "/home/eirikr/Github/open_gororoba/data/papers/corpus/arxiv_2411.13258_arleo_falmagne_2024_nene_predictions.pdf"
+proceedings_path = "/home/worker/Github/open_gororoba/data/papers/corpus/arxiv_2411.13258_arleo_falmagne_2024_nene_predictions.pdf"
 proceedings_sha256 = "b9f0db61ad9cc06ccabcdcdfb0a8cee407b2e282f1116c4b1658ed376d015b03"
 reference_route = "Proceedings reference1 identifies1703.10852; reference2 identifies2212.01324 as PRD109L051503. Exact primary references were retrieved only after the bounded local search."
 

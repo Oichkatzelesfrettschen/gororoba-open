@@ -1,9 +1,9 @@
 generated_at_utc = "2026-08-03T01:35:41.871952591+00:00"
-source_claims_toml = "/home/eirikr/Github/open_gororoba/registry/claims.toml"
-source_experiments_toml = "/home/eirikr/Github/open_gororoba/registry/experiments.toml"
-source_claims_tasks_toml = "/home/eirikr/Github/open_gororoba/registry/claims_tasks.toml"
-source_claim_tickets_toml = "/home/eirikr/Github/open_gororoba/registry/claim_tickets.toml"
-source_insights_toml = "/home/eirikr/Github/open_gororoba/registry/insights.toml"
+source_claims_toml = "/home/worker/Github/open_gororoba/registry/claims.toml"
+source_experiments_toml = "/home/worker/Github/open_gororoba/registry/experiments.toml"
+source_claims_tasks_toml = "/home/worker/Github/open_gororoba/registry/claims_tasks.toml"
+source_claim_tickets_toml = "/home/worker/Github/open_gororoba/registry/claim_tickets.toml"
+source_insights_toml = "/home/worker/Github/open_gororoba/registry/insights.toml"
 all_claim_count = 1448
 superseded_claim_ids = [
     "C-044",

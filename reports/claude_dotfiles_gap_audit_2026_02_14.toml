@@ -11,7 +11,7 @@ finding_count = 6
 id = "CDG-001"
 severity = "high"
 title = "Stale project path in ~/.claude.json"
-evidence = "~/.claude.json references /home/eirikr/Github/open_gororoba/convos, which is absent."
+evidence = "~/.claude.json references /home/worker/Github/open_gororoba/convos, which is absent."
 risk = "Project metadata traversal can fail or silently skip expected memory context."
 recommended_action = "Remove stale convos path or recreate directory with explicit ownership."
 

@@ -1,6 +1,6 @@
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 7.15s
-     Running unittests src/bin/euclid_df_sweep.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/euclid_df_sweep-9e9df5fac574339f)
+     Running unittests src/bin/euclid_df_sweep.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/euclid_df_sweep-9e9df5fac574339f)
 
 running 3 tests
 test null_design_tests::collapsed_controls_are_rejected ... ok

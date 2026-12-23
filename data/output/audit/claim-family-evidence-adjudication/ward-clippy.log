@@ -23,12 +23,12 @@
     Checking nalgebra v0.34.2
     Checking nalgebra v0.33.3
     Checking gauss-quad v0.3.1
-    Checking verified_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
+    Checking verified_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
     Checking ode_solvers v0.6.1
-    Checking cd_kernel v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
+    Checking cd_kernel v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
     Checking diffusionx v0.11.3
-    Checking moreno_1997 v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
-    Checking algebra_analysis v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
-    Checking gororoba_algebra v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_algebra)
-    Checking gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+    Checking moreno_1997 v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
+    Checking algebra_analysis v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
+    Checking gororoba_algebra v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_algebra)
+    Checking gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 13.26s

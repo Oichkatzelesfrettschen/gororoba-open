@@ -1,7 +1,7 @@
-make: Entering directory '/home/eirikr/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
+make: Entering directory '/home/worker/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
 make --keep-going -f Makefile.rocq all \
-	COQEXTRAFLAGS="-R "/home/eirikr/.opam/rocq-9.3/lib/coq/user-contrib/Flocq" Flocq" VDFILE_FLAGS="-f _RocqProject"
-make[1]: Entering directory '/home/eirikr/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
+	COQEXTRAFLAGS="-R "/home/worker/.opam/rocq-9.3/lib/coq/user-contrib/Flocq" Flocq" VDFILE_FLAGS="-f _RocqProject"
+make[1]: Entering directory '/home/worker/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
 ROCQ DEP VFILES
 ROCQ compile theories/Prelude.v
 ROCQ compile theories/FiniteBijection.v
@@ -1315,5 +1315,5 @@ ROCQ compile theories/Brown1972ChapterVII.v
 ROCQ compile theories/Brown1972.v
 ROCQ compile verified/C1635_SedenionDriverSemantics.v
 ROCQ DEP VFILES
-make[1]: Leaving directory '/home/eirikr/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
-make: Leaving directory '/home/eirikr/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
+make[1]: Leaving directory '/home/worker/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'
+make: Leaving directory '/home/worker/.codex/worktrees/cd-associator-census-transport/open_gororoba/proofs'

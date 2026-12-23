@@ -1,6 +1,6 @@
-   Compiling optics_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
+   Compiling optics_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 3.00s
-     Running tests/ruan_fan_landmark_precision.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ruan_fan_landmark_precision-c3f4666b593ce525)
+     Running tests/ruan_fan_landmark_precision.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ruan_fan_landmark_precision-c3f4666b593ce525)
 
 running 1 test
 signed-minus-weighted scattering=3.22958326748334912e-12 absorption=3.32672778213805032e-12

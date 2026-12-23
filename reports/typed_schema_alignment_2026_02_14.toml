@@ -38,8 +38,8 @@ items = [
 command = "cargo check -p data_core -p gororoba_cli --bin registry-check"
 exit_code = 0
 stdout_stderr_snippet = '''
-Checking data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-Checking gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Checking data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+Checking gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
 Finished `dev` profile [optimized + debuginfo] target(s) in 0.70s
 '''
 

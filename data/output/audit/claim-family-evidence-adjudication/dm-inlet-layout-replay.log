@@ -1,6 +1,6 @@
-   Compiling lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
+   Compiling lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
     Finished `validation` profile [optimized + debuginfo] target(s) in 10.63s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/lbm_3d-f18755fdcd505c1c)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/lbm_3d-f18755fdcd505c1c)
 
 running 17 tests
 test boundary::tests::aosoa_inlet_matches_aos_and_preserves_interior_sentinels ... ok

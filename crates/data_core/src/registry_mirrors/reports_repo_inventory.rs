@@ -34,7 +34,7 @@
 //!
 //! # Repo Inventory (2026-02-01)
 //!
-//! Scope: `/home/eirikr/Playground/ChatGPT Experiments`
+//! Scope: `/home/worker/Playground/ChatGPT Experiments`
 //!
 //! ## Top-level directories (depth<=2)
 //!

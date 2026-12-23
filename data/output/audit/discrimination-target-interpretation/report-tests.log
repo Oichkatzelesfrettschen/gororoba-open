@@ -1,6 +1,6 @@
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_physics)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 6.72s
-     Running unittests src/bin/staples_causal_validation.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/staples_causal_validation-24bf6929a0bb628e)
+     Running unittests src/bin/staples_causal_validation.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/staples_causal_validation-24bf6929a0bb628e)
 
 running 21 tests
 test control_uncertainty::tests::absent_kernels_and_unset_margin_cannot_establish_equivalence ... ok

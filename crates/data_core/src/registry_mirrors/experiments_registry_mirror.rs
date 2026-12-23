@@ -4466,7 +4466,7 @@
 //!
 //! Run command:
 //! ```bash
-//! /usr/bin/rocq compile -Q /home/eirikr/Github/open_gororoba/proofs/theories OpenGororoba -Q .cache/moreno-proof-check '' -o .cache/moreno-proof-check/moreno_proof_assumption_query.vo data/output/audit/claim-family-evidence-adjudication/moreno_proof_assumption_query.v
+//! /usr/bin/rocq compile -Q /home/worker/Github/open_gororoba/proofs/theories OpenGororoba -Q .cache/moreno-proof-check '' -o .cache/moreno-proof-check/moreno_proof_assumption_query.vo data/output/audit/claim-family-evidence-adjudication/moreno_proof_assumption_query.v
 //! ```
 //!
 //! ## E-289: Ruan-Fan retained producer replay and source receipt reconciliation

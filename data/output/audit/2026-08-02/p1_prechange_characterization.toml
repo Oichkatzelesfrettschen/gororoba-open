@@ -8,7 +8,7 @@ scope = "tensor-valued photon-graviton Ward verification only"
 excluded_lanes = ["photon-graviton TCMT", "Mie", "SFWM", "heliosphere", "LBM", "ultrametric", "GPU", "algebra-family consolidation", "WS-CLAIM-TRANSITION-001"]
 
 [checkout]
-worktree = "/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward"
+worktree = "/home/worker/Github/open_gororoba-photon-graviton-tensor-ward"
 branch = "agent/photon-graviton-tensor-ward"
 head_sha = "53f4e7c1926fe7a39ebf81c4aacb23bc240d9dce"
 origin_main_sha = "53f4e7c1926fe7a39ebf81c4aacb23bc240d9dce"

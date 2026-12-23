@@ -1,5 +1,5 @@
 P2C1 validation rerun
-worktree=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
+worktree=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
 head=6b0b0acf297bd8b83b89ddd40c0700e8a81e1778
 
 COMMAND git diff --check
@@ -1515,7 +1515,7 @@ COMMAND env CARGO_TARGET_DIR=.cache/exp-p2c1-target cargo clippy -p optics_core 
 EXIT_CODE=0
 
 COMMAND env CARGO_TARGET_DIR=.cache/exp-p2c1-target cargo clippy -p gororoba_cli_physics --all-targets --profile validation -- -D warnings
-    Checking gororoba_cli_physics v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
+    Checking gororoba_cli_physics v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 18.27s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
@@ -1539,7 +1539,7 @@ test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 EXIT_CODE=0
 
 COMMAND env CARGO_TARGET_DIR=.cache/exp-p2c1-target cargo test -p optics_core sfwm_source --lib --profile validation -- --nocapture
-   Compiling optics_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
+   Compiling optics_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 9.20s
      Running unittests src/lib.rs (.cache/exp-p2c1-target/validation/deps/optics_core-eb32877b9b0a937d)
 
@@ -1741,14 +1741,14 @@ COMMAND make registry-integrity
     Finished `validation` profile [optimized + debuginfo] target(s) in 1.56s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
 Wrote registry-integrity registry lane artifacts (canonical registry-integrity tool): conflict_markers=108 lacunae=193 schema_signatures=13
 EXIT_CODE=0
 
 COMMAND make validate-registry
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
 claims=1478
 insights=183
 experiments=232
@@ -1757,9 +1757,9 @@ binaries=496
 theorems=162
 kernel_checked_claims=161
 proof_files=298
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
 project-counter-sync: already synchronized
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=135 on_disk=135
 [done] verify-inventory-toml-first
@@ -1769,7 +1769,7 @@ PASS: markdown owner map valid
   archived=1
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16037 insights=29 experiments=1650 sources=54 datasets=136
@@ -1799,20 +1799,20 @@ PASS: markdown removal policy
   active=134
   archived=1
 [done] markdown-removal-policy
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
 WARN: payload files not built yet (stub), skipping payload checks
 OK: semantic-atoms registry lane verified. claims=1478 edges=5475 equations=450 symbols=870 proof_skeletons=1484 markdown_docs=0 markdown_chunks=0
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
 OK: canonical evidence-provenance registries verified. derivations=4478 bibliography_normalized=442 provenance_records=276 narrative_paragraphs=1992
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
 OK: registry-integrity registry lane verified (canonical registry-integrity tool). markers=108 lacunae=193
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
 OK: execution-planning registry lane verified (canonical registry-verify-execution-planning script). experiments=232 lineages=232 edges=1113 workstreams=15 todo=69 actions=38 req_modules=14 mr_packages=144
 OK: registry validation completed in one tool session.
 EXIT_CODE=0
 
 COMMAND make registry-verify-control-plane
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p gororoba_cli_data --bin markdown-registry -- verify-origin-audit
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p gororoba_cli_data --bin markdown-registry -- verify-origin-audit
     Finished `release` profile [optimized] target(s) in 0.55s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
@@ -1828,7 +1828,7 @@ make: *** [Makefile:1509: registry-verify-markdown-origin] Error 2
 EXIT_CODE=2
 
 P2C1 canonical validation resume after inherited legacy-lane blocker
-worktree=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
+worktree=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
 head=6b0b0acf297bd8b83b89ddd40c0700e8a81e1778
 
 COMMAND git diff --check
@@ -3568,14 +3568,14 @@ COMMAND make registry-integrity
     Finished `validation` profile [optimized + debuginfo] target(s) in 1.08s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
 Wrote registry-integrity registry lane artifacts (canonical registry-integrity tool): conflict_markers=108 lacunae=193 schema_signatures=13
 EXIT_CODE=0
 
 COMMAND make validate-registry
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
 claims=1478
 insights=183
 experiments=232
@@ -3584,9 +3584,9 @@ binaries=496
 theorems=162
 kernel_checked_claims=161
 proof_files=298
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
 project-counter-sync: already synchronized
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=135 on_disk=135
 [done] verify-inventory-toml-first
@@ -3596,7 +3596,7 @@ PASS: markdown owner map valid
   archived=1
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16037 insights=29 experiments=1650 sources=54 datasets=136
@@ -3626,26 +3626,26 @@ PASS: markdown removal policy
   active=134
   archived=1
 [done] markdown-removal-policy
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
 WARN: payload files not built yet (stub), skipping payload checks
 OK: semantic-atoms registry lane verified. claims=1478 edges=5475 equations=450 symbols=870 proof_skeletons=1484 markdown_docs=0 markdown_chunks=0
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
 OK: canonical evidence-provenance registries verified. derivations=4478 bibliography_normalized=442 provenance_records=276 narrative_paragraphs=1992
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
 OK: registry-integrity registry lane verified (canonical registry-integrity tool). markers=108 lacunae=193
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
 OK: execution-planning registry lane verified (canonical registry-verify-execution-planning script). experiments=232 lineages=232 edges=1113 workstreams=15 todo=69 actions=38 req_modules=14 mr_packages=144
 OK: registry validation completed in one tool session.
 EXIT_CODE=0
 
 COMMAND make ansi-check
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- ansi-check --check
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- ansi-check --check
     Finished `release` profile [optimized] target(s) in 0.17s
      Running `.cache/gate-target/release/repo-utilities ansi-check --check`
 EXIT_CODE=0
 
 COMMAND make terminology-gate
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- terminology-gate
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- terminology-gate
     Finished `release` profile [optimized] target(s) in 0.20s
      Running `.cache/gate-target/release/repo-utilities terminology-gate`
 [1m[32mOK: terminology gate passed (8 banned patterns, 8949 files scanned, engine=ripgrep).[0m
@@ -3653,14 +3653,14 @@ EXIT_CODE=0
 
 COMMAND make validate-repository-fast
 make validation-tools
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [validation-tools] building routing and xtask tools in one Cargo session
     Finished `validation` profile [optimized + debuginfo] target(s) in 0.64s
 [validation-tools] refreshing host-profile snapshot (xtask source changed)
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-OK: validation-tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/xtask validate-repository --fast
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+OK: validation-tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/xtask validate-repository --fast
 Wrote: reports/validation/2026-08-04/214052/summary.md
 OK: fast repository validation completed.
 EXIT_CODE=0
@@ -3676,22 +3676,22 @@ COMMAND make validate-local
 [ci-routing] run_governance=True
 [ci-routing] run_check=True
 [ci-routing] scope=-p algebra_analysis -p algebra_experimental -p cd_kernel -p cd_spin_bridge -p control_core -p cosmology_core -p data_core -p flavor_lifts -p gororoba_algebra -p gororoba_cli -p gororoba_cli_algebra -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_cli_provenance -p gororoba_cli_quantum -p gororoba_cli_warp -p gororoba_engine -p gororoba_structurable -p gr_core -p lattice_filtration -p lbm_3d -p lbm_3d_cuda -p lbm_vulkan -p manga_experiments -p materials_core -p neural_homotopy -p optics_core -p pathion_ellip -p quantum_core -p sign_imbalance -p spectral_core -p spin_tomography_core -p stats_core -p surreal_algebra -p verified_core
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [1m[32mOK: terminology gate passed (8 banned patterns, 8949 files scanned, engine=ripgrep).[0m
 make verify-no-reports-writes
-make[2]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[2]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 make[2]: Nothing to be done for 'verify-no-reports-writes'.
-make[2]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[2]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 OK: fast shared check suite complete.
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [validate-local] rust scope: -p algebra_analysis -p algebra_experimental -p cd_kernel -p cd_spin_bridge -p control_core -p cosmology_core -p data_core -p flavor_lifts -p gororoba_algebra -p gororoba_cli -p gororoba_cli_algebra -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_cli_provenance -p gororoba_cli_quantum -p gororoba_cli_warp -p gororoba_engine -p gororoba_structurable -p gr_core -p lattice_filtration -p lbm_3d -p lbm_3d_cuda -p lbm_vulkan -p manga_experiments -p materials_core -p neural_homotopy -p optics_core -p pathion_ellip -p quantum_core -p sign_imbalance -p spectral_core -p spin_tomography_core -p stats_core -p surreal_algebra -p verified_core
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 # workspace-routing source lives beside the data CLI, but
 # rust-regression-scoped builds it through the slim governance proxy binary.
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -3719,9 +3719,9 @@ make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm
 [rust-regression-scoped] clippy scope: -p gororoba_cli_physics -p optics_core
 [rust-regression-scoped] nextest scope: -p gororoba_cli_physics -p optics_core (scope_mode=direct kinds=--lib)
     Checking libsqlite3-sys v0.37.0
-    Checking optics_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
+    Checking optics_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
     Checking rusqlite v0.39.0
-    Checking gororoba_cli_physics v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
+    Checking gororoba_cli_physics v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
     Finished `dev` profile [optimized + debuginfo] target(s) in 19.41s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
@@ -3950,7 +3950,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling rand v0.10.1
    Compiling block-buffer v0.12.0
    Compiling crypto-common v0.2.2
-   Compiling gororoba_gpu_bridge v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_bridge)
+   Compiling gororoba_gpu_bridge v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_bridge)
    Compiling synstructure v0.13.2
    Compiling web-time v1.1.0
    Compiling object v0.37.3
@@ -3996,7 +3996,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling funty v2.0.0
    Compiling lazy_static v1.5.0
    Compiling nalgebra v0.34.2
-   Compiling cd_kernel v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_kernel)
+   Compiling cd_kernel v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_kernel)
    Compiling fnv v1.0.7
    Compiling yoke v0.8.2
    Compiling fwht v0.1.0 (https://github.com/Oichkatzelesfrettschen/cratesgororobas?rev=28b5310d3a6755b81b7c1ceb79f9f79f67f1af70#28b5310d)
@@ -4043,7 +4043,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling petgraph v0.8.3
    Compiling pest_generator v2.8.6
    Compiling gauss-quad v0.3.1
-   Compiling verified_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/verified_core)
+   Compiling verified_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/verified_core)
    Compiling mimalloc v0.1.48
    Compiling tinystr v0.8.3
    Compiling interpol v0.2.1
@@ -4076,12 +4076,12 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling atlas-embeddings v0.1.1
    Compiling potential_utf v0.1.5
    Compiling zerotrie v0.2.4
-   Compiling moreno_1997 v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/moreno_1997)
+   Compiling moreno_1997 v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/moreno_1997)
    Compiling block-buffer v0.10.4
    Compiling equator-macro v0.2.1
    Compiling atomic-wait v1.1.0
    Compiling libloading v0.8.9
-   Compiling algebra_analysis v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_analysis)
+   Compiling algebra_analysis v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_analysis)
    Compiling alloc-no-stdlib v2.0.4
    Compiling strsim v0.10.0
    Compiling utf8_iter v1.0.4
@@ -4098,7 +4098,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling icu_provider v2.2.0
    Compiling digest v0.10.7
    Compiling py_literal v0.4.0
-   Compiling gororoba_algebra v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_algebra)
+   Compiling gororoba_algebra v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_algebra)
    Compiling rustls-webpki v0.103.13
    Compiling derive_more-impl v2.1.1
    Compiling http-body v1.0.1
@@ -4170,7 +4170,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling burn-std v0.20.1
    Compiling lexical-parse-float v1.0.6
    Compiling form_urlencoded v1.2.2
-   Compiling gororoba_structurable v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_structurable)
+   Compiling gororoba_structurable v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_structurable)
    Compiling argmin-math v0.5.1
    Compiling snafu-derive v0.9.0
    Compiling inout v0.1.4
@@ -4247,7 +4247,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling sha1 v0.10.6
    Compiling enum_dispatch v0.3.13
    Compiling webpki-roots v1.0.6
-   Compiling gororoba_contracts v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_contracts)
+   Compiling gororoba_contracts v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_contracts)
    Compiling serde-big-array v0.5.1
    Compiling itertools v0.11.0
    Compiling amd v0.2.2
@@ -4256,7 +4256,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling zstd v0.13.3
    Compiling memoffset v0.6.5
    Compiling typed-path v0.12.3
-   Compiling gororoba_sparse_grid v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_sparse_grid)
+   Compiling gororoba_sparse_grid v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_sparse_grid)
    Compiling ppmd-rust v1.4.0
    Compiling crunchy v0.2.4
    Compiling utf8-zero v0.8.1
@@ -4266,14 +4266,14 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling ureq v3.3.0
    Compiling tar v0.4.45
    Compiling darling_core v0.20.11
-   Compiling flavor_lifts v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/flavor_lifts)
+   Compiling flavor_lifts v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/flavor_lifts)
    Compiling zip v8.5.0
-   Compiling gr_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gr_core)
+   Compiling gr_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gr_core)
    Compiling reqwest v0.13.2
    Compiling fitsio v0.21.1
-   Compiling algebra_experimental v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_experimental)
+   Compiling algebra_experimental v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_experimental)
    Compiling statrs v0.18.0
-   Compiling lbm_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_core)
+   Compiling lbm_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_core)
    Compiling backon v1.6.0
    Compiling fdeflate v0.3.7
    Compiling wayland-sys v0.29.5
@@ -4282,10 +4282,10 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling tiny-keccak v2.0.2
    Compiling kodama v0.3.0
    Compiling darling_macro v0.20.11
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_core)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_core)
    Compiling rmp v0.8.15
    Compiling colored v3.1.1
-   Compiling stats_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/stats_core)
+   Compiling stats_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/stats_core)
    Compiling unty v0.0.4
    Compiling utf8parse v0.2.2
    Compiling anstyle-parse v1.0.0
@@ -4323,7 +4323,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling moddef v0.3.0
    Compiling option-ext v0.2.0
    Compiling hexf-parse v0.2.1
-   Compiling quantum_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/quantum_core)
+   Compiling quantum_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/quantum_core)
    Compiling scoped-tls v1.0.1
    Compiling arrow-schema v58.1.0
    Compiling json v0.12.4
@@ -4336,9 +4336,9 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling libsqlite3-sys v0.37.0
    Compiling periodic-table-on-an-enum v0.3.2
    Compiling dirs-sys v0.5.0
-   Compiling cosmology_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmology_core)
+   Compiling cosmology_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmology_core)
    Compiling proc-macro-error2 v2.0.1
-   Compiling materials_data v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_data)
+   Compiling materials_data v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_data)
    Compiling const-random v0.1.18
    Compiling png v0.17.16
    Compiling burn-autodiff v0.20.1
@@ -4350,7 +4350,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling pxfm v0.1.28
    Compiling jpeg-decoder v0.3.2
    Compiling bytecount v0.6.9
-   Compiling gororoba_gpu_readback v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_readback)
+   Compiling gororoba_gpu_readback v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_readback)
    Compiling font-kit v0.14.3
    Compiling zune-core v0.5.1
    Compiling atomic_float v1.1.0
@@ -4363,7 +4363,7 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling image v0.24.9
    Compiling moxcms v0.8.1
    Compiling gif v0.12.0
-   Compiling sign_imbalance v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/sign_imbalance)
+   Compiling sign_imbalance v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/sign_imbalance)
    Compiling pathfinder_geometry v0.5.1
    Compiling tabled_derive v0.11.0
    Compiling dirs v6.0.0
@@ -4399,15 +4399,15 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling env_logger v0.11.10
    Compiling arrow-select v58.1.0
    Compiling tabled v0.20.0
-   Compiling gororoba_gpu_vulkan v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_vulkan)
+   Compiling gororoba_gpu_vulkan v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_vulkan)
    Compiling plotters-bitmap v0.3.7
    Compiling plotters-svg v0.3.7
-   Compiling gororoba_view_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_core)
+   Compiling gororoba_view_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_core)
    Compiling tempfile v3.27.0
-   Compiling spin_tomography_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spin_tomography_core)
+   Compiling spin_tomography_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spin_tomography_core)
    Compiling clap_derive v4.6.0
-   Compiling optics_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
-   Compiling cosmic_scheduler v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmic_scheduler)
+   Compiling optics_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
+   Compiling cosmic_scheduler v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmic_scheduler)
    Compiling hashlink v0.11.0
    Compiling adjustp v0.1.6
    Compiling raw-window-handle v0.6.2
@@ -4415,26 +4415,26 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
    Compiling ttf-parser v0.20.0
    Compiling fallible-streaming-iterator v0.1.9
    Compiling arrow-ipc v58.1.0
-   Compiling spectral_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spectral_core)
-   Compiling lbm_3d v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_3d)
+   Compiling spectral_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spectral_core)
+   Compiling lbm_3d v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_3d)
    Compiling clap v4.6.0
    Compiling plotters v0.3.7
-   Compiling cd_spin_bridge v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_spin_bridge)
-   Compiling gororoba_view_raster v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_raster)
-   Compiling lbm_vulkan v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_vulkan)
-   Compiling neural_homotopy v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/neural_homotopy)
+   Compiling cd_spin_bridge v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_spin_bridge)
+   Compiling gororoba_view_raster v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_raster)
+   Compiling lbm_vulkan v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_vulkan)
+   Compiling neural_homotopy v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/neural_homotopy)
    Compiling rusqlite v0.39.0
-   Compiling pathion_ellip v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/pathion_ellip)
-   Compiling tensor_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/tensor_core)
-   Compiling data_artifacts_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_artifacts_core)
-   Compiling snia_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/snia_core)
-   Compiling grmhd_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/grmhd_core)
-   Compiling casimir_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/casimir_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/qgp_scaling)
-   Compiling cr_transport v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cr_transport)
+   Compiling pathion_ellip v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/pathion_ellip)
+   Compiling tensor_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/tensor_core)
+   Compiling data_artifacts_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_artifacts_core)
+   Compiling snia_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/snia_core)
+   Compiling grmhd_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/grmhd_core)
+   Compiling casimir_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/casimir_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/qgp_scaling)
+   Compiling cr_transport v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cr_transport)
    Compiling glob v0.3.3
-   Compiling materials_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_core)
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
+   Compiling materials_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_core)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_cli_physics)
     Finished `test` profile [optimized + debuginfo] target(s) in 3m 04s
 warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
 note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
@@ -4445,10 +4445,10 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
      Summary [   0.365s] 204 tests run: 204 passed, 0 skipped
 [local-nextest] skip integration-test phase for 2 packages (kinds=lib). Run with --kinds all to include.
 OK: scoped Rust validation passed (clippy + nextest).
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=135 on_disk=135
 [done] verify-inventory-toml-first
@@ -4458,7 +4458,7 @@ PASS: markdown owner map valid
   archived=1
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16037 insights=29 experiments=1650 sources=54 datasets=136
@@ -4503,14 +4503,14 @@ REGISTRY GOVERNANCE VALIDATION: PASSED
 
 SQLite-first governance checks are operational.
 ==========================================
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [validate-local] OK: scoped validation passed.
 EXIT_CODE=0
 
 CANONICAL_VALIDATION_RESULT=PASS
 
 P2C1 final validation after complete evidence registration
-worktree=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
+worktree=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
 head=6b0b0acf297bd8b83b89ddd40c0700e8a81e1778
 
 COMMAND git diff --check
@@ -6229,7 +6229,7 @@ Error: experiment E-243 output hash mismatch for data/output/audit/2026-08-04/sf
 EXIT_CODE=1
 
 P2C1 final validation continuation after review-hash repair
-worktree=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
+worktree=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction
 head=6b0b0acf297bd8b83b89ddd40c0700e8a81e1778
 
 COMMAND env CARGO_TARGET_DIR=.cache/exp-p2c1-target .cache/exp-p2c1-target/debug/experiment-manifest verify data/output/audit/2026-08-04/sfwm-source-reproduction-experiment-manifest.toml
@@ -6237,14 +6237,14 @@ verified E-243: Son-Chekhova SFWM signed source reproduction and rate-anchor rec
 EXIT_CODE=0
 
 COMMAND make registry-integrity
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --repo-root .
 Wrote registry-integrity registry lane artifacts (canonical registry-integrity tool): conflict_markers=108 lacunae=193 schema_signatures=13
 EXIT_CODE=0
 
 COMMAND make validate-registry
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/provenance --repo-root . verify-control-plane --verify-compat-exports
 claims=1478
 insights=183
 experiments=232
@@ -6253,9 +6253,9 @@ binaries=496
 theorems=162
 kernel_checked_claims=161
 proof_files=298
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/project-counter-sync --check
 project-counter-sync: already synchronized
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=135 on_disk=135
 [done] verify-inventory-toml-first
@@ -6265,7 +6265,7 @@ PASS: markdown owner map valid
   archived=1
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16037 insights=29 experiments=1650 sources=54 datasets=136
@@ -6295,26 +6295,26 @@ PASS: markdown removal policy
   active=134
   archived=1
 [done] markdown-removal-policy
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/semantic-atoms --verify --repo-root .
 WARN: payload files not built yet (stub), skipping payload checks
 OK: semantic-atoms registry lane verified. claims=1478 edges=5475 equations=450 symbols=870 proof_skeletons=1484 markdown_docs=0 markdown_chunks=0
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/evidence-provenance --verify --repo-root .
 OK: canonical evidence-provenance registries verified. derivations=4478 bibliography_normalized=442 provenance_records=276 narrative_paragraphs=1992
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/registry-integrity --verify --repo-root .
 OK: registry-integrity registry lane verified (canonical registry-integrity tool). markers=108 lacunae=193
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
 OK: execution-planning registry lane verified (canonical registry-verify-execution-planning script). experiments=232 lineages=232 edges=1113 workstreams=15 todo=69 actions=38 req_modules=14 mr_packages=144
 OK: registry validation completed in one tool session.
 EXIT_CODE=0
 
 COMMAND make ansi-check
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- ansi-check --check
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- ansi-check --check
     Finished `release` profile [optimized] target(s) in 0.67s
      Running `.cache/gate-target/release/repo-utilities ansi-check --check`
 EXIT_CODE=0
 
 COMMAND make terminology-gate
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- terminology-gate
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 cargo run --release -p repo_utilities --bin repo-utilities -- terminology-gate
     Finished `release` profile [optimized] target(s) in 0.16s
      Running `.cache/gate-target/release/repo-utilities terminology-gate`
 [1m[32mOK: terminology gate passed (8 banned patterns, 8949 files scanned, engine=ripgrep).[0m
@@ -6322,11 +6322,11 @@ EXIT_CODE=0
 
 COMMAND make validate-repository-fast
 make validation-tools
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-OK: validation-tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-CARGO_HOME=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/xtask validate-repository --fast
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+OK: validation-tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+CARGO_HOME=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-cbuild/5e7ed19b382fd5b3 MAKEFLAGS= MFLAGS= CARGO_MAKEFLAGS= CARGO_BUILD_JOBS=6 RAYON_NUM_THREADS=6 RUST_TEST_THREADS=6 /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/xtask validate-repository --fast
 Wrote: reports/validation/2026-08-04/214929/summary.md
 OK: fast repository validation completed.
 EXIT_CODE=0
@@ -6342,22 +6342,22 @@ COMMAND make validate-local
 [ci-routing] run_governance=True
 [ci-routing] run_check=True
 [ci-routing] scope=-p algebra_analysis -p algebra_experimental -p cd_kernel -p cd_spin_bridge -p control_core -p cosmology_core -p data_core -p flavor_lifts -p gororoba_algebra -p gororoba_cli -p gororoba_cli_algebra -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_cli_provenance -p gororoba_cli_quantum -p gororoba_cli_warp -p gororoba_engine -p gororoba_structurable -p gr_core -p lattice_filtration -p lbm_3d -p lbm_3d_cuda -p lbm_vulkan -p manga_experiments -p materials_core -p neural_homotopy -p optics_core -p pathion_ellip -p quantum_core -p sign_imbalance -p spectral_core -p spin_tomography_core -p stats_core -p surreal_algebra -p verified_core
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [1m[32mOK: terminology gate passed (8 banned patterns, 8949 files scanned, engine=ripgrep).[0m
 make verify-no-reports-writes
-make[2]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[2]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 make[2]: Nothing to be done for 'verify-no-reports-writes'.
-make[2]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[2]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 OK: fast shared check suite complete.
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [validate-local] rust scope: -p algebra_analysis -p algebra_experimental -p cd_kernel -p cd_spin_bridge -p control_core -p cosmology_core -p data_core -p flavor_lifts -p gororoba_algebra -p gororoba_cli -p gororoba_cli_algebra -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_cli_provenance -p gororoba_cli_quantum -p gororoba_cli_warp -p gororoba_engine -p gororoba_structurable -p gr_core -p lattice_filtration -p lbm_3d -p lbm_3d_cuda -p lbm_vulkan -p manga_experiments -p materials_core -p neural_homotopy -p optics_core -p pathion_ellip -p quantum_core -p sign_imbalance -p spectral_core -p spin_tomography_core -p stats_core -p surreal_algebra -p verified_core
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 # workspace-routing source lives beside the data CLI, but
 # rust-regression-scoped builds it through the slim governance proxy binary.
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -6400,10 +6400,10 @@ note: to see what the problems were, use the option `--future-incompat-report`, 
      Summary [   0.308s] 204 tests run: 204 passed, 0 skipped
 [local-nextest] skip integration-test phase for 2 packages (kinds=lib). Run with --kinds all to include.
 OK: scoped Rust validation passed (clippy + nextest).
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
-OK: registry validation tools cached at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+OK: registry validation tools cached at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/.
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=135 on_disk=135
 [done] verify-inventory-toml-first
@@ -6413,7 +6413,7 @@ PASS: markdown owner map valid
   archived=1
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16037 insights=29 experiments=1650 sources=54 datasets=136
@@ -6458,7 +6458,7 @@ REGISTRY GOVERNANCE VALIDATION: PASSED
 
 SQLite-first governance checks are operational.
 ==========================================
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 [validate-local] OK: scoped validation passed.
 EXIT_CODE=0
 

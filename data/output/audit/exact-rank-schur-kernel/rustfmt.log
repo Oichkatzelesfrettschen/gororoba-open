@@ -1,4 +1,4 @@
-Diff in /home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store/src/claim_proofs.rs:38:
+Diff in /home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store/src/claim_proofs.rs:38:
  /// unrelated proof file.
  pub fn is_formal_proof_disposition(value: &str) -> bool {
      let value = value.trim();
@@ -27,7 +27,7 @@ Diff in /home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crat
 (B[m }
  
  pub(crate) fn canonical_formal_proof_for_claim(
-Diff in /home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store/src/lib.rs:37:
+Diff in /home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store/src/lib.rs:37:
      InsightExecutionStatus, InsightOutcome, InsightPredicate, InsightPredicateKind,
      InsightReferenceRole,
  };

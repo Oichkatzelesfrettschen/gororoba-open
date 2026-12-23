@@ -1,6 +1,6 @@
-   Compiling data_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/data_core)
+   Compiling data_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/data_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 3.72s
-     Running tests/hepdata_pp_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/hepdata_pp_identity-55a58de6231e1c13)
+     Running tests/hepdata_pp_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/hepdata_pp_identity-55a58de6231e1c13)
 
 running 2 tests
 provider representation: 2 groups, 39 rows each, 390 numeric fields agree

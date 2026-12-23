@@ -115,7 +115,7 @@ data/external/Pantheon+SH0ES_STAT+SYS.cov
 data/external/PantheonPlusSH0ES.dat
 
 === Pantheon+ files actually present (vs declared) ===
--rw-r--r-- 1 eirikr eirikr   579283 Feb 24 00:44 data/external/PantheonPlusSH0ES.dat
--rw-r--r-- 1 eirikr eirikr 33284960 Mar  5 11:23 data/external/Pantheon+SH0ES_STAT+SYS.cov
+-rw-r--r-- 1 worker worker   579283 Feb 24 00:44 data/external/PantheonPlusSH0ES.dat
+-rw-r--r-- 1 worker worker 33284960 Mar  5 11:23 data/external/Pantheon+SH0ES_STAT+SYS.cov
 ls: cannot access 'data/external/pantheon*': No such file or directory
 (no data/external/pantheon*)

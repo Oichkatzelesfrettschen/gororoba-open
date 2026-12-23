@@ -49,7 +49,7 @@ command_boundary = "Direct cargo-geiger workspace-report invocation with isolate
 result = "Failed with E0514 after dependency-local toolchain files selected different rustc versions"
 retained_log = ".cache/ci-scoped-cloud-validation/geiger-workspace-compiler-drift.log"
 log_sha256 = "b6daf9a729a4fa2a3d2045b5b96970940940a07486bd9f9fc92ce735dc349139"
-outside_target_boundary = "/home/eirikr/.rustup/toolchains"
+outside_target_boundary = "/home/worker/.rustup/toolchains"
 observed_effects = [
   "rustup synchronized 1.83.0-x86_64-unknown-linux-gnu and reported downloading 6 components; subsequent direct binary query reports rustc 1.83.0 (90b35a623 2024-11-26).",
   "rustup synchronized stable-x86_64-unknown-linux-gnu to the 1.98.1 release, reported removing previous rust-src, cargo, clippy, rust-docs, rust-std, rustc and rustfmt components, then downloading 8 components; subsequent direct binary query reports rustc 1.98.1 (48a229cea 2026-09-01).",

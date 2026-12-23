@@ -6,7 +6,7 @@
 //! # Falsification Campaign Summary
 //!
 //! Generated at: `2026-03-18T21:23:27.710346616+00:00`
-//! Sources: `/home/eirikr/Github/open_gororoba/registry/claims.toml`, `/home/eirikr/Github/open_gororoba/registry/experiments.toml`, `/home/eirikr/Github/open_gororoba/registry/claims_tasks.toml`, `/home/eirikr/Github/open_gororoba/registry/claim_tickets.toml`, `/home/eirikr/Github/open_gororoba/registry/insights.toml`
+//! Sources: `/home/worker/Github/open_gororoba/registry/claims.toml`, `/home/worker/Github/open_gororoba/registry/experiments.toml`, `/home/worker/Github/open_gororoba/registry/claims_tasks.toml`, `/home/worker/Github/open_gororoba/registry/claim_tickets.toml`, `/home/worker/Github/open_gororoba/registry/insights.toml`
 //!
 //! ## All-Claims Snapshot
 //!

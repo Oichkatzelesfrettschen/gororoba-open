@@ -4775,10 +4775,10 @@ rationale = "AlignedWorkspace (crates/cd_kernel/src/turboquant/workspace.rs) all
 unresolved_assumptions = []
 evidence_artifact_ids = ["LOCAL-ALIGNED-WORKSPACE-ALIGNMENT-AUDIT"]
 experiment_ids = []
-actor = "eirikr"
+actor = "worker"
 reason = "Status contradicted by the allocator default and by the cited test's own assertion."
 transition_timestamp = "2026-11-02T05:50:06Z"
-transition_spec_sha256 = "eef8341f16919ed41872ad2169049f2b538997af668ff13ce06387d29069bb13"
+transition_spec_sha256 = "4b843127606148c1076aeb5910a684e0506f6517420d6bc790af412749cb5b22"
 successors = []
 
 [[transition]]
@@ -4794,10 +4794,10 @@ rationale = "The in-repository construction returns 21 distinct permutations: it
 unresolved_assumptions = ["An explicit PSL(2,7) action permuting the 7 box-kites as labeled subgraphs remains unconstructed in the repository."]
 evidence_artifact_ids = ["LOCAL-PSL27-GENERATOR-CLOSURE-COUNT"]
 experiment_ids = []
-actor = "eirikr"
+actor = "worker"
 reason = "Status contradicted by the claim's own dossier and by executing the cited construction."
 transition_timestamp = "2026-11-02T05:50:06Z"
-transition_spec_sha256 = "441b6a0c225ec6128e920d143430e6beebd0d113ddbdb0080407850b7cf7487d"
+transition_spec_sha256 = "f18f3684e255bfd036a2a6f9ecc53baa1dccb1c41f3b3c247a96394cb5727706"
 
 [[transition.successors]]
 proposal_key = "psl27-order-and-fano-line-count"

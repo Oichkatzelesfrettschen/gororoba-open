@@ -5,7 +5,7 @@ implementation_revision = "dd826c4c93d9f1f211662b25779714b99759223f"
 base_revision = "8e32976e086bb6b381920c316230c869f35b52e7"
 origin_main = "8e32976e086bb6b381920c316230c869f35b52e7"
 branch = "agent/claim-theorem-identity-disambiguation"
-worktree = "/home/eirikr/Github/open_gororoba-claim-theorem-identity"
+worktree = "/home/worker/Github/open_gororoba-claim-theorem-identity"
 worktree_status_at_capture = "clean after implementation commit"
 hooks_path = ".githooks"
 rustc = "rustc 1.97.0 (2d8144b78 2026-07-07)"
@@ -18,7 +18,7 @@ transition_merge = "3216bd8c2280f68393aa9a94e92bf46032106731"
 exporter_repair_merge = "67a1dcb1309e1e7b359faf52ff3c0c843e0dc823"
 
 p1_manifest_path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 p1_declared_code_commit = "475f58aecc7406565dde111f2d237b244491fd13"
 p1_manifest_preserved = true
 
@@ -84,7 +84,7 @@ reserved_allocation_control = "deterministic skip of claim-like theorem numeric 
 
 [[retained_input]]
 path = "data/output/audit/2026-08-04/claim-theorem-identity-baseline.toml"
-sha256 = "605585c2c8e1eb7b5fe7c5e2f199a0c45d330441126b9f4cd231e0d5868e99e1"
+sha256 = "61c9adbacb4ae9fdde0fc52588bc6775f1e5bc4bfc848a190a8eb049c407690b"
 
 [[retained_input]]
 path = "data/output/audit/2026-08-04/claim-theorem-collision-matrix.toml"

@@ -42,7 +42,7 @@
    Compiling sha2 v0.11.0
    Compiling thiserror-impl v2.0.18
    Compiling zerocopy-derive v0.8.48
-   Compiling optics_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-intake/crates/optics_core)
+   Compiling optics_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-intake/crates/optics_core)
    Compiling half v2.7.1
     Finished `test` profile [optimized + debuginfo] target(s) in 29.45s
      Running unittests src/lib.rs (.cache/exp-p2c0-target/debug/deps/optics_core-9d75a884520f6294)

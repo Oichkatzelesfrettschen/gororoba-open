@@ -29,7 +29,7 @@ result = "236 passed; 0 failed; 0 ignored"
 
 [[gate]]
 name = "evidence-generation"
-command = "RUSTC_WRAPPER= CARGO_TARGET_DIR=.cache/exp-p1-target P1_CALIBRATION_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_calibration_results.toml P1_FINAL_GRID_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_final_grid.toml P1_INDEPENDENT_FIXTURES_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_independent_fixtures.toml P1_MUTATION_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_mutation_results.toml P1_ON_SHELL_CONTROLS_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_on_shell_controls.toml cargo test -p gr_core --lib photon_graviton -- --nocapture"
+command = "RUSTC_WRAPPER= CARGO_TARGET_DIR=.cache/exp-p1-target P1_CALIBRATION_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_calibration_results.toml P1_FINAL_GRID_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_final_grid.toml P1_INDEPENDENT_FIXTURES_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_independent_fixtures.toml P1_MUTATION_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_mutation_results.toml P1_ON_SHELL_CONTROLS_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_on_shell_controls.toml cargo test -p gr_core --lib photon_graviton -- --nocapture"
 exit_code = 0
 result = "236 passed; 102 final-grid records; all retained output paths used absolute repository paths because unit-test processes run from the crate directory"
 
@@ -39,7 +39,7 @@ command = "RUSTC_WRAPPER= CARGO_TARGET_DIR=.cache/exp-p1-target cargo test -p gr
 exit_code = 0
 result = "8 passed; 0 failed; P0 controls retained before P1 changes"
 log_path = "data/output/audit/2026-08-02/p1_prechange_p0_oracle_controls.log"
-log_sha256 = "b378f66c1dc1095b1cf9b051f732eb44e8047176531d5df508f14a33cac34974"
+log_sha256 = "1d80ee3b8a661d3f4f19509ecbfe793904bb8be5ea30619ea938272345c42b1a"
 
 [[gate]]
 name = "governance-default-environment"
@@ -50,15 +50,15 @@ log_path = "data/output/audit/2026-08-02/p1_validate_governance_initial_failure.
 
 [[gate]]
 name = "governance-worktree-local-rerun"
-command = "TMPDIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_TMPDIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-target REPO_CARGO_BUILD_DIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-build make validate-governance"
+command = "TMPDIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_TMPDIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-target REPO_CARGO_BUILD_DIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-build make validate-governance"
 exit_code = 0
 result = "REGISTRY GOVERNANCE VALIDATION: PASSED; all declared governance subchecks passed"
 log_path = "data/output/audit/2026-08-02/p1_validate_governance_rerun.log"
-log_sha256 = "667efdc414336ddae08f4b1c789290577a80d19482b76bdcee6cbccdc454a126"
+log_sha256 = "ccf24894438001cda1b23e5b8237cc051192c2db934325e3edadaaa48b8c7484"
 
 [[gate]]
 name = "registry-validation"
-command = "TMPDIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_TMPDIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_CARGO_TARGET_DIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-target REPO_CARGO_BUILD_DIR=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-build make validate-registry"
+command = "TMPDIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_TMPDIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-tmp REPO_CARGO_TARGET_DIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-target REPO_CARGO_BUILD_DIR=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/.cache/p1-governance-build make validate-registry"
 exit_code = 0
 result = "control-plane, project-counter, markdown, governance, semantic-atoms, evidence-provenance, registry-integrity, and execution-planning checks passed"
 
@@ -120,7 +120,7 @@ result = "pass"
 
 [[artifact]]
 path = "data/output/audit/2026-08-02/p1_prechange_characterization.toml"
-sha256 = "7475cfb9569b950852ce9c1b58ebec6e93fae165677bb47d0faa01dd0ec589d9"
+sha256 = "f43f972d29186b0bffaaed4393e3ffa3e8a9b1ac2174d64f64f59e938c106d5d"
 
 [[artifact]]
 path = "data/output/audit/2026-08-02/p1_source_equation_ledger.toml"
@@ -168,11 +168,11 @@ sha256 = "ba02a35deaec83b5878c073f3d664f9887b52d59929fcbdf16681233797c7fa1"
 
 [[artifact]]
 path = "data/output/audit/2026-08-02/p1_validate_governance_rerun.log"
-sha256 = "667efdc414336ddae08f4b1c789290577a80d19482b76bdcee6cbccdc454a126"
+sha256 = "ccf24894438001cda1b23e5b8237cc051192c2db934325e3edadaaa48b8c7484"
 
 [[artifact]]
 path = "data/output/audit/2026-08-02/p1_validate_repository_fast.log"
-sha256 = "e4b01143dbb7edf5ccba6280eaccd2b2349f8cced7467db60d9a4d75b2cfdf3c"
+sha256 = "909195570be123920fa9bf528f03bf9cce3ca31d20e9958970b2e0b43e036b52"
 
 [[artifact]]
 path = "data/output/audit/2026-08-02/p1_claim_results.toml"

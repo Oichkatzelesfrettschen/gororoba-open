@@ -1,9 +1,9 @@
 schema_version = 1
 scope = "Synthetic zero-B, no-DM, 2x2x2, three-step CLI routing and input admission only. Independent evolving-field oracles establish dynamics; these fixtures establish neither RK3 order nor physical stability."
-working_directory = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication"
-binary_path = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar"
+working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
+binary_path = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar"
 binary_sha256 = "c9d078430af5cf3829068b32878aa6360c01473e7138ee23d863f2651ba26efc"
-build_command = "CARGO_HOME=/home/eirikr/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo build -p gororoba_cli_physics --bin solar --profile validation"
+build_command = "CARGO_HOME=/home/worker/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo build -p gororoba_cli_physics --bin solar --profile validation"
 build_exit_status = 0
 fixture_source = "data/output/audit/mhd-magnetic-diffusivity/cli/synthetic-admitted-ic.csv"
 fixture_source_sha256 = "e29ff1c0b6dd7a277c366d0b58576e8a084220d32fc7982717941445fb29ee2c"
@@ -30,17 +30,17 @@ sha256 = "a139ed448c880f41c448772605929926029288b5e36cfceb4bd23acc3e596384"
 
 [[runs]]
 name = "default"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--out","data/output/audit/mhd-centered-induction-integrator/cli/default/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--out","data/output/audit/mhd-centered-induction-integrator/cli/default/snapshots"]
 exit_status = 0
 
 [[runs]]
 name = "explicit-legacy"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--mhd-integrator","legacy-euler","--out","data/output/audit/mhd-centered-induction-integrator/cli/explicit-legacy/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--mhd-integrator","legacy-euler","--out","data/output/audit/mhd-centered-induction-integrator/cli/explicit-legacy/snapshots"]
 exit_status = 0
 
 [[runs]]
 name = "explicit-rk3"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--mhd-integrator","ssp-rk3","--out","data/output/audit/mhd-centered-induction-integrator/cli/explicit-rk3/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--ic-file","data/output/audit/mhd-centered-induction-integrator/cli/synthetic-admitted-ic.csv","--mhd-integrator","ssp-rk3","--out","data/output/audit/mhd-centered-induction-integrator/cli/explicit-rk3/snapshots"]
 exit_status = 0
 
 [validation]

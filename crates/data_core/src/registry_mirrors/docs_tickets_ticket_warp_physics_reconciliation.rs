@@ -4,7 +4,7 @@
 //!
 //! # Plan: Warp Ring Physics Reconciliation
 //!
-//! Owner: eirikr
+//! Owner: worker
 //! Created: 2026-02-04
 //! Status: TODO
 //!

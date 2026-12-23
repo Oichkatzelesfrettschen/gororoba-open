@@ -24,7 +24,7 @@
    Compiling zerovec v0.11.6
    Compiling zerotrie v0.2.4
    Compiling chrono v0.4.41
-   Compiling provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
+   Compiling provenance_core v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
    Compiling tinystr v0.8.3
    Compiling potential_utf v0.1.5
    Compiling icu_collections v2.2.0
@@ -35,6 +35,6 @@
    Compiling idna_adapter v1.2.1
    Compiling idna v1.1.0
    Compiling url v2.5.8
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
-   Compiling gororoba_db v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_db)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
+   Compiling gororoba_db v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/gororoba_db)
     Finished `dev` profile [optimized + debuginfo] target(s) in 1m 38s

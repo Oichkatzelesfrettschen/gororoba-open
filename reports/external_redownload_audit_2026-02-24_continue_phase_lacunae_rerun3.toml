@@ -45,9 +45,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -197,9 +197,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -399,9 +399,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -577,7 +577,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -641,7 +641,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -705,7 +705,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -769,7 +769,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -833,7 +833,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -897,7 +897,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -961,7 +961,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1025,7 +1025,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1089,7 +1089,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1153,7 +1153,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1217,7 +1217,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1281,7 +1281,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1345,7 +1345,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1409,7 +1409,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1473,7 +1473,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1537,7 +1537,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1601,7 +1601,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1665,7 +1665,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1729,7 +1729,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1793,7 +1793,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1857,7 +1857,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1921,7 +1921,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -1985,7 +1985,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2049,7 +2049,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2113,7 +2113,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2177,7 +2177,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2241,7 +2241,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2305,7 +2305,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2369,7 +2369,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2433,7 +2433,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2497,7 +2497,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2561,7 +2561,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2625,7 +2625,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2689,7 +2689,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2753,7 +2753,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2817,7 +2817,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2881,7 +2881,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -2945,7 +2945,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3009,7 +3009,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3073,7 +3073,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3137,7 +3137,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3201,7 +3201,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3265,7 +3265,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3329,7 +3329,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3393,7 +3393,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin hepdata-refresh -- --dirs alice_pbpb_raa"
 status = "ok"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 22.86s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa`
 OK data/external/alice_pbpb_raa/table_1.csv <= https://www.hepdata.net/download/table/413643/csv
@@ -3461,9 +3461,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -3613,9 +3613,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -3775,9 +3775,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -4015,9 +4015,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -4167,9 +4167,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -211959,9 +211959,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212131,9 +212131,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212303,9 +212303,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212475,9 +212475,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212627,9 +212627,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212799,9 +212799,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -212951,9 +212951,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -213103,9 +213103,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -213255,9 +213255,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -213407,9 +213407,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -213579,9 +213579,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -237108,9 +237108,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -237260,9 +237260,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -237432,9 +237432,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -237584,9 +237584,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -240996,9 +240996,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -241148,9 +241148,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -241511,9 +241511,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -241663,9 +241663,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -241815,9 +241815,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -241967,9 +241967,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -242119,9 +242119,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.58s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2

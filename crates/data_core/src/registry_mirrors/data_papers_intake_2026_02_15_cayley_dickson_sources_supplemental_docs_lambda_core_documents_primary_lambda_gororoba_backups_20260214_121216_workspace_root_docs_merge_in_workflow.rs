@@ -6,7 +6,7 @@
 //! # Singular Workspace Workflow
 //!
 //! ## Purpose
-//! Operate `/home/eirikr/Github/lambda_gororoba` as one manual singular repository.
+//! Operate `/home/worker/Github/lambda_gororoba` as one manual singular repository.
 //! `research/`, `experiments/`, and `learner/` are the active sources of truth.
 //!
 //! ## Canonical module paths

@@ -5,7 +5,7 @@ executable = "/tmp/check-cujet-rationals"
 executable_sha256 = "7d03a597ba805d44b958aea72c07bd253186afd26413eb374cb3438fd2b28269"
 result = "checker-result.toml"
 result_sha256 = "eb712083765bb4400487c6a44c51e4a87d863d427be21e899a35161b0920fe15"
-compile_command = "rustc --edition 2024 -D warnings data/output/audit/qgp-cujet-source-curves/check_cujet_rationals.rs --extern num_rational=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/libnum_rational-28a79162aa0efeed.rlib --extern num_bigint=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/libnum_bigint-8e4e4e1ed89d43c8.rlib -L dependency=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps -o /tmp/check-cujet-rationals"
+compile_command = "rustc --edition 2024 -D warnings data/output/audit/qgp-cujet-source-curves/check_cujet_rationals.rs --extern num_rational=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/libnum_rational-28a79162aa0efeed.rlib --extern num_bigint=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/libnum_bigint-8e4e4e1ed89d43c8.rlib -L dependency=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps -o /tmp/check-cujet-rationals"
 run_command = "/tmp/check-cujet-rationals data/output/audit/qgp-cujet-source-curves"
 test_command = "Compile the same source and dependencies with --test -o /tmp/check-cujet-rationals-tests; run /tmp/check-cujet-rationals-tests"
 compile_exit = 0

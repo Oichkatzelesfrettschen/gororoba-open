@@ -10,7 +10,7 @@
    Compiling simba v0.9.1
    Compiling nalgebra v0.34.2
    Compiling gauss-quad v0.3.1
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
     Finished `validation` profile [optimized + debuginfo] target(s) in 12.16s
      Running tests/alice_participant_reference.rs (.cache/gate-target/validation/deps/alice_participant_reference-d5e4c911eccf8243)
 

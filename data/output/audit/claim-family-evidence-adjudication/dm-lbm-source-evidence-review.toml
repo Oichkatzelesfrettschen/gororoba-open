@@ -39,7 +39,7 @@ mechanism = "Read CPU AoSoA or CUDA FP32 ping-pong populations in cell-major ord
 output = "CSV appends observed_step and observation_stage=post_step_population_moments; failed advance/readback reports unobserved with a failure stage. final_step records successfully completed commands, excluding an attempted failing chunk."
 test_command = "cargo test -p gororoba_cli_physics --features gpu --bin mrt-stability-audit --profile validation"
 test_log = "lbm-post-step-stability-replay.log"
-test_log_sha256 = "6a942d3060e9ac6a42a636d8af6cf5d858801a7845a65713d90e5da95501f0b1"
+test_log_sha256 = "593108e2fc8fe7dc5ea0b5e5e4909be68550af1db415ea09fa2cbd45e2e6b090"
 tests_passed = 3
 negative_control = "A final population containing NaN is rejected while cached rho remains finite."
 observed_step_control = "A two-step CPU trial reports observed_step=2 and post_step_population_moments."

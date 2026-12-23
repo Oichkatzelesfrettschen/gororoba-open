@@ -1,7 +1,7 @@
 === A19 VF acronym search (audit only; user decides definition) ===
 
 === rg 'VF' MEMORY (file from prior context only) ===
-(MEMORY.md is at /home/eirikr/.claude/projects/-home-eirikr-Github-open-gororoba/memory/MEMORY.md)
+(MEMORY.md is at /home/worker/.claude/projects/-home-worker-Github-open-gororoba/memory/MEMORY.md)
 100:- S68: Dark Halo Hunt FALSIFIED (VF=0.0), Pantheon+ FALSIFIED (BIC+705), WGSL SoA rewrite
 
 === rg -nw 'VF' across registry/ ===

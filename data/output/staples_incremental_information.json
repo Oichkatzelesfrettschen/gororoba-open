@@ -1466,7 +1466,7 @@
       "n_train_rows": 18992061
     }
   ],
-  "input": "/home/eirikr/Github/open_gororoba/data/output/benchmark_scores.csv",
+  "input": "/home/worker/Github/open_gororoba/data/output/benchmark_scores.csv",
   "models": [
     {
       "brier": 0.02279748717995892,

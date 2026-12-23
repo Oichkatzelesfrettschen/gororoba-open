@@ -1,10 +1,10 @@
     Blocking waiting for file lock on build directory
-   Compiling algebra_experimental v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_experimental)
-   Compiling quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
-   Compiling cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
-   Compiling lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
+   Compiling algebra_experimental v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_experimental)
+   Compiling quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
+   Compiling cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
+   Compiling lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
     Finished `validation` profile [optimized + debuginfo] target(s) in 43.09s
-     Running tests/open_x_flux.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/open_x_flux-9c59623adeb7cde8)
+     Running tests/open_x_flux.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/open_x_flux-9c59623adeb7cde8)
 
 running 5 tests
 test invalid_inputs_preserve_populations_and_timestep ... ok

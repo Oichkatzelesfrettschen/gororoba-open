@@ -62,7 +62,7 @@ hook_environment = "The initial review push failed because fixture Git subproces
 
 [integration_verification]
 merge_commit = "9f80be0bedd1a05376ee56e0a6ce74a8de9e24ef"
-checkout = "/home/eirikr/Github/open_gororoba"
+checkout = "/home/worker/Github/open_gororoba"
 canonical_path_rows = 1659
 missing_canonical_path_rows = 0
 path_query = "SELECT canonical_download_path FROM artifacts WHERE canonical_download_path IS NOT NULL AND canonical_download_path != '' ORDER BY id"

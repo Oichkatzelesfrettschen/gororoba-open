@@ -18,7 +18,7 @@ rank-one-certificate.raw.sha256. The loose original remains under
 Compile capture_rocq_receipts.rs with rustc --edition=2024 -D warnings. Its nine
 regressions validate declaration names and anonymous HB factory classification.
 Create a fresh scratch parent before capture, then run:
-  capture REPOSITORY FRESH_SCRATCH /home/eirikr/.opam/rocq-9.3/bin
+  capture REPOSITORY FRESH_SCRATCH /home/worker/.opam/rocq-9.3/bin
   capture organize FRESH_SCRATCH/kernel
 The raw capture binds its exact source closure, project and installed toolchain.
 Fresh trusted receipt replay is required before current-project admission.

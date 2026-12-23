@@ -25,13 +25,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -41,19 +41,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -63,9 +63,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/GWTC-3.csv"
@@ -78,13 +78,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -94,19 +94,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -116,9 +116,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/GWTC-3_GWpy_Official.csv"
@@ -131,13 +131,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -147,19 +147,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -169,9 +169,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/GWTC-3_confident.csv"
@@ -184,13 +184,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -200,19 +200,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -222,9 +222,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/GWTC-3_synthetic.csv"
@@ -237,13 +237,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -253,19 +253,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -275,9 +275,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/HST_UDF_Metadata.csv"
@@ -300,13 +300,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -316,19 +316,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -338,9 +338,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/SDSS_DR16Q.csv"
@@ -353,13 +353,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -369,19 +369,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -391,9 +391,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/SDSS_Quasars_Astroquery.csv"
@@ -406,13 +406,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -422,19 +422,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -444,9 +444,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/TESS_Metadata.csv"
@@ -459,13 +459,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -475,19 +475,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -497,9 +497,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/alice_pbpb_raa/table_1.csv"
@@ -1187,13 +1187,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1203,19 +1203,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1225,9 +1225,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/chime_frb_cat1.csv"
@@ -1240,13 +1240,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1256,19 +1256,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1278,9 +1278,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/chime_frb_cat2.csv"
@@ -1293,13 +1293,13 @@ detail = "all backends and URLs exhausted"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1309,19 +1309,19 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md: http status: 404"
 
 [[records.attempts]]
 backend = "wget"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = ""
 
 [[records.attempts]]
 backend = "curl"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
 detail = """
 % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
@@ -1331,9 +1331,9 @@ curl: (22) The requested URL returned error: 404"""
 
 [[records.attempts]]
 backend = "fetch"
-url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 status = "error"
-detail = "HTTP request failed for https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml: http status: 404"
+detail = "HTTP request failed for https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml: http status: 404"
 
 [[records]]
 path = "data/external/cms_oo_raa/alice_pbpb_raa_0to5pct_baseline.csv"
