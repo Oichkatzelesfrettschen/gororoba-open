@@ -141,7 +141,7 @@ license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
 retained = false
 sha256 = "dbd2d0af8a6c9981b1853e5b99c55db334e764bf03c3859cf1f7853cb611c010"
 bytes = 165788
-use = "Place a copy with this digest at the path before running the extraction program of its directory."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
 
 [[figure]]
 path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-abs.eps"
@@ -152,7 +152,7 @@ license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
 retained = false
 sha256 = "3ec6d19edad5f78632b7b015f3aac49b907f8213997aa9361f44b69c3df734d0"
 bytes = 25824
-use = "Place a copy with this digest at the path before running the extraction program of its directory."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
 
 [[figure]]
 path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-sct.eps"
@@ -163,7 +163,7 @@ license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
 retained = false
 sha256 = "348ee1c05971c9abdfade0a05a20652c95f86a6ab5539cf7383e312e571fd384"
 bytes = 881566
-use = "Place a copy with this digest at the path before running the extraction program of its directory."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
 
 [[figure]]
 path = "data/output/audit/qgp-cujet-source-curves/curve-overlay.png"
