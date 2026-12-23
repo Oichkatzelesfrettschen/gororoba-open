@@ -67,13 +67,6 @@ bytes_as_captured = 1260
 bytes_retained = 1138
 
 [[capture]]
-path = "data/output/audit/qgp-primary-reference-intake/publisher-alice2760-correct-pii.html"
-field = "client-address"
-replacements = 1
-sha256_retained = "ebeff00fbb0a161bfbd4c959ee4ca5b1c82081a6d61c9ebe5b728e5d2b0494be"
-bytes_retained = 832801
-
-[[capture]]
 path = "data/output/audit/qgp-primary-reference-intake/publisher-alice2760-doi.html"
 field = "client-address"
 replacements = 1
@@ -81,25 +74,11 @@ sha256_retained = "2b93da096cfa4e39b6eac6128ca89d1cc9beda99a9a71cc795379d343996f
 bytes_retained = 2722
 
 [[capture]]
-path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020-correct-pii.html"
-field = "client-address"
-replacements = 1
-sha256_retained = "2eca72c65ce5cf0f007ef0e89fea51f6498bd724e29abe43d92c9d4c9b7bc34a"
-bytes_retained = 832801
-
-[[capture]]
 path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020-doi.html"
 field = "client-address"
 replacements = 1
 sha256_retained = "0a2d4c8d7d69b621dd2a9f7fae39015b95c27633e81611dde45f16718dbd9587"
 bytes_retained = 2706
-
-[[capture]]
-path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020.html"
-field = "client-address"
-replacements = 1
-sha256_retained = "6a7dd932d069e8f4588fa33d2a37efe06e61c04f9588f06f38bec0758bc8a74a"
-bytes_retained = 832801
 
 [[capture]]
 path = "data/output/audit/qgp-primary-reference-intake/publisher-cujet.html"
@@ -111,3 +90,15 @@ bytes_retained = 554206
 [[retired]]
 path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
 reason = "The capture holds a security-check page and no source text."
+
+[[retired]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice2760-correct-pii.html"
+reason = "The capture holds the publisher error page and no article text."
+
+[[retired]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020-correct-pii.html"
+reason = "The capture holds the publisher error page and no article text."
+
+[[retired]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-alice5020.html"
+reason = "The capture holds the publisher error page and no article text."
