@@ -20,7 +20,6 @@ either gets resolved or has a written, exposure-bounded rationale.
 | Advisory          | Severity | Status   | Action                                               |
 | ----------------- | -------- | -------- | ---------------------------------------------------- |
 | RUSTSEC-2026-0098 | HIGH     | RESOLVED | cargo update -p rustls-webpki --precise 0.103.13     |
-| RUSTSEC-2026-0719 | HIGH     | RESOLVED | hdf5-metno 0.14.1 to 0.15.5 (workspace and gororoba_cli_algebra) |
 | RUSTSEC-2026-0099 | HIGH     | RESOLVED | (same upgrade)                                       |
 | RUSTSEC-2026-0104 | HIGH     | RESOLVED | (same upgrade; this one was new since the plan)      |
 | fastrand yank     | --       | RESOLVED | cargo update -p fastrand                             |
@@ -274,3 +273,14 @@ Four advisories published after the green run of #313 failed `cargo deny check a
 
 Remove the two ignores when arrow and polars move off chrono or a maintained release appears.
 
+## 2026-12-23 advisory refresh
+
+One advisory published after the last green run failed `cargo deny check advisories` on every pull request:
+
+| Advisory | Crate | Status | Action |
+| -------- | ----- | ------ | ------ |
+| RUSTSEC-2026-0719 | hdf5-metno 0.14.1 | RESOLVED | workspace dependency floor raised to 0.15.5 (hdf5-metno-sys 0.12.2 to 0.12.8) |
+
+The advisory: `Datatype::to_descriptor` overflows the stack when a file carries an enum datatype over an integer
+wider than 8 bytes. The workspace reads HDF5 files through `data_core`, `gororoba_cli_data`, `gororoba_cli_physics`
+and `gororoba_cli_algebra`, so the exposure was a crafted input file; the upgrade removes it and no ignore is added.
