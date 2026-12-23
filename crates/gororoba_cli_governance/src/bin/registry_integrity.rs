@@ -94,6 +94,9 @@ const POSITIVE_TERMS: &[&str] = &[
 ];
 const POSITIVE_VERDICT_TERMS: &[&str] = &["verified", "established", "confirmed", "reproduced"];
 const NEGATORS: &[&str] = &["not", "no", "never", "neither", "cannot", "without"];
+const POSITIVE_VERDICT_NEGATORS: &[&str] = &[
+    "not", "no", "never", "neither", "cannot", "without", "failed", "fails", "failure",
+];
 const NEGATIVE_TERMS: &[&str] = &[
     "refuted",
     "invalid",
@@ -110,7 +113,12 @@ const NEGATIVE_TERMS: &[&str] = &[
 const CLAIM_STATUS_LACUNA_TITLE_PREFIX: &str = "Unresolved claim status for ";
 const UNRESOLVED_STATUS_TOKENS: &[&str] = &["PARTIAL", "INCONCLUSIVE", "THEORETICAL"];
 const VERIFIED_STATUS_TOKENS: &[&str] = &["VERIFIED", "ESTABLISHED"];
-const REFUTED_STATUS_TOKENS: &[&str] = &["REFUTED", "CLOSED_REFUTED", "CLOSED_NEGATIVE_RESULT"];
+const REFUTED_STATUS_TOKENS: &[&str] = &[
+    "REFUTED",
+    "FALSIFIED",
+    "CLOSED_REFUTED",
+    "CLOSED_NEGATIVE_RESULT",
+];
 const STOPWORDS: &[&str] = &[
     "about", "across", "after", "against", "all", "also", "analysis", "being", "between", "both",
     "claim", "data", "does", "each", "from", "have", "into", "its", "model", "more", "must",
@@ -348,28 +356,45 @@ fn build_conflict_markers(
             ),
         );
         statement_tokens.insert(claim_id.clone(), token_set(&statement)?);
-        let lower = statement.to_lowercase();
+        let lower = statement.to_lowercase().replace("n't", " not");
         let words: Vec<&str> = lower
             .split(|c: char| !c.is_ascii_alphanumeric())
             .filter(|word| !word.is_empty())
             .collect();
-        let has_unnegated = |term: &str| {
-            words.iter().enumerate().any(|(idx, &word)| {
-                word == term
-                    && !words[idx.saturating_sub(3)..idx]
-                        .iter()
-                        .any(|prev| NEGATORS.contains(prev))
-            })
+        let is_unnegated_with = |idx: usize, negators: &[&str]| {
+            !words[idx.saturating_sub(3)..idx]
+                .iter()
+                .any(|prev| negators.contains(prev))
         };
-        let has_positive_verdict = POSITIVE_VERDICT_TERMS
-            .iter()
-            .any(|&term| has_unnegated(term));
-        let has_unnegated_consistent = has_unnegated("consistent");
-        let has_negative = NEGATIVE_TERMS.iter().any(|&term| {
-            if term == "inconsistent" && has_unnegated_consistent {
+        let has_positive_verdict = words.iter().enumerate().any(|(idx, &word)| {
+            if !POSITIVE_VERDICT_TERMS.contains(&word) {
                 return false;
             }
-            has_unnegated(term)
+            if word == "verified"
+                && (words.get(idx + 1) == Some(&"against") || (idx > 0 && words[idx - 1] == "when"))
+            {
+                return false;
+            }
+            is_unnegated_with(idx, POSITIVE_VERDICT_NEGATORS)
+        });
+        let consistent_positions: Vec<usize> = words
+            .iter()
+            .enumerate()
+            .filter(|&(idx, &word)| word == "consistent" && is_unnegated_with(idx, NEGATORS))
+            .map(|(idx, _)| idx)
+            .collect();
+        let has_negative = words.iter().enumerate().any(|(idx, &word)| {
+            if !NEGATIVE_TERMS.contains(&word) || !is_unnegated_with(idx, NEGATORS) {
+                return false;
+            }
+            if word == "inconsistent"
+                && consistent_positions
+                    .iter()
+                    .any(|&c_idx| c_idx.abs_diff(idx) <= 8)
+            {
+                return false;
+            }
+            true
         });
         if REFUTED_STATUS_TOKENS.contains(&status_token.as_str()) && has_positive_verdict {
             seq += 1;
@@ -629,15 +654,12 @@ fn build_lacunae(
             || legacy_origin == "conflict_marker_history"
             || lacuna_id.starts_with("L-CM-")
             || legacy_title.starts_with("Resolve conflict marker ");
-        let legacy_status = {
-            let status = collapse(table_str(row, "status"));
-            if status.is_empty() {
-                "open".to_string()
-            } else {
-                status
-            }
-        };
-        if conflict_derived && !live_conflicts.contains_key(&lacuna_id) && legacy_status == "open" {
+        let raw_status = collapse(table_str(row, "status"));
+        if conflict_derived
+            && legacy_origin != "legacy_manual"
+            && !live_conflicts.contains_key(&lacuna_id)
+            && raw_status == "open"
+        {
             // Drop un-adjudicated open scan rows whose underlying conflict marker no longer fires.
             continue;
         }
@@ -1659,10 +1681,21 @@ related_marker_ids = []
         // Known-bad true contradictions must fire.
         let true_positives = [
             claim_with_status("C-9001", "Refuted", "Claim verified by experiment E-001."),
-            claim_with_status("C-9002", "Verified", "Claim refuted by experiment E-002."),
+            claim_with_status("C-9002", "Refuted", "Claim confirmed by experiment E-002."),
+            claim_with_status(
+                "C-9003",
+                "Falsified",
+                "Claim confirmed by experiment E-003.",
+            ),
+            claim_with_status("C-9004", "Verified", "Claim refuted by experiment E-004."),
+            claim_with_status(
+                "C-9005",
+                "Verified",
+                "Result is consistent with the null baseline across early calibration runs, whereas the full production implementation remains inconsistent with the target specification.",
+            ),
         ];
         let tp_markers = conflict_rows(&true_positives);
-        assert_eq!(tp_markers.len(), 2);
+        assert_eq!(tp_markers.len(), 5);
         assert!(
             tp_markers
                 .iter()
@@ -1674,7 +1707,7 @@ related_marker_ids = []
             claim_with_status(
                 "C-020",
                 "Refuted",
-                "REFUTED: Legacy 16D matrix does NOT represent valid algebra.",
+                r#"REFUTED: Legacy 16D "Zero-Divisor Adjacency Matrix" does NOT represent valid algebra. Found to be noise/hallucination when verified against commutator/parity matrices."#,
             ),
             claim_with_status(
                 "C-785",
@@ -1687,14 +1720,24 @@ related_marker_ids = []
                 "Ratio converges to 1.561, consistent with pi/2 (0.6 sigma), inconsistent with 3/2 (3.6 sigma).",
             ),
             claim_with_status(
-                "C-9003",
+                "C-9006",
                 "Refuted",
                 "Hypothesis describes an invalid model that is unverified and unsupported.",
             ),
             claim_with_status(
-                "C-9004",
+                "C-9007",
                 "Verified",
                 "Construction completes without obstruction and with no contradiction.",
+            ),
+            claim_with_status(
+                "C-9008",
+                "Refuted",
+                "Result isn't verified and failed to be confirmed.",
+            ),
+            claim_with_status(
+                "C-9009",
+                "Verified",
+                "Construction isn't refuted by boundary checks.",
             ),
         ];
         let fp_markers = conflict_rows(&false_positives);
@@ -1754,13 +1797,43 @@ description = "Adjudicated boundary obstruction."
 status = "resolved"
 claim_refs = ["C-002"]
 related_marker_ids = ["CM-0001"]
+
+[[lacuna]]
+id = "L-CM-0007"
+origin = "legacy_manual"
+title = "Resolve conflict marker CM-0007"
+description = "Manually tracked open conflict record."
+status = "open"
+claim_refs = ["C-007"]
+related_marker_ids = ["CM-0007"]
+
+[[lacuna]]
+id = "L-CM-v1-emptystatus"
+origin = "conflict_marker_scan"
+title = "Resolve claim_status_statement_tension in C-008"
+description = "Conflict row with omitted status stays retained."
+status = ""
+claim_refs = ["C-008"]
+related_marker_ids = ["CM-0008"]
 "#,
             "lacuna",
         );
         let (rows, _) = build_lacunae(&[], &[], &[], &[], &legacy).unwrap();
-        assert_eq!(rows.len(), 1);
-        assert_eq!(rows[0].id, "L-CM-v1-adjudicated");
-        assert_eq!(rows[0].origin, "conflict_marker_history");
-        assert_eq!(rows[0].status, "resolved");
+        let by_id: BTreeMap<&str, &Lacuna> =
+            rows.iter().map(|row| (row.id.as_str(), row)).collect();
+        assert!(!by_id.contains_key("L-CM-v1-staleopen"));
+        assert_eq!(by_id.len(), 3);
+        assert_eq!(
+            by_id["L-CM-v1-adjudicated"].origin,
+            "conflict_marker_history"
+        );
+        assert_eq!(by_id["L-CM-v1-adjudicated"].status, "resolved");
+        assert_eq!(by_id["L-CM-0007"].origin, "conflict_marker_history");
+        assert_eq!(by_id["L-CM-0007"].status, "open");
+        assert_eq!(
+            by_id["L-CM-v1-emptystatus"].origin,
+            "conflict_marker_history"
+        );
+        assert_eq!(by_id["L-CM-v1-emptystatus"].status, "open");
     }
 }
