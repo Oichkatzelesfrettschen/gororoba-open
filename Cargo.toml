@@ -366,7 +366,11 @@ unicode-normalization = "0.1" # NFKD folding for fuzzy citation comparison
 #
 # See https://github.com/aldanor/hdf5-rust for upstream activity and
 # https://github.com/metno/hdf5-rust for the fork.
-hdf5 = { package = "hdf5-metno", version = "0.14" }
+#
+# The floor is 0.15.5: earlier releases overflow the stack in
+# Datatype::to_descriptor on an enum datatype over an integer wider than
+# 8 bytes read from a file (RUSTSEC-2026-0719).
+hdf5 = { package = "hdf5-metno", version = "0.15.5" }
 
 # NetCDF support (pure Rust, no C dependencies)
 # netcdf3: read/write NetCDF-3 classic format (BOUT++ grid files, legacy datasets)

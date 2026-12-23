@@ -20,6 +20,7 @@ either gets resolved or has a written, exposure-bounded rationale.
 | Advisory          | Severity | Status   | Action                                               |
 | ----------------- | -------- | -------- | ---------------------------------------------------- |
 | RUSTSEC-2026-0098 | HIGH     | RESOLVED | cargo update -p rustls-webpki --precise 0.103.13     |
+| RUSTSEC-2026-0719 | HIGH     | RESOLVED | hdf5-metno 0.14.1 to 0.15.5 (workspace and gororoba_cli_algebra) |
 | RUSTSEC-2026-0099 | HIGH     | RESOLVED | (same upgrade)                                       |
 | RUSTSEC-2026-0104 | HIGH     | RESOLVED | (same upgrade; this one was new since the plan)      |
 | fastrand yank     | --       | RESOLVED | cargo update -p fastrand                             |
