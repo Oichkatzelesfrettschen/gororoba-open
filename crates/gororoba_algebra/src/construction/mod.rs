@@ -15,6 +15,8 @@ pub mod e8_root_system;
 #[cfg(feature = "lie")]
 pub mod exceptional_bridge;
 pub mod exotic_octonions;
+#[cfg(feature = "physics")]
+pub mod freudenthal_triple;
 pub mod functor;
 pub mod g2_automorphisms;
 #[cfg(all(feature = "analysis", feature = "physics"))]
@@ -26,6 +28,7 @@ pub mod non_associative;
 pub mod octonion;
 #[cfg(feature = "physics")]
 pub mod octonion_geometry;
+pub mod octonion_integers;
 pub mod padic;
 pub mod real_part_projection;
 pub mod signature_observables;
