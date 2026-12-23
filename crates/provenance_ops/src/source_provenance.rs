@@ -2101,7 +2101,7 @@ impl ValidationState {
         }
     }
 
-    /// Returns the absent paths that a committed ignore rule covers, which are
+    /// Returns the absent paths that a staged ignore rule covers, which are
     /// per-host materialization. A path git neither tracks nor ignores is a failure,
     /// so a mistyped path or a file dropped from the index is reported.
     fn resolve_untracked_absent(&mut self, repo_root: &Path) -> Result<Vec<String>> {
