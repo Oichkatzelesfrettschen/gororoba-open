@@ -49,8 +49,6 @@ data/output/audit/magnonic-source-projection/source-*.ppm -text -diff
 data/output/audit/magnonic-source-projection/databank-response.html -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
 data/output/audit/ward-residual-scope/*.log -text whitespace=-blank-at-eof,-blank-at-eol
 data/output/audit/claim-family-evidence-adjudication/instrument-followup-validation.log -text whitespace=-blank-at-eof,-blank-at-eol
-data/output/audit/optics-landmark-identity/FanoCloak-lossy-abs.eps -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
-data/output/audit/optics-landmark-identity/FanoCloak-lossy-sct.eps -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
 data/output/audit/optics-landmark-identity/*.log -text whitespace=-blank-at-eof,-blank-at-eol
 data/output/audit/ward-distributional-identity/*.log -text whitespace=-blank-at-eof,-blank-at-eol
 data/output/audit/magnonic-global-gap-certificate/*.log -text whitespace=-blank-at-eof,-blank-at-eol
