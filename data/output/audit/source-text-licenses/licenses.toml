@@ -1,0 +1,87 @@
+schema = "source-text-licenses-v1"
+recorded_on = "2026-12-23"
+rule = "A text stays in the tree when its license permits redistribution; otherwise its identifier, digest and size stand for it."
+
+[[text]]
+path = "data/output/audit/qgp-primary-reference-intake/dmeson-source.txt"
+title = "Measurement of D0, D+, D*+ and Ds+ production in Pb-Pb collisions at 5.02 TeV"
+identifier = "arXiv:1804.09083v2"
+license = "CC-BY-4.0"
+license_source = "statement on the first page"
+retained = true
+sha256 = "a74f14acace3352a0f0e2e7143ddad44aa4992fe7cd7fc008094eb4463ae7e51"
+bytes = 167839
+
+[[text]]
+path = "data/output/audit/qgp-primary-reference-intake/eccentricity-citation-source.txt"
+title = "Centrality dependence of the nuclear modification factor of charged pions, kaons, and protons in Pb-Pb collisions at 2.76 TeV"
+identifier = "arXiv:1506.07287v3"
+license = "CC-BY-4.0"
+license_source = "statement on the first page"
+retained = true
+sha256 = "baa13e049f9624640ee125d1d3519a37de9c750a3885f1be6a212992dd995eae"
+bytes = 194263
+
+[[text]]
+path = "data/output/audit/qgp-primary-reference-intake/publisher-cujet-pdf.txt"
+title = "Bridging soft-hard transport properties of quark-gluon plasmas with CUJET3.0"
+identifier = "doi:10.1007/JHEP02(2016)169"
+license = "CC-BY-4.0"
+license_source = "statement at the end of the article"
+retained = true
+sha256 = "c0a9bbec5281e73774a037f91679c133b26f946c93d5ff57ed2ec9f70a334a71"
+bytes = 256338
+
+[[text]]
+path = "data/output/audit/qgp-reference-population/alice-centrality-source.txt"
+title = "Centrality determination of Pb-Pb collisions at 2.76 TeV with ALICE"
+identifier = "arXiv:1301.4361v3"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1301.4361v3, read 2026-12-23"
+retained = false
+sha256 = "63cbcaada6198108487471c19ceead4733c728960a843232749fffd69c473451"
+bytes = 126460
+
+[[text]]
+path = "data/output/audit/qgp-reference-population/alice5020-raa-source.txt"
+title = "Analysis of the apparent nuclear modification in peripheral Pb-Pb collisions at 5.02 TeV"
+identifier = "arXiv:1805.05212v2"
+license = "CC-BY-4.0"
+license_source = "statement on the first page"
+retained = true
+sha256 = "c249e1f9339e75f23aa60011b4fbb18e1d97208c6f66c577de572dabd2053fa1"
+bytes = 93270
+
+[[text]]
+path = "data/output/audit/qgp-reference-population/cujet-source.txt"
+title = "Bridging Soft-Hard Transport Properties of Quark-Gluon Plasmas with CUJET3.0 (preprint)"
+identifier = "arXiv:1508.00552v3"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
+retained = false
+sha256 = "e74f7522357ad42fcd88e305433cb5f3b7acc614d1bf383f1b60b5128be8993f"
+bytes = 247024
+
+[[text]]
+path = "data/output/audit/qgp-reference-population/langevin-source.txt"
+title = "Anomalous diffusion of the heavy quarks through the fractional Langevin equation"
+identifier = "arXiv:2401.03757v2"
+license = "CC-BY-4.0"
+license_source = "https://arxiv.org/abs/2401.03757v2, read 2026-12-23"
+retained = true
+sha256 = "3c091b650143a517cdc751723993b49cd2acc6d91b033c5980ee61374af2de05"
+bytes = 75759
+
+[cited_table]
+identifier = "arXiv:1301.4361v3"
+table = "Table A.4, participant number, Pb-Pb at 2.76 TeV"
+cited_by = "data/output/audit/qgp-primary-reference-intake/ansatz-and-history-audit.toml, participant_history"
+columns = ["centrality_percent", "npart_geo", "syst_percent", "npart_data", "rms", "npart_data_plus", "npart_data_minus"]
+rows = [
+    ["0-5", "382.7", "0.77", "382", "17", "382.3", "381.7"],
+    ["5-10", "329.6", "1.3", "329.7", "18", "330.5", "328.8"],
+    ["10-20", "260.1", "1.5", "260.5", "27", "261.9", "259.1"],
+    ["20-40", "157.2", "2", "157.8", "35", "159.6", "155.9"],
+    ["40-60", "68.56", "2.9", "69.13", "22", "70.89", "67.35"],
+    ["60-80", "22.52", "3.4", "22.64", "12", "23.76", "21.51"],
+]
