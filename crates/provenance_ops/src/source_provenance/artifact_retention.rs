@@ -104,8 +104,9 @@ fn git_command(repo_root: &Path) -> Command {
 
 /// The subset of `paths` that a rule of a tracked `.gitignore` excludes. A path a
 /// `!` rule re-admits is absent from the result. Rules from the user's excludes
-/// file, from `$GIT_DIR/info/exclude`, from an untracked `.gitignore` and from a
-/// tracked one edited since it was staged do not take part, since none of them reaches another clone. A root below the top
+/// file, from `$GIT_DIR/info/exclude` and from an untracked `.gitignore` do not
+/// take part, and while any tracked `.gitignore` differs from its staged bytes
+/// the result is empty, since none of them reaches another clone. A root below the top
 /// of its work tree yields the empty set: there the rule sources and the
 /// index paths are relative to different directories.
 ///
@@ -187,28 +188,29 @@ pub(super) fn ignored_paths(
     if matches.is_empty() {
         return Ok(BTreeSet::new());
     }
-    // A rule file edited since it was staged holds rules the index lacks.
-    let sources = matches
-        .iter()
-        .map(|record| record[0])
-        .collect::<BTreeSet<_>>();
+    // Any ignore file that differs from its staged bytes, or is gone, can change
+    // which rule wins, so then nothing is skipped. `ls-files -m` compares
+    // content where the stat data differ and leaves the index unwritten.
     let edited = git_command(repo_root)
-        .args(["diff-files", "--name-only", "-z", "--"])
-        .args(&sources)
+        .args(["ls-files", "-m", "-z"])
         .output()
-        .context("cannot run git diff-files")?;
+        .context("cannot run git ls-files -m")?;
     ensure!(
         edited.status.success(),
-        "git diff-files failed: {}",
+        "git ls-files -m failed: {}",
         String::from_utf8_lossy(&edited.stderr).trim()
     );
-    let edited = String::from_utf8_lossy(&edited.stdout);
-    let edited = edited.split('\0').collect::<BTreeSet<_>>();
-    Ok(matches
-        .iter()
-        .filter(|record| !edited.contains(record[0]))
-        .map(|record| record[3].to_owned())
-        .collect())
+    let rules_edited = String::from_utf8_lossy(&edited.stdout)
+        .split('\0')
+        .any(|path| {
+            Path::new(path)
+                .file_name()
+                .is_some_and(|name| name == ".gitignore")
+        });
+    if rules_edited {
+        return Ok(BTreeSet::new());
+    }
+    Ok(matches.iter().map(|record| record[3].to_owned()).collect())
 }
 
 /// Content identity of one file as observed on the host running the export.
