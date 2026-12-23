@@ -12,7 +12,7 @@ updated = "2026-08-01"
 authoritative = true
 status = "active"
 status_token = "ACTIVE"
-document_count = 170
+document_count = 167
 [[owner]]
 path = "README_GPU_STEPS.md"
 owner_group = "project"
@@ -172,12 +172,6 @@ removal_status = "active"
 removal_reason = ""
 
 [[owner]]
-path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
-owner_group = "project"
-removal_status = "active"
-removal_reason = ""
-
-[[owner]]
 path = "docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md"
 owner_group = "project"
 removal_status = "active"
@@ -215,18 +209,6 @@ removal_reason = ""
 
 [[owner]]
 path = "docs/reports/cd_cross_domain_synthesis_2026_03_28.md"
-owner_group = "project"
-removal_status = "active"
-removal_reason = ""
-
-[[owner]]
-path = "docs/reports/diii_d_project_proposal_draft.md"
-owner_group = "project"
-removal_status = "active"
-removal_reason = ""
-
-[[owner]]
-path = "docs/reports/fusion_enrollment_forms_ready_to_submit.md"
 owner_group = "project"
 removal_status = "active"
 removal_reason = ""

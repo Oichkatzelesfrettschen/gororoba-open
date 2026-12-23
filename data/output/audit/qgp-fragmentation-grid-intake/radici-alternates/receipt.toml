@@ -115,8 +115,8 @@ bytes = 55180
 
 [[artifacts]]
 path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/linked-theory.log"
-sha256 = "4f8b6774129f173b95ef1732de7c5acaac6e355e0951c76fc8a5823bde7fe94c"
-bytes = 1290
+sha256 = "d9f7082305cb922278816343619f64ddbe07fe5d84be5544ac5a835c03a73dda"
+bytes = 1212
 
 [[artifacts]]
 path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/linked-theory.stdout"
@@ -160,8 +160,8 @@ bytes = 67249
 
 [[artifacts]]
 path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/parent-discovery-2.log"
-sha256 = "8c64a215d787f84a104a85832ab3156b93cdd0fea5f9f69069d308776371584d"
-bytes = 1279
+sha256 = "722bdc644fa34e9467fde55c21206f58896435fa4e1051daaf4e304f3699172e"
+bytes = 1201
 
 [[artifacts]]
 path = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/parent-discovery-2.stdout"
