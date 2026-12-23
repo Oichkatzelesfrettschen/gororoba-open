@@ -15,8 +15,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const INPUT_SCHEMA_VERSION: u32 = 2;
-const REPORT_SCHEMA_VERSION: u32 = 1;
+const INPUT_SCHEMA_VERSION: u32 = 3;
+const REPORT_SCHEMA_VERSION: u32 = 2;
 const CD_DIM: usize = 16;
 const REQUIRED_SEASONS: [&str; 4] = ["SON", "OND", "DJF", "JFM"];
 
@@ -52,7 +52,7 @@ struct Snapshot {
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 struct Location {
-    postal_code: String,
+    locality: String,
     label: String,
     latitude_deg: f64,
     longitude_deg: f64,
@@ -600,7 +600,7 @@ fn operational_summary(
     }) {
         lines.push(format!(
             "Principal seasonal signal for {}: {} at {}. The CPC category, not this ordering, is the operational authority.",
-            location.postal_code,
+            location.locality,
             strongest.season,
             classify_wet_signal(strongest)
         ));
@@ -819,7 +819,7 @@ mod tests {
 
     fn location() -> Location {
         Location {
-            postal_code: "Pasadena".to_string(),
+            locality: "test locality".to_string(),
             label: "test locality".to_string(),
             latitude_deg: 34.0,
             longitude_deg: -118.0,
@@ -906,13 +906,13 @@ mod tests {
             entry.local_precip_probability_ceiling_pct = None;
         }
         let mut place = location();
-        place.postal_code = "97201".to_string();
+        place.locality = "Portland, Oregon".to_string();
         place.label = "Portland, Oregon".to_string();
         let lines = operational_summary(&dry, &place, &weather());
 
         let joined = lines.join("\n");
         assert!(joined.contains("Portland, Oregon"));
-        assert!(joined.contains("97201"));
+        assert!(joined.contains("signal for Portland, Oregon:"));
         assert!(joined.contains("elevated_below_normal"));
         assert!(!joined.contains("wet tilt"));
         assert!(!joined.contains("December-April"));
