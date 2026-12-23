@@ -49,9 +49,10 @@ impl BorcherdsRoot {
     }
 
     /// Lorentzian inner product `<(m_1, n_1), (m_2, n_2)> = -(m_1 * n_2 + m_2 * n_1)`,
-    /// evaluated in `i128` so arbitrary `i64` lattice coordinates never overflow.
+    /// evaluated in `i128` with per-term negation so arbitrary `i64` pairs (including
+    /// `(i64::MIN, i64::MIN)` whose inner product is `-2^127 == i128::MIN`) never overflow.
     pub const fn inner(self, other: Self) -> i128 {
-        -((self.m as i128) * (other.n as i128) + (self.n as i128) * (other.m as i128))
+        -((self.m as i128) * (other.n as i128)) - ((self.n as i128) * (other.m as i128))
     }
 
     /// Squared norm `<alpha, alpha> = -2 * m * n`, evaluated in `i128`.
@@ -208,10 +209,13 @@ mod tests {
             sys.root_multiplicity(BorcherdsRoot::new(1, 1)),
             Some(196_884)
         );
-        // Large coordinates remain overflow-free in i128 inner product and norm_sq.
+        // Large coordinates remain overflow-free across the entire i64 domain, including i64::MIN.
         let big = BorcherdsRoot::new(1i64 << 32, 1i64 << 32);
         assert_eq!(big.norm_sq(), -2i128 * (1i128 << 64));
         assert_eq!(big.weyl_reflect(), big);
+        let ext = BorcherdsRoot::new(i64::MIN, i64::MIN);
+        assert_eq!(ext.inner(ext), i128::MIN);
+        assert_eq!(ext.norm_sq(), i128::MIN);
         assert_eq!(
             sys.root_multiplicity(BorcherdsRoot::new(2, 2)),
             Some(20_245_856_256)
