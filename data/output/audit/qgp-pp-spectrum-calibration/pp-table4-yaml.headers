@@ -18,7 +18,7 @@ x-xss-protection: 1; mode=block
 x-content-type-options: nosniff
 referrer-policy: strict-origin-when-cross-origin
 access-control-allow-origin: *
-set-cookie: session=1257da65c54ed142_6a9ca196.LuZxlNEYrTbJOo57F2Hr0nMK_C4; Expires=Sun, 06 Sep 2026 11:11:18 GMT; HttpOnly; Path=/; SameSite=Lax
+set-cookie: [REDACTED]
 x-proxy-backend: hepdata-prod_hepdata-web_http
 alt-svc: h3=":443"; ma=86400
 nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}

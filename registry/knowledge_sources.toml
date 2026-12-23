@@ -5,8 +5,8 @@
 
 [knowledge_sources]
 generated_at = "deterministic"
-tracked_markdown_count = 170
-manual_source_count = 126
+tracked_markdown_count = 167
+manual_source_count = 123
 markdown_mirror_count = 0
 generated_markdown_count = 44
 artifact_report_count = 0
@@ -618,13 +618,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "b7f4d4a713618eae56ded1445eb71ddf3a11c39c022856156d9cd2ec852ee296"
-size_bytes = 15847
-line_count = 352
+sha256 = "6f5620abd2d11d49605bae51c85b122ba78261e026faff33a11dde961e50e910"
+size_bytes = 15994
+line_count = 354
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 77
+link_count = 78
 link_sample = ["/2", "0.0065246449", "0.67018369", "0.9953610602", "1.0", "2*pi*R*d*P(d)/3", "2.7242957e-8", "5.0049074e-8"]
 
 [[document]]
@@ -637,14 +637,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "418db456fa8bd019688e64288461536e996889b4ac6a0aa312303daeafc65c70"
-size_bytes = 5343
-line_count = 85
+sha256 = "9596ecac5e12931e38962ec3fbce1d1666a6a10b5efc4e07921af5827e9545c6"
+size_bytes = 6182
+line_count = 99
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 13
-link_sample = [".cache/", "AGENTS.md"]
+link_count = 18
+link_sample = [".cache/", "AGENTS.md", "proofs.yml"]
 
 [[document]]
 id = "DOC-0035"
@@ -2044,60 +2044,24 @@ link_sample = ["~/Documents/Projects/CayleyDickson"]
 
 [[document]]
 id = "DOC-0109"
-path = "docs/reports/diii_d_project_proposal_draft.md"
-title = "DIII-D Project Information Form: Draft Proposal"
+path = "docs/reports/enso_pasadena_outlook_2026_09_01.md"
+title = "ENSO and local precipitation outlook for Pasadena"
 kind = "manual_source"
 authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "925973b2dfb5de695523e7f67c2416404ac361e9f4bb595b1b413a385810ca2e"
-size_bytes = 3665
-line_count = 85
-claim_ref_count = 0
-insight_ref_count = 0
-experiment_ref_count = 0
-link_count = 0
-link_sample = []
-
-[[document]]
-id = "DOC-0110"
-path = "docs/reports/enso_91103_outlook_2026_09_01.md"
-title = "ENSO and local precipitation outlook for 91103"
-kind = "manual_source"
-authoring_mode = "manual"
-generated = false
-status = "active"
-migration_priority = "high"
-sha256 = "4537fecc56d0c8e959a4d8898de6d70ad1887238cf47bab767a862f2cd5e3df5"
-size_bytes = 5751
+sha256 = "e577ed537c5716df9460a0d9b236b054ccdd6ae7ff9a34de9b3a5ae140926009"
+size_bytes = 5776
 line_count = 124
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
 link_count = 4
-link_sample = ["reports/enso_91103_outlook_2026-09-01.toml", "reports/enso_91103_source_snapshot_2026-09-01.toml"]
+link_sample = ["reports/enso_pasadena_outlook_2026-09-01.toml", "reports/enso_pasadena_source_snapshot_2026-09-01.toml"]
 
 [[document]]
-id = "DOC-0111"
-path = "docs/reports/fusion_enrollment_forms_ready_to_submit.md"
-title = "Fusion Data Access Forms -- Ready for Manual Submission"
-kind = "manual_source"
-authoring_mode = "manual"
-generated = false
-status = "active"
-migration_priority = "high"
-sha256 = "63f80f3660ba616f5f94dc446072c46dbdd55b21865f694ad90b4c3f7ad63777"
-size_bytes = 2410
-line_count = 49
-claim_ref_count = 0
-insight_ref_count = 0
-experiment_ref_count = 0
-link_count = 0
-link_sample = []
-
-[[document]]
-id = "DOC-0112"
+id = "DOC-0110"
 path = "docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md"
 title = "bielefeld_jacobson_prefilled_form"
 kind = "manual_source"
@@ -2115,7 +2079,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0113"
+id = "DOC-0111"
 path = "docs/reports/root_promoted/cdaweb-voyager-datasets.md"
 title = "cdaweb-voyager-datasets"
 kind = "manual_source"
@@ -2133,7 +2097,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0114"
+id = "DOC-0112"
 path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md"
 title = "jacobson_googlebooks_accessible_berkeley"
 kind = "manual_source"
@@ -2151,7 +2115,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0115"
+id = "DOC-0113"
 path = "docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md"
 title = "jacobson_googlebooks_accessible_virginia"
 kind = "manual_source"
@@ -2169,7 +2133,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0116"
+id = "DOC-0114"
 path = "docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md"
 title = "jacobson_googlebooks_classic_search_results"
 kind = "manual_source"
@@ -2187,7 +2151,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0117"
+id = "DOC-0115"
 path = "docs/reports/root_promoted/jacobson_googlebooks_search_results.md"
 title = "jacobson_googlebooks_search_results"
 kind = "manual_source"
@@ -2205,7 +2169,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0118"
+id = "DOC-0116"
 path = "docs/reports/root_promoted/leipzig_freudenthal_request_login.md"
 title = "leipzig_freudenthal_request_login"
 kind = "manual_source"
@@ -2223,25 +2187,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0119"
-path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
-title = "researchgate_huang_security_check"
-kind = "manual_source"
-authoring_mode = "manual"
-generated = false
-status = "active"
-migration_priority = "high"
-sha256 = "01c7b25c9b1b8807551131004c3aff07f8cc6b4a0e9c65ef817308325721d5f6"
-size_bytes = 667
-line_count = 16
-claim_ref_count = 0
-insight_ref_count = 0
-experiment_ref_count = 0
-link_count = 0
-link_sample = []
-
-[[document]]
-id = "DOC-0120"
+id = "DOC-0117"
 path = "docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md"
 title = "ucsd_jacobson_chapter_detail"
 kind = "manual_source"
@@ -2259,7 +2205,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0121"
+id = "DOC-0118"
 path = "docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md"
 title = "sedenion_standard_model Commit Audit (2026-03-27)"
 kind = "manual_source"
@@ -2277,7 +2223,7 @@ link_count = 87
 link_sample = ["d28e79a2..HEAD", "docs/physics/sedenion_standard_model.md"]
 
 [[document]]
-id = "DOC-0122"
+id = "DOC-0119"
 path = "docs/reports/turboquant_architecture_2026-03-29.md"
 title = "TurboQuant Architecture Document"
 kind = "manual_source"
@@ -2295,7 +2241,7 @@ link_count = 1
 link_sample = ["crates/cd_kernel/src/turboquant/"]
 
 [[document]]
-id = "DOC-0123"
+id = "DOC-0120"
 path = "docs/reports/turboquant_cd_optimization_analysis.md"
 title = "TurboQuant x Cayley-Dickson Optimization Analysis"
 kind = "manual_source"
@@ -2313,7 +2259,7 @@ link_count = 13
 link_sample = ["algebra_analysis/src/moreno.rs", "cd_kernel/src/", "gororoba_algebra/src/construction/cd_tower.rs", "gororoba_algebra/src/gpu/avt_pack.rs", "lbm_3d_cuda/"]
 
 [[document]]
-id = "DOC-0124"
+id = "DOC-0121"
 path = "docs/reports/turboquant_claims_2026-03-28.md"
 title = "TurboQuant Claims Registry (2026-03-28)"
 kind = "manual_source"
@@ -2331,7 +2277,7 @@ link_count = 10
 link_sample = ["cd ~/Github/cratesgororobas/fwht && cargo test"]
 
 [[document]]
-id = "DOC-0125"
+id = "DOC-0122"
 path = "docs/requirements/algebra.md"
 title = "Requirements: Algebra Engine (Cayley-Dickson, de Marrais, Reggiani)"
 kind = "generated_markdown"
@@ -2349,7 +2295,7 @@ link_count = 11
 link_sample = ["1.97.0", "crates/cd_kernel/", "crates/gororoba_algebra/"]
 
 [[document]]
-id = "DOC-0126"
+id = "DOC-0123"
 path = "docs/requirements/analysis.md"
 title = "Requirements: Analysis (Topology + Embeddings)"
 kind = "generated_markdown"
@@ -2367,7 +2313,7 @@ link_count = 7
 link_sample = ["src/holo_tensor_net.py", "src/topology_analysis.py", "src/vis_advanced_projections.py", "src/vis_box_kites.py", "src/vis_hyper_mera*.py"]
 
 [[document]]
-id = "DOC-0127"
+id = "DOC-0124"
 path = "docs/requirements/astro.md"
 title = "Requirements: Astronomy Data Fetching"
 kind = "generated_markdown"
@@ -2385,7 +2331,7 @@ link_count = 5
 link_sample = ["data/external/PROVENANCE.local.json", "docs/BIBLIOGRAPHY.md", "docs/external_sources/DATASET_MANIFEST.md"]
 
 [[document]]
-id = "DOC-0128"
+id = "DOC-0125"
 path = "docs/requirements/cpp.md"
 title = "Requirements: C++ Kernels (Conan + CMake)"
 kind = "generated_markdown"
@@ -2403,7 +2349,7 @@ link_count = 6
 link_sample = ["cpp/"]
 
 [[document]]
-id = "DOC-0129"
+id = "DOC-0126"
 path = "docs/requirements/heliosphere.md"
 title = "Requirements: Heliosphere Data"
 kind = "generated_markdown"
@@ -2421,7 +2367,7 @@ link_count = 7
 link_sample = []
 
 [[document]]
-id = "DOC-0130"
+id = "DOC-0127"
 path = "docs/requirements/latex.md"
 title = "Requirements: LaTeX (PDF Build)"
 kind = "generated_markdown"
@@ -2439,7 +2385,7 @@ link_count = 6
 link_sample = ["docs/latex/", "docs/latex/out/"]
 
 [[document]]
-id = "DOC-0131"
+id = "DOC-0128"
 path = "docs/requirements/materials.md"
 title = "Requirements: Materials Datasets"
 kind = "generated_markdown"
@@ -2457,7 +2403,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0132"
+id = "DOC-0129"
 path = "docs/requirements/particle.md"
 title = "Requirements: Particle Data Workflows"
 kind = "generated_markdown"
@@ -2475,7 +2421,7 @@ link_count = 4
 link_sample = ["data/external/"]
 
 [[document]]
-id = "DOC-0133"
+id = "DOC-0130"
 path = "docs/requirements/rocq.md"
 title = "Requirements: Rocq Proof Checking"
 kind = "generated_markdown"
@@ -2493,7 +2439,7 @@ link_count = 15
 link_sample = ["Calc/Bracket.vo", "ConfineModel.v", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "confine_theorems_1024.v", "confine_theorems_2048.v", "confine_theorems_512.v", "crates/provenance_store/fixtures/flocq_manifest/rocq-9.3.json"]
 
 [[document]]
-id = "DOC-0134"
+id = "DOC-0131"
 path = "docs/research/crossing-detector-statistical-benefit.md"
 title = "Crossing-detector statistical benefit and operational utility"
 kind = "manual_source"
@@ -2512,7 +2458,7 @@ link_count = 26
 link_sample = ["data/output/audit/staples-causal-validation/findings.toml", "data/output/audit/staples-causal-validation/protocol.toml", "data/output/audit/staples-causal-validation/research/adopted-calibration-findings.toml", "frontier.csv", "frontier.svg", "mathematical-fixture.json", "plans/crossing-detector-operational-utility.toml", "report.json"]
 
 [[document]]
-id = "DOC-0135"
+id = "DOC-0132"
 path = "docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md"
 title = "NANOGrav 15-Year Cayley-Dickson Synthesis"
 kind = "manual_source"
@@ -2531,7 +2477,7 @@ link_count = 143
 link_sample = [".out", ".par", ".res", ".tim", "2.1.0", "J0709+0458_PINT_20230131.wb", "J1312+0051_PINT_20230131.wb", "J1713+0747_PINT_20230131.wb"]
 
 [[document]]
-id = "DOC-0136"
+id = "DOC-0133"
 path = "docs/tickets/TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md"
 title = "Ticket: Pioneer/Flyby Fractal Bridge"
 kind = "generated_markdown"
@@ -2549,7 +2495,7 @@ link_count = 7
 link_sample = ["best_fit.json", "crates/gr_core/src/fractal_metric.rs", "fit_grid.csv", "nbody_integration.rs"]
 
 [[document]]
-id = "DOC-0137"
+id = "DOC-0134"
 path = "docs/toolchain/heasarc-catalog-walker.md"
 title = "HEASARC Catalog-of-Catalogs Walker (plan P6A.S5.T1)"
 kind = "manual_source"
@@ -2567,7 +2513,7 @@ link_count = 24
 link_sample = ["/tables", "crates/data_core/src/catalogs/heasarc_enumerate.rs", "crates/data_core/src/formats/votable.rs", "data_servers.toml#heasarc_w3browse", "download_stack.rs", "registry/data_servers.toml", "registry/datasets.toml", "registry/heasarc_catalogs.toml"]
 
 [[document]]
-id = "DOC-0138"
+id = "DOC-0135"
 path = "docs/toolchain/mast-enumeration-policy.md"
 title = "MAST (STScI) Catalog Enumeration Policy (plan P6A.S5.T2)"
 kind = "manual_source"
@@ -2585,7 +2531,7 @@ link_count = 10
 link_sample = ["data_servers.toml#mast_s3_zarr", "hst_fetch.rs", "jwst_fetch.rs", "registry/data_servers.toml#mast_api", "registry/datasets.toml", "registry/mast_catalogs.toml"]
 
 [[document]]
-id = "DOC-0139"
+id = "DOC-0136"
 path = "docs/toolchain/nightly-2026-04-05-ice.md"
 title = "Nightly 2026-04-05 ICE Captures"
 kind = "manual_source"
@@ -2603,7 +2549,7 @@ link_count = 20
 link_sample = [".gitignore:52", "Cargo.toml:2", "Cargo.toml:441-721", "rust-toolchain.toml", "rust-toolchain.toml:2"]
 
 [[document]]
-id = "DOC-0140"
+id = "DOC-0137"
 path = "docs/toolchain/shell-retirement.md"
 title = "Shell Script Retirement Decision Log"
 kind = "manual_source"
@@ -2621,7 +2567,7 @@ link_count = 60
 link_sample = ["archive/root_cleanup_2026-04-03/scripts/download_papers.sh", "archive/root_cleanup_2026-04-03/tests/test_find_fermion_boson.sh", "bin/", "bin/build_fix.sh", "bin/check_gemini.sh", "bin/do_commit.sh", "bin/micromamba", "bin/run_quantum_container.sh"]
 
 [[document]]
-id = "DOC-0141"
+id = "DOC-0138"
 path = "experiments/identifiability/INTEGRATION_NOTES.md"
 title = "Integration notes"
 kind = "manual_source"
@@ -2639,7 +2585,7 @@ link_count = 33
 link_sample = ["README.md", "crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs", "forward physics -> sensitivity/Jacobian -> identifiability -> claim registry", "identifiability_compiler.rs", "|sin(theta_h)-sin(theta_h/2)| -> 0", "||P_N(h)-P_N(h/2)||_2 -> 0"]
 
 [[document]]
-id = "DOC-0142"
+id = "DOC-0139"
 path = "experiments/identifiability/README.md"
 title = "Identifiability experiment compiler"
 kind = "manual_source"
@@ -2657,7 +2603,7 @@ link_count = 24
 link_sample = ["crates/gororoba_cli_physics/src/bin/identifiability_compiler.rs", "lean/GororobaMath/ObservationFibers.lean", "results_summary.csv"]
 
 [[document]]
-id = "DOC-0143"
+id = "DOC-0140"
 path = "experiments/identifiability/RESULTS_2026-09-09.md"
 title = "Results: 2026-09-09"
 kind = "manual_source"
@@ -2675,7 +2621,7 @@ link_count = 6
 link_sample = []
 
 [[document]]
-id = "DOC-0144"
+id = "DOC-0141"
 path = "experiments/identifiability/RESULTS_2026-09-10.md"
 title = "Executed next experiments -- 2026-09-10"
 kind = "manual_source"
@@ -2693,7 +2639,7 @@ link_count = 48
 link_sample = ["0.000211", "0.00213", "0.00289", "0.00408", "0.00462", "0.00870", "0.00923", "0.01%"]
 
 [[document]]
-id = "DOC-0145"
+id = "DOC-0142"
 path = "experiments/identifiability/associator_paired_interim.md"
 title = "Conditional associator refits on THEMIS-A"
 kind = "manual_source"
@@ -2711,7 +2657,7 @@ link_count = 3
 link_sample = []
 
 [[document]]
-id = "DOC-0146"
+id = "DOC-0143"
 path = "plans/README.md"
 title = "plans/"
 kind = "manual_source"
@@ -2729,7 +2675,7 @@ link_count = 18
 link_sample = ["../README_GPU_STEPS.md", "<topic>.md", "<topic>_<YYYY_MM_DD>.toml", "plans/", "plans/*.md", "plans/*.toml", "plans/archive/", "post_gate_optimization_2026_05_12.toml"]
 
 [[document]]
-id = "DOC-0147"
+id = "DOC-0144"
 path = "registry/AGENTS.md"
 title = "Registry agent guide"
 kind = "manual_source"
@@ -2747,7 +2693,7 @@ link_count = 25
 link_sample = ["AGENTS.md", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/conflict_markers.toml", "registry/lacunae.toml"]
 
 [[document]]
-id = "DOC-0148"
+id = "DOC-0145"
 path = "tools/vendor/cargo-geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2765,7 +2711,7 @@ link_count = 6
 link_sample = ["Cargo.toml"]
 
 [[document]]
-id = "DOC-0149"
+id = "DOC-0146"
 path = "tools/vendor/cargo-geiger/cargo-geiger-serde/README.md"
 title = "README"
 kind = "manual_source"
@@ -2783,7 +2729,7 @@ link_count = 1
 link_sample = []
 
 [[document]]
-id = "DOC-0150"
+id = "DOC-0147"
 path = "tools/vendor/cargo-geiger/cargo-geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2801,7 +2747,7 @@ link_count = 6
 link_sample = ["Cargo.toml"]
 
 [[document]]
-id = "DOC-0151"
+id = "DOC-0148"
 path = "tools/vendor/cargo-geiger/geiger/README.md"
 title = "README"
 kind = "manual_source"
@@ -2819,7 +2765,7 @@ link_count = 7
 link_sample = ["README.md"]
 
 [[document]]
-id = "DOC-0152"
+id = "DOC-0149"
 path = "tools/vendor/cargo-geiger/test_crates/test1_package_with_no_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2837,7 +2783,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0153"
+id = "DOC-0150"
 path = "tools/vendor/cargo-geiger/test_crates/test2_package_with_shallow_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2855,7 +2801,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0154"
+id = "DOC-0151"
 path = "tools/vendor/cargo-geiger/test_crates/test3_package_with_nested_deps/README.md"
 title = "README Title"
 kind = "manual_source"
@@ -2873,7 +2819,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0155"
+id = "DOC-0152"
 path = "tools/vendor/cargo-geiger/test_crates/test4_workspace_with_top_level_package/README.md"
 title = "README Title"
 kind = "manual_source"
@@ -2891,7 +2837,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0156"
+id = "DOC-0153"
 path = "tools/vendor/cargo-geiger/test_crates/test6_cargo_lock_out_of_date/README_DIFFERENT_NAME.md"
 title = "README_DIFFERENT_NAME"
 kind = "manual_source"
@@ -2909,7 +2855,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0157"
+id = "DOC-0154"
 path = "tools/vendor/cargo-geiger/test_crates/test7_package_with_patched_dep/README_DIFFERENT_NAME.md"
 title = "README_DIFFERENT_NAME"
 kind = "manual_source"
@@ -2927,7 +2873,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0158"
+id = "DOC-0155"
 path = "tools/vendor/cargo-geiger/test_crates/test8_package_with_build_rs_no_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2945,7 +2891,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0159"
+id = "DOC-0156"
 path = "tools/vendor/cargo-geiger/test_crates/test9_package_with_git_deps/README.md"
 title = "README"
 kind = "manual_source"
@@ -2963,7 +2909,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0160"
+id = "DOC-0157"
 path = "vendor/proc-macro-error2/CHANGELOG.md"
 title = "v2.0.1 (2024-09-06)"
 kind = "manual_source"
@@ -2981,7 +2927,7 @@ link_count = 69
 link_sample = ["1.61", "AsRef/AsMut<String> for MacroError", "From<&str/String>", "From<MacroError> for proc_macro/proc_macro2::TokenStream", "Result<T, &str/String>::abort_or_exit()", "build.rs", "v1.*"]
 
 [[document]]
-id = "DOC-0161"
+id = "DOC-0158"
 path = "vendor/proc-macro-error2/README.md"
 title = "Makes error reporting in procedural macros nice and easy"
 kind = "manual_source"
@@ -2999,7 +2945,7 @@ link_count = 40
 link_sample = [".expect", "1.61"]
 
 [[document]]
-id = "DOC-0162"
+id = "DOC-0159"
 path = "vendor/zarrs-0.23.14/README.md"
 title = "zar<ins>rs</ins>"
 kind = "manual_source"
@@ -3017,7 +2963,7 @@ link_count = 24
 link_sample = []
 
 [[document]]
-id = "DOC-0163"
+id = "DOC-0160"
 path = "vendor/zarrs-0.23.14/VENDORED.md"
 title = "Vendored zarrs 0.23.14"
 kind = "manual_source"
@@ -3035,7 +2981,7 @@ link_count = 22
 link_sample = ["Cargo.toml", "Cargo.toml.orig", "blosc_codec_via_blusc.rs", "src/array/codec/bytes_to_bytes/blosc/blosc_via_blusc.rs", "typesize.max(1)"]
 
 [[document]]
-id = "DOC-0164"
+id = "DOC-0161"
 path = "vendor/zarrs-0.23.14/doc/ecosystem.md"
 title = "ecosystem"
 kind = "manual_source"
@@ -3053,7 +2999,7 @@ link_count = 79
 link_sample = []
 
 [[document]]
-id = "DOC-0165"
+id = "DOC-0162"
 path = "vendor/zarrs-0.23.14/doc/status/chunk_grids.md"
 title = "chunk_grids"
 kind = "manual_source"
@@ -3071,7 +3017,7 @@ link_count = 8
 link_sample = ["zarrs.regular_bounded"]
 
 [[document]]
-id = "DOC-0166"
+id = "DOC-0163"
 path = "vendor/zarrs-0.23.14/doc/status/chunk_key_encodings.md"
 title = "chunk_key_encodings"
 kind = "manual_source"
@@ -3089,7 +3035,7 @@ link_count = 6
 link_sample = ["zarrs.default_suffix"]
 
 [[document]]
-id = "DOC-0167"
+id = "DOC-0164"
 path = "vendor/zarrs-0.23.14/doc/status/codecs.md"
 title = "codecs"
 kind = "manual_source"
@@ -3107,7 +3053,7 @@ link_count = 77
 link_sample = ["numcodecs.adler32", "numcodecs.bz2", "numcodecs.fixedscaleoffset", "numcodecs.fletcher32", "numcodecs.pcodec", "numcodecs.shuffle", "numcodecs.zarr3", "numcodecs.zfpy"]
 
 [[document]]
-id = "DOC-0168"
+id = "DOC-0165"
 path = "vendor/zarrs-0.23.14/doc/status/data_types.md"
 title = "data_types"
 kind = "manual_source"
@@ -3125,7 +3071,7 @@ link_count = 313
 link_sample = ["numpy.datetime64", "numpy.timedelta64", "zarrs.optional"]
 
 [[document]]
-id = "DOC-0169"
+id = "DOC-0166"
 path = "vendor/zarrs-0.23.14/doc/status/storage_transformers.md"
 title = "storage_transformers"
 kind = "manual_source"
@@ -3143,7 +3089,7 @@ link_count = 0
 link_sample = []
 
 [[document]]
-id = "DOC-0170"
+id = "DOC-0167"
 path = "vendor/zarrs-0.23.14/doc/status/stores.md"
 title = "stores"
 kind = "manual_source"

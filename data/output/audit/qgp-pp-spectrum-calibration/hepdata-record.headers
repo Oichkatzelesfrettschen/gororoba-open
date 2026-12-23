@@ -12,7 +12,7 @@ x-xss-protection: 1; mode=block
 x-content-type-options: nosniff
 referrer-policy: strict-origin-when-cross-origin
 access-control-allow-origin: *
-set-cookie: session=72de77cdd33f57c6_6a9ca12c.ein83g7iT3D2lOLZjD52YlVe3gc; Expires=Sun, 06 Sep 2026 11:09:32 GMT; HttpOnly; Path=/; SameSite=Lax
+set-cookie: [REDACTED]
 x-proxy-backend: hepdata-prod_hepdata-web_http
 alt-svc: h3=":443"; ma=86400
 vary: Accept-Encoding
