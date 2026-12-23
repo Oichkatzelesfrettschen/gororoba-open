@@ -1,6 +1,6 @@
 schema = "source-text-licenses-v1"
 recorded_on = "2026-12-23"
-rule = "A text, page or figure stays in the tree when its license permits redistribution; otherwise its identifier, digest and size stand for it. A row with the key open is an exception that awaits its resolution."
+rule = "A text, page or figure stays in the tree when its license permits redistribution; otherwise its identifier, digest and size stand for it."
 
 [[text]]
 path = "data/output/audit/qgp-primary-reference-intake/dmeson-source.txt"
@@ -138,10 +138,10 @@ title = "Drawing commands of Figure 3(a), CUJET3.0 preprint"
 identifier = "arXiv:1508.00552v3"
 license = "arXiv nonexclusive-distrib 1.0"
 license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
-retained = true
+retained = false
 sha256 = "dbd2d0af8a6c9981b1853e5b99c55db334e764bf03c3859cf1f7853cb611c010"
 bytes = 165788
-open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
 
 [[figure]]
 path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-abs.eps"
@@ -149,10 +149,10 @@ title = "Figure 5 source plot"
 identifier = "arXiv:0909.3323v2"
 license = "arXiv nonexclusive-distrib 1.0"
 license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
-retained = true
+retained = false
 sha256 = "3ec6d19edad5f78632b7b015f3aac49b907f8213997aa9361f44b69c3df734d0"
 bytes = 25824
-open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
 
 [[figure]]
 path = "data/output/audit/optics-landmark-identity/FanoCloak-lossy-sct.eps"
@@ -160,10 +160,50 @@ title = "Figure 5 source plot"
 identifier = "arXiv:0909.3323v2"
 license = "arXiv nonexclusive-distrib 1.0"
 license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
-retained = true
+retained = false
 sha256 = "348ee1c05971c9abdfade0a05a20652c95f86a6ab5539cf7383e312e571fd384"
 bytes = 881566
-open = "An extraction program reads this figure; replace it by the extracted numbers or obtain permission."
+use = "Place a copy with this digest at the path before running the extraction program of its directory or its tests."
+
+[[figure]]
+path = "data/output/audit/qgp-cujet-source-curves/curve-overlay.png"
+title = "Page 18 of the CUJET3.0 preprint with the extracted curves"
+identifier = "arXiv:1508.00552v3"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
+retained = false
+sha256 = "5b7939deda6a278ead3c0d368c354c0604397fa4fc8da0d93d3270d2d65b8497"
+bytes = 511390
+
+[[figure]]
+path = "data/output/audit/qgp-cujet-source-curves/curve-overlay.svg"
+title = "Page 18 of the CUJET3.0 preprint with the extracted curves"
+identifier = "arXiv:1508.00552v3"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/1508.00552v3, read 2026-12-23"
+retained = false
+sha256 = "3f378e9123b214ca8c5daad105f906a003de1514c7547235c0c08147b4175343"
+bytes = 545276
+
+[[figure]]
+path = "data/output/audit/optics-landmark-identity/scattering-vector-render.png"
+title = "Rendered Figure 5(a)"
+identifier = "arXiv:0909.3323v2"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
+retained = false
+sha256 = "25f5d45669cbe734ff60399606c199bbce5669afb9222d5556cf85a7f565f8c9"
+bytes = 20976
+
+[[figure]]
+path = "data/output/audit/optics-landmark-identity/absorption-vector-render.png"
+title = "Rendered Figure 5(b)"
+identifier = "arXiv:0909.3323v2"
+license = "arXiv nonexclusive-distrib 1.0"
+license_source = "https://arxiv.org/abs/0909.3323v2, read 2026-12-23"
+retained = false
+sha256 = "759e29fd3b6787aa7120669e52aec3f35c594551c30f11491675729cc46a0073"
+bytes = 19070
 
 [cited_table]
 identifier = "arXiv:1301.4361v3"
