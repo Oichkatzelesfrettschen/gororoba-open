@@ -55,25 +55,27 @@ impl HalfIntOctonion {
         self.0[0]
     }
 
-    /// Quadrupled squared norm `4 * N(x) = sum_i c_i^2`, accumulated in `i64` to avoid `i32` overflow.
-    pub fn norm_quadrupled(self) -> i64 {
-        self.0.iter().map(|&c| i64::from(c) * i64::from(c)).sum()
+    /// Quadrupled squared norm `4 * N(x) = sum_i c_i^2`, accumulated in `i128` so all eight
+    /// `i32` coordinates (including `i32::MIN`) never overflow (`8 * 2^62 = 2^65 << i128::MAX`).
+    pub fn norm_quadrupled(self) -> i128 {
+        self.0.iter().map(|&c| i128::from(c) * i128::from(c)).sum()
     }
 
-    /// Raw product scaled by 4 (the un-divided numerator of `(a / 2) * (b / 2)`), accumulated in `i64`.
-    pub fn mul_quadrupled(self, other: Self) -> [i64; 8] {
-        let mut out = [0i64; 8];
+    /// Raw product scaled by 4 (the un-divided numerator of `(a / 2) * (b / 2)`), accumulated in
+    /// `i128` so all eight `i32` coordinates (including `i32::MIN`) never overflow.
+    pub fn mul_quadrupled(self, other: Self) -> [i128; 8] {
+        let mut out = [0i128; 8];
         for p in 0..8 {
-            let ap = i64::from(self.0[p]);
+            let ap = i128::from(self.0[p]);
             if ap == 0 {
                 continue;
             }
             for q in 0..8 {
-                let bq = i64::from(other.0[q]);
+                let bq = i128::from(other.0[q]);
                 if bq == 0 {
                     continue;
                 }
-                let s = i64::from(cd_basis_mul_sign_iter(8, p, q));
+                let s = i128::from(cd_basis_mul_sign_iter(8, p, q));
                 out[p ^ q] += s * ap * bq;
             }
         }
@@ -531,14 +533,20 @@ mod tests {
                 );
             }
         }
-        // Wide-integer norm and multiplication do not overflow i32 intermediates.
+        // Wide-integer norm and multiplication do not overflow across all i32 coordinates,
+        // including four i32::MIN entries whose squared sum 4 * 2^62 = 2^64 exceeds i64::MAX.
         let large = HalfIntOctonion([50_000, 0, 0, 0, 0, 0, 0, 0]);
-        assert_eq!(large.norm_quadrupled(), 2_500_000_000i64);
-        assert_eq!(large.mul_quadrupled(large)[0], 2_500_000_000i64);
+        assert_eq!(large.norm_quadrupled(), 2_500_000_000i128);
+        assert_eq!(large.mul_quadrupled(large)[0], 2_500_000_000i128);
         assert_eq!(
             large.mul_half_int(large),
             Some(HalfIntOctonion([1_250_000_000, 0, 0, 0, 0, 0, 0, 0]))
         );
+        let extreme = HalfIntOctonion([0, i32::MIN, i32::MIN, i32::MIN, i32::MIN, 0, 0, 0]);
+        let expected_norm = 4i128 * i128::from(i32::MIN) * i128::from(i32::MIN);
+        assert_eq!(extreme.norm_quadrupled(), expected_norm);
+        assert_eq!(extreme.mul_quadrupled(extreme)[0], -expected_norm);
+        assert_eq!(extreme.mul_half_int(extreme), None);
     }
 
     #[test]
