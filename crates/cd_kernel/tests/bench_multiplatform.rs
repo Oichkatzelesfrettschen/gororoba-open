@@ -291,7 +291,7 @@ fn bench_twisted_left_operator() {
 /// only: `from_masks` stops at 64D), the doubling over that schedule at 128D, and
 /// the dense product. A batch of 4096 vectors is stored by coordinate in chunks
 /// of 64 lanes; every candidate is compared with the dense lane product before
-/// timing, to a relative 1e-12.
+/// timing, each component to within 1e-12 of the largest dense component.
 #[test]
 fn bench_gauss_doubling_lanes() {
     use std::hint::black_box;

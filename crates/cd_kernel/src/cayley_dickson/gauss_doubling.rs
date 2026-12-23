@@ -21,7 +21,9 @@
 //! three products of dimension `m` and `6m - 4` correction products, each a
 //! coordinate of `y` times a coordinate of `x`. The factors 2 are integers, so the
 //! step is exact over any commutative coefficient ring. For a fixed `y` the same
-//! count bounds the general multiplications of applying `L_y`.
+//! count bounds the general multiplications of applying `L_y`. Forming the top
+//! correction as one commutative product lowers the count to `5m - 3`
+//! (`shared_correction_products`).
 
 /// Multiplications of the doubling step from dimension `m` to `2m`, beyond its
 /// three half products.
@@ -123,9 +125,11 @@ pub fn gauss_multiply_with(
 /// How a doubling step forms the top correction.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CorrectionForm {
-    /// `b_0 v`, `v_0 b~` and `<b~, v~>` as separate products: `6m - 4` per step.
+    /// `b_0 v`, `v_0 b~` and `<b~, v~>` as separate products, `3m - 2` for the top;
+    /// with the bottom's `3m - 2` the step's corrections total `6m - 4`.
     Direct,
-    /// The top correction as one commutative product: `5m - 3` per step.
+    /// The top correction as one commutative product, `2m - 1` for the top; with
+    /// the bottom's `3m - 2` the step's corrections total `5m - 3`.
     Shared,
 }
 
