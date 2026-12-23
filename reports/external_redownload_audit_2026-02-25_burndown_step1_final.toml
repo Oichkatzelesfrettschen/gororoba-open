@@ -4314,7 +4314,7 @@ path = "data/external/papers/padgett_2008_oe_16_7181_terahertz_metamaterial_abso
 source_id = "SRC-PAPERS-CORPUS"
 source_status = "blocked"
 blocked_action_plan = ["reports/external_blocked_retry_ledger_2026-02-24.tsv"]
-expected_sha256 = "841505cdeda90e6cfd7c81766a9683147d15984932f2095d18f6bf8e03516af9"
+expected_sha256 = "d107ae0fa2441828f17d6c2b019dd62c9bee594a35d23f1dcce2244f806fd444"
 actual_sha256 = ""
 status = "blocked_pending"
 detail = "execute=false (coverage audit only)"
