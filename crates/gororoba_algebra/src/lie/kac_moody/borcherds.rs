@@ -48,14 +48,15 @@ impl BorcherdsRoot {
         Self { m: 1, n: 0 }
     }
 
-    /// Lorentzian inner product `<(m_1, n_1), (m_2, n_2)> = -(m_1 * n_2 + m_2 * n_1)`.
-    pub const fn inner(self, other: Self) -> i64 {
-        -(self.m * other.n + self.n * other.m)
+    /// Lorentzian inner product `<(m_1, n_1), (m_2, n_2)> = -(m_1 * n_2 + m_2 * n_1)`,
+    /// evaluated in `i128` so arbitrary `i64` lattice coordinates never overflow.
+    pub const fn inner(self, other: Self) -> i128 {
+        -((self.m as i128) * (other.n as i128) + (self.n as i128) * (other.m as i128))
     }
 
-    /// Squared norm `<alpha, alpha> = -2 * m * n`.
-    pub const fn norm_sq(self) -> i64 {
-        -2 * self.m * self.n
+    /// Squared norm `<alpha, alpha> = -2 * m * n`, evaluated in `i128`.
+    pub const fn norm_sq(self) -> i128 {
+        -2 * (self.m as i128) * (self.n as i128)
     }
 
     /// Whether this vector is a real root (`norm_sq == 2`, i.e., `m * n == -1`).
@@ -63,9 +64,16 @@ impl BorcherdsRoot {
         self.norm_sq() == 2
     }
 
-    /// Whether this vector is an imaginary root (`norm_sq <= 0` and `(m, n) != (0, 0)`).
+    /// Whether this vector is a nonzero isotropic lattice vector (`norm_sq == 0`, `(m, n) != (0, 0)`).
+    /// Isotropic vectors carry multiplicity `c(0) = 0` in the Monster Lie algebra.
+    pub const fn is_isotropic(self) -> bool {
+        (self.m != 0 || self.n != 0) && self.norm_sq() == 0
+    }
+
+    /// Whether this vector is a strictly timelike imaginary root (`norm_sq < 0`, i.e. `m * n > 0`),
+    /// matching the nonzero-multiplicity imaginary roots (`c(m * n) > 0`) of the Monster Lie algebra.
     pub const fn is_imaginary(self) -> bool {
-        (self.m != 0 || self.n != 0) && self.norm_sq() <= 0
+        self.norm_sq() < 0
     }
 
     /// Whether `(m, n)` is a positive root of the Monster Lie algebra (`m > 0`, or
@@ -77,13 +85,11 @@ impl BorcherdsRoot {
     }
 
     /// Weyl reflection across the real simple root `alpha = (1, -1)`:
-    /// `s_alpha(v) = v - <v, alpha> alpha = (n, m)`.
+    /// `s_alpha(m, n) = (m, n) - <(m, n), (1, -1)> (1, -1) = (n, m)` (overflow-free for all `i64`).
     pub const fn weyl_reflect(self) -> Self {
-        let a = Self::real_simple_root();
-        let coeff = self.inner(a);
         Self {
-            m: self.m - coeff * a.m,
-            n: self.n - coeff * a.n,
+            m: self.n,
+            n: self.m,
         }
     }
 
@@ -194,11 +200,18 @@ mod tests {
             20_245_856_256,
         ]);
         assert_eq!(sys.root_multiplicity(BorcherdsRoot::new(1, -1)), Some(1));
+        assert!(BorcherdsRoot::new(1, 0).is_isotropic());
+        assert!(!BorcherdsRoot::new(1, 0).is_imaginary());
         assert_eq!(sys.root_multiplicity(BorcherdsRoot::new(1, 0)), Some(0));
+        assert!(BorcherdsRoot::new(1, 1).is_imaginary());
         assert_eq!(
             sys.root_multiplicity(BorcherdsRoot::new(1, 1)),
             Some(196_884)
         );
+        // Large coordinates remain overflow-free in i128 inner product and norm_sq.
+        let big = BorcherdsRoot::new(1i64 << 32, 1i64 << 32);
+        assert_eq!(big.norm_sq(), -2i128 * (1i128 << 64));
+        assert_eq!(big.weyl_reflect(), big);
         assert_eq!(
             sys.root_multiplicity(BorcherdsRoot::new(2, 2)),
             Some(20_245_856_256)
