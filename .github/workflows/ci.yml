@@ -11,8 +11,8 @@ on:
         type: boolean
         default: false
   # Pull requests run routed compile, tests, governance and docs. Nightly adds
-  # the full workspace and paper; weekly adds proofs, the unsafe survey,
-  # benchmarks, the Casimir audit and certificates.
+  # the full workspace, the paper and the Casimir audit; weekly adds proofs,
+  # the unsafe survey, benchmarks and certificates.
   schedule:
     - cron: '17 6 * * *'
     - cron: '23 5 * * 1'
@@ -84,8 +84,9 @@ jobs:
             if [ -z "$comparison_base" ] || [ "$comparison_base" = 0000000000000000000000000000000000000000 ]; then
               comparison_base="$(git rev-parse HEAD^)"
             fi
-            git cat-file -e "$comparison_base^{commit}"
-            git diff --no-renames --name-only "$comparison_base" HEAD > "$RUNNER_TEMP/component-changed-paths"
+            # The caller tests this function, which turns errexit off inside it.
+            git cat-file -e "$comparison_base^{commit}" || return 1
+            git diff --no-renames --name-only "$comparison_base" HEAD > "$RUNNER_TEMP/component-changed-paths" || return 1
             for component in benchmark proofs paper unsafe_survey; do
               case "$component" in
                 benchmark) pattern='^crates/(cd_kernel|fwht|verified_core|gororoba_gpu_bridge)/|^crates/gororoba_cli/src/bin/detect_worker_budget\.rs$|^Cargo\.(toml|lock)$|^rust-toolchain\.toml$|^\.cargo/config\.toml$|^\.github/workflows/(bench-cd-kernel|ci)\.yml$' ;;
@@ -130,6 +131,12 @@ jobs:
         continue-on-error: true
         run: make --keep-going validation-resource-contract
 
+      - name: Compare the Casimir audit inputs with their recorded digests
+        id: casimir-inputs
+        if: always()
+        continue-on-error: true
+        run: make casimir-optics-discrimination-input-check
+
       - name: Report collected validation-policy failures
         if: always()
         env:
@@ -137,10 +144,11 @@ jobs:
           ACTIONLINT_OUTCOME: ${{ steps.actionlint.outcome }}
           COMPONENTS_OUTCOME: ${{ steps.components.outcome }}
           RESOURCE_CONTRACT_OUTCOME: ${{ steps.resource-contract.outcome }}
+          CASIMIR_INPUTS_OUTCOME: ${{ steps.casimir-inputs.outcome }}
         run: |
           set -euo pipefail
           failure_count=0
-          for outcome_variable in ACTIONLINT_INSTALL_OUTCOME ACTIONLINT_OUTCOME COMPONENTS_OUTCOME RESOURCE_CONTRACT_OUTCOME; do
+          for outcome_variable in ACTIONLINT_INSTALL_OUTCOME ACTIONLINT_OUTCOME COMPONENTS_OUTCOME RESOURCE_CONTRACT_OUTCOME CASIMIR_INPUTS_OUTCOME; do
             outcome="${!outcome_variable}"
             printf '%s=%s\n' "$outcome_variable" "$outcome"
             if [ "$outcome" = failure ]; then
@@ -242,22 +250,27 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          # The Casimir audit and certificates run weekly and on push or
-          # dispatch, never on pull requests or the nightly schedule.
-          weekly_lanes=true
+          # The Casimir audit and certificates run on push or dispatch, never
+          # on pull requests. The audit also runs on every schedule, so a night
+          # covers a push run that a later push cancelled; certificates run on
+          # the weekly schedule alone.
+          casimir_lane=true
+          certificates_lane=true
           if [ "$EVENT_NAME" = pull_request ]; then
-            weekly_lanes=false
+            casimir_lane=false
+            certificates_lane=false
           elif [ "$EVENT_NAME" = schedule ] && [ "$EVENT_SCHEDULE" != '23 5 * * 1' ]; then
-            weekly_lanes=false
+            certificates_lane=false
           fi
           classify_paths() {
             if [ "$FULL" = true ]; then
-              printf 'docs=true\ndependencies=true\nwarp=true\ncasimir_audit=%s\ncertificates=%s\n' "$weekly_lanes" "$weekly_lanes" >> "$GITHUB_OUTPUT"
+              printf 'docs=true\ndependencies=true\nwarp=true\ncasimir_audit=%s\ncertificates=%s\n' "$casimir_lane" "$certificates_lane" >> "$GITHUB_OUTPUT"
               return
             fi
-            git diff --no-renames --name-only "$DIFF_BASE" HEAD > reports/validation/changed-paths.txt
+            # The caller tests this function, which turns errexit off inside it.
+            git diff --no-renames --name-only "$DIFF_BASE" HEAD > reports/validation/changed-paths.txt || return 1
             for lane in docs dependencies warp casimir_audit certificates; do
-              if [ "$weekly_lanes" = false ] && { [ "$lane" = casimir_audit ] || [ "$lane" = certificates ]; }; then
+              if { [ "$lane" = casimir_audit ] && [ "$casimir_lane" = false ]; } || { [ "$lane" = certificates ] && [ "$certificates_lane" = false ]; }; then
                 echo "$lane=false" >> "$GITHUB_OUTPUT"
                 continue
               fi
@@ -276,7 +289,7 @@ jobs:
             done
           }
           if ! classify_paths; then
-            printf 'docs=true\ndependencies=true\nwarp=true\ncasimir_audit=true\ncertificates=true\n' >> "$GITHUB_OUTPUT"
+            printf 'docs=true\ndependencies=true\nwarp=true\ncasimir_audit=%s\ncertificates=%s\n' "$casimir_lane" "$certificates_lane" >> "$GITHUB_OUTPUT"
             echo "Path classification failed; all independent path-routed leaves remain scheduled." >&2
             exit 1
           fi
