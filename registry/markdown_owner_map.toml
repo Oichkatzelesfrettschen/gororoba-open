@@ -12,7 +12,7 @@ updated = "2026-08-01"
 authoritative = true
 status = "active"
 status_token = "ACTIVE"
-document_count = 168
+document_count = 167
 [[owner]]
 path = "README_GPU_STEPS.md"
 owner_group = "project"
@@ -167,12 +167,6 @@ removal_reason = ""
 
 [[owner]]
 path = "docs/reports/root_promoted/jacobson_googlebooks_search_results.md"
-owner_group = "project"
-removal_status = "active"
-removal_reason = ""
-
-[[owner]]
-path = "docs/reports/root_promoted/researchgate_huang_security_check.md"
 owner_group = "project"
 removal_status = "active"
 removal_reason = ""
@@ -731,7 +725,7 @@ owner_group = "project"
 removal_status = "active"
 
 [[owner]]
-path = "docs/reports/enso_91103_outlook_2026_09_01.md"
+path = "docs/reports/enso_pasadena_outlook_2026_09_01.md"
 owner_group = "project"
 removal_status = "active"
 removal_reason = ""
