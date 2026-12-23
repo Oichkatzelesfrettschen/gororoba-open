@@ -356,6 +356,24 @@ fn absent_path_under_a_local_or_negated_rule_fails() -> Result<()> {
 }
 
 #[test]
+fn absent_path_under_an_unstaged_rule_or_a_gitlink_fails() -> Result<()> {
+    // The tracked .gitignore gains the rule only in the work tree.
+    let error = absent_error(|root| {
+        fs::write(root.join(".gitignore"), "/other.csv\n")?;
+        git(root, &["add", ".gitignore"])?;
+        fs::write(root.join(".gitignore"), "/generated.csv\n")?;
+        Ok(())
+    })?;
+    assert!(error.contains("generated.csv"), "{error}");
+    // An index entry above the path stands for a tree this index does not list.
+    let index = RetentionSet::from_paths(["sub", "data/kept.csv"]);
+    assert!(index.has_entry_above("sub/data.csv"));
+    assert!(!index.has_entry_above("data/other.csv"));
+    assert!(!index.has_entry_above("sub"));
+    Ok(())
+}
+
+#[test]
 fn absent_path_with_pathspec_syntax_fails() -> Result<()> {
     for path in [":(top)generated.csv", "g*.csv"] {
         let root = tempfile::tempdir()?;
