@@ -282,5 +282,6 @@ One advisory published after the last green run failed `cargo deny check advisor
 | RUSTSEC-2026-0719 | hdf5-metno 0.14.1 | RESOLVED | workspace dependency floor raised to 0.15.5 (hdf5-metno-sys 0.12.2 to 0.12.8) |
 
 The advisory: `Datatype::to_descriptor` overflows the stack when a file carries an enum datatype over an integer
-wider than 8 bytes. The workspace reads HDF5 files through `data_core`, `gororoba_cli_data`, `gororoba_cli_physics`
-and `gororoba_cli_algebra`, so the exposure was a crafted input file; the upgrade removes it and no ignore is added.
+wider than 8 bytes. The workspace reads HDF5 files through `data_core`, `data_artifacts_core` (whose
+scanner calls `to_descriptor` on each dataset), `gororoba_cli_data`, `gororoba_cli_physics`, `gororoba_cli_warp` and
+`gororoba_cli_algebra`, so the exposure was a crafted input file; the upgrade removes it and no ignore is added.
