@@ -287,10 +287,14 @@ mod tests {
     }
 
     /// Cross-check the Borcherds Monster Lie algebra root multiplicities `c(m * n)` on `II_{1,1}`
-    /// against the exact `j_coefficients` series and the live Leech lattice kissing number.
+    /// against the exact `j_coefficients` series, the Leech theta-series table, and the live
+    /// octonionic Wilson Leech minimal-shell computation (`196,560`).
     #[test]
     fn test_borcherds_root_system_ties_j_series_and_leech_griess_dimension() {
-        use gororoba_algebra::lie::kac_moody::{BorcherdsMonsterRootSystem, BorcherdsRoot};
+        use gororoba_algebra::{
+            construction::octonion_integers::wilson_octonionic_leech_minimal_shell,
+            lie::kac_moody::{BorcherdsMonsterRootSystem, BorcherdsRoot},
+        };
 
         let c_big = j_coefficients(12);
         let c_u128: Vec<u128> = c_big
@@ -303,9 +307,13 @@ mod tests {
             monster.root_multiplicity(BorcherdsRoot::real_simple_root()),
             Some(1)
         );
-        let leech_min = gororoba_algebra::construction::leech_lattice::theta_series_coefficient(4)
-            .expect("Leech lattice minimal shell count for norm 4") as u128;
-        let griess_dim = 24 * 25 / 2 + leech_min / 2 + (24u128 << 12);
+        let wilson_shell = wilson_octonionic_leech_minimal_shell(1).total() as u128;
+        let theta_shell = gororoba_algebra::construction::leech_lattice::theta_series_coefficient(4)
+            .expect("Leech lattice minimal shell count for norm 4")
+            as u128;
+        assert_eq!(wilson_shell, 196_560);
+        assert_eq!(wilson_shell, theta_shell);
+        let griess_dim = 24 * 25 / 2 + wilson_shell / 2 + (24u128 << 12);
         assert_eq!(
             monster.root_multiplicity(BorcherdsRoot::new(1, 1)),
             Some(griess_dim)

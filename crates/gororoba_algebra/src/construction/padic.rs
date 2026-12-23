@@ -572,9 +572,9 @@ impl<const D: usize> PadicModPkCd<D> {
     }
 }
 
-/// Hensel-lift a root `r0` of `x^2 - a = 0 (mod p)` (with `p` an odd prime and `p` not dividing `r0`)
-/// to a unique root modulo `p^k`.
-pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128> {
+/// Hensel-lift a chosen simple root `r0` of `x^2 - a = 0 (mod p)` (with `p` an odd prime and
+/// `p` not dividing `r0`) to the unique root modulo `p^k` congruent to `r0 (mod p)`.
+pub fn hensel_lift_odd_prime_sqrt_from(a: i128, r0: u64, p: u64, k: u32) -> AlgebraResult<u128> {
     if !is_prime_u64(p) || p == 2 {
         return Err(AlgebraError::NumericalError(format!(
             "p = {p} must be an odd prime"
@@ -588,9 +588,12 @@ pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128
     }
     let pu = p as u128;
     let a_mod_p = rem_euclid_u128(a, pu);
-    let mut x = (1..pu).find(|&r| (r * r) % pu == a_mod_p).ok_or_else(|| {
-        AlgebraError::NumericalError(format!("{a} is not a nonzero quadratic residue modulo {p}"))
-    })?;
+    let mut x = (r0 as u128) % pu;
+    if x == 0 || (x * x) % pu != a_mod_p {
+        return Err(AlgebraError::NumericalError(format!(
+            "r0 = {r0} is not a nonzero square root of {a} modulo {p}"
+        )));
+    }
 
     let mut cur_mod = pu;
     for _ in 1..k {
@@ -605,6 +608,26 @@ pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128
         cur_mod = next_mod;
     }
     Ok(x)
+}
+
+/// Hensel-lift the smallest positive root `r0 in 1..p` of `x^2 - a = 0 (mod p)` (for odd prime `p`)
+/// to a unique root modulo `p^k`. Use `hensel_lift_odd_prime_sqrt_from` to select a specific branch.
+pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128> {
+    if !is_prime_u64(p) || p == 2 {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be an odd prime"
+        )));
+    }
+    let pu = p as u128;
+    let a_mod_p = rem_euclid_u128(a, pu);
+    let r0 = (1..p)
+        .find(|&r| ((r as u128) * (r as u128)) % pu == a_mod_p)
+        .ok_or_else(|| {
+            AlgebraError::NumericalError(format!(
+                "{a} is not a nonzero quadratic residue modulo {p}"
+            ))
+        })?;
+    hensel_lift_odd_prime_sqrt_from(a, r0, p, k)
 }
 
 /// Hensel-lift the 2-adic square root of `-7` to `x` modulo `2^k` (`k >= 3`),
@@ -885,5 +908,70 @@ mod tests {
         assert_eq!(o.norm_sq(), 0);
         assert!(o.is_primitive_zd_pair(&o_bar).unwrap());
         assert!(two_adic_octonion_zd_witness(2).is_err());
+    }
+
+    #[test]
+    fn test_hensel_lift_branch_selection_and_p6_tower_dimensions_8_16_32() {
+        // Explicit branch selection for both square roots modulo 5^6 = 15625.
+        let r_lo = hensel_lift_odd_prime_sqrt_from(1, 1, 5, 6).unwrap();
+        let r_hi = hensel_lift_odd_prime_sqrt_from(1, 4, 5, 6).unwrap();
+        let m5_6 = 5u128.pow(6);
+        assert_eq!(r_lo, 1);
+        assert_eq!(r_hi, m5_6 - 1);
+        assert_ne!(r_lo, r_hi);
+        assert_eq!((r_hi * r_hi) % m5_6, 1);
+        assert!(hensel_lift_odd_prime_sqrt_from(1, 2, 5, 6).is_err());
+
+        let pad_i128 = |src: &[u128], len: usize| -> Vec<i128> {
+            let mut v = vec![0i128; len];
+            for (dst, &s) in v.iter_mut().zip(src.iter()) {
+                *dst = s as i128;
+            }
+            v
+        };
+
+        // Lift odd-prime quaternion witnesses to p^6 across D = 4, 8, 16, 32 by zero-padding.
+        for p in [3u64, 5, 7] {
+            let (q, q_bar) = padic_quaternion_zd_witness(p, 6).unwrap();
+            assert_eq!(q.modulus(), (p as u128).pow(6));
+            assert!(q.is_primitive_zd_pair(&q_bar).unwrap());
+
+            let c8: [i128; 8] = pad_i128(q.coords(), 8).try_into().unwrap();
+            let b8: [i128; 8] = pad_i128(q_bar.coords(), 8).try_into().unwrap();
+            let o8 = PadicModPkCd::try_new(p, 6, c8).unwrap();
+            let o8_bar = PadicModPkCd::try_new(p, 6, b8).unwrap();
+            assert!(o8.is_primitive_zd_pair(&o8_bar).unwrap());
+
+            let c16: [i128; 16] = pad_i128(q.coords(), 16).try_into().unwrap();
+            let b16: [i128; 16] = pad_i128(q_bar.coords(), 16).try_into().unwrap();
+            let s16 = PadicModPkCd::try_new(p, 6, c16).unwrap();
+            let s16_bar = PadicModPkCd::try_new(p, 6, b16).unwrap();
+            assert!(s16.is_primitive_zd_pair(&s16_bar).unwrap());
+
+            let c32: [i128; 32] = pad_i128(q.coords(), 32).try_into().unwrap();
+            let b32: [i128; 32] = pad_i128(q_bar.coords(), 32).try_into().unwrap();
+            let p32 = PadicModPkCd::try_new(p, 6, c32).unwrap();
+            let p32_bar = PadicModPkCd::try_new(p, 6, b32).unwrap();
+            assert!(p32.is_primitive_zd_pair(&p32_bar).unwrap());
+        }
+
+        // Lift 2-adic octonion witness at 2^16 into D = 16 and D = 32.
+        let (o2, o2_bar) = two_adic_octonion_zd_witness(16).unwrap();
+        let s16_c: [i128; 16] = pad_i128(o2.coords(), 16).try_into().unwrap();
+        let s16_b: [i128; 16] = pad_i128(o2_bar.coords(), 16).try_into().unwrap();
+        assert!(
+            PadicModPkCd::try_new(2, 16, s16_c)
+                .unwrap()
+                .is_primitive_zd_pair(&PadicModPkCd::try_new(2, 16, s16_b).unwrap())
+                .unwrap()
+        );
+        let p32_c: [i128; 32] = pad_i128(o2.coords(), 32).try_into().unwrap();
+        let p32_b: [i128; 32] = pad_i128(o2_bar.coords(), 32).try_into().unwrap();
+        assert!(
+            PadicModPkCd::try_new(2, 16, p32_c)
+                .unwrap()
+                .is_primitive_zd_pair(&PadicModPkCd::try_new(2, 16, p32_b).unwrap())
+                .unwrap()
+        );
     }
 }
