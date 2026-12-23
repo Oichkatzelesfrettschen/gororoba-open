@@ -302,6 +302,35 @@ fn absent_ignored_path_is_skipped_once() -> Result<()> {
     fs::remove_file(root.path().join("generated.csv"))?;
     let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
     assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    // The same bytes under newer stat data, as in a copied tree, still skip.
+    let rules = fs::File::options()
+        .write(true)
+        .open(root.path().join(".gitignore"))?;
+    rules.set_modified(std::time::SystemTime::now() + std::time::Duration::from_secs(90))?;
+    let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
+    assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    Ok(())
+}
+
+#[test]
+fn absent_path_fails_while_another_ignore_file_is_edited() -> Result<()> {
+    // The root rule covers the path; the staged negation below it is gone
+    // from the work tree, so a clean clone would not ignore the path.
+    let root = tempfile::tempdir()?;
+    fs::create_dir(root.path().join("sub"))?;
+    let registry = retained_catalog(root.path(), &["sub/generated.csv", "tracked.csv"])?;
+    fs::write(root.path().join(".gitignore"), "*.csv\n")?;
+    fs::write(root.path().join("sub/.gitignore"), "!generated.csv\n")?;
+    git(root.path(), &["init", "-q"])?;
+    git(
+        root.path(),
+        &["add", "-f", "tracked.csv", ".gitignore", "sub/.gitignore"],
+    )?;
+    fs::remove_file(root.path().join("sub/.gitignore"))?;
+    fs::remove_file(root.path().join("sub/generated.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("an edited ignore file suspends every skip");
+    assert!(error.to_string().contains("sub/generated.csv"), "{error}");
     Ok(())
 }
 
@@ -328,7 +357,7 @@ fn absent_error(prepare: impl Fn(&Path) -> Result<()>) -> Result<String> {
     prepare(root.path())?;
     fs::remove_file(root.path().join("generated.csv"))?;
     let error = verify_artifact_source_of_truth(root.path(), &registry)
-        .expect_err("only a committed ignore rule skips an absent path");
+        .expect_err("only a staged ignore rule skips an absent path");
     Ok(error.to_string())
 }
 
@@ -346,7 +375,7 @@ fn absent_path_under_a_local_or_negated_rule_fails() -> Result<()> {
         Ok(())
     })?;
     assert!(error.contains("generated.csv"), "{error}");
-    // A committed negation re-admits the path.
+    // A staged negation re-admits the path.
     let error = absent_error(|root| {
         fs::write(root.join(".gitignore"), "*.csv\n!generated.csv\n")?;
         git(root, &["add", "-f", ".gitignore"])
