@@ -797,6 +797,7 @@ fn insert_successor_claim(
         &successor.initial_status,
         &where_stated,
         source_date,
+        successor.status_note.as_deref(),
     );
     tx.execute(
         "INSERT INTO claims (
@@ -1731,10 +1732,15 @@ fn render_new_claim_compat_text(
     status: &str,
     where_stated: &str,
     last_verified: &str,
+    status_note: Option<&str>,
 ) -> String {
-    format!(
+    let mut text = format!(
         "id = {id:?}\nstatement = {statement:?}\nstatus = {status:?}\nwhere_stated = {where_stated:?}\nlast_verified = {last_verified:?}"
-    )
+    );
+    if let Some(status_note) = status_note {
+        text.push_str(&format!("\nstatus_note = {status_note:?}"));
+    }
+    text
 }
 
 #[cfg(test)]
@@ -2314,6 +2320,17 @@ predecessor_relation_kind = "narrows"
             let applied = store.apply_claim_transition(&spec, "successor-note-v1")?;
             let id = &applied.allocated_successors[0].canonical_claim_id;
             assert_eq!(store.claim_status_note(id)?.as_deref(), note);
+            // The cached compat text carries the note beside the column.
+            let stored = store
+                .list_claims()?
+                .into_iter()
+                .find(|claim| &claim.id == id)
+                .context("successor claim row")?;
+            let cached: toml::Value = toml::from_str(&stored.compat_toml_text)?;
+            assert_eq!(
+                cached.get("status_note").and_then(toml::Value::as_str),
+                note
+            );
 
             let export = crate::compat_render::render_claims_registry(&store.list_claims()?);
             let export: toml::Value = toml::from_str(&export)?;
