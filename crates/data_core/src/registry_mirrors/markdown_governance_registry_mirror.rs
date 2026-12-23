@@ -7,11 +7,11 @@
 //! Authoritative source: `registry/markdown_governance.toml`.
 //!
 //! - Generated at: deterministic
-//! - Document count: 170
+//! - Document count: 167
 //! - TOML generated mirrors: 14
 //! - TOML manual sources: 55
 //! - Generated artifacts: 30
-//! - Manual narratives: 71
+//! - Manual narratives: 68
 //! - Immutable transcripts: 0
 //!
 //! ## Documents
@@ -944,182 +944,161 @@
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0109: `docs/reports/diii_d_project_proposal_draft.md`
+//! ### MDG-0109: `docs/reports/enso_pasadena_outlook_2026_09_01.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0110: `docs/reports/enso_pasadena_outlook_2026_09_01.md`
+//! ### MDG-0110: `docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0111: `docs/reports/fusion_enrollment_forms_ready_to_submit.md`
+//! ### MDG-0111: `docs/reports/root_promoted/cdaweb-voyager-datasets.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0112: `docs/reports/root_promoted/bielefeld_jacobson_prefilled_form.md`
+//! ### MDG-0112: `docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0113: `docs/reports/root_promoted/cdaweb-voyager-datasets.md`
+//! ### MDG-0113: `docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0114: `docs/reports/root_promoted/jacobson_googlebooks_accessible_berkeley.md`
+//! ### MDG-0114: `docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0115: `docs/reports/root_promoted/jacobson_googlebooks_accessible_virginia.md`
+//! ### MDG-0115: `docs/reports/root_promoted/jacobson_googlebooks_search_results.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0116: `docs/reports/root_promoted/jacobson_googlebooks_classic_search_results.md`
+//! ### MDG-0116: `docs/reports/root_promoted/leipzig_freudenthal_request_login.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0117: `docs/reports/root_promoted/jacobson_googlebooks_search_results.md`
+//! ### MDG-0117: `docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0118: `docs/reports/root_promoted/leipzig_freudenthal_request_login.md`
+//! ### MDG-0118: `docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0119: `docs/reports/root_promoted/researchgate_huang_security_check.md`
+//! ### MDG-0119: `docs/reports/turboquant_architecture_2026-03-29.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0120: `docs/reports/root_promoted/ucsd_jacobson_chapter_detail.md`
+//! ### MDG-0120: `docs/reports/turboquant_cd_optimization_analysis.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0121: `docs/reports/sedenion_standard_model_commit_audit_2026-03-27.md`
+//! ### MDG-0121: `docs/reports/turboquant_claims_2026-03-28.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0122: `docs/reports/turboquant_architecture_2026-03-29.md`
-//!
-//! - Kind: `manual_source`
-//! - Mode: `manual_narrative`
-//! - Header required: `false`
-//! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
-//!
-//! ### MDG-0123: `docs/reports/turboquant_cd_optimization_analysis.md`
-//!
-//! - Kind: `manual_source`
-//! - Mode: `manual_narrative`
-//! - Header required: `false`
-//! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
-//!
-//! ### MDG-0124: `docs/reports/turboquant_claims_2026-03-28.md`
-//!
-//! - Kind: `manual_source`
-//! - Mode: `manual_narrative`
-//! - Header required: `false`
-//! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
-//!
-//! ### MDG-0125: `docs/requirements/algebra.md`
+//! ### MDG-0122: `docs/requirements/algebra.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0126: `docs/requirements/analysis.md`
+//! ### MDG-0123: `docs/requirements/analysis.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0127: `docs/requirements/astro.md`
+//! ### MDG-0124: `docs/requirements/astro.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0128: `docs/requirements/cpp.md`
+//! ### MDG-0125: `docs/requirements/cpp.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0129: `docs/requirements/heliosphere.md`
+//! ### MDG-0126: `docs/requirements/heliosphere.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0130: `docs/requirements/latex.md`
+//! ### MDG-0127: `docs/requirements/latex.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0131: `docs/requirements/materials.md`
+//! ### MDG-0128: `docs/requirements/materials.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0132: `docs/requirements/particle.md`
+//! ### MDG-0129: `docs/requirements/particle.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0133: `docs/requirements/rocq.md`
+//! ### MDG-0130: `docs/requirements/rocq.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0134: `docs/research/crossing-detector-statistical-benefit.md`
+//! ### MDG-0131: `docs/research/crossing-detector-statistical-benefit.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `toml_manual_source`
@@ -1128,7 +1107,7 @@
 //!   - `registry/research_narratives.toml`
 //! - Notes: Manual Markdown source with a declared TOML destination; mirror promotion remains open.
 //!
-//! ### MDG-0135: `docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md`
+//! ### MDG-0132: `docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `toml_manual_source`
@@ -1137,245 +1116,245 @@
 //!   - `registry/research_narratives.toml`
 //! - Notes: Manual Markdown source with a declared TOML destination; mirror promotion remains open.
 //!
-//! ### MDG-0136: `docs/tickets/TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md`
+//! ### MDG-0133: `docs/tickets/TICKET_PIONEER_FLYBY_FRACTAL_BRIDGE.md`
 //!
 //! - Kind: `generated_markdown`
 //! - Mode: `toml_generated_mirror`
 //! - Header required: `true`
 //! - Notes: Generated Markdown mirror with an explicit immutable header.
 //!
-//! ### MDG-0137: `docs/toolchain/heasarc-catalog-walker.md`
+//! ### MDG-0134: `docs/toolchain/heasarc-catalog-walker.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0138: `docs/toolchain/mast-enumeration-policy.md`
+//! ### MDG-0135: `docs/toolchain/mast-enumeration-policy.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0139: `docs/toolchain/nightly-2026-04-05-ice.md`
+//! ### MDG-0136: `docs/toolchain/nightly-2026-04-05-ice.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0140: `docs/toolchain/shell-retirement.md`
+//! ### MDG-0137: `docs/toolchain/shell-retirement.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0141: `experiments/identifiability/INTEGRATION_NOTES.md`
+//! ### MDG-0138: `experiments/identifiability/INTEGRATION_NOTES.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0142: `experiments/identifiability/README.md`
+//! ### MDG-0139: `experiments/identifiability/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0143: `experiments/identifiability/RESULTS_2026-09-09.md`
+//! ### MDG-0140: `experiments/identifiability/RESULTS_2026-09-09.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0144: `experiments/identifiability/RESULTS_2026-09-10.md`
+//! ### MDG-0141: `experiments/identifiability/RESULTS_2026-09-10.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0145: `experiments/identifiability/associator_paired_interim.md`
+//! ### MDG-0142: `experiments/identifiability/associator_paired_interim.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0146: `plans/README.md`
+//! ### MDG-0143: `plans/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0147: `registry/AGENTS.md`
+//! ### MDG-0144: `registry/AGENTS.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0148: `tools/vendor/cargo-geiger/README.md`
+//! ### MDG-0145: `tools/vendor/cargo-geiger/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0149: `tools/vendor/cargo-geiger/cargo-geiger-serde/README.md`
+//! ### MDG-0146: `tools/vendor/cargo-geiger/cargo-geiger-serde/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0150: `tools/vendor/cargo-geiger/cargo-geiger/README.md`
+//! ### MDG-0147: `tools/vendor/cargo-geiger/cargo-geiger/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0151: `tools/vendor/cargo-geiger/geiger/README.md`
+//! ### MDG-0148: `tools/vendor/cargo-geiger/geiger/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0152: `tools/vendor/cargo-geiger/test_crates/test1_package_with_no_deps/README.md`
+//! ### MDG-0149: `tools/vendor/cargo-geiger/test_crates/test1_package_with_no_deps/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0153: `tools/vendor/cargo-geiger/test_crates/test2_package_with_shallow_deps/README.md`
+//! ### MDG-0150: `tools/vendor/cargo-geiger/test_crates/test2_package_with_shallow_deps/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0154: `tools/vendor/cargo-geiger/test_crates/test3_package_with_nested_deps/README.md`
+//! ### MDG-0151: `tools/vendor/cargo-geiger/test_crates/test3_package_with_nested_deps/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0155: `tools/vendor/cargo-geiger/test_crates/test4_workspace_with_top_level_package/README.md`
+//! ### MDG-0152: `tools/vendor/cargo-geiger/test_crates/test4_workspace_with_top_level_package/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0156: `tools/vendor/cargo-geiger/test_crates/test6_cargo_lock_out_of_date/README_DIFFERENT_NAME.md`
+//! ### MDG-0153: `tools/vendor/cargo-geiger/test_crates/test6_cargo_lock_out_of_date/README_DIFFERENT_NAME.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0157: `tools/vendor/cargo-geiger/test_crates/test7_package_with_patched_dep/README_DIFFERENT_NAME.md`
+//! ### MDG-0154: `tools/vendor/cargo-geiger/test_crates/test7_package_with_patched_dep/README_DIFFERENT_NAME.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0158: `tools/vendor/cargo-geiger/test_crates/test8_package_with_build_rs_no_deps/README.md`
+//! ### MDG-0155: `tools/vendor/cargo-geiger/test_crates/test8_package_with_build_rs_no_deps/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0159: `tools/vendor/cargo-geiger/test_crates/test9_package_with_git_deps/README.md`
+//! ### MDG-0156: `tools/vendor/cargo-geiger/test_crates/test9_package_with_git_deps/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0160: `vendor/proc-macro-error2/CHANGELOG.md`
+//! ### MDG-0157: `vendor/proc-macro-error2/CHANGELOG.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0161: `vendor/proc-macro-error2/README.md`
+//! ### MDG-0158: `vendor/proc-macro-error2/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0162: `vendor/zarrs-0.23.14/README.md`
+//! ### MDG-0159: `vendor/zarrs-0.23.14/README.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0163: `vendor/zarrs-0.23.14/VENDORED.md`
+//! ### MDG-0160: `vendor/zarrs-0.23.14/VENDORED.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0164: `vendor/zarrs-0.23.14/doc/ecosystem.md`
+//! ### MDG-0161: `vendor/zarrs-0.23.14/doc/ecosystem.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0165: `vendor/zarrs-0.23.14/doc/status/chunk_grids.md`
+//! ### MDG-0162: `vendor/zarrs-0.23.14/doc/status/chunk_grids.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0166: `vendor/zarrs-0.23.14/doc/status/chunk_key_encodings.md`
+//! ### MDG-0163: `vendor/zarrs-0.23.14/doc/status/chunk_key_encodings.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0167: `vendor/zarrs-0.23.14/doc/status/codecs.md`
+//! ### MDG-0164: `vendor/zarrs-0.23.14/doc/status/codecs.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0168: `vendor/zarrs-0.23.14/doc/status/data_types.md`
+//! ### MDG-0165: `vendor/zarrs-0.23.14/doc/status/data_types.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0169: `vendor/zarrs-0.23.14/doc/status/storage_transformers.md`
+//! ### MDG-0166: `vendor/zarrs-0.23.14/doc/status/storage_transformers.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
 //! - Header required: `false`
 //! - Notes: Manual narrative source retained until a canonical registry lane is assigned.
 //!
-//! ### MDG-0170: `vendor/zarrs-0.23.14/doc/status/stores.md`
+//! ### MDG-0167: `vendor/zarrs-0.23.14/doc/status/stores.md`
 //!
 //! - Kind: `manual_source`
 //! - Mode: `manual_narrative`
