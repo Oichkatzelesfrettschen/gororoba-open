@@ -29,3 +29,10 @@ Findings and dispositions
 9. The receipt gives the digest of a capture that held an address, and
    such a digest confirms a guessed address (Advisor). Fixed: those rows
    list the retained digest alone.
+10. Twenty reports of February 2026 give the digest of two captures that
+   held an address and have since left the tree (a scan of the commit
+   history). Fixed: they give the digest of the redacted bytes.
+
+Hosted Codex round, head ab324d6c, one finding: run the full export target.
+Refuted: no control-plane row changes, and line 4 of
+registry/markdown_governance.toml admits make registry-governance.
