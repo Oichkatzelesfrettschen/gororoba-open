@@ -31,3 +31,18 @@ Outcome (2026-12-22, the build host, validation profile, -j2; diagnosis):
    Additionally the checkouts at the parents of 47580a24, 024b3ffe and
    21469cd3 each exit 1 and name stale paths.
 4. Read from the hosted governance job of the pull request.
+
+Review (2026-12-23, head 701f13ca, tier T2 by workspace/review_tier.py):
+
+One brief handed each reader the pull request's text as the claims and
+six ways to refute it (a wrong result or a passed check that should
+fail, a check that cannot fail, an equivalence that breaks, an
+unsupported number, registration, unsafe or unchecked code).
+
+- agy gemini-4-neon-low (workspace/agy-review.sh): no findings.
+- opencode opencode-go/subq-savant-1.4-free#high
+  (workspace/opencode-redteam.sh --visibility public): no findings,
+  static read. It notes that outcome 4 stands in the pull request, not
+  here; the hosted governance job of the final head is that evidence.
+- opencode opencode-go/deepseek-v4.1-flash (owner's standing choice for
+  this queue): no findings.
