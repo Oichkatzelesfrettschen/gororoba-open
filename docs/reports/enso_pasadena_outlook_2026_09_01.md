@@ -1,10 +1,10 @@
 ---
-description: Provenance-first ENSO and precipitation outlook for Pasadena ZIP Code 91103
+description: Provenance-first ENSO and precipitation outlook for Pasadena, California
 last_verified: 2026-09-01
 evidence_class: observational-forecast-synthesis
 ---
 
-# ENSO and local precipitation outlook for 91103
+# ENSO and local precipitation outlook for Pasadena
 
 ## Result
 
@@ -26,12 +26,12 @@ arriving after autumn rather than immediately.
   replace the short-range forecast.
 
 The source-bound values are retained in
-`reports/enso_91103_source_snapshot_2026-09-01.toml`. The generated-form report
-is retained in `reports/enso_91103_outlook_2026-09-01.toml`.
+`reports/enso_pasadena_source_snapshot_2026-09-01.toml`. The generated-form report
+is retained in `reports/enso_pasadena_outlook_2026-09-01.toml`.
 
 ## Local interpretation
 
-| Lead | Official ENSO state | Conservative 91103 precipitation interpretation | Pasadena 1991-2020 normal |
+| Lead | Official ENSO state | Conservative Pasadena precipitation interpretation | Pasadena 1991-2020 normal |
 | --- | --- | --- | ---: |
 | SON 2026 | 100% El Nino; median RONI +2.47 C | Slight wet tilt, but a dry climatological season limits the absolute implication | 2.1 in |
 | OND 2026 | 100% El Nino; median RONI +2.66 C | Moderate wet tilt; retain delayed-onset uncertainty | 5.2 in |
@@ -50,8 +50,8 @@ Run the bounded experimental target with:
 
 ```text
 cargo run -p gororoba_cli_data --example enso_local_outlook -- \
-  --input reports/enso_91103_source_snapshot_2026-09-01.toml \
-  --out reports/enso_91103_outlook_2026-09-01.toml
+  --input reports/enso_pasadena_source_snapshot_2026-09-01.toml \
+  --out reports/enso_pasadena_outlook_2026-09-01.toml
 ```
 
 The target performs four operations:
@@ -83,7 +83,7 @@ excluded from the operational interpretation.
 
 Do not promote the Cayley-Dickson diagnostic into a rainfall predictor from the
 current issue. First build an archived monthly issue panel spanning at least ten
-years and evaluate it against held-out 91103 or South Coast Drainage
+years and evaluate it against held-out Pasadena or South Coast Drainage
 precipitation. Require incremental skill over matched controls:
 
 - Euclidean issue-to-issue displacement;
@@ -102,9 +102,9 @@ CPC/NWS products as the operational authority until those tests succeed.
 
 Replace the convenience Pasadena station transcription with a direct NCEI
 station extract. Then ingest NCEI's approximately 4 km ENSO-conditioned
-nClimGrid normals at the 91103 centroid. That product provides a defensible
+nClimGrid normals at the Pasadena forecast point. That product provides a defensible
 bridge between basin-scale ENSO state and local monthly precipitation
-climatology without pretending that one seasonal map resolves a postal code.
+climatology without pretending that one seasonal map resolves one city.
 
 Add daily and monthly observations from Pasadena, PRISM or nClimGrid, and the
 South Coast Drainage climate division. Decompose forecast error into:
@@ -117,7 +117,7 @@ South Coast Drainage climate division. Decompose forecast error into:
 
 ## Operational consequence
 
-For 91103, prepare for a higher-than-normal probability of a wet winter rather
+For Pasadena, prepare for a higher-than-normal probability of a wet winter rather
 than assuming continuous rain. Prioritize drainage, roof and tree inspection,
 stormwater routing, and foothill debris-flow awareness before December. Update
 the snapshot after the September 10 ENSO discussion and the September 17
