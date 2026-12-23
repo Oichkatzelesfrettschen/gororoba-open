@@ -55,32 +55,33 @@ impl HalfIntOctonion {
         self.0[0]
     }
 
-    /// Quadrupled squared norm `4 * N(x) = sum_i c_i^2`.
-    pub fn norm_quadrupled(self) -> i32 {
-        self.0.iter().map(|&c| c * c).sum()
+    /// Quadrupled squared norm `4 * N(x) = sum_i c_i^2`, accumulated in `i64` to avoid `i32` overflow.
+    pub fn norm_quadrupled(self) -> i64 {
+        self.0.iter().map(|&c| i64::from(c) * i64::from(c)).sum()
     }
 
-    /// Raw product scaled by 4 (the un-divided numerator of `(a / 2) * (b / 2)`).
-    pub fn mul_quadrupled(self, other: Self) -> [i32; 8] {
-        let mut out = [0i32; 8];
+    /// Raw product scaled by 4 (the un-divided numerator of `(a / 2) * (b / 2)`), accumulated in `i64`.
+    pub fn mul_quadrupled(self, other: Self) -> [i64; 8] {
+        let mut out = [0i64; 8];
         for p in 0..8 {
-            let ap = self.0[p];
+            let ap = i64::from(self.0[p]);
             if ap == 0 {
                 continue;
             }
             for q in 0..8 {
-                let bq = other.0[q];
+                let bq = i64::from(other.0[q]);
                 if bq == 0 {
                     continue;
                 }
-                let s = cd_basis_mul_sign_iter(8, p, q);
+                let s = i64::from(cd_basis_mul_sign_iter(8, p, q));
                 out[p ^ q] += s * ap * bq;
             }
         }
         out
     }
 
-    /// Exact product as a `HalfIntOctonion` (returns `None` if any doubled coordinate is non-integral).
+    /// Exact product as a `HalfIntOctonion` (returns `None` if any doubled coordinate is
+    /// non-integral or exceeds the `i32` coordinate range).
     pub fn mul_half_int(self, other: Self) -> Option<Self> {
         let raw = self.mul_quadrupled(other);
         let mut out = [0i32; 8];
@@ -88,7 +89,7 @@ impl HalfIntOctonion {
             if r % 2 != 0 {
                 return None;
             }
-            *o = r / 2;
+            *o = i32::try_from(r / 2).ok()?;
         }
         Some(Self(out))
     }
@@ -286,7 +287,10 @@ fn is_in_complement_ideal(generator: HalfIntOctonion, w: HalfIntOctonion, code: 
         if r % 4 != 0 {
             return false;
         }
-        *dst = r / 4;
+        let Ok(val) = i32::try_from(r / 4) else {
+            return false;
+        };
+        *dst = val;
     }
     is_in_coxeter_order(HalfIntOctonion(q), code)
 }
@@ -487,16 +491,53 @@ mod tests {
 
     #[test]
     fn test_wilson_octonionic_leech_minimal_shell_equals_196560() {
-        let counts = wilson_octonionic_leech_minimal_shell(1);
-        assert_eq!(counts.shape_4_0_0, 720);
-        assert_eq!(counts.shape_2_2_0, 11_520);
-        assert_eq!(counts.shape_2_1_1, 184_320);
-        assert_eq!(counts.total(), 196_560);
-        #[cfg(feature = "lie")]
+        for swap_idx in 1..=7 {
+            let counts = wilson_octonionic_leech_minimal_shell(swap_idx);
+            assert_eq!(counts.shape_4_0_0, 720, "swap_idx={swap_idx}");
+            assert_eq!(counts.shape_2_2_0, 11_520, "swap_idx={swap_idx}");
+            assert_eq!(counts.shape_2_1_1, 184_320, "swap_idx={swap_idx}");
+            assert_eq!(counts.total(), 196_560, "swap_idx={swap_idx}");
+            #[cfg(feature = "lie")]
+            assert_eq!(
+                theta_series_coefficient(4),
+                Some(counts.total() as u64),
+                "Wilson octonionic shell must match Leech theta series coefficient at norm^2 = 4"
+            );
+        }
+    }
+
+    #[test]
+    fn test_coxeter_non_unit_ring_closure_and_wide_arithmetic_safety() {
+        let code = coxeter_hamming_code(1);
+        let units = generate_coxeter_units(1);
+        // Verify Z-linear combinations of units (non-unit elements of O_Z) remain closed under +, -, *.
+        let samples = [
+            units[0] + units[17],
+            units[31] - units[89] + units[142],
+            units[5] + units[5] + units[203],
+            units[11] - units[77] + units[199] + units[239],
+        ];
+        for &a in &samples {
+            assert!(is_in_coxeter_order(a, &code));
+            assert!(a.norm_quadrupled() > 4);
+            for &b in &samples {
+                assert!(is_in_coxeter_order(a + b, &code));
+                assert!(is_in_coxeter_order(a - b, &code));
+                let prod = a.mul_half_int(b).expect("Coxeter order is closed under *");
+                assert!(is_in_coxeter_order(prod, &code));
+                assert_eq!(
+                    4 * prod.norm_quadrupled(),
+                    a.norm_quadrupled() * b.norm_quadrupled()
+                );
+            }
+        }
+        // Wide-integer norm and multiplication do not overflow i32 intermediates.
+        let large = HalfIntOctonion([50_000, 0, 0, 0, 0, 0, 0, 0]);
+        assert_eq!(large.norm_quadrupled(), 2_500_000_000i64);
+        assert_eq!(large.mul_quadrupled(large)[0], 2_500_000_000i64);
         assert_eq!(
-            theta_series_coefficient(4),
-            Some(counts.total() as u64),
-            "Wilson octonionic shell must match Leech theta series coefficient at norm^2 = 4"
+            large.mul_half_int(large),
+            Some(HalfIntOctonion([1_250_000_000, 0, 0, 0, 0, 0, 0, 0]))
         );
     }
 
