@@ -655,8 +655,7 @@ fn build_lacunae(
             || lacuna_id.starts_with("L-CM-")
             || legacy_title.starts_with("Resolve conflict marker ");
         let raw_status = collapse(table_str(row, "status"));
-        if conflict_derived
-            && legacy_origin != "legacy_manual"
+        if legacy_origin == "conflict_marker_scan"
             && !live_conflicts.contains_key(&lacuna_id)
             && raw_status == "open"
         {
@@ -1818,7 +1817,7 @@ related_marker_ids = ["CM-0008"]
 "#,
             "lacuna",
         );
-        let (rows, _) = build_lacunae(&[], &[], &[], &[], &legacy).unwrap();
+        let (rows, meta) = build_lacunae(&[], &[], &[], &[], &legacy).unwrap();
         let by_id: BTreeMap<&str, &Lacuna> =
             rows.iter().map(|row| (row.id.as_str(), row)).collect();
         assert!(!by_id.contains_key("L-CM-v1-staleopen"));
@@ -1835,5 +1834,12 @@ related_marker_ids = ["CM-0008"]
             "conflict_marker_history"
         );
         assert_eq!(by_id["L-CM-v1-emptystatus"].status, "open");
+
+        // Second regeneration pass must be strictly idempotent for all retained rows.
+        let rendered = render_lacunae(&rows, &meta);
+        let (repeated, repeated_meta) =
+            build_lacunae(&[], &[], &[], &[], &table_rows(&rendered, "lacuna")).unwrap();
+        assert_eq!(repeated.len(), 3);
+        assert_eq!(render_lacunae(&repeated, &repeated_meta), rendered);
     }
 }
