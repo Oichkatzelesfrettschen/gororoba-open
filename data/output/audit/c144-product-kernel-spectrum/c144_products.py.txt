@@ -2,7 +2,7 @@
 
 Claim under test: gororoba-open C-144 ("ZD kernel spectrum at dim=64 has 9 distinct values {4, 12, 16, 20, 24,
 28, 32, 36, 40}"), read as the nonzero left nullities of products u*v of two-term zero divisors
-u, v = e_i + s e_j (1 <= i < j <= D - 1, s = +-1). Inputs: cd_core.cd_sign of gororoba-quantum (GQ names the
+u, v = e_i + s e_j (1 <= i < j <= D - 1), under two readings: R1 with s = +-1 and R2 with s = +1 alone. Inputs: cd_core.cd_sign of gororoba-quantum (GQ names the
 checkout). Arithmetic: Python int and python-flint fmpz_mat rank over Z. No random draw enters.
 
 Usage: GQ=PATH python3 c144_products.py (--out PATH | --check PATH | --self-test) [--workers N]
@@ -27,6 +27,9 @@ DIMS = (16, 32, 64)
 C144_SET = [4, 12, 16, 20, 24, 28, 32, 36, 40]
 CENSUS_TWO_TERM_64 = {0: 1492, 4: 1008, 8: 672, 12: 672, 16: 672, 20: 672, 24: 1008, 28: 1368}
 CENSUS_TWO_TERM_16 = {0: 196, 4: 168}
+R1_SPECTRUM = {16: [4], 32: [4, 8, 12, 16], 64: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]}
+# Zero divisors and zero-product edges that gororoba-open C-156 states at 16D, 32D and 64D.
+C156 = {16: (84, 168), 32: (588, 2520), 64: (3036, 26040)}
 
 
 def require(condition: bool, message: str) -> None:
@@ -135,7 +138,22 @@ def level(dim: int, workers: int) -> dict[str, object]:
         if 0 in unpack(code):
             real_part += 1
             require(value == 0, f"a product with a real part has nullity {value} at dimension {dim}")
+    value_of = dict(zip(codes, values))
+    plus = [factor for factor in factors if factor[2] == 1]
+    seen_plus, zero_plus = products(dim, table, plus)
+    plus_by_element: Counter = Counter()
+    plus_by_pair: Counter = Counter()
+    for code, count in seen_plus.items():
+        plus_by_element[value_of[code]] += 1
+        plus_by_pair[value_of[code]] += count
     return {
+        "plus_sign": {
+            "factors": len(plus),
+            "ordered_pairs": len(plus) ** 2,
+            "zero_products": zero_plus,
+            "distinct_products_by_nullity": {str(n): c for n, c in sorted(plus_by_element.items())},
+            "ordered_pairs_by_product_nullity": {str(n): c for n, c in sorted(plus_by_pair.items())},
+        },
         "dim": dim,
         "two_term_pairs_by_nullity": {str(n): c for n, c in sorted(counts.items())},
         "factors_up_to_sign": len(factors),
@@ -152,7 +170,12 @@ def build_result(workers: int) -> dict[str, object]:
     levels = {str(dim): level(dim, workers) for dim in DIMS}
     mutant_counts, _ = two_term(16, sign_table(16, flip=(3, 5)))
     spectrum = sorted(int(n) for n in levels["64"]["distinct_products_by_nullity"] if int(n))  # type: ignore[index]
+    plus = sorted(int(n) for n in levels["64"]["plus_sign"]["distinct_products_by_nullity"] if int(n))  # type: ignore[index]
     return {
+        "plus_sign_product_spectrum_64": plus,
+        "plus_sign_product_spectrum_64_equals_c144_set": plus == C144_SET,
+        "plus_sign_values_outside_c144_set": [n for n in plus if n not in C144_SET],
+        "plus_sign_values_absent_from_r1_spectrum": [n for n in spectrum if n not in plus],
         "claim": "gororoba-open C-144",
         "c144_set": C144_SET,
         "levels": levels,
@@ -164,7 +187,7 @@ def build_result(workers: int) -> dict[str, object]:
     }
 
 
-def doubly_pure_census(dim: int, counts: dict[str, int], table: list[list[int]]) -> dict[int, int]:
+def doubly_pure_census(dim: int, table: list[list[int]]) -> dict[int, int]:
     """Two-term counts in the unit of census.json: doubly pure elements, both global signs."""
     out: Counter = Counter()
     for i in range(1, dim):
@@ -178,19 +201,22 @@ def doubly_pure_census(dim: int, counts: dict[str, int], table: list[list[int]])
 
 def validate(result: dict[str, object]) -> None:
     levels = result["levels"]  # type: ignore[assignment]
-    require(doubly_pure_census(64, {}, sign_table(64)) == CENSUS_TWO_TERM_64, "P1: two-term counts at 64 differ from census.json")
-    require(doubly_pure_census(16, {}, sign_table(16)) == CENSUS_TWO_TERM_16, "two-term counts at 16 differ from census.json")
-    mutant = Counter()
-    table = sign_table(16, flip=(3, 5))
-    for i in range(1, 16):
-        for j in range(i + 1, 16):
-            if 8 in (i, j):
-                continue
-            for s in (1, -1):
-                mutant[nullity(16, table, {i: 1, j: s})] += 2
-    require(dict(mutant) != CENSUS_TWO_TERM_16, "P5: the negated sign(3, 5) leaves the 16-dimensional counts unchanged")
+    require(doubly_pure_census(64, sign_table(64)) == CENSUS_TWO_TERM_64, "P1: two-term counts at 64 differ from census.json")
+    require(doubly_pure_census(16, sign_table(16)) == CENSUS_TWO_TERM_16, "two-term counts at 16 differ from census.json")
+    mutant = doubly_pure_census(16, sign_table(16, flip=(3, 5)))
+    require(mutant != CENSUS_TWO_TERM_16, "P5: the negated sign(3, 5) leaves the 16-dimensional counts unchanged")
+    require(result["values_outside_c144_set"] == [8], "P3: the R1 spectrum at 64 is the C-144 set and 8")
+    require(result["c144_values_absent"] == [], "each value of C-144 occurs under R1")
+    require(result["plus_sign_product_spectrum_64"] == R1_SPECTRUM[64], "P6: the R2 spectrum at 64 equals the R1 spectrum")
     for dim in DIMS:
         entry = levels[str(dim)]  # type: ignore[index]
+        plus = entry["plus_sign"]
+        spectrum = sorted(int(n) for n in entry["distinct_products_by_nullity"] if int(n))
+        require(spectrum == R1_SPECTRUM[dim], f"P3, P4: R1 spectrum at {dim}")
+        require((entry["factors_up_to_sign"], entry["zero_products"]) == (C156[dim][0], 2 * C156[dim][1]), f"P2: C-156 counts at {dim}")
+        require(2 * plus["factors"] == entry["factors_up_to_sign"], f"P8: plus-sign factors at {dim}")
+        require(sum(plus["ordered_pairs_by_product_nullity"].values()) + plus["zero_products"] == plus["ordered_pairs"], f"plus-sign pair total at {dim}")
+        require(set(plus["distinct_products_by_nullity"]) <= set(entry["distinct_products_by_nullity"]), f"P7: plus-sign nullities at {dim}")
         require(sum(entry["ordered_pairs_by_product_nullity"].values()) + entry["zero_products"] == entry["ordered_pairs"], f"pair total at {dim}")
         require(sum(entry["distinct_products_by_nullity"].values()) == entry["distinct_products_up_to_scale"], f"element total at {dim}")
 
