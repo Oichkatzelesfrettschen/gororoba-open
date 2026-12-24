@@ -32,16 +32,16 @@
    Compiling nalgebra v0.34.2
    Compiling nalgebra v0.33.3
    Compiling gauss-quad v0.3.1
-   Compiling verified_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
+   Compiling verified_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
    Compiling ode_solvers v0.6.1
    Compiling diffusionx v0.11.3
-   Compiling cd_kernel v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
-   Compiling moreno_1997 v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
-   Compiling algebra_analysis v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
-   Compiling gororoba_algebra v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_algebra)
-   Compiling gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+   Compiling cd_kernel v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
+   Compiling moreno_1997 v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
+   Compiling algebra_analysis v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
+   Compiling gororoba_algebra v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_algebra)
+   Compiling gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 47.17s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/gr_core-943b1a45853b3f3f)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/gr_core-943b1a45853b3f3f)
 
 running 5 tests
 test photon_graviton::tensor_ward::tests::tadpole_gauge_residual_retains_a_zero_matrix_not_a_scalar ... ok

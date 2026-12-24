@@ -1,6 +1,6 @@
 name = "euclid-null-pilot-retained"
 version = "8e3c3bbe66002936"
-executable = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/data/output/audit/claim-family-evidence-adjudication/null-pilot-producer-before-mrt-correction.bin"
+executable = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/data/output/audit/claim-family-evidence-adjudication/null-pilot-producer-before-mrt-correction.bin"
 executable_sha256 = "8e3c3bbe66002936f875618500d593a3ce38e25a2dd7a8d51d855f0dd7a609b2"
 source_receipt = "data/output/audit/claim-family-evidence-adjudication/null-pilot-adjudication.toml"
 source_receipt_sha256 = "6c7ea536ed08bb0f21d8fc4c42918c1e0cbd99ed04d7145efb311e84cc3b9bf7"

@@ -78,7 +78,7 @@
     Checking potential_utf v0.1.5
     Checking icu_collections v2.2.0
     Checking icu_locale_core v2.2.0
-    Checking provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
+    Checking provenance_core v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
     Checking chrono v0.4.41
     Checking icu_provider v2.2.0
     Checking icu_normalizer v2.2.0
@@ -86,5 +86,5 @@
     Checking idna_adapter v1.2.1
     Checking idna v1.1.0
     Checking url v2.5.8
-    Checking provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
+    Checking provenance_store v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
     Finished `dev` profile [optimized + debuginfo] target(s) in 9.66s

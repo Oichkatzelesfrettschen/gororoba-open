@@ -119,7 +119,7 @@ The canonical command shape is:
 gororoba-db {claim,insight,experiment} update-status-note \
     --id C-441 \
     --status-note "..." \
-    --actor eirikr \
+    --actor worker \
     --reason "Stage B B-R1" \
     [--regen-toml false]
 ```

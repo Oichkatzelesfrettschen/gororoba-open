@@ -34,7 +34,7 @@
 //!
 //! Found 651 errors.
 //! [*] 221 fixable with the `--fix` option (36 hidden fixes can be enabled with the `--unsafe-fixes` option).
-//! make[1]: Leaving directory '/home/eirikr/Github/open_gororoba'
+//! make[1]: Leaving directory '/home/worker/Github/open_gororoba'
 //! make[1]: *** [Makefile:125: lint] Error 1
 //! make: *** [Makefile:175: gate-local] Error 2
 //! ```ignore
@@ -63,7 +63,7 @@
 //!
 //! Found 651 errors.
 //! [*] 221 fixable with the `--fix` option (36 hidden fixes can be enabled with the `--unsafe-fixes` option).
-//! make[1]: Leaving directory '/home/eirikr/Github/open_gororoba'
+//! make[1]: Leaving directory '/home/worker/Github/open_gororoba'
 //! make[1]: *** [Makefile:125: lint] Error 1
 //! make: *** [Makefile:213: gate-ci-python] Error 2
 //! ```ignore

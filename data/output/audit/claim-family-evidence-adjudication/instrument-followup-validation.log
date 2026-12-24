@@ -3,7 +3,7 @@
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -30,21 +30,21 @@
 #   make validate-local RUST_NEXTEST_KIND_MODE=all
 [rust-regression-scoped] clippy scope: -p algebra_analysis -p algebra_experimental -p cosmology_core -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_db -p gr_core -p lbm_3d -p lbm_3d_cuda -p optics_core -p provenance_store -p qgp_scaling -p quantum_core
 [rust-regression-scoped] nextest scope: -p algebra_analysis -p algebra_experimental -p cosmology_core -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_db -p gr_core -p lbm_3d -p lbm_3d_cuda -p optics_core -p provenance_store -p qgp_scaling -p quantum_core (scope_mode=direct kinds=--lib)
-    Checking gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
-    Checking qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
-   Compiling lbm_3d_cuda v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
-    Checking quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
-    Checking cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
-    Checking lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
-    Checking sign_imbalance v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
-    Checking neural_homotopy v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
-    Checking spectral_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
-    Checking cd_spin_bridge v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
-    Checking lattice_filtration v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lattice_filtration)
-    Checking gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
-    Checking gororoba_engine v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_engine)
-    Checking gororoba_cli v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli)
-    Checking gororoba_cli_data v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_data)
+    Checking gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+    Checking qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling lbm_3d_cuda v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
+    Checking quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
+    Checking cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
+    Checking lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
+    Checking sign_imbalance v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
+    Checking neural_homotopy v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
+    Checking spectral_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
+    Checking cd_spin_bridge v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
+    Checking lattice_filtration v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lattice_filtration)
+    Checking gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
+    Checking gororoba_engine v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_engine)
+    Checking gororoba_cli v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli)
+    Checking gororoba_cli_data v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_data)
     Finished `dev` profile [optimized + debuginfo] target(s) in 38.52s
 [rust-regression-scoped] local skip filter enabled
 [local-nextest] skip gororoba_db: no inline lib tests and no integration tests
@@ -58,21 +58,21 @@
 [local-nextest] run provenance_store: lib
 [local-nextest] run qgp_scaling: lib
 [local-nextest] run quantum_core: lib
-   Compiling gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
-   Compiling lbm_3d_cuda v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
-   Compiling quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
-   Compiling cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
-   Compiling sign_imbalance v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
-   Compiling lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
-   Compiling neural_homotopy v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
-   Compiling cd_spin_bridge v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
-   Compiling spectral_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
-   Compiling lattice_filtration v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lattice_filtration)
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
-   Compiling gororoba_engine v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_engine)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli)
-   Compiling gororoba_cli_data v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_data)
+   Compiling gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling lbm_3d_cuda v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
+   Compiling quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
+   Compiling cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
+   Compiling sign_imbalance v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
+   Compiling lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
+   Compiling neural_homotopy v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
+   Compiling cd_spin_bridge v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
+   Compiling spectral_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
+   Compiling lattice_filtration v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lattice_filtration)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
+   Compiling gororoba_engine v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_engine)
+   Compiling gororoba_cli v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli)
+   Compiling gororoba_cli_data v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_data)
     Finished `test` profile [optimized + debuginfo] target(s) in 28.03s
 ────────────
  Nextest run ID 7afe62bf-c33d-4ff9-b204-7cc5eb3e59f9 with nextest profile: default
@@ -82,10 +82,10 @@
 [local-nextest] skip integration-test phase for 9 packages (kinds=lib). Run with --kinds all to include.
 [rust-regression-scoped] SKIP heavy nextest in local fast path:  -p algebra_analysis -p gr_core
 OK: scoped Rust validation passed (clippy + nextest).
-make[1]: Leaving directory '/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication'
-make[1]: Entering directory '/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication'
-OK: registry validation tools cached at /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/.
-/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/markdown-registry verify-all
+make[1]: Leaving directory '/home/worker/worktrees/open_gororoba/claim-evidence-adjudication'
+make[1]: Entering directory '/home/worker/worktrees/open_gororoba/claim-evidence-adjudication'
+OK: registry validation tools cached at /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/.
+/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=140 on_disk=140
 [done] verify-inventory-toml-first
@@ -96,7 +96,7 @@ PASS: markdown owner map valid
   locked=2
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=16939 insights=29 experiments=2107 sources=58 datasets=136
@@ -129,7 +129,7 @@ PASS: markdown removal policy
 [done] markdown-removal-policy
 OK: experiment reference identity verified. references=1800 experiments=269 legacy_aliases=17 bin_targets=401
 [done] experiment-reference-identity
-/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
+/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
 OK: execution-planning registry lane verified (canonical registry-verify-execution-planning script). experiments=269 lineages=269 edges=1438 workstreams=15 todo=69 actions=38 req_modules=14 mr_packages=146
 
 ==========================================
@@ -146,5 +146,5 @@ REGISTRY GOVERNANCE VALIDATION: PASSED
 
 SQLite-first governance checks are operational.
 ==========================================
-make[1]: Leaving directory '/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication'
+make[1]: Leaving directory '/home/worker/worktrees/open_gororoba/claim-evidence-adjudication'
 [validate-local] OK: scoped validation passed.

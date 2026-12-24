@@ -1,5 +1,5 @@
     Finished `test` profile [optimized + debuginfo] target(s) in 0.49s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
 
 running 11 tests
 test quantum_bindings::tests::instrument_foundations_have_mathematical_domains ... ok

@@ -1,6 +1,6 @@
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
     Finished `test` profile [optimized + debuginfo] target(s) in 11.36s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
 
 running 138 tests
 test artifact_retrieval::tests::late_insert_failure_rolls_back_url_and_history ... ok

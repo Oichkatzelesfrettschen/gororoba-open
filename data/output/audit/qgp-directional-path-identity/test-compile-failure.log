@@ -1,4 +1,4 @@
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
 error[E0282]: type annotations needed
   --> crates/qgp_scaling/tests/directional_path_identity.rs:44:21
    |

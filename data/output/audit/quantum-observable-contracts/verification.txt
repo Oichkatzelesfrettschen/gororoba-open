@@ -7,7 +7,7 @@ opam exec --switch=rocq-9.3 -- make -C proofs --jobs="$(nproc)" --keep-going all
   exit 0; all 314 project modules compiled with fatal-default warnings.
 opam exec --switch=rocq-9.3 -- make -C proofs --jobs="$(nproc)" --keep-going check-admissions
   exit 0; 5 scanner tests passed; 314 sources contain zero admission tokens.
-capture-rocq-receipts REPOSITORY SCRATCH /home/eirikr/.opam/rocq-9.3/bin
+capture-rocq-receipts REPOSITORY SCRATCH /home/worker/.opam/rocq-9.3/bin
   exit 0; 21 targets, 29 source-closure objects, 483 assumption queries;
   214 historical artifact names and byte hashes identical before and after.
 cargo test -p provenance_store quantum_bindings --profile validation
@@ -18,7 +18,7 @@ cargo run -p provenance_store --example verify_quantum_bindings --profile valida
   exit 0; exact offline asset and observable reconstruction.
 cargo test --locked --offline --profile validation -p provenance_store --lib theorem_execution::tests
   exit 0; 22 passed; 2 explicitly ignored genuine-replay tests.
-PATH=/home/eirikr/.opam/rocq-9.3/bin:$PATH cargo test --locked --offline --profile validation -p provenance_store --lib theorem_execution::tests::genuine_rocq_replay -- --ignored
+PATH=/home/worker/.opam/rocq-9.3/bin:$PATH cargo test --locked --offline --profile validation -p provenance_store --lib theorem_execution::tests::genuine_rocq_replay -- --ignored
   exit 0; both genuine replay tests passed, including configured Flocq mapping.
 actionlint .github/workflows/proofs.yml
   exit 0.

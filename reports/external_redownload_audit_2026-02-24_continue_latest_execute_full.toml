@@ -33,9 +33,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -61,9 +61,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -89,9 +89,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -117,9 +117,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -145,9 +145,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -173,9 +173,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -201,9 +201,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -239,9 +239,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -267,9 +267,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -295,9 +295,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -323,9 +323,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -347,7 +347,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -370,7 +370,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -393,7 +393,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -416,7 +416,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -439,7 +439,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -462,7 +462,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -485,7 +485,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -508,7 +508,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -531,7 +531,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -554,7 +554,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -577,7 +577,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -600,7 +600,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -623,7 +623,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -646,7 +646,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -669,7 +669,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -692,7 +692,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -715,7 +715,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -738,7 +738,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -761,7 +761,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -784,7 +784,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -807,7 +807,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -830,7 +830,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -853,7 +853,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -876,7 +876,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -899,7 +899,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -922,7 +922,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -945,7 +945,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -968,7 +968,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -991,7 +991,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1014,7 +1014,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1037,7 +1037,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1060,7 +1060,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1083,7 +1083,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1106,7 +1106,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1129,7 +1129,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1152,7 +1152,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1175,7 +1175,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1198,7 +1198,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1221,7 +1221,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1244,7 +1244,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1267,7 +1267,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1290,7 +1290,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1313,7 +1313,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1336,7 +1336,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1359,7 +1359,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin lhc-2025-qgp-synthesis -- --emit-only"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 12.97s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -1386,9 +1386,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -1414,9 +1414,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -1442,9 +1442,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -1558,9 +1558,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -1586,9 +1586,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209234,9 +209234,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209262,9 +209262,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209290,9 +209290,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209318,9 +209318,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209346,9 +209346,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209374,9 +209374,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209402,9 +209402,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209430,9 +209430,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209458,9 +209458,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209486,9 +209486,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209514,9 +209514,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209542,9 +209542,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209570,9 +209570,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209598,9 +209598,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209626,9 +209626,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209654,9 +209654,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209682,9 +209682,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209710,9 +209710,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209738,9 +209738,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209766,9 +209766,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209794,9 +209794,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209822,9 +209822,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -209850,9 +209850,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233251,9 +233251,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233279,9 +233279,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233307,9 +233307,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233379,9 +233379,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233407,9 +233407,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233435,9 +233435,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233459,7 +233459,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin spin-decoherence-pipeline -- --emit-source-datasets"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 32.65s
      Running `target/debug/spin-decoherence-pipeline --emit-source-datasets`
 error: unexpected argument '--emit-source-datasets' found
@@ -233486,9 +233486,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -233514,9 +233514,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236762,9 +236762,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236790,9 +236790,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236873,9 +236873,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236916,9 +236916,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236944,9 +236944,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -236972,9 +236972,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -237000,9 +237000,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -237053,9 +237053,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -237081,9 +237081,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -237109,9 +237109,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -237137,9 +237137,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 37.59s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied

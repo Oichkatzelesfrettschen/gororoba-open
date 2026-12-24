@@ -9,7 +9,7 @@
     "year": "UTC calendar year"
   },
   "derived_a_count": 9490,
-  "derived_path": "/home/eirikr/Github/open_gororoba/data/output/cat_themis_a.csv",
+  "derived_path": "/home/worker/Github/open_gororoba/data/output/cat_themis_a.csv",
   "derived_sha256": "2b6bd8833089868693bf7873a5240677c379c0821a66eb326d2a9f0c6ccd2a01",
   "omissions_by_date": {},
   "omitted_count": 0,

@@ -6,7 +6,7 @@ status_token = "IMPLEMENTED"
 summary = "The local host already has the main CPU-edge measurement tools needed for the current algebra precision lane: perf, hyperfine, flamegraph, cargo-flamegraph, cargo-llvm-cov, llvm-cov, llvm-profdata, samply, valgrind, and cargo-fuzz. The immediate gap is not missing tooling; it is turning those tools into reproducible repo-native entry points and separating production policy from research evidence. That work now includes a refined offline Jacobi threshold table backed by six-family boundary artifacts."
 
 [host]
-hostname = "x570-5600X3D"
+hostname = "desktop-host"
 cpu = "AMD Ryzen 5 5600X3D 6-Core Processor"
 
 [tooling]

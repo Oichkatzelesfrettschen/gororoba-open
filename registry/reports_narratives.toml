@@ -8252,7 +8252,7 @@ body_markdown = '''
 
 ## Run Context
 
-- Host: `x570-5600X3D`
+- Host: `desktop-host`
 - CPU: `AMD Ryzen 5 5600X3D 6-Core Processor`
 - Problem size: `len=65536`
 - Repeats per row: `7`

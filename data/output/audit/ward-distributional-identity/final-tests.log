@@ -1,6 +1,6 @@
-   Compiling gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+   Compiling gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 6.58s
-     Running tests/ward_distributional_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_distributional_identity-97e1da603122ece3)
+     Running tests/ward_distributional_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_distributional_identity-97e1da603122ece3)
 
 running 4 tests
 scalar_mapping time=0.07 u=0.17 orbital_error=0.00000000000000000e0 omit_momentum_reversal=4.51247890425716562e1
@@ -47,7 +47,7 @@ test unreduced_source_contact_and_production_are_separate ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/ward_independent_residuals.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_independent_residuals-b2137b8378eeaf6c)
+     Running tests/ward_independent_residuals.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_independent_residuals-b2137b8378eeaf6c)
 
 running 1 test
 schema_version = 1
@@ -159,7 +159,7 @@ test independent_ward_residuals_preserve_failures_and_omission_scope ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
 
-     Running tests/ward_source_scope.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_source_scope-60858c86059d693d)
+     Running tests/ward_source_scope.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_source_scope-60858c86059d693d)
 
 running 3 tests
 uv_coefficient loop=Scalar time=1.00000000000000006e-1 real=6.66308786859813207e-1 imaginary=-1.35265576912569912e-24

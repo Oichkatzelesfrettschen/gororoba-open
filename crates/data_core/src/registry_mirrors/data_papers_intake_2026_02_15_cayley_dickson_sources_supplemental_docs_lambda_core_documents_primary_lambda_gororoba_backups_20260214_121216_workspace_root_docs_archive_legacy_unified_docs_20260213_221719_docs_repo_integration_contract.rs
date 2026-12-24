@@ -6,14 +6,14 @@
 //! # Repository Integration Contract (Derived Layout)
 //! Generated: 20260213_211247
 //!
-//! Merge staging root: /home/eirikr/Github/lambda_gororoba/merge_in
+//! Merge staging root: /home/worker/Github/lambda_gororoba/merge_in
 //!
 //! ## Canonical module mapping
 //! | Repository | Target module dir | Contract | Evidence |
 //! |---|---|---|---|
-//! | lambda-research | `modules/lambda_research` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/eirikr/Github/lambda_gororoba/src/lambda_unified/modules/lambda_research |
-//! | lambda-synthesis-experiments | `modules/lambda_synthesis_experiments` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/eirikr/Github/lambda_gororoba/src/lambda_unified/modules/lambda_synthesis_experiments |
-//! | LambdaLearner | `modules/lambdalearner` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/eirikr/Github/lambda_gororoba/src/lambda_unified/modules/lambdalearner |
+//! | lambda-research | `modules/lambda_research` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/worker/Github/lambda_gororoba/src/lambda_unified/modules/lambda_research |
+//! | lambda-synthesis-experiments | `modules/lambda_synthesis_experiments` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/worker/Github/lambda_gororoba/src/lambda_unified/modules/lambda_synthesis_experiments |
+//! | LambdaLearner | `modules/lambdalearner` | Canonical module boundary with full `source_repo/` mirror + seed manifest | /home/worker/Github/lambda_gororoba/src/lambda_unified/modules/lambdalearner |
 //!
 //! ## Synthesis policy
 //! - Keep canonical unified source under `src/lambda_unified/modules/<module>/source_repo`.

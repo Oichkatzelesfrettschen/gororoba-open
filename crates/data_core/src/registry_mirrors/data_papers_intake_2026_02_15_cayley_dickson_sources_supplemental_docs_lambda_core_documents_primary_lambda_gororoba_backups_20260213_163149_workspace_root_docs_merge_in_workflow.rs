@@ -7,7 +7,7 @@
 //!
 //! ## Purpose
 //! Use `merge_in/` as the deterministic intake lane for repository synchronization and synthesis.
-//! Keep `/home/eirikr/Github/lambda_gororoba` as source-of-truth for governance, orchestration, and unified outputs.
+//! Keep `/home/worker/Github/lambda_gororoba` as source-of-truth for governance, orchestration, and unified outputs.
 //!
 //! ## Canonical repositories
 //! - `lambda-research`
@@ -16,7 +16,7 @@
 //!
 //! ## Resolution model
 //! 1. If `merge_in/<repo>` exists, use it as the active source path.
-//! 2. If `merge_in/<repo>` is missing and `/home/eirikr/Github/lambda_gororoba/<repo>` exists, create a symlink in `merge_in/`.
+//! 2. If `merge_in/<repo>` is missing and `/home/worker/Github/lambda_gororoba/<repo>` exists, create a symlink in `merge_in/`.
 //! 3. If both are missing, clone from canonical origin into `merge_in/<repo>`.
 //!
 //! ## Operational commands

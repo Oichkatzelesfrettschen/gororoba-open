@@ -1,6 +1,6 @@
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/crates/provenance_store)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/crates/provenance_store)
     Finished `validation` profile [optimized + debuginfo] target(s) in 24.52s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_store-30d53851a83fa96f)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_store-30d53851a83fa96f)
 
 running 9 tests
 test quantum_bindings::tests::reusable_support_has_mathematical_semantics ... ok

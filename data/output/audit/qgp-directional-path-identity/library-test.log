@@ -1,6 +1,6 @@
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
     Finished `validation` profile [optimized + debuginfo] target(s) in 3.19s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/qgp_scaling-67f4d420ba99be2a)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/qgp_scaling-67f4d420ba99be2a)
 
 running 76 tests
 test competing_models::tests::test_arleo_falmagne_raa_model ... ok

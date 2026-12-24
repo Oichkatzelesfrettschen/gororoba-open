@@ -1,4 +1,4 @@
-Worktree: /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication
+Worktree: /home/worker/worktrees/open_gororoba/claim-evidence-adjudication
 Extract both named EPS members with bsdtar -xOf from the hash-bound retained archive.
 Compile: rustc -D warnings --edition 2024 data/output/audit/optics-landmark-identity/extract_figure5_vectors.rs -o /tmp/optics-figure5-vector-extractor
 Execute: /tmp/optics-figure5-vector-extractor data/output/audit/optics-landmark-identity

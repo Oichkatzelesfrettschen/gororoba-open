@@ -53,7 +53,7 @@ gwtc_main_crlf_sha256 = "6e154917fa65b4f0c41e5bc57123aa1e8fa09a3ff027bd7f0c00a7c
 gwtc_comparison = "The retained historical LF Git blob, with CR appended before each LF, exactly matches main GWTC-3_confident.csv bytes. Its original download receipt and historical execution-input binding remain unresolved."
 
 [invocation_search]
-surfaces = ["Markdown files under /home/eirikr/.claude/projects/-home-eirikr-Github-open-gororoba/memory", "All-ref Git history for the original scalar and transformed result paths", "Historical C071_FRB_ULTRAMETRIC_SOURCES.md", "insight-reference-role-pilot retained text and JSON", "Paths in the transformed producer commit matching FRB/C071/ultrametric execution-log or JSON names"]
+surfaces = ["Markdown files under /home/worker/.claude/projects/-home-worker-Github-open-gororoba/memory", "All-ref Git history for the original scalar and transformed result paths", "Historical C071_FRB_ULTRAMETRIC_SOURCES.md", "insight-reference-role-pilot retained text and JSON", "Paths in the transformed producer commit matching FRB/C071/ultrametric execution-log or JSON names"]
 queries = ["frb-ultrametric", "c071b_dm", "c071_frb_ultrametric", "frb-ultrametric followed by --input or --all-columns", "dm-ultrametric followed by an option"]
 result = "The bounded search recovered producer defaults, a usage example and commit narratives. A historical execution receipt identifying the actual command, executable, environment and input digests was absent from these searched surfaces."
 intake_condition = "Admit a retained execution log or receipt with historical command, source/executable identity and input digests; otherwise register a candidate reconstruction and compare its results without claiming the original invocation was recovered."

@@ -35,9 +35,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -52,9 +52,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -75,9 +75,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -92,9 +92,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -115,9 +115,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -132,9 +132,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -155,9 +155,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -172,9 +172,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -195,9 +195,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -212,9 +212,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -235,9 +235,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -252,9 +252,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -275,9 +275,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -292,9 +292,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -315,9 +315,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -332,9 +332,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -355,9 +355,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -372,9 +372,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -395,9 +395,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -412,9 +412,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -435,9 +435,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -452,9 +452,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -475,9 +475,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -492,9 +492,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -515,9 +515,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -532,9 +532,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -555,9 +555,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -572,9 +572,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -595,9 +595,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -612,9 +612,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -635,9 +635,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -652,9 +652,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -675,9 +675,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -692,9 +692,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -715,9 +715,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -732,9 +732,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -755,9 +755,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -772,9 +772,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -795,9 +795,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -812,9 +812,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -835,9 +835,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -852,9 +852,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -875,9 +875,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -892,9 +892,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -915,9 +915,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -932,9 +932,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -955,9 +955,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -972,9 +972,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -995,9 +995,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1012,9 +1012,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1035,9 +1035,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1052,9 +1052,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1075,9 +1075,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1092,9 +1092,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1115,9 +1115,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1132,9 +1132,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1155,9 +1155,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1172,9 +1172,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1195,9 +1195,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1212,9 +1212,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1235,9 +1235,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1252,9 +1252,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1275,9 +1275,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1292,9 +1292,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1315,9 +1315,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1332,9 +1332,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1355,9 +1355,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1372,9 +1372,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1395,9 +1395,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1412,9 +1412,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1435,9 +1435,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1452,9 +1452,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1475,9 +1475,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1492,9 +1492,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1515,9 +1515,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1532,9 +1532,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1555,9 +1555,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1572,9 +1572,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1595,9 +1595,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1612,9 +1612,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1635,9 +1635,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1652,9 +1652,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1675,9 +1675,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1692,9 +1692,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1715,9 +1715,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1732,9 +1732,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1755,9 +1755,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1772,9 +1772,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1795,9 +1795,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories
@@ -1812,9 +1812,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.85s
      Running `target/debug/hepdata-refresh --dirs alice_pbpb_raa --root target/external_replay_staging/src-alice-pbpb-raa`
 Error: no CSV files found for requested directories

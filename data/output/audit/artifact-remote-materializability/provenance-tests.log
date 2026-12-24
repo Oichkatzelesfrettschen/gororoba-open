@@ -1,7 +1,7 @@
     Blocking waiting for file lock on build directory
-   Compiling provenance_ops v0.1.0 (/home/eirikr/worktrees/open_gororoba/artifact-remote-materializability/crates/provenance_ops)
+   Compiling provenance_ops v0.1.0 (/home/worker/worktrees/open_gororoba/artifact-remote-materializability/crates/provenance_ops)
     Finished `validation` profile [optimized + debuginfo] target(s) in 2m 31s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_ops-3cfc9c9e7399a25a)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_ops-3cfc9c9e7399a25a)
 
 running 37 tests
 test source_provenance::artifact_retention::tests::retrieval_command_records_a_gap_rather_than_a_plausible_line ... ok

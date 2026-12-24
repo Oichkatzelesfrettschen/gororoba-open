@@ -1,6 +1,6 @@
-   Compiling gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
+   Compiling gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gr_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 5.48s
-     Running tests/ward_independent_residuals.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_independent_residuals-b2137b8378eeaf6c)
+     Running tests/ward_independent_residuals.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/ward_independent_residuals-b2137b8378eeaf6c)
 
 running 1 test
 

@@ -42,9 +42,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
 replay_command=cargo run -p gororoba_cli --bin fetch-datasets -- --all --output-dir 'target/external_replay_staging/src-external-fetch-root' --skip-existing=false"""
 staging_dir = "target/external_replay_staging/src-external-fetch-root"
 side_effect_detected = false
@@ -69,9 +69,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
 replay_command=cargo run -p gororoba_cli --bin fetch-datasets -- --all --output-dir 'target/external_replay_staging/src-external-fetch-root' --skip-existing=false"""
 staging_dir = "target/external_replay_staging/src-external-fetch-root"
 side_effect_detected = false
@@ -96,9 +96,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
 replay_command=cargo run -p gororoba_cli --bin fetch-datasets -- --all --output-dir 'target/external_replay_staging/src-external-fetch-root' --skip-existing=false"""
 staging_dir = "target/external_replay_staging/src-external-fetch-root"
 side_effect_detected = false

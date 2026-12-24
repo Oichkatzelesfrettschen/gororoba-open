@@ -220,8 +220,8 @@ path = "data/output/audit/claim-family-evidence-adjudication/moreno-proof-assump
 sha256 = "473e3e810b31bd3210335ece85a9740d38d5ab6a8814d3b40eb8878872ae6233"
 
 [formal_replay_commands]
-workdir = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication"
-symmetry = "/usr/bin/rocq compile -Q /home/eirikr/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/proofs/theories AuditProofs -o .cache/moreno-proof-check/C1538_MorZDSymmetry.vo proofs/theories/C1538_MorZDSymmetry.v"
-skew = "/usr/bin/rocq compile -Q /home/eirikr/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/proofs/theories AuditProofs -o .cache/moreno-proof-check/C1539_MorSkewSymm.vo proofs/theories/C1539_MorSkewSymm.v"
-fractions = "/usr/bin/rocq compile -Q /home/eirikr/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/proofs/verified AuditVerified -o .cache/moreno-proof-check/C1262_FlatBandFractionHalf.vo proofs/verified/C1262_FlatBandFractionHalf.v"
-assumptions = "/usr/bin/rocq compile -Q /home/eirikr/Github/open_gororoba/proofs/theories OpenGororoba -Q .cache/moreno-proof-check '' -o .cache/moreno-proof-check/moreno_proof_assumption_query.vo data/output/audit/claim-family-evidence-adjudication/moreno_proof_assumption_query.v"
+workdir = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
+symmetry = "/usr/bin/rocq compile -Q /home/worker/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/proofs/theories AuditProofs -o .cache/moreno-proof-check/C1538_MorZDSymmetry.vo proofs/theories/C1538_MorZDSymmetry.v"
+skew = "/usr/bin/rocq compile -Q /home/worker/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/proofs/theories AuditProofs -o .cache/moreno-proof-check/C1539_MorSkewSymm.vo proofs/theories/C1539_MorSkewSymm.v"
+fractions = "/usr/bin/rocq compile -Q /home/worker/Github/open_gororoba/proofs/theories OpenGororoba -Q /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/proofs/verified AuditVerified -o .cache/moreno-proof-check/C1262_FlatBandFractionHalf.vo proofs/verified/C1262_FlatBandFractionHalf.v"
+assumptions = "/usr/bin/rocq compile -Q /home/worker/Github/open_gororoba/proofs/theories OpenGororoba -Q .cache/moreno-proof-check '' -o .cache/moreno-proof-check/moreno_proof_assumption_query.vo data/output/audit/claim-family-evidence-adjudication/moreno_proof_assumption_query.v"

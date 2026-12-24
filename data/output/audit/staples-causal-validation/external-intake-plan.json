@@ -1,5 +1,5 @@
 {
-  "catalog_path": "/home/eirikr/Github/open_gororoba/data/external/crossing_lists/themis_mp_crossings_v2.txt",
+  "catalog_path": "/home/worker/Github/open_gororoba/data/external/crossing_lists/themis_mp_crossings_v2.txt",
   "catalog_sha256": "807b79b73b1266981d24c20627d8f85bca585475d07260d4162277a22ce660b5",
   "created_at": "2026-09-05T04:34:25.789Z",
   "executable_sha256": "06fb5e69d3c05fb61d09ccdddaf68b22db4b640d7c95ad61ae18eeb1168c2579",

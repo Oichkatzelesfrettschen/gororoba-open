@@ -8,7 +8,7 @@
 //! Status legend: [ ] not started, [~] in progress, [x] done
 //!
 //! ## Scope Statement
-//! Consolidate `lambda-research`, `lambda-synthesis-experiments`, and `LambdaLearner` into a single normalized workspace under `/home/eirikr/Github/lambda_gororoba`, with root module trees as source-of-truth, archived intake snapshots for provenance, auditable sync, reproducible backups, standardized requirements documentation, and harmonized documentation and claims.
+//! Consolidate `lambda-research`, `lambda-synthesis-experiments`, and `LambdaLearner` into a single normalized workspace under `/home/worker/Github/lambda_gororoba`, with root module trees as source-of-truth, archived intake snapshots for provenance, auditable sync, reproducible backups, standardized requirements documentation, and harmonized documentation and claims.
 //!
 //! ## Tasks (with owner and acceptance)
 //!

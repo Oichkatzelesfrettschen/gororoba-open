@@ -8,7 +8,7 @@ source_count = 3
 id = "PPF-PROV-001"
 repo = "pantheon"
 kind = "local_repository"
-root_path = "/home/eirikr/Github/pantheon"
+root_path = "/home/worker/Github/pantheon"
 license = "GPL-2.0-only"
 consumed_paths = [
   "src/spandrel/ddt/eos_white_dwarf.py",
@@ -26,7 +26,7 @@ usage_mode = "rewrite_only"
 id = "PPF-PROV-002"
 repo = "PhysicsForge"
 kind = "local_repository"
-root_path = "/home/eirikr/Github/PhysicsForge"
+root_path = "/home/worker/Github/PhysicsForge"
 license = "GPL-2.0-only"
 consumed_paths = [
   "scripts/equation_extractor.py",
@@ -43,7 +43,7 @@ usage_mode = "semantic_reimplementation"
 id = "PPF-PROV-003"
 repo = "open_gororoba"
 kind = "canonical_target"
-root_path = "/home/eirikr/Github/open_gororoba"
+root_path = "/home/worker/Github/open_gororoba"
 license = "GPL-2.0-only"
 consumed_paths = [
   "crates/docpipe/src/toml_out.rs",

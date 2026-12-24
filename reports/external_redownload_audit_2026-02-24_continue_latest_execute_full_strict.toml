@@ -29,9 +29,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -174,9 +174,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -322,9 +322,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -467,9 +467,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -615,9 +615,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -760,9 +760,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -908,9 +908,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1053,9 +1053,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1201,9 +1201,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1346,9 +1346,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1494,9 +1494,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1639,9 +1639,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1787,9 +1787,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -1932,9 +1932,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2090,9 +2090,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2235,9 +2235,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2383,9 +2383,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2528,9 +2528,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2676,9 +2676,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2821,9 +2821,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -2969,9 +2969,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -3114,9 +3114,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -3263,9 +3263,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3284,9 +3284,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3308,9 +3308,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3329,9 +3329,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3353,9 +3353,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3374,9 +3374,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3398,9 +3398,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3419,9 +3419,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3443,9 +3443,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3464,9 +3464,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3488,9 +3488,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3509,9 +3509,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3533,9 +3533,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3554,9 +3554,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3578,9 +3578,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3599,9 +3599,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3623,9 +3623,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3644,9 +3644,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3668,9 +3668,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3689,9 +3689,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3713,9 +3713,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3734,9 +3734,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3758,9 +3758,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3779,9 +3779,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3803,9 +3803,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3824,9 +3824,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3848,9 +3848,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3869,9 +3869,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3893,9 +3893,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3914,9 +3914,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3938,9 +3938,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3959,9 +3959,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -3983,9 +3983,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4004,9 +4004,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4028,9 +4028,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4049,9 +4049,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4073,9 +4073,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4094,9 +4094,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4118,9 +4118,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4139,9 +4139,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4163,9 +4163,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4184,9 +4184,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4208,9 +4208,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4229,9 +4229,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4253,9 +4253,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4274,9 +4274,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4298,9 +4298,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4319,9 +4319,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4343,9 +4343,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4364,9 +4364,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4388,9 +4388,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4409,9 +4409,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4433,9 +4433,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4454,9 +4454,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4478,9 +4478,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4499,9 +4499,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4523,9 +4523,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4544,9 +4544,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4568,9 +4568,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4589,9 +4589,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4613,9 +4613,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4634,9 +4634,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4658,9 +4658,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4679,9 +4679,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4703,9 +4703,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4724,9 +4724,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4748,9 +4748,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4769,9 +4769,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4793,9 +4793,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4814,9 +4814,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4838,9 +4838,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4859,9 +4859,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4883,9 +4883,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4904,9 +4904,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4928,9 +4928,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4949,9 +4949,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4973,9 +4973,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -4994,9 +4994,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5018,9 +5018,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5039,9 +5039,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5063,9 +5063,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5084,9 +5084,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5108,9 +5108,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5129,9 +5129,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5153,9 +5153,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5174,9 +5174,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5198,9 +5198,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5219,9 +5219,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5243,9 +5243,9 @@ generator replay command failed with require_replay_success=true; Blocking waiti
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5264,9 +5264,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 25.91s
      Running `target/debug/lhc-2025-qgp-synthesis --emit-only`
 error: unexpected argument '--emit-only' found
@@ -5287,9 +5287,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -5432,9 +5432,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -5580,9 +5580,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -5725,9 +5725,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -5873,9 +5873,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -6018,9 +6018,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -6282,9 +6282,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -6427,9 +6427,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -6575,9 +6575,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -6720,9 +6720,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -214488,9 +214488,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -214633,9 +214633,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -214781,9 +214781,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -214926,9 +214926,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215074,9 +215074,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215219,9 +215219,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215367,9 +215367,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215512,9 +215512,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215660,9 +215660,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215805,9 +215805,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -215953,9 +215953,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216098,9 +216098,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216246,9 +216246,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216391,9 +216391,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216539,9 +216539,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216684,9 +216684,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216832,9 +216832,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -216977,9 +216977,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217125,9 +217125,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217270,9 +217270,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217418,9 +217418,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217563,9 +217563,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217711,9 +217711,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -217856,9 +217856,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218004,9 +218004,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218149,9 +218149,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218297,9 +218297,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218442,9 +218442,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218590,9 +218590,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218735,9 +218735,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -218883,9 +218883,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219028,9 +219028,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219176,9 +219176,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219321,9 +219321,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219469,9 +219469,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219614,9 +219614,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219762,9 +219762,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -219907,9 +219907,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220055,9 +220055,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220200,9 +220200,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220348,9 +220348,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220493,9 +220493,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220641,9 +220641,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220786,9 +220786,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -220934,9 +220934,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -221079,9 +221079,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -244533,7 +244533,7 @@ expected_sha256 = "fd9915f711d8d8436e295ddc87953ddd114f311238f0fbb71d80ea280bcfa
 actual_sha256 = "fd9915f711d8d8436e295ddc87953ddd114f311238f0fbb71d80ea280bcfa8e1"
 status = "download_failed"
 detail = """
-generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.26s
      Running `target/debug/fetch-datasets --pillar materials --dataset JARVIS`
 [1/2] JARVIS-DFT 3D
@@ -244549,7 +244549,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin fetch-datasets -- --pillar materials --dataset JARVIS"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.26s
      Running `target/debug/fetch-datasets --pillar materials --dataset JARVIS`
 [1/2] JARVIS-DFT 3D
@@ -244568,7 +244568,7 @@ expected_sha256 = "63a1fccfdc4b570d8f683fb15f45b66579dd16cb93f3813b0fbfa6eff9112
 actual_sha256 = "63a1fccfdc4b570d8f683fb15f45b66579dd16cb93f3813b0fbfa6eff9112c25"
 status = "download_failed"
 detail = """
-generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.26s
      Running `target/debug/fetch-datasets --pillar materials --dataset JARVIS`
 [1/2] JARVIS-DFT 3D
@@ -244584,7 +244584,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin fetch-datasets -- --pillar materials --dataset JARVIS"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 24.26s
      Running `target/debug/fetch-datasets --pillar materials --dataset JARVIS`
 [1/2] JARVIS-DFT 3D
@@ -244622,9 +244622,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -244767,9 +244767,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -244915,9 +244915,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245060,9 +245060,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245208,9 +245208,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245353,9 +245353,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245559,9 +245559,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245704,9 +245704,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245852,9 +245852,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -245997,9 +245997,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246145,9 +246145,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246290,9 +246290,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246434,7 +246434,7 @@ expected_sha256 = "9d8f5f40d0646f6160f6d9b48c49113e8e00612b3f833dfc2e19ceb40b01f
 actual_sha256 = "9d8f5f40d0646f6160f6d9b48c49113e8e00612b3f833dfc2e19ceb40b01f56a"
 status = "download_failed"
 detail = """
-generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+generator replay command failed with require_replay_success=true; Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 31.70s
      Running `target/debug/spin-decoherence-pipeline --emit-source-datasets`
 error: unexpected argument '--emit-source-datasets' found
@@ -246448,7 +246448,7 @@ backend = "replay_command"
 url = "cargo run -p gororoba_cli --bin spin-decoherence-pipeline -- --emit-source-datasets"
 status = "error"
 detail = """
-Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 31.70s
      Running `target/debug/spin-decoherence-pipeline --emit-source-datasets`
 error: unexpected argument '--emit-source-datasets' found
@@ -246469,9 +246469,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246614,9 +246614,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246762,9 +246762,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -246907,9 +246907,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -250275,9 +250275,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -250420,9 +250420,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -250568,9 +250568,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -250713,9 +250713,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -250916,9 +250916,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251061,9 +251061,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251224,9 +251224,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251369,9 +251369,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251517,9 +251517,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251662,9 +251662,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251810,9 +251810,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -251955,9 +251955,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252103,9 +252103,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252248,9 +252248,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252421,9 +252421,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252566,9 +252566,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252714,9 +252714,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -252859,9 +252859,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -253007,9 +253007,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -253152,9 +253152,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -253300,9 +253300,9 @@ generator replay command failed with require_replay_success=true; Compiling ring
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2
@@ -253445,9 +253445,9 @@ Compiling ring v0.17.14
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 36.88s
      Running `target/debug/fetch-datasets --all --skip-existing`
 [1/38] CHIME/FRB Catalog 2

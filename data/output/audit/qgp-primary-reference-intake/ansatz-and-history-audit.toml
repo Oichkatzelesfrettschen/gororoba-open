@@ -7,7 +7,7 @@ fits_or_simulations = 0
 
 [ansatz]
 claim = "C-1710"
-source_path = "/home/eirikr/Github/open_gororoba/data/papers/corpus/arxiv_2411.13258_arleo_falmagne_2024_nene_predictions.pdf"
+source_path = "/home/worker/Github/open_gororoba/data/papers/corpus/arxiv_2411.13258_arleo_falmagne_2024_nene_predictions.pdf"
 source_sha256 = "b9f0db61ad9cc06ccabcdcdfb0a8cee407b2e282f1116c4b1658ed376d015b03"
 source_identity = "Arleo and Falmagne, Path-length dependence of parton and jet energy loss from universal scaling laws; arXiv2411.13258v1, ICHEP2024 proceedings."
 prior_receipt = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"

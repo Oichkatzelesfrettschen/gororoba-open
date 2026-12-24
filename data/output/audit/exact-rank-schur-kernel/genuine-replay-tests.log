@@ -1,5 +1,5 @@
     Finished `test` profile [optimized + debuginfo] target(s) in 7.25s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/debug/deps/provenance_store-0bd16fb90340b7ea)
 
 running 2 tests
 test theorem_execution::tests::genuine_rocq_replay_admits_the_source_object_and_rejects_wrong_objects ... ok

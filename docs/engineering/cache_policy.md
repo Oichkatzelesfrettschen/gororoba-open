@@ -94,7 +94,7 @@ candidates. Removal is straightforward: `rm -rf .cache/exp-<name>-target/`.
 
 ## See also
 
-- `~/.claude/projects/-home-eirikr-Github-open-gororoba/memory/MEMORY.md`
+- `~/.claude/projects/-home-worker-Github-open-gororoba/memory/MEMORY.md`
   -- "Cargo Cache Architecture (2026-03-23, CRITICAL)" section.
 - Stage A audit: `data/output/audit/2026-04-30/02-cache-sizes.txt`.
 - Stage B plan task B-Doc2 (this file is the deliverable).

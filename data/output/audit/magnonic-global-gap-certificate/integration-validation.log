@@ -3,7 +3,7 @@
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -30,8 +30,8 @@
 #   make validate-local RUST_NEXTEST_KIND_MODE=all
 [rust-regression-scoped] clippy scope: -p algebra_analysis -p algebra_experimental -p cosmology_core -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_db -p gr_core -p lbm_3d -p lbm_3d_cuda -p optics_core -p provenance_store -p qgp_scaling -p quantum_core
 [rust-regression-scoped] nextest scope: -p algebra_analysis -p algebra_experimental -p cosmology_core -p gororoba_cli_data -p gororoba_cli_physics -p gororoba_db -p gr_core -p lbm_3d -p lbm_3d_cuda -p optics_core -p provenance_store -p qgp_scaling -p quantum_core (scope_mode=direct kinds=--lib)
-    Checking quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
-    Checking qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+    Checking quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
+    Checking qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
 error: doc list item without indentation
   --> crates/qgp_scaling/src/data_tables.rs:16:5
    |
@@ -51,5 +51,5 @@ error: could not compile `qgp_scaling` (lib) due to 1 previous error
 warning: build failed, waiting for other jobs to finish...
 error: could not compile `qgp_scaling` (lib test) due to 1 previous error
 make[1]: *** [Makefile:1021: rust-regression-scoped] Error 101
-make[1]: Leaving directory '/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication'
+make[1]: Leaving directory '/home/worker/worktrees/open_gororoba/claim-evidence-adjudication'
 make: *** [Makefile:562: validate-local] Error 2

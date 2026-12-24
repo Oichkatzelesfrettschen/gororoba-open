@@ -34,7 +34,7 @@
 //!
 //! # Repo Structure Audit (2026-02-04)
 //!
-//! Scope: `/home/eirikr/Playground/ChatGPT Experiments`
+//! Scope: `/home/worker/Playground/ChatGPT Experiments`
 //!
 //! ## Top-level directories
 //!

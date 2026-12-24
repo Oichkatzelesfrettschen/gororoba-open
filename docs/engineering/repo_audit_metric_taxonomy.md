@@ -132,7 +132,7 @@ formal_proof = 1297
 status_note = 37
 
 [[revisions.top_actors]]
-actor = "eirikr"
+actor = "worker"
 revisions = 1334
 ```
 

@@ -107,4 +107,4 @@ cargo test -p algebra_experimental --bin analyze_bitwise_anti_diagonal
 - Steinmarder full grid decoder:
   `~/workspaces/mesa/steinmarder/src/re/r600/scripts/analyze/full_grid_decode.py`
 - Claude memory:
-  `~/.claude/projects/-Users-eirikr/memory/project_terakan_single_layer_rca.md`
+  `~/.claude/projects/-Users-worker/memory/project_terakan_single_layer_rca.md`

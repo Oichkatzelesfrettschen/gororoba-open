@@ -1,4 +1,4 @@
-   Compiling optics_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
+   Compiling optics_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
 error[E0609]: no field `scattering` on type `CrossSections`
   --> crates/optics_core/tests/ruan_fan_landmark_precision.rs:16:20
    |

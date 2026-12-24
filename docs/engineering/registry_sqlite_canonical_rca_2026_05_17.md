@@ -34,7 +34,7 @@ ignored in the first place -- is documented here.
 The policy has been in effect since 2026-03-23 (see
 [feedback_registry_sqlite_canonical](../../registry/feedback_registry_sqlite_canonical.md)
 if mirrored into the repo, otherwise the per-project memory at
-`~/.claude/projects/-home-eirikr-Github-open-gororoba/memory/feedback_registry_sqlite_canonical.md`).
+`~/.claude/projects/-home-worker-Github-open-gororoba/memory/feedback_registry_sqlite_canonical.md`).
 The four-layer flow is documented in
 [`registry_canonical_architecture.md`](registry_canonical_architecture.md):
 
@@ -135,7 +135,7 @@ surface and the pre-commit linter framework.
 - [`repo_audit_metric_taxonomy.md`](repo_audit_metric_taxonomy.md)
 - `AGENTS.md` "Registry: SQLite-canonical" section (canonical
   4-step workflow).
-- `~/.claude/projects/-home-eirikr-Github-open-gororoba/memory/feedback_registry_sqlite_canonical.md`
+- `~/.claude/projects/-home-worker-Github-open-gororoba/memory/feedback_registry_sqlite_canonical.md`
   (per-project memory; auto-loaded into agent sessions).
 - PR #48 commit: `7fff56db`
   (`fix(registry): regenerate schema_signatures.toml so binary row_count matches export`).

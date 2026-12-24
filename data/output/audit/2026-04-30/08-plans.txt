@@ -1,18 +1,18 @@
 === ls -la plans/ ===
 total 172
-drwxr-xr-x  2 eirikr eirikr  4096 Apr 11 09:25 .
-drwxr-xr-x 28 eirikr eirikr 65536 Apr 17 16:39 ..
--rw-r--r--  1 eirikr eirikr  4377 Feb 14 11:56 frontend_execution_roadmap_2026_02_12.toml
--rw-r--r--  1 eirikr eirikr  7259 Mar  9 09:10 grand_synthesis_roadmap_2026_02_14.toml
--rw-r--r--  1 eirikr eirikr 10344 Mar  9 09:10 pure_rust_port_boundaries_roadmap_2026_02_14.toml
--rw-r--r--  1 eirikr eirikr  5077 Feb 12 11:01 repo_audit_hypothesis_matrix_2026_02_12.toml
--rw-r--r--  1 eirikr eirikr 16322 Apr 11 09:25 repo_debt_roadmap_2026_04_11.toml
--rw-r--r--  1 eirikr eirikr  8707 Feb 13 18:51 research_hypercomplex_ingest_roadmap_2026_02_14.toml
--rw-r--r--  1 eirikr eirikr  5984 Feb 13 19:27 research_rescope_execution_2026_02_14.toml
--rw-r--r--  1 eirikr eirikr 10242 Mar  7 16:41 resumption_unified_master_plan_2026_02_14.toml
--rw-r--r--  1 eirikr eirikr  5919 Feb 12 11:01 ultra_frontend_harmonization_roadmap_2026_02_12.toml
--rw-r--r--  1 eirikr eirikr   552 Feb 14 16:27 warp_ring_data_contract_migration.toml
--rw-r--r--  1 eirikr eirikr  1284 Mar  9 09:10 wow_sedenion_moonshine_synthesis.toml
+drwxr-xr-x  2 worker worker  4096 Apr 11 09:25 .
+drwxr-xr-x 28 worker worker 65536 Apr 17 16:39 ..
+-rw-r--r--  1 worker worker  4377 Feb 14 11:56 frontend_execution_roadmap_2026_02_12.toml
+-rw-r--r--  1 worker worker  7259 Mar  9 09:10 grand_synthesis_roadmap_2026_02_14.toml
+-rw-r--r--  1 worker worker 10344 Mar  9 09:10 pure_rust_port_boundaries_roadmap_2026_02_14.toml
+-rw-r--r--  1 worker worker  5077 Feb 12 11:01 repo_audit_hypothesis_matrix_2026_02_12.toml
+-rw-r--r--  1 worker worker 16322 Apr 11 09:25 repo_debt_roadmap_2026_04_11.toml
+-rw-r--r--  1 worker worker  8707 Feb 13 18:51 research_hypercomplex_ingest_roadmap_2026_02_14.toml
+-rw-r--r--  1 worker worker  5984 Feb 13 19:27 research_rescope_execution_2026_02_14.toml
+-rw-r--r--  1 worker worker 10242 Mar  7 16:41 resumption_unified_master_plan_2026_02_14.toml
+-rw-r--r--  1 worker worker  5919 Feb 12 11:01 ultra_frontend_harmonization_roadmap_2026_02_12.toml
+-rw-r--r--  1 worker worker   552 Feb 14 16:27 warp_ring_data_contract_migration.toml
+-rw-r--r--  1 worker worker  1284 Mar  9 09:10 wow_sedenion_moonshine_synthesis.toml
 
 === head -20 plans/frontend_execution_roadmap_2026_02_12.toml ===
 [roadmap]

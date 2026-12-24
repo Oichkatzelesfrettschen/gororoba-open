@@ -6,8 +6,8 @@ title = "Tensor-valued photon-graviton Ward verification"
 reproducibility_class = "numeric_close"
 code_commit_sha = "475f58aecc7406565dde111f2d237b244491fd13"
 actual_timestamp = "2026-08-03T05:59:17Z"
-run_command = "RUSTC_WRAPPER= CARGO_TARGET_DIR=.cache/exp-p1-target P1_CALIBRATION_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_calibration_results.toml P1_FINAL_GRID_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_final_grid.toml P1_INDEPENDENT_FIXTURES_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_independent_fixtures.toml P1_MUTATION_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_mutation_results.toml P1_ON_SHELL_CONTROLS_OUTPUT=/home/eirikr/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_on_shell_controls.toml cargo test -p gr_core --lib photon_graviton -- --nocapture"
-run_command_sha256 = "1d848f876663f26b735bb49bb75cd24c992713acd8e18923139eadc4e85a608f"
+run_command = "RUSTC_WRAPPER= CARGO_TARGET_DIR=.cache/exp-p1-target P1_CALIBRATION_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_calibration_results.toml P1_FINAL_GRID_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_final_grid.toml P1_INDEPENDENT_FIXTURES_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_independent_fixtures.toml P1_MUTATION_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_mutation_results.toml P1_ON_SHELL_CONTROLS_OUTPUT=/home/worker/Github/open_gororoba-photon-graviton-tensor-ward/data/output/audit/2026-08-02/p1_on_shell_controls.toml cargo test -p gr_core --lib photon_graviton -- --nocapture"
+run_command_sha256 = "0945df9cd7aa09ce77ae4a7a8e12d0f77d0616a53b4cc936951c03af1a9c191e"
 toolchain = "rustc 1.97.0 (2d8144b78 2026-07-07); cargo 1.97.0 (c980f4866 2026-06-30); LLVM 22.1.6"
 features = ["gr_core default", "gauss-quad", "nalgebra", "num-complex"]
 hardware = "x86_64 Linux host; deterministic CPU execution; no GPU workload"
@@ -72,12 +72,12 @@ sha256 = "4d80ddb3b0469686a32bb7523af4b2f22131e59178979dbf7bacae74e2a08d3c"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P1-TENSOR-WARD"
 path = "data/output/audit/2026-08-02/p1_prechange_characterization.toml"
-sha256 = "7475cfb9569b950852ce9c1b58ebec6e93fae165677bb47d0faa01dd0ec589d9"
+sha256 = "f43f972d29186b0bffaaed4393e3ffa3e8a9b1ac2174d64f64f59e938c106d5d"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P1-TENSOR-WARD"
 path = "data/output/audit/2026-08-02/p1_prechange_p0_oracle_controls.log"
-sha256 = "b378f66c1dc1095b1cf9b051f732eb44e8047176531d5df508f14a33cac34974"
+sha256 = "1d80ee3b8a661d3f4f19509ecbfe793904bb8be5ea30619ea938272345c42b1a"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P1-TENSOR-WARD"
@@ -122,7 +122,7 @@ sha256 = "b9b764d07fd5e1028b4cc135f961aea68c4c371829967610bb0da2d2b7b767ca"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P1-TENSOR-WARD"
 path = "data/output/audit/2026-08-02/p1_validation_results.toml"
-sha256 = "4e0b093c6e2d5c761614fbccfcc7320f5ed95b0fe9af67c735dda062866031b2"
+sha256 = "38566fe37329eb1a825de4490abfb9c53c4e431761ae5776b2f99dcdd8969558"
 
 [[experiment.numeric_tolerance]]
 output_id = "p1_final_grid.toml"

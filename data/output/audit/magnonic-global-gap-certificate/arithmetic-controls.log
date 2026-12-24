@@ -1,5 +1,5 @@
     Finished `validation` profile [optimized + debuginfo] target(s) in 0.19s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/quantum_core-86ab31255f36e2d4)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/quantum_core-86ab31255f36e2d4)
 
 running 2 tests
 test spectral_gap_certificate::tests::arithmetic_and_trigonometric_enclosures ... ok

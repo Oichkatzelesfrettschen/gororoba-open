@@ -1,15 +1,15 @@
     Blocking waiting for file lock on package cache
-   Compiling algebra_experimental v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_experimental)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
-   Compiling quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
-   Compiling pathion_ellip v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/pathion_ellip)
-   Compiling cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
-   Compiling sign_imbalance v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
-   Compiling neural_homotopy v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
-   Compiling lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
-   Compiling spectral_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
-   Compiling cd_spin_bridge v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
+   Compiling algebra_experimental v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_experimental)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/quantum_core)
+   Compiling pathion_ellip v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/pathion_ellip)
+   Compiling cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
+   Compiling sign_imbalance v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/sign_imbalance)
+   Compiling neural_homotopy v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/neural_homotopy)
+   Compiling lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d)
+   Compiling spectral_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/spectral_core)
+   Compiling cd_spin_bridge v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_spin_bridge)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 57.23s
      Running `.cache/gate-target/validation/solar wind-dm-mhd --nx 5 --ny 3 --nz 2 --steps 3 --tau 0.8 --b0 0 --v-sw 0.04 --no-dm --snap-interval 1 --x-outflow zero-gradient-populations --max-relative-mass-ledger-error 1e-12 --out data/output/audit/claim-family-evidence-adjudication/open-x-runner-fixture`
 physical_comparison_admission=blocked: numerical open-x population closure is measured; its physical suitability, MHD magnetic boundary conditions and gravitational acceleration frame require separate specifications

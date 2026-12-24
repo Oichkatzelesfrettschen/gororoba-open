@@ -1,5 +1,5 @@
 generated_at_utc = "2026-03-15T03:21:08.901708692+00:00"
-cube_csv = "/home/eirikr/Github/open_gororoba/reports/heliosphere_feature_cube_modern2020_2026-03-14.csv"
+cube_csv = "/home/worker/Github/open_gororoba/reports/heliosphere_feature_cube_modern2020_2026-03-14.csv"
 selected_window = "modern2020"
 selected_rows = 34332
 active_fraction_from_cube = 0.13477222416404522

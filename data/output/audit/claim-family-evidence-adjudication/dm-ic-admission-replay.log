@@ -1,7 +1,7 @@
     Blocking waiting for file lock on build directory
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 8.43s
-     Running unittests src/bin/solar/main.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/solar-bb4b902af7c96e5a)
+     Running unittests src/bin/solar/main.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/solar-bb4b902af7c96e5a)
 
 running 3 tests
 test wind_dm_mhd::tests::density_weighting_and_undefined_ratio_are_explicit ... ok

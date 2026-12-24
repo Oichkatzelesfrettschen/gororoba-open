@@ -15,17 +15,17 @@ so treat toolchain install as a per-session preflight step.
 
 ## Blocker (b): missing sibling repo (persists regardless)
     cd_kernel -> fwht = { path = "../cratesgororobas/fwht" }
-`/home/eirikr/Github/cratesgororobas/` does not exist here and is NOT a git submodule
+`/home/worker/Github/cratesgororobas/` does not exist here and is NOT a git submodule
 (.gitmodules absent). Because nearly every crate depends on cd_kernel (which depends on
 fwht), `cargo metadata`/`clippy`/`geiger` fail to load the workspace manifest before
 compilation with:
-    failed to read `/home/eirikr/Github/cratesgororobas/fwht/Cargo.toml`
+    failed to read `/home/worker/Github/cratesgororobas/fwht/Cargo.toml`
 `git ls-remote https://github.com/Oichkatzelesfrettschen/cratesgororobas.git` fails with a
 credentials prompt (private repo; no GITHUB_TOKEN / credential configured in this sandbox).
 
 ## To unblock
 1. Install the pinned toolchain: `rustup toolchain install nightly-2026-04-05 -c clippy`
    (grant static.rust-lang.org + crates.io if the allowlist blocks it).
-2. Make the sibling present at /home/eirikr/Github/cratesgororobas (clone locally, grant
+2. Make the sibling present at /home/worker/Github/cratesgororobas (clone locally, grant
    host access, or add a GitHub credential so it can be cloned here).
 Then: `cargo clippy --workspace`, `cargo geiger`, `cargo audit`.

@@ -1,6 +1,6 @@
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
     Finished `validation` profile [optimized + debuginfo] target(s) in 2.75s
-     Running tests/bdmps_quenching_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/bdmps_quenching_identity-30eb47b6b8ddd634)
+     Running tests/bdmps_quenching_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/bdmps_quenching_identity-30eb47b6b8ddd634)
 
 running 2 tests
 convolution u=0.5 n=3 estimate=ConvolutionEstimate { value: 0.3287843249659752, tail_bound: 4.9999999999999995e-11, inner_quadrature_change: 1.6432016349533076e-15, outer_quadrature_change: 3.507737433849911e-10 }

@@ -3,7 +3,7 @@
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -125,7 +125,7 @@
     Checking futures-io v0.3.32
    Compiling serde_json v1.0.149
     Checking rand v0.10.1
-    Checking gororoba_gpu_bridge v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_bridge)
+    Checking gororoba_gpu_bridge v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_bridge)
    Compiling synstructure v0.13.2
    Compiling object v0.37.3
     Checking web-time v1.1.0
@@ -163,7 +163,7 @@
     Checking stable_deref_trait v1.2.1
     Checking lazy_static v1.5.0
    Compiling ident_case v1.0.1
-   Compiling cd_kernel v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_kernel)
+   Compiling cd_kernel v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_kernel)
     Checking bitvec v1.0.1
     Checking yoke v0.8.2
     Checking fwht v0.1.0 (https://github.com/Oichkatzelesfrettschen/cratesgororobas?rev=28b5310d3a6755b81b7c1ceb79f9f79f67f1af70#28b5310d)
@@ -221,7 +221,7 @@
    Compiling tracing-attributes v0.1.31
     Checking crossbeam-channel v0.5.15
     Checking gauss-quad v0.3.1
-    Checking verified_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/verified_core)
+    Checking verified_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/verified_core)
     Checking crossbeam-queue v0.3.12
    Compiling unicode-segmentation v1.13.2
    Compiling defer v0.2.1
@@ -239,9 +239,9 @@
     Checking lock_api v0.4.14
    Compiling private-gemm-x86 v0.1.20
     Checking crossbeam v0.8.4
-    Checking moreno_1997 v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/moreno_1997)
+    Checking moreno_1997 v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/moreno_1997)
     Checking tracing v0.1.44
-    Checking algebra_analysis v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_analysis)
+    Checking algebra_analysis v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_analysis)
    Compiling pest_derive v2.8.6
     Checking atlas-embeddings v0.1.1
     Checking potential_utf v0.1.5
@@ -265,7 +265,7 @@
     Checking spindle v0.2.6
     Checking digest v0.10.7
     Checking icu_provider v2.2.0
-    Checking gororoba_algebra v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_algebra)
+    Checking gororoba_algebra v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_algebra)
     Checking py_literal v0.4.0
    Compiling derive_more-impl v2.1.1
     Checking http-body v1.0.1
@@ -341,12 +341,12 @@
     Checking burn-std v0.20.1
     Checking lexical-parse-float v1.0.6
     Checking form_urlencoded v1.2.2
-    Checking gororoba_structurable v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_structurable)
+    Checking gororoba_structurable v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_structurable)
     Checking codespan-reporting v0.13.1
     Checking argmin-math v0.5.1
    Compiling snafu-derive v0.9.0
     Checking inout v0.1.4
-    Checking optics_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
+    Checking optics_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/optics_core)
     Checking cauchy v0.4.0
     Checking sync_wrapper v1.0.2
    Compiling katexit v0.1.5
@@ -424,7 +424,7 @@
    Compiling enum_dispatch v0.3.13
     Checking webpki-roots v1.0.6
     Checking serde-big-array v0.5.1
-    Checking gororoba_contracts v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_contracts)
+    Checking gororoba_contracts v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_contracts)
     Checking itertools v0.11.0
     Checking amd v0.2.2
     Checking filetime v0.2.27
@@ -437,17 +437,17 @@
     Checking ppmd-rust v1.4.0
    Compiling crunchy v0.2.4
     Checking utf8-zero v0.8.1
-    Checking gororoba_sparse_grid v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_sparse_grid)
+    Checking gororoba_sparse_grid v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_sparse_grid)
    Compiling darling_core v0.20.11
     Checking ureq v3.3.0
     Checking tar v0.4.45
-    Checking flavor_lifts v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/flavor_lifts)
-    Checking algebra_experimental v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_experimental)
-    Checking gr_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gr_core)
+    Checking flavor_lifts v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/flavor_lifts)
+    Checking algebra_experimental v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/algebra_experimental)
+    Checking gr_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gr_core)
     Checking reqwest v0.13.2
     Checking fitsio v0.21.1
     Checking statrs v0.18.0
-    Checking lbm_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_core)
+    Checking lbm_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_core)
     Checking backon v1.6.0
     Checking fdeflate v0.3.7
    Compiling wayland-sys v0.29.5
@@ -455,13 +455,13 @@
     Checking cdf v0.1.4
     Checking kodama v0.3.0
    Compiling tiny-keccak v2.0.2
-    Checking stats_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/stats_core)
+    Checking stats_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/stats_core)
    Compiling darling_macro v0.20.11
     Checking rmp v0.8.15
     Checking unty v0.0.4
     Checking utf8parse v0.2.2
     Checking colored v3.1.1
-    Checking quantum_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/quantum_core)
+    Checking quantum_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/quantum_core)
     Checking anstyle-parse v1.0.0
     Checking burn-tensor v0.20.1
     Checking rmp-serde v1.3.1
@@ -501,7 +501,7 @@
     Checking arrow-data v58.1.0
    Compiling periodic-table-on-an-enum v0.3.2
     Checking dirs-sys v0.5.0
-   Compiling materials_data v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_data)
+   Compiling materials_data v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_data)
    Compiling proc-macro-error2 v2.0.1
     Checking const-random v0.1.18
     Checking png v0.17.16
@@ -519,7 +519,7 @@
     Checking plotters-backend v0.3.7
    Compiling font-kit v0.14.3
     Checking jpeg-decoder v0.3.2
-    Checking gororoba_gpu_readback v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_readback)
+    Checking gororoba_gpu_readback v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_readback)
     Checking bytecount v0.6.9
     Checking papergrid v0.17.0
     Checking image v0.24.9
@@ -543,7 +543,7 @@
     Checking rustdct v0.7.1
    Compiling der_derive v0.7.3
     Checking itertools v0.14.0
-    Checking data_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_core)
+    Checking data_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_core)
    Compiling minifb v0.28.0
     Checking float-ord v0.3.2
    Compiling anise v0.9.6
@@ -557,7 +557,7 @@
     Checking moyo v0.7.9
     Checking burn v0.20.1
     Checking clap_builder v4.6.0
-    Checking gororoba_gpu_vulkan v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_vulkan)
+    Checking gororoba_gpu_vulkan v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_gpu_vulkan)
     Checking image v0.25.10
     Checking wayland-cursor v0.29.5
     Checking der v0.7.10
@@ -567,38 +567,38 @@
     Checking tabled v0.20.0
     Checking arrow-select v58.1.0
     Checking plotters-bitmap v0.3.7
-    Checking gororoba_view_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_core)
+    Checking gororoba_view_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_core)
     Checking plotters-svg v0.3.7
     Checking tempfile v3.27.0
-    Checking spin_tomography_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spin_tomography_core)
+    Checking spin_tomography_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spin_tomography_core)
    Compiling clap_derive v4.6.0
-    Checking cosmic_scheduler v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmic_scheduler)
-    Checking cosmology_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmology_core)
+    Checking cosmic_scheduler v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmic_scheduler)
+    Checking cosmology_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cosmology_core)
     Checking hashlink v0.11.0
     Checking adjustp v0.1.6
     Checking fallible-iterator v0.3.0
     Checking ttf-parser v0.20.0
     Checking raw-window-handle v0.6.2
-    Checking sign_imbalance v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/sign_imbalance)
+    Checking sign_imbalance v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/sign_imbalance)
     Checking fallible-streaming-iterator v0.1.9
-    Checking neural_homotopy v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/neural_homotopy)
-    Checking lbm_3d v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_3d)
-    Checking spectral_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spectral_core)
-    Checking cd_spin_bridge v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_spin_bridge)
+    Checking neural_homotopy v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/neural_homotopy)
+    Checking lbm_3d v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_3d)
+    Checking spectral_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/spectral_core)
+    Checking cd_spin_bridge v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cd_spin_bridge)
     Checking clap v4.6.0
-    Checking gororoba_view_raster v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_raster)
+    Checking gororoba_view_raster v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/gororoba_view_raster)
     Checking arrow-ipc v58.1.0
-    Checking materials_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_core)
+    Checking materials_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/materials_core)
     Checking plotters v0.3.7
-    Checking lbm_vulkan v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_vulkan)
-    Checking pathion_ellip v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/pathion_ellip)
-    Checking tensor_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/tensor_core)
-    Checking data_artifacts_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_artifacts_core)
-    Checking snia_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/snia_core)
-    Checking cr_transport v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cr_transport)
-    Checking casimir_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/casimir_core)
-    Checking qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/qgp_scaling)
-    Checking grmhd_core v0.1.0 (/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/grmhd_core)
+    Checking lbm_vulkan v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/lbm_vulkan)
+    Checking pathion_ellip v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/pathion_ellip)
+    Checking tensor_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/tensor_core)
+    Checking data_artifacts_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/data_artifacts_core)
+    Checking snia_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/snia_core)
+    Checking cr_transport v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/cr_transport)
+    Checking casimir_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/casimir_core)
+    Checking qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/qgp_scaling)
+    Checking grmhd_core v0.1.0 (/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction/crates/grmhd_core)
     Checking glob v0.3.3
 error: this function has too many arguments (9/7)
   --> crates/optics_core/tests/test_sfwm_source_reference.rs:25:1
@@ -619,7 +619,7 @@ error: this function has too many arguments (9/7)
 error: could not compile `optics_core` (test "test_sfwm_source_reference") due to 1 previous error
 warning: build failed, waiting for other jobs to finish...
 make[1]: *** [Makefile:949: rust-regression-scoped] Error 101
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-reconstruction'
 make: *** [Makefile:497: validate-local] Error 2
 EXIT_CODE: 2
 

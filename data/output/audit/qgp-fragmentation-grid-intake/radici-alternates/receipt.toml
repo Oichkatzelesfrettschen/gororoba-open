@@ -1,6 +1,6 @@
 schema_version = 1
 scope = "Bounded public endpoint discovery for the retained Radici INFN fragmentation database paths. TLS failures and certificate-unverified discovery are retained separately; certificate-unverified bodies do not authenticate source identity. No grids admitted and no scientific inference executed."
-working_directory = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication"
+working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
 hsts_file = "data/output/audit/qgp-fragmentation-grid-intake/radici-alternates/wget-hsts"
 user_agent = "Mozilla/5.0"
 finding = "The advertised www.pv.infn.it database path redirects to www2.pv.infn.it over HTTP, whose port80 is unreachable in these probes. Direct www2 HTTPS fails certificate trust. Separately authorized certificate-unverified HTTPS reaches that database path and its parent Radici page, both returning404. The www2 root meta-refresh points back to the reachable www.pv institutional root. The linked theoretical-physics page identifies Marco Radici by a public mailto link but supplies no replacement fragmentation database link in the inspected page."
