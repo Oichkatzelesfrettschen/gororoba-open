@@ -1,7 +1,7 @@
     Blocking waiting for file lock on build directory
-   Compiling cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
+   Compiling cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cosmology_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 27.33s
-     Running tests/euclid_catalog_admission.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/euclid_catalog_admission-2d25dced1fd449af)
+     Running tests/euclid_catalog_admission.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/euclid_catalog_admission-2d25dced1fd449af)
 
 running 3 tests
 test retained_catalog_admission ... ignored, requires explicit retained catalog input and audit output directory

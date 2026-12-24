@@ -1,5 +1,5 @@
     Finished `validation` profile [optimized + debuginfo] target(s) in 0.19s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/data_core-78d817d280049512)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/data_core-78d817d280049512)
 
 running 6 tests
 test catalogs::hepdata_table::tests::exact_decimal_order_handles_sign_scale_and_zero ... ok

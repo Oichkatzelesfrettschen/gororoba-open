@@ -1,6 +1,6 @@
     Blocking waiting for file lock on build directory
     Finished `validation` profile [optimized + debuginfo] target(s) in 9.54s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_store-30d53851a83fa96f)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/provenance_store-30d53851a83fa96f)
 
 running 24 tests
 test theorem_execution::tests::genuine_rocq_replay_admits_the_source_object_and_rejects_wrong_objects ... ignored, requires host PATH/opam switch with Rocq 9.3.0 and OCaml 5.5.1

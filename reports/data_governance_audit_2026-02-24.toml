@@ -1,6 +1,6 @@
 [audit]
 date = "2026-02-24"
-repo_root = "/home/eirikr/Github/open_gororoba"
+repo_root = "/home/worker/Github/open_gororoba"
 input_report = "reports/data_origin_audit_2026-02-24.toml"
 
 [structure]

@@ -1,4 +1,4 @@
-make: Entering directory '/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/proofs'
+make: Entering directory '/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/proofs'
 ROCQ DEP VFILES
 ROCQ compile theories/TerminalChannelSeparationReal.v
 ROCQ compile theories/FiniteProbability.v
@@ -315,4 +315,4 @@ ClassicalDedekindReals.sig_forall_dec :
 FunctionalExtensionality.functional_extensionality_dep :
   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
   (forall x : A, f x = g x) -> f = g
-make: Leaving directory '/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/proofs'
+make: Leaving directory '/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/proofs'

@@ -72,7 +72,7 @@
    Compiling yoke-derive v0.8.2
    Compiling zerofrom v0.1.7
    Compiling yoke v0.8.2
-   Compiling provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
+   Compiling provenance_core v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_core)
    Compiling chrono v0.4.41
    Compiling zerovec v0.11.6
    Compiling zerotrie v0.2.4
@@ -86,9 +86,9 @@
    Compiling idna_adapter v1.2.1
    Compiling idna v1.1.0
    Compiling url v2.5.8
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba/crates/provenance_store)
     Finished `dev` profile [optimized + debuginfo] target(s) in 5m 58s
-     Running `.cache/exp-rank-bindings-target/debug/examples/refresh_rank_kernel_bindings /home/eirikr/.codex/worktrees/exact-rank-schur-kernel/open_gororoba /tmp/rank-kernel-bindings-prestate.json`
+     Running `.cache/exp-rank-bindings-target/debug/examples/refresh_rank_kernel_bindings /home/worker/.codex/worktrees/exact-rank-schur-kernel/open_gororoba /tmp/rank-kernel-bindings-prestate.json`
 mathematical_sources=14
 mathematical_declarations=295
 retained_coherence_application_declarations=27

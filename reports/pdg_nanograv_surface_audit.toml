@@ -25,7 +25,7 @@ zip_extract_readme_present = true
 c070_source_doc_present = true
 paper_extract_present = true
 table_extract_present = true
-table_extract_csv_status = "parse /home/eirikr/Github/open_gororoba/crates/gororoba_cli_data/../../data/papers/documents_extracted/arxiv-2306-16213-agazie-et-al-2023-nanograv-15yr-gwb/table_1.csv: CSV error: record 1 (line: 2, byte: 116): found record with 2 fields, but the previous record has 4 fields"
+table_extract_csv_status = "parse /home/worker/Github/open_gororoba/crates/gororoba_cli_data/../../data/papers/documents_extracted/arxiv-2306-16213-agazie-et-al-2023-nanograv-15yr-gwb/table_1.csv: CSV error: record 1 (line: 2, byte: 116): found record with 2 fields, but the previous record has 4 fields"
 
 [nanograv.csv_before]
 row_count = 30

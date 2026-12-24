@@ -1,6 +1,6 @@
 schema = "sfwm-call-map-v1"
 bundle_id = "LOCAL-P2C0-SFWM-SOURCE-INTAKE"
-source_root = "/home/eirikr/Github/open_gororoba-son-chekhova-sfwm-source-intake"
+source_root = "/home/worker/Github/open_gororoba-son-chekhova-sfwm-source-intake"
 capture_root = "/var/tmp/open_gororoba-sfwm-callmap-20260805T004849Z"
 scope = "crates/optics_core/src/sfwm.rs, its public reexports, SFWM integration tests, the SFWM CLI, and optical material constructors"
 semantic_status = "bounded lexical and symbol-level map; cflow and cscope are not Rust semantic analyzers"

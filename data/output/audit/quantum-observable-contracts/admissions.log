@@ -1,7 +1,7 @@
-make: Entering directory '/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs'
-rustc --edition=2024 -D warnings --test admission_check.rs -o "/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check-tests"
-rustc --edition=2024 -D warnings admission_check.rs -o "/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check"
-"/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check-tests"
+make: Entering directory '/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs'
+rustc --edition=2024 -D warnings --test admission_check.rs -o "/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check-tests"
+rustc --edition=2024 -D warnings admission_check.rs -o "/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check"
+"/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check-tests"
 
 running 5 tests
 test tests::commands_and_semicolon_tactics_retain_line_numbers ... ok
@@ -12,7 +12,7 @@ test tests::strings_inside_comments_protect_comment_delimiters ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-"/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check" theories/ verified/
+"/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs/../.cache/proof-admission-check/admission-check" theories/ verified/
 PASS: 314 Rocq sources contain zero admission tokens; explicit axioms remain separate assumptions.
 OK: admission unit tests and repository scan passed.
-make: Leaving directory '/home/eirikr/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs'
+make: Leaving directory '/home/worker/.codex/worktrees/quantum-observable-contracts/open_gororoba/proofs'

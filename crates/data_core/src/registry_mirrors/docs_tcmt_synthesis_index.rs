@@ -265,9 +265,9 @@
 //!
 //! **Search across all documents**:
 //! ```ignore
-//! grep -r "Photon-Graviton TCMT" /home/eirikr/Github/open_gororoba/docs/
-//! grep -r "q_grav" /home/eirikr/Github/open_gororoba/docs/
-//! grep -r "C-824" /home/eirikr/Github/open_gororoba/
+//! grep -r "Photon-Graviton TCMT" /home/worker/Github/open_gororoba/docs/
+//! grep -r "q_grav" /home/worker/Github/open_gororoba/docs/
+//! grep -r "C-824" /home/worker/Github/open_gororoba/
 //! ```ignore
 //!
 //! ---
@@ -277,7 +277,7 @@
 //! All synthesis documents are in the project repository:
 //!
 //! ```ignore
-//! /home/eirikr/Github/open_gororoba/
+//! /home/worker/Github/open_gororoba/
 //! docs/
 //! >   TCMT_PHOTON_GRAVITON_SYNTHESIS.md  (24 KB, 10-part)
 //! >   TCMT_QUICK_REFERENCE.md             (9.5 KB, executive)

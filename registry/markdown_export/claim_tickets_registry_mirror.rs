@@ -220,7 +220,7 @@
 //!
 //! - Source markdown: `docs/tickets/TICKET_WARP_PHYSICS_RECONCILIATION.md`
 //! - Kind: `GENERAL`
-//! - Owner: eirikr
+//! - Owner: worker
 //! - Created: 2026-02-04
 //! - Status: `TODO` (TODO)
 //! - Claim range: 0..0

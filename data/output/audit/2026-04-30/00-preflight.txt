@@ -9,9 +9,9 @@
 
 === git log -1 --pretty=fuller ===
 commit 970b4da3e643476d1a4814b29220e95a1376090c
-Author:     eirikr <151315375+Oichkatzelesfrettschen@users.noreply.github.com>
+Author:     worker <151315375+Oichkatzelesfrettschen@users.noreply.github.com>
 AuthorDate: Sun Apr 19 17:05:11 2026 -0700
-Commit:     eirikr <151315375+Oichkatzelesfrettschen@users.noreply.github.com>
+Commit:     worker <151315375+Oichkatzelesfrettschen@users.noreply.github.com>
 CommitDate: Sun Apr 19 17:05:11 2026 -0700
 
     feat(algebra_experimental): annihilator-nullity test falsifies ZD-manifold hypothesis
@@ -70,4 +70,4 @@ CommitDate: Sun Apr 19 17:05:11 2026 -0700
     
     Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 
-=== captured at 2026-04-30T17:08:20-07:00 on x570-5600X3D ===
+=== captured at 2026-04-30T17:08:20-07:00 on desktop-host ===

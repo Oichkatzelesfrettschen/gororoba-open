@@ -41,8 +41,8 @@
      Summary [   0.103s] 159 tests run: 159 passed, 0 skipped
 [local-nextest] skip integration-test phase for 1 packages (kinds=lib). Run with --kinds all to include.
 OK: scoped Rust validation passed (clippy + nextest).
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-ruan-fan-parameter-heldout'
-make[1]: Entering directory '/home/eirikr/Github/open_gororoba-ruan-fan-parameter-heldout'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-ruan-fan-parameter-heldout'
+make[1]: Entering directory '/home/worker/Github/open_gororoba-ruan-fan-parameter-heldout'
 OK: registry validation tools cached at .cache/exp-p2b-target/validation-tools/.
 .cache/exp-p2b-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
@@ -99,7 +99,7 @@ REGISTRY GOVERNANCE VALIDATION: PASSED
 
 SQLite-first governance checks are operational.
 ==========================================
-make[1]: Leaving directory '/home/eirikr/Github/open_gororoba-ruan-fan-parameter-heldout'
+make[1]: Leaving directory '/home/worker/Github/open_gororoba-ruan-fan-parameter-heldout'
 [validate-local] OK: scoped validation passed.
 EXIT[validate_local] 0
 ACCEPTED[validate_local] 0

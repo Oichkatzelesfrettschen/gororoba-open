@@ -1,4 +1,4 @@
-    Checking optics_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
+    Checking optics_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/optics_core)
 error: float has excessive precision
   --> crates/optics_core/tests/ruan_fan_landmark_precision.rs:46:28
    |

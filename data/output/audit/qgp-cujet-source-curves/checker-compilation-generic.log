@@ -4,13 +4,13 @@ error[E0599]: the associated function or constant `new` exists for struct `Ratio
 13 |     if scale >= 0 { Rational::new(numerator, power) } else { Rational::from_integer(numerator * power) }
    |                               ^^^ associated function or constant cannot be called on `Ratio<BigInt>` due to unsatisfied trait bounds
    |
-  ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ----------------- doesn't satisfy `BigInt: num_integer::Integer`
    |
 note: if you're trying to build a new `Ratio<BigInt>`, consider using `Ratio::<T>::new_raw` which returns `Ratio<_>`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:80:5
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:80:5
    |
 80 |     pub const fn new_raw(numer: T, denom: T) -> Ratio<T> {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -23,13 +23,13 @@ error[E0599]: the associated function or constant `from_integer` exists for stru
 13 |     if scale >= 0 { Rational::new(numerator, power) } else { Rational::from_integer(numerator * power) }
    |                                                                        ^^^^^^^^^^^^ associated function or constant cannot be called on `Ratio<BigInt>` due to unsatisfied trait bounds
    |
-  ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ----------------- doesn't satisfy `BigInt: num_integer::Integer`
    |
 note: if you're trying to build a new `Ratio<BigInt>`, consider using `Ratio::<T>::new_raw` which returns `Ratio<_>`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:80:5
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:80:5
    |
 80 |     pub const fn new_raw(numer: T, denom: T) -> Ratio<T> {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -45,7 +45,7 @@ error[E0369]: binary operation `<` cannot be applied to type `Ratio<BigInt>`
    |                                               Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -57,7 +57,7 @@ error[E0600]: cannot apply unary operator `-` to type `Ratio<BigInt>`
    |                                                                       ^^^^^^ cannot apply unary operator `-`
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -71,7 +71,7 @@ error[E0369]: binary operation `==` cannot be applied to type `Vec<(Ratio<BigInt
    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -85,7 +85,7 @@ error[E0369]: binary operation `==` cannot be applied to type `Ratio<BigInt>`
    |                                                   ^^^^^^^^^^^^^^^^
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -99,7 +99,7 @@ error[E0369]: cannot multiply `Ratio<BigInt>` by `Ratio<BigInt>`
    |                      Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -113,7 +113,7 @@ error[E0369]: binary operation `<` cannot be applied to type `Ratio<BigInt>`
    |                                              Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -127,7 +127,7 @@ error[E0369]: cannot subtract `Ratio<BigInt>` from `&Ratio<BigInt>`
    |                                                                       &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -141,7 +141,7 @@ error[E0369]: cannot subtract `Ratio<BigInt>` from `&Ratio<BigInt>`
    |                                                                &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -155,7 +155,7 @@ error[E0369]: cannot subtract `Ratio<BigInt>` from `&Ratio<BigInt>`
    |                                          &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -169,7 +169,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
    |                                                    Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -183,7 +183,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
    |                                                                              Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -197,7 +197,7 @@ error[E0369]: cannot subtract `&Ratio<BigInt>` from `&Ratio<BigInt>`
    |                &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -211,7 +211,7 @@ error[E0369]: cannot subtract `&Ratio<BigInt>` from `&Ratio<BigInt>`
    |                                       &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -225,7 +225,7 @@ error[E0369]: cannot subtract `&Ratio<BigInt>` from `&Ratio<BigInt>`
    |                                                              &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -239,7 +239,7 @@ error[E0369]: cannot subtract `&Ratio<BigInt>` from `Ratio<BigInt>`
    |                Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -253,7 +253,7 @@ error[E0369]: cannot add `&Ratio<BigInt>` to `Ratio<BigInt>`
    |                 Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -265,12 +265,12 @@ error[E0277]: the trait bound `BigInt: num_integer::Integer` is not satisfied
      |                             ^^^ the trait `num_integer::Integer` is not implemented for `BigInt`
      |
 note: there are multiple different versions of crate `num_integer` in the dependency graph
-    --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
+    --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
      |
   33 | pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
      | ------------------------------------------------------ this is the found trait
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
      |
   33 | pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
@@ -289,7 +289,7 @@ note: there are multiple different versions of crate `num_integer` in the depend
      = note: 1 redundant requirement hidden
      = note: required for `&Ratio<BigInt>` to implement `Ord`
 note: required by a bound in `std::iter::Iterator::min`
-    --> /home/eirikr/.rustup/toolchains/1.97.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3290:21
+    --> /home/worker/.rustup/toolchains/1.97.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3290:21
      |
 3287 |     fn min(self) -> Option<Self::Item>
      |        --- required by a bound in this associated function
@@ -306,7 +306,7 @@ error[E0369]: cannot subtract `&Ratio<BigInt>` from `&Ratio<BigInt>`
    |            &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -318,12 +318,12 @@ error[E0277]: the trait bound `BigInt: num_integer::Integer` is not satisfied
      |                                                                                ^^^ the trait `num_integer::Integer` is not implemented for `BigInt`
      |
 note: there are multiple different versions of crate `num_integer` in the dependency graph
-    --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
+    --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
      |
   33 | pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
      | ------------------------------------------------------ this is the found trait
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.46/src/lib.rs:33:1
      |
   33 | pub trait Integer: Sized + Num + PartialOrd + Ord + Eq {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
@@ -342,7 +342,7 @@ note: there are multiple different versions of crate `num_integer` in the depend
      = note: 1 redundant requirement hidden
      = note: required for `&Ratio<BigInt>` to implement `Ord`
 note: required by a bound in `std::iter::Iterator::max`
-    --> /home/eirikr/.rustup/toolchains/1.97.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3253:21
+    --> /home/worker/.rustup/toolchains/1.97.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3253:21
      |
 3250 |     fn max(self) -> Option<Self::Item>
      |        --- required by a bound in this associated function
@@ -359,7 +359,7 @@ error[E0369]: cannot add `&Ratio<BigInt>` to `&Ratio<BigInt>`
    |                                                               &Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -373,7 +373,7 @@ error[E0369]: cannot subtract `Ratio<BigInt>` from `Ratio<BigInt>`
    |                              Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -387,7 +387,7 @@ error[E0369]: binary operation `<` cannot be applied to type `Ratio<BigInt>`
    |                 Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -398,12 +398,12 @@ error[E0599]: the method `max` exists for struct `Ratio<BigInt>`, but its trait 
 63 |         self.maximum_error = self.maximum_error.clone().max(error);
    |                                                         ^^^ method cannot be called on `Ratio<BigInt>` due to unsatisfied trait bounds
    |
-  ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
+  ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
    |
 51 | pub struct Ratio<T> {
    | ------------------- doesn't satisfy `Ratio<BigInt>: Iterator` or `Ratio<BigInt>: Ord`
    |
-  ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ----------------- doesn't satisfy `BigInt: num_integer::Integer`
@@ -427,7 +427,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
    |                                 Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -441,7 +441,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
    |                                                        Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -455,7 +455,7 @@ error[E0369]: binary operation `>=` cannot be applied to type `Ratio<BigInt>`
    |                                                          Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -469,7 +469,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
    |                                           Ratio<BigInt>
    |
 note: `BigInt` does not implement `num_integer::Integer`
-  --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+  --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
    |
 57 | pub struct BigInt {
    | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -483,7 +483,7 @@ error[E0369]: cannot add `Ratio<BigInt>` to `Ratio<BigInt>`
     |                                                                      Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -497,7 +497,7 @@ error[E0369]: cannot add `&Ratio<BigInt>` to `&Ratio<BigInt>`
     |                                                                       &Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -511,7 +511,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
     |                                       Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -525,7 +525,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `Ratio<BigInt>`
     |                                                                  Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -539,7 +539,7 @@ error[E0369]: cannot divide `Ratio<BigInt>` by `&Ratio<BigInt>`
     |                                Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -553,7 +553,7 @@ error[E0369]: cannot divide `Ratio<BigInt>` by `&Ratio<BigInt>`
     |                                 Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate
@@ -564,12 +564,12 @@ error[E0599]: the method `max` exists for struct `Ratio<BigInt>`, but its trait 
 115 | ... common_low = common_low.max(feasible_low); common_high = common_high.min(feasible_high); }
     |                             ^^^ method cannot be called on `Ratio<BigInt>` due to unsatisfied trait bounds
     |
-   ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
+   ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
     |
  51 | pub struct Ratio<T> {
     | ------------------- doesn't satisfy `Ratio<BigInt>: Iterator` or `Ratio<BigInt>: Ord`
     |
-   ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ----------------- doesn't satisfy `BigInt: num_integer::Integer`
@@ -590,12 +590,12 @@ error[E0599]: the method `min` exists for struct `Ratio<BigInt>`, but its trait 
 115 | ...ommon_high = common_high.min(feasible_high); }
     |                             ^^^ method cannot be called on `Ratio<BigInt>` due to unsatisfied trait bounds
     |
-   ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
+   ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-rational-0.4.2/src/lib.rs:51:1
     |
  51 | pub struct Ratio<T> {
     | ------------------- doesn't satisfy `Ratio<BigInt>: Iterator` or `Ratio<BigInt>: Ord`
     |
-   ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ----------------- doesn't satisfy `BigInt: num_integer::Integer`
@@ -619,7 +619,7 @@ error[E0369]: binary operation `<=` cannot be applied to type `&Ratio<BigInt>`
     |                                                        &Ratio<BigInt>
     |
 note: `BigInt` does not implement `num_integer::Integer`
-   --> /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
+   --> /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.6/src/bigint.rs:57:1
     |
  57 | pub struct BigInt {
     | ^^^^^^^^^^^^^^^^^ `BigInt` is defined in another crate

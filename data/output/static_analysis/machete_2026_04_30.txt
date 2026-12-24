@@ -2,7 +2,7 @@ cargo-machete report -- 2026-04-30 (Phase 1 T-114)
 =====================================================
 
 Tool:    cargo-machete 0.9.1
-Repo:    /home/eirikr/Github/open_gororoba @ main 368679ec
+Repo:    /home/worker/Github/open_gororoba @ main 368679ec
 Command: `cargo machete`
 
 Output:

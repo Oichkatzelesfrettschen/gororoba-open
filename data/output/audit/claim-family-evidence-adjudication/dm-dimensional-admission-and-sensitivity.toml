@@ -5,10 +5,10 @@ evidence_layer = "implementation_conformance"
 physical_comparison_admission = "blocked"
 physical_suppression_bound = "unassessed"
 gravitational_frame = "unresolved; absolute Galactic acceleration versus heliocentric tidal acceleration remains an owner/model decision"
-working_directory = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication"
-cargo_home = "/home/eirikr/Github/open_gororoba/.cache/cargo-home"
-cargo_target_dir = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target"
-cargo_build_build_dir = "/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e"
+working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
+cargo_home = "/home/worker/Github/open_gororoba/.cache/cargo-home"
+cargo_target_dir = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target"
+cargo_build_build_dir = "/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e"
 
 [input_admission]
 implementation = "crates/gororoba_cli_physics/src/bin/solar/wind_dm_mhd.rs::admit_ic_metadata and load_ic_lines"
@@ -24,7 +24,7 @@ legacy_disposition = "missing physical metadata and logarithmic meshes fail admi
 tests_command = "cargo test -p gororoba_cli_physics --bin solar --profile validation wind_dm_mhd::tests"
 tests_passed = 3
 tests_log = "dm-ic-admission-replay.log"
-tests_log_sha256 = "751d7b6bb740396edd77baff4e776145aa593aa75d368ae445c9e566a624c036"
+tests_log_sha256 = "9e380e7dd621b2b0b3afc26c87575ef8a5fbfcbc78f01eea60b04a3655b6e47b"
 
 [inlet_layout]
 contradiction = "solar driver supplied AoSoA solver.f to a boundary method indexing cell-major AoS"
@@ -34,14 +34,14 @@ test_surface = "5 by 3 by 2 grid with distinct per-cell density; AoS versus AoSo
 tests_command = "cargo test -p lbm_3d --lib --profile validation boundary::tests"
 tests_passed = 17
 tests_log = "dm-inlet-layout-replay.log"
-tests_log_sha256 = "554835122cb44daa8f36493465f2114e0c4ec04a274994c51e1d1dc0578f470b"
+tests_log_sha256 = "26402cbc19c313c8edf6f341d262ddd6edc04132a187e96a54d81908bc5bdccd"
 
 [guo_sensitivity]
 protocol = "dm-unit-sensitivity-protocol.toml"
 protocol_sha256 = "68dbdf7f9c9c292ff84012f58c8f6e57d048bacf9f2b0643300f2fc375ee2739"
 command = "cargo test -p lbm_3d --test dm_guo_sensitivity --profile validation -- --nocapture"
 log = "dm-guo-sensitivity-replay.log"
-log_sha256 = "fa6808ccb1275da139a4dda600282b18df2cca82c1ed5e6811633c46ea661fdb"
+log_sha256 = "b26948d76ed15cb83df9b108a84f41a4bb5d7334302a1778bc1133906bd34f12"
 exit_status = 0
 rows = 90
 boundary = "one FP64 Guo timestep, 4 cubed periodic uniform cells, zero/positive/negative paired force; three densities and three tau values"

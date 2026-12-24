@@ -11,8 +11,8 @@
     Checking criterion v0.8.2
     Checking nalgebra v0.34.2
     Checking gauss-quad v0.3.1
-    Checking verified_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
-    Checking cd_kernel v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
-    Checking moreno_1997 v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
-    Checking algebra_analysis v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
+    Checking verified_core v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/verified_core)
+    Checking cd_kernel v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/cd_kernel)
+    Checking moreno_1997 v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/moreno_1997)
+    Checking algebra_analysis v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/algebra_analysis)
     Finished `validation` profile [optimized + debuginfo] target(s) in 8.07s

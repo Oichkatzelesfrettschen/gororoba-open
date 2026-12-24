@@ -14,20 +14,20 @@
    Compiling tar v0.4.45
    Compiling toml_parser v1.1.2+spec-1.1.0
    Compiling rand v0.9.3
-   Compiling gororoba_contracts v0.1.0 (/home/eirikr/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/gororoba_contracts)
+   Compiling gororoba_contracts v0.1.0 (/home/worker/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/gororoba_contracts)
    Compiling chrono v0.4.41
    Compiling zip v9.0.0
    Compiling toml v1.1.2+spec-1.1.0
    Compiling rand_distr v0.5.1
-   Compiling verified_core v0.1.0 (/home/eirikr/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/verified_core)
-   Compiling fwht v0.1.0 (/home/eirikr/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/fwht)
+   Compiling verified_core v0.1.0 (/home/worker/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/verified_core)
+   Compiling fwht v0.1.0 (/home/worker/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/fwht)
    Compiling backtrace v0.3.76
-   Compiling cd_kernel v0.1.0 (/home/eirikr/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/cd_kernel)
+   Compiling cd_kernel v0.1.0 (/home/worker/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/cd_kernel)
    Compiling snafu v0.9.0
    Compiling hifitime v4.2.6
-   Compiling data_core v0.1.0 (/home/eirikr/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/data_core)
+   Compiling data_core v0.1.0 (/home/worker/.codex/worktrees/vacuum-compositional-proof-contracts/open_gororoba/crates/data_core)
     Finished `validation` profile [optimized + debuginfo] target(s) in 27.54s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/data_core-a7b1dbab6aaf731d)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/data_core-a7b1dbab6aaf731d)
 
 running 3 tests
 test catalogs::nanograv::tests::test_extract_kde_zip_alternate_interpretations_remain_finite_but_do_not_match_if_available ... ok

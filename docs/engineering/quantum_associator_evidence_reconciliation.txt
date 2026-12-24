@@ -4,7 +4,7 @@ Retained quantum evidence and associator doubling
 Scope and source identities
 ----------------------------
 The audit reads gororoba-quantum at
-8c9106089fff212044951e49996b9a8508bad8c9 in /home/eirikr/Projects/IBMQuantum.
+8c9106089fff212044951e49996b9a8508bad8c9 in /home/worker/Projects/IBMQuantum.
 The prior observable contracts froze inputs at
 a3d95ab60b25c4a6f18e5ff7c0435b4947abceb8. The primary base is
 5085263ab4ccb3ef76cf74d905e83265ce25b213 (merged PR #220).

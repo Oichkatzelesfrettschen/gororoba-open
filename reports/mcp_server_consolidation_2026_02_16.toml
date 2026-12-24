@@ -38,12 +38,12 @@ make_target = "make mcp-smoke"
 notes = "The registry MCP matrix is the canonical expected enabled set; client configs are treated as runtime surfaces and must match the matrix for smoke parity."
 
 [client_config_paths]
-codex_primary = "/home/eirikr/.codex/config.toml"
-codex_secondary = "/home/eirikr/.codex/mcp-config.json"
-claude = "/home/eirikr/.claude/.mcp.json"
-gemini = "/home/eirikr/.gemini/settings.json"
-copilot_primary = "/home/eirikr/.copilot/mcp-config.json"
-copilot_secondary = "/home/eirikr/.copilot/config/settings.json"
+codex_primary = "/home/worker/.codex/config.toml"
+codex_secondary = "/home/worker/.codex/mcp-config.json"
+claude = "/home/worker/.claude/.mcp.json"
+gemini = "/home/worker/.gemini/settings.json"
+copilot_primary = "/home/worker/.copilot/mcp-config.json"
+copilot_secondary = "/home/worker/.copilot/config/settings.json"
 
 [home_edit_hygiene]
 backup_suffix = ".bak-20260216_015531"

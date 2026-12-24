@@ -54,7 +54,7 @@
 //! WARN [dataset_providers]: Provider ThingsTablesProvider in Rust fetch registry but not documented in provider manifest
 //! WARN [dataset_providers]: Provider WowPrintoutProvider in Rust fetch registry but not documented in provider manifest
 //! OK: dataset_providers
-//! >  Compiling gororoba_cli_data v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli_data)
+//! >  Compiling gororoba_cli_data v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli_data)
 //! >   Finished `dev` profile [optimized + debuginfo] target(s) in 1.06s
 //! >    Running `.cache/gate-target/debug/test-inventory --check`
 //! ERROR: unclassified pytest file `tests/test_dataset_label_alias_verifier.py` is missing from registry/test_taxonomy.toml
@@ -92,8 +92,8 @@
 //! verified_core::cross_validate_sprint59 cross_validate_quat_norm_multiplicative
 //! verified_core::cross_validate_sprint59 cross_validate_tcmt_antiresonance
 //! verified_core::cross_validate_sprint59 cross_validate_tcmt_unitarity
-//! >  Compiling algebra_analysis v0.1.0 (/home/eirikr/Github/open_gororoba/crates/algebra_analysis)
-//! >  Compiling gr_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gr_core)
+//! >  Compiling algebra_analysis v0.1.0 (/home/worker/Github/open_gororoba/crates/algebra_analysis)
+//! >  Compiling gr_core v0.1.0 (/home/worker/Github/open_gororoba/crates/gr_core)
 //! >   Finished `test` profile [optimized + debuginfo] target(s) in 14.43s
 //! ```ignore
 //!

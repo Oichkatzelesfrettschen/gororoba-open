@@ -1,34 +1,34 @@
 schema_version = 1
 scope = "Synthetic zero-magnetic-field, no-DM, 2x2x2, three-step CLI unit admission and alias parity. No spacecraft observations, coupled stability, physical force bound or replication is established."
-binary_path = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar"
+binary_path = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar"
 binary_sha256 = "68e3caebcb90eac46164991696ff4adc7372cd5b31dbdee10f236a9da0179069"
-build_command = "CARGO_HOME=/home/eirikr/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo build -p gororoba_cli_physics --bin solar --profile validation"
+build_command = "CARGO_HOME=/home/worker/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo build -p gororoba_cli_physics --bin solar --profile validation"
 build_exit_status = 0
-working_directory = "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication"
+working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
 
 [[runs]]
 name = "legacy-eta"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--eta","0.00005","--out","data/output/audit/mhd-magnetic-diffusivity/cli/legacy-eta/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--eta","0.00005","--out","data/output/audit/mhd-magnetic-diffusivity/cli/legacy-eta/snapshots"]
 exit_status = 0
 
 [[runs]]
 name = "named-lattice"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--out","data/output/audit/mhd-magnetic-diffusivity/cli/named-lattice/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-lattice","0.00005","--out","data/output/audit/mhd-magnetic-diffusivity/cli/named-lattice/snapshots"]
 exit_status = 0
 
 [[runs]]
 name = "admitted-si"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--ic-file","data/output/audit/mhd-magnetic-diffusivity/cli/synthetic-admitted-ic.csv","--out","data/output/audit/mhd-magnetic-diffusivity/cli/admitted-si/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--ic-file","data/output/audit/mhd-magnetic-diffusivity/cli/synthetic-admitted-ic.csv","--out","data/output/audit/mhd-magnetic-diffusivity/cli/admitted-si/snapshots"]
 exit_status = 0
 
 [[runs]]
 name = "missing-units-si"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--ic-file","data/output/audit/mhd-magnetic-diffusivity/cli/synthetic-missing-units-ic.csv","--out","data/output/audit/mhd-magnetic-diffusivity/cli/missing-units-si/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--ic-file","data/output/audit/mhd-magnetic-diffusivity/cli/synthetic-missing-units-ic.csv","--out","data/output/audit/mhd-magnetic-diffusivity/cli/missing-units-si/snapshots"]
 exit_status = 1
 
 [[runs]]
 name = "missing-path-si"
-argv = ["/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--out","data/output/audit/mhd-magnetic-diffusivity/cli/missing-path-si/snapshots"]
+argv = ["/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/.cache/gate-target/validation/solar","wind-dm-mhd","--nx","2","--ny","2","--nz","2","--steps","3","--snap-interval","1","--no-dm","--b0","0","--tau","0.8","--v-sw","0.05","--x-outflow","zero-gradient-populations","--max-relative-mass-ledger-error","1e-10","--magnetic-diffusivity-m2-s","4e8","--out","data/output/audit/mhd-magnetic-diffusivity/cli/missing-path-si/snapshots"]
 exit_status = 2
 
 [validation]

@@ -3,7 +3,7 @@
 # That keeps scope classification independent of the full data CLI
 # dependency graph while preserving workspace-routing semantics.
 #
-# Prefer the cached binary at /home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
+# Prefer the cached binary at /home/worker/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/workspace-routing to skip cargo's
 # metadata walk. The validation-tools target dependencies rebuild the cached binary
 # when workspace_routing.rs changes.
 #
@@ -53,60 +53,60 @@
 [local-nextest] skip integration-test phase for 10 packages (kinds=lib). Run with --kinds all to include.
 [rust-regression-scoped] SKIP heavy nextest in local fast path:  -p algebra_analysis -p gr_core
 OK: scoped Rust validation passed (clippy + nextest).
-make[1]: Leaving directory '/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure'
-make[1]: Entering directory '/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure'
+make[1]: Leaving directory '/home/worker/worktrees/open_gororoba/external-admission-claim-closure'
+make[1]: Entering directory '/home/worker/worktrees/open_gororoba/external-admission-claim-closure'
 [validation-tools] building registry validation tools in one Cargo session
     Blocking waiting for file lock on build directory
-   Compiling verified_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/verified_core)
+   Compiling verified_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/verified_core)
    Compiling anise v0.9.6
-   Compiling lbm_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_core)
-   Compiling provenance_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_core)
-   Compiling materials_data v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/materials_data)
-   Compiling optics_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/optics_core)
-   Compiling gororoba_gpu_vulkan v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_gpu_vulkan)
-   Compiling cd_kernel v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/cd_kernel)
-   Compiling provenance_store v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_store)
-   Compiling lbm_vulkan v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_vulkan)
-   Compiling lit_search v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/lit_search)
-   Compiling data_artifacts_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/data_artifacts_core)
-   Compiling moreno_1997 v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/moreno_1997)
-   Compiling gororoba_structurable v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_structurable)
-   Compiling flavor_lifts v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/flavor_lifts)
-   Compiling data_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/data_core)
-   Compiling algebra_analysis v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/algebra_analysis)
-   Compiling tensor_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/tensor_core)
-   Compiling snia_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/snia_core)
-   Compiling grmhd_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/grmhd_core)
-   Compiling casimir_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/casimir_core)
-   Compiling cr_transport v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/cr_transport)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/qgp_scaling)
-   Compiling provenance_ops v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_ops)
-   Compiling gororoba_pipeline v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_pipeline)
-   Compiling docpipe v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/docpipe)
-   Compiling scrolls_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/scrolls_core)
-   Compiling gororoba_algebra v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_algebra)
-   Compiling algebra_experimental v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/algebra_experimental)
-   Compiling gr_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gr_core)
-   Compiling stats_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/stats_core)
-   Compiling spin_tomography_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/spin_tomography_core)
-   Compiling materials_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/materials_core)
-   Compiling gororoba_cli_provenance v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_provenance)
-   Compiling quantum_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/quantum_core)
-   Compiling pathion_ellip v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/pathion_ellip)
-   Compiling cosmology_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/cosmology_core)
-   Compiling sign_imbalance v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/sign_imbalance)
-   Compiling lbm_3d v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_3d)
-   Compiling neural_homotopy v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/neural_homotopy)
-   Compiling spectral_core v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/spectral_core)
-   Compiling cd_spin_bridge v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/cd_spin_bridge)
-   Compiling lattice_filtration v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/lattice_filtration)
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_physics)
-   Compiling gororoba_engine v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_engine)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli)
-   Compiling gororoba_cli_data v0.1.0 (/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_data)
+   Compiling lbm_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_core)
+   Compiling provenance_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_core)
+   Compiling materials_data v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/materials_data)
+   Compiling optics_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/optics_core)
+   Compiling gororoba_gpu_vulkan v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_gpu_vulkan)
+   Compiling cd_kernel v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/cd_kernel)
+   Compiling provenance_store v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_store)
+   Compiling lbm_vulkan v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_vulkan)
+   Compiling lit_search v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/lit_search)
+   Compiling data_artifacts_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/data_artifacts_core)
+   Compiling moreno_1997 v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/moreno_1997)
+   Compiling gororoba_structurable v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_structurable)
+   Compiling flavor_lifts v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/flavor_lifts)
+   Compiling data_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/data_core)
+   Compiling algebra_analysis v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/algebra_analysis)
+   Compiling tensor_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/tensor_core)
+   Compiling snia_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/snia_core)
+   Compiling grmhd_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/grmhd_core)
+   Compiling casimir_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/casimir_core)
+   Compiling cr_transport v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/cr_transport)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/qgp_scaling)
+   Compiling provenance_ops v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/provenance_ops)
+   Compiling gororoba_pipeline v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_pipeline)
+   Compiling docpipe v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/docpipe)
+   Compiling scrolls_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/scrolls_core)
+   Compiling gororoba_algebra v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_algebra)
+   Compiling algebra_experimental v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/algebra_experimental)
+   Compiling gr_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gr_core)
+   Compiling stats_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/stats_core)
+   Compiling spin_tomography_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/spin_tomography_core)
+   Compiling materials_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/materials_core)
+   Compiling gororoba_cli_provenance v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_provenance)
+   Compiling quantum_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/quantum_core)
+   Compiling pathion_ellip v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/pathion_ellip)
+   Compiling cosmology_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/cosmology_core)
+   Compiling sign_imbalance v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/sign_imbalance)
+   Compiling lbm_3d v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/lbm_3d)
+   Compiling neural_homotopy v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/neural_homotopy)
+   Compiling spectral_core v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/spectral_core)
+   Compiling cd_spin_bridge v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/cd_spin_bridge)
+   Compiling lattice_filtration v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/lattice_filtration)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_physics)
+   Compiling gororoba_engine v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_engine)
+   Compiling gororoba_cli v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli)
+   Compiling gororoba_cli_data v0.1.0 (/home/worker/worktrees/open_gororoba/external-admission-claim-closure/crates/gororoba_cli_data)
     Finished `validation` profile [optimized + debuginfo] target(s) in 2m 31s
-OK: registry validation tools cached at /home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/.
-/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/markdown-registry verify-all
+OK: registry validation tools cached at /home/worker/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/.
+/home/worker/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/markdown-registry verify-all
 PASS: markdown inventory compatibility gate
   registered=141 on_disk=141
 [done] verify-inventory-toml-first
@@ -117,7 +117,7 @@ PASS: markdown owner map valid
   locked=2
 [done] verify-owner-map
 [done] verify-research-narrative-root-docs
-/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/governance-verify validate-all
+/home/worker/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/governance-verify validate-all
 OK: schema signatures verified for 9 registries (4 DB-backed compat exports skipped).
 [done] schema-signatures
 OK: cross-registry references verified. checks claims=17001 insights=29 experiments=2262 sources=58 datasets=136
@@ -150,7 +150,7 @@ PASS: markdown removal policy
 [done] markdown-removal-policy
 OK: experiment reference identity verified. references=1817 experiments=285 legacy_aliases=17 bin_targets=403
 [done] experiment-reference-identity
-/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
+/home/worker/worktrees/open_gororoba/external-admission-claim-closure/.cache/gate-target/validation-tools/execution-planning --verify --repo-root .
 OK: execution-planning registry lane verified (canonical registry-verify-execution-planning script). experiments=285 lineages=285 edges=1562 workstreams=15 todo=69 actions=38 req_modules=14 mr_packages=146
 
 ==========================================
@@ -167,5 +167,5 @@ REGISTRY GOVERNANCE VALIDATION: PASSED
 
 SQLite-first governance checks are operational.
 ==========================================
-make[1]: Leaving directory '/home/eirikr/worktrees/open_gororoba/external-admission-claim-closure'
+make[1]: Leaving directory '/home/worker/worktrees/open_gororoba/external-admission-claim-closure'
 [validate-local] OK: scoped validation passed.

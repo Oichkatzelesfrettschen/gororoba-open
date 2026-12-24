@@ -72,7 +72,7 @@ stdout = "Wrote /tmp/markdown_inventory_rq022_rq023.toml with 212 markdown recor
 id = "CMD-002"
 command = "PYTHONWARNINGS=error python3 src/scripts/analysis/build_toml_inventory_registry.py --out registry/toml_inventory.toml"
 exit_code = 0
-stdout = "Wrote /home/eirikr/Github/open_gororoba/registry/toml_inventory.toml with 1658 TOML records."
+stdout = "Wrote /home/worker/Github/open_gororoba/registry/toml_inventory.toml with 1658 TOML records."
 
 [[command_run]]
 id = "CMD-003"

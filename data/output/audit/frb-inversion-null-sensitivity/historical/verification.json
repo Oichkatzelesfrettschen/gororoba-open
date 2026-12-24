@@ -10,6 +10,6 @@
   "chime_lf_to_crlf_digest_comparisons": 2,
   "gwtc_lf_to_main_crlf_digest_comparisons": 1,
   "historical_code_executions": 0,
-  "manifest_sha256": "05967805be2237efdf4920432ecee4b4512b556907443dad6ac076e299db4f25",
-  "chain_sha256": "1a2362d796c6e25704214131852c10253c30cb05266259d0788eb3ee484db4f2"
+  "manifest_sha256": "96fc6fabe95468f696779b2d5a5386a508492e2d2d00a8cc6b55a89a18989937",
+  "chain_sha256": "f2fe1d0acac4bc3b69536b675572679a6c5518384182b6b55caac28442cfed9e"
 }

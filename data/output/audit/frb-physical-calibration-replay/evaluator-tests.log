@@ -1,6 +1,6 @@
-   Compiling gororoba_cli_physics v0.1.0 (/home/eirikr/worktrees/open_gororoba/frb-physical-calibration-replay/crates/gororoba_cli_physics)
+   Compiling gororoba_cli_physics v0.1.0 (/home/worker/worktrees/open_gororoba/frb-physical-calibration-replay/crates/gororoba_cli_physics)
     Finished `validation` profile [optimized + debuginfo] target(s) in 10.60s
-     Running unittests src/bin/frb_distance_calibration.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/frb_distance_calibration-6d6274ebda4b734b)
+     Running unittests src/bin/frb_distance_calibration.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/frb_distance_calibration-6d6274ebda4b734b)
 
 running 5 tests
 test tests::hashes_membership_duplicates_and_nonfinite_values_fail_closed ... ok

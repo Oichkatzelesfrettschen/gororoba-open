@@ -1,6 +1,6 @@
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
+   Compiling qgp_scaling v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/qgp_scaling)
     Finished `validation` profile [optimized + debuginfo] target(s) in 5.94s
-     Running unittests src/lib.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/qgp_scaling-67f4d420ba99be2a)
+     Running unittests src/lib.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/qgp_scaling-67f4d420ba99be2a)
 
 running 79 tests
 test bdmps_quenching::tests::invalid_input_and_zero_coupling ... ok
@@ -85,7 +85,7 @@ test straggling::tests::test_straggling_grid_lookup_interpolation_accuracy ... o
 
 test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
-     Running tests/alice_participant_reference.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/alice_participant_reference-d5e4c911eccf8243)
+     Running tests/alice_participant_reference.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/alice_participant_reference-d5e4c911eccf8243)
 
 running 2 tests
 test legacy_values_remain_a_distinct_reference ... ok
@@ -93,7 +93,7 @@ test source_table_preserves_population_and_distinct_uncertainties ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/bdmps_quenching_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/bdmps_quenching_identity-30eb47b6b8ddd634)
+     Running tests/bdmps_quenching_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/bdmps_quenching_identity-30eb47b6b8ddd634)
 
 running 3 tests
 test independent_compactified_mean_and_laplace ... ok
@@ -102,7 +102,7 @@ test independent_outer_convolution_and_delta_omission_control ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
 
-     Running tests/directional_path_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/directional_path_identity-ab3a70bf5068642f)
+     Running tests/directional_path_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/directional_path_identity-ab3a70bf5068642f)
 
 running 6 tests
 test cell_traversal_matches_independent_all_cell_ray_intersections ... ok
@@ -114,7 +114,7 @@ test hard_sphere_fixed_impact_grid_sensitivity_is_reported_separately ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
 
-     Running tests/epsilon_objective_identity.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/epsilon_objective_identity-9dfa355a710d5361)
+     Running tests/epsilon_objective_identity.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/epsilon_objective_identity-9dfa355a710d5361)
 
 running 2 tests
 test corrected_scoring_uses_the_fitted_ansatz_at_identical_weights ... ok
@@ -122,7 +122,7 @@ test frozen_data_separates_minimizer_from_scored_ansatz ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
-     Running tests/reference_population.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/reference_population-eb65057d17f5b55c)
+     Running tests/reference_population.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/reference_population-eb65057d17f5b55c)
 
 running 4 tests
 test every_population_axis_discriminates_a_mismatch ... ok
@@ -132,7 +132,7 @@ test source_quarantine_survives_display_relabeling ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/test_light_ion_reconstruction.rs (/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/test_light_ion_reconstruction-b89dc2f3050411dd)
+     Running tests/test_light_ion_reconstruction.rs (/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/test_light_ion_reconstruction-b89dc2f3050411dd)
 
 running 3 tests
 test test_nene_5360_deformation_anchor ... ok

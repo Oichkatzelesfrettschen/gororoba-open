@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_commit": "7600232336836c0cdb608905342517bcd22a7c02",
-  "working_directory": "/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication",
+  "working_directory": "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication",
   "artifacts": [
     {
       "path": "crates/lbm_3d/src/mhd.rs",
@@ -30,20 +30,20 @@
     },
     {
       "path": "data/output/audit/mhd-magnetic-diffusivity/independent-tests.log",
-      "sha256": "a1586c0854ee1669a22cced5262d66f9344b788ebf2dac2809551d125ed24f96",
+      "sha256": "689c32cb382e124f6669876ee2bcbf7b70421d0a90893351058eaf5fc86ce7e6",
       "bytes": 6544
     },
     {
       "path": "data/output/audit/mhd-magnetic-diffusivity/cli/receipt.toml",
-      "sha256": "c551bfc3b4c0b98283e9bd941b446636d0c60d61b22a2c4eb62bfd3b8a5ab986",
+      "sha256": "479f2428c15b78171b57143d071f2bc9f72552d9c119d58a6d24f2470b4298ab",
       "bytes": 8605
     }
   ],
   "test_executable": {
-    "path": "/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/mhd_diffusivity_identity-9f84b6404ab9e72f",
+    "path": "/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e/validation/deps/mhd_diffusivity_identity-9f84b6404ab9e72f",
     "sha256": "cdbc21eb98f8d9a552210a4365a2a33e4634cfe857e6761b3714c74b25ba53b6"
   },
-  "test_command": "CARGO_HOME=/home/eirikr/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=$PWD/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/eirikr/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo test -p lbm_3d --profile validation --test mhd_diffusivity_identity -- --nocapture",
+  "test_command": "CARGO_HOME=/home/worker/Github/open_gororoba/.cache/cargo-home CARGO_TARGET_DIR=$PWD/.cache/gate-target CARGO_BUILD_BUILD_DIR=/home/worker/Github/open_gororoba/.cache/gate-cbuild/8ee62ced707fec8e cargo test -p lbm_3d --profile validation --test mhd_diffusivity_identity -- --nocapture",
   "focused_clippy": {
     "command": "cargo clippy -p lbm_3d --lib --test mhd_diffusivity_identity --profile validation -- -D warnings",
     "exit_status": 0

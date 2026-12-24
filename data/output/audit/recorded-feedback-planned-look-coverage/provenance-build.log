@@ -242,7 +242,7 @@
    Compiling servo_arc v0.4.3
    Compiling typed-path v0.12.3
    Compiling clap_lex v1.1.0
-   Compiling cd_kernel v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/cd_kernel)
+   Compiling cd_kernel v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/cd_kernel)
    Compiling dyn-stack-macros v0.1.3
    Compiling funty v2.0.0
    Compiling reborrow v0.5.5
@@ -256,7 +256,7 @@
    Compiling utf8-zero v0.8.1
    Compiling unicode-width v0.2.2
    Compiling sharded-slab v0.1.7
-   Compiling verified_core v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/verified_core)
+   Compiling verified_core v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/verified_core)
    Compiling bitvec v1.0.1
    Compiling clap_builder v4.6.0
    Compiling ureq v3.3.0
@@ -266,21 +266,21 @@
    Compiling zip v8.5.0
    Compiling dyn-stack v0.13.2
    Compiling wide v1.2.0
-   Compiling fwht v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/fwht)
+   Compiling fwht v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/fwht)
    Compiling futures v0.3.32
    Compiling async-tungstenite v0.32.1
    Compiling snafu v0.9.0
    Compiling lexical-core v1.0.6
    Compiling aligned-vec v0.6.4
    Compiling html5ever v0.39.0
-   Compiling provenance_core v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
+   Compiling provenance_core v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_core)
    Compiling rc4 v0.2.0
    Compiling unicode-normalization v0.1.25
    Compiling chromiumoxide_cdp v0.9.1
    Compiling rusqlite_migration v2.5.0
    Compiling xattr v1.6.1
    Compiling rand_distr v0.6.0
-   Compiling gororoba_gpu_bridge v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_gpu_bridge)
+   Compiling gororoba_gpu_bridge v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_gpu_bridge)
    Compiling clap_derive v4.6.0
    Compiling cbc v0.1.2
    Compiling rand_chacha v0.10.0
@@ -302,19 +302,19 @@
    Compiling tar v0.4.45
    Compiling tracing-subscriber v0.3.23
    Compiling backon v1.6.0
-   Compiling gororoba_contracts v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_contracts)
+   Compiling gororoba_contracts v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_contracts)
    Compiling scraper v0.26.0
    Compiling walkdir v2.5.0
    Compiling memmap2 v0.9.11
    Compiling clap v4.6.0
-   Compiling gororoba_sparse_grid v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_sparse_grid)
-   Compiling provenance_store v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
-   Compiling repo_root v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/repo_root)
+   Compiling gororoba_sparse_grid v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_sparse_grid)
+   Compiling provenance_store v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_store)
+   Compiling repo_root v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/repo_root)
    Compiling cdf v0.1.4
    Compiling tempfile v3.27.0
-   Compiling data_core v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/data_core)
-   Compiling provenance_ops v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_ops)
+   Compiling data_core v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/data_core)
+   Compiling provenance_ops v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/provenance_ops)
    Compiling chromiumoxide v0.9.1
-   Compiling lit_search v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/lit_search)
-   Compiling gororoba_cli_provenance v0.1.0 (/home/eirikr/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_cli_provenance)
+   Compiling lit_search v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/lit_search)
+   Compiling gororoba_cli_provenance v0.1.0 (/home/worker/.codex/worktrees/recorded-feedback-planned-look-coverage/open_gororoba/crates/gororoba_cli_provenance)
     Finished `dev` profile [optimized + debuginfo] target(s) in 20m 54s

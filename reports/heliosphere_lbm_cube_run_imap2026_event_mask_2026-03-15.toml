@@ -1,5 +1,5 @@
 generated_at_utc = "2026-03-16T04:36:11.985400746+00:00"
-cube_csv = "/home/eirikr/Github/open_gororoba/reports/heliosphere_feature_transform_imap2026_robust_differenced_centered_2026-03-15.csv"
+cube_csv = "/home/worker/Github/open_gororoba/reports/heliosphere_feature_transform_imap2026_robust_differenced_centered_2026-03-15.csv"
 selected_window = "imap2026"
 selected_rows = 99
 activity_mode = "event-mask"

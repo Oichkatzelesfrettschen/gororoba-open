@@ -34,9 +34,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -63,9 +63,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -92,9 +92,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -121,9 +121,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -150,9 +150,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -179,9 +179,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -208,9 +208,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -247,9 +247,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied
@@ -276,9 +276,9 @@ Blocking waiting for file lock on artifact directory
    Compiling rustls v0.23.36
    Compiling rustls-webpki v0.103.9
    Compiling ureq v3.2.0
-   Compiling data_core v0.1.0 (/home/eirikr/Github/open_gororoba/crates/data_core)
-   Compiling qgp_scaling v0.1.0 (/home/eirikr/Github/open_gororoba/crates/qgp_scaling)
-   Compiling gororoba_cli v0.1.0 (/home/eirikr/Github/open_gororoba/crates/gororoba_cli)
+   Compiling data_core v0.1.0 (/home/worker/Github/open_gororoba/crates/data_core)
+   Compiling qgp_scaling v0.1.0 (/home/worker/Github/open_gororoba/crates/qgp_scaling)
+   Compiling gororoba_cli v0.1.0 (/home/worker/Github/open_gororoba/crates/gororoba_cli)
     Finished `dev` profile [optimized + debuginfo] target(s) in 41.73s
      Running `target/debug/fetch-datasets --all --skip-existing`
 error: a value is required for '--skip-existing <SKIP_EXISTING>' but none was supplied

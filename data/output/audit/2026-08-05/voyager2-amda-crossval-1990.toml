@@ -1,5 +1,5 @@
 year = 1990
-bartol_path = "/home/eirikr/Github/open_gororoba/data/external/voyager2/bartol/vy2_90.dat"
+bartol_path = "/home/worker/Github/open_gororoba/data/external/voyager2/bartol/vy2_90.dat"
 amda_path = "/var/tmp/open_gororoba-amda-catalog-c1OKS1/vo2-mag-full-1990-1995.csv"
 amda_input_format = "native_amda_vo2_mag_full_hapi_csv"
 amda_info_path = "/var/tmp/open_gororoba-amda-catalog-c1OKS1/vo2-mag-full-info.json"

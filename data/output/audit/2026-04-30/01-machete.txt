@@ -1,5 +1,5 @@
 === which cargo-machete ===
-/home/eirikr/.cargo/bin/cargo-machete
+/home/worker/.cargo/bin/cargo-machete
 
 === cargo-machete --version ===
 0.9.1

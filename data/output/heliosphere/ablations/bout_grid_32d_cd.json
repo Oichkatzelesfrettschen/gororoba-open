@@ -1,5 +1,5 @@
 {
-  "grid_file": "/home/eirikr/Github/pkgbuilds/bout-next/src/bout-next/examples/tokamak-grids/cbm18_dens8.grid_nx68ny64.nc",
+  "grid_file": "/home/worker/Github/pkgbuilds/bout-next/src/bout-next/examples/tokamak-grids/cbm18_dens8.grid_nx68ny64.nc",
   "embedding_dim": 32,
   "variables": [
     "Rxy",

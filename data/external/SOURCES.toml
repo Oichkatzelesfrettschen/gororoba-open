@@ -51,7 +51,7 @@ id = "SRC-ALICE-PBPB-RAA"
 path_glob = "data/external/alice_pbpb_raa/**"
 canonical_url = "https://arxiv.org/abs/2509.07008"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "active"
@@ -131,7 +131,7 @@ id = "SRC-CMS-OO-RAA"
 path_glob = "data/external/cms_oo_raa/**"
 canonical_url = "https://arxiv.org/abs/2510.09864"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "active"
@@ -213,9 +213,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-DOCUMENTS-EXTRACTED"
 path_glob = "data/papers/documents_extracted/**"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/artifact_source_of_truth.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/artifact_source_of_truth.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"
@@ -242,9 +242,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-DOCUMENTS-INGEST"
 path_glob = "data/papers/documents_ingest/**"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/data/papers/documents_ingest/MANIFEST.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/data/papers/documents_ingest/MANIFEST.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/papers_pdf.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/papers_pdf.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"
@@ -418,9 +418,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-EXTERNAL-FETCH-ROOT"
 path_glob = "data/external/*"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/external_sources.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_sources.toml",
 ]
 access_class = "public"
 status = "active"
@@ -438,9 +438,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-CHIME"
 path_glob = "archive/external_legacy_placeholders/chime_frb_cat1.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -465,9 +465,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-DESI-QSO"
 path_glob = "archive/external_legacy_placeholders/DESI_QSO.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -492,9 +492,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-EHT-CSV-TXT"
 path_glob = "archive/external_legacy_placeholders/eht_*_csv.tgz"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -519,9 +519,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-EHT-TXT"
 path_glob = "archive/external_legacy_placeholders/eht_*_txt.tgz"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -546,9 +546,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-GWTC"
 path_glob = "archive/external_legacy_placeholders/GWTC-3*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -573,9 +573,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-HIPPARCOS"
 path_glob = "archive/external_legacy_placeholders/hipparcos_parallax*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -602,7 +602,7 @@ id = "SRC-EXTERNAL-LEGACY-DERIVED-JARVIS-ZIP"
 path_glob = "archive/external_legacy_placeholders/jdft_3d-8-18-2021.json.zip"
 canonical_url = "https://figshare.com/articles/dataset/JARVIS-DFT_3D_dataset/6815699"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -627,9 +627,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-METADATA"
 path_glob = "archive/external_legacy_placeholders/TESS_Metadata.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -654,9 +654,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-NANOGRAV-KDE"
 path_glob = "archive/external_legacy_placeholders/nanograv_15yr_kde.zip"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -681,9 +681,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-PANTHEON"
 path_glob = "archive/external_legacy_placeholders/pantheon_mu*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -708,9 +708,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-SDSS"
 path_glob = "archive/external_legacy_placeholders/SDSS_*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -735,9 +735,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-SORCE"
 path_glob = "archive/external_legacy_placeholders/sorce_tsi_*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -762,9 +762,9 @@ blocked_action_plan = [
 [[source]]
 id = "SRC-EXTERNAL-LEGACY-DERIVED-SWARM"
 path_glob = "archive/external_legacy_placeholders/swarm_*.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -1003,9 +1003,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-HST-UDF-METADATA"
 path_glob = "archive/external_legacy_placeholders/HST_UDF_Metadata.csv"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/registry/data/external_csv_holding/EH-0006_hst_udf_metadata.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/data/external_csv_holding/EH-0006_hst_udf_metadata.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/external_csv_holding.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_csv_holding.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"
@@ -1191,9 +1191,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-INTAKE-TRACE"
 path_glob = "data/papers/intake/**"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/registry/artifact_source_of_truth.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/artifact_source_of_truth.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/web_references.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/web_references.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"
@@ -1221,7 +1221,7 @@ id = "SRC-JARVIS-DFT"
 path_glob = "data/external/jarvis_dft/**"
 canonical_url = "https://figshare.com/articles/dataset/JARVIS-DFT_3D_dataset/6815699"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/DATASET_MANIFEST.md",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/DATASET_MANIFEST.md",
 ]
 access_class = "public"
 status = "active"
@@ -1242,7 +1242,7 @@ path_glob = "data/external/jarvis_dft_3d.json"
 canonical_url = "https://ndownloader.figshare.com/files/15475826"
 mirror_urls = [
   "https://api.figshare.com/v2/articles/6815699",
-  "https://github.com/eirikr/open_gororoba/blob/main/crates/data_core/src/catalogs/jarvis.rs",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/crates/data_core/src/catalogs/jarvis.rs",
 ]
 access_class = "public"
 status = "active"
@@ -1301,7 +1301,7 @@ path_glob = "archive/external_nonreproducible_snapshots/lhc_2025/**"
 canonical_url = "https://arxiv.org/abs/2509.07008"
 mirror_urls = [
   "https://arxiv.org/abs/2510.09864",
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -1750,7 +1750,7 @@ id = "SRC-NV-ODMR"
 path_glob = "archive/external_nonreproducible_snapshots/nv_odmr/**"
 canonical_url = "https://doi.org/10.1103/PhysRevResearch.5.013087"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "migrated"
@@ -1804,7 +1804,7 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-OMNI-HOURLY-GOVERNED-MANIFESTS"
 path_glob = "data/external/omni2/omni_*_manifest.json"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/docs/external_sources/OMNI_DATA_AUDIT_2026-03-10.md"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/docs/external_sources/OMNI_DATA_AUDIT_2026-03-10.md"
 mirror_urls = [
   "https://amda.irap.omp.eu/service/hapi/info?id=omni-hour-all",
   "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/",
@@ -1855,9 +1855,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-PAPERS-CORPUS"
 path_glob = "data/papers/corpus/**"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/registry/external_papers_index.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/external_papers_index.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/papers_pdf.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/papers_pdf.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"
@@ -2361,7 +2361,7 @@ id = "SRC-RADIO-SURVEYS"
 path_glob = "data/external/radio_surveys/**"
 canonical_url = "https://sundog.stsci.edu/first/catalogs/readme.html"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/datasets.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/datasets.toml",
 ]
 access_class = "public"
 status = "active"
@@ -2401,7 +2401,7 @@ id = "SRC-SDSS-DR18-QUASARS"
 path_glob = "archive/external_nonreproducible_snapshots/sdss_dr18_quasars.csv"
 canonical_url = "https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20TOP%2050000%20%20s.specObjID%20as%20objid%2C%20s.ra%2C%20s.dec%2C%20s.z%2C%20s.zErr%20as%20zerr%2C%20%20p.psfMag_u%20as%20u%2C%20p.psfMag_g%20as%20g%2C%20p.psfMag_r%20as%20r%2C%20%20p.psfMag_i%20as%20i%20FROM%20SpecObj%20s%20JOIN%20PhotoObj%20p%20ON%20s.bestObjID%20%3D%20p.objID%20WHERE%20s.class%20%3D%20%27QSO%27%20AND%20s.zWarning%20%3D%200%20AND%20s.z%20%3E%200.1%20ORDER%20BY%20s.z&format=csv"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/crates/data_core/src/catalogs/sdss.rs",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/crates/data_core/src/catalogs/sdss.rs",
 ]
 access_class = "public"
 status = "migrated"
@@ -2747,7 +2747,7 @@ path_glob = "data/external/sorce_tsi_daily.csv"
 canonical_url = "https://lasp.colorado.edu/data/sorce/tsi_data/daily/sorce_tsi_L3_c24h_latest.txt"
 mirror_urls = [
   "https://lasp.colorado.edu/lisird/latis/dap/sorce_tsi_24hr_l3.csv",
-  "https://github.com/eirikr/open_gororoba/blob/main/crates/data_core/src/catalogs/sorce.rs",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/crates/data_core/src/catalogs/sorce.rs",
 ]
 access_class = "public"
 status = "active"
@@ -2799,7 +2799,7 @@ id = "SRC-SWARM-L1B-MAGNETIC-SAMPLE"
 path_glob = "archive/external_nonreproducible_snapshots/swarm_magnetic_sample.csv"
 canonical_url = "https://vires.services/hapi/data?dataset=SW_OPER_MAGA_LR_1B&parameters=Latitude,Longitude,Radius,F,B_NEC&start=2014-01-01T00:00:00Z&stop=2014-01-01T00:30:00Z&format=csv&include=header"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/crates/data_core/src/geophysical/swarm.rs",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/crates/data_core/src/geophysical/swarm.rs",
 ]
 access_class = "public"
 status = "migrated"
@@ -2887,9 +2887,9 @@ blocked_action_plan = []
 [[source]]
 id = "SRC-TRACE-LOGS"
 path_glob = "data/papers/intake/traces/**"
-canonical_url = "https://github.com/eirikr/open_gororoba/blob/main/registry/hypothesis_runtime_hott_sources.toml"
+canonical_url = "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/hypothesis_runtime_hott_sources.toml"
 mirror_urls = [
-  "https://github.com/eirikr/open_gororoba/blob/main/registry/source_lanes/web_references.toml",
+  "https://github.com/Oichkatzelesfrettschen/gororoba-open/blob/main/registry/source_lanes/web_references.toml",
 ]
 access_class = "manual_or_licensed"
 status = "migrated"

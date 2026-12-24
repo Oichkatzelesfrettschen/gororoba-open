@@ -6,7 +6,7 @@
 //! # Singular Repository Layout
 //!
 //! ## Intent
-//! Establish `/home/eirikr/Github/lambda_gororoba` as one manual, root-authoritative repository where the three projects are fully merged into a single structure.
+//! Establish `/home/worker/Github/lambda_gororoba` as one manual, root-authoritative repository where the three projects are fully merged into a single structure.
 //!
 //! ## Canonical paths
 //! - `research/`

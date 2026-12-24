@@ -1,11 +1,11 @@
-   Compiling lbm_3d_cuda v0.1.0 (/home/eirikr/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
+   Compiling lbm_3d_cuda v0.1.0 (/home/worker/worktrees/open_gororoba/claim-evidence-adjudication/crates/lbm_3d_cuda)
 error[E0599]: no method named `device_ptr_mut` found for struct `CudaSlice<T>` in the current scope
     --> crates/lbm_3d_cuda/src/lib.rs:1670:58
      |
 1670 |         let (population_a, _population_a_use) = self.d_f.device_ptr_mut(&self.stream);
      |                                                          ^^^^^^^^^^^^^^
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
      |
 1244 |     fn device_ptr_mut<'a>(
      |        -------------- the method is available for `CudaSlice<u8>` here
@@ -27,7 +27,7 @@ error[E0599]: no method named `device_ptr_mut` found for struct `CudaSlice<T>` i
 1671 |         let (population_b, _population_b_use) = self.d_f_tmp.device_ptr_mut(&self.stream);
      |                                                              ^^^^^^^^^^^^^^
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
      |
 1244 |     fn device_ptr_mut<'a>(
      |        -------------- the method is available for `CudaSlice<u8>` here
@@ -49,7 +49,7 @@ error[E0599]: no method named `device_ptr_mut` found for struct `CudaSlice<T>` i
 1672 |         let (density, _density_use) = self.d_rho.device_ptr_mut(&self.stream);
      |                                                  ^^^^^^^^^^^^^^
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
      |
 1244 |     fn device_ptr_mut<'a>(
      |        -------------- the method is available for `CudaSlice<u8>` here
@@ -71,7 +71,7 @@ error[E0599]: no method named `device_ptr_mut` found for struct `CudaSlice<T>` i
 1673 |         let (velocity, _velocity_use) = self.d_u.device_ptr_mut(&self.stream);
      |                                                  ^^^^^^^^^^^^^^
      |
-    ::: /home/eirikr/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
+    ::: /home/worker/Github/open_gororoba/.cache/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cudarc-0.19.8/src/driver/safe/core.rs:1244:8
      |
 1244 |     fn device_ptr_mut<'a>(
      |        -------------- the method is available for `CudaSlice<u8>` here
