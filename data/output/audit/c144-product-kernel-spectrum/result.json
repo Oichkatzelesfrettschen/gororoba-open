@@ -1,0 +1,132 @@
+{
+ "c144_set": [
+  4,
+  12,
+  16,
+  20,
+  24,
+  28,
+  32,
+  36,
+  40
+ ],
+ "c144_values_absent": [],
+ "claim": "gororoba-open C-144",
+ "levels": {
+  "16": {
+   "dim": 16,
+   "distinct_products_by_nullity": {
+    "0": 352,
+    "4": 420
+   },
+   "distinct_products_up_to_scale": 772,
+   "distinct_products_with_real_part": 169,
+   "factors_up_to_sign": 84,
+   "ordered_pairs": 7056,
+   "ordered_pairs_by_product_nullity": {
+    "0": 3696,
+    "4": 3024
+   },
+   "two_term_pairs_by_nullity": {
+    "0": 126,
+    "4": 84
+   },
+   "zero_products": 336
+  },
+  "32": {
+   "dim": 32,
+   "distinct_products_by_nullity": {
+    "0": 2440,
+    "12": 2296,
+    "16": 168,
+    "4": 1848,
+    "8": 2352
+   },
+   "distinct_products_up_to_scale": 9104,
+   "distinct_products_with_real_part": 1065,
+   "factors_up_to_sign": 588,
+   "ordered_pairs": 345744,
+   "ordered_pairs_by_product_nullity": {
+    "0": 99120,
+    "12": 95760,
+    "16": 18816,
+    "4": 31584,
+    "8": 95424
+   },
+   "two_term_pairs_by_nullity": {
+    "0": 342,
+    "12": 252,
+    "4": 168,
+    "8": 168
+   },
+   "zero_products": 5040
+  },
+  "64": {
+   "dim": 64,
+   "distinct_products_by_nullity": {
+    "0": 12496,
+    "12": 9408,
+    "16": 11088,
+    "20": 11088,
+    "24": 9800,
+    "28": 10572,
+    "32": 1008,
+    "36": 1008,
+    "4": 8904,
+    "40": 504,
+    "8": 6384
+   },
+   "distinct_products_up_to_scale": 82260,
+   "distinct_products_with_real_part": 4961,
+   "factors_up_to_sign": 3036,
+   "ordered_pairs": 9217296,
+   "ordered_pairs_by_product_nullity": {
+    "0": 1430832,
+    "12": 960960,
+    "16": 1228416,
+    "20": 1382976,
+    "24": 1186752,
+    "28": 1375248,
+    "32": 236544,
+    "36": 258048,
+    "4": 516768,
+    "40": 153216,
+    "8": 435456
+   },
+   "two_term_pairs_by_nullity": {
+    "0": 870,
+    "12": 336,
+    "16": 336,
+    "20": 336,
+    "24": 504,
+    "28": 684,
+    "4": 504,
+    "8": 336
+   },
+   "zero_products": 52080
+  }
+ },
+ "mutant_sign_3_5_two_term_16": {
+  "0": 110,
+  "1": 16,
+  "3": 8,
+  "4": 72,
+  "5": 4
+ },
+ "product_spectrum_64": [
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  28,
+  32,
+  36,
+  40
+ ],
+ "product_spectrum_64_equals_c144_set": false,
+ "values_outside_c144_set": [
+  8
+ ]
+}

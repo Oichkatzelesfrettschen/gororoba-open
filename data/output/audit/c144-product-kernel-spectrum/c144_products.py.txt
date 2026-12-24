@@ -1,0 +1,240 @@
+"""Left nullities of two-term zero divisors and of their pairwise products in Cayley-Dickson algebras.
+
+Claim under test: gororoba-open C-144 ("ZD kernel spectrum at dim=64 has 9 distinct values {4, 12, 16, 20, 24,
+28, 32, 36, 40}"), read as the nonzero left nullities of products u*v of two-term zero divisors
+u, v = e_i + s e_j (1 <= i < j <= D - 1, s = +-1). Inputs: cd_core.cd_sign of gororoba-quantum (GQ names the
+checkout). Arithmetic: Python int and python-flint fmpz_mat rank over Z. No random draw enters.
+
+Usage: GQ=PATH python3 c144_products.py (--out PATH | --check PATH | --self-test) [--workers N]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+from math import gcd
+from multiprocessing import get_context
+
+sys.path.insert(0, os.environ["GQ"])
+sys.path.insert(0, os.path.join(os.environ["GQ"], "gororoba_quantum"))
+import flint  # noqa: E402
+from gororoba_quantum.cd_core import cd_sign  # noqa: E402
+
+DIMS = (16, 32, 64)
+C144_SET = [4, 12, 16, 20, 24, 28, 32, 36, 40]
+CENSUS_TWO_TERM_64 = {0: 1492, 4: 1008, 8: 672, 12: 672, 16: 672, 20: 672, 24: 1008, 28: 1368}
+CENSUS_TWO_TERM_16 = {0: 196, 4: 168}
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit("require failed: " + message)
+
+
+def sign_table(dim: int, flip: tuple[int, int] | None = None) -> list[list[int]]:
+    table = [[cd_sign(dim, k, c) for c in range(dim)] for k in range(dim)]
+    if flip is not None:
+        table[flip[0]][flip[1]] = -table[flip[0]][flip[1]]
+    return table
+
+
+def nullity(dim: int, table: list[list[int]], vector: dict[int, int]) -> int:
+    flat = [0] * (dim * dim)
+    for k, coefficient in vector.items():
+        row = table[k]
+        for c in range(dim):
+            flat[(k ^ c) * dim + c] += coefficient * row[c]
+    return dim - int(flint.fmpz_mat(dim, dim, flat).rank())
+
+
+def pack(vector: dict[int, int]) -> int:
+    """Canonical integer of a nonzero vector up to a positive or negative integer scale."""
+    items = sorted((k, c) for k, c in vector.items() if c)
+    divisor = 0
+    for _, c in items:
+        divisor = gcd(divisor, abs(c))
+    lead = 1 if items[0][1] > 0 else -1
+    code = 0
+    for k, c in items:
+        code = (code << 12) | (k << 4) | ((lead * c // divisor) + 8)
+    return code
+
+
+def unpack(code: int) -> dict[int, int]:
+    vector = {}
+    while code:
+        word = code & 0xFFF
+        vector[word >> 4] = (word & 0xF) - 8
+        code >>= 12
+    return vector
+
+
+_STATE: dict[str, object] = {}
+
+
+def _init(dim: int) -> None:
+    _STATE["dim"] = dim
+    _STATE["table"] = sign_table(dim)
+
+
+def _item(code: int) -> int:
+    return nullity(_STATE["dim"], _STATE["table"], unpack(code))  # type: ignore[arg-type]
+
+
+def two_term(dim: int, table: list[list[int]]) -> tuple[Counter, list[tuple[int, int, int]]]:
+    """Nullity counts of e_i + s e_j over 1 <= i < j <= dim - 1, and the zero divisors among them."""
+    counts: Counter = Counter()
+    factors = []
+    for i in range(1, dim):
+        for j in range(i + 1, dim):
+            for s in (1, -1):
+                n = nullity(dim, table, {i: 1, j: s})
+                counts[n] += 1
+                if n:
+                    factors.append((i, j, s))
+    return counts, factors
+
+
+def products(dim: int, table: list[list[int]], factors: list[tuple[int, int, int]]) -> tuple[Counter, int]:
+    """Ordered-pair multiplicity of each distinct nonzero product up to scale, and the count of zero products."""
+    seen: Counter = Counter()
+    zero = 0
+    for i, j, s in factors:
+        ti, tj = table[i], table[j]
+        for k, l, r in factors:
+            vector: dict[int, int] = {}
+            for index, coefficient in ((i ^ k, ti[k]), (i ^ l, r * ti[l]), (j ^ k, s * tj[k]), (j ^ l, s * r * tj[l])):
+                vector[index] = vector.get(index, 0) + coefficient
+            if any(vector.values()):
+                seen[pack(vector)] += 1
+            else:
+                zero += 1
+    return seen, zero
+
+
+def level(dim: int, workers: int) -> dict[str, object]:
+    table = sign_table(dim)
+    counts, factors = two_term(dim, table)
+    seen, zero = products(dim, table, factors)
+    codes = sorted(seen)
+    if workers > 1 and len(codes) > 2000:
+        with get_context("spawn").Pool(workers, initializer=_init, initargs=(dim,)) as pool:
+            values = pool.map(_item, codes, chunksize=2048)
+    else:
+        _init(dim)
+        values = [_item(code) for code in codes]
+    by_element: Counter = Counter()
+    by_pair: Counter = Counter()
+    real_part = 0
+    for code, value in zip(codes, values):
+        by_element[value] += 1
+        by_pair[value] += seen[code]
+        if 0 in unpack(code):
+            real_part += 1
+            require(value == 0, f"a product with a real part has nullity {value} at dimension {dim}")
+    return {
+        "dim": dim,
+        "two_term_pairs_by_nullity": {str(n): c for n, c in sorted(counts.items())},
+        "factors_up_to_sign": len(factors),
+        "ordered_pairs": len(factors) ** 2,
+        "zero_products": zero,
+        "distinct_products_up_to_scale": len(codes),
+        "distinct_products_with_real_part": real_part,
+        "distinct_products_by_nullity": {str(n): c for n, c in sorted(by_element.items())},
+        "ordered_pairs_by_product_nullity": {str(n): c for n, c in sorted(by_pair.items())},
+    }
+
+
+def build_result(workers: int) -> dict[str, object]:
+    levels = {str(dim): level(dim, workers) for dim in DIMS}
+    mutant_counts, _ = two_term(16, sign_table(16, flip=(3, 5)))
+    spectrum = sorted(int(n) for n in levels["64"]["distinct_products_by_nullity"] if int(n))  # type: ignore[index]
+    return {
+        "claim": "gororoba-open C-144",
+        "c144_set": C144_SET,
+        "levels": levels,
+        "product_spectrum_64": spectrum,
+        "product_spectrum_64_equals_c144_set": spectrum == C144_SET,
+        "values_outside_c144_set": [n for n in spectrum if n not in C144_SET],
+        "c144_values_absent": [n for n in C144_SET if n not in spectrum],
+        "mutant_sign_3_5_two_term_16": {str(n): c for n, c in sorted(mutant_counts.items())},
+    }
+
+
+def doubly_pure_census(dim: int, counts: dict[str, int], table: list[list[int]]) -> dict[int, int]:
+    """Two-term counts in the unit of census.json: doubly pure elements, both global signs."""
+    out: Counter = Counter()
+    for i in range(1, dim):
+        for j in range(i + 1, dim):
+            if dim // 2 in (i, j):
+                continue
+            for s in (1, -1):
+                out[nullity(dim, table, {i: 1, j: s})] += 2
+    return dict(out)
+
+
+def validate(result: dict[str, object]) -> None:
+    levels = result["levels"]  # type: ignore[assignment]
+    require(doubly_pure_census(64, {}, sign_table(64)) == CENSUS_TWO_TERM_64, "P1: two-term counts at 64 differ from census.json")
+    require(doubly_pure_census(16, {}, sign_table(16)) == CENSUS_TWO_TERM_16, "two-term counts at 16 differ from census.json")
+    mutant = Counter()
+    table = sign_table(16, flip=(3, 5))
+    for i in range(1, 16):
+        for j in range(i + 1, 16):
+            if 8 in (i, j):
+                continue
+            for s in (1, -1):
+                mutant[nullity(16, table, {i: 1, j: s})] += 2
+    require(dict(mutant) != CENSUS_TWO_TERM_16, "P5: the negated sign(3, 5) leaves the 16-dimensional counts unchanged")
+    for dim in DIMS:
+        entry = levels[str(dim)]  # type: ignore[index]
+        require(sum(entry["ordered_pairs_by_product_nullity"].values()) + entry["zero_products"] == entry["ordered_pairs"], f"pair total at {dim}")
+        require(sum(entry["distinct_products_by_nullity"].values()) == entry["distinct_products_up_to_scale"], f"element total at {dim}")
+
+
+def render(result: dict[str, object]) -> str:
+    return json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n"
+
+
+def self_test() -> None:
+    table = sign_table(16)
+    require(nullity(16, table, {1: 1, 10: 1}) == 4, "e_1 + e_10 has nullity 4 at dimension 16")
+    require(nullity(16, table, {1: 1, 2: 1}) == 0, "e_1 + e_2 has nullity 0 at dimension 16")
+    require(nullity(16, table, {0: 1, 1: 1}) == 0, "an element with a real part has nullity 0")
+    vector = {3: -2, 9: 2, 40: -4}
+    require(unpack(pack(vector)) == {3: 1, 9: -1, 40: 2}, "pack normalizes scale and leading sign")
+    counts, _ = two_term(16, sign_table(16, flip=(3, 5)))
+    base, _ = two_term(16, table)
+    require(counts != base, "a one-entry sign change moves the two-term counts")
+    print("self-test: pass")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--out")
+    group.add_argument("--check")
+    group.add_argument("--self-test", action="store_true")
+    parser.add_argument("--workers", type=int, default=6)
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    result = build_result(args.workers)
+    validate(result)
+    text = render(result)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        print("wrote", args.out)
+    else:
+        with open(args.check, encoding="utf-8") as handle:
+            require(handle.read() == text, "the recomputed record differs from " + args.check)
+        print("check: equal")
+
+
+if __name__ == "__main__":
+    main()
