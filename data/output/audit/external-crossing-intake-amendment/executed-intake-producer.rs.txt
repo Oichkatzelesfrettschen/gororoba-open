@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 use std::{collections::BTreeSet, fs, io::Write, path::PathBuf};
 
 const MARKER: &[u8] = b"AMENDMENT_QUARANTINED";
-const PROTOCOL_SHA256: &str = "1bcda67ce7af846e2c52d1e9affe554ceb55989baa50dce6d87673dbc37a32f6";
+const PROTOCOL_SHA256: &str = "89e348c05ef5b02ebf58d13a8498d83012a1685c3428090bd4810ffbb1ab56c7";
 const AMENDMENT_ID: &str = "retrospective-backward-interval-quarantine";
 
 #[derive(Parser)]
@@ -478,7 +478,7 @@ fn run(args: &Args) -> Result<()> {
     validate_protocol(&protocol_bytes, &protocol)?;
     let parent_bytes = fs::read(&args.parent_manifest)?;
     ensure!(
-        digest(&parent_bytes) == "be2d2040db55e1fc0e6e54aa6bccecd333de6424dfb0c76c802242257f135e20",
+        digest(&parent_bytes) == "84d0bfb9d8227701d0e1bf1b963ca3fe14e31332db78be66f628f6389a650a31",
         "parent manifest differs from frozen identity"
     );
     let mut derived: Value = serde_json::from_slice(&parent_bytes)?;

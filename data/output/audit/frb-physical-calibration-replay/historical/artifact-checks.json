@@ -132,16 +132,16 @@
     {
       "path": "data/output/audit/frb-physical-calibration-replay/historical/reconstructed-frb-ultrametric.gz",
       "encoding": "gzip",
-      "storage_sha256": "3bd75a0478b04125cfbef30f2436e2443840539a4a17acf32536dbdb025290a8",
-      "decoded_sha256": "81ef0edbdd6399f01782dd52fdd50fa5c107eb1c55a46ca8f36d4ba85c6fe578",
-      "storage_bytes": 426656,
+      "storage_sha256": "f2a74a2d4b34c9a428955a324ea13f55714310a29db1a083342200c432ce0c71",
+      "decoded_sha256": "a91385a0b6fd15a4e24466ad89f9306c2031d4d32ff2b1cdd0bb22862be2c2da",
+      "storage_bytes": 424487,
       "decoded_bytes": 972304
     },
     {
       "path": "data/output/audit/frb-physical-calibration-replay/historical/reconstruction.toml",
       "encoding": "identity",
-      "storage_sha256": "25c4a30cf5453bfc7db47cbd6e679813dc83f19ceee22adfbe541dce8bfe577a",
-      "decoded_sha256": "25c4a30cf5453bfc7db47cbd6e679813dc83f19ceee22adfbe541dce8bfe577a",
+      "storage_sha256": "ac872f713f8e22ed8badd676dc53a113c838993edf589bc47a4aa23ae2b2af7f",
+      "decoded_sha256": "ac872f713f8e22ed8badd676dc53a113c838993edf589bc47a4aa23ae2b2af7f",
       "storage_bytes": 3066,
       "decoded_bytes": 3066
     },
@@ -156,8 +156,8 @@
     {
       "path": "data/output/audit/frb-physical-calibration-replay/historical/replay.toml",
       "encoding": "identity",
-      "storage_sha256": "f81c3d64b337d6ebdcf7ea30012fc368f239d1e4ae3c1a9d544d31e5e7ad9ed1",
-      "decoded_sha256": "f81c3d64b337d6ebdcf7ea30012fc368f239d1e4ae3c1a9d544d31e5e7ad9ed1",
+      "storage_sha256": "8912251e4e8ac53ae8763af99418693ddea745fb914c0e350570e16b406a49e9",
+      "decoded_sha256": "8912251e4e8ac53ae8763af99418693ddea745fb914c0e350570e16b406a49e9",
       "storage_bytes": 2974,
       "decoded_bytes": 2974
     }

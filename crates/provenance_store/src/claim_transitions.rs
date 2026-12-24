@@ -79,6 +79,8 @@ pub struct SuccessorClaimSpec {
     pub initial_status: String,
     pub source_or_implementation_boundary: String,
     pub required_falsifier: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status_note: Option<String>,
     #[serde(default)]
     pub where_stated: Vec<String>,
     #[serde(default)]
@@ -795,18 +797,20 @@ fn insert_successor_claim(
         &successor.initial_status,
         &where_stated,
         source_date,
+        successor.status_note.as_deref(),
     );
     tx.execute(
         "INSERT INTO claims (
             id, statement, status, where_stated, last_verified,
             formal_proof, status_note, compat_toml_text
-         ) VALUES (?1, ?2, ?3, ?4, ?5, NULL, NULL, ?6)",
+         ) VALUES (?1, ?2, ?3, ?4, ?5, NULL, ?6, ?7)",
         params![
             allocated.canonical_claim_id,
             successor.statement,
             successor.initial_status,
             where_stated,
             source_date,
+            successor.status_note,
             compat_toml_text,
         ],
     )?;
@@ -824,7 +828,7 @@ fn insert_successor_claim(
                 where_stated: where_stated.clone(),
                 last_verified: source_date.to_string(),
                 formal_proof: None,
-                status_note: None,
+                status_note: successor.status_note.clone(),
                 compat_toml_text: compat_toml_text.clone(),
                 evidence_spec_json: None,
             }),
@@ -1196,6 +1200,9 @@ fn validate_successor_spec(successor: &SuccessorClaimSpec) -> Result<()> {
         "successor.required_falsifier",
         &successor.required_falsifier,
     )?;
+    if let Some(status_note) = &successor.status_note {
+        validate_nonempty_text("successor.status_note", status_note)?;
+    }
     validate_nonempty_ascii(
         "successor.predecessor_relation_kind",
         &successor.predecessor_relation_kind,
@@ -1725,10 +1732,15 @@ fn render_new_claim_compat_text(
     status: &str,
     where_stated: &str,
     last_verified: &str,
+    status_note: Option<&str>,
 ) -> String {
-    format!(
+    let mut text = format!(
         "id = {id:?}\nstatement = {statement:?}\nstatus = {status:?}\nwhere_stated = {where_stated:?}\nlast_verified = {last_verified:?}"
-    )
+    );
+    if let Some(status_note) = status_note {
+        text.push_str(&format!("\nstatus_note = {status_note:?}"));
+    }
+    text
 }
 
 #[cfg(test)]
@@ -1744,6 +1756,7 @@ mod tests {
                 initial_status: "Provisional".to_string(),
                 source_or_implementation_boundary: "boundary".to_string(),
                 required_falsifier: "falsifier".to_string(),
+                status_note: None,
                 where_stated: vec!["source".to_string()],
                 evidence_artifact_ids: vec!["A".to_string()],
                 predecessor_relation_kind: "narrows".to_string(),
@@ -1754,6 +1767,7 @@ mod tests {
                 initial_status: "Theoretical".to_string(),
                 source_or_implementation_boundary: "boundary".to_string(),
                 required_falsifier: "falsifier".to_string(),
+                status_note: None,
                 where_stated: vec!["source".to_string()],
                 evidence_artifact_ids: vec!["A".to_string()],
                 predecessor_relation_kind: "refines".to_string(),
@@ -1776,6 +1790,7 @@ mod tests {
             initial_status: "Provisional".to_string(),
             source_or_implementation_boundary: "boundary".to_string(),
             required_falsifier: "falsifier".to_string(),
+            status_note: None,
             where_stated: vec![],
             evidence_artifact_ids: vec![],
             predecessor_relation_kind: "narrows".to_string(),
@@ -1795,6 +1810,7 @@ mod tests {
             initial_status: "Provisional".to_string(),
             source_or_implementation_boundary: "boundary".to_string(),
             required_falsifier: "a \u{03BB} with \u{03C3}(\u{03BB}) > 1".to_string(),
+            status_note: None,
             where_stated: vec!["G\u{00F6}del 1949".to_string()],
             evidence_artifact_ids: vec![],
             predecessor_relation_kind: "narrows".to_string(),
@@ -1889,6 +1905,7 @@ statement = "source statement""#;
                 initial_status: "Theoretical".to_string(),
                 source_or_implementation_boundary: "implementation boundary".to_string(),
                 required_falsifier: "independent implementation defect".to_string(),
+                status_note: None,
                 where_stated: vec!["source equation".to_string()],
                 evidence_artifact_ids: vec!["A-1".to_string()],
                 predecessor_relation_kind: "narrows".to_string(),
@@ -2249,6 +2266,99 @@ statement = "source statement""#;
             [],
         );
         assert!(result.is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn successor_status_note_is_optional_in_the_toml_spec() -> Result<()> {
+        let without = r#"
+[transition]
+transition_key = "note-parse"
+source_claim_id = "C-1"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["A-1"]
+experiment_ids = []
+exercised_falsifier = "falsifier"
+proposed_claim_status = "Provisional"
+rationale = "rationale"
+actor = "test"
+reason = "parse test"
+transition_timestamp = "2026-08-03T00:00:00Z"
+expected_source_state_sha256 = "unchecked-by-the-parser"
+expected_claim_id_max = 1
+
+[[successor]]
+proposal_key = "a"
+statement = "statement"
+initial_status = "Refuted"
+source_or_implementation_boundary = "boundary"
+required_falsifier = "falsifier"
+predecessor_relation_kind = "narrows"
+"#;
+        let parsed = ProvenanceStore::parse_claim_transition_spec(without)?;
+        assert_eq!(parsed.successors[0].status_note, None);
+        let with = format!("{without}status_note = \"refuted by a counterexample\"\n");
+        let parsed = ProvenanceStore::parse_claim_transition_spec(&with)?;
+        assert_eq!(
+            parsed.successors[0].status_note.as_deref(),
+            Some("refuted by a counterexample")
+        );
+        let mut successor = parsed.successors[0].clone();
+        successor.status_note = Some("  ".to_string());
+        assert!(validate_successor_spec(&successor).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn successor_status_note_reaches_the_claim_row_and_export() -> Result<()> {
+        for note in [Some("refuted by a \"counterexample\""), None] {
+            let mut store = transition_test_store();
+            let mut spec = transition_spec("successor-note");
+            spec.successors[0].initial_status = "Refuted".to_string();
+            spec.successors[0].status_note = note.map(str::to_string);
+            let applied = store.apply_claim_transition(&spec, "successor-note-v1")?;
+            let id = &applied.allocated_successors[0].canonical_claim_id;
+            assert_eq!(store.claim_status_note(id)?.as_deref(), note);
+            // The cached compat text carries the note beside the column.
+            let stored = store
+                .list_claims()?
+                .into_iter()
+                .find(|claim| &claim.id == id)
+                .context("successor claim row")?;
+            let cached: toml::Value = toml::from_str(&stored.compat_toml_text)?;
+            assert_eq!(
+                cached.get("status_note").and_then(toml::Value::as_str),
+                note
+            );
+
+            let export = crate::compat_render::render_claims_registry(&store.list_claims()?);
+            let export: toml::Value = toml::from_str(&export)?;
+            let row = export["claim"]
+                .as_array()
+                .context("claim array")?
+                .iter()
+                .find(|row| row["id"].as_str() == Some(id))
+                .context("successor row in the export")?;
+            assert_eq!(
+                row.get("status_note").and_then(|value| value.as_str()),
+                note
+            );
+
+            let created: String = store.conn.query_row(
+                "SELECT new_value_sha256 FROM claim_revisions
+                 WHERE claim_id = ?1 AND operation = 'create'",
+                params![id],
+                |row| row.get(0),
+            )?;
+            assert_eq!(created, store.claim_transition_source_state_sha256(id)?);
+            store.verify_claim_transition_invariants()?;
+            assert!(
+                store
+                    .apply_claim_transition(&spec, "successor-note-v1")?
+                    .exact_replay
+            );
+        }
         Ok(())
     }
 }

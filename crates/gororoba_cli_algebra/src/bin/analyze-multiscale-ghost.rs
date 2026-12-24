@@ -1,7 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
 use glob::glob;
-use hdf5_metno as hdf5;
 use std::{f64::consts::PI, fs::File, path::PathBuf};
 
 use spectral_core::wavelet::continuous_wavelet_transform;

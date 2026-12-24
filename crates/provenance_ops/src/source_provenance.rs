@@ -3,7 +3,7 @@ use chrono::Utc;
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     fs,
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
 };
 use text_policy::ensure_file_text;
 use toml::Value;
@@ -219,6 +219,18 @@ pub struct VerifySummary {
     pub citation_only_count: usize,
     pub unverified_count: usize,
     pub missing_minimum_count: usize,
+    /// Catalog paths absent from the checkout, outside the git index and
+    /// covered by an ignore rule, sorted and unique.
+    pub skipped_absent_paths: Vec<String>,
+}
+
+impl VerifySummary {
+    /// One line per skipped path with the reason for the skip.
+    pub fn skip_lines(&self) -> impl Iterator<Item = String> {
+        self.skipped_absent_paths.iter().map(|path| {
+            format!("SKIP: {path}: absent from this checkout, not in the git index and git-ignored")
+        })
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -2047,6 +2059,65 @@ struct ValidationState {
     keys: HashSet<String>,
     counts: ArtifactCounts,
     failures: Vec<String>,
+    /// Git index of the verified root. An empty set means git confirmed
+    /// nothing, and then every absent path is a failure.
+    retention: RetentionSet,
+    /// Absent paths outside the index, each with the failure it becomes
+    /// unless an ignore rule covers it.
+    untracked_absent: Vec<(String, String)>,
+}
+
+impl ValidationState {
+    /// Records a catalog path the checkout lacks. A path inside the root that
+    /// a readable git index does not hold waits for the ignore rules; every
+    /// other absent path is a failure.
+    fn record_absent(&mut self, path: &str, failure: String) {
+        // One spelling per file: `.` segments and doubled separators drop out, and
+        // a parent, root or prefix component leaves the root. A leading `:` or a
+        // wildcard would reach git as pathspec syntax, and a path below an index
+        // entry belongs to a submodule, whose index this run does not read.
+        let relative = Path::new(path)
+            .components()
+            .filter(|part| !matches!(part, Component::CurDir))
+            .map(|part| match part {
+                Component::Normal(name) => name.to_str(),
+                _ => None,
+            })
+            .collect::<Option<Vec<_>>>()
+            .map(|parts| parts.join("/"))
+            .filter(|relative| {
+                !relative.is_empty()
+                    && !relative.starts_with(':')
+                    && !relative.contains(['*', '?', '['])
+                    && !self.retention.has_entry_above(relative)
+            });
+        match relative {
+            Some(relative)
+                if !self.retention.is_empty() && !self.retention.contains_tree(&relative) =>
+            {
+                self.untracked_absent.push((relative, failure));
+            }
+            _ => self.failures.push(failure),
+        }
+    }
+
+    /// Returns the absent paths that a staged ignore rule covers, which are
+    /// per-host materialization. A path git neither tracks nor ignores is a failure,
+    /// so a mistyped path or a file dropped from the index is reported.
+    fn resolve_untracked_absent(&mut self, repo_root: &Path) -> Result<Vec<String>> {
+        let paths = self
+            .untracked_absent
+            .iter()
+            .map(|(path, _)| path.as_str())
+            .collect::<Vec<_>>();
+        let ignored = artifact_retention::ignored_paths(repo_root, &paths, &self.retention)?;
+        for (path, failure) in std::mem::take(&mut self.untracked_absent) {
+            if !ignored.contains(&path) {
+                self.failures.push(failure);
+            }
+        }
+        Ok(ignored.into_iter().collect())
+    }
 }
 
 fn validate_artifact_entry(
@@ -2276,15 +2347,17 @@ fn validate_artifact_entry(
         ));
     }
     if !canonical_path.is_empty() && !repo_root.join(&canonical_path).exists() {
-        state.failures.push(format!(
-            "{art_id}: canonical_download_path does not exist: {canonical_path}"
-        ));
+        state.record_absent(
+            &canonical_path,
+            format!("{art_id}: canonical_download_path does not exist: {canonical_path}"),
+        );
     }
     for path in &downloaded_paths {
         if !repo_root.join(path).exists() {
-            state
-                .failures
-                .push(format!("{art_id}: downloaded path missing on disk: {path}"));
+            state.record_absent(
+                path,
+                format!("{art_id}: downloaded path missing on disk: {path}"),
+            );
         }
     }
     if !minimum_met
@@ -2402,7 +2475,10 @@ pub fn verify_artifact_source_of_truth(
         })
         .unwrap_or_default();
 
-    let mut state = ValidationState::default();
+    let mut state = ValidationState {
+        retention: RetentionSet::from_git_index(repo_root),
+        ..Default::default()
+    };
     for (index, artifact) in artifacts.iter().enumerate() {
         validate_artifact_entry(
             index,
@@ -2412,6 +2488,7 @@ pub fn verify_artifact_source_of_truth(
             &mut state,
         );
     }
+    let skipped_absent_paths = state.resolve_untracked_absent(repo_root)?;
     verify_header_counts(
         head,
         coverage,
@@ -2436,6 +2513,7 @@ pub fn verify_artifact_source_of_truth(
         citation_only_count: state.counts.citation_only,
         unverified_count: state.counts.unverified,
         missing_minimum_count: state.counts.missing_minimum,
+        skipped_absent_paths,
     })
 }
 

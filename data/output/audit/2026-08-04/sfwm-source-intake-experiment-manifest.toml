@@ -42,19 +42,19 @@ sha256 = "d8eb663db1b7b3e88463bd7444ae08d68723d4ac1a74ef17b701db52c72cbf85"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/sfwm-source-intake-bind-baseline.toml"
-sha256 = "a777239c013c134a236a1edaf7093a3340ce40537abf84c85fc43391d0e807f7"
+sha256 = "947d30593d00488845d40cb84d83283cda457746e5bbed9c7c2ae3c0505616e5"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/ruan-fan-channel-oracle-experiment-manifest.toml"
-sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/p2b-ruan-fan-mie-tcmt-reproduction-experiment-manifest.toml"
-sha256 = "83c61321291791d8c154b8f6e347b987a64b4d114f8fc930b2e4ced99ed68ff0"
+sha256 = "6ff5dd00580d25b2bd817f6b2bc9fce5caf9e28ff0d1f9cd5279f599d885e947"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2C0-SFWM-SOURCE-INTAKE"
@@ -104,12 +104,12 @@ sha256 = "12610d3536d8d9fe17cb89371a874c7124829e8cede73d6e1fcbf9b56bb367d7"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2C0-SFWM-SOURCE-INTAKE"
 path = "data/output/audit/2026-08-04/sfwm-prechange-test-log.txt"
-sha256 = "5eda5722a6696761616fffe0c3d2ba6c3bca6bf3045ff943500d54c9208e62e3"
+sha256 = "1d57f6056adf2fac1a9e340e8b83784b44320dfc369b3639eeee469ee15634fd"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2C0-SFWM-SOURCE-INTAKE"
 path = "data/output/audit/2026-08-04/sfwm-call-map.toml"
-sha256 = "ee8668a931a6c489cc0805e1a94afc460501d1063eba4a362ec573abdc09ab5c"
+sha256 = "779bdfde90a764c249928561fff6ce85ca2d5b4ad4f2e47f854c083c39c019d6"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2C0-SFWM-SOURCE-INTAKE"
@@ -191,11 +191,11 @@ source_pdf = "arXiv:2601.23137v1"
 source_pdf_sha256 = "25c92caa576a805711fc0050291f8f15977147be927f32b4b8e3ae01112ec8e"
 source_archive_sha256 = "88a04fc2f5327986cdd7ddb66f2915df5f42361c89b60cd370052a9ad4f5882a"
 source_tex_sha256 = "9670f2b48f4efa5e5167aded959a53af34f233765aa0e37c268d0f3ba7b26d8f"
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 p1_manifest_declared_revision = "475f58aecc7406565dde111f2d237b244491fd13"
-p2a_manifest_sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+p2a_manifest_sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 p2a_manifest_declared_revision = "d7f7f5bf0168f6de86496b2ada50f78b9b02ce98"
-p2b_manifest_sha256 = "83c61321291791d8c154b8f6e347b987a64b4d114f8fc930b2e4ced99ed68ff0"
+p2b_manifest_sha256 = "6ff5dd00580d25b2bd817f6b2bc9fce5caf9e28ff0d1f9cd5279f599d885e947"
 p2b_manifest_declared_revision = "58a75fcd27146861a98f5c1408867a3f987e9458"
 supplement_status = "missing_from_public_arxiv_packet"
 raw_experimental_data_status = "not_publicly_available_per_source"

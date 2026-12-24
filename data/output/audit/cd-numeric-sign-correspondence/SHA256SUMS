@@ -1,7 +1,7 @@
-e4ea6a375573aefa40d713fc07c0a28bffb9895794fc5eda86b68aa1c865c9f9  data/output/audit/cd-numeric-sign-correspondence/admission.log
+fa0641c3ed0afba45bd1d70b8dbf8cc7dcd143c70479c33ad9967260f2f8d5a1  data/output/audit/cd-numeric-sign-correspondence/admission.log
 2ece08325d6a90bd39f450f539b691245bf038b128b431fc76c00919138f5176  data/output/audit/cd-numeric-sign-correspondence/argument-order.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-numeric-sign-correspondence/build.exit
-da6e5baf616d9eff8f98d661faa0065e5c4306bc0378ed81f33f4c03359d4206  data/output/audit/cd-numeric-sign-correspondence/build.log
+0b6e504fa82263f3b00f6287639bc4da7c9563a7d356f9a55d20450e5fd74362  data/output/audit/cd-numeric-sign-correspondence/build.log
 44a9204cc1c40829ccc08f5b2bd6ecd5acd86ba1ecc28766265c2802baee9300  data/output/audit/cd-numeric-sign-correspondence/canonical-final-check.txt
 462209c234be7b17f61f47e8b845705a2b966841dd0d43b21918205292f31d22  data/output/audit/cd-numeric-sign-correspondence/capture-scratch.txt
 a3e9de38b06e6c7b25fcec730bc66de2676d4a99b0121cbcc38b0f9280cef680  data/output/audit/cd-numeric-sign-correspondence/capture-tests.log
@@ -47,11 +47,11 @@ d77825cf7e48dfcd148cbbc65f738e340d237c6d572db2eb3dedabec90f74d46  data/output/au
 175008dc24851569abd6e17132ef3a7336cb94272af8d82b0d2dd74c9ab9a318  data/output/audit/cd-numeric-sign-correspondence/kernel-capture/witnesses/CDSignNumericCorrespondence.witness.toml
 50cdcdcc52dda623595212888fbc49c50363306db3f55217700684a800127c10  data/output/audit/cd-numeric-sign-correspondence/mathcomp-kernel.log
 b9a11387a031e3039041cf50410226def9542ffba9f8ee4b9a8e0a8cba1dc087  data/output/audit/cd-numeric-sign-correspondence/mutation-scratch.txt
-3509d39f5fa69077a9ec9db5488c418b15feee86bf38912578ee6e737bb0ed0d  data/output/audit/cd-numeric-sign-correspondence/plugins.log
+c1ed5fd95097344921f96ebf31197073664b4e0bb13629a4a264c62abc3694d2  data/output/audit/cd-numeric-sign-correspondence/plugins.log
 c35bee66f875adaa6085401942521b4076877c8a9da467314be3b08dd2bf072c  data/output/audit/cd-numeric-sign-correspondence/prepare_receipts.rs
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/output/audit/cd-numeric-sign-correspondence/prior-observable-artifact-diff.log
 42767b6efe0607ec641e92c75d3bda0f92d38ff9543d7f5527110688fd4c8842  data/output/audit/cd-numeric-sign-correspondence/project-counter-sync.log
-b0a1b91b85c8f7534e0a73ad3fbdad6c506bb7651cecf4da12553928aeea8596  data/output/audit/cd-numeric-sign-correspondence/provenance-build.log
+eb161b7215b844547d298594e4705880bd659023d7d215aa310f1518a2d7c86f  data/output/audit/cd-numeric-sign-correspondence/provenance-build.log
 e29e1d7a148350c049ef801c891f5125cb886d6efeb3745b14897b9862c4fa44  data/output/audit/cd-numeric-sign-correspondence/receipt-preparation-note.txt
 1ace64c564fcc28ce50d103ca2295f63ebf347d261a0c5c0028cd00187ba47ef  data/output/audit/cd-numeric-sign-correspondence/receipt-preparation.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-numeric-sign-correspondence/receipts.exit

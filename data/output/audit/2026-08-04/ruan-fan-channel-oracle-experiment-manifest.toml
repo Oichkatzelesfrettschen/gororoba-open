@@ -46,11 +46,11 @@ sha256 = "b8553e160cf1e085c4c7217f09be5b05801285f45ad9ac32e02283b81d86543e"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/p2a-bind-baseline.toml"
-sha256 = "27296acf4c5cddf4beaecff33101bb3ff8deb17247fc2cea9a598876ad358abf"
+sha256 = "eaf1c18635b8301898f6e8bc75d3f84d9d9e307276c3638e6a1ed2bff8a92809"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2A-RUAN-FAN-CHANNEL-ORACLE"
@@ -80,7 +80,7 @@ sha256 = "b8553e160cf1e085c4c7217f09be5b05801285f45ad9ac32e02283b81d86543e"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2A-RUAN-FAN-CHANNEL-ORACLE"
 path = "data/output/audit/2026-08-04/p2a-bind-baseline.toml"
-sha256 = "27296acf4c5cddf4beaecff33101bb3ff8deb17247fc2cea9a598876ad358abf"
+sha256 = "eaf1c18635b8301898f6e8bc75d3f84d9d9e307276c3638e6a1ed2bff8a92809"
 
 [[experiment.numeric_tolerance]]
 output_id = "p2a-ruan-fan-channel-oracle-evidence.toml"
@@ -104,4 +104,4 @@ abs_tol = 1e-8
 source_pdf_sha256 = "a355dc5a9358d05e6eeae3475c4722a37fb3d521fa457e6aac474d71a06d5c9a"
 source_pdf = "arXiv:0909.3323v2"
 manifest_role = "P2A oracle repair; no parameter fitting or held-out paper comparison"
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"

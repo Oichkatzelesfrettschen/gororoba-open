@@ -1,7 +1,7 @@
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-associator-census-transport/build-final.exit
-49ebabbcd77f87dad261b90b5bc1481431681f5ff0463c2e0e6b9a9067bda857  data/output/audit/cd-associator-census-transport/build-final.log
+79611f2a4ec43841cc96c785bfeca0e1be8391ae5fa53ab52002e5a457ce37e2  data/output/audit/cd-associator-census-transport/build-final.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-associator-census-transport/build.exit
-6673582f5ea76c0cab1d9ed72c90fdc130ddd9505fb8b52c616c194040d01055  data/output/audit/cd-associator-census-transport/build.log
+dd49bb977b6cf668df4383e89caca8983f4a0ed6587c1351924ce92c409f517a  data/output/audit/cd-associator-census-transport/build.log
 ccfdce7d0a22be380fa56d191918450d066b266aba263bf5d5a8450c9ab4f0fa  data/output/audit/cd-associator-census-transport/capture-final-scratch.txt
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-associator-census-transport/capture-final.exit
 c1da1b57008647bc626150527ba81fa73b09fbf2748d704488db1963111048c1  data/output/audit/cd-associator-census-transport/capture-final.log
@@ -135,11 +135,11 @@ a8c32749497341dd4a5ba7cba257c56b7bec832d579a5da7c1eb946d90d94e10  data/output/au
 794f0f3c6ba149784523887c001b323f071d46ca2fdfbf4b5b2c922220a18b01  data/output/audit/cd-associator-census-transport/photonic-inputs/two_label-31.cases.json
 ae04121209d794390621ce6907e916f49d8a79a5723051ea8a61b5e7493fa932  data/output/audit/cd-associator-census-transport/photonic-mutations.log
 d73ca0b7322f3527d7d0a7e46cdc53247686e079a6606c3dc574300ea1873440  data/output/audit/cd-associator-census-transport/photonic-normalization.log
-cec1a7b21b7583f7f64694736aa4389f08cf21a2548492780f6ee6ecf12774c7  data/output/audit/cd-associator-census-transport/plugins-admissions.log
+e96d2848211608b8909a9dacfa444182900a2efbff46561f4d021e4f5a5fe5da  data/output/audit/cd-associator-census-transport/plugins-admissions.log
 f6820b5529b351dd6626106dc19c0aef23a861ede80f4999da077fb8c368a8a3  data/output/audit/cd-associator-census-transport/prepare_receipts.rs
 658a026351e86b537a8f43152836d4ec0be14988db325f1e969133633dafe8f6  data/output/audit/cd-associator-census-transport/project-counter-sync.log
 51f73e4c896918a68464a21fbc0af1834f30a208325e535c9af4d6ff8c70a202  data/output/audit/cd-associator-census-transport/published-input-verification.log
-ab29f6b91faeba3cdb93e1c058632984b456239116ec209c16b2c84bfd45b6f5  data/output/audit/cd-associator-census-transport/quantum-source-identities.txt
+75c129f7956436aecbbb534c608a9d603c4889c6388f3c011321bb2fbdfe6de1  data/output/audit/cd-associator-census-transport/quantum-source-identities.txt
 6dd844d4bb8fb5e9ef63a987c30b497c26876832da6ec21297b264b9ff4e6b95  data/output/audit/cd-associator-census-transport/ragged-matrix.log
 41ab17d923071550f75b960bf6e2329a3b549ae8bf33580a74723fb2bf3ba41c  data/output/audit/cd-associator-census-transport/rank-bridge.log
 1c25a8e58554dda19527c7c003cfebaa969fdc145d04a198d9fe799a24af3557  data/output/audit/cd-associator-census-transport/receipt-preparation.log

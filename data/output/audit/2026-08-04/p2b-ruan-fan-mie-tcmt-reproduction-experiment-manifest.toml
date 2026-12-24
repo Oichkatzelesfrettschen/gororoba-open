@@ -50,15 +50,15 @@ sha256 = "5d01367709d76685195d2fcf6eeade6a6ab05b7115ea8c4c3596bb8f2654a120"
 
 [[experiment.input_hashes]]
 path = "crates/optics_core/src/bin/p2b_ruan_fan_reproduction.rs"
-sha256 = "b6030dfda7b811b7c2057c8d1888d49d1cbaafa71b6a4a547000d3ed02f3a203"
+sha256 = "152758c6df9e83662ffeff52995f4690234f591b5b965036daa0d627e560a4c1"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/p2b-preregistration.toml"
-sha256 = "d0e98c1de502e70fb0412ad2d50b8c8b9f9b4aba97230cb5b6ba24ff96f865d6"
+sha256 = "a98ba778273af13f6e4b0413772bc90b8ed631706a1c8b2131e64e02da589b77"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/p2b-bind-baseline.toml"
-sha256 = "c73c471b27cf26da4ac4998590642f0157b462503fea2833dc2b0d94eb822dff"
+sha256 = "727c56866d623bfb5f746aaa167fa5f7a783fd9e6f5c54d7be254b75d114922b"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/p2b-independent-pole-generator.txt"
@@ -66,16 +66,16 @@ sha256 = "adab3bab5eb14b02b116617be29dec3b2b2a98167cc5574617d7c1a76e01e8d5"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-04/ruan-fan-channel-oracle-experiment-manifest.toml"
-sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
 path = "data/output/audit/2026-08-04/p2b-ruan-fan-mie-tcmt-reproduction-evidence.toml"
-sha256 = "47667c6067c2e16c16ae9051427833848370980681c2494c772c7c32ccae0ceb"
+sha256 = "bb20165fdd21c5825e587aedd11c69cd65a9b15be5e233f7dbe6a3e564951567"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
@@ -90,12 +90,12 @@ sha256 = "c3dbfc8f0a4ad742f6a1737407ec530fb09fe98603e758d0fc281cb18cced55d"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
 path = "data/output/audit/2026-08-04/p2b-figure5-source-landmark-discrepancy.toml"
-sha256 = "deedbe66e1495adc8bda8ad7aa26d716bb43d12606362343fee8ba7362d02b9f"
+sha256 = "5f18c45ecca4ed42e1b864e63c94971539ccaac3b517a70c36f7ff5a2d96b7bc"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
 path = "data/output/audit/2026-08-04/p2b-optics-call-map.toml"
-sha256 = "aa9cc34e1417f1477f4dbd837079d3b5afa827e70406df53879dcd69dedb2bce"
+sha256 = "6624f528beb6ea26ec43b8edcca4787b367557a1a542dcf59a44d65a3fe7b20e"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
@@ -120,12 +120,12 @@ sha256 = "73d62c1893be78ffb5fa45621f043d23b2fc1717c5fb9cccfc49b7d7d2cda22c"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
 path = "data/output/audit/2026-08-04/p2b-validation-results.toml"
-sha256 = "1159f02bc0d115eaccd9f4e0d0ed7af6c5bb3b28ea72725e6ec75f2dec6da7d3"
+sha256 = "2727cb2cdc186fd2e4d251b0c62989d0e445387e259032a9d046b49b025f5b45"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P2B-RUAN-FAN-MIE-TCMT-REPRODUCTION"
 path = "data/output/audit/2026-08-04/p2b-validation-command-log.txt"
-sha256 = "c36e6549febf74c4d2c45cdf917d3785ad62c37bb473037dd75a3fb6f757917d"
+sha256 = "2148cd75863b7bb4b6edcdf3120d8fcf3031c116f2084ccb0729a9ce123b02e5"
 
 [[experiment.numeric_tolerance]]
 output_id = "p2b-ruan-fan-mie-tcmt-reproduction-evidence.toml"
@@ -150,9 +150,9 @@ source_pdf = "arXiv:0909.3323v2"
 source_pdf_sha256 = "a355dc5a9358d05e6eeae3475c4722a37fb3d521fa457e6aac474d71a06d5c9a"
 source_archive_sha256 = "086721ff3a9a96a32d73bfe453be68026461472b4f751d1293ac6b2bdaaeba75"
 source_tex_sha256 = "625f2dc473e5d50abba49daa3d1382ee9bd70b17746cd945bf9b81c70bc28"
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 p1_manifest_declared_revision = "475f58aecc7406565dde111f2d237b244491fd13"
-p2a_manifest_sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+p2a_manifest_sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 p2a_manifest_declared_revision = "d7f7f5bf0168f6de86496b2ada50f78b9b02ce98"
 manifest_role = "P2B source-parameter identification, no-fit Figure 4 comparison, source-derived Figure 5 comparison, and held-out complex-channel challenge"
 repository_one_percent_gate = "The 0.01 unit-scale absolute observable gate is a repository-defined C-849/C-850 challenge and is not attributed to Ruan and Fan."

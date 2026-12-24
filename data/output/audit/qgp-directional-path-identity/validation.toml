@@ -11,6 +11,6 @@ canonical_claims = 1565
 typed_contracts = 53
 protected_history_tables = 12
 validation_log = "data/output/audit/qgp-directional-path-identity/validation.log"
-validation_log_sha256 = "a0fbe5ab355bb02c44e2c3220227d391865b4d28079b0ce9ee1a304cd7ffbe3a"
+validation_log_sha256 = "b94b6e7e5b98ca2715b126992b72b4f332c53bd38cb8bbdd8416b86d5424a5e1"
 review = "Independent source and implementation review confirms fixed-field scope and all declared controls after coverage repair."
 scope = "Finite sampled-field numerical conformance and measured grid sensitivity. Angular and centrality pooling, source quenching distribution and physical reference admission remain separate requirements."

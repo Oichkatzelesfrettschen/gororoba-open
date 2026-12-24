@@ -249,3 +249,242 @@ fn staging_keeps_linkless_host_file_in_materialization_manifest() -> Result<()> 
     assert_eq!(observed.status, "citation_only_no_link");
     Ok(())
 }
+
+fn git(root: &Path, args: &[&str]) -> Result<()> {
+    let mut command = std::process::Command::new("git");
+    for (name, _) in std::env::vars_os() {
+        if name.as_encoded_bytes().starts_with(b"GIT_") {
+            command.env_remove(name);
+        }
+    }
+    // The fixture ignores the developer's excludes file and init template.
+    command
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1");
+    let status = command.arg("-C").arg(root).args(args).status()?;
+    anyhow::ensure!(status.success(), "git {args:?} failed");
+    Ok(())
+}
+
+/// A catalog naming `paths` as retained, in a root that holds none of them.
+fn retained_catalog(root: &Path, paths: &[&str]) -> Result<PathBuf> {
+    for path in paths {
+        fs::write(root.join(path), CONTENTS)?;
+    }
+    let artifact = classify_one(
+        root,
+        paths,
+        &[],
+        &RetentionSet::from_paths(paths.iter().copied()),
+        HashMap::new(),
+    );
+    let registry = root.join("catalog.toml");
+    fs::write(
+        &registry,
+        render_artifact_registry(
+            std::slice::from_ref(&artifact),
+            &["ASOT-0001".to_string()],
+            &[],
+            &[],
+            "2026-01-01",
+        ),
+    )?;
+    Ok(registry)
+}
+
+#[test]
+fn absent_ignored_path_is_skipped_once() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["generated.csv", "tracked.csv"])?;
+    fs::write(root.path().join(".gitignore"), "/generated.csv\n")?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv", ".gitignore"])?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
+    assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    // The same bytes under newer stat data, as in a copied tree, still skip.
+    let rules = fs::File::options()
+        .write(true)
+        .open(root.path().join(".gitignore"))?;
+    rules.set_modified(std::time::SystemTime::now() + std::time::Duration::from_secs(90))?;
+    let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
+    assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    Ok(())
+}
+
+#[test]
+fn absent_path_fails_while_another_ignore_file_is_edited() -> Result<()> {
+    // The root rule covers the path; the staged negation below it is gone
+    // from the work tree, so a clean clone would not ignore the path.
+    let root = tempfile::tempdir()?;
+    fs::create_dir(root.path().join("sub"))?;
+    let registry = retained_catalog(root.path(), &["sub/generated.csv", "tracked.csv"])?;
+    fs::write(root.path().join(".gitignore"), "*.csv\n")?;
+    fs::write(root.path().join("sub/.gitignore"), "!generated.csv\n")?;
+    git(root.path(), &["init", "-q"])?;
+    git(
+        root.path(),
+        &["add", "-f", "tracked.csv", ".gitignore", "sub/.gitignore"],
+    )?;
+    fs::remove_file(root.path().join("sub/.gitignore"))?;
+    fs::remove_file(root.path().join("sub/generated.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("an edited ignore file suspends every skip");
+    assert!(error.to_string().contains("sub/generated.csv"), "{error}");
+    Ok(())
+}
+
+#[test]
+fn absent_path_fails_under_an_ignore_file_git_does_not_compare() -> Result<()> {
+    // The staged rule names another path. The index flag hides the edited
+    // work-tree rule from `ls-files -m`, so the flag alone must suspend the skip.
+    for flag in ["--assume-unchanged", "--skip-worktree"] {
+        let message = absent_error(|root| {
+            fs::write(root.join(".gitignore"), "/other.csv\n")?;
+            git(root, &["add", ".gitignore"])?;
+            git(root, &["update-index", flag, ".gitignore"])?;
+            fs::write(root.join(".gitignore"), "/generated.csv\n")?;
+            Ok(())
+        })?;
+        assert!(message.contains("generated.csv"), "{flag}: {message}");
+    }
+    Ok(())
+}
+
+#[test]
+fn absent_path_neither_tracked_nor_ignored_fails() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["mistyped.csv", "tracked.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    fs::remove_file(root.path().join("mistyped.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("a path git neither tracks nor ignores must fail");
+    assert!(error.to_string().contains("mistyped.csv"), "{error}");
+    Ok(())
+}
+
+/// A root with tracked `tracked.csv`, absent `generated.csv` and the ignore
+/// state `prepare` sets up; returns the verification error.
+fn absent_error(prepare: impl Fn(&Path) -> Result<()>) -> Result<String> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["generated.csv", "tracked.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    prepare(root.path())?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("only a staged ignore rule skips an absent path");
+    Ok(error.to_string())
+}
+
+#[test]
+fn absent_path_under_a_local_or_negated_rule_fails() -> Result<()> {
+    // A rule in $GIT_DIR/info/exclude reaches no other clone.
+    let error = absent_error(|root| {
+        fs::write(root.join(".git/info/exclude"), "/generated.csv\n")?;
+        Ok(())
+    })?;
+    assert!(error.contains("generated.csv"), "{error}");
+    // Neither does an untracked .gitignore.
+    let error = absent_error(|root| {
+        fs::write(root.join(".gitignore"), "/generated.csv\n")?;
+        Ok(())
+    })?;
+    assert!(error.contains("generated.csv"), "{error}");
+    // A staged negation re-admits the path.
+    let error = absent_error(|root| {
+        fs::write(root.join(".gitignore"), "*.csv\n!generated.csv\n")?;
+        git(root, &["add", "-f", ".gitignore"])
+    })?;
+    assert!(error.contains("generated.csv"), "{error}");
+    Ok(())
+}
+
+#[test]
+fn absent_path_under_an_unstaged_rule_or_a_gitlink_fails() -> Result<()> {
+    // The tracked .gitignore gains the rule only in the work tree.
+    let error = absent_error(|root| {
+        fs::write(root.join(".gitignore"), "/other.csv\n")?;
+        git(root, &["add", ".gitignore"])?;
+        fs::write(root.join(".gitignore"), "/generated.csv\n")?;
+        Ok(())
+    })?;
+    assert!(error.contains("generated.csv"), "{error}");
+    // An index entry above the path stands for a tree this index does not list.
+    let index = RetentionSet::from_paths(["sub", "data/kept.csv"]);
+    assert!(index.has_entry_above("sub/data.csv"));
+    assert!(!index.has_entry_above("data/other.csv"));
+    assert!(!index.has_entry_above("sub"));
+    Ok(())
+}
+
+#[test]
+fn absent_path_with_pathspec_syntax_fails() -> Result<()> {
+    for path in [":(top)generated.csv", "g*.csv"] {
+        let root = tempfile::tempdir()?;
+        let registry = retained_catalog(root.path(), &[path, "tracked.csv"])?;
+        fs::write(root.path().join(".gitignore"), "/generated.csv\n")?;
+        git(root.path(), &["init", "-q"])?;
+        git(root.path(), &["add", "tracked.csv", ".gitignore"])?;
+        fs::remove_file(root.path().join(path))?;
+        let error = verify_artifact_source_of_truth(root.path(), &registry)
+            .expect_err("a catalog path is a file name, never a pattern");
+        assert!(error.to_string().contains(path), "{error}");
+    }
+    Ok(())
+}
+
+#[test]
+fn absent_ignored_path_below_the_work_tree_top_fails() -> Result<()> {
+    let top = tempfile::tempdir()?;
+    let root = top.path().join("nested");
+    fs::create_dir(&root)?;
+    let registry = retained_catalog(&root, &["generated.csv", "tracked.csv"])?;
+    fs::write(top.path().join(".gitignore"), "generated.csv\n")?;
+    git(top.path(), &["init", "-q"])?;
+    git(top.path(), &["add", "nested/tracked.csv", ".gitignore"])?;
+    fs::remove_file(root.join("generated.csv"))?;
+    let error = verify_artifact_source_of_truth(&root, &registry)
+        .expect_err("rule sources and index paths disagree below the top");
+    assert!(error.to_string().contains("generated.csv"), "{error}");
+    Ok(())
+}
+
+#[test]
+fn absent_ignored_path_spelled_twice_is_skipped_once() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(
+        root.path(),
+        &["generated.csv", ".//generated.csv", "tracked.csv"],
+    )?;
+    fs::write(root.path().join(".gitignore"), "/generated.csv\n")?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv", ".gitignore"])?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    let summary = verify_artifact_source_of_truth(root.path(), &registry)?;
+    assert_eq!(summary.skipped_absent_paths, ["generated.csv"]);
+    Ok(())
+}
+
+#[test]
+fn absent_tracked_path_fails() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["tracked.csv", "generated.csv"])?;
+    git(root.path(), &["init", "-q"])?;
+    git(root.path(), &["add", "tracked.csv"])?;
+    fs::remove_file(root.path().join("tracked.csv"))?;
+    let error = verify_artifact_source_of_truth(root.path(), &registry)
+        .expect_err("a missing tracked file must fail");
+    assert!(error.to_string().contains("tracked.csv"), "{error}");
+    Ok(())
+}
+
+#[test]
+fn absent_path_fails_without_a_git_index() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let registry = retained_catalog(root.path(), &["generated.csv"])?;
+    fs::remove_file(root.path().join("generated.csv"))?;
+    assert!(verify_artifact_source_of_truth(root.path(), &registry).is_err());
+    Ok(())
+}

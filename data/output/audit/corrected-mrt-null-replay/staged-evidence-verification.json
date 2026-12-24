@@ -32,7 +32,7 @@
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/build.log",
-      "sha256": "4512e14b63cfa9a5daf0cbe098a27534bd9bcad55f7b8521ce61ec42a1ac4870"
+      "sha256": "9d97f2f74b6203f4bab8083f85bf832cb07df2128ece1faac66a1698b1a549f8"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/completion-boundaries.toml",
@@ -72,7 +72,7 @@
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/final-receipt-producer.toml",
-      "sha256": "bf94b3e6936463c613b3019816c6545a84c13a5d83e326837515216469c9f589"
+      "sha256": "6cbc6383af82848244fbf4b66dc2143b5d311ec07712a875cc0623c6b7e4dfb0"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/history-before-normalization.json",
@@ -712,11 +712,11 @@
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/oracle-build.jsonl",
-      "sha256": "894622772d4becd30a0b7fbd3c083b7668a985f1a3c961c696dc81083dc18060"
+      "sha256": "50aaa8081b713380b56e488ffb9d70ccdb28df0056c7c04428a1fbfec814b44d"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/oracle-build.log",
-      "sha256": "6464e1be1553a48f52317050894d0ea745b937d5adaeac073a4e99e85b49a9f2"
+      "sha256": "4b06eb0c14860829902df829704e3859fb3448bc76e16bcf26505006a4e00b34"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/producer.toml",
@@ -728,19 +728,19 @@
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/publication-validation.log",
-      "sha256": "dbc7928950f0d6702d2c706aba24b71acacd6c3d6057de9736248f473fb352d2"
+      "sha256": "0104c5d8f9e342ff4a413cc99fb8e2b1a137bb2c709a37a1bb84b2f7c04ecfcb"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/receipt-check.log",
-      "sha256": "95debbd974bea0a7d7582b621be7b36cc65d51865210e022cdcdf36ef6ae6900"
+      "sha256": "7866bbbd5392a8ecd123581ef453ed67b547c05d2d0be26d3790df02575e95ac"
     },
     {
       "path": "data/output/audit/corrected-mrt-null-replay/registry-integrity.log",
-      "sha256": "bea0d55b908c515c163d1bf229f0990f74b1cad5c5d999d9b101fa7861480a54"
+      "sha256": "d3c94a7ccaecf6fdb7adb36bfa1b422815ca55f88ab30ceb893b83eae3e0299b"
     },
     {
       "path": "data/output/audit/qgp-primary-reference-intake/ansatz-and-history-audit.toml",
-      "sha256": "507c8b26dcb7b1ab10c64c3b629b84611013c3e2cc9e2b676aab726d829ef4f0"
+      "sha256": "8fcfc0ab0c7fdca7f52d605c6e8d2bff0d08ac03fe18db1dc377b4916f9acfba"
     },
     {
       "path": "data/output/audit/qgp-primary-reference-intake/quenching-comment-preservation.toml",
@@ -752,15 +752,15 @@
     },
     {
       "path": "data/output/audit/qgp-source-quenching-identity/C-1710-contract.toml",
-      "sha256": "37e8161f08ca15dab21473932bae2276a91fcdd32dd1c16bfa2e390cc0ac946a"
+      "sha256": "eb7baddb8a2116ab10aa4cb738475189ba64c234f969095744c883950b17e4f4"
     },
     {
       "path": "data/output/audit/qgp-source-quenching-identity/SHA256SUMS",
-      "sha256": "93d20e5599b388f60b6352fee0cc676304723f332556617d8c60db86575ecc79"
+      "sha256": "cf823e43f48b010e310cee161abf3bd506358c554c2672f607cebc5955ec0638"
     },
     {
       "path": "data/output/audit/qgp-source-quenching-identity/adjudication.toml",
-      "sha256": "db39a83311cca946588803f420299fe037c75a9aa09599f759f5adbe438c3f18"
+      "sha256": "f5ff0f60c2808dff1c8d5b4e7148a20e8087d9092c166531bf4104cd06f197a5"
     },
     {
       "path": "data/output/audit/qgp-source-quenching-identity/arxiv-1703.10852-extracted-text.json",

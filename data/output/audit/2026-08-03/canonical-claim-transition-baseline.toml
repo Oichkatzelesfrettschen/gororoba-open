@@ -97,7 +97,7 @@ sha256 = "5e1ba04d7fb77ac5c8aa64f003c466cdb9ac3e16f3e4a5289b5e339262b19ca0"
 
 [[input]]
 path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 
 [[claim]]
 id = "C-820"

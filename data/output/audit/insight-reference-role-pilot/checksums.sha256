@@ -5,9 +5,9 @@ e254e4e99ce15da6f2204026a15293b1b4340b064db7b9807b92938e4949096e  data/output/au
 a55c5b8f0778a2e22b797e6ca6dc742c087922aed7ab01bc67aa6b1c7e30ea88  data/output/audit/insight-reference-role-pilot/mechanism_oracles.rs
 184b735ff5e63a9f0358e5676a159c869f30841656bcf0f59822501bf25ad48f  data/output/audit/insight-reference-role-pilot/oracle-results.toml
 69d6934227860ba99b0d37b88ba99f30268c1d26d4ce79430d580b0e9c74127b  data/output/audit/insight-reference-role-pilot/pilot-snapshot.sql
-54ac2213cf3c204e85b0ccaf20a100b34cc3b3da1ec8b351cb07b4549543e4f2  data/output/audit/insight-reference-role-pilot/publication-inventory.toml
+7d457b75480def0dbc8c7e351a3613e3b4f94973260369910d44cd52eae4c95f  data/output/audit/insight-reference-role-pilot/publication-inventory.toml
 2c5aa4cab4c8250d9c6b2fc1a336cf7cc2b4d5dc973b448d5ff08b49f7d9c129  data/output/audit/insight-reference-role-pilot/retention-locators.json
-e1ffb9be8e9c20eb9397bbae4c7d08e93a5ac70935aad55cdfe31784b7b8c3c6  data/output/audit/insight-reference-role-pilot/source-hashes.sha256
+3e3ee23299c0c9ec21cb051ddc446c106dfdf581c94ac14c6c0c49287566554c  data/output/audit/insight-reference-role-pilot/source-hashes.sha256
 bbdd955f28ce705ee3b4f98f3c8db319c14023eee427e3732f15b1bc6ac26fba  data/output/audit/insight-reference-role-pilot/source-paths.txt
 bbf0f05060129f98bfc9fb384b5baf6019c2d71c9da312daf0bf0b8f941500b6  data/output/audit/insight-reference-role-pilot/source-receipts.toml
 63734212c8b6c476170cd341310924172c3d3fa0ab8d9b4d6f6c8ff929e84638  data/output/audit/insight-reference-role-pilot/sources/li-http-wget.log.gz
