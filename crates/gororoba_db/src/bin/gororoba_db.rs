@@ -1386,10 +1386,7 @@ fn cmd_claim_mutation(
             reason,
             regen_toml,
         } => {
-            let actor = actor
-                .clone()
-                .or_else(|| std::env::var("USER").ok())
-                .unwrap_or_else(|| "unknown".to_string());
+            let actor = resolve_actor(actor.clone());
             let revision =
                 store.claim_update_status_note(id, status_note, &actor, reason.as_deref())?;
             print_revision_summary("claim", &revision);
@@ -1409,10 +1406,7 @@ fn cmd_claim_mutation(
             reason,
             regen_toml,
         } => {
-            let actor = actor
-                .clone()
-                .or_else(|| std::env::var("USER").ok())
-                .unwrap_or_else(|| "unknown".to_string());
+            let actor = resolve_actor(actor.clone());
             let revision =
                 store.claim_update_formal_proof(id, formal_proof, &actor, reason.as_deref())?;
             print_revision_summary("claim formal_proof", &revision);
@@ -1505,10 +1499,7 @@ fn cmd_insight_mutation(
             reason,
             regen_toml,
         } => {
-            let actor = actor
-                .clone()
-                .or_else(|| std::env::var("USER").ok())
-                .unwrap_or_else(|| "unknown".to_string());
+            let actor = resolve_actor(actor.clone());
             let revision =
                 store.insight_update_status_note(id, status_note, &actor, reason.as_deref())?;
             print_revision_summary("insight", &revision);
@@ -1528,10 +1519,7 @@ fn cmd_insight_mutation(
             reason,
             regen_toml,
         } => {
-            let actor = actor
-                .clone()
-                .or_else(|| std::env::var("USER").ok())
-                .unwrap_or_else(|| "unknown".to_string());
+            let actor = resolve_actor(actor.clone());
             let revision = store.insight_update_summary(id, summary, &actor, reason.as_deref())?;
             print_revision_summary("insight", &revision);
             maybe_regen_toml(*regen_toml)?;
@@ -1557,10 +1545,7 @@ fn cmd_experiment_mutation(
             reason,
             regen_toml,
         } => {
-            let actor = actor
-                .clone()
-                .or_else(|| std::env::var("USER").ok())
-                .unwrap_or_else(|| "unknown".to_string());
+            let actor = resolve_actor(actor.clone());
             let revision =
                 store.experiment_update_status_note(id, status_note, &actor, reason.as_deref())?;
             print_revision_summary("experiment", &revision);
@@ -1641,13 +1626,12 @@ fn cmd_experiment_mutation(
     Ok(())
 }
 
-/// Actor recorded on a revision row: the explicit `--actor`, otherwise the
-/// invoking account, otherwise a marker that says the account was unreadable
-/// rather than leaving the audit row blank.
+/// Actor recorded on a revision row when `--actor` is absent: a constant, so a
+/// revision row carries the same default on every host.
+const DEFAULT_ACTOR: &str = "worker";
+
 fn resolve_actor(actor: Option<String>) -> String {
-    actor
-        .or_else(|| std::env::var("USER").ok())
-        .unwrap_or_else(|| "unknown".to_string())
+    actor.unwrap_or_else(|| DEFAULT_ACTOR.to_string())
 }
 
 /// Binary targets cargo declares for the workspace, read from `cargo metadata`
@@ -2986,6 +2970,12 @@ fn cmd_audit_cmd(store: &ProvenanceStore, repo_root: &Path, args: &AuditArgs) ->
 mod tests {
     use super::*;
     use clap::Parser;
+
+    #[test]
+    fn absent_actor_takes_the_constant_default() {
+        assert_eq!(resolve_actor(None), "worker");
+        assert_eq!(resolve_actor(Some("codex".to_string())), "codex");
+    }
 
     #[test]
     fn cli_parses_stats_subcommand() {

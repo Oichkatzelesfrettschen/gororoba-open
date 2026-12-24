@@ -105,7 +105,7 @@ struct Args {
     /// Output manifest path.
     #[arg(long, default_value = "data/output/audit/formal_proof_tighten.toml")]
     out: PathBuf,
-    /// Reviewer name. Defaults to $USER. Recorded in claim_revisions.
+    /// Reviewer name. Defaults to `formal-proof-tighten`. Recorded in claim_revisions.
     #[arg(long)]
     actor: Option<String>,
 }
@@ -234,8 +234,7 @@ fn main() -> Result<()> {
     let actor = args
         .actor
         .clone()
-        .or_else(|| std::env::var("USER").ok())
-        .unwrap_or_else(|| "unknown".to_string());
+        .unwrap_or_else(|| "formal-proof-tighten".to_string());
 
     let conn =
         rusqlite::Connection::open_with_flags(&args.db, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
