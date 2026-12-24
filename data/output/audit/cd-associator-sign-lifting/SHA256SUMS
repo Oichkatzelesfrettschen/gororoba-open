@@ -42,7 +42,7 @@ e30ca10027d0e4a1349bd24ff79b3fbf8a31e2de2b9b6a25e539353f76c9ef37  ./older-cli-re
 4d1fe82cf7be064fc451565036b076d16248dedd1aafc75c2a7f57bddc52c1ac  ./photonic-record-check.log
 6de1e0645f8a10f5dc8d0485c72a46896e64fc0221001444bf3812c27305b011  ./prior-observable-artifact-check.txt
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./prior-observable-artifact-diff.log
-801ba2000c544d47dba97868623f0c2d8a981cf3eb2f32e48b84ee88645ada20  ./prior-observable-artifact-tree.txt
+a416d5b7fcd04c12a355deb1245a53e63de3080a5c0fe946b8b72ed88b38e5f4  ./prior-observable-artifact-tree.txt
 60aefcf46e200022a34159eab721891e355faa1ae30bc9c1aa4f770af680d85c  ./project-counter-sync-final.log
 d06550df41abe749d00407aeb0f2ae058cdf94b2769fd15ee42770c82440dbc0  ./project-counter-sync.log
 d95b539ea72e67e679b5353865886c305c2990cd1c476e8a4a848565b5306ec3  ./proof-sources.sha256
