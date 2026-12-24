@@ -457,6 +457,7 @@ pub(crate) enum InsightMutationAction {
         id: String,
         #[arg(long)]
         status_note: String,
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
@@ -478,6 +479,7 @@ pub(crate) enum InsightMutationAction {
         id: String,
         #[arg(long)]
         summary: String,
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
@@ -687,6 +689,7 @@ pub(crate) enum ExperimentMutationAction {
         id: String,
         #[arg(long)]
         status_note: String,
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
@@ -710,6 +713,7 @@ pub(crate) enum ExperimentMutationAction {
         from: String,
         #[arg(long)]
         to: String,
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
@@ -737,6 +741,7 @@ pub(crate) enum ExperimentMutationAction {
         from: String,
         #[arg(long)]
         to: String,
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
@@ -758,6 +763,7 @@ pub(crate) enum BinariesMutationAction {
     /// Existing names keep curated descriptions, experiment links, and sources;
     /// crate owners follow Cargo. Absent names are inserted and stale names deleted.
     Sync {
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         #[arg(long)]
