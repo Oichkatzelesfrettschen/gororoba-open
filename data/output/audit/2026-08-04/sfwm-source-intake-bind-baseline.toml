@@ -28,21 +28,21 @@ artifact_count = 0
 [[manifest]]
 name = "photon-graviton-tensor-ward-experiment-manifest.toml"
 path = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 declared_revision = "475f58aecc7406565dde111f2d237b244491fd13"
 preserved_byte_identical = true
 
 [[manifest]]
 name = "ruan-fan-channel-oracle-experiment-manifest.toml"
 path = "data/output/audit/2026-08-04/ruan-fan-channel-oracle-experiment-manifest.toml"
-sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 declared_revision = "d7f7f5bf0168f6de86496b2ada50f78b9b02ce98"
 preserved_byte_identical = true
 
 [[manifest]]
 name = "p2b-ruan-fan-mie-tcmt-reproduction-experiment-manifest.toml"
 path = "data/output/audit/2026-08-04/p2b-ruan-fan-mie-tcmt-reproduction-experiment-manifest.toml"
-sha256 = "83c61321291791d8c154b8f6e347b987a64b4d114f8fc930b2e4ced99ed68ff0"
+sha256 = "6ff5dd00580d25b2bd817f6b2bc9fce5caf9e28ff0d1f9cd5279f599d885e947"
 declared_revision = "58a75fcd27146861a98f5c1408867a3f987e9458"
 preserved_byte_identical = true
 

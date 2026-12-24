@@ -50,7 +50,7 @@ sha256 = "cee34500fec56463fa6bd07c03683a5ff058708a121cf51b93f1e66d2bd90206"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-03/canonical-claim-transition-baseline.toml"
-sha256 = "0b63cf3b22aade4cf6e9c85fd829ba68e94c019784b38e9acfaca1358de6b09d"
+sha256 = "9cd1fa580b30a894e505d2847bba841e8dadb87ee358f27687e882dea1bbb0f8"
 
 [[experiment.input_hashes]]
 path = "data/output/audit/2026-08-03/canonical-claim-status-falsification-review.toml"
@@ -83,7 +83,7 @@ sha256 = "4d912e03d3bd481aa3356b721e2b5656e5beb1e751d06fb705158b7e81fae8c0"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-CLAIM-TRANSITION-001"
 path = "data/output/audit/2026-08-03/canonical-claim-transition-baseline.toml"
-sha256 = "0b63cf3b22aade4cf6e9c85fd829ba68e94c019784b38e9acfaca1358de6b09d"
+sha256 = "9cd1fa580b30a894e505d2847bba841e8dadb87ee358f27687e882dea1bbb0f8"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-CLAIM-TRANSITION-001"

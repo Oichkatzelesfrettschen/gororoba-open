@@ -8,7 +8,7 @@ producer = "crates/optics_core/tests/ruan_fan_landmark_precision.rs"
 producer_sha256 = "c4cc191978bdea50188f6e74776e22dc732b8ebe8f5ba4c2d4c8c9e0710abd09"
 original_measurement_producer_sha256 = "9663568061f85169aca831529ea0eacc8af26f405bb3fd596ced25173ef660c9"
 assertion_replay = "data/output/audit/optics-landmark-identity/frequency-envelope-assertion.log"
-assertion_replay_sha256 = "4b7049ff5f4faec9442b1f9e560eaff06d5e7922f67016cf907f1f9385fa1946"
+assertion_replay_sha256 = "6ad3fe422de5c5435a99b09bf7b92fccd9f170fafd382a5ca6ff6f993cdc7116"
 assertion_change = "The final producer additionally asserts zero joint matches on each grid; arithmetic and sampling remain identical."
 scattering_exact = 0.14173987964073814
 absorption_exact = 0.39810409678758385
@@ -21,7 +21,7 @@ aggregation = "Use historical positive-channel weights1,2,2. The signed-order so
 csv = "data/output/audit/optics-landmark-identity/frequency-envelope-final.csv"
 csv_sha256 = "d92cb1fed0defbd2bbee9d6569b1a7b75c7cee2191bfa73943e27d901bda7fcd"
 log = "data/output/audit/optics-landmark-identity/frequency-envelope-final.log"
-log_sha256 = "f54ddff326aa46a7616023e1b6e8e04ba1b35766d898cb0365dd0448add868ef"
+log_sha256 = "c49a0de529f7505b101a199d3f55c50c5346db0fcd4c976e77e46de87ad8d324"
 validation = "Final test and Clippy-Dwarnings pass. CSV output is byte-identical before and after representable literal formatting. create_new rejects overwrite."
 interpretation = "The sampled hypothetical frequency-rounding envelope yields zero joint anchor matches. Finite sampled absence establishes only sampled points and leaves continuous interval exclusion unproved."
 
