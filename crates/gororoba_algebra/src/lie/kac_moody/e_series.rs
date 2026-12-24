@@ -266,16 +266,21 @@ impl E11RootSystem {
          Reference: West (2001), Class. Quantum Grav. 18, 4443."
     }
 
-    /// Decomposition levels relevant to M-theory.
-    /// Returns (level, representation dimension, interpretation).
-    pub fn mtheory_level_decomposition() -> Vec<(i32, &'static str, &'static str)> {
-        vec![
-            (0, "SO(1,10)", "Spacetime Lorentz group"),
-            (1, "A_abc", "3-form potential (M2-brane)"),
-            (2, "A_abcdef", "6-form potential (M5-brane)"),
-            (3, "h_a,bcdefghi", "Dual graviton"),
-            // Higher levels continue...
-        ]
+    /// Representations of `gl(11)` at the levels 1 to `max_level`, computed by [`GravityLine`].
+    ///
+    /// Level 0 is `gl(11)` itself, of dimension 121, which holds the graviton. Levels 1, 2 and 3 are the
+    /// 3-form (M2-brane), the 6-form (M5-brane) and the dual graviton. Level 4 holds the diagrams with
+    /// columns `[10, 1, 1]`, `[9, 3]` and `[11, 1]`.
+    pub fn mtheory_level_decomposition(max_level: i64) -> Vec<(i64, LevelEntry)> {
+        let mut line = GravityLine::new(11);
+        (1..=max_level)
+            .flat_map(|level| {
+                line.level(level)
+                    .into_iter()
+                    .map(move |entry| (level, entry))
+            })
+            .filter(|(_, entry)| entry.outer_multiplicity != 0)
+            .collect()
     }
 }
 
