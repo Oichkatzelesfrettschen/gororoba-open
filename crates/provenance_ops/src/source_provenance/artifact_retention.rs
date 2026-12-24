@@ -210,6 +210,30 @@ pub(super) fn ignored_paths(
     if rules_edited {
         return Ok(BTreeSet::new());
     }
+    // An assume-unchanged or skip-worktree entry is left out of `ls-files -m`
+    // whatever its bytes are. `ls-files -v` tags an ordinary cached entry `H`;
+    // an ignore file under any other tag suspends every skip.
+    let tagged = git_command(repo_root)
+        .args(["ls-files", "-v", "-z"])
+        .output()
+        .context("cannot run git ls-files -v")?;
+    ensure!(
+        tagged.status.success(),
+        "git ls-files -v failed: {}",
+        String::from_utf8_lossy(&tagged.stderr).trim()
+    );
+    let rules_unverified = String::from_utf8_lossy(&tagged.stdout)
+        .split('\0')
+        .filter_map(|entry| entry.split_once(' '))
+        .any(|(tag, path)| {
+            tag != "H"
+                && Path::new(path)
+                    .file_name()
+                    .is_some_and(|name| name == ".gitignore")
+        });
+    if rules_unverified {
+        return Ok(BTreeSet::new());
+    }
     Ok(matches.iter().map(|record| record[3].to_owned()).collect())
 }
 
