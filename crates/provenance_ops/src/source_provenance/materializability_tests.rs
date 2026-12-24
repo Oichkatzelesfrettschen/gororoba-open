@@ -335,6 +335,23 @@ fn absent_path_fails_while_another_ignore_file_is_edited() -> Result<()> {
 }
 
 #[test]
+fn absent_path_fails_under_an_ignore_file_git_does_not_compare() -> Result<()> {
+    // The staged rule names another path. The index flag hides the edited
+    // work-tree rule from `ls-files -m`, so the flag alone must suspend the skip.
+    for flag in ["--assume-unchanged", "--skip-worktree"] {
+        let message = absent_error(|root| {
+            fs::write(root.join(".gitignore"), "/other.csv\n")?;
+            git(root, &["add", ".gitignore"])?;
+            git(root, &["update-index", flag, ".gitignore"])?;
+            fs::write(root.join(".gitignore"), "/generated.csv\n")?;
+            Ok(())
+        })?;
+        assert!(message.contains("generated.csv"), "{flag}: {message}");
+    }
+    Ok(())
+}
+
+#[test]
 fn absent_path_neither_tracked_nor_ignored_fails() -> Result<()> {
     let root = tempfile::tempdir()?;
     let registry = retained_catalog(root.path(), &["mistyped.csv", "tracked.csv"])?;
