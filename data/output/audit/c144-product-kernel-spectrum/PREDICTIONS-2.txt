@@ -1,0 +1,28 @@
+# C-144 review: second prediction record, written before the plus-sign run
+
+Written 2026-12-24T23:49:15Z (UTC), after the first run (result.json sha256
+0da4866f02edc8878f8ad54b48e1dd7bc4b392c203f08ab8329599a7936623fd) and before any run restricted to
+plus-sign factors. PREDICTIONS.txt keeps its bytes.
+
+Why a second reading. C-134 and C-137 state samples (18 tested pairs; 14 zero divisors and 36 pairs),
+and C-168 names the candidates of this script family as (e_i + e_j)/sqrt(2), plus sign only. Reading R2:
+the factors of C-144 are the plus-sign two-term zero divisors e_i + e_j alone.
+
+Derivation behind the prediction. The basis satisfies e_a e_b = +-e_(a xor b), so for a character chi of
+the index group (Z/2)^6 the map e_a -> chi(a) e_a is an algebra automorphism, and it preserves left
+nullity. For factors e_i + s e_j and e_k + t e_l a character with chi(i xor j) = s and chi(k xor l) = t
+exists unless i xor j = k xor l and s differs from t; it carries the pair, up to the global sign of each
+factor, to a plus-sign pair. So a product nullity can be absent under R2 only when every pair that
+attains it has i xor j = k xor l. At most 3,036 x 62 = 188,232 ordered pairs have equal xor (31 unordered
+index pairs share one xor value, two signs each), and the first run counts 435,456 ordered pairs with
+product nullity 8.
+
+P6: restricted to the 1,518 plus-sign factors at D = 64, the nonzero product nullities contain 8.
+   Against: 8 is absent. The spectrum under R2 is then tested against the nine values of C-144, and an
+   equal set means C-144 holds exhaustively under R2 and fails only under R1.
+P7: the R2 spectrum at D = 64 is a subset of the R1 spectrum {4, 8, 12, 16, 20, 24, 28, 32, 36, 40}; each
+   missing value, if any, is recorded. Against: a value outside the R1 set (impossible unless the program
+   is wrong, since R2 pairs are R1 pairs).
+P8: the plus-sign factor counts are half the R1 counts: 42, 294 and 1,518 at D = 16, 32 and 64
+   (the retained recount of c1342-c168-status states 42, 294 and 1,518 plus-sign pairs with nonzero
+   nullity). Against: another count.
