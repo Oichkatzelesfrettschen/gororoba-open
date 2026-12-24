@@ -122,7 +122,7 @@ sha256 = "0b93fb58de5e61993b5c2fcb5aacaa8a4f38e68559d0007ae6187ae1448df7b9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/final-clippy.log"
-sha256 = "d78e7de5d48f17d72639bc08b998049d9b510988bc7f4568de99575e185fdfa2"
+sha256 = "fa3dfd420bcb229cdf8b7343b675260845e68bda67db9f656593c1075333c232"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/null-protocol.toml"
@@ -194,15 +194,15 @@ sha256 = "5f3c797eab00036f04fbb71723cfc986a0728ebf86d14fa9681aedb00799bdf3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/chain.toml"
-sha256 = "1a2362d796c6e25704214131852c10253c30cb05266259d0788eb3ee484db4f2"
+sha256 = "f2fe1d0acac4bc3b69536b675572679a6c5518384182b6b55caac28442cfed9e"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/artifacts.jsonl"
-sha256 = "9bd735b2fc641cffbabd419cf4569181760337d7529b73a9dccd0e2e4bceb670"
+sha256 = "8bfe8c740066a2bb8415b9392d7fac691e751c6bef9206e676c62b4e3c6a71d7"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/verification.json"
-sha256 = "1ca6293b53c6ed10196396bf8423e055313a9852d34b7e884be387fe51a3c341"
+sha256 = "8f3635ac5ac3a85c9f862a5dd2c5abcc6056bddf3c6c810cdead7cf65c328413"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/candidate-replay-toolchain.txt.gz"
@@ -210,7 +210,7 @@ sha256 = "7c082dd1f765dc355ae7e2fbfe8404c0f3776b0ea3c36738337af7baa8dfd260"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/manifest.json"
-sha256 = "05967805be2237efdf4920432ecee4b4512b556907443dad6ac076e299db4f25"
+sha256 = "96fc6fabe95468f696779b2d5a5386a508492e2d2d00a8cc6b55a89a18989937"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/scalar/docs/external_sources/C071_FRB_ULTRAMETRIC_SOURCES.md.gz"
@@ -374,23 +374,23 @@ sha256 = "06cd701a4728ecc2afc43ac9eb8c5b9d60af82e35b6d2d02e0c33d075602d6af"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-build.log"
-sha256 = "6a28a2a5c53aff047ccc779cf60bcec6f06416e3c9d59179116e6dd8f76fa932"
+sha256 = "630512ee725a758e044f76d717e7ce8c069ead769b658605c1be17efb5b93b75"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-clippy.log"
-sha256 = "20035a60038008b289f01ea81a547936a2590fef8a07fc34a194042b8d9bc3c1"
+sha256 = "9ed623bce2fc5ca37307ec4ff9b948f975da434005a03786d63a00e0798c6ab4"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-tests.log"
-sha256 = "59e5e5a91a217345dff575eef1e7a555805de1f499a04df3ba6f1c1e0d9c8c55"
+sha256 = "960849911d90d4444489f3ede6c55f7a520706436208954acd686572d62c60c3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/findings.json"
-sha256 = "58d0c53554d710a0bfaee266ca6ce1072c93c71024033d02972023a4274bb613"
+sha256 = "1e675f5f2776276c1ab1c707c60addb3d0b03873f89875b3a46bf24cacd42f48"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/artifact-checks.json"
-sha256 = "3c38863b7a150a23bfa05c7edf3ecaaeb39e0f934276c237cd908dd12c3b1489"
+sha256 = "a2fe9ee03144d4c8a2138e246f0b2e30f8e90eef904c45d55a8ef75b2a00f226"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/build-toolchain.txt.gz"
@@ -458,11 +458,11 @@ sha256 = "a8325c0c87e1a2f57defb70116c3b93b681769f745e4f8ba8dcc73beb3ee3a99"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/reconstructed-frb-ultrametric.gz"
-sha256 = "3bd75a0478b04125cfbef30f2436e2443840539a4a17acf32536dbdb025290a8"
+sha256 = "f2a74a2d4b34c9a428955a324ea13f55714310a29db1a083342200c432ce0c71"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/reconstruction.toml"
-sha256 = "25c4a30cf5453bfc7db47cbd6e679813dc83f19ceee22adfbe541dce8bfe577a"
+sha256 = "ac872f713f8e22ed8badd676dc53a113c838993edf589bc47a4aa23ae2b2af7f"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/recovery.toml"
@@ -470,7 +470,7 @@ sha256 = "7c659ef7fb608b86992a2c8956b33e77fe117e0d126a63a8d16205298ef1049b"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/replay.toml"
-sha256 = "f81c3d64b337d6ebdcf7ea30012fc368f239d1e4ae3c1a9d544d31e5e7ad9ed1"
+sha256 = "8912251e4e8ac53ae8763af99418693ddea745fb914c0e350570e16b406a49e9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/preservation-queries.sql"
@@ -498,19 +498,19 @@ sha256 = "28a7325c6cb4304cb255176b78e4cb6f324584d1868be21a45dff0a6adb6579a"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/bhandari-wget.log.gz"
-sha256 = "3c0c1e04d3b20bcecb1aaf34af7704c7b4f941bc14f31200fbd2f305476afcf2"
+sha256 = "f83f242501a327888781f58611b5cd2b0bb4f8448e6f5d51beafa139df709099"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/complete_original_pdf-admission.toml"
-sha256 = "fbcd5d9b0064dde958b479707213820ee6f4ca8ab5f5996db67c368c9a923487"
+sha256 = "6bf864abe928f56b1bf0c2fe9f7e3c7d9e701695863008ca08758f895bcd7d7c"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/corrected_same_commit_source_path-admission.toml"
-sha256 = "adedb7b6958804265528e06f87369043fa437e51105dc4242d65b9c70f4c9253"
+sha256 = "cafa145d57cd6d8ba24972b60b24de7b6558a5e75aee564c66a1d5f022b854d3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/followup.toml"
-sha256 = "5a98e1694e82cec140afd4c69b0b8ace91fb7d80d9a6d0732f4fa1634fb2c1a5"
+sha256 = "57f0d0a08ea73f40e7b4f7594b445c325e577735b4bc60e77e07dcb8087727b6"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/mw-api.headers.gz"
@@ -534,7 +534,7 @@ sha256 = "f9980708a5bde69b81cf4fd4de089c4af83285fcbec664396bcd16875b56bd19"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/mw-wget.log.gz"
-sha256 = "06836feab008f65bed29fe779ff7d2ac315580e2239761e05f738f195a028b02"
+sha256 = "76849aae8336b89b813e29d34c643c14f2a87ba394d7db54f71e4f9cfe102be9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/pdf-export.headers.gz"
@@ -554,11 +554,11 @@ sha256 = "6b0979df3425cf75dbecf57761f82864efeebde36b24ab95438f4cd51f008fc6"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/receipts.jsonl"
-sha256 = "d07cdf6fbb4a7fa5b287a345908686be6fd14bb52625693840be08eac18c7b20"
+sha256 = "7248a0448a5fcdb649268be49e62f0a0f5a6e0125ecfb2c1c46e5d9434647a04"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/verification.json"
-sha256 = "50b85832dbc7ffa6c764aebe9e508be00a952a0923ac285be06d3b16a265e46d"
+sha256 = "b01543aa26609bb645d6bd03a4efed2fa572e89af7ef38d44af25f92a784a824"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/review.toml"
@@ -1022,7 +1022,7 @@ sha256 = "0b93fb58de5e61993b5c2fcb5aacaa8a4f38e68559d0007ae6187ae1448df7b9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/final-clippy.log"
-sha256 = "d78e7de5d48f17d72639bc08b998049d9b510988bc7f4568de99575e185fdfa2"
+sha256 = "fa3dfd420bcb229cdf8b7343b675260845e68bda67db9f656593c1075333c232"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/null-protocol.toml"
@@ -1094,15 +1094,15 @@ sha256 = "5f3c797eab00036f04fbb71723cfc986a0728ebf86d14fa9681aedb00799bdf3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/chain.toml"
-sha256 = "1a2362d796c6e25704214131852c10253c30cb05266259d0788eb3ee484db4f2"
+sha256 = "f2fe1d0acac4bc3b69536b675572679a6c5518384182b6b55caac28442cfed9e"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/artifacts.jsonl"
-sha256 = "9bd735b2fc641cffbabd419cf4569181760337d7529b73a9dccd0e2e4bceb670"
+sha256 = "8bfe8c740066a2bb8415b9392d7fac691e751c6bef9206e676c62b4e3c6a71d7"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/verification.json"
-sha256 = "1ca6293b53c6ed10196396bf8423e055313a9852d34b7e884be387fe51a3c341"
+sha256 = "8f3635ac5ac3a85c9f862a5dd2c5abcc6056bddf3c6c810cdead7cf65c328413"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/candidate-replay-toolchain.txt.gz"
@@ -1110,7 +1110,7 @@ sha256 = "7c082dd1f765dc355ae7e2fbfe8404c0f3776b0ea3c36738337af7baa8dfd260"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/manifest.json"
-sha256 = "05967805be2237efdf4920432ecee4b4512b556907443dad6ac076e299db4f25"
+sha256 = "96fc6fabe95468f696779b2d5a5386a508492e2d2d00a8cc6b55a89a18989937"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-inversion-null-sensitivity/historical/scalar/docs/external_sources/C071_FRB_ULTRAMETRIC_SOURCES.md.gz"
@@ -1290,23 +1290,23 @@ sha256 = "06cd701a4728ecc2afc43ac9eb8c5b9d60af82e35b6d2d02e0c33d075602d6af"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-build.log"
-sha256 = "6a28a2a5c53aff047ccc779cf60bcec6f06416e3c9d59179116e6dd8f76fa932"
+sha256 = "630512ee725a758e044f76d717e7ce8c069ead769b658605c1be17efb5b93b75"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-clippy.log"
-sha256 = "20035a60038008b289f01ea81a547936a2590fef8a07fc34a194042b8d9bc3c1"
+sha256 = "9ed623bce2fc5ca37307ec4ff9b948f975da434005a03786d63a00e0798c6ab4"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/evaluator-tests.log"
-sha256 = "59e5e5a91a217345dff575eef1e7a555805de1f499a04df3ba6f1c1e0d9c8c55"
+sha256 = "960849911d90d4444489f3ede6c55f7a520706436208954acd686572d62c60c3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/findings.json"
-sha256 = "58d0c53554d710a0bfaee266ca6ce1072c93c71024033d02972023a4274bb613"
+sha256 = "1e675f5f2776276c1ab1c707c60addb3d0b03873f89875b3a46bf24cacd42f48"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/artifact-checks.json"
-sha256 = "3c38863b7a150a23bfa05c7edf3ecaaeb39e0f934276c237cd908dd12c3b1489"
+sha256 = "a2fe9ee03144d4c8a2138e246f0b2e30f8e90eef904c45d55a8ef75b2a00f226"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/build-toolchain.txt.gz"
@@ -1374,11 +1374,11 @@ sha256 = "a8325c0c87e1a2f57defb70116c3b93b681769f745e4f8ba8dcc73beb3ee3a99"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/reconstructed-frb-ultrametric.gz"
-sha256 = "3bd75a0478b04125cfbef30f2436e2443840539a4a17acf32536dbdb025290a8"
+sha256 = "f2a74a2d4b34c9a428955a324ea13f55714310a29db1a083342200c432ce0c71"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/reconstruction.toml"
-sha256 = "25c4a30cf5453bfc7db47cbd6e679813dc83f19ceee22adfbe541dce8bfe577a"
+sha256 = "ac872f713f8e22ed8badd676dc53a113c838993edf589bc47a4aa23ae2b2af7f"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/recovery.toml"
@@ -1386,7 +1386,7 @@ sha256 = "7c659ef7fb608b86992a2c8956b33e77fe117e0d126a63a8d16205298ef1049b"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/historical/replay.toml"
-sha256 = "f81c3d64b337d6ebdcf7ea30012fc368f239d1e4ae3c1a9d544d31e5e7ad9ed1"
+sha256 = "8912251e4e8ac53ae8763af99418693ddea745fb914c0e350570e16b406a49e9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/preservation-queries.sql"
@@ -1414,19 +1414,19 @@ sha256 = "28a7325c6cb4304cb255176b78e4cb6f324584d1868be21a45dff0a6adb6579a"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/bhandari-wget.log.gz"
-sha256 = "3c0c1e04d3b20bcecb1aaf34af7704c7b4f941bc14f31200fbd2f305476afcf2"
+sha256 = "f83f242501a327888781f58611b5cd2b0bb4f8448e6f5d51beafa139df709099"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/complete_original_pdf-admission.toml"
-sha256 = "fbcd5d9b0064dde958b479707213820ee6f4ca8ab5f5996db67c368c9a923487"
+sha256 = "6bf864abe928f56b1bf0c2fe9f7e3c7d9e701695863008ca08758f895bcd7d7c"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/corrected_same_commit_source_path-admission.toml"
-sha256 = "adedb7b6958804265528e06f87369043fa437e51105dc4242d65b9c70f4c9253"
+sha256 = "cafa145d57cd6d8ba24972b60b24de7b6558a5e75aee564c66a1d5f022b854d3"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/followup.toml"
-sha256 = "5a98e1694e82cec140afd4c69b0b8ace91fb7d80d9a6d0732f4fa1634fb2c1a5"
+sha256 = "57f0d0a08ea73f40e7b4f7594b445c325e577735b4bc60e77e07dcb8087727b6"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/mw-api.headers.gz"
@@ -1450,7 +1450,7 @@ sha256 = "f9980708a5bde69b81cf4fd4de089c4af83285fcbec664396bcd16875b56bd19"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/mw-wget.log.gz"
-sha256 = "06836feab008f65bed29fe779ff7d2ac315580e2239761e05f738f195a028b02"
+sha256 = "76849aae8336b89b813e29d34c643c14f2a87ba394d7db54f71e4f9cfe102be9"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/pdf-export.headers.gz"
@@ -1470,11 +1470,11 @@ sha256 = "6b0979df3425cf75dbecf57761f82864efeebde36b24ab95438f4cd51f008fc6"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/receipts.jsonl"
-sha256 = "d07cdf6fbb4a7fa5b287a345908686be6fd14bb52625693840be08eac18c7b20"
+sha256 = "7248a0448a5fcdb649268be49e62f0a0f5a6e0125ecfb2c1c46e5d9434647a04"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/retrieval-followup/verification.json"
-sha256 = "50b85832dbc7ffa6c764aebe9e508be00a952a0923ac285be06d3b16a265e46d"
+sha256 = "b01543aa26609bb645d6bd03a4efed2fa572e89af7ef38d44af25f92a784a824"
 
 [[insight.evidence_admission.evidence_files]]
 path = "data/output/audit/frb-physical-calibration-replay/review.toml"

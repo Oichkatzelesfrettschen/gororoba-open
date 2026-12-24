@@ -74,10 +74,10 @@ boundary = "The fixture establishes column-dependent conversion and diagnostic l
 
 [historical_recovery]
 manifest = "historical/manifest.json"
-manifest_sha256 = "05967805be2237efdf4920432ecee4b4512b556907443dad6ac076e299db4f25"
+manifest_sha256 = "96fc6fabe95468f696779b2d5a5386a508492e2d2d00a8cc6b55a89a18989937"
 verification = "historical/verification.json"
 chain = "historical/chain.toml"
-chain_sha256 = "1a2362d796c6e25704214131852c10253c30cb05266259d0788eb3ee484db4f2"
+chain_sha256 = "f2fe1d0acac4bc3b69536b675572679a6c5518384182b6b55caac28442cfed9e"
 verified_artifacts = 31
 storage_hash_checks = 31
 decoded_hash_checks = 31

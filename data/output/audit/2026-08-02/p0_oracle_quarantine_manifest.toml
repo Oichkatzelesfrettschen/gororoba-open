@@ -54,7 +54,7 @@ sha256 = "930800ef456c6736458018d9b83fe5517eaac2766a0a14b024dce05725eb5d8c"
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P0-FRONTIER"
 path = "data/output/audit/2026-08-02/p0_frontier.toml"
-sha256 = "13a3c73809148156587740440be965e5896730832264cb30f94327c2bca72d88"
+sha256 = "ef6a8f53ff94b4f45f53477bf2db93222d1d03847fc0a5685e7ff8eb70ce9e6c"
 
 [[experiment.output_hash_refs]]
 artifact_id = "LOCAL-P0-LEGACY-SNAPSHOT"

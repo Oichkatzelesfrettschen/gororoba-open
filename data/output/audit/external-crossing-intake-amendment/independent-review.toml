@@ -1,7 +1,7 @@
 schema_version = 1
 status = "bounded_source_review_saved_before_user_priority_change"
 protocol = "data/output/audit/external-crossing-intake-amendment/protocol.toml"
-protocol_sha256 = "1bcda67ce7af846e2c52d1e9affe554ceb55989baa50dce6d87673dbc37a32f6"
+protocol_sha256 = "89e348c05ef5b02ebf58d13a8498d83012a1685c3428090bd4810ffbb1ab56c7"
 producer = "crates/gororoba_cli_physics/src/bin/staples_intake_amendment.rs"
 review_scope = "Read-only comparison of source audit, frozen amendment protocol, unchanged admission and metric code, producer and synthetic test definitions."
 real_transformations_by_reviewer = 0

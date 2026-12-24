@@ -1,6 +1,6 @@
-987e67512a5c680449dacb1603f82e2ca28a516ddc03427b4771b95bb8066cff  data/output/audit/cd-walsh-anf-degree/admission.log
+70feab0e35a33dc061aed33485a73bf864ec417aae9d44666b06e127e0de97b6  data/output/audit/cd-walsh-anf-degree/admission.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-walsh-anf-degree/build.exit
-9b79bae6960326de124bc8cc65674e0f89a424f5a28bfdc7c89d4b501128c1ae  data/output/audit/cd-walsh-anf-degree/build.log
+6aa97fa6dbe60a9f7d876b377742614e0826bd4593dff857a229eba415cccc2a  data/output/audit/cd-walsh-anf-degree/build.log
 bd0d6b2008c19457f152181bc1618c73dd89760319ef6b63906ee33a9d88cf08  data/output/audit/cd-walsh-anf-degree/capture-scratch.txt
 81791013102b1919421a9baacdfa520e90e5b442850872aabe68fab1d1e81f8f  data/output/audit/cd-walsh-anf-degree/capture-tests.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  data/output/audit/cd-walsh-anf-degree/capture.exit
@@ -86,7 +86,7 @@ bb21832b911cc0a0928e562a99764525c57c3436aa631a51d1f94b98d175377b  data/output/au
 3cce355c7959862ffb632392cca745938ac36ba599e31ffa6fef07349ed1c657  data/output/audit/cd-walsh-anf-degree/kernel-capture/witnesses/CDPhaseDegree.witness.toml
 96dc66e4fd7cd7a5a3d5636962e083ac16802a44839137f298c1e1554f3e616c  data/output/audit/cd-walsh-anf-degree/kernel-capture/witnesses/WalshProbability.witness.toml
 07eb5cab8b6cfef9a129eb2a96c1ca5090dd123c9869c08c0af2cd8ac88b5d5a  data/output/audit/cd-walsh-anf-degree/phase-first-appearance.log
-5c6a37f8876daa20f8668f815af8abb5cf6fb32a132d0266ef7ceb9788df789b  data/output/audit/cd-walsh-anf-degree/plugins.log
+e049765e8e9367d51537d6280bdc2f8dec71f206f110b6806602e71d544c9400  data/output/audit/cd-walsh-anf-degree/plugins.log
 d25394d5f6cab4c01371b1328f7e2abb8ad41253016b1b4a41132e9b9e92c440  data/output/audit/cd-walsh-anf-degree/prepare_receipts.rs
 17cd565b94c16fa13a8b0bb4fcbd3027f35af6436e01e309d3fff83e21ef9531  data/output/audit/cd-walsh-anf-degree/project-counter-sync.log
 15bf8c9e0e5631f82b0c6194cf67af14c9584de56c2a4654071099959f3c162b  data/output/audit/cd-walsh-anf-degree/quantum-source-identities.txt

@@ -30,12 +30,12 @@
     },
     {
       "path": "data/output/audit/mhd-magnetic-diffusivity/independent-tests.log",
-      "sha256": "a1586c0854ee1669a22cced5262d66f9344b788ebf2dac2809551d125ed24f96",
+      "sha256": "689c32cb382e124f6669876ee2bcbf7b70421d0a90893351058eaf5fc86ce7e6",
       "bytes": 6544
     },
     {
       "path": "data/output/audit/mhd-magnetic-diffusivity/cli/receipt.toml",
-      "sha256": "c551bfc3b4c0b98283e9bd941b446636d0c60d61b22a2c4eb62bfd3b8a5ab986",
+      "sha256": "479f2428c15b78171b57143d071f2bc9f72552d9c119d58a6d24f2470b4298ab",
       "bytes": 8605
     }
   ],

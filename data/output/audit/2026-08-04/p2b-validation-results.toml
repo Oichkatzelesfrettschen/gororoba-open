@@ -8,12 +8,12 @@ warnings_as_errors = true
 ascii_policy = "All retained source and evidence files are ASCII-only. Unicode tool output is transliterated before retention in the command log."
 
 [authority]
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
-p2a_manifest_sha256 = "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
+p2a_manifest_sha256 = "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3"
 p2a_generating_revision = "d7f7f5bf0168f6de86496b2ada50f78b9b02ce98"
 p2b_manifest_sha256_before_validation_outputs = "566de1eef9888c5f43dd7dc1ed3acda6444b97a27e0ef7994c4362ff64e59555"
-p2b_evidence_sha256 = "47667c6067c2e16c16ae9051427833848370980681c2494c772c7c32ccae0ceb"
-p2b_call_map_sha256 = "aa9cc34e1417f1477f4dbd837079d3b5afa827e70406df53879dcd69dedb2bce"
+p2b_evidence_sha256 = "bb20165fdd21c5825e587aedd11c69cd65a9b15be5e233f7dbe6a3e564951567"
+p2b_call_map_sha256 = "6624f528beb6ea26ec43b8edcca4787b367557a1a542dcf59a44d65a3fe7b20e"
 p2b_transition_results_sha256 = "73d62c1893be78ffb5fa45621f043d23b2fc1717c5fb9cccfc49b7d7d2cda22c"
 source_pdf_sha256 = "a355dc5a9358d05e6eeae3475c4722a37fb3d521fa457e6aac474d71a06d5c9a"
 source_archive_sha256 = "086721ff3a9a96a32d73bfe453be68026461472b4f751d1293ac6b2bdaaeba75"
@@ -181,7 +181,7 @@ schema_signatures_sha256 = "2ec72b5eb1bf278a794bcf1d4b680c3917e7fead5e975762a3c5
 
 [retained_log]
 path = "data/output/audit/2026-08-04/p2b-validation-command-log.txt"
-sha256 = "c36e6549febf74c4d2c45cdf917d3785ad62c37bb473037dd75a3fb6f757917d"
+sha256 = "2148cd75863b7bb4b6edcdf3120d8fcf3031c116f2084ccb0729a9ce123b02e5"
 encoding = "ASCII"
 bundle_path_count_before_registration = 12
 bundle_path_count_after_registration = 15

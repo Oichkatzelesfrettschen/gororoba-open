@@ -5,7 +5,7 @@ executable_sha256 = "11a9bce6b45b9a8a203118cb59578c28497abac62d5b6a5f563068e49af
 command = "cargo test -p data_core --profile validation --test hepdata_pp_identity -- --nocapture"
 working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
 test_result = "2 passed; 0 failed;390 lexical comparisons"
-test_log_sha256 = "88b9472ee44aa14a990c9cc470ee88fabd9c537c61a7b7173ed7be3935f8454f"
+test_log_sha256 = "8300a6f232f102d0eeb9280e9197b7b8b4aaf03b234270b52568300f587f28ae"
 
 [[source]]
 path = "crates/data_core/src/catalogs/hepdata_table.rs"

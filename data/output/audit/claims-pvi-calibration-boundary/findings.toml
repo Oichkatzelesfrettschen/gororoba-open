@@ -48,7 +48,7 @@ observation = "Simultaneous margin 0.021609 with interval [0.018430, 0.024935]. 
 
 [[retained_artifact]]
 path = "data/output/staples_incremental_information.json"
-sha256 = "5323d0239daee40c1c7903d1905d6012eb63f1a7a7ae086c0df80db34c6a747b"
+sha256 = "e52ff92f34e779059d6ea2ebbf23e77cd0218be898726d1265096efbc1b48236"
 observation = "ROC-AUC 0.8428282832626345 to 0.84481471574976; paired delta interval [0.0016817229223402563, 0.0023033192797642377]. Bootstrap reweights fixed out-of-fold predictions."
 
 [synthesis]

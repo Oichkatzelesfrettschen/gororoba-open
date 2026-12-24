@@ -124,37 +124,37 @@ finite_b_field_rows = 0
 
 [replay.1990]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1990.toml"
-sha256 = "d849bb60d83dfbff8930faf2a0c4b069d0b8412be9cb62e18d4ee0b33bf79efe"
+sha256 = "78621bd2c4fbcfb95ae0c82339b81f2ee1d886c49f0c56145a2d7a840425857f"
 same_timestamp_rows = 8760
 comparison_disposition = "no_finite_common_b_field"
 
 [replay.1991]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1991.toml"
-sha256 = "4c24f43c814395e3dae41e00029d03ef94ebb097bfa527d0877ba5b340929bce"
+sha256 = "e152ed4c352125262dc2f3349bd3cef55b2fde133b39943bf446bc076899e7d3"
 same_timestamp_rows = 8760
 comparison_disposition = "no_finite_common_b_field"
 
 [replay.1992]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1992.toml"
-sha256 = "f2f612586d2738e04f2908aac4c22d1f0ed09a46c64e9b20873cb3e16605a35f"
+sha256 = "44b6b62ed8888bc1708539741e1a24661d4485651c249a94251deedd06a98fe1"
 same_timestamp_rows = 8784
 comparison_disposition = "no_finite_common_b_field"
 
 [replay.1993]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1993.toml"
-sha256 = "df7858f4fad4ec838a3eed1a2a2b7452e3203ae1aa6425ed38dd9c8972241003"
+sha256 = "d7d9e02b629fed3f6a44e4008edf7ca3c9cafc2475139180fa91683bbeae25f1"
 same_timestamp_rows = 8744
 comparison_disposition = "no_finite_common_b_field"
 
 [replay.1994]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1994.toml"
-sha256 = "0e703cbe07990b0712544ea626f9b35befd9406ac17bfdc56dc9bf5a3c43f086"
+sha256 = "b15b2f48812ff0f4684a48de2ed20c8d06abb53c315dade67b8b8153e165d023"
 same_timestamp_rows = 8760
 comparison_disposition = "no_finite_common_b_field"
 
 [replay.1995]
 report = "data/output/audit/2026-08-05/voyager2-amda-crossval-1995.toml"
-sha256 = "2d0d2f09abf1f0caf5af21e3b244dad5be26864ef47c13a0f576128f3f987133"
+sha256 = "ef416231781d02dfa0d62f5d86d9f5c8a63d47c0cbb0942125c5d5a08d0de2c2"
 same_timestamp_rows = 8760
 comparison_disposition = "no_finite_common_b_field"
 

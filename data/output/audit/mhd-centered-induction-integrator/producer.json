@@ -35,12 +35,12 @@
     },
     {
       "path": "data/output/audit/mhd-centered-induction-integrator/independent-tests-complete.log",
-      "sha256": "73a3575e04c2cc54e9f04c1cbe811e8a4ea509c056b561be731b56338870bfcf",
+      "sha256": "b09cb0330a6ee638cbab91214c3a1308c7ec7a467c42c20d684dcde3437469e2",
       "bytes": 11425
     },
     {
       "path": "data/output/audit/mhd-centered-induction-integrator/cli/receipt.toml",
-      "sha256": "87c6beb8aab0147e6167367cb501a95af2f488338404b35c5e6cdcda10da29de",
+      "sha256": "1be914e3cdd5f3b5b3ae579b48dd6ff0616f3fe5236c6a5f804ba14a0bb938bd",
       "bytes": 7834
     }
   ],

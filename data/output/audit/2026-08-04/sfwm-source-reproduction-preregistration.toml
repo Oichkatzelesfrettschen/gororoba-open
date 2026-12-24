@@ -3,7 +3,7 @@ bundle_id = "LOCAL-P2C1-SFWM-SOURCE-REPRODUCTION"
 source_pdf = "arxiv:2601.23137v1"
 source_pdf_sha256 = "25c92caa576a805711fc0050291f8f15977147be927f32b4b8e3ae01112ec8e8"
 source_tex_sha256 = "9670f2b48f4efa5e5167aded959a53af34f233765aa0e37c268d0f3ba7b26d8f"
-source_intake_manifest_sha256 = "1bb7547ba0e588542d2e5c9fb09e37488444998baf7efd21042d8407aea71c97"
+source_intake_manifest_sha256 = "924f7cf907c4f859450e422664170ec46d257e6b0d31d0d714e04a7d54aef86e"
 implementation_revision = "6b0b0acf297bd8b83b89ddd40c0700e8a81e1778"
 final_output_revision = "6b0b0acf297bd8b83b89ddd40c0700e8a81e1778"
 

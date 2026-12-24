@@ -5,7 +5,7 @@ executable_sha256 = "f9466711f60158b6b4e76a311b184fc718e583c1b497dea2559a41aae7a
 command = "cargo test -p qgp_scaling --profile validation --test bdmps_quenching_identity -- --nocapture"
 working_directory = "/home/worker/worktrees/open_gororoba/claim-evidence-adjudication"
 test_result = "3 passed; 0 failed"
-test_log_sha256 = "6e75af04c092ba904881da61bf7caa545fa0434113ed3367c5ab19a4b0ae24f3"
+test_log_sha256 = "d14a79e189a0705eb12d8bd92b757c8b3d0b71a868cded3a4f4bab7a51220b47"
 
 [[source]]
 path = "crates/qgp_scaling/src/bdmps_quenching.rs"

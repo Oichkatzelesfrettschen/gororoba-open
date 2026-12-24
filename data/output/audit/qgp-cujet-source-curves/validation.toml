@@ -14,6 +14,6 @@ canonical_claims = 1565
 typed_contracts = 53
 protected_history_tables = 12
 validation_log = "data/output/audit/qgp-cujet-source-curves/validation.log"
-validation_log_sha256 = "97a59dd71de8b5f91ece0f06ec42ce2cf9559162e1da147991be70ae262172a0"
+validation_log_sha256 = "54cbaae1587ad9e38393ef8b9b49bf8056ee8a087add6b2f4f0f9f703b88e590"
 scientific_scope = "Source/reference conformance and deterministic component-box feasibility; physical ranking, calibration independence and covariance remain unadmitted."
 review = "Independent review found holdout overstatement and missing replayable rational producer. Final extraction uses calibration-point-excluded naming and retains the exact Rust checker."

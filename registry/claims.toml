@@ -6501,7 +6501,7 @@ training_boundary = "Six real parameters per unique channel, fitted on training 
 [claim.decisive_experiment]
 experiment_ids = ["E-289"]
 protocol_artifact = "data/output/audit/2026-08-04/p2b-preregistration.toml"
-protocol_sha256 = "d0e98c1de502e70fb0412ad2d50b8c8b9f9b4aba97230cb5b6ba24ff96f865d6"
+protocol_sha256 = "a98ba778273af13f6e4b0413772bc90b8ed631706a1c8b2131e64e02da589b77"
 description = "E-289 binds the actual p2b-ruan-fan-reproduction producer and retained independent fixture. E-076 and the historical E-241 manifest collision remain preserved. The replay preserves every numerical field, threshold and fitting budget; separate archive, extracted TeX and PDF receipts establish the admitted source subset."
 
 [claim.what_would_verify_refute]
@@ -6540,7 +6540,7 @@ training_boundary = "The fixed numerical or source comparison fits zero physical
 [claim.decisive_experiment]
 experiment_ids = ["E-289"]
 protocol_artifact = "data/output/audit/2026-08-04/p2b-preregistration.toml"
-protocol_sha256 = "d0e98c1de502e70fb0412ad2d50b8c8b9f9b4aba97230cb5b6ba24ff96f865d6"
+protocol_sha256 = "a98ba778273af13f6e4b0413772bc90b8ed631706a1c8b2131e64e02da589b77"
 description = "E-289 binds the actual p2b-ruan-fan-reproduction producer and retained independent fixture. E-076 and the historical E-241 manifest collision remain preserved. The replay preserves every numerical field, threshold and fitting budget; separate archive, extracted TeX and PDF receipts establish the admitted source subset."
 
 [claim.what_would_verify_refute]
@@ -6637,7 +6637,7 @@ training_boundary = "Exact deterministic byte identity; zero fitted parameters."
 [claim.decisive_experiment]
 experiment_ids = ["E-289"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/optics-adjudication.toml"
-protocol_sha256 = "13ecb5c6a9ed2259a52fcc5bf7cd3ef7477e21e1640110db6343b327a48c27c1"
+protocol_sha256 = "b7c816ce80cc395b0be53a19f1cb6023cc0a7472508b6c83047dff3e6be5c9b5"
 description = "Replay the Ruan-Fan source receipt integration tests for the finite admitted source objects."
 
 [claim.what_would_verify_refute]
@@ -6676,7 +6676,7 @@ training_boundary = "The fixed numerical or source comparison fits zero physical
 [claim.decisive_experiment]
 experiment_ids = ["E-289"]
 protocol_artifact = "data/output/audit/2026-08-04/p2b-preregistration.toml"
-protocol_sha256 = "d0e98c1de502e70fb0412ad2d50b8c8b9f9b4aba97230cb5b6ba24ff96f865d6"
+protocol_sha256 = "a98ba778273af13f6e4b0413772bc90b8ed631706a1c8b2131e64e02da589b77"
 description = "E-289 binds the actual p2b-ruan-fan-reproduction producer and retained independent fixture. E-076 and the historical E-241 manifest collision remain preserved. The replay preserves every numerical field, threshold and fitting budget; separate archive, extracted TeX and PDF receipts establish the admitted source subset."
 
 [claim.what_would_verify_refute]
@@ -6703,7 +6703,7 @@ evidence_layer = "implementation_conformance"
 depth_status = "declared"
 lift_depth = 0
 depth_rationale = "The bounded predicate checks exact retained table columns and the independent numerical objective. Physical rejection remains a separate unadmitted claim."
-fixed_hyperparameters = ["E-310 retained numerical gates: data/output/audit/qgp-quenching-weight-identity/numerical-protocol.toml; sha256 89c0adff868c96b05192b10f802a58d69fa6c11306df8fcfb823ff45a26274e5", "Retained n=6.1; epsilon bounded0.1..20; six0-5% charged-particle points at5.02TeV for the bounded replay", "Preserve historical diagonal stat-plus-systematic errors, the0.98 fit/scoring variance factor and original failed fit thresholds", "Historical chi2/ndf below about2 falsifier remains historical; preregister an exact rejection rule and covariance before new physical adjudication", "Source identity receipt data/output/audit/qgp-source-quenching-identity/adjudication.toml; sha256 db39a83311cca946588803f420299fe037c75a9aa09599f759f5adbe438c3f18. Source convolution and retained fixed-loss ansatz are different models."]
+fixed_hyperparameters = ["E-310 retained numerical gates: data/output/audit/qgp-quenching-weight-identity/numerical-protocol.toml; sha256 89c0adff868c96b05192b10f802a58d69fa6c11306df8fcfb823ff45a26274e5", "Retained n=6.1; epsilon bounded0.1..20; six0-5% charged-particle points at5.02TeV for the bounded replay", "Preserve historical diagonal stat-plus-systematic errors, the0.98 fit/scoring variance factor and original failed fit thresholds", "Historical chi2/ndf below about2 falsifier remains historical; preregister an exact rejection rule and covariance before new physical adjudication", "Source identity receipt data/output/audit/qgp-source-quenching-identity/adjudication.toml; sha256 f5ff0f60c2808dff1c8d5b4e7148a20e8087d9092c166531bf4104cd06f197a5. Source convolution and retained fixed-loss ansatz are different models."]
 lift_depth_convention = "maximum_interpretive_maps_per_branch"
 intervening_map_count = 8
 computational_stage_count = 8
@@ -7008,7 +7008,7 @@ training_boundary = "The source lookup fits zero parameters. Glauber calibration
 [claim.decisive_experiment]
 experiment_ids = ["E-075", "E-308"]
 protocol_artifact = "data/output/audit/qgp-participant-reference-intake/adjudication.toml"
-protocol_sha256 = "c91c632a77da4bbd1f781d3a3671c2bfcc17c5b73d69d67b6964478b78ab8067"
+protocol_sha256 = "8c22a029061073ccd866fd61d11393d0617a56d362b4f38bb7de767bdfb1ba02"
 description = "Admit cited source bytes and enumerated searched surfaces, then produce exact row locators or bounded absence; E-075 numeric agreement cannot supply source identity."
 
 [claim.what_would_verify_refute]
@@ -7053,7 +7053,7 @@ training_boundary = "Exact combinatorial and arithmetic comparisons fit zero phy
 [claim.decisive_experiment]
 experiment_ids = ["E-295", "E-084"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/finite-motif-moreno-source-map.toml"
-protocol_sha256 = "4567746dae0aa048912c34bf97891a7370075c6267662363cc2ff5bbd9097137"
+protocol_sha256 = "229bae835a458a0803351aa946d33fccce8a29977d69fb3d287474198d636f43"
 description = "E-295 checks every finite component using motif_exact_rank. E-084 retains its historical spectral producer. Exact degrees do not supply an unproved all-dimension spectral-gap argument."
 
 [claim.what_would_verify_refute]
@@ -7098,7 +7098,7 @@ training_boundary = "Exact combinatorial and arithmetic comparisons fit zero phy
 [claim.decisive_experiment]
 experiment_ids = ["E-295", "E-086"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/finite-motif-moreno-source-map.toml"
-protocol_sha256 = "4567746dae0aa048912c34bf97891a7370075c6267662363cc2ff5bbd9097137"
+protocol_sha256 = "229bae835a458a0803351aa946d33fccce8a29977d69fb3d287474198d636f43"
 description = "E-295 verifies the complete multipartite adjacency predicate and integer eigenvector equations for every enumerated cocktail-party component. E-086 retains the original floating spacing census."
 
 [claim.what_would_verify_refute]
@@ -7143,7 +7143,7 @@ training_boundary = "Exact combinatorial and arithmetic comparisons fit zero phy
 [claim.decisive_experiment]
 experiment_ids = ["E-295", "E-086"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/finite-motif-moreno-source-map.toml"
-protocol_sha256 = "4567746dae0aa048912c34bf97891a7370075c6267662363cc2ff5bbd9097137"
+protocol_sha256 = "229bae835a458a0803351aa946d33fccce8a29977d69fb3d287474198d636f43"
 description = "E-295 checks exact cross-multiplied integer identities forN=2..256 and retains a dimension-independent derivation in the source map. E-086 retains the original numerical spacing producer."
 
 [claim.what_would_verify_refute]
@@ -7188,7 +7188,7 @@ training_boundary = "Exact combinatorial and arithmetic comparisons fit zero phy
 [claim.decisive_experiment]
 experiment_ids = ["E-295", "E-168"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/finite-motif-moreno-source-map.toml"
-protocol_sha256 = "4567746dae0aa048912c34bf97891a7370075c6267662363cc2ff5bbd9097137"
+protocol_sha256 = "229bae835a458a0803351aa946d33fccce8a29977d69fb3d287474198d636f43"
 description = "E-295 is the exact motif integration-test producer. E-168 retains the distinct partner-graph experiment and is excluded from the motif exact-rank certificate. Every adjacency and column-equivalence class is retained."
 
 [claim.what_would_verify_refute]
@@ -7318,7 +7318,7 @@ training_boundary = "Source identification and formal hypothesis comparison fit 
 [claim.decisive_experiment]
 experiment_ids = ["E-288"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/finite-motif-moreno-source-map.toml"
-protocol_sha256 = "4567746dae0aa048912c34bf97891a7370075c6267662363cc2ff5bbd9097137"
+protocol_sha256 = "229bae835a458a0803351aa946d33fccce8a29977d69fb3d287474198d636f43"
 description = "E-288 replays focused theorem bodies and a printed-assumptions query. The retained source map separates the narrower constructive Corollary 1.6 route, source-matching skew-adjoint statements, and kernel equality dependent on additional local axioms."
 
 [claim.what_would_verify_refute]
@@ -8056,7 +8056,7 @@ training_boundary = "Deterministic fixtures fit zero parameters; tolerances rema
 [claim.decisive_experiment]
 experiment_ids = ["E-291"]
 protocol_artifact = "data/output/audit/claim-family-evidence-adjudication/lbm-instrument-repair.toml"
-protocol_sha256 = "8fd1d021882bb85cfecd7c53a713efe1178b80f220d3e7ce83f25b54266ec98c"
+protocol_sha256 = "1e916ce6916f5faf5f583e2d5ad6095c6081b2c5bd9d4ce0b1c3a469568f6fea"
 description = "Replay both admitted CUDA fixtures and the frozen-evolution negative control against hash-bound source and retained original failures."
 
 [claim.what_would_verify_refute]
@@ -8552,7 +8552,7 @@ training_boundary = "Per fixed width and canonical/control tensor: eight logisti
 [claim.decisive_experiment]
 experiment_ids = ["E-315"]
 protocol_artifact = "data/output/audit/external-crossing-intake-amendment/protocol.toml"
-protocol_sha256 = "1bcda67ce7af846e2c52d1e9affe554ceb55989baa50dce6d87673dbc37a32f6"
+protocol_sha256 = "89e348c05ef5b02ebf58d13a8498d83012a1685c3428090bd4810ffbb1ab56c7"
 description = "Replay all planned external dates with inverse source-byte reconstruction, frozen model identity and independently checked support before interpreting the unchanged discrimination gate."
 
 [claim.what_would_verify_refute]

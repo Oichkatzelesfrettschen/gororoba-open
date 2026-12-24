@@ -7,13 +7,13 @@
     "file_map_path": "file-map.csv",
     "file_map_sha256": "88c19b646bd509f4855ac8e4853e1185359f79a4ab557feef39eb68978135660",
     "ledger_path": "ledger.json",
-    "ledger_sha256": "0b8cb1cd821e68353ca0a0133ce9b88c8bfecdccfd913fba6ee8b3bb32a734f0",
+    "ledger_sha256": "5ab8c95ac8b95af7e5f0a4c0036c04b47cf8c0a03a8f2744d65f1d902e1dbd1d",
     "original_experiment": "E-283",
     "original_experiment_status": "blocked_input_admission_backward_timestamp",
     "parent_manifest_path": "parent-manifest.json",
-    "parent_manifest_sha256": "be2d2040db55e1fc0e6e54aa6bccecd333de6424dfb0c76c802242257f135e20",
+    "parent_manifest_sha256": "84d0bfb9d8227701d0e1bf1b963ca3fe14e31332db78be66f628f6389a650a31",
     "protocol_path": "protocol.toml",
-    "protocol_sha256": "1bcda67ce7af846e2c52d1e9affe554ceb55989baa50dce6d87673dbc37a32f6",
+    "protocol_sha256": "89e348c05ef5b02ebf58d13a8498d83012a1685c3428090bd4810ffbb1ab56c7",
     "replication_count": 0,
     "selection_scope": "retrospective full-file timestamp-quality selection; causal feature construction remains subject to frozen runner admission"
   },
@@ -242,7 +242,7 @@
       2016
     ]
   },
-  "plan_sha256": "0cf5ac176133eb55f417e65546f0a61cdd364c10519e635fa5842fbd9aaaa63a",
+  "plan_sha256": "e1d009df931e1f019d0e425c29940b745b17daed6492997aeb5de6f2a9aeeb41",
   "planned_count": 166,
   "planned_dates": [
     "2015-03-17",

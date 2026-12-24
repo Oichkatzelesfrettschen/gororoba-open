@@ -4,7 +4,7 @@ source_id = "0909.3323v2"
 source_pdf_sha256 = "a355dc5a9358d05e6eeae3475c4722a37fb3d521fa457e6aac474d71a06d5c9a"
 source_tex_sha256 = "625f2dc473e5d50abba49daa3d1382ee9bd70b17746cd945bf9b81c70bc28"
 implementation_revision = "cc482872db4ad8b52f05d32f2cc02817c0651119"
-production_evidence_sha256 = "47667c6067c2e16c16ae9051427833848370980681c2494c772c7c32ccae0ceb"
+production_evidence_sha256 = "bb20165fdd21c5825e587aedd11c69cd65a9b15be5e233f7dbe6a3e564951567"
 independent_generator_sha256 = "adab3bab5eb14b02b116617be29dec3b2b2a98167cc5574617d7c1a76e01e8d5"
 independent_output_sha256 = "810dd48dcea5b13f7c8b8f6ba3250400d908e62483ed8c0e01d3c76f54642b0e"
 

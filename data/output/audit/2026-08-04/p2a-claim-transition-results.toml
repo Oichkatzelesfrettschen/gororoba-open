@@ -12,7 +12,7 @@ all_transition_plans_passed = true
 all_transition_applies_passed = true
 exact_replay_control_required = true
 stale_status_control_required = true
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 p1_manifest_revision = "475f58aecc7406565dde111f2d237b244491fd13"
 
 [status_counts_before]

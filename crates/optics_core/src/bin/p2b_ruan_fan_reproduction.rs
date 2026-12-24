@@ -20,9 +20,9 @@ type EvidenceResult<T> = Result<T, Box<dyn Error>>;
 
 const SOURCE_PDF_SHA256: &str = "a355dc5a9358d05e6eeae3475c4722a37fb3d521fa457e6aac474d71a06d5c9a";
 const SOURCE_TEX_SHA256: &str = "625f2dc473e5d50abba49daa3d1382ee9bd70b17746cd945bf9b81c70bc28";
-const P1_MANIFEST_SHA256: &str = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f";
+const P1_MANIFEST_SHA256: &str = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf";
 const P2A_MANIFEST_SHA256: &str =
-    "1507cfc2f25a26d29b58db112cd1e6d69823bf2adff3a7126caf4174f87e5ada";
+    "c903febf68a5e0c35b4ae9b744985000f530284186f444b2beecdcb82859b2f3";
 const P2A_GENERATING_REVISION: &str = "d7f7f5bf0168f6de86496b2ada50f78b9b02ce98";
 const ROOT_REFERENCE_TOLERANCE: f64 = 5e-8;
 const OBSERVABLE_TOLERANCE: f64 = 0.01;

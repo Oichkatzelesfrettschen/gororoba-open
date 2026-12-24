@@ -1,7 +1,7 @@
 schema_version = 1
 experiment = "E-297"
 original_receipt = "data/output/audit/claim-family-evidence-adjudication/open-x-flux-result.toml"
-original_receipt_sha256 = "7b90357d445e45097dc80c840fe7c0c651d8c2e510daa4c045b855721c0c9296"
+original_receipt_sha256 = "5d648f575e3d4cdf693c3008d4c457e94d438d9595a54047dfe4438406e1abb8"
 solver_source = "git:c9132da123438615638fb3f99a922bb471996e11:crates/lbm_3d/src/solver.rs"
 solver_sha256 = "00af5393fbfc5ae44cc5506068234b72e8292a57ba02a72b76622d5cee4217a9"
 library_integration = "data/output/audit/claim-family-evidence-adjudication/open-x-library-integration.rs.txt"
