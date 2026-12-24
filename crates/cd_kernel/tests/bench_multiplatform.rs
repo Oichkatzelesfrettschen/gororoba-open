@@ -173,9 +173,20 @@ fn bench_twisted_left_operator() {
     println!("\n=== Twisted-dyadic left operator (f64) ===");
     println!(
         "  {:>4} {:>12} {:>12} {:>12} {:>12} {:>12} {:>12} {:>12}",
-        "Dim", "build dense", "build twist", "apply dense", "apply twist", "apply cd", "lane dense", "lane twist"
+        "Dim",
+        "build dense",
+        "build twist",
+        "apply dense",
+        "apply twist",
+        "apply cd",
+        "lane dense",
+        "lane twist"
     );
-    for schedule in [sedenion_schedule(), trigintaduonion_schedule(), &schedule_64] {
+    for schedule in [
+        sedenion_schedule(),
+        trigintaduonion_schedule(),
+        &schedule_64,
+    ] {
         let dim = schedule.dim();
         let ys = random_vectors_f64(operands, dim, 7);
         let xs: Vec<f64> = random_vectors_f64(batch, dim, 11).concat();
@@ -192,7 +203,10 @@ fn bench_twisted_left_operator() {
         };
         let build_dense = min_of(&mut || {
             for y in &ys {
-                black_box(cd_kernel::cayley_dickson::left_mult_operator(black_box(y), dim));
+                black_box(cd_kernel::cayley_dickson::left_mult_operator(
+                    black_box(y),
+                    dim,
+                ));
             }
         });
         let build_twist = min_of(&mut || {
@@ -260,7 +274,142 @@ fn bench_twisted_left_operator() {
         });
         println!(
             "  {:>4} {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms {:>10.3}ms",
-            dim, build_dense, build_twist, apply_dense, apply_twist, apply_cd, lane_dense, lane_twist
+            dim,
+            build_dense,
+            build_twist,
+            apply_dense,
+            apply_twist,
+            apply_cd,
+            lane_dense,
+            lane_twist
         );
     }
+}
+
+/// Lane-major time of the fixed-y three-product doubling over the stored 32D
+/// schedule, in both correction forms, against the untwisted 64D schedule (64D
+/// only: `from_masks` stops at 64D), the doubling over that schedule at 128D, and
+/// the dense product. A batch of 4096 vectors is stored by coordinate in chunks
+/// of 64 lanes; every candidate is compared with the dense lane product before
+/// timing, each component to within 1e-12 of the largest dense component.
+#[test]
+fn bench_gauss_doubling_lanes() {
+    use std::hint::black_box;
+
+    use cd_kernel::cayley_dickson::{
+        gauss_doubling::{CorrectionForm, GaussLeftOperator},
+        twisted_dyadic::{TwistedDyadicSchedule, trigintaduonion_schedule},
+    };
+
+    const LANES: usize = 64;
+    let batch = 4096;
+    let iters = 7;
+    let untwisted = TwistedDyadicSchedule::from_masks(64, 0, 0, 0);
+    let stored = trigintaduonion_schedule();
+    println!("\n=== Lane-major three-product doubling (f64, {LANES} lanes, {batch} vectors) ===");
+    println!(
+        "  {:>4} {:>11} {:>11} {:>12} {:>12} {:>12}",
+        "Dim", "dense", "untwisted64", "doubling dir", "doubling shr", "mults dir/shr"
+    );
+    for dim in [64usize, 128] {
+        let y = random_vectors_f64(1, dim, 7).remove(0);
+        let xs: Vec<f64> = random_vectors_f64(batch, dim, 11).concat();
+        let mut lanes_in = vec![0.0; batch * dim];
+        for (c, chunk) in lanes_in.chunks_exact_mut(LANES * dim).enumerate() {
+            for j in 0..LANES {
+                let v = &xs[(c * LANES + j) * dim..(c * LANES + j + 1) * dim];
+                for (q, x) in v.iter().enumerate() {
+                    chunk[q * LANES + j] = *x;
+                }
+            }
+        }
+        let dense = cd_kernel::cayley_dickson::left_mult_operator(&y, dim);
+        let run_dense = |xin: &[f64], o: &mut [f64]| {
+            for (orow, lrow) in o.chunks_exact_mut(LANES).zip(dense.chunks_exact(dim)) {
+                orow.fill(0.0);
+                for (l, xrow) in lrow.iter().zip(xin.chunks_exact(LANES)) {
+                    for (ov, xv) in orow.iter_mut().zip(xrow) {
+                        *ov += l * xv;
+                    }
+                }
+            }
+        };
+        let direct = GaussLeftOperator::new(stored, &y, CorrectionForm::Direct);
+        let shared = GaussLeftOperator::new(stored, &y, CorrectionForm::Shared);
+        let wide = GaussLeftOperator::new(&untwisted, &y, CorrectionForm::Direct);
+        let mut scratch = vec![0.0; direct.scratch_len(LANES).max(wide.scratch_len(LANES))];
+        let mut out = vec![0.0; batch * dim];
+        let mut want = vec![0.0; LANES * dim];
+        run_dense(&lanes_in[..LANES * dim], &mut want);
+        let scale = want.iter().fold(0.0_f64, |a, v| a.max(v.abs()));
+        let mut got = vec![0.0; LANES * dim];
+        for (name, op) in [
+            ("direct", &direct),
+            ("shared", &shared),
+            ("over untwisted 64D", &wide),
+        ] {
+            op.apply_lanes_into(&lanes_in[..LANES * dim], LANES, &mut got, &mut scratch);
+            for (g, w) in got.iter().zip(&want) {
+                assert!((g - w).abs() <= 1e-12 * scale, "{name} at {dim}D");
+            }
+        }
+        let min_of = |f: &mut dyn FnMut()| -> f64 {
+            (0..iters)
+                .map(|_| {
+                    let t0 = Instant::now();
+                    f();
+                    t0.elapsed().as_secs_f64() * 1e3
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        let t_dense = min_of(&mut || {
+            for (xin, o) in lanes_in
+                .chunks_exact(LANES * dim)
+                .zip(out.chunks_exact_mut(LANES * dim))
+            {
+                run_dense(black_box(xin), o);
+            }
+            black_box(&mut out);
+        });
+        let mut time_op = |op: &GaussLeftOperator<'_>| {
+            min_of(&mut || {
+                for (xin, o) in lanes_in
+                    .chunks_exact(LANES * dim)
+                    .zip(out.chunks_exact_mut(LANES * dim))
+                {
+                    op.apply_lanes_into(black_box(xin), LANES, o, &mut scratch);
+                }
+                black_box(&mut out);
+            })
+        };
+        let t_direct = time_op(&direct);
+        let t_shared = time_op(&shared);
+        let t_wide = time_op(&wide);
+        let untwisted_cell = if dim == 64 {
+            let op = untwisted.left_operator(&y);
+            let t = min_of(&mut || {
+                for (xin, o) in lanes_in
+                    .chunks_exact(LANES * dim)
+                    .zip(out.chunks_exact_mut(LANES * dim))
+                {
+                    op.apply_lanes_into(black_box(xin), LANES, o);
+                }
+                black_box(&mut out);
+            });
+            format!("{t:>9.3}ms")
+        } else {
+            format!("{t_wide:>7.3}ms*")
+        };
+        println!(
+            "  {:>4} {:>9.3}ms {} {:>10.3}ms {:>10.3}ms {:>6}/{}",
+            dim,
+            t_dense,
+            untwisted_cell,
+            t_direct,
+            t_shared,
+            direct.multiplier_count(),
+            shared.multiplier_count()
+        );
+    }
+    println!("  * 128D column: doubling of the untwisted 64D schedule (no 128D schedule exists)");
 }
