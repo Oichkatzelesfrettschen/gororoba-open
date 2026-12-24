@@ -139,17 +139,17 @@ instrumented_paths = ["plan", "apply", "show", "verify", "reindex", "experiment_
 
 [manifest]
 p1_manifest = "data/output/audit/2026-08-02/photon-graviton-tensor-ward-experiment-manifest.toml"
-p1_manifest_sha256 = "7b5e9ca7bd63969fd6b5cae471ce5143b2fe52305a549f6f91aaa7143cebc36f"
+p1_manifest_sha256 = "7f22400ff2aa119c6c9d7862b576176ca0c38df62ea3e395965494e44bdc05cf"
 p1_declared_revision = "475f58aecc7406565dde111f2d237b244491fd13"
 p1_current_head_verification_exit_code = 1
 p1_current_head_verification_result = "Expected revision mismatch: manifest declares 475f58ae while the transition checkout is f3549de4."
 p1_declared_revision_verification_exit_code = 0
 p1_declared_revision_verification_result = "Detached declared-revision verification passed at 475f58ae."
 transition_manifest = "data/output/audit/2026-08-03/canonical-claim-transition-experiment-manifest.toml"
-transition_manifest_sha256 = "7f22366aeadcdb03f5a14a785619f6ad42a9a734b275c01094c53de41cd15e70"
+transition_manifest_sha256 = "37e7718e6a28c39724678e21d8cc83fe751b54874c52909784bb6162136f3e4f"
 transition_manifest_verification_exit_code = 0
 transition_application = "data/output/audit/2026-08-03/canonical-claim-transition-application.toml"
-transition_application_sha256 = "3a04b7fe61c8adf40aeb70ab097c88ad74cf199f76d468040e171aacaca0463e"
+transition_application_sha256 = "59c411ab937eb6ad3908238c2ea227e28570408e738789220dcb02e227b98dff"
 
 [generated_views]
 claims_sha256 = "99010cd659bab0bc6f50b263bb9862b692bf51feebe724341f2e4e317c5da8df"

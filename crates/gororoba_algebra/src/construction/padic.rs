@@ -147,13 +147,14 @@ impl fmt::Display for Rational {
     }
 }
 
-/// Adelic Product Framework for P-adic Quantum Coherence.
+/// Adelic product check for Ostrowski's product formula across places of Q.
 ///
-/// In the Genesis-Exodus framework, multi-p-adic quantum fields $Q_p$
-/// maintain coherence across all primes $p \in P$ via the adelic product formula:
-/// $\prod_p ||Q_p||_p = 1$.
+/// Every nonzero rational q in Q satisfies |q|_infty * prod_p |q|_p = 1
+/// over all prime places p and the archimedean place (Koblitz 1984; Gouvea 1997).
+/// This helper checks whether a supplied list of archimedean and p-adic absolute
+/// values multiplies to 1 within `tolerance`.
 pub struct AdelicProduct {
-    /// P-adic absolute values observed across localized primes
+    /// Absolute values across the archimedean and prime places.
     pub p_adic_norms: Vec<f64>,
 }
 
@@ -164,8 +165,8 @@ impl AdelicProduct {
         }
     }
 
-    /// Evaluates the Adelic Product constraint. If it approximates 1.0,
-    /// the multi-p-adic quantum field is completely coherent.
+    /// Evaluates whether the product of the recorded place norms equals 1
+    /// within `tolerance`.
     pub fn is_coherent(&self, tolerance: f64) -> bool {
         let product: f64 = self.p_adic_norms.iter().product();
         (product - 1.0).abs() <= tolerance
@@ -332,6 +333,418 @@ pub fn check_ultrametric(x: Rational, y: Rational, z: Rational, p: u64) -> bool 
     d_xz <= d_xy.max(d_yz) + 1e-14 // Small epsilon for floating point
 }
 
+// ============================================================================
+// Exact finite-precision p-adic Cayley-Dickson arithmetic over Z / p^k Z
+// and Hensel-lifted zero-divisor witnesses
+// ============================================================================
+
+/// Check primality of a small positive integer by trial division.
+fn is_prime_u64(p: u64) -> bool {
+    if p < 2 {
+        return false;
+    }
+    if p == 2 || p == 3 {
+        return true;
+    }
+    if p.is_multiple_of(2) || p.is_multiple_of(3) {
+        return false;
+    }
+    let mut d = 5u64;
+    while d.saturating_mul(d) <= p {
+        if p.is_multiple_of(d) || p.is_multiple_of(d + 2) {
+            return false;
+        }
+        d += 6;
+    }
+    true
+}
+
+/// Compute `p^k` in `u128` without overflow.
+fn checked_prime_power(p: u64, k: u32) -> AlgebraResult<u128> {
+    if !is_prime_u64(p) {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be a prime number"
+        )));
+    }
+    if k == 0 {
+        return Err(AlgebraError::NumericalError(
+            "precision k must be >= 1".to_string(),
+        ));
+    }
+    (p as u128)
+        .checked_pow(k)
+        .ok_or_else(|| AlgebraError::NumericalError(format!("{p}^{k} overflows u128")))
+}
+
+/// Reduce a signed `i128` residue into `[0, modulus)`.
+fn rem_euclid_u128(x: i128, modulus: u128) -> u128 {
+    let m = modulus as i128;
+    x.rem_euclid(m) as u128
+}
+
+/// Modular inverse of `a` modulo `m` via extended Euclidean algorithm.
+fn mod_inv_u128(a: u128, m: u128) -> AlgebraResult<u128> {
+    let (mut t, mut new_t): (i128, i128) = (0, 1);
+    let (mut r, mut new_r): (i128, i128) = (m as i128, (a % m) as i128);
+    while new_r != 0 {
+        let q = r / new_r;
+        let tmp_t = t - q * new_t;
+        t = new_t;
+        new_t = tmp_t;
+        let tmp_r = r - q * new_r;
+        r = new_r;
+        new_r = tmp_r;
+    }
+    if r != 1 {
+        return Err(AlgebraError::NumericalError(format!(
+            "{a} is not invertible modulo {m}"
+        )));
+    }
+    Ok(t.rem_euclid(m as i128) as u128)
+}
+
+/// Element of the dimension-`D` Cayley-Dickson algebra over `Z / p^k Z`.
+///
+/// Multiplication uses the exact basis sign table `cd_kernel::cayley_dickson::cd_basis_mul_sign`
+/// reduced modulo `p^k`. This supports finite-precision checks of p-adic splitting
+/// across `D in {1, 2, 4, 8, 16, 32, 64}` without floating-point rounding.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PadicModPkCd<const D: usize> {
+    p: u64,
+    k: u32,
+    modulus: u128,
+    coords: [u128; D],
+}
+
+impl<const D: usize> PadicModPkCd<D> {
+    /// Construct a `D`-dimensional Cayley-Dickson element modulo `p^k`.
+    ///
+    /// # Errors
+    /// Returns an error if `D` is not a power of two in `[1, 64]`, `p` is not prime,
+    /// `k == 0`, or `p^k` overflows `i128` arithmetic headroom (`p^k >= 2^60`).
+    pub fn try_new(p: u64, k: u32, coords: [i128; D]) -> AlgebraResult<Self> {
+        if D == 0 || !D.is_power_of_two() || D > 64 {
+            return Err(AlgebraError::DimensionMismatch {
+                expected: 8,
+                found: D,
+            });
+        }
+        let modulus = checked_prime_power(p, k)?;
+        if modulus >= (1u128 << 60) {
+            return Err(AlgebraError::NumericalError(format!(
+                "modulus {p}^{k} = {modulus} exceeds 2^60 exact-product headroom"
+            )));
+        }
+        let mut reduced = [0u128; D];
+        for (dst, &src) in reduced.iter_mut().zip(coords.iter()) {
+            *dst = rem_euclid_u128(src, modulus);
+        }
+        Ok(Self {
+            p,
+            k,
+            modulus,
+            coords: reduced,
+        })
+    }
+
+    /// Prime base `p`.
+    pub fn prime(&self) -> u64 {
+        self.p
+    }
+
+    /// Precision exponent `k`.
+    pub fn precision(&self) -> u32 {
+        self.k
+    }
+
+    /// Ring modulus `p^k`.
+    pub fn modulus(&self) -> u128 {
+        self.modulus
+    }
+
+    /// Canonical coordinate residues in `[0, p^k)`.
+    pub fn coords(&self) -> &[u128; D] {
+        &self.coords
+    }
+
+    /// True iff every coordinate vanishes modulo `p^k`.
+    pub fn is_zero(&self) -> bool {
+        self.coords.iter().all(|&c| c == 0)
+    }
+
+    /// True iff at least one coordinate is a unit modulo `p` (primitive in `Z_p^D`).
+    pub fn is_primitive(&self) -> bool {
+        let p = self.p as u128;
+        self.coords.iter().any(|&c| c % p != 0)
+    }
+
+    fn check_compatible(&self, rhs: &Self) -> AlgebraResult<()> {
+        if self.p != rhs.p || self.k != rhs.k {
+            return Err(AlgebraError::NumericalError(format!(
+                "ring mismatch: Z/{}^{}Z vs Z/{}^{}Z",
+                self.p, self.k, rhs.p, rhs.k
+            )));
+        }
+        Ok(())
+    }
+
+    /// Componentwise addition modulo `p^k`.
+    pub fn add(&self, rhs: &Self) -> AlgebraResult<Self> {
+        self.check_compatible(rhs)?;
+        let mut out = [0u128; D];
+        for i in 0..D {
+            out[i] = (self.coords[i] + rhs.coords[i]) % self.modulus;
+        }
+        Ok(Self {
+            p: self.p,
+            k: self.k,
+            modulus: self.modulus,
+            coords: out,
+        })
+    }
+
+    /// Cayley-Dickson conjugation `(x_0, -x_1, ..., -x_{D-1}) mod p^k`.
+    pub fn conjugate(&self) -> Self {
+        let mut out = [0u128; D];
+        out[0] = self.coords[0];
+        for i in 1..D {
+            out[i] = if self.coords[i] == 0 {
+                0
+            } else {
+                self.modulus - self.coords[i]
+            };
+        }
+        Self {
+            p: self.p,
+            k: self.k,
+            modulus: self.modulus,
+            coords: out,
+        }
+    }
+
+    /// Euclidean norm squared `sum_i x_i^2 (mod p^k)`.
+    pub fn norm_sq(&self) -> u128 {
+        let mut acc = 0u128;
+        for &c in &self.coords {
+            let term = (c * c) % self.modulus;
+            acc = (acc + term) % self.modulus;
+        }
+        acc
+    }
+
+    /// Exact Cayley-Dickson product modulo `p^k`.
+    pub fn mul(&self, rhs: &Self) -> AlgebraResult<Self> {
+        self.check_compatible(rhs)?;
+        let m = self.modulus as i128;
+        let mut acc = [0i128; D];
+        for i in 0..D {
+            let ai = self.coords[i] as i128;
+            if ai == 0 {
+                continue;
+            }
+            for j in 0..D {
+                let bj = rhs.coords[j] as i128;
+                if bj == 0 {
+                    continue;
+                }
+                let sign = cd_kernel::cayley_dickson::cd_basis_mul_sign(D, i, j) as i128;
+                let prod = (ai * bj) % m;
+                let idx = i ^ j;
+                acc[idx] = (acc[idx] + sign * prod).rem_euclid(m);
+            }
+        }
+        let mut out = [0u128; D];
+        for i in 0..D {
+            out[i] = acc[i] as u128;
+        }
+        Ok(Self {
+            p: self.p,
+            k: self.k,
+            modulus: self.modulus,
+            coords: out,
+        })
+    }
+
+    /// True iff `self` and `rhs` are both primitive (hence nonzero mod `p^k`) and `self * rhs = 0 (mod p^k)`.
+    pub fn is_primitive_zd_pair(&self, rhs: &Self) -> AlgebraResult<bool> {
+        let prod = self.mul(rhs)?;
+        Ok(self.is_primitive() && rhs.is_primitive() && prod.is_zero())
+    }
+}
+
+/// Hensel-lift a chosen simple root `r0` of `x^2 - a = 0 (mod p)` (with `p` an odd prime and
+/// `p` not dividing `r0`) to the unique root modulo `p^k` congruent to `r0 (mod p)`.
+pub fn hensel_lift_odd_prime_sqrt_from(a: i128, r0: u64, p: u64, k: u32) -> AlgebraResult<u128> {
+    if !is_prime_u64(p) || p == 2 {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be an odd prime"
+        )));
+    }
+    let modulus = checked_prime_power(p, k)?;
+    if modulus >= (1u128 << 60) {
+        return Err(AlgebraError::NumericalError(format!(
+            "modulus {p}^{k} exceeds 2^60 exact-product headroom"
+        )));
+    }
+    let pu = p as u128;
+    let a_mod_p = rem_euclid_u128(a, pu);
+    let mut x = (r0 as u128) % pu;
+    if x == 0 || (x * x) % pu != a_mod_p {
+        return Err(AlgebraError::NumericalError(format!(
+            "r0 = {r0} is not a nonzero square root of {a} modulo {p}"
+        )));
+    }
+
+    let mut cur_mod = pu;
+    for _ in 1..k {
+        let next_mod = cur_mod * pu;
+        let a_cur = rem_euclid_u128(a, next_mod) as i128;
+        let fx = (x * x) as i128 - a_cur;
+        let q = fx / (cur_mod as i128);
+        let deriv = (2 * x) % pu;
+        let inv_deriv = mod_inv_u128(deriv, pu)?;
+        let step = rem_euclid_u128(-q * (inv_deriv as i128), pu);
+        x = (x + step * cur_mod) % next_mod;
+        cur_mod = next_mod;
+    }
+    Ok(x)
+}
+
+/// Hensel-lift the smallest positive root `r0 in 1..p` of `x^2 - a = 0 (mod p)` (for odd prime `p`)
+/// to a unique root modulo `p^k`. Use `hensel_lift_odd_prime_sqrt_from` to select a specific branch.
+pub fn hensel_lift_odd_prime_sqrt(a: i128, p: u64, k: u32) -> AlgebraResult<u128> {
+    if !is_prime_u64(p) || p == 2 {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be an odd prime"
+        )));
+    }
+    let pu = p as u128;
+    let a_mod_p = rem_euclid_u128(a, pu);
+    let r0 = (1..p)
+        .find(|&r| ((r as u128) * (r as u128)) % pu == a_mod_p)
+        .ok_or_else(|| {
+            AlgebraError::NumericalError(format!(
+                "{a} is not a nonzero quadratic residue modulo {p}"
+            ))
+        })?;
+    hensel_lift_odd_prime_sqrt_from(a, r0, p, k)
+}
+
+/// Hensel-lift the 2-adic square root of `-7` to `x` modulo `2^k` (`k >= 3`),
+/// satisfying `x^2 + 7 = 0 (mod 2^k)` with `x = 1 (mod 4)`.
+///
+/// Since `f(x) = x^2 + 7` has `f(1) = 8` (`v_2(f(1)) = 3`) and `f'(1) = 2`
+/// (`v_2(f'(1)) = 1`), the non-simple Hensel condition `v_2(f(1)) > 2 v_2(f'(1))`
+/// holds and produces a unique lift at every power `2^k` (`k >= 3`).
+pub fn hensel_lift_2adic_sqrt_neg_seven(k: u32) -> AlgebraResult<u128> {
+    if k < 3 {
+        return Err(AlgebraError::NumericalError(
+            "2-adic lift of x^2 + 7 = 0 requires k >= 3".to_string(),
+        ));
+    }
+    let modulus = checked_prime_power(2, k)?;
+    if modulus >= (1u128 << 60) {
+        return Err(AlgebraError::NumericalError(format!(
+            "2^{k} exceeds 2^60 exact-product headroom"
+        )));
+    }
+    let mut x: u128 = 1;
+    // Maintain x^2 + 7 = 0 (mod 2^m) with x odd; lifting x -> x + t * 2^{m-1}
+    // shifts x^2 + 7 by 2 * x * t * 2^{m-1} = x * t * 2^m (mod 2^{m+1}).
+    for m in 3..k {
+        let mod_m = 1u128 << m;
+        let mod_next = 1u128 << (m + 1);
+        let residue = (x * x + 7) % mod_next;
+        if residue != 0 {
+            debug_assert_eq!(residue, mod_m);
+            x = (x + (1u128 << (m - 1))) % mod_next;
+        }
+    }
+    Ok(x % modulus)
+}
+
+/// Construct a primitive zero-divisor pair `(z, conj(z))` in `A_1(Z / p^k Z)`
+/// for any prime `p = 1 (mod 4)`, matching the quadratic splitting of `Q_p[i]`.
+pub fn padic_complex_zd_witness(
+    p: u64,
+    k: u32,
+) -> AlgebraResult<(PadicModPkCd<2>, PadicModPkCd<2>)> {
+    if !is_prime_u64(p) || p % 4 != 1 {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be a prime congruent to 1 mod 4"
+        )));
+    }
+    let u = hensel_lift_odd_prime_sqrt(-1, p, k)?;
+    let z = PadicModPkCd::<2>::try_new(p, k, [1, u as i128])?;
+    let z_bar = z.conjugate();
+    Ok((z, z_bar))
+}
+
+/// Construct a primitive zero-divisor pair `(q, conj(q))` in `A_2(Z / p^k Z)`
+/// (quaternions) for any odd prime `p`, by finding `(a, b)` with `a^2 + b^2 + 1 = 0 (mod p)`
+/// and Hensel-lifting `a` to `a^2 + b^2 + 1 = 0 (mod p^k)`.
+pub fn padic_quaternion_zd_witness(
+    p: u64,
+    k: u32,
+) -> AlgebraResult<(PadicModPkCd<4>, PadicModPkCd<4>)> {
+    if !is_prime_u64(p) || p == 2 {
+        return Err(AlgebraError::NumericalError(format!(
+            "p = {p} must be an odd prime"
+        )));
+    }
+    let pu = p as u128;
+    let mut seed: Option<(u128, u128)> = None;
+    'outer: for b in 0..pu {
+        let target = rem_euclid_u128(-1 - ((b * b) as i128), pu);
+        for a in 1..pu {
+            if (a * a) % pu == target {
+                seed = Some((a, b));
+                break 'outer;
+            }
+        }
+    }
+    let (_, b0) = seed.ok_or_else(|| {
+        AlgebraError::NumericalError(format!("failed to find a^2 + b^2 + 1 = 0 (mod {p})"))
+    })?;
+    let target = -1i128 - (b0 as i128) * (b0 as i128);
+    let a_lifted = hensel_lift_odd_prime_sqrt(target, p, k)?;
+    let q = PadicModPkCd::<4>::try_new(p, k, [a_lifted as i128, b0 as i128, 1, 0])?;
+    let q_bar = q.conjugate();
+    Ok((q, q_bar))
+}
+
+/// Construct a primitive zero-divisor pair `(o, conj(o))` in `A_3(Z / 2^k Z)`
+/// (2-adic octonions) for any `k >= 3`, using the 5-square Hensel lift
+/// `x_0^2 + 1^2 + 1^2 + 1^2 + 2^2 = x_0^2 + 7 = 0 (mod 2^k)`.
+pub fn two_adic_octonion_zd_witness(k: u32) -> AlgebraResult<(PadicModPkCd<8>, PadicModPkCd<8>)> {
+    let x0 = hensel_lift_2adic_sqrt_neg_seven(k)?;
+    let o = PadicModPkCd::<8>::try_new(2, k, [x0 as i128, 1, 1, 1, 2, 0, 0, 0])?;
+    let o_bar = o.conjugate();
+    Ok((o, o_bar))
+}
+
+/// Exhaustively test whether any primitive quaternion in `(Z / 8 Z)^4` has
+/// norm `a^2 + b^2 + c^2 + d^2 = 0 (mod 8)`.
+///
+/// Returns `false`: because odd squares are `1 (mod 8)` and even squares are
+/// `0` or `4 (mod 8)`, the 4-square form is anisotropic over `Q_2`, obstructing
+/// 2-adic quaternion splitting while `A_3(Q_2)` splits via the 5-square witness.
+pub fn has_primitive_quaternion_isotropic_mod_8() -> bool {
+    for a in 0u128..8 {
+        for b in 0u128..8 {
+            for c in 0u128..8 {
+                for d in 0u128..8 {
+                    let primitive = (a | b | c | d) & 1 == 1;
+                    if primitive && (a * a + b * b + c * c + d * d).is_multiple_of(8) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    false
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -463,5 +876,102 @@ mod tests {
         let q3 = Rational::new(6, -4);
         assert_eq!(q3.num, -3);
         assert_eq!(q3.den, 2);
+    }
+
+    #[test]
+    fn test_padic_complex_zd_splits_iff_p_1_mod_4() {
+        for p in [5u64, 13, 17] {
+            let (z, z_bar) = padic_complex_zd_witness(p, 5).unwrap();
+            assert_eq!(z.norm_sq(), 0);
+            assert!(z.is_primitive_zd_pair(&z_bar).unwrap());
+        }
+        assert!(padic_complex_zd_witness(3, 4).is_err());
+        assert!(padic_complex_zd_witness(7, 4).is_err());
+        assert!(hensel_lift_odd_prime_sqrt(-1, 3, 4).is_err());
+    }
+
+    #[test]
+    fn test_padic_quaternion_zd_splits_for_all_odd_primes() {
+        for p in [3u64, 5, 7, 11] {
+            let (q, q_bar) = padic_quaternion_zd_witness(p, 5).unwrap();
+            assert_eq!(q.norm_sq(), 0);
+            assert!(q.is_primitive_zd_pair(&q_bar).unwrap());
+        }
+        assert!(padic_quaternion_zd_witness(2, 4).is_err());
+    }
+
+    #[test]
+    fn test_two_adic_quaternion_obstructed_and_octonion_splits() {
+        assert!(!has_primitive_quaternion_isotropic_mod_8());
+        let (o, o_bar) = two_adic_octonion_zd_witness(16).unwrap();
+        assert_eq!(o.modulus(), 1u128 << 16);
+        assert_eq!(o.norm_sq(), 0);
+        assert!(o.is_primitive_zd_pair(&o_bar).unwrap());
+        assert!(two_adic_octonion_zd_witness(2).is_err());
+    }
+
+    #[test]
+    fn test_hensel_lift_branch_selection_and_p6_tower_dimensions_8_16_32() {
+        // Explicit branch selection for both square roots modulo 5^6 = 15625.
+        let r_lo = hensel_lift_odd_prime_sqrt_from(1, 1, 5, 6).unwrap();
+        let r_hi = hensel_lift_odd_prime_sqrt_from(1, 4, 5, 6).unwrap();
+        let m5_6 = 5u128.pow(6);
+        assert_eq!(r_lo, 1);
+        assert_eq!(r_hi, m5_6 - 1);
+        assert_ne!(r_lo, r_hi);
+        assert_eq!((r_hi * r_hi) % m5_6, 1);
+        assert!(hensel_lift_odd_prime_sqrt_from(1, 2, 5, 6).is_err());
+
+        let pad_i128 = |src: &[u128], len: usize| -> Vec<i128> {
+            let mut v = vec![0i128; len];
+            for (dst, &s) in v.iter_mut().zip(src.iter()) {
+                *dst = s as i128;
+            }
+            v
+        };
+
+        // Lift odd-prime quaternion witnesses to p^6 across D = 4, 8, 16, 32 by zero-padding.
+        for p in [3u64, 5, 7] {
+            let (q, q_bar) = padic_quaternion_zd_witness(p, 6).unwrap();
+            assert_eq!(q.modulus(), (p as u128).pow(6));
+            assert!(q.is_primitive_zd_pair(&q_bar).unwrap());
+
+            let c8: [i128; 8] = pad_i128(q.coords(), 8).try_into().unwrap();
+            let b8: [i128; 8] = pad_i128(q_bar.coords(), 8).try_into().unwrap();
+            let o8 = PadicModPkCd::try_new(p, 6, c8).unwrap();
+            let o8_bar = PadicModPkCd::try_new(p, 6, b8).unwrap();
+            assert!(o8.is_primitive_zd_pair(&o8_bar).unwrap());
+
+            let c16: [i128; 16] = pad_i128(q.coords(), 16).try_into().unwrap();
+            let b16: [i128; 16] = pad_i128(q_bar.coords(), 16).try_into().unwrap();
+            let s16 = PadicModPkCd::try_new(p, 6, c16).unwrap();
+            let s16_bar = PadicModPkCd::try_new(p, 6, b16).unwrap();
+            assert!(s16.is_primitive_zd_pair(&s16_bar).unwrap());
+
+            let c32: [i128; 32] = pad_i128(q.coords(), 32).try_into().unwrap();
+            let b32: [i128; 32] = pad_i128(q_bar.coords(), 32).try_into().unwrap();
+            let p32 = PadicModPkCd::try_new(p, 6, c32).unwrap();
+            let p32_bar = PadicModPkCd::try_new(p, 6, b32).unwrap();
+            assert!(p32.is_primitive_zd_pair(&p32_bar).unwrap());
+        }
+
+        // Lift 2-adic octonion witness at 2^16 into D = 16 and D = 32.
+        let (o2, o2_bar) = two_adic_octonion_zd_witness(16).unwrap();
+        let s16_c: [i128; 16] = pad_i128(o2.coords(), 16).try_into().unwrap();
+        let s16_b: [i128; 16] = pad_i128(o2_bar.coords(), 16).try_into().unwrap();
+        assert!(
+            PadicModPkCd::try_new(2, 16, s16_c)
+                .unwrap()
+                .is_primitive_zd_pair(&PadicModPkCd::try_new(2, 16, s16_b).unwrap())
+                .unwrap()
+        );
+        let p32_c: [i128; 32] = pad_i128(o2.coords(), 32).try_into().unwrap();
+        let p32_b: [i128; 32] = pad_i128(o2_bar.coords(), 32).try_into().unwrap();
+        assert!(
+            PadicModPkCd::try_new(2, 16, p32_c)
+                .unwrap()
+                .is_primitive_zd_pair(&PadicModPkCd::try_new(2, 16, p32_b).unwrap())
+                .unwrap()
+        );
     }
 }

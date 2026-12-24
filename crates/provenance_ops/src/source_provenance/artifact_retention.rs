@@ -7,8 +7,9 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeSet,
     fs,
+    io::Write as _,
     path::{Path, PathBuf},
-    process::Command,
+    process::{Command, Stdio},
 };
 
 /// User agent the repository's fetch binaries already present, so a recorded
@@ -37,17 +38,7 @@ impl RetentionSet {
     /// tree, yields an empty set, which classifies every artifact as
     /// per-host rather than inventing retention that git cannot confirm.
     pub fn from_git_index(repo_root: &Path) -> Self {
-        let mut command = Command::new("git");
-        for (name, _) in std::env::vars_os() {
-            if name.as_encoded_bytes().starts_with(b"GIT_") {
-                command.env_remove(name);
-            }
-        }
-        let output = command
-            .arg("-C")
-            .arg(repo_root)
-            .args(["ls-files", "-z"])
-            .output();
+        let output = git_command(repo_root).args(["ls-files", "-z"]).output();
         let Ok(output) = output else {
             return Self::default();
         };
@@ -66,6 +57,29 @@ impl RetentionSet {
         self.paths.contains(&repo_relative.replace('\\', "/"))
     }
 
+    /// Whether the index holds `repo_relative` as a file or holds any file
+    /// below it as a directory.
+    pub fn contains_tree(&self, repo_relative: &str) -> bool {
+        let path = repo_relative.replace('\\', "/");
+        let path = path.trim_end_matches('/');
+        let below = format!("{path}/");
+        self.paths.contains(path)
+            || self
+                .paths
+                .range(below.clone()..)
+                .next()
+                .is_some_and(|entry| entry.starts_with(&below))
+    }
+
+    /// Whether the index holds a proper ancestor of `repo_relative` as an
+    /// entry: a file, or the gitlink of a submodule, whose contents this
+    /// index does not list.
+    pub fn has_entry_above(&self, repo_relative: &str) -> bool {
+        repo_relative
+            .match_indices('/')
+            .any(|(end, _)| self.paths.contains(&repo_relative[..end]))
+    }
+
     pub fn len(&self) -> usize {
         self.paths.len()
     }
@@ -73,6 +87,154 @@ impl RetentionSet {
     pub fn is_empty(&self) -> bool {
         self.paths.is_empty()
     }
+}
+
+/// A git command on `repo_root` that inherited `GIT_` variables cannot
+/// redirect to another repository.
+fn git_command(repo_root: &Path) -> Command {
+    let mut command = Command::new("git");
+    for (name, _) in std::env::vars_os() {
+        if name.as_encoded_bytes().starts_with(b"GIT_") {
+            command.env_remove(name);
+        }
+    }
+    command.arg("-C").arg(repo_root);
+    command
+}
+
+/// The subset of `paths` that a rule of a tracked `.gitignore` excludes. A path a
+/// `!` rule re-admits is absent from the result. Rules from the user's excludes
+/// file, from `$GIT_DIR/info/exclude` and from an untracked `.gitignore` do not
+/// take part, and while any tracked `.gitignore` differs from its staged bytes
+/// the result is empty, since none of them reaches another clone. A root below the top
+/// of its work tree yields the empty set: there the rule sources and the
+/// index paths are relative to different directories.
+///
+/// `git check-ignore` reads each path as a pathspec and has no literal mode,
+/// so the caller passes no path that begins with `:`.
+pub(super) fn ignored_paths(
+    repo_root: &Path,
+    paths: &[&str],
+    retention: &RetentionSet,
+) -> Result<BTreeSet<String>> {
+    if paths.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    let prefix = git_command(repo_root)
+        .args(["rev-parse", "--show-prefix"])
+        .output()
+        .context("cannot run git rev-parse")?;
+    ensure!(
+        prefix.status.success(),
+        "git rev-parse failed: {}",
+        String::from_utf8_lossy(&prefix.stderr).trim()
+    );
+    if !prefix.stdout.iter().all(u8::is_ascii_whitespace) {
+        return Ok(BTreeSet::new());
+    }
+    let mut child = git_command(repo_root)
+        .args([
+            "-c",
+            "core.excludesFile=/dev/null",
+            // The verdict is the same on a case-folding host.
+            "-c",
+            "core.ignoreCase=false",
+            "check-ignore",
+            "-v",
+            "-z",
+            "--stdin",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .context("cannot run git check-ignore")?;
+    let mut input = Vec::new();
+    for path in paths {
+        input.extend_from_slice(path.as_bytes());
+        input.push(0);
+    }
+    let mut stdin = child
+        .stdin
+        .take()
+        .context("git check-ignore has no stdin")?;
+    let writer = std::thread::spawn(move || stdin.write_all(&input));
+    let output = child.wait_with_output()?;
+    // Exit 1 means that no rule matches any path.
+    ensure!(
+        matches!(output.status.code(), Some(0 | 1)),
+        "git check-ignore failed: {}",
+        String::from_utf8_lossy(&output.stderr).trim()
+    );
+    ensure!(
+        writer.join().is_ok_and(|written| written.is_ok()),
+        "git check-ignore input failed"
+    );
+    // With -v and -z each match is four fields: rule source, line, pattern, path.
+    let text = String::from_utf8_lossy(&output.stdout);
+    let fields = text.split('\0').collect::<Vec<_>>();
+    let matches = fields
+        .chunks_exact(4)
+        .filter(|record| {
+            let source = record[0];
+            Path::new(source)
+                .file_name()
+                .is_some_and(|name| name == ".gitignore")
+                && !source.starts_with(':')
+                && retention.contains(source)
+                && !record[2].starts_with('!')
+        })
+        .collect::<Vec<_>>();
+    if matches.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    // Any ignore file that differs from its staged bytes, or is gone, can change
+    // which rule wins, so then nothing is skipped. `ls-files -m` compares
+    // content where the stat data differ and leaves the index unwritten.
+    let edited = git_command(repo_root)
+        .args(["ls-files", "-m", "-z"])
+        .output()
+        .context("cannot run git ls-files -m")?;
+    ensure!(
+        edited.status.success(),
+        "git ls-files -m failed: {}",
+        String::from_utf8_lossy(&edited.stderr).trim()
+    );
+    let rules_edited = String::from_utf8_lossy(&edited.stdout)
+        .split('\0')
+        .any(|path| {
+            Path::new(path)
+                .file_name()
+                .is_some_and(|name| name == ".gitignore")
+        });
+    if rules_edited {
+        return Ok(BTreeSet::new());
+    }
+    // An assume-unchanged or skip-worktree entry is left out of `ls-files -m`
+    // whatever its bytes are. `ls-files -v` tags an ordinary cached entry `H`;
+    // an ignore file under any other tag suspends every skip.
+    let tagged = git_command(repo_root)
+        .args(["ls-files", "-v", "-z"])
+        .output()
+        .context("cannot run git ls-files -v")?;
+    ensure!(
+        tagged.status.success(),
+        "git ls-files -v failed: {}",
+        String::from_utf8_lossy(&tagged.stderr).trim()
+    );
+    let rules_unverified = String::from_utf8_lossy(&tagged.stdout)
+        .split('\0')
+        .filter_map(|entry| entry.split_once(' '))
+        .any(|(tag, path)| {
+            tag != "H"
+                && Path::new(path)
+                    .file_name()
+                    .is_some_and(|name| name == ".gitignore")
+        });
+    if rules_unverified {
+        return Ok(BTreeSet::new());
+    }
+    Ok(matches.iter().map(|record| record[3].to_owned()).collect())
 }
 
 /// Content identity of one file as observed on the host running the export.

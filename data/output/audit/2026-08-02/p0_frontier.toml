@@ -83,8 +83,8 @@ target_delta = 4
 open_investigation_delta = -4
 positive_complete_delta = 148
 provenance_conclusion = "The live frontier contains post-checkpoint claims and reclassified lanes; the source database and commit identity determine the current count"
-checkpoint_sha256 = "881d717b9803768baac05301633b58011d45edd266095c0dff0e536a06040fdf"
-live_campaign_sha256 = "5e3ba30c174fe88a441a0cd62df0abe03902fa096f3083540356f0ac484aa75b"
+checkpoint_sha256 = "d33920ced98481c4b691af456ac64657ff3370d4e2c27bfca4221ad21465dd30"
+live_campaign_sha256 = "4c0dae54b29a8157cedce618c90b178c28353134aee1952a93045f15485e5977"
 
 [structural.pmd_cpd]
 tool = "PMD 7.12.0"
@@ -220,8 +220,8 @@ claims_status = "d45937bf086a313c80bd553670753bb77e8dd4c3ac606b6e340be4a995ca40b
 claims_staleness = "367742a13a60f7a779fc0d7881d5c3a0c55cf1deb5a61537942f9711584e4cd6"
 claims_contradictions = "eab6bcbb4dc2583aac71cc1f00de0232d8edc18f62ad7d933002fa49e432a093"
 claims_campaign_text = "680ee53d3118185d5a561578cfd64ff34eaca5dcdfd9ed4f3756ea195b2769ef"
-claims_campaign_toml = "5e3ba30c174fe88a441a0cd62df0abe03902fa096f3083540356f0ac484aa75b"
-jscpd_json = "ded399c15079ada64443f911867fc0dd0b9bdc7a778e14dc11212e302cee49b2"
+claims_campaign_toml = "4c0dae54b29a8157cedce618c90b178c28353134aee1952a93045f15485e5977"
+jscpd_json = "2211a278d144d68e4a0c7e65807c39c11ba6763b3f5cafc5137ce7de219b09c1"
 lizard_csv = "f71e72cf056ad081fdefdd00c6acef81ddddf9232f8caa40e02e3f7a30cb0172"
-historical_campaign = "881d717b9803768baac05301633b58011d45edd266095c0dff0e536a06040fdf"
+historical_campaign = "d33920ced98481c4b691af456ac64657ff3370d4e2c27bfca4221ad21465dd30"
 historical_cpd = "f5864267d4899e6753d79616e0504d110fd347a988b61aa03a88972881151bde"
