@@ -70,6 +70,11 @@ pub fn stability_transition(x: &Sedenion, y: &Sedenion, samples: usize) -> f64 {
 }
 
 /// Checks if an element acts as a tripotent: p^3 = p.
+///
+/// Up to `tol` this accepts 0, 1 and -1 alone. The quadratic law x^2 = 2 Re(x) x - N(x) makes every other
+/// solution satisfy N(x) = -1 with Re(x) = 0, or N(x) = 0 with Re(x) = 1/2 or -1/2, and N is a sum of
+/// squares over the reals (`Tower.mul_mul_self_eq_self_iff` in the Lean module `PotentCounts` of
+/// gororoba-math). Other tripotents need a coefficient field in which a sum of squares vanishes.
 pub fn is_tripotent(p: &Sedenion, tol: f64) -> bool {
     let p2 = cd_multiply(p, p);
     let p3 = cd_multiply(&p2, p);
@@ -111,5 +116,34 @@ pub fn classify_stability(
         StabilityStratum::Flux
     } else {
         StabilityStratum::Chaos
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn real_sedenion_tripotents_are_scalars() {
+        let scalar = |c: f64| {
+            let mut x = [0.0; 16];
+            x[0] = c;
+            x
+        };
+        for c in [0.0, 1.0, -1.0] {
+            assert!(is_tripotent(&scalar(c), 1e-12));
+        }
+        assert!(!is_tripotent(&scalar(0.5), 1e-12));
+        // A unit has e^3 = -e, and (1 + e)/2 and the zero divisor e_1 + e_10 are no tripotents either.
+        let mut unit = [0.0; 16];
+        unit[1] = 1.0;
+        assert!(!is_tripotent(&unit, 1e-12));
+        let mut half = scalar(0.5);
+        half[1] = 0.5;
+        assert!(!is_tripotent(&half, 1e-12));
+        let mut divisor = [0.0; 16];
+        divisor[1] = 1.0;
+        divisor[10] = 1.0;
+        assert!(!is_tripotent(&divisor, 1e-12));
     }
 }

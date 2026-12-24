@@ -30,11 +30,13 @@
 pub mod borcherds;
 pub mod cartans;
 pub mod e_series;
+pub mod gravity_line;
 pub mod roots;
 pub mod types;
 pub use borcherds::{BorcherdsMonsterRootSystem, BorcherdsRoot};
 pub use cartans::{a_n_cartan, d_n_cartan, e8_cartan, e9_cartan, e10_cartan, e11_cartan};
 pub use e_series::{E9RootSystem, E10RootSystem, E11RootSystem, ESeriesRootSystem};
+pub use gravity_line::{GravityLine, LevelEntry};
 pub use roots::{KacMoodyRoot, KacMoodyRootSystem, RootType};
 pub use types::{
     CartanEntry, DynkinDiagram, DynkinEdge, DynkinNode, GeneralizedCartanMatrix, KacMoodyType,
@@ -314,18 +316,20 @@ mod tests {
 
     #[test]
     fn test_e11_mtheory_decomposition() {
-        let decomp = E11RootSystem::mtheory_level_decomposition();
-
-        // Should have at least the known low-level representations
-        assert!(decomp.len() >= 3);
-
-        // Level 0 should be Lorentz group
-        assert_eq!(decomp[0].0, 0);
-        assert!(decomp[0].1.contains("SO"));
-
-        // Level 1 should be 3-form (M2-brane)
-        assert_eq!(decomp[1].0, 1);
-        assert!(decomp[1].2.contains("M2"));
+        let decomposition = E11RootSystem::mtheory_level_decomposition(4);
+        let columns: Vec<(i64, Vec<usize>, i128)> = decomposition
+            .into_iter()
+            .map(|(level, entry)| (level, entry.columns, entry.dimension))
+            .collect();
+        let expected = [
+            (1, vec![3], 165),
+            (2, vec![6], 462),
+            (3, vec![8, 1], 1760),
+            (4, vec![10, 1, 1], 715),
+            (4, vec![9, 3], 8470),
+            (4, vec![11, 1], 11),
+        ];
+        assert_eq!(columns, expected);
     }
 
     #[test]
