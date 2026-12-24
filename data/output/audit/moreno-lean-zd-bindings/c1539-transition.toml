@@ -1,0 +1,16 @@
+[transition]
+transition_key = "c-1539-moreno-prop17-lean-skew-and-kernel-equality"
+source_claim_id = "C-1539"
+expected_prior_status = "Theoretical"
+experiment_verdict = "Replicates"
+evidence_artifact_ids = ["ASOT-2805", "LOCAL-MORENO-KERNEL-EQUALITY"]
+experiment_ids = []
+exercised_falsifier = "Does any purely imaginary element x in A_n (n >= 4) over R have a non-skew matrix for L_x or R_x in the Euclidean orthonormal basis, or satisfy Ker(L_x) != Ker(R_x)?"
+proposed_claim_status = "Verified"
+rationale = "gororoba-math lean/GororobaMath/CayleyDickson/MorenoKernel.lean at commit 6e7b0a50622bd1749aa5dc5cc9ccc2f572bc5b1e (sha256 87b205ff8edcb9c273c62f570b5c13532bb4eb9d84bfb42bcf8ee3ab58c32e14) proves CayleyDickson.Tower.toMatrix_mulLeft_neg and CayleyDickson.Tower.toMatrix_mulRight_neg (skew-symmetry of L_x and R_x in Tower.basis R k whenever star x = -x) at every level k, and lean/GororobaMath/CayleyDickson/AnnihilatorSymmetry.lean at the same commit (sha256 e6550036ba298ffe4b4b93af1caa8dfdee7155f8177f51d659edd0154945e034) proves CayleyDickson.Tower.mul_eq_zero_iff_rev (Ker(L_x) = Ker(R_x) at every level k). This joins the Rocq discharge in rocq/open/theories/C1539_MorSkewSymm.v, MorenoSedenionInstance.v, MorenoTowerInstance.v, and CDTowerKernelSwap.v (data/output/audit/claim-family-evidence-adjudication/moreno-kernel-equality-source-map.toml) and the Rust check crates/moreno_1997/src/lib.rs::test_corollary_1_6_four_way_zd_symmetry_and_prop_1_7_skew_kernel against Moreno (1997) thezero.tex lines 390-412."
+unresolved_assumptions = ["The Lean proofs apply to the real Cayley-Dickson tower Tower R k with standard Euclidean inner product Tower.dot; alternative inner products or rings with non-trivial star lie outside the claim."]
+actor = "research"
+reason = "Bind C-1539 to gororoba-math Lean MorenoKernel.lean and AnnihilatorSymmetry.lean alongside the Rocq functor discharge and Rust test, transitioning Theoretical -> Verified."
+transition_timestamp = "2026-12-23T22:00:01Z"
+expected_source_state_sha256 = "3a74ef545601749bd6186fd2f4af952c18e1a9f784aac0a02427394a261a0c65"
+expected_claim_id_max = 1805

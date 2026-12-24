@@ -906,4 +906,51 @@ mod tests {
             "{{e1, e7, e2}} should give an octonion copy (Theorem 2.13)"
         );
     }
+
+    #[test]
+    fn test_corollary_1_6_four_way_zd_symmetry_and_prop_1_7_skew_kernel() {
+        let conj = |v: &[f64]| -> Vec<f64> {
+            let mut out = v.to_vec();
+            for c in out.iter_mut().skip(1) {
+                *c = -*c;
+            }
+            out
+        };
+        let norm_sq = |v: &[f64]| -> f64 { v.iter().map(|x| x * x).sum() };
+
+        // Moreno Corollary 1.6 (C-1538): 4-way ZD symmetry, trace zero, and x^2 != 0 for nonzero x.
+        for (dim, x_idx, y_idx, y_sign) in [
+            (DIM16, (3, 10), (6, 15), -1.0),
+            (32, (3, 10), (6, 15), -1.0),
+        ] {
+            let mut x = vec![0.0; dim];
+            x[x_idx.0] = 1.0;
+            x[x_idx.1] = 1.0;
+            let mut y = vec![0.0; dim];
+            y[y_idx.0] = 1.0;
+            y[y_idx.1] = y_sign;
+            let x_bar = conj(&x);
+            let y_bar = conj(&y);
+
+            assert!(norm_sq(&cd_multiply(&x, &y)) < ATOL);
+            assert!(norm_sq(&cd_multiply(&y, &x)) < ATOL);
+            assert!(norm_sq(&cd_multiply(&x_bar, &y)) < ATOL);
+            assert!(norm_sq(&cd_multiply(&x, &y_bar)) < ATOL);
+            assert!(x[0].abs() < ATOL && y[0].abs() < ATOL);
+            assert!(norm_sq(&cd_multiply(&x, &x)) > 1.0);
+
+            // Moreno Proposition 1.7 + Remark (C-1539): L_x, R_x skew-symmetric and Ker(L_x) = Ker(R_x).
+            let lx = left_multiplication_matrix(&x, dim);
+            let rx = right_multiplication_matrix(&x, dim);
+            assert!((&lx + lx.transpose()).norm() < ATOL * 10.0);
+            assert!((&rx + rx.transpose()).norm() < ATOL * 10.0);
+            let ker_l = nullspace_basis(&lx, ATOL);
+            let ker_r = nullspace_basis(&rx, ATOL);
+            assert_eq!(ker_l.ncols(), ker_r.ncols());
+            assert!(ker_l.ncols() > 0 && ker_l.ncols().is_multiple_of(4));
+            // Every vector in Ker(L_x) lies in Ker(R_x) and vice versa.
+            assert!((&rx * &ker_l).norm() < ATOL * 10.0);
+            assert!((&lx * &ker_r).norm() < ATOL * 10.0);
+        }
+    }
 }
