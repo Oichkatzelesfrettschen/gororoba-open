@@ -2972,7 +2972,7 @@ mod tests {
     use clap::Parser;
 
     #[test]
-    fn default_actor_ignores_the_invoking_account() {
+    fn absent_actor_takes_the_constant_default() {
         assert_eq!(resolve_actor(None), "worker");
         assert_eq!(resolve_actor(Some("codex".to_string())), "codex");
     }
