@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 249
+event_count = 251
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -2447,7 +2447,7 @@ source_claim_id = "C-1538"
 expected_prior_status = "Theoretical"
 experiment_verdict = "SurvivesChallenge"
 proposed_claim_status = "Theoretical"
-current_status = "Theoretical"
+current_status = "Verified"
 exercised_falsifier = "False if the four-way equivalence, the conjugate placement (x_bar*y vs x*y_bar), the trace hypothesis, or the index bound n >= 4 differs from Corollary 1.6 as published."
 rationale = "Character-by-character faithful transcription of Corollary 1.6 parts 1, 2 and (weakened to one direction) 4, correct index bound, no dropped or displaced conjugate. The only defects are the omission of part 3 and the iff-to-implication weakening, neither of which makes the claim as written false."
 unresolved_assumptions = ["Durable check proposed by the falsification fleet: Source locator: arXiv q-alg/9710013 e-print thezero.tex lines 341-368 (Corollary 1.6), sha256 ad9bf59860da8079a640648b7ac8bc2425042a746e0bb2711025ed46a6d3c928. Formal locator: proofs/theories/C1538_MorZDSymmetry.v theorems zd_symmetry, zd_conj_vanishes, C1538_full -- record as a PARTIAL formalization edge, not a full one."]
@@ -2466,7 +2466,7 @@ source_claim_id = "C-1539"
 expected_prior_status = "Theoretical"
 experiment_verdict = "SurvivesChallenge"
 proposed_claim_status = "Theoretical"
-current_status = "Theoretical"
+current_status = "Verified"
 exercised_falsifier = "False if Proposition 1.7 is stated for a domain other than the trace-zero subspace, if it covers only one of L_x and R_x, if the form is not the Euclidean inner product, or if Ker(L_x) = Ker(R_x) is not part of the published statement."
 rationale = "Proposition 1.7 transcribed exactly, including trace-zero domain, both operators, and the paper's own 'Euclidean inner product' wording. The single defect is provenance, not content: Ker(L_x) = Ker(R_x) belongs to the following Remark, and it is the one part the Rocq development does not establish at the claimed generality."
 unresolved_assumptions = ["Durable check proposed by the falsification fleet: Source locator: thezero.tex lines 390-407 (Proposition 1.7) and 408-412 (the Remark carrying Ker L_x = Ker R_x), sha256 ad9bf59860da8079a640648b7ac8bc2425042a746e0bb2711025ed46a6d3c928. Formal locator: proofs/theories/C1539_MorSkewSymm.v theorems l_x_skew_symm and r_x_skew_symm (full match); the Ker equality edge belongs to C1538_MorZDSymmetry.v and is hypothesis-narrowed."]
@@ -5402,3 +5402,41 @@ transition_spec_sha256 = "f3414f52743d383cf3374da77076aa3a9eab846267ba79bc8e8902
 proposal_key = "split-null-cone-nullity"
 canonical_claim_id = "C-1805"
 relation_kind = "refines"
+
+[[transition]]
+event_id = 250
+transition_key = "c-1538-moreno-cor16-lean-annihilator-symmetry"
+source_claim_id = "C-1538"
+expected_prior_status = "Theoretical"
+experiment_verdict = "Replicates"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "Does any pair (x, y) in the real Cayley-Dickson tower A_n (n >= 4) satisfy xy = 0 while yx != 0, x_bar*y != 0, x*y_bar != 0, or t(y) != 0 (for x != 0), or does any nonzero x satisfy x^2 = 0?"
+rationale = "gororoba-math lean/GororobaMath/CayleyDickson/AnnihilatorSymmetry.lean at commit 6e7b0a50622bd1749aa5dc5cc9ccc2f572bc5b1e (sha256 e6550036ba298ffe4b4b93af1caa8dfdee7155f8177f51d659edd0154945e034) proves CayleyDickson.Tower.mul_eq_zero_iff_rev (a * z = 0 iff z * a = 0) and CayleyDickson.Tower.re_eq_zero_of_mul_eq_zero (both nonzero factors of a zero product satisfy re k = 0) at every level k over any ordered domain including R, together with star_eq_neg_of_re_eq_zero, mul_star_eq_dot, and eq_zero_of_dot_self_eq_zero, from which the conjugate zero products and x^2 = 0 -> x = 0 follow in two steps. Rocq rocq/open/theories/C1538_MorZDSymmetry.v (zd_symmetry, zd_conj_vanishes, C1538_full) and crates/moreno_1997/src/lib.rs::test_corollary_1_6_four_way_zd_symmetry_and_prop_1_7_skew_kernel check the packaged four-way chain, zero trace, and non-vanishing square at 16D and 32D against Moreno (1997) arXiv:q-alg/9710013 thezero.tex lines 341-368 (sha256 ad9bf59860da8079a640648b7ac8bc2425042a746e0bb2711025ed46a6d3c928)."
+unresolved_assumptions = ["AnnihilatorSymmetry.lean states mul_eq_zero_iff_rev, re_eq_zero_of_mul_eq_zero, star_eq_neg_of_re_eq_zero, mul_star_eq_dot, and eq_zero_of_dot_self_eq_zero individually rather than bundling the four-way conjugate iff and x^2 = 0 -> x = 0 into one Lean theorem; the packaged corollary is verified by those Lean lemmas together with rocq/open/theories/C1538_MorZDSymmetry.v and crates/moreno_1997/src/lib.rs.", "The Lean proof requires an ordered commutative domain with trivial star (which includes R, Q, and Z); rings with a square root of -1 and 2 != 0 lie outside the claim."]
+evidence_artifact_ids = ["ASOT-2805", "LOCAL-MORENO-KERNEL-EQUALITY"]
+experiment_ids = []
+actor = "research"
+reason = "Bind C-1538 to gororoba-math Lean AnnihilatorSymmetry.lean and crates/moreno_1997 regression test, transitioning Theoretical -> Verified."
+transition_timestamp = "2026-12-23T22:00:00Z"
+transition_spec_sha256 = "3eee2b48675d7100cb01323b05ccae0faf5e1c1fd26937bf0d6d5485d836b853"
+successors = []
+
+[[transition]]
+event_id = 251
+transition_key = "c-1539-moreno-prop17-lean-skew-and-kernel-equality"
+source_claim_id = "C-1539"
+expected_prior_status = "Theoretical"
+experiment_verdict = "Replicates"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "Does any purely imaginary element x in A_n (n >= 4) over R have a non-skew matrix for L_x or R_x in the Euclidean orthonormal basis, or satisfy Ker(L_x) != Ker(R_x)?"
+rationale = "gororoba-math lean/GororobaMath/CayleyDickson/MorenoKernel.lean at commit 6e7b0a50622bd1749aa5dc5cc9ccc2f572bc5b1e (sha256 87b205ff8edcb9c273c62f570b5c13532bb4eb9d84bfb42bcf8ee3ab58c32e14) proves CayleyDickson.Tower.toMatrix_mulLeft_neg and CayleyDickson.Tower.toMatrix_mulRight_neg (skew-symmetry of L_x and R_x in Tower.basis R k whenever star x = -x) at every level k, and lean/GororobaMath/CayleyDickson/AnnihilatorSymmetry.lean at the same commit (sha256 e6550036ba298ffe4b4b93af1caa8dfdee7155f8177f51d659edd0154945e034) proves CayleyDickson.Tower.mul_eq_zero_iff_rev (Ker(L_x) = Ker(R_x) at every level k). This joins the Rocq discharge in rocq/open/theories/C1539_MorSkewSymm.v, MorenoSedenionInstance.v, MorenoTowerInstance.v, and CDTowerKernelSwap.v (data/output/audit/claim-family-evidence-adjudication/moreno-kernel-equality-source-map.toml) and the Rust check crates/moreno_1997/src/lib.rs::test_corollary_1_6_four_way_zd_symmetry_and_prop_1_7_skew_kernel against Moreno (1997) thezero.tex lines 390-412."
+unresolved_assumptions = ["The Lean proofs apply to the real Cayley-Dickson tower Tower R k with standard Euclidean inner product Tower.dot; alternative inner products or rings with non-trivial star lie outside the claim."]
+evidence_artifact_ids = ["ASOT-2805", "LOCAL-MORENO-KERNEL-EQUALITY"]
+experiment_ids = []
+actor = "research"
+reason = "Bind C-1539 to gororoba-math Lean MorenoKernel.lean and AnnihilatorSymmetry.lean alongside the Rocq functor discharge and Rust test, transitioning Theoretical -> Verified."
+transition_timestamp = "2026-12-23T22:00:01Z"
+transition_spec_sha256 = "d0c0068f15b714c1c24c542d53aa6d3de687b349f35e87718025736912282ec5"
+successors = []
