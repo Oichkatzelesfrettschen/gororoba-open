@@ -1086,10 +1086,14 @@ fn run_verify(repo_root: &Path, db_path: &Path, args: VerifyArgs) -> Result<()> 
             repo_root,
             &repo_path(repo_root, &args.infrastructure),
         )?;
+        for line in artifact_summary.skip_lines() {
+            println!("{line}");
+        }
         println!(
-            "Verified sqlite + compatibility exports: artifacts={} downloaded={} lanes={}",
+            "Verified sqlite + compatibility exports: artifacts={} downloaded={} skipped_absent_paths={} lanes={}",
             artifact_summary.artifact_count,
             artifact_summary.downloaded_count,
+            artifact_summary.skipped_absent_paths.len(),
             infrastructure_summary.lane_counts.len()
         );
     } else {
