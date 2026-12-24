@@ -235,7 +235,7 @@ impl GravityLine {
 
     /// The Young diagrams at a positive level, larger diagrams first, those of outer multiplicity 0 included.
     ///
-    /// Panics below level 1. The support grows like `level^(n - 1)`, and so does the time.
+    /// Panics below level 1. The support grows like `level^(n - 1)`, and the time at least as fast.
     pub fn level(&mut self, level: i64) -> Vec<LevelEntry> {
         assert!(level >= 1, "a positive level");
         let mut diagrams: Vec<Vec<i64>> = self.support(level);
@@ -253,6 +253,7 @@ impl GravityLine {
                 .map(|(larger, copies)| copies * kostka(larger, &shape))
                 .sum();
             let copies = root_multiplicity - covered;
+            assert!(copies >= 0, "an outer multiplicity is a count");
             entries.push(LevelEntry {
                 columns: (0..shape[0])
                     .map(|k| shape.iter().filter(|&&v| v > k).count())
@@ -399,6 +400,16 @@ mod tests {
             present(11, 4),
             [(vec![10, 1, 1], 1), (vec![9, 3], 1), (vec![11, 1], 1)]
         );
+    }
+
+    /// Reflection in the simple root of the deleted node takes the vector to level 3 with a coordinate -1.
+    #[test]
+    fn a_positive_e11_vector_of_norm_two_can_be_no_root() {
+        let vector = [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3];
+        assert_eq!(GravityLine::norm(5, &vector), 2);
+        let mut line = GravityLine::new(11);
+        assert!(line.is_positive(5, &vector));
+        assert_eq!(line.multiplicity(5, &vector), 0);
     }
 
     #[test]
