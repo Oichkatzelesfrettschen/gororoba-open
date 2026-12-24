@@ -44,7 +44,7 @@ struct Args {
     #[arg(long, default_value_t = false)]
     apply: bool,
     /// Actor recorded on each claim_revisions row when --apply is set.
-    /// Defaults to $USER.
+    /// Defaults to `formal-proof-backfill`.
     #[arg(long)]
     actor: Option<String>,
 }
@@ -168,7 +168,6 @@ fn main() -> Result<()> {
 
     let actor = args
         .actor
-        .or_else(|| std::env::var("USER").ok())
         .unwrap_or_else(|| "formal-proof-backfill".to_string());
     let reason = "DEBT-CLAIMS-PROOF backfill: apply 7-rule heuristic from \
                   docs/engineering/formal_proof_field_schema_2026_05_09.md";
