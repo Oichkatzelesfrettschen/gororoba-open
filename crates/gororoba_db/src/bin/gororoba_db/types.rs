@@ -387,7 +387,7 @@ pub(crate) enum ClaimMutationAction {
         /// New status_note text. Emoji-free UTF-8; no smart quotes.
         #[arg(long)]
         status_note: String,
-        /// Reviewer name. Defaults to $USER.
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         /// Free-form reason recorded in claim_revisions.reason.
@@ -418,7 +418,7 @@ pub(crate) enum ClaimMutationAction {
         /// or `external:<citation>`.
         #[arg(long)]
         formal_proof: String,
-        /// Reviewer name. Defaults to $USER.
+        /// Reviewer name. Defaults to `worker`.
         #[arg(long)]
         actor: Option<String>,
         /// Free-form reason recorded in claim_revisions.reason.
