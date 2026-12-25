@@ -48,4 +48,4 @@ continuum_eigenvalue returns a Rational whose denominator is always 1. | agy, op
 Open conjectures of the readers, outside this change: det(X - L) = X times the
 product of (X - Lambda_j)^((p-1) p^(j-1)), which follows from claim 2; and
 |det| = p^((p^N - 1)/(p - 1)) for the basis of the constants and all levels,
-computed at seven or more pairs (p, N) and proved nowhere here.
+computed by the readers at nine pairs (p, N) and proved nowhere here.
