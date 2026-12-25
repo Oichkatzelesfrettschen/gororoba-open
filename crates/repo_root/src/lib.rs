@@ -103,9 +103,9 @@ mod tests {
     // directory), so they serialize on one lock.
     static PROCESS_STATE: Mutex<()> = Mutex::new(());
 
-    /// The should_panic test panics while it holds the lock, which poisons it; the guard of every
-    /// test restores the environment and the working directory during unwinding, so a poisoned
-    /// lock still serializes the tests that change process state.
+    /// The should_panic test panics while it holds the lock, which poisons it; each test that
+    /// changes the environment or the working directory restores both through its EnvGuard during
+    /// unwinding, so a poisoned lock still serializes those tests.
     fn lock_process_state() -> std::sync::MutexGuard<'static, ()> {
         PROCESS_STATE
             .lock()
