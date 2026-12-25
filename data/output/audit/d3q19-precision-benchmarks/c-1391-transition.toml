@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1391-clause-differs-from-the-files"
+source_claim_id = "C-1391"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'only FP16_H2 shows an MRT slowdown'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file also shows one at FP32, where the MRT form is slower for four kernels: pull 1860.20 against 1974.02, coarsened 1800.43 against 2015.45, tiled 1186.95 against 1205.98 and A-A 1979.22 against 2088.72. The seven ratios of the claim stand in the file. Each compares runs of 10 steps after 3 warm-up steps. In the retained run of 100 steps (30 for FP64) the same BGK kernels reach 1.04 to 3.8 times their 10-step figure, and in five of the seven tiers they exceed the 10-step MRT figure: INT8 5410.38 against 5142.06, FP8_e4m3 5526.96 against 5209.51, BF16 3419.57 against 3260.39, INT16 3552.99 against 3397.00, FP64 653.78 against 397.77."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "f880da4bf94092f7931a21c314218ac5ca144126e9b8b6e269fca933eed83d49"
+expected_claim_id_max = 1817
+
+[[successor]]
+proposal_key = "mrt-against-bgk-order-is-open-in-the-retained-runs"
+statement = "In the retained sweep of 10 steps after 3 warm-up steps at 128^3, MRT gives more MLUPS than BGK pull in seven SoA precision tiers and fewer at FP16_H2 and in four FP32 kernels. The BGK kernels of the same tiers reach 1.04 to 3.8 times those figures in the retained longer run and exceed the 10-step MRT figure in five of the seven. No longer MRT run of these tiers is retained, so the files do not order the two collision operators."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of cuda-precision-bench on 2026-03-16."
+required_falsifier = "A retained MRT run of at least 100 steps in one of the seven tiers, or a value in the two files that differs from the stated ones, falsifies the statement."
+where_stated = ["data/output/audit/d3q19-precision-benchmarks/cuda_mrt_sweep.csv", "data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv", "data/output/audit/d3q19-precision-benchmarks/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+predecessor_relation_kind = "narrows"

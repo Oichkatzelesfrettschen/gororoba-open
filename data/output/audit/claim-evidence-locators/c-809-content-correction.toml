@@ -1,0 +1,5 @@
+claim_id = "C-809"
+expected_statement = "Biquaternions H tensor C are associative but lose division over real embedding due to zero divisors."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (Q-004)"
+statement = "Biquaternions H tensor C are associative but lose division over real embedding due to zero divisors."
+where_stated = "registry/hypercomplex_taxonomy.toml (Q-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b"

@@ -1,0 +1,639 @@
+gororoba-open 941375b41: cargo test --release -p algebra_experimental --lib neutrino_sector -- --include-ignored --nocapture --test-threads=1
+The printed lines of the tests that the claims cite; numbers above 1e300 are the unset score of an empty scan.
+
+## test_cardano_phase_canonicalization
+  Cardano phase canonicalization: all 4 checks passed
+  Eigenvalues: [0.061606, 1.850281, 4.088113]
+ok
+
+## test_cp_violation_jk_dimension_comparison
+--- CP VIOLATION: 6D vs 16D J_k DIMENSION COMPARISON ---
+   k |   dim | alpha_CP |      t12      t13      t23 |     |J_CP|    delta | |J_CP|_16D delta_16D
+  ---+-------+----------+----------------------------+---------------------+--------------------
+  k=1 |  6D  | 0.0500   | 33.35   8.66   48.93   | 8.2558e-3   165.9   | --         --
+  k=1 | 16D  | 0.0600   | 33.35   8.66   48.93   | --         --       | -8.3635e-3   -165.7
+  k=2 |  6D  | 0.0200   | 33.36   8.52   48.99   | 2.4004e-4   179.7   | --         --
+  k=2 | 16D  | 0.0200   | 33.36   8.52   48.99   | --         --       | -2.0281e-4   -179.8
+  k=3 |  6D  | 0.0450   | 33.35   8.66   48.94   | 8.4909e-3   165.4   | --         --
+  k=3 | 16D  | 0.0450   | 33.35   8.66   48.94   | --         --       | 8.4909e-3   165.4
+  k=4 |  6D  | 0.0450   | 33.35   8.66   48.94   | 8.4909e-3   165.4   | --         --
+  k=4 | 16D  | 0.0450   | 33.35   8.66   48.94   | --         --       | 8.4909e-3   165.4
+  k=5 |  6D  | 0.0500   | 33.35   8.66   48.93   | -8.2558e-3   -165.9   | --         --
+  k=5 | 16D  | 0.0600   | 33.35   8.66   48.93   | --         --       | 8.3635e-3   165.7
+  k=6 |  6D  | 0.0200   | 33.36   8.52   48.99   | -2.4004e-4   -179.7   | --         --
+  k=6 | 16D  | 0.0200   | 33.36   8.52   48.99   | --         --       | 2.0281e-4   179.8
+  k=7 |  6D  | 0.0550   | 33.35   8.67   48.95   | -8.7193e-3   -165.0   | --         --
+  k=7 | 16D  | 0.0650   | 33.35   8.67   48.96   | --         --       | 8.5251e-3   165.3
+  PDG target: |J_CP| ~ 3.3e-2, delta_CP ~ 195 deg
+  Baseline (6D perp-only): |J_CP| ~ 8.5e-3 (C-1494)
+  If 16D > 6D, the gap is architectural, not algebraic.
+ok
+
+## test_cp_violation_joint_3d_scan
+--- CP VIOLATION: JOINT 3D SCAN (alpha_CP, t_solar, t_atmo) ---
+  GN baseline: t_sol=1.3472, t_atm=2.2471
+  Coarse best k=5: alpha_CP=0.4500, t_sol=1.147, t_atm=4.047
+  Coarse |J_CP| = 3.2655e-2, delta = 103.7 deg
+  All k-embedding results (coarse):
+    k=1: alpha=0.450, t_sol=1.147, t_atm=4.047, |J|=3.266e-2, delta=-103.7
+    k=2: alpha=0.100, t_sol=1.747, t_atm=2.247, |J|=1.208e-3, delta=-178.8
+    k=3: alpha=0.050, t_sol=1.347, t_atm=2.247, |J|=9.425e-3, delta=163.8
+    k=4: alpha=0.050, t_sol=1.347, t_atm=2.247, |J|=9.425e-3, delta=163.8
+    k=5: alpha=0.450, t_sol=1.147, t_atm=4.047, |J|=3.266e-2, delta=103.7
+    k=6: alpha=0.100, t_sol=1.747, t_atm=2.247, |J|=1.208e-3, delta=178.8
+    k=7: alpha=0.100, t_sol=1.147, t_atm=2.247, |J|=1.256e-2, delta=157.7
+  Fine-grid refinement around k=5, alpha=0.450, t_sol=1.147, t_atm=4.047:
+  Refined k=5: alpha_CP=0.4500, t_sol=1.0272, t_atm=3.9271
+  Angles: theta_12=32.78, theta_13=8.69, theta_23=48.44
+  |J_CP| = 3.3315e-2, delta_CP = 97.9 deg
+  Errors: t12=1.89%, t13=1.81%, t23=1.15%
+  J_max (kinematic) = 3.3315e-2
+  PDG |J| = 8.6e-3 (non-maximal, sin(195)=0.26)
+  |J|/|J_PDG| = 3.9x (3.9x expected for maximal CP)
+  --- delta_CP extraction (rephasing analysis) ---
+  arg(-U_e3) = 97.9 deg
+  arg(Jarlskog quartet) = 92.8 deg
+  atan2(sin,cos) invariant = 86.5 deg
+  PDG NuFIT 5.3: delta = 195 +/- 25 deg (NO)
+  --- Nelder-Mead refinement (k=5, constrained fit) ---
+  NM params: alpha=0.4426, t_sol=0.9372, t_atm=4.6678
+  NM angles: t12=33.33, t13=8.54, t23=49.05
+  NM |J_CP| = 3.2313e-2, delta_inv = -78.2 deg
+  --- Nelder-Mead prediction mode ---
+  Pred params: alpha=0.5310, t_sol=0.4783, t_atm=4.9544
+  Pred angles: t12=41.54, t13=36.84, t23=45.37
+  Pred |J_CP| = 9.5230e-2
+  Pred errors: t12=24.3%, t13=331.3%, t23=7.4%
+  ** Prediction mode: angles DIVERGE -- structure is not generative **
+  --- Nelder-Mead with r-penalty (Pareto) ---
+  w= 0.01: t12=33.32(0.3%), t13=8.54(0.0%), t23=49.09(0.2%), |J|=3.235e-2, r=0.0353
+  w= 0.10: t12=33.32(0.3%), t13=8.55(0.1%), t23=49.40(0.8%), |J|=3.253e-2, r=0.0351
+  w= 1.00: t12=33.99(1.7%), t13=8.57(0.4%), t23=51.72(5.6%), |J|=3.179e-2, r=0.0339
+  w=10.00: t12=35.19(5.3%), t13=8.60(0.7%), t23=54.93(12.1%), |J|=2.848e-2, r=0.0312
+  --- Gradient recomputation at NM optimum ---
+  g_12: principal angle = 120.5 deg, |g_old|=3.258, |g_new|=6.480
+    ** WARNING: > 10 deg drift -- V_6 basis may not be intrinsic **
+  g_13: principal angle = 134.6 deg, |g_old|=12.190, |g_new|=97.075
+    ** WARNING: > 10 deg drift -- V_6 basis may not be intrinsic **
+  g_23: principal angle = 35.9 deg, |g_old|=9.763, |g_new|=71.922
+    ** WARNING: > 10 deg drift -- V_6 basis may not be intrinsic **
+  --- Mass-squared ratio at NM optimum ---
+  dm21^2/dm31^2 = 0.0353
+  3-blade prediction: 0.0304
+  PDG measured: 0.0307 +/- 0.001
+  ========= PUBLICATION CHI2 TABLE =========
+  Observable       |  Value     |  PDG       |  Pull (sigma)
+  ---------------------------------------------------------
+  theta_12 (deg)   |   33.33    |   33.41    | -0.11
+  theta_13 (deg)   |    8.54    |    8.54    | +0.02
+  theta_23 (deg)   |   49.05    |   49.00    | +0.04
+  |J_CP|           | 3.231e-2  | 8.600e-3  | +11.86
+  r = dm21/dm31    |  0.0353    |  0.0307    | +4.60
+  ---------------------------------------------------------
+  Total chi2 (5 obs) = 161.72
+  chi2/ndf = 80.86 (ndf = 5 - 3 params = 2)
+  =========================================
+  --- Tangent map D_Phi at NM optimum ---
+  Jacobian D_Phi (4x3) singular values:
+    sigma[0] = 5.9986e1
+    sigma[1] = 5.7925e1
+    sigma[2] = 2.3349e0
+  Condition number sigma[0]/sigma[1] = 1.04
+  Jacobian entries (rows: t12, t13, t23, J; cols: alpha, t_sol, t_atm):
+    dt12/d: [-9.1641, -3.1717, +5.0297]
+    dt13/d: [+4.5618, -39.1643, +42.1748]
+    dt23/d: [-58.5951, -7.9743, -3.0629]
+    dJ/d: [-0.0123, +0.1552, -0.1549]
+ok
+
+## test_cp_violation_phase_only
+--- CP VIOLATION: PHASE-ONLY COMPLEXIFICATION ---
+  Real baseline: theta_12=33.36, theta_13=8.54, theta_23=49.00
+  Scanning k=1..7 embeddings with phase-only complexification:
+  k=1: alpha_CP=0.060, theta_12=33.35 (0.2%), theta_13=8.66 (1.4%), theta_23=48.93 (0.1%), J_CP=-8.3635e-3, delta=-165.7 deg
+  k=2: alpha_CP=0.020, theta_12=33.36 (0.1%), theta_13=8.52 (0.2%), theta_23=48.99 (0.0%), J_CP=-2.0281e-4, delta=-179.8 deg
+  k=3: alpha_CP=0.045, theta_12=33.35 (0.2%), theta_13=8.66 (1.5%), theta_23=48.94 (0.1%), J_CP=8.4909e-3, delta=165.4 deg
+  k=4: alpha_CP=0.045, theta_12=33.35 (0.2%), theta_13=8.66 (1.5%), theta_23=48.94 (0.1%), J_CP=8.4909e-3, delta=165.4 deg
+  k=5: alpha_CP=0.060, theta_12=33.35 (0.2%), theta_13=8.66 (1.4%), theta_23=48.93 (0.1%), J_CP=8.3635e-3, delta=165.7 deg
+  k=6: alpha_CP=0.020, theta_12=33.36 (0.1%), theta_13=8.52 (0.2%), theta_23=48.99 (0.0%), J_CP=2.0281e-4, delta=179.8 deg
+  k=7: alpha_CP=0.065, theta_12=33.35 (0.2%), theta_13=8.67 (1.5%), theta_23=48.96 (0.1%), J_CP=8.5251e-3, delta=165.3 deg
+  PDG targets: J_CP ~ 3.3e-2, delta_CP ~ 195 deg (normal ordering, NuFIT 5.3)
+  Rephasing-invariant Jarlskog: |J| = cos(t12)*sin(t12)*cos(t13)^2*sin(t13)*cos(t23)*sin(t23)*sin(delta)
+  With PDG angles + delta=195: J ~ -0.033
+ok
+
+## test_delta_cp_invariant_extraction
+  delta_in=  195.0 deg  recovered= -165.0 deg  diff=0.00e0
+  delta_in=   93.0 deg  recovered=   93.0 deg  diff=0.00e0
+  delta_in=  270.0 deg  recovered=  -90.0 deg  diff=0.00e0
+  delta_in=   45.0 deg  recovered=   45.0 deg  diff=1.42e-14
+  delta_in=    0.0 deg  recovered=    0.0 deg  diff=0.00e0
+  delta_in=  180.0 deg  recovered=  180.0 deg  diff=0.00e0
+  delta_in=  -30.0 deg  recovered=  -30.0 deg  diff=3.55e-15
+ok
+
+## test_delta_cp_sign_systematics
+--- delta_CP SIGN SYSTEMATICS (8 combinations) ---
+     sel swap  eps |      t12      t13      t23 |        |J|    delta
+  (7,8) false false |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (7,8) false true |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (7,8) true false |     0.23    34.55     1.85 |   3.941e-5    128.8
+  (7,8) true true |     0.23    34.55     1.85 |   3.941e-5    128.8
+  (8,7) false false |     0.23    34.55     1.85 |   3.941e-5    128.8
+  (8,7) false true |     0.23    34.55     1.85 |   3.941e-5    128.8
+  (8,7) true false |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (8,7) true true |    32.78    13.35    45.37 |   4.968e-2     86.9
+ok
+
+## test_electroweak_mixing_angle_from_associator_flux
+--- ELECTROWEAK MIXING ANGLE FROM SU(5) + ASSOCIATOR FLUX ---
+  sin^2(theta_W) at GUT scale: 0.375000
+  sin^2(theta_W) at M_Z (PDG): 0.231220
+  Running ratio: 0.616587
+  Associator flux per generation:
+    SU(3): [19.7990, 11.3137, 16.9706] total=48.0833
+    SU(2): [8.4853, 8.4853, 8.4853] total=25.4558
+  Flux ratio SU(2)/SU(3) = 0.529412
+  sin^2(theta_W) predicted = 0.198529
+  sin^2(theta_W) PDG      = 0.231220
+  Relative error: 14.14%
+  Standard SU(5) one-loop running:
+    b1=4.1000, b2=-3.1667, b3=-7.0000
+    ln(M_GUT/M_Z) = 32.0
+    1/alpha_GUT = 42.0
+    sin^2(theta_W) one-loop = 0.241822 (PDG: 0.231220)
+ok
+
+## test_intertwiner_analysis
+--- INTERTWINER ANALYSIS ---
+  Stabilizer generators: 8
+  V_6 restricted representations (6x6):
+    rho_V6[0]: Frobenius norm = 0.436052
+    rho_V6[1]: Frobenius norm = 0.436052
+    rho_V6[2]: Frobenius norm = 0.436052
+    rho_V6[3]: Frobenius norm = 0.436052
+    rho_V6[4]: Frobenius norm = 0.436052
+    rho_V6[5]: Frobenius norm = 0.436052
+    rho_V6[6]: Frobenius norm = 0.436052
+    rho_V6[7]: Frobenius norm = 0.436052
+  rho_V6[0] matrix:
+    [  0.0000,   0.0662,   0.0313,  -0.0041,  -0.1077,  -0.0448]
+    [ -0.0662,  -0.0000,   0.0806,   0.0840,  -0.0025,   0.1192]
+    [ -0.0313,  -0.0806,   0.0000,  -0.0806,   0.1315,  -0.0202]
+    [  0.0041,  -0.0840,   0.0806,   0.0000,  -0.0373,  -0.1504]
+    [  0.1077,   0.0025,  -0.1315,   0.0373,  -0.0000,  -0.0108]
+    [  0.0448,  -0.1192,   0.0202,   0.1504,   0.0108,   0.0000]
+  === V_6 REPRESENTATION ANALYSIS ===
+  Total Frobenius norm of all rho_V6: 3.488418e0
+  rho_V6 is NONTRIVIAL (Frobenius = 3.488418e0).
+  SU(3) stabilizer acts on V_6.
+  Casimir C_2 = sum_a rho_V6(T_a)^2:
+    [ -0.2430,   0.0502,   0.0289,  -0.0626,   0.0125,   0.0065]
+    [  0.0502,  -0.2275,   0.0398,   0.0068,   0.0444,   0.0168]
+    [  0.0289,   0.0398,  -0.3025,  -0.0060,   0.0125,   0.0180]
+    [ -0.0626,   0.0068,  -0.0060,  -0.2429,   0.0120,   0.0064]
+    [  0.0125,   0.0444,   0.0125,   0.0120,  -0.2819,  -0.0350]
+    [  0.0065,   0.0168,   0.0180,   0.0064,  -0.0350,  -0.2234]
+  Casimir diagonal average: -0.253522
+  Diagonal deviation: 1.546332e-1
+  Max off-diagonal: 6.255599e-2
+  Casimir is NOT proportional to I => V_6 is REDUCIBLE
+  Casimir eigenvalues (sorted):
+    lambda[0] = -0.324867
+    lambda[1] = -0.321713
+    lambda[2] = -0.321713
+    lambda[3] = -0.205902
+    lambda[4] = -0.205902
+    lambda[5] = -0.141034
+  Trivial SU(3) singlet dimensions: 0
+  => V_6 has NO trivial SU(3) summand.
+  SU(3)-equivariant lift to flavor-only target is impossible.
+  The right symmetry for the lift is S_3, not SU(3).
+ok
+
+## test_pathion_vk_spectrum
+--- PATHION (32D) V_k SPECTRUM ANALYSIS ---
+  dim=16 (sedenion): 42 assessor pairs
+  V_k rank = 6, singular values:
+    sv[ 0] = 3.419971e0
+    sv[ 1] = 3.419971e0
+    sv[ 2] = 3.419971e0
+    sv[ 3] = 3.419971e0
+    sv[ 4] = 3.419971e0
+    sv[ 5] = 3.419971e0
+  dim=32 (Pathion): 210 assessor pairs
+  V_k rank = 1, singular values:
+    sv[ 0] = 2.033735e0
+  Effective rank summary:
+    thresh=1e-4: dim16_rank=6, dim32_rank=1
+    thresh=1e-6: dim16_rank=6, dim32_rank=1
+    thresh=1e-8: dim16_rank=6, dim32_rank=1
+    thresh=1e-10: dim16_rank=6, dim32_rank=1
+  Consistency check: extract_vk_basis(16) matches extract_v6_basis: OK
+  === SEDENION UNIQUENESS EVIDENCE ===
+  dim=16: rank=6, assessors=42
+  dim=32: rank=1, assessors=210
+  dim=64 (Chingon): 930 assessor pairs
+  V_k rank = 0, singular values:
+  === SEDENION UNIQUENESS EVIDENCE ===
+  dim=16: rank=6, assessors=42
+  dim=32: rank=1, assessors=210
+  dim=64: rank=0, assessors=930
+  Pattern: 6 -> 1 -> 0 (rank drops with doubling).
+  dim=64 rank=0: Frobenius noise guard triggered (sv_max/||G_x||_F < 1e-8).
+  The sedenion (dim=16) is the unique CD dimension with rank-6
+  assessor complement -- exactly the dimension needed for
+  independent 3-angle + 3-mass steering of flavor physics.
+ok
+
+## test_pmns_4d_optimum_regression
+--- 4D OPTIMUM REGRESSION ---
+  theta_12 = 33.8422 deg (expected ~33.84)
+  theta_13 = 8.5635 deg (expected ~8.56)
+  theta_23 = 48.7345 deg (expected ~48.74)
+  PASS: 4D optimum regression
+ok
+
+## test_pmns_gauss_newton_regression
+--- GAUSS-NEWTON REGRESSION ---
+  t_solar = 1.3472, t_atmo = 2.2471
+  theta_12 = 33.3622 deg (expected ~33.36)
+  theta_13 = 8.5409 deg (expected ~8.54)
+  theta_23 = 49.0019 deg (expected ~48.99)
+  score = 2.060681e-6
+  PASS: Gauss-Newton regression
+ok
+
+## test_pmns_offdiag_two_param
+--- PMNS TWO-PARAMETER OFF-DIAGONAL SCAN ---
+  Best (alpha_ch, alpha_nu) = (3.7500, 1.3000)
+  theta_12 = 28.54 deg (PDG: 33.41)
+  theta_13 = 8.63 deg (PDG: 8.54)
+  theta_23 = 47.07 deg (PDG: 49.00)
+  Weighted score: 0.026063
+ok
+
+## test_pmns_selector_pair_scan
+--- PMNS SELECTOR PAIR SCAN ---
+Splitting pairs: 21
+Total combos: 420
+Best PMNS selector pair:
+  Charged lepton: (e_11, e_12)
+  Neutrino:       (e_7, e_8)
+  theta_12 = 29.19 deg (PDG: 33.41)
+  theta_13 = 8.64 deg (PDG: 8.54)
+  theta_23 = 32.32 deg (PDG: 49.00)
+  Score: 0.131972
+  U_PMNS:
+    [0.863146, 0.482100, 0.150192]
+    [-0.482186, 0.698616, 0.528614]
+    [0.149918, -0.528691, 0.835470]
+  Neutrino masses (arb. units): [2.064968, 6.606546, 16.977056]
+  Charged lepton masses: [2.436000, 8.434486, 22.057005]
+  delta_m21^2 = 3.938236e1
+  delta_m31^2 = 2.839563e2
+  ratio delta_m21^2 / delta_m31^2 = 0.1387 (PDG ~ 0.030)
+--- TOP-5 PMNS SELECTOR PAIRS ---
+  #1: ch=(e_11,e_12), nu=(e_7,e_8) | t12=29.2, t13=8.6, t23=32.3 | score=0.1320
+  #2: ch=(e_10,e_12), nu=(e_6,e_8) | t12=29.2, t13=8.6, t23=32.3 | score=0.1320
+  #3: ch=(e_9,e_12), nu=(e_5,e_8) | t12=29.2, t13=8.6, t23=32.3 | score=0.1320
+  #4: ch=(e_7,e_8), nu=(e_11,e_12) | t12=26.9, t13=14.8, t23=31.3 | score=0.7053
+  #5: ch=(e_6,e_8), nu=(e_10,e_12) | t12=26.9, t13=14.8, t23=31.3 | score=0.7053
+--- CKM vs PMNS STRUCTURAL COMPARISON ---
+  PMNS best: ch=(e_11,e_12), nu=(e_7,e_8)
+  CKM  best: up=(e_11,e_12), down=(e_10,e_11)
+  theta_12 ratio (PMNS/CKM): 2.06 (observed: 2.57)
+  theta_23 ratio (PMNS/CKM): 12.83 (observed: 20.42)
+  theta_13 ratio (PMNS/CKM): 39.26 (observed: 39.91)
+ok
+
+## test_pmns_two_param_baseline_regression
+--- PMNS TWO-PARAM BASELINE REGRESSION ---
+  theta_12 = 28.5439 deg (expected ~28.5)
+  theta_13 = 8.6295 deg (expected ~8.63)
+  theta_23 = 47.0749 deg (expected ~47.1)
+  perm_u = [0, 2, 1], perm_d = [0, 2, 1]
+  PASS: all regression checks satisfied
+ok
+
+## test_pmns_v6_corrected_regression
+--- V_6-CORRECTED PMNS REGRESSION ---
+  theta_12 = 33.4159 deg (expected ~33.42)
+  theta_13 = 8.6299 deg (expected ~8.63)
+  theta_23 = 47.0750 deg (expected ~47.08)
+  PASS: V_6-corrected PMNS regression
+ok
+
+## test_s3_action_on_v6_and_lift_derivation
+--- S_3 ACTION ON ASSESSOR SPACE (42D) ---
+  ||psi^3 - I||  = 7.461019e2
+  ||eps^2 - I||  = 1.179067e2
+  ||eps*psi - psi^2*eps|| = 6.004748e2
+  V_6 basis: 6x42, singular values: [3.419971130235694, 3.4199711302356937, 3.419971130235691, 3.4199711302356897, 3.419971130235689, 3.41997113023568
+--- S_3 CHARACTERS ON V_6 ---
+  chi(e)       = 6.000000
+  chi(psi)     = -1.329114
+  chi(psi^2)   = 0.294424
+  chi(eps)     = -1.594937
+  chi(eps*psi) = 0.353309
+  V_6 S_3 relation checks:
+    ||psi^3 - I|| on V_6 = 2.476116e0
+    ||eps^2 - I|| on V_6 = 2.276405e0
+    Faithful S_3 action on V_6: false
+--- S_3 IRREP DECOMPOSITION OF V_6 ---
+  n_trivial  = -0.2405
+  n_sign     = 1.3544
+  n_standard = 2.4430
+  check: -0.24050632911391623 + 1.3544303797468389 + 2*2.4430379746835387 = 6.0000 (should be 6)
+--- Sym_3(R) IRREP DECOMPOSITION ---
+  n_trivial  = 2.0000
+  n_sign     = 0.0000
+  n_standard = 2.0000
+--- CENTRAL THEOREM: dim Hom_{S_3}(V_6, Sym_3) ---
+  = -0.2405 * 2.0000 + 1.3544 * 0.0000 + 2.4430 * 2.0000
+  = 4.4051
+  RESULT: dim Hom_{S_3}(V_6, Sym_3) = 4
+  Equivariant lifts EXIST. Characterize the intertwiner space.
+  WARNING: S_3 action is NOT faithful on V_6.
+  psi^3 != I means the induced action is not a true S_3 representation.
+  The non-equivariance result is PROVISIONAL on the current action.
+  A triad/incidence-level S_3 action may give different results.
+  Eigenvalues of psi on V_6: [-0.22151898734176398, -0.22151898734177491, -0.22151898734176842, -0.22151898734176592, -0.2215189873417713, -0.22151898
+  Eigenvalues of eps on V_6: [-0.26582278481012844, -0.26582278481013155, -0.26582278481012134, -0.26582278481012406, -0.2658227848101232, -0.26582278
+ok
+
+## test_s3_intertwiner_analysis
+--- S_3 INTERTWINER ANALYSIS ---
+  rho_V6(psi) matrix (6x6):
+    [ -0.2215,   0.0000,   0.0000,  -0.0000,  -0.0000,  -0.0000]
+    [  0.0000,  -0.2215,   0.0000,  -0.0000,  -0.0000,  -0.0000]
+    [  0.0000,  -0.0000,  -0.2215,   0.0000,   0.0000,  -0.0000]
+    [ -0.0000,  -0.0000,  -0.0000,  -0.2215,   0.0000,   0.0000]
+    [ -0.0000,  -0.0000,   0.0000,   0.0000,  -0.2215,  -0.0000]
+    [ -0.0000,   0.0000,   0.0000,   0.0000,  -0.0000,  -0.2215]
+  |rho_V6(psi)| = 0.542608
+  |psi^3 - I| = 2.476116e0 (should be ~0 for order-3)
+  rho_Sym3(psi) matrix (6x6, generation permutation):
+    [  0.0,   0.0,   1.0,   0.0,   0.0,   0.0]
+    [  1.0,   0.0,   0.0,   0.0,   0.0,   0.0]
+    [  0.0,   1.0,   0.0,   0.0,   0.0,   0.0]
+    [  0.0,   0.0,   0.0,   0.0,   1.0,   0.0]
+    [  0.0,   0.0,   0.0,   0.0,   0.0,   1.0]
+    [  0.0,   0.0,   0.0,   1.0,   0.0,   0.0]
+  |psi^3 - I| on Sym_3 = 0.000000e0
+  === S_3 INTERTWINING EQUATION ===
+  Constraint matrix: 72x36
+  Singular values (last 10):
+    sigma[26] = 1.370777e0
+    sigma[27] = 1.370777e0
+    sigma[28] = 1.370777e0
+    sigma[29] = 1.370777e0
+    sigma[30] = 1.370777e0
+    sigma[31] = 1.370777e0
+    sigma[32] = 1.370777e0
+    sigma[33] = 1.370777e0
+    sigma[34] = 1.370777e0
+    sigma[35] = 1.370777e0
+  Null space dimension: 0 (1 = unique equivariant map up to scale)
+  No intertwiner exists: V_6 and Sym_3(R) carry incompatible S_3 representations.
+ok
+
+## test_v6_2d_constrained_scan
+--- V_6 2D CONSTRAINED SCAN ---
+  u_solar = [0.3081, -0.2645, 0.4207, -0.2300, -0.6297, 0.4568]
+  u_atmo  = [-0.1614, 0.4644, -0.0127, 0.7443, -0.3333, 0.3049]
+  Solar direction sensitivity:
+    g_12.u = 2.504010 (solar)
+    g_13.u = 5.745404e-15 (reactor)
+    g_23.u = 2.609024e-15 (atmospheric)
+  Atmospheric direction sensitivity:
+    g_12.u = -0.439717 (solar cross-talk)
+    g_13.u = 5.051515e-15 (reactor)
+    g_23.u = 3.719112 (atmospheric)
+  u_solar . u_atmo = -2.775558e-17 (orthogonality)
+  2D scan (t1=solar, t2=atmo):
+      t1     t2   theta_12   theta_13   theta_23      score
+  === 2D CONSTRAINED OPTIMUM ===
+  t1_solar = 2.4900, t2_atmo = 0.1100
+  theta_12 = 33.3736 deg (PDG: 33.41, error: 0.11%)
+  theta_13 = 8.5174 deg (PDG: 8.54, error: 0.26%)
+  theta_23 = 47.3965 deg (PDG: 49.00, error: 3.27%)
+  Combined score: 0.001107
+  Full 4-parameter model:
+    alpha_ch = 3.75
+    alpha_nu = 1.30
+    t_solar  = 2.4900
+    t_atmo   = 0.1100
+ok
+
+## test_v6_alpha_modulated_jacobian
+--- V_6 ALPHA-MODULATED JACOBIAN ---
+  beta=0: theta_12=28.5439, theta_13=8.6295, theta_23=47.0749
+  Gradient magnitudes:
+    |g_12| = 37.946862
+    |g_13| = 65.010680
+    |g_23| = 26.360849
+    cos(g_12, g_13) = 0.980279
+    g_12 = [-11.1896, -19.2229, -12.5846, -6.1787, 17.2771, -21.2177]
+    g_13 = [-14.5407, -31.8940, -16.8790, -21.6107, 29.3943, -37.1724]
+    g_23 = [-1.9761, -10.8982, -2.7943, -15.8714, 10.5880, -14.1564]
+  Constrained solar direction:
+    u_opt = [-0.4336, 0.0227, -0.4920, -0.4318, -0.0072, 0.6189]
+    g_12 . u = 0.019656 (solar sensitivity)
+    g_13 . u = -0.000000 (reactor leakage)
+    g_23 . u = -0.000000 (atmospheric leakage)
+    Residual fraction = 5.179754e-4 (0.05% outside constraint plane)
+  Rank-2 lock persists under alpha modulation.
+  Residual fraction 5.179754e-4 is below threshold 0.001.
+ok
+
+## test_v6_constrained_solar_scan
+--- V_6 CONSTRAINED SOLAR SCAN ---
+  u_opt = [-0.4149, -0.0063, -0.4655, -0.4210, 0.0424, 0.6574]
+  g_12 . u = 0.000150 (solar sensitivity)
+  g_13 . u = -0.000000 (should be ~0)
+  g_23 . u = -0.000000 (should be ~0)
+  |g_12| = 3.2881, residual fraction = 4.568007e-5
+  g_12 is 100.00% in the constraint plane
+         t   theta_12   theta_13   theta_23        d_t13    d_t12_pdg
+    -10.00    28.5433     8.6269    47.0725       0.0869       4.8667
+     -9.00    28.5434     8.6272    47.0728       0.0872       4.8666
+     -8.00    28.5434     8.6274    47.0730       0.0874       4.8666
+     -7.00    28.5435     8.6277    47.0732       0.0877       4.8665
+     -6.00    28.5436     8.6279    47.0735       0.0879       4.8664
+     -5.00    28.5436     8.6282    47.0737       0.0882       4.8664
+     -4.00    28.5437     8.6284    47.0739       0.0884       4.8663
+     -3.00    28.5437     8.6287    47.0742       0.0887       4.8663
+     -2.00    28.5438     8.6290    47.0744       0.0890       4.8662
+     -1.00    28.5438     8.6292    47.0747       0.0892       4.8662
+      0.00    28.5439     8.6295    47.0749       0.0895       4.8661
+      1.00    28.5440     8.6297    47.0751       0.0897       4.8660
+      2.00    28.5440     8.6300    47.0754       0.0900       4.8660
+      3.00    28.5441     8.6302    47.0756       0.0902       4.8659
+      4.00    28.5441     8.6305    47.0759       0.0905       4.8659
+      5.00    28.5442     8.6308    47.0761       0.0908       4.8658
+      6.00    28.5442     8.6310    47.0763       0.0910       4.8658
+      7.00    28.5443     8.6313    47.0766       0.0913       4.8657
+      8.00    28.5444     8.6315    47.0768       0.0915       4.8656
+      9.00    28.5444     8.6318    47.0770       0.0918       4.8656
+     10.00    28.5445     8.6320    47.0773       0.0920       4.8655
+  === CONSTRAINED SOLAR CORRECTION ===
+  t_optimal = 10.0000
+  theta_12 = 28.5445 deg (PDG: 33.41, error: 14.56%)
+  theta_13 = 8.6320 deg (PDG: 8.54, error: 1.08%)
+  theta_23 = 47.0773 deg (PDG: 49.00, error: 3.92%)
+  Projected solar sensitivity: 0.0002 deg/unit
+  Effective range for theta_13 < 0.5 deg: t in [-50.00, 50.00]
+ok
+
+## test_v6_jacobian_solar_selectivity
+--- V_6 JACOBIAN SOLAR SELECTIVITY ---
+  V_6 basis rank: 6
+  Singular values: [3.420, 3.420, 3.420, 3.420, 3.420, 3.420]
+  beta=0 baseline: theta_12=28.5439, theta_13=8.6295, theta_23=47.0749
+  eps = 0.010:
+    g_12 = [-2.7554, -3.6600, -2.7707, 0.4343, 2.6851, -10.0891]
+    g_13 = [0.8379, 1.1130, 0.8425, -0.1321, -0.8165, 3.0679]
+    g_23 = [1.8457, 2.4517, 1.8559, -0.2909, -1.7986, 6.7582]
+  eps = 0.050:
+    g_12 = [-2.7554, -3.6600, -2.7706, 0.4343, 2.6850, -10.0879]
+    g_13 = [0.8379, 1.1129, 0.8425, -0.1321, -0.8165, 3.0660]
+    g_23 = [1.8457, 2.4516, 1.8559, -0.2909, -1.7986, 6.7563]
+  eps = 0.100:
+    g_12 = [-2.7553, -3.6598, -2.7706, 0.4343, 2.6850, -10.0843]
+    g_13 = [0.8377, 1.1126, 0.8424, -0.1321, -0.8163, 3.0601]
+    g_23 = [1.8456, 2.4513, 1.8558, -0.2909, -1.7984, 6.7503]
+  Stability (eps[0] vs eps[1]):
+    g_12 angle: 0.00 deg
+    g_13 angle: 0.01 deg
+    g_23 angle: 0.01 deg
+  Stability (eps[0] vs eps[2]):
+    g_12 angle: 0.01 deg
+    g_13 angle: 0.06 deg
+    g_23 angle: 0.03 deg
+  Stability (eps[1] vs eps[2]):
+    g_12 angle: 0.01 deg
+    g_13 angle: 0.04 deg
+    g_23 angle: 0.02 deg
+  === OPTIMAL SOLAR DIRECTION ===
+  u = [0.3798, 0.1452, 0.6624, 0.4896, 0.3195, -0.2324]
+  Score S(u) = -0.002706
+  g_12 . u = 0.0017 (solar sensitivity)
+  g_13 . u = -0.0002 (reactor leakage)
+  g_23 . u = -0.0009 (atmospheric leakage)
+ok
+
+## test_v6_joint_4d_optimization
+--- JOINT 4D OPTIMIZATION ---
+  Coarse grid: 338 points evaluated
+  Best coarse: alpha_ch=2.50, alpha_nu=1.40, t1=1.96, t2=2.97
+    theta_12 = 35.5344 (error 6.36%)
+    theta_13 = 8.5073 (error 0.38%)
+    theta_23 = 49.2142 (error 0.44%)
+    Score = 0.004077
+  Fine grid: 441 points evaluated
+  === JOINT 4D OPTIMUM ===
+  alpha_ch = 3.00
+  alpha_nu = 1.35
+  t_solar  = 1.35
+  t_atmo   = 2.24
+  theta_12 = 33.3611 deg (PDG: 33.41, error: 0.15%)
+  theta_13 = 8.5409 deg (PDG: 8.54, error: 0.01%)
+  theta_23 = 48.9898 deg (PDG: 49.00, error: 0.02%)
+  Combined score: 0.000002
+  Previous 4-param score (3.75, 1.30, 2.49, 0.11): 0.001095
+  Improvement: 499.3x
+ok
+
+## test_v6_solar_1d_scan
+--- V_6 SOLAR 1D SCAN ---
+  Optimal direction u = [0.3798, 0.1452, 0.6624, 0.4896, 0.3195, -0.2324]
+         t   theta_12   theta_13   theta_23      score
+    -10.00    28.5245     8.6354    47.0879     4.8855
+     -9.00    28.5264     8.6348    47.0866     4.8836
+     -8.00    28.5284     8.6342    47.0853     4.8816
+     -7.00    28.5303     8.6336    47.0840     4.8797
+     -6.00    28.5323     8.6330    47.0827     4.8777
+     -5.00    28.5342     8.6324    47.0814     4.8758
+     -4.00    28.5361     8.6318    47.0801     4.8739
+     -3.00    28.5381     8.6312    47.0788     4.8719
+     -2.00    28.5400     8.6307    47.0775     4.8700
+     -1.00    28.5420     8.6301    47.0762     4.8680
+      0.00    28.5439     8.6295    47.0749     4.8661
+      1.00    28.5458     8.6289    47.0736     4.8642
+      2.00    28.5478     8.6283    47.0723     4.8622
+      3.00    28.5497     8.6277    47.0710     4.8603
+      4.00    28.5517     8.6271    47.0697     4.8583
+      5.00    28.5536     8.6265    47.0684     4.8564
+      6.00    28.5555     8.6259    47.0671     4.8545
+      7.00    28.5575     8.6253    47.0658     4.8525
+      8.00    28.5594     8.6248    47.0645     4.8506
+      9.00    28.5614     8.6242    47.0632     4.8486
+     10.00    28.5633     8.6236    47.0619     4.8467
+  Best-point mass matrices:
+  M_ch = [
+    [17.764464, 8.312500, 8.312500]
+    [8.312500, 9.600527, 8.312500]
+    [8.312500, 8.312500, 5.562500]
+  ]
+  M_nu = [
+    [7.397234, 0.839433, 0.836211]
+    [0.839433, 13.813836, 0.834278]
+    [0.836211, 0.834278, 4.437500]
+  ]
+  === BEST V_6 SOLAR CORRECTION (1D SCAN) ===
+  t_optimal = 10.0000
+  beta = [3.7984, 1.4516, 6.6245, 4.8964, 3.1946, -2.3241]
+  theta_12 = 28.5633 deg (PDG: 33.41, error: 14.51%)
+  theta_13 = 8.6236 deg (PDG: 8.54, error: 0.98%)
+  theta_23 = 47.0619 deg (PDG: 49.00, error: 3.96%)
+  Verifying theta_13 stability at best point...
+ok
+
+## test_v6_tensor_element_lift_jacobian
+--- V_6 TENSOR ELEMENT LIFT JACOBIAN ---
+  |g_12| = 3.306084
+  |g_13| = 12.128485
+  |g_23| = 9.556089
+  cos(g_12, g_13) = 0.639268
+  g_12 = [0.1987, -2.5972, 0.5370, -0.0726, -1.7282, 0.9300]
+  g_13 = [-3.6943, -9.9310, -2.9963, 4.7662, -1.7101, -0.4580]
+  g_23 = [-3.2817, -5.4804, -2.2219, 6.2275, -2.4807, 0.8015]
+  Constrained solar direction:
+    u_opt = [0.3081, -0.2645, 0.4207, -0.2300, -0.6297, 0.4568]
+    g_12 . u = 2.504010 (solar sensitivity)
+    g_13 . u = 5.745404e-15 (reactor leakage)
+    g_23 . u = 2.609024e-15 (atmospheric leakage)
+    Residual fraction = 0.757394 (75.74% outside constraint plane)
+  RANK BROKEN! g_12 has 75.74% outside {g_13,g_23} plane.
+  Running constrained 1D solar scan...
+         t   theta_12   theta_13   theta_23
+     -5.00     7.3669     8.6141    47.0735
+     -4.50    10.2912     8.6221    47.0741
+     -4.00    13.0795     8.6251    47.0743
+     -3.50    15.6925     8.6267    47.0745
+     -3.00    18.1072     8.6276    47.0746
+     -2.50    20.3151     8.6282    47.0747
+     -2.00    22.3187     8.6286    47.0747
+     -1.50    24.1281     8.6289    47.0748
+     -1.00    25.7577     8.6292    47.0748
+     -0.50    27.2241     8.6293    47.0749
+      0.00    28.5439     8.6295    47.0749
+      0.50    29.7332     8.6296    47.0749
+      1.00    30.8070     8.6297    47.0750
+      1.50    31.7786     8.6298    47.0750
+      2.00    32.6601     8.6298    47.0750
+      2.50    33.4619     8.6299    47.0750
+      3.00    34.1934     8.6299    47.0750
+      3.50    34.8624     8.6300    47.0750
+      4.00    35.4762     8.6300    47.0751
+      4.50    36.0406     8.6301    47.0751
+      5.00    36.5611     8.6301    47.0751
+  === TENSOR ELEMENT SOLAR CORRECTION ===
+  t_optimal = 2.4700
+  theta_12 = 33.4159 deg (PDG: 33.41, error: 0.02%)
+  theta_13 = 8.6299 deg (PDG: 8.54, error: 1.05%)
+  theta_23 = 47.0750 deg (PDG: 49.00, error: 3.93%)
+ok
+
+test result: ok. 71 passed; 0 failed; 0 ignored; 0 measured; 620 filtered out; finished in 2.37s

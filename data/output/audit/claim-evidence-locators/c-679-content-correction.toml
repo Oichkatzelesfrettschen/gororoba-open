@@ -1,0 +1,5 @@
+claim_id = "C-679"
+expected_statement = "Imbalance Attractor Kubo Enhancement: At the Cayley-Dickson imbalance attractor imbalance f=3/8=0.375, the Drude weight suppression ratio g(lambda) = D_S(0)/D_S(lambda) equals 83.4x for dim=8 at T=0.5. This provides first-principles physical grounding for the imbalance attractor coupling strength previously derived from algebraic arguments alone."
+expected_where_stated = "data/kubo_transport/coupling_analysis.toml"
+statement = "Imbalance Attractor Kubo Enhancement: At the Cayley-Dickson imbalance attractor imbalance f=3/8=0.375, the Drude weight suppression ratio g(lambda) = D_S(0)/D_S(lambda) equals 83.4x for dim=8 at T=0.5. This provides first-principles physical grounding for the imbalance attractor coupling strength previously derived from algebraic arguments alone."
+where_stated = "data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84"

@@ -1,0 +1,44 @@
+gororoba-open f16db0b88 with pdg-order.patch: cargo test --release -p algebra_experimental --lib -- test_v6_2d_constrained_scan test_delta_cp_sign_systematics --include-ignored --nocapture --test-threads=1
+
+## test_v6_2d_constrained_scan
+--- V_6 2D CONSTRAINED SCAN ---
+  u_solar = [0.3081, -0.2645, 0.4207, -0.2300, -0.6297, 0.4568]
+  u_atmo  = [0.1614, -0.4644, 0.0127, -0.7443, 0.3333, -0.3049]
+  Solar direction sensitivity:
+    g_12.u = 2.504010 (solar)
+    g_13.u = 1.332268e-15 (reactor)
+    g_23.u = 9.992007e-16 (atmospheric)
+  Atmospheric direction sensitivity:
+    g_12.u = 0.439717 (solar cross-talk)
+    g_13.u = -9.159340e-15 (reactor)
+    g_23.u = 3.719112 (atmospheric)
+  u_solar . u_atmo = -2.775558e-17 (orthogonality)
+  2D scan (t1=solar, t2=atmo):
+      t1     t2   theta_12   theta_13   theta_23      score
+  === 2D CONSTRAINED OPTIMUM ===
+  t1_solar = 0.6500, t2_atmo = 2.0900
+  theta_12 = 31.3913 deg (PDG: 33.41, error: 6.04%)
+  theta_13 = 8.5721 deg (PDG: 8.54, error: 0.38%)
+  theta_23 = 50.9098 deg (PDG: 49.00, error: 3.90%)
+  Combined score: 0.005241
+  Full 4-parameter model:
+    alpha_ch = 3.75
+    alpha_nu = 1.30
+    t_solar  = 0.6500
+    t_atmo   = 2.0900
+ok
+
+## test_delta_cp_sign_systematics
+--- delta_CP SIGN SYSTEMATICS (8 combinations) ---
+     sel swap  eps |      t12      t13      t23 |        |J|    delta
+  (7,8) false false |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (7,8) false true |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (7,8) true false |    38.45     0.06     1.79 |   4.869e-6    161.8
+  (7,8) true true |    38.45     0.06     1.79 |   4.869e-6    161.8
+  (8,7) false false |    38.45     0.06     1.79 |   4.869e-6    161.8
+  (8,7) false true |    38.45     0.06     1.79 |   4.869e-6    161.8
+  (8,7) true false |    32.78    13.35    45.37 |   4.968e-2     86.9
+  (8,7) true true |    32.78    13.35    45.37 |   4.968e-2     86.9
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 767 filtered out; finished in 1.08s

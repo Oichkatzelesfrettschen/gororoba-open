@@ -1,0 +1,5 @@
+claim_id = "C-018"
+expected_statement = "\"Wheels\" (Carlstrom) are commutative monoid-based structures <H,0,1,+,*,/> with a total reciprocal operation and defining axioms (1)-(8) (Carlstrom 2001, Definition 1.1) that provide division-by-zero semantics without partiality."
+expected_where_stated = "`docs/WHEELS_DIVISION_BY_ZERO.md`, convos \"wheel\" mentions"
+statement = "\"Wheels\" (Carlstrom) are commutative monoid-based structures <H,0,1,+,*,/> with a total reciprocal operation and defining axioms (1)-(8) (Carlstrom 2001, Definition 1.1) that provide division-by-zero semantics without partiality."
+where_stated = "`docs/WHEELS_DIVISION_BY_ZERO.md`, convos \"wheel\" mentions; docs/WHEELS_DIVISION_BY_ZERO.md is git blob 0b71fee29737cfe57fba5e75fcaedf53f54a51fb"

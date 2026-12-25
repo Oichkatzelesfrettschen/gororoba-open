@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1417-clause-differs-from-the-files"
+source_claim_id = "C-1417"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'the maximum spread between regimes of the Fourier-based algebraic conditions is 0.012'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file gives 0.0044 for sl2_partner, the largest of the four, and 0.0038 for Albert_J3O, the condition that the claim names with means 0.479 and 0.483."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "322e449348f92aff1a58ad925113bf50e4b829e1896852a929091c37858b5f4f"
+expected_claim_id_max = 1821
+
+[[successor]]
+proposal_key = "regime-spread-of-the-algebraic-conditions-is-0-0044"
+statement = "In the retained run the means of the four algebraic conditions differ between the regimes full_sample, face_on and mass_Q3 by at most 0.0044 (sl2_partner), and those of the no-harmonics ablation by 0.124."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of experiments/manga_zd_null/main.py, git blob ccf7d24e3dfb."
+required_falsifier = "A spread computed from the retained file that differs from the stated one falsifies the statement."
+where_stated = ["experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f", "data/output/audit/manga-null-run/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+predecessor_relation_kind = "narrows"

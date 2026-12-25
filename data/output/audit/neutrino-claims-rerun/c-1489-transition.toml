@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1489-clause-differs-from-the-rerun"
+source_claim_id = "C-1489"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'psi acts as the scalar 0.25 on V_6'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Both commits print rho_V6(psi) = -0.2215 times the identity, the value that C-1502 states. The printed norm of psi^3 - I is 2.476, so the projected psi has no order 3 and gives no representation of S_3 on V_6."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "8235e7b8f1f2ba81bb6edbc69383854e7574d89e6ba548a59046bd0363216e65"
+expected_claim_id_max = 1812
+
+[[successor]]
+proposal_key = "v6-reducible-under-su3-and-psi-scalar-minus-0-2215"
+statement = "The eight generators of the SU(3) stabilizer act on V_6 with Frobenius norm 0.436 each, and their Casimir is not a multiple of the identity, so V_6 is reducible under su(3). The projection of psi to V_6 is -0.2215 times the identity, its cube differs from the identity, and the linear intertwining equations between it and the generation permutation on Sym_3(R) have only the zero solution."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A Casimir proportional to the identity, a projected psi with another scalar, or a nonzero solution of the intertwining equations falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs::test_intertwiner_analysis", "crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs::test_s3_intertwiner_analysis", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

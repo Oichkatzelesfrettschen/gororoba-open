@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1496-clause-differs-from-the-rerun"
+source_claim_id = "C-1496"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'for all k = 1..7 the two values of |J_CP| lie within 3 percent of each other'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Both commits print |J_CP| = 2.4004e-4 for the 6D action and 2.0281e-4 for the 16D action at k = 2 and k = 6, a difference of 16 percent of the larger value. The tests check none of the reasons that the claim gives for the agreement."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "a3c4f07d2db7b64c1a8142a3ea528c9a495fe1acddab1787dc552a129a2ab41b"
+expected_claim_id_max = 1814
+
+[[successor]]
+proposal_key = "jk-6d-and-16d-agree-for-five-of-seven-embeddings"
+statement = "The 6D and the full 16D action of J_k give the same |J_CP| = 8.4909e-3 at k = 3 and 4, values within 3 percent of each other at k = 1, 5 and 7, and values 16 percent apart (2.4004e-4 and 2.0281e-4) at k = 2 and 6. No embedding brings |J_CP| above 8.8e-3 in this phase-only scan."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A pair of values at k = 2 or 6 within 3 percent, or a pair at another k farther apart than 3 percent, falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_cp_violation_jk_dimension_comparison", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

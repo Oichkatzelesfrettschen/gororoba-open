@@ -1,0 +1,35 @@
+diff --git a/crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs b/crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs
+index f18bcc2f4..9ea3eca3c 100644
+--- a/crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs
++++ b/crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs
+@@ -699,7 +699,11 @@ fn test_v6_2d_constrained_scan() {
+     let eig_ch_0 = m_ch_0.self_adjoint_eigen(faer::Side::Lower).unwrap();
+     let eig_nu_0 = m_nu_0.self_adjoint_eigen(faer::Side::Lower).unwrap();
+     let u_raw_0 = eig_ch_0.U().transpose() * eig_nu_0.U();
+-    let (_, perm_u, perm_d) = crate::quark_sector::extract_ckm_permutation_aware(&u_raw_0);
++    // Rows stand in charged-lepton mass order: the eigenvalues ascend in absolute value.
++    let masses = eig_ch_0.S().column_vector();
++    assert!(masses[0].abs() < masses[1].abs() && masses[1].abs() < masses[2].abs());
++    let perm_u = [0usize, 1, 2];
++    let perm_d = crate::quark_sector::align_pmns_columns(&u_raw_0).col_perm();
+ 
+     let compute_angles = |beta: &[f64; 6]| -> (f64, f64, f64) {
+         let (m_ch, mut m_nu) =
+diff --git a/crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs b/crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs
+index 1e29f01d1..e8a190e4a 100644
+--- a/crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs
++++ b/crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs
+@@ -1043,8 +1043,11 @@ fn test_delta_cp_sign_systematics() {
+                 let eig_ch_0 = m_ch_real.self_adjoint_eigen(faer::Side::Lower).unwrap();
+                 let eig_nu_0 = m_nu_real.self_adjoint_eigen(faer::Side::Lower).unwrap();
+                 let u_raw_0 = eig_ch_0.U().transpose() * eig_nu_0.U();
+-                let (_, perm_u, perm_d) =
+-                    crate::quark_sector::extract_ckm_permutation_aware(&u_raw_0);
++                // Rows stand in charged-lepton mass order: the eigenvalues ascend in absolute value.
++                let masses = eig_ch_0.S().column_vector();
++                assert!(masses[0].abs() < masses[1].abs() && masses[1].abs() < masses[2].abs());
++                let perm_u = [0usize, 1, 2];
++                let perm_d = crate::quark_sector::align_pmns_columns(&u_raw_0).col_perm();
+ 
+                 let nu_a = MajoranaMode {
+                     gamma_index: nu_pair.0 - 1,

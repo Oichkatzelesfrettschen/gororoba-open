@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1478-clause-differs-from-the-rerun"
+source_claim_id = "C-1478"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'theta_23 = 47.08 degrees, and all three angles lie within 4 percent of the PDG values'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Commit dc254c3f3 replaced the order rule in the cited test. The old rule takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The new rule keeps the charged leptons in mass order and sorts the columns by descending |U_e|. The two values of theta_23, 47.07 and 42.93, sum to 90 degrees. At f16db0b88 the corrected point gives 42.93, 12.4 percent below 49.0, and the test test_pmns_v6_corrected_regression expects that value."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "4f9332864555009bf15db89dc181baad5ace837e3164cdb4d38862cc4ebe843c"
+expected_claim_id_max = 1811
+
+[[successor]]
+proposal_key = "tensor-lift-breaks-the-rank-lock-with-theta23-42-93"
+statement = "The TensorElementLift, a partition of the 42 assessors into six blocks of seven, breaks the rank-2 Jacobian lock: 75.7 percent of the theta_12 gradient lies outside the plane of the theta_13 and theta_23 gradients. At t = 2.47 along the constrained direction theta_12 = 33.42 and theta_13 = 8.63 degrees lie within 1.1 percent of the PDG values, and theta_23 = 42.93 degrees lies 12.4 percent below 49.0."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A residual fraction below 0.7, or an angle at t = 2.47 more than 0.5 degrees from the stated value, falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_tensor_element_lift_jacobian", "crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_pmns_v6_corrected_regression", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

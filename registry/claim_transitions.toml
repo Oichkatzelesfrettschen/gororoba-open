@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 255
+event_count = 270
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5531,4 +5531,349 @@ transition_spec_sha256 = "7f303fb6c53c36193524c75651391ffecda2fca71f5aae753147d4
 [[transition.successors]]
 proposal_key = "idct8-butterfly-equals-dense-under-reflection-symmetry"
 canonical_claim_id = "C-1809"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 256
+transition_key = "c-1462-clause-differs-from-the-rerun"
+source_claim_id = "C-1462"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the charged lepton optimal selector is the CKM up-type selector, which confirms the SU(5) prediction'. A differing value falsifies the claim as worded."
+rationale = "The scan over 420 assignments gives three assignments the lowest score 0.1320: (e_9,e_12) with (e_5,e_8), (e_10,e_12) with (e_6,e_8), and (e_11,e_12) with (e_7,e_8). The scan of 941375b41 lists the third first and the scan of f16db0b88 lists the first, so the order of a tie chose the selector of the claim."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "b8bfcfcf6015e03ee187498447fa9aff939605f76cea58d86be6cd6131bf2697"
+
+[[transition.successors]]
+proposal_key = "ckm-up-type-pair-ties-in-the-pmns-scan"
+canonical_claim_id = "C-1810"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 257
+transition_key = "c-1464-clause-differs-from-the-rerun"
+source_claim_id = "C-1464"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'theta_23 = 47.1 degrees at alpha_ch = 3.75 and alpha_nu = 1.30'. A differing value falsifies the claim as worded."
+rationale = "The cited scan takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The scan prints 47.07 at (3.75, 1.30) at 941375b41, and at f16db0b88 its best point is another, (3.90, 1.30) with 46.89. With the charged leptons in mass order and the columns in descending |U_e|, two other tests give 42.93 at (3.75, 1.30), the complement of 47.07 to 90 degrees and 12.4 percent below 49.0."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "0b9a981b71e0ea2ef414eebd61a28efbcc190e7c402b56ae09d6a14925bec640"
+
+[[transition.successors]]
+proposal_key = "theta23-at-the-two-parameter-point-in-pdg-order"
+canonical_claim_id = "C-1811"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 258
+transition_key = "c-1478-clause-differs-from-the-rerun"
+source_claim_id = "C-1478"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'theta_23 = 47.08 degrees, and all three angles lie within 4 percent of the PDG values'. A differing value falsifies the claim as worded."
+rationale = "Commit dc254c3f3 replaced the order rule in the cited test. The old rule takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The new rule keeps the charged leptons in mass order and sorts the columns by descending |U_e|. The two values of theta_23, 47.07 and 42.93, sum to 90 degrees. At f16db0b88 the corrected point gives 42.93, 12.4 percent below 49.0, and the test test_pmns_v6_corrected_regression expects that value."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "69fb244609cd99d5e607c21ababdc3292daee895a02a5be7842f154b137f87cc"
+
+[[transition.successors]]
+proposal_key = "tensor-lift-breaks-the-rank-lock-with-theta23-42-93"
+canonical_claim_id = "C-1812"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 259
+transition_key = "c-1489-clause-differs-from-the-rerun"
+source_claim_id = "C-1489"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'psi acts as the scalar 0.25 on V_6'. A differing value falsifies the claim as worded."
+rationale = "Both commits print rho_V6(psi) = -0.2215 times the identity, the value that C-1502 states. The printed norm of psi^3 - I is 2.476, so the projected psi has no order 3 and gives no representation of S_3 on V_6."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "e202be814a738794bf07debcb99b4db7bcfe5b94675aebe804d45d62477e7134"
+
+[[transition.successors]]
+proposal_key = "v6-reducible-under-su3-and-psi-scalar-minus-0-2215"
+canonical_claim_id = "C-1813"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 260
+transition_key = "c-1490-clause-differs-from-the-rerun"
+source_claim_id = "C-1490"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the 2D scan reaches theta_12 = 33.37, theta_13 = 8.52 and theta_23 = 47.40 degrees'. A differing value falsifies the claim as worded."
+rationale = "The scan prints these angles at 941375b41. At f16db0b88 it accepts no grid point and passes, since it asserts nothing about the optimum. This test kept the CKM rule, whose maximum six orders share exactly, so rounding picks the order; the order at f16db0b88 puts theta_13 more than 0.5 degrees from 8.54 on the whole grid. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the scan ends at theta_12 = 31.39, theta_13 = 8.57 and theta_23 = 50.91."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "9673ba8ec20611100c1612cc730b6d82fc59b28732019851afa64ac1f4fd2e20"
+
+[[transition.successors]]
+proposal_key = "v6-two-direction-scan-in-pdg-order"
+canonical_claim_id = "C-1814"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 261
+transition_key = "c-1496-clause-differs-from-the-rerun"
+source_claim_id = "C-1496"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'for all k = 1..7 the two values of |J_CP| lie within 3 percent of each other'. A differing value falsifies the claim as worded."
+rationale = "Both commits print |J_CP| = 2.4004e-4 for the 6D action and 2.0281e-4 for the 16D action at k = 2 and k = 6, a difference of 16 percent of the larger value. The tests check none of the reasons that the claim gives for the agreement."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "372684c9ef8c58ae395497ec0d37d06d196a4c8662cbc396637a682c8c69723d"
+
+[[transition.successors]]
+proposal_key = "jk-6d-and-16d-agree-for-five-of-seven-embeddings"
+canonical_claim_id = "C-1815"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 262
+transition_key = "c-1508-clause-differs-from-the-rerun"
+source_claim_id = "C-1508"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the framework robustly predicts delta ~ 87-93 degrees'. A differing value falsifies the claim as worded."
+rationale = "Four of the eight combinations print 86.9 degrees. The other four print 161.8 at f16db0b88 and 128.8 at 941375b41, both outside the stated range, for a matrix with theta_23 below 2 degrees and |J| below 4e-5. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the test prints the eight rows of f16db0b88 again, so the order rule does not remove the second outcome."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "6db3f3fe781b693c597baff404bc27eeaa8d817e35d3eeb7acf414d10bc90af0"
+
+[[transition.successors]]
+proposal_key = "delta-cp-sign-combinations-give-86-9-or-a-collapsed-matrix"
+canonical_claim_id = "C-1816"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 263
+transition_key = "c-1390-clause-differs-from-the-files"
+source_claim_id = "C-1390"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause '79.7 percent of the peak bandwidth, 304 MB against 608 MB, and 3532 MLUPS for the FP16 pull kernel at 128^3'. A differing value falsifies the claim as worded."
+rationale = "The cited file gives A-A streaming at FP32 and 128^3 as 2153.86 MLUPS and 78.6 percent of 504 GB/s. It gives 304 MB for the A-A and for the ping-pong kernels. It gives the FP16 pull kernel 3378.52 MLUPS at 128^3; 3532.23 is the FP32 pull kernel at 32^3. The kernel times of 928, 949 and 966 us are medians in the retained profile table (A-A, pull and fused MRT); no FP32 kernel in it has a median of 1018 us, the time stated for the push kernel."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "5afacbf91c36fc494e8b98942e3f207725ddba19647cf5c1ec7c39a6a2916c61"
+
+[[transition.successors]]
+proposal_key = "a-a-streaming-leads-the-fp32-variants-at-128"
+canonical_claim_id = "C-1817"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 264
+transition_key = "c-1391-clause-differs-from-the-files"
+source_claim_id = "C-1391"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'only FP16_H2 shows an MRT slowdown'. A differing value falsifies the claim as worded."
+rationale = "The cited file also shows one at FP32, where the MRT form is slower for four kernels: pull 1860.20 against 1974.02, coarsened 1800.43 against 2015.45, tiled 1186.95 against 1205.98 and A-A 1979.22 against 2088.72. The seven ratios of the claim stand in the file. Each compares runs of 10 steps after 3 warm-up steps. In the retained run of 100 steps (30 for FP64) the same BGK kernels reach 1.04 to 3.8 times their 10-step figure, and in five of the seven tiers they exceed the 10-step MRT figure: INT8 5410.38 against 5142.06, FP8_e4m3 5526.96 against 5209.51, BF16 3419.57 against 3260.39, INT16 3552.99 against 3397.00, FP64 653.78 against 397.77."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "1abc98fb25ab15e1363b54a42fb03fd5c18905c7e2ee472eaaf32d19c430ebc3"
+
+[[transition.successors]]
+proposal_key = "mrt-against-bgk-order-is-open-in-the-retained-runs"
+canonical_claim_id = "C-1818"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 265
+transition_key = "c-1392-clause-differs-from-the-files"
+source_claim_id = "C-1392"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'INT8 MRT with A-A streaming takes 76 MB at 128^3, half the VRAM of ping-pong storage'. A differing value falsifies the claim as worded."
+rationale = "Both retained files list 76 MB at 128^3 for the INT8 kernels with two buffers, and 304 MB for the FP32 kernels with and without A-A streaming. They hold no A-A run below FP32, so the kernel that the claim ranks first has no run. The clause that MRT is free below FP16_H2 rests on C-1391; at FP32 with A-A streaming the MRT form is slower, 1979.22 against 2088.72 MLUPS."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "6d8c4a4a78fa5042ca6874b7850f2d4efca24a54f63ea33efeffe642d4f2910c"
+
+[[transition.successors]]
+proposal_key = "retained-throughput-by-precision-at-128"
+canonical_claim_id = "C-1819"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 266
+transition_key = "c-1411-clause-differs-from-the-files"
+source_claim_id = "C-1411"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause '660 runs produce zero false positives, all SNR well below 2.0, with 0.471 to 0.486 for the algebraic conditions'. A differing value falsifies the claim as worded."
+rationale = "The cited file holds the 660 runs. All 60 runs of the no-harmonics ablation have an SNR between 2.22 and 2.59, above the threshold of 2.0. The 240 runs of the four algebraic conditions span 0.458 to 0.491, and their twelve means 0.4704 to 0.4825."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "7beb4b5c2e0653a4cdf7bc2d1f51084bbbaa7d0be23b7fc1678312a4948b4b19"
+
+[[transition.successors]]
+proposal_key = "null-run-below-half-except-the-ablation"
+canonical_claim_id = "C-1820"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 267
+transition_key = "c-1412-clause-differs-from-the-files"
+source_claim_id = "C-1412"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'a mean difference against the baseline of +0.011, +0.009 and -0.001, and delta_snr = +0.17 at alpha = 5.0'. A differing value falsifies the claim as worded."
+rationale = "The cited file gives +0.0123, +0.0109 and +0.0007 against CD_ZD_D16 in the full sample, so the third sign differs, and it holds no run at alpha = 5.0. Its delta_snr field, the change within one run, is negative in all 180 injection runs."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "3719613811027e09fd54828c26d1e4c35ecb3d9aab8a461ee3542e006dd53803"
+
+[[transition.successors]]
+proposal_key = "injection-lowers-the-within-run-statistic"
+canonical_claim_id = "C-1821"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 268
+transition_key = "c-1417-clause-differs-from-the-files"
+source_claim_id = "C-1417"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'the maximum spread between regimes of the Fourier-based algebraic conditions is 0.012'. A differing value falsifies the claim as worded."
+rationale = "The cited file gives 0.0044 for sl2_partner, the largest of the four, and 0.0038 for Albert_J3O, the condition that the claim names with means 0.479 and 0.483."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "d98473899788374a9d45376a8f95404c85223abee8c58ad3448e35424a8ea9cb"
+
+[[transition.successors]]
+proposal_key = "regime-spread-of-the-algebraic-conditions-is-0-0044"
+canonical_claim_id = "C-1822"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 269
+transition_key = "c-1418-clause-differs-from-the-files"
+source_claim_id = "C-1418"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'random wavenumbers are statistically indistinguishable from the CD_ZD_D16 set'. A differing value falsifies the claim as worded."
+rationale = "The cited file gives a paired difference of 0.0019 with standard error 0.0001 over 20 seeds, about 20 standard errors, positive for every seed. The difference is small, 0.4 percent of the value, and it is resolved."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "8fb9a35f230de42282b52359bf0e5c614353e36c34bcccae2b3c776547087a61"
+
+[[transition.successors]]
+proposal_key = "random-wavenumbers-exceed-the-algebraic-set-by-0-4-percent"
+canonical_claim_id = "C-1823"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 270
+transition_key = "c-677-clause-differs-from-the-files"
+source_claim_id = "C-677"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'Gamma values range 0.10-0.14 at 16^3, 32^3 and 64^3'. A differing value falsifies the claim as worded."
+rationale = "The report of the 16^3 grid gives 0.355 to 0.388. The other two reports lie in the range of the claim, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. All fifteen runs are classified Undetermined, so the null result stands."
+unresolved_assumptions = ["The runs were not repeated."]
+evidence_artifact_ids = ["LOCAL-TX2-LATENCY-REPORTS"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_spec_sha256 = "cd956b83ae8b905668bcc8b03cd00b551b9aa967879eccc727febe7bffc798c0"
+
+[[transition.successors]]
+proposal_key = "tx2-latency-law-undetermined-exponent-varies-with-grid"
+canonical_claim_id = "C-1824"
 relation_kind = "narrows"

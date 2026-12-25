@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-677-clause-differs-from-the-files"
+source_claim_id = "C-677"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-TX2-LATENCY-REPORTS"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'Gamma values range 0.10-0.14 at 16^3, 32^3 and 64^3'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The report of the 16^3 grid gives 0.355 to 0.388. The other two reports lie in the range of the claim, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. All fifteen runs are classified Undetermined, so the null result stands."
+unresolved_assumptions = ["The runs were not repeated."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "208b9fd59b17ca4cc246c0fd323ea4299a1ebcf402c5e3b4003ae6adfa15fb03"
+expected_claim_id_max = 1823
+
+[[successor]]
+proposal_key = "tx2-latency-law-undetermined-exponent-varies-with-grid"
+statement = "The retained reports of the viscosity-to-filtration test classify the latency law as Undetermined in all five runs at each of the grids 16^3, 32^3 and 64^3. The fitted exponent is 0.355 to 0.388 at 16^3, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. The reports do not test why the law stays undetermined."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Three retained report files, named by git blob."
+required_falsifier = "A run in one of the three reports with another classification or an exponent outside the stated range falsifies the statement."
+where_stated = ["data/thesis_lab/tx2/tx2_report.toml is git blob d6fb119bb1e585ee660556388435ea150455a525", "data/thesis_lab/tx2/tx2_report.toml is git blob 9b76d2156c412f7d241477622a2ae677a6e8345b", "data/thesis_lab/tx2/grid64/tx2_report.toml is git blob ac333f4e66f601b462725361000300ae08fc5058", "data/output/audit/tx2-latency-reports/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-TX2-LATENCY-REPORTS"]
+predecessor_relation_kind = "narrows"

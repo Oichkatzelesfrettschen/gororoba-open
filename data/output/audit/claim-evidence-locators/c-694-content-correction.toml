@@ -1,0 +1,5 @@
+claim_id = "C-694"
+expected_statement = "Primary-source mapping candidate: RI-033 maps to Nature DOI 10.1038/s41586-025-09917-9."
+expected_where_stated = "registry/hypercomplex_taxonomy_promotion.toml (HCTP-015), registry/research_intake_2026_02_14.toml (RI-033)"
+statement = "Primary-source mapping candidate: RI-033 maps to Nature DOI 10.1038/s41586-025-09917-9."
+where_stated = "registry/hypercomplex_taxonomy_promotion.toml (HCTP-015), registry/research_intake_2026_02_14.toml (RI-033); registry/hypercomplex_taxonomy_promotion.toml is git blob 617d7f763cde217d38b560b1f3badac0e7d84b44; registry/research_intake_2026_02_14.toml is git blob 8f865c8cd298edde43655d6a575a06b415678adc"
