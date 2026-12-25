@@ -76,7 +76,6 @@ into versioned workspace dotfiles.
 - `GITHUB_BASE_REF`
 - `GITHUB_EVENT_BEFORE`
 - `GITHUB_OUTPUT`
-- `HOSTNAME`
 - `OUT_DIR`
 - `CARGO_MANIFEST_DIR`
 - `CARGO_FEATURE_AOT_CUBIN`

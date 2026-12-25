@@ -85,7 +85,6 @@ struct RunContext {
     seed: u64,
     worker_counts: Vec<usize>,
     detected_workers: usize,
-    hostname: String,
     cpu_model: String,
 }
 
@@ -132,8 +131,8 @@ fn main() -> anyhow::Result<()> {
     let workloads = build_workloads(args.len, args.seed);
 
     println!(
-        "Host {} on {}; detected {} physical-core workers; running worker counts {:?}",
-        context.hostname, context.cpu_model, context.detected_workers, context.worker_counts
+        "Host with {}; detected {} physical-core workers; running worker counts {:?}",
+        context.cpu_model, context.detected_workers, context.worker_counts
     );
 
     let mut rows = Vec::new();
@@ -198,7 +197,6 @@ fn build_run_context(
         seed: args.seed,
         worker_counts,
         detected_workers,
-        hostname: detect_hostname(),
         cpu_model: detect_cpu_model(),
     }
 }
@@ -546,7 +544,6 @@ fn write_csv(path: &PathBuf, context: &RunContext, rows: &[CsvRow]) -> anyhow::R
 
     let mut writer = Writer::from_path(path)?;
     writer.write_record([
-        "hostname",
         "cpu_model",
         "detected_workers",
         "requested_repeats",
@@ -571,7 +568,6 @@ fn write_csv(path: &PathBuf, context: &RunContext, rows: &[CsvRow]) -> anyhow::R
 
     for row in rows {
         writer.write_record([
-            context.hostname.clone(),
             context.cpu_model.clone(),
             context.detected_workers.to_string(),
             context.repeats.to_string(),
@@ -614,7 +610,6 @@ fn write_markdown_summary(
     let mut out = String::new();
     out.push_str("# x87 Strategy Benchmark Summary\n\n");
     out.push_str("## Run Context\n\n");
-    out.push_str(&format!("- Host: `{}`\n", context.hostname));
     out.push_str(&format!("- CPU: `{}`\n", context.cpu_model));
     out.push_str(&format!("- Problem size: `len={}`\n", context.len));
     out.push_str(&format!("- Repeats per row: `{}`\n", context.repeats));
@@ -741,19 +736,6 @@ fn format_worker_counts(worker_counts: &[usize]) -> String {
         .map(|count| count.to_string())
         .collect::<Vec<_>>()
         .join(",")
-}
-
-fn detect_hostname() -> String {
-    std::env::var("HOSTNAME")
-        .ok()
-        .filter(|value| !value.trim().is_empty())
-        .or_else(|| {
-            fs::read_to_string("/etc/hostname")
-                .ok()
-                .map(|value| value.trim().to_string())
-                .filter(|value| !value.is_empty())
-        })
-        .unwrap_or_else(|| "unknown-host".to_string())
 }
 
 fn detect_cpu_model() -> String {
