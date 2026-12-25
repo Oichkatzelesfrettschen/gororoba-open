@@ -539,6 +539,19 @@ mod tests {
     }
 
     #[test]
+    fn test_carter_constant_of_a_massive_equatorial_kerr_orbit() {
+        // Q = 0 for motion in the equatorial plane, so a term c m^2 in Q shows here.
+        let a = 0.9;
+        let g = Kerr::new(1.0, a).metric_components(&[0.0, 10.0, FRAC_PI_2, 0.0]);
+        let vph = 0.03;
+        let b = g[T][PHI] * vph;
+        let c = g[PHI][PHI] * vph * vph + 1.0;
+        let vt = (-b - (b * b - g[T][T] * c).sqrt()) / g[T][T];
+        let q = compute_carter_constant(&g, &[vt, 0.0, 0.0, vph], FRAC_PI_2, a);
+        assert!(q.abs() < 1e-10, "Q = {q}");
+    }
+
+    #[test]
     fn test_carter_constant_of_a_principal_null_ray() {
         // The ingoing principal null ray has E = 1 and L = a sin^2(theta), so Q = -a^2 cos^4(theta).
         let (a, theta) = (0.9_f64, 1.0_f64);
