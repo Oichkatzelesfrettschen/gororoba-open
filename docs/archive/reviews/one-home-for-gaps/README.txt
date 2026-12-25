@@ -17,5 +17,11 @@ Findings of agy, and what became of each:
   no file, and no recorded path holds ./, .., // or a # suffix.
 - Documents still named registry/claims.toml. Fixed, and their digests regenerated on a hosted runner.
 
+The Advisor found no defect in the change and asked for two boundaries to be stated:
+- A resolved row keeps the first status it names, so a claim that goes from Refuted to Provisional still reads Refuted
+  there; the claims registry holds the present status.
+- A hand-written row with the title of a claim gap gives way to the live row while its claim is unresolved. The 300
+  rows hold none: every row with that title comes from the claim scan or from its history.
+
 DeepSeek confirmed the six claims of the brief. It noted that the one conflict marker with a new key starts with an
 empty historical_marker_ids; the program assigns that field, and the earlier row is in the file's history.
