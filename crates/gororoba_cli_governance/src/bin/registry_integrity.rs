@@ -8,7 +8,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use text_policy::{clean_text, ensure_file_text};
+use text_policy::{clean_text, ensure_file_text, ensure_registry_toml};
 use toml::Value;
 
 #[derive(Parser, Debug)]
@@ -25,7 +25,7 @@ struct Args {
     verify: bool,
     #[arg(long, default_value = "registry/conflict_markers.toml")]
     conflict_out: PathBuf,
-    #[arg(long, default_value = "registry/lacunae.toml")]
+    #[arg(long, default_value = "registry/lacunae.tsv")]
     lacunae_out: PathBuf,
 }
 
@@ -119,6 +119,10 @@ const REFUTED_STATUS_TOKENS: &[&str] = &[
     "CLOSED_REFUTED",
     "CLOSED_NEGATIVE_RESULT",
 ];
+/// Names the claims lane in every conflict-lacuna id, whose hash covers it. The
+/// value stays fixed when the lane's files change name or format, because a new
+/// value detaches each recorded resolution from the marker it resolves.
+const CLAIMS_LANE_ID: &str = "registry/claims.toml";
 const STOPWORDS: &[&str] = &[
     "about", "across", "after", "against", "all", "also", "analysis", "being", "between", "both",
     "claim", "data", "does", "each", "from", "have", "into", "its", "model", "more", "must",
@@ -142,7 +146,7 @@ fn build_integrity_resolution(repo_root: &Path, args: &Args) -> Result<()> {
             repo_root,
             &args.db,
             ControlPlaneCompatKind::Claims,
-            "registry/claims.toml",
+            "registry/claims.tsv",
         )?,
         "claim",
     )
@@ -212,10 +216,9 @@ fn build_integrity_resolution(repo_root: &Path, args: &Args) -> Result<()> {
         &repo_root.join(&args.conflict_out),
         &render_conflict_markers(&conflict_rows, &conflict_meta),
     )?;
-    write_checked(
-        &repo_root.join(&args.lacunae_out),
-        &render_lacunae(&lacunae_rows, &lacunae_meta),
-    )?;
+    let lacunae_text = render_lacunae(&lacunae_rows, &lacunae_meta);
+    ensure_registry_toml(&lacunae_text, "lacunae registry")?;
+    provenance_store::write_registry_text(&repo_root.join(&args.lacunae_out), &lacunae_text)?;
 
     println!(
         "Wrote registry-integrity registry lane artifacts (canonical registry-integrity tool): conflict_markers={} lacunae={}",
@@ -239,7 +242,7 @@ fn verify_integrity_resolution(repo_root: &Path, args: &Args) -> Result<()> {
             repo_root,
             &args.db,
             ControlPlaneCompatKind::Claims,
-            "registry/claims.toml",
+            "registry/claims.tsv",
         )?,
         "claim",
     )
@@ -404,7 +407,7 @@ fn build_conflict_markers(
                 severity: "high".to_string(),
                 status: "open".to_string(),
                 claim_refs: vec![claim_id.clone()],
-                source_registry: "registry/claims.toml".to_string(),
+                source_registry: CLAIMS_LANE_ID.to_string(),
                 source_document: claim_id.clone(),
                 section_label: "statement".to_string(),
                 line_start: 0,
@@ -425,7 +428,7 @@ fn build_conflict_markers(
                 severity: "high".to_string(),
                 status: "open".to_string(),
                 claim_refs: vec![claim_id.clone()],
-                source_registry: "registry/claims.toml".to_string(),
+                source_registry: CLAIMS_LANE_ID.to_string(),
                 source_document: claim_id.clone(),
                 section_label: "statement".to_string(),
                 line_start: 0,
@@ -480,7 +483,7 @@ fn build_conflict_markers(
                 severity: "medium".to_string(),
                 status: "open".to_string(),
                 claim_refs: vec![a_id.clone(), b_id.clone()],
-                source_registry: "registry/claims.toml".to_string(),
+                source_registry: CLAIMS_LANE_ID.to_string(),
                 source_document: format!("{}|{}", a_id, b_id),
                 section_label: "cross_claim_statement".to_string(),
                 line_start: 0,
@@ -762,7 +765,7 @@ fn build_lacunae(
             },
             status: "open".to_string(),
             claim_refs: vec![claim_id],
-            source_refs: vec!["registry/claims.toml".to_string()],
+            source_refs: vec!["registry/claims.tsv".to_string()],
             related_marker_ids: Vec::new(),
             historical_marker_ids: Vec::new(),
         });
@@ -1059,7 +1062,7 @@ fn split_sections(text: &str) -> Result<Vec<Section>> {
 }
 
 fn load_toml(path: &Path) -> Result<Value> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     toml::from_str(&text).with_context(|| format!("parse TOML {}", path.display()))
 }
 

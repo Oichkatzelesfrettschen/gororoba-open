@@ -387,7 +387,7 @@ pub(crate) struct InsightsLegacyArgs {
 
 #[derive(Debug, Parser)]
 pub(crate) struct ClaimsMirrorArgs {
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     pub(crate) input: PathBuf,
     #[arg(long, default_value = "registry/canonical/control_plane.sqlite3")]
     pub(crate) canonical_db: PathBuf,
@@ -400,7 +400,7 @@ pub(crate) struct ClaimsMirrorArgs {
 
 #[derive(Debug, Parser)]
 pub(crate) struct ClaimsMatrixLegacyArgs {
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     pub(crate) input: PathBuf,
     #[arg(long, default_value = "registry/canonical/control_plane.sqlite3")]
     pub(crate) canonical_db: PathBuf,
@@ -487,7 +487,7 @@ pub(crate) struct TheoremsLegacyArgs {
 pub(crate) struct ControlPlaneDocsArgs {
     #[arg(long, default_value = "registry/canonical/control_plane.sqlite3")]
     pub(crate) canonical_db: PathBuf,
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     pub(crate) claims_input: PathBuf,
     #[arg(long, default_value = "registry/insights.toml")]
     pub(crate) insights_input: PathBuf,

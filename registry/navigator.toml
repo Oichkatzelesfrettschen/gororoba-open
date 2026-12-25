@@ -14,7 +14,7 @@ generated_mirror = [
 
 [navigator.disclaimer]
 text = "Many linked narratives are hypotheses. Use registry claims and reproducible verification before asserting physical validity."
-claims_source = "registry/claims.toml"
+claims_source = "registry/claims.tsv"
 legacy_claims_mirror = "docs/CLAIMS_EVIDENCE_MATRIX.md"
 
 [[section]]

@@ -2305,15 +2305,16 @@ fn cmd_archive_legacy(repo_root: &Path) -> Result<()> {
     println!("╚══════════════════════════════════════════════════════════════╝");
     println!();
 
-    // TOML files that are auto-generated read-only compatibility exports
+    // Files that are auto-generated read-only compatibility exports
     let compat_exports = [
-        "registry/claims.toml",
+        "registry/claims.tsv",
+        "registry/claims_resolved.tsv",
         "registry/experiments.toml",
         "registry/insights.toml",
         "registry/external_sources.toml",
     ];
 
-    println!("  ── Auto-generated TOML exports (read-only, generated from DB) ──");
+    println!("  ── Auto-generated exports (read-only, generated from DB) ──");
     println!("  These are compatibility layers; the database is the source of truth.");
     println!("  They can be regenerated at any time and do not need to be committed.");
     println!();
@@ -2611,7 +2612,7 @@ fn cmd_build(
     // `formal_proof` values it cannot find. The check precedes `build_fresh`,
     // which deletes the existing database.
     let control_plane_sources = [
-        "registry/claims.toml",
+        "registry/claims.tsv",
         "registry/insights.toml",
         "registry/experiments.toml",
         "registry/binaries.toml",
@@ -2755,9 +2756,9 @@ fn cmd_build(
     }
 
     // Ingest lacunae.
-    let lacunae_path = repo_root.join("registry/lacunae.toml");
+    let lacunae_path = repo_root.join("registry/lacunae.tsv");
     if lacunae_path.exists() {
-        let text = fs::read_to_string(&lacunae_path)?;
+        let text = provenance_store::read_registry_text(&lacunae_path)?;
         let count = store.ingest_lacunae(&text)?;
         println!("  Lacunae: {count}");
     }
@@ -3118,8 +3119,11 @@ mod tests {
             repository_root.join("registry/source_manifest.toml"),
             "source = []\n",
         )?;
+        provenance_store::write_registry_text(
+            &repository_root.join("registry/claims.tsv"),
+            "claim = []\n",
+        )?;
         for (filename, row_name) in [
-            ("claims.toml", "claim"),
             ("insights.toml", "insight"),
             ("experiments.toml", "experiment"),
             ("binaries.toml", "binary"),

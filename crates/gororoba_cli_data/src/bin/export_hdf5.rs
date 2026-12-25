@@ -68,7 +68,7 @@ fn run_export() -> anyhow::Result<()> {
     }
 
     // --- Export claims ---
-    let claims_path = args.registry_dir.join("claims.toml");
+    let claims_path = args.registry_dir.join("claims.tsv");
     let claims_text = if args.canonical_db.exists() {
         let mut store = ProvenanceStore::open(&args.canonical_db)
             .with_context(|| format!("open canonical db {}", args.canonical_db.display()))?;
@@ -81,7 +81,7 @@ fn run_export() -> anyhow::Result<()> {
                 )
             })?
     } else if claims_path.exists() {
-        std::fs::read_to_string(&claims_path).unwrap()
+        provenance_store::read_registry_text(&claims_path)?
     } else {
         String::new()
     };

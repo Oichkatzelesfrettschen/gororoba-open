@@ -77,7 +77,7 @@ fn run(cli: Cli) -> Result<(), String> {
     ensure_claims_write_allowed(&cli)?;
 
     let repo_root = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
-    let claims_path = cli.registry_dir.join("claims.toml");
+    let claims_path = cli.registry_dir.join("claims.tsv");
     let insights_path = cli.registry_dir.join("insights.toml");
     let experiments_path = cli.registry_dir.join("experiments.toml");
     let binaries_path = cli.registry_dir.join("binaries.toml");
@@ -280,7 +280,7 @@ fn output_requires_canonical_sync(cli: &Cli) -> Result<bool, String> {
     let Some(output) = &cli.output else {
         return Ok(true);
     };
-    let canonical = cli.registry_dir.join("claims.toml");
+    let canonical = cli.registry_dir.join("claims.tsv");
     let resolve = |path: &std::path::Path| -> Result<PathBuf, String> {
         if path.exists() {
             return std::fs::canonicalize(path)
@@ -384,8 +384,8 @@ fn load_registry_compat_text(
             )
         });
     }
-    std::fs::read_to_string(fallback_path)
-        .map_err(|err| format!("Failed to read {}: {err}", fallback_path.display()))
+    provenance_store::read_registry_text(fallback_path)
+        .map_err(|err| format!("Failed to read {}: {err:#}", fallback_path.display()))
 }
 
 fn sync_control_plane_after_claim_write(
@@ -394,7 +394,7 @@ fn sync_control_plane_after_claim_write(
 ) {
     if !canonical_db.exists() {
         println!(
-            "SKIP: canonical DB {} does not exist; claims output left as compatibility TOML only.",
+            "SKIP: canonical DB {} does not exist; claims output left as exported files only.",
             canonical_db.display()
         );
         return;
@@ -426,7 +426,7 @@ fn sync_control_plane_after_claim_write(
             binaries: paths.binaries,
             proof_tree,
         },
-        // The consolidator rewrites claims.toml and then re-imports it, which is
+        // The consolidator rewrites the claims files and then re-imports them, which is
         // the mirror-to-canonical direction the SQLite-canonical doctrine
         // reverses. Until the sync is rewritten to export instead of import,
         // every run records a backup under registry/canonical/backups/ and a
@@ -468,7 +468,8 @@ mod tests {
 
     fn populate_fixture(directory: tempfile::TempDir) -> tempfile::TempDir {
         for name in [
-            "claims.toml",
+            "claims.tsv",
+            "claims_resolved.tsv",
             "insights.toml",
             "experiments.toml",
             "binaries.toml",
@@ -548,7 +549,7 @@ mod tests {
         let directory =
             populate_fixture(tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap());
         let before = snapshot(directory.path());
-        let absolute = directory.path().join("claims.toml");
+        let absolute = directory.path().join("claims.tsv");
         let relative = absolute
             .strip_prefix(std::env::current_dir().unwrap())
             .unwrap()
@@ -571,7 +572,7 @@ mod tests {
     #[test]
     fn canonical_symlink_and_hardlink_outputs_preserve_claims_conflicts_and_history() {
         let directory = fixture();
-        let canonical = directory.path().join("claims.toml");
+        let canonical = directory.path().join("claims.tsv");
         let symlink = directory.path().join("claim-link.toml");
         let hardlink = directory.path().join("claim-hardlink.toml");
         std::os::unix::fs::symlink(&canonical, &symlink).unwrap();
@@ -602,7 +603,7 @@ mod tests {
             &arguments,
             ClaimsWritePaths {
                 repo_root: directory.path(),
-                default_path: &directory.path().join("claims.toml"),
+                default_path: &directory.path().join("claims.tsv"),
                 insights: &directory.path().join("insights.toml"),
                 experiments: &directory.path().join("experiments.toml"),
                 binaries: &directory.path().join("binaries.toml"),

@@ -718,7 +718,7 @@ fn knowledge_toml_backing_for_path(path: &str) -> String {
         }
         "NAVIGATOR.md" => "registry/navigator.toml".to_string(),
         "REQUIREMENTS.md" | "docs/REQUIREMENTS.md" => "registry/requirements.toml".to_string(),
-        "docs/CLAIMS_EVIDENCE_MATRIX.md" => "registry/claims.toml".to_string(),
+        "docs/CLAIMS_EVIDENCE_MATRIX.md" => "registry/claims.tsv".to_string(),
         "docs/BIBLIOGRAPHY.md" => "registry/bibliography.toml".to_string(),
         "docs/INSIGHTS.md" => "registry/insights.toml".to_string(),
         "docs/EXPERIMENTS_PORTFOLIO_SHORTLIST.md" => "registry/experiments.toml".to_string(),

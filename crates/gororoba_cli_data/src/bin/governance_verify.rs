@@ -795,7 +795,7 @@ fn read_policy_text(path: &Path) -> Result<String> {
 }
 
 fn load_toml(path: &Path) -> Result<Value> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     toml::from_str(&text).with_context(|| format!("parse TOML {}", path.display()))
 }
 
@@ -1661,7 +1661,7 @@ fn verify_crossrefs(args: &CommonArgs) -> Result<()> {
         &root,
         &args.db,
         ControlPlaneCompatKind::Claims,
-        "registry/claims.toml",
+        "registry/claims.tsv",
     )?;
     let insights = load_control_plane_registry(
         &root,

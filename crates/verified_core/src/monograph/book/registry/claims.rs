@@ -17,7 +17,7 @@
 //!
 //! Claims are authored canonically in the SQLite control plane at
 //! `registry/canonical/control_plane.sqlite3`. The compatibility file
-//! `registry/claims.toml` and the web-viewable `docs/CLAIMS_EVIDENCE_MATRIX.md`
+//! `registry/claims.tsv` and the web-viewable `docs/CLAIMS_EVIDENCE_MATRIX.md`
 //! are downstream exports.
 //!
 //! Each claim records a testable statement about the codebase's mathematical or
@@ -81,7 +81,7 @@
 //! ## Auto-generated appendix
 //!
 //! The `generate-latex` binary produces `docs/latex/claims_appendix.tex`, a
-//! publication appendix from `registry/claims.toml`. That appendix is an export,
+//! publication appendix from `registry/claims.tsv`. That appendix is an export,
 //! not a source of truth.
 //!
 //! ## Markdown mirror

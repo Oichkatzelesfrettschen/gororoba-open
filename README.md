@@ -76,7 +76,7 @@ the codebase, and optionally a formal proof in Rocq.
 
 | Registry                    | Entries | Purpose                             |
 | --------------------------- | ------- | ----------------------------------- |
-| `registry/claims.toml`      | 1412    | Conjectures, theorems, measurements |
+| `registry/claims.tsv`       | 1618    | Conjectures, theorems, measurements |
 | `registry/insights.toml`    | 182     | Cross-domain research discoveries   |
 | `registry/experiments.toml` | 210     | Reproducible experiment definitions |
 | `registry/binaries.toml`    | 377     | CLI binary inventory                |
@@ -85,7 +85,9 @@ the codebase, and optionally a formal proof in Rocq.
 
 The `registry/canonical/control_plane.sqlite3` database is the
 **authoritative source of truth** for all structured metadata. TOML
-files are read-only compatibility exports. The database provides:
+and TSV files are read-only compatibility exports. A claim with a verdict
+sits in the resolved partner of the claims file, and the count above covers
+both. The database provides:
 
 - 73 tables across 14 migrations
 - FTS5 full-text search over research narratives
