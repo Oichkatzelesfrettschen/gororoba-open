@@ -51,16 +51,20 @@ fn vanishes(p: usize, c: &[i128]) -> bool {
 /// Whether `L f = lambda f`, with `L` applied to the integer coefficient of each power of
 /// `zeta`.
 fn has_eigenvalue(ball: &VladimirovBall, p: usize, f: &Phases, lambda: i128) -> bool {
-    let size = f.len();
-    let mut residual = vec![vec![0i128; size]; size];
-    for e in 0..size {
-        let part: Vec<i128> = f.iter().map(|v| i128::from(*v == Some(e))).collect();
-        let image = ball.apply(&part).unwrap();
-        for x in 0..size {
-            residual[x][e] = image[x] - lambda * part[x];
-        }
-    }
-    residual.iter().all(|c| vanishes(p, c))
+    let parts: Vec<(Vec<i128>, Vec<i128>)> = (0..f.len())
+        .map(|e| {
+            let part: Vec<i128> = f.iter().map(|v| i128::from(*v == Some(e))).collect();
+            let image = ball.apply(&part).unwrap();
+            (part, image)
+        })
+        .collect();
+    (0..f.len()).all(|x| {
+        let residual: Vec<i128> = parts
+            .iter()
+            .map(|(part, image)| image[x] - lambda * part[x])
+            .collect();
+        vanishes(p, &residual)
+    })
 }
 
 /// Coefficients of `sum_x f(x) conj(g(x))` in powers of `zeta`.

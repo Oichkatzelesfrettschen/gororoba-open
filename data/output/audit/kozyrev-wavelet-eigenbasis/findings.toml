@@ -1,0 +1,29 @@
+schema_version = 1
+experiment = "E-318"
+claims = ["C-042"]
+protocol = "data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"
+run = "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation"
+test_target_sha256 = "4478f509b891a5ff2a91f30a8639aa198dccf2d61875c3de21d5d663826e1673"
+platform = "Linux x86_64, toolchain of rust-toolchain.toml, validation profile, CPU only"
+first_run = "The first compile and run after the protocol was recorded passed 4 of 4 tests. One loop was then rewritten for clippy, without a change to an assertion or a parameter, and the digest names the rewritten file."
+result = "4 passed, 0 failed"
+
+[[finding]]
+prediction = "prediction_kernel"
+test = "test_operator_matches_the_kernel_entry_by_entry"
+outcome = "holds"
+
+[[finding]]
+prediction = "prediction_eigenfunctions"
+test = "test_wavelets_are_eigenfunctions_with_the_published_eigenvalue"
+outcome = "holds"
+
+[[finding]]
+prediction = "prediction_basis"
+test = "test_wavelets_and_the_constant_are_an_orthogonal_basis"
+outcome = "holds"
+
+[[finding]]
+prediction = "prediction_controls"
+test = "test_wrong_support_and_wrong_level_are_rejected"
+outcome = "holds"
