@@ -540,7 +540,8 @@ mod tests {
 
     #[test]
     fn test_carter_constant_of_a_massive_equatorial_kerr_orbit() {
-        // Q = 0 for motion in the equatorial plane, so a term c m^2 in Q shows here.
+        // Q = 0 for motion in the equatorial plane, so a constant c m^2 added to Q
+        // shows here. The sign of the a^2 m^2 cos^2(theta) term shows on the inclined orbit.
         let a = 0.9;
         let g = Kerr::new(1.0, a).metric_components(&[0.0, 10.0, FRAC_PI_2, 0.0]);
         let vph = 0.03;

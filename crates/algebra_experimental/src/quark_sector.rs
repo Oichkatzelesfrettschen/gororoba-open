@@ -2284,7 +2284,7 @@ mod tests {
         println!("  down error {down:.4} rate {:.3}", rate(&quark, down));
         println!("  nu   error {nu:.4} rate {:.3}", rate(&neutrino, nu));
         println!(
-            "  at the measured values: quark L2 0.087 {:.3}, 0.213 {:.3}; nu 0.021 {:.3}; m_c/m_u alone 0.084 {:.3}",
+            "  at other errors: quark L2 0.087 {:.3}, 0.213 {:.3}; nu 0.021 {:.3}; m_c/m_u alone 0.084 {:.3}",
             rate(&quark, 0.087),
             rate(&quark, 0.213),
             rate(&neutrino, 0.021),

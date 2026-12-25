@@ -78,7 +78,7 @@ error_pct = 8.4
 parameter_count = 0
 claim_id = "C-1459"
 strength = "weak"
-notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit. Against its own hard-coded targets 550 and 130 the error of the pair is 2.1 percent, which 2.1 percent of random target pairs reach."
+notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit. Its distance from the hard-coded targets 550 and 130 (root of the summed squared relative errors) is 0.021; 2.1 percent of random target pairs find a pair as close."
 
 [[observable]]
 id = "OBS-004"
