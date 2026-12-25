@@ -85,7 +85,7 @@ fn claim_is_resolved(status: &str) -> bool {
 }
 
 fn lacuna_is_resolved(status: &str) -> bool {
-    matches!(status, "resolved" | "wont_fix")
+    status == "resolved"
 }
 
 fn is_tsv(path: &Path) -> bool {
@@ -509,7 +509,7 @@ where_stated = "docs"
         for status in ["Provisional", "Partial", "Theoretical", "Closed", ""] {
             assert!(!claim_is_resolved(status), "{status}");
         }
-        assert!(lacuna_is_resolved("resolved") && lacuna_is_resolved("wont_fix"));
+        assert!(lacuna_is_resolved("resolved") && !lacuna_is_resolved("wont_fix"));
         for status in [
             "open",
             "deferred",
