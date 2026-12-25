@@ -19,5 +19,28 @@ and the factor and zero-product counts equal C-156.
 
 Validation. GQ=<gororoba-quantum checkout> python3 -B -W error c144_products.py --self-test: pass.
 --out result.json --workers 6: wrote, 80.1 s. python3 -B -O c144_products.py --check result.json:
-equal. Three mutants (a wrong nullity on one support class, a dropped factor sign, a sign-blind
-product key) each fail validate(). Registry transition: not run; it is a separate change.
+equal. Three mutants each stop the run before a result is written: a nullity of 8 reported as 12 on
+four-term elements with an even least index (stopped in level() by the second route at 32D), the
+factor sign r dropped from the one term at index j xor l in products() (stopped in validate() by
+the distinct-product literal at 64D), and a product key that ignores relative signs (stopped in
+validate() by the requirement that each value of C-144 occurs). Replacing r by +1 in every term is
+no mutant: the two sign choices are enumerated, so the multiset of products is unchanged. Registry
+transition: not run; it is a separate change.
+
+Local review, first reader (gemini-4-neon-high, on 588b41fcb, verdict fix first): reproduced
+result.json, matched the matrix convention entry for entry with cd_core.left_mult_matrix_exact, and
+confirmed the ranks of eleven witnesses with three other rank routines. Its findings and their
+dispositions: validate() left the stated counts unguarded and one mutant of nullity() passed every
+control (fixed: a literal for each stated count and the second route); PREDICTIONS.txt names an
+unpublished working note (kept: the prediction record keeps its bytes, and source-map.toml gives
+the census digest as its own input); source-map.toml lacked the input and registry_overlap arrays
+(fixed); one earlier commit body line has 89 columns (kept: history is not rewritten, and the
+squash message is wrapped); the docstring of pack() omitted its bounds (fixed, with a require).
+
+Local review, second reader (opencode-go/iceman-contributor-free, on 233295e3d, verdict fix first):
+reproduced result.json and re-read each fix. Its findings and their dispositions: the mutants were
+named too loosely, and replacing a factor sign by +1 throughout changes nothing (fixed: each mutant
+is named with the check that stops it); both nullity routes share cd_sign (stated in
+source-map.toml); "every 400th code" misdescribed the sample (fixed); the plus-sign ordered-pair
+counts other than nullity 8 have no literal (stated: a required ratio of four to the R1 counts
+holds them). A literal now holds the three sample counts.

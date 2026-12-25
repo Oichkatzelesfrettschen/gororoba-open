@@ -19,7 +19,7 @@ note = "Predictions P6 to P8 for the plus-sign reading, with the character argum
 
 [[input]]
 path = "data/output/audit/c144-product-kernel-spectrum/c144_products.py.txt"
-sha256 = "0cacd33517628afbf16f22a9f4f0af24df65926a7a55450974095beb3175ced6"
+sha256 = "94e9f6a9379367824b8a11e7345df36e41705dc44728f08ff064bf50411ccf3f"
 note = "The program, stored under a .txt name; run as c144_products.py with --self-test, --out or --check."
 
 [[input]]

@@ -30,6 +30,7 @@ CENSUS_TWO_TERM_16 = {0: 196, 4: 168}
 R1_SPECTRUM = {16: [4], 32: [4, 8, 12, 16], 64: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]}
 # Zero divisors and zero-product edges that gororoba-open C-156 states at 16D, 32D and 64D.
 C156 = {16: (84, 168), 32: (588, 2520), 64: (3036, 26040)}
+SECOND_ROUTE = {16: 774, 32: 419, 64: 413}
 # The counts that source-map.toml and the review record state at 64D; validate() compares each with the result.
 STATED_64 = {
     "distinct_products_up_to_scale": 82260,
@@ -282,7 +283,7 @@ def validate(result: dict[str, object]) -> None:
         require(4 * plus["zero_products"] == entry["zero_products"], f"zero products: R1 is four times R2 at {dim}")
         for n, count in entry["ordered_pairs_by_product_nullity"].items():
             require(4 * plus["ordered_pairs_by_product_nullity"][n] == count, f"ordered pairs at nullity {n}: R1 is four times R2 at {dim}")
-        require(entry["second_route_checks"] >= len(entry["distinct_products_by_nullity"]), f"second-route checks at {dim}")
+        require(entry["second_route_checks"] == SECOND_ROUTE[dim], f"second-route checks at {dim}")
         require(sum(entry["ordered_pairs_by_product_nullity"].values()) + entry["zero_products"] == entry["ordered_pairs"], f"pair total at {dim}")
         require(sum(entry["distinct_products_by_nullity"].values()) == entry["distinct_products_up_to_scale"], f"element total at {dim}")
 
