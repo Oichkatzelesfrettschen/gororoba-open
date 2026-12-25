@@ -7,7 +7,12 @@
 //!
 //! Date: 2026-02-10, Sprint 35-36
 
-use gororoba_algebra::construction::albert::AlbertElement;
+use gororoba_algebra::construction::{
+    albert::{AlbertElement, ComplexAlbertElement},
+    complex_octonion::ComplexOctonion,
+    freudenthal_triple::albert_cubic_norm,
+};
+use num_complex::Complex;
 
 #[test]
 fn test_albert_commutativity_100_percent() {
@@ -269,4 +274,124 @@ fn commutative_check(a: &AlbertElement, b: &AlbertElement) -> bool {
     }
 
     true
+}
+
+/// Integer octonion triples with no two entries in one complex line, so the order and the
+/// conjugations of the triple product change its real part.
+const GENERIC_DIAG: [f64; 3] = [2.0, -3.0, 5.0];
+const GENERIC_OFF: [[f64; 8]; 3] = [
+    [1.0, 2.0, -1.0, 3.0, 2.0, 0.0, 1.0, -2.0],
+    [2.0, -1.0, 1.0, 0.0, 3.0, 1.0, -2.0, 1.0],
+    [-1.0, 1.0, 2.0, 1.0, 0.0, 3.0, 1.0, 2.0],
+];
+
+/// Coordinates of X^3 - Tr(X) X^2 + S_2(X) X - det(X) 1 under the Jordan product. Small integer
+/// entries keep every intermediate value a dyadic rational that f64 holds exactly.
+fn cubic_identity_residual(x: &AlbertElement) -> [f64; 27] {
+    let square = x.jordan_product(x).coordinates();
+    let cube = x
+        .jordan_product(&AlbertElement::from_coordinates(square))
+        .coordinates();
+    let linear = x.coordinates();
+    let (trace, s2, det) = x.characteristic_coefficients();
+    std::array::from_fn(|i| {
+        let unit = if i < 3 { 1.0 } else { 0.0 };
+        cube[i] - trace * square[i] + s2 * linear[i] - det * unit
+    })
+}
+
+#[test]
+fn determinant_satisfies_cubic_identity_on_generic_element() {
+    let x = AlbertElement::new(GENERIC_DIAG, GENERIC_OFF);
+    assert_eq!(x.det(), -88.0);
+    assert_eq!(x.det(), albert_cubic_norm(&x));
+    assert_eq!(cubic_identity_residual(&x), [0.0; 27]);
+}
+
+#[test]
+fn determinant_satisfies_cubic_identity_on_unit_triples() {
+    let mut failures = Vec::new();
+    for i in 0..8 {
+        for j in 0..8 {
+            for k in 0..8 {
+                let mut off = [[0.0; 8]; 3];
+                off[0][i] = 1.0;
+                off[1][j] = 1.0;
+                off[2][k] = 1.0;
+                let x = AlbertElement::new([1.0, 2.0, -4.0], off);
+                if cubic_identity_residual(&x) != [0.0; 27] {
+                    failures.push((i, j, k));
+                }
+            }
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{} of 512 unit triples violate the cubic identity: {failures:?}",
+        failures.len()
+    );
+}
+
+type ComplexMatrix = [[ComplexOctonion; 3]; 3];
+
+/// The matrix of a complexified element: the layout of AlbertElement with the complex-linear
+/// octonion conjugate below the diagonal.
+fn complex_matrix(x: &ComplexAlbertElement) -> ComplexMatrix {
+    let mut m = [[ComplexOctonion::zero(); 3]; 3];
+    for (i, value) in x.diag.iter().enumerate() {
+        m[i][i].real[0] = value.re;
+        m[i][i].imag[0] = value.im;
+    }
+    for (row, column, slot) in [(1, 2, 0), (0, 2, 1), (0, 1, 2)] {
+        m[row][column] = x.off[slot];
+        m[column][row] = x.off[slot].conjugate();
+    }
+    m
+}
+
+fn complex_jordan(a: &ComplexMatrix, b: &ComplexMatrix) -> ComplexMatrix {
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            let mut sum = ComplexOctonion::zero();
+            for k in 0..3 {
+                sum = sum.add(&a[i][k].multiply(&b[k][j]));
+                sum = sum.add(&b[i][k].multiply(&a[k][j]));
+            }
+            sum.mul_scalar(Complex::new(0.5, 0.0))
+        })
+    })
+}
+
+#[test]
+fn complexified_determinant_satisfies_cubic_identity() {
+    let imaginary: [[f64; 8]; 3] = [
+        [0.0, 1.0, 1.0, -1.0, 2.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 2.0, 1.0, -1.0, 0.0, 1.0, 2.0],
+        [2.0, 1.0, 0.0, -2.0, 1.0, 1.0, -1.0, 0.0],
+    ];
+    let mut x = ComplexAlbertElement::zero();
+    x.diag = [
+        Complex::new(2.0, 1.0),
+        Complex::new(-3.0, 0.0),
+        Complex::new(5.0, -2.0),
+    ];
+    x.off = std::array::from_fn(|slot| ComplexOctonion::new(GENERIC_OFF[slot], imaginary[slot]));
+
+    let linear = complex_matrix(&x);
+    let square = complex_jordan(&linear, &linear);
+    let cube = complex_jordan(&linear, &square);
+    let (trace, s2, det) = x.characteristic_coefficients();
+    for i in 0..3 {
+        for j in 0..3 {
+            let mut residual = cube[i][j]
+                .add(&square[i][j].mul_scalar(-trace))
+                .add(&linear[i][j].mul_scalar(s2));
+            if i == j {
+                residual.real[0] -= det.re;
+                residual.imag[0] -= det.im;
+            }
+            assert_eq!(residual.real, [0.0; 8], "real part of entry ({i}, {j})");
+            assert_eq!(residual.imag, [0.0; 8], "imaginary part of entry ({i}, {j})");
+        }
+    }
 }

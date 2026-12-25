@@ -4,9 +4,9 @@
 //! Dimension: 27 = 3*1 (diagonal reals) + 3*8 (off-diagonal octonions)
 //!
 //! An element X in J_3(O) is:
-//!   X = `[ xi_1    x_3*    x_2  ]`
-//!       `[ x_3     xi_2    x_1* ]`
-//!       `[ x_2*    x_1     xi_3 ]`
+//!   X = `[ xi_1    x_3     x_2  ]`
+//!       `[ x_3*    xi_2    x_1  ]`
+//!       `[ x_2*    x_1*    xi_3 ]`
 //!
 //! where xi_1, xi_2, xi_3 in R and x_1, x_2, x_3 in O (octonions).
 //! The * denotes octonion conjugation.
@@ -20,8 +20,12 @@
 //! where:
 //! - Tr(X) = xi_1 + xi_2 + xi_3
 //! - S_2(X) = xi_1*xi_2 + xi_2*xi_3 + xi_3*xi_1 - |x_1|^2 - |x_2|^2 - |x_3|^2
-//! - det(X) = xi_1*xi_2*xi_3 + 2*Re(x_1*x_2*x_3)
+//! - det(X) = xi_1*xi_2*xi_3 + 2*Re((x_3*x_1)*conj(x_2))
 //!   - xi_1*|x_1|^2 - xi_2*|x_2|^2 - xi_3*|x_3|^2
+//!
+//! The conjugate on x_2 belongs to this layout: the product x_3 x_1 fills the (1,3)
+//! place that x_2 holds. The form 2*Re(x_1*x_2*x_3) belongs to the cyclic layout,
+//! which holds x_2 at (3,1).
 //!
 //! # Singh's delta^2 = 3/8 result
 //! For an element with eigenvalues (q-delta, q, q+delta),
@@ -47,11 +51,12 @@ pub use observable::{AlbertLinearizedAssociator, AlbertObservableError};
 /// Layout: 3 complex diagonal entries + 3 complex octonion off-diagonal entries.
 ///
 /// The matrix is:
-///   `[ d[0]`     o`[2]`^\dagger   o`[1]`  ]
-///   `[ o[2]`     d`[1]`           o`[0]`^\dagger ]
-///   `[ o[1]`^\dagger o`[0]`       d`[2]`  ]
+///   `[ d[0]`     o`[2]`    o`[1]`  ]
+///   `[ o[2]`*    d`[1]`    o`[0]`  ]
+///   `[ o[1]`*    o`[0]`*   d`[2]`  ]
 ///
-/// where ^\dagger denotes the Hermitian conjugate (octonion + complex conjugation).
+/// where * denotes octonion conjugation, linear over the complex scalars. The trace,
+/// S_2 and determinant are then complex polynomials in the 27 complex coordinates.
 #[derive(Debug, Clone)]
 pub struct ComplexAlbertElement {
     pub diag: [Complex<f64>; 3],
@@ -85,12 +90,11 @@ impl ComplexAlbertElement {
         let d = &self.diag;
         let triple_diag = d[0] * d[1] * d[2];
 
-        // Triple product: (x_1 * x_2) * x_3
-        let x1x2 = self.off[0].multiply(&self.off[1]);
-        let x1x2x3 = x1x2.multiply(&self.off[2]);
+        let x3x1 = self.off[2].multiply(&self.off[0]);
+        let triple = x3x1.multiply(&self.off[1].conjugate());
 
         // Re_O(q) = q[0], but it is still a complex number
-        let re_triple = Complex::new(2.0 * x1x2x3.real[0], 2.0 * x1x2x3.imag[0]);
+        let re_triple = Complex::new(2.0 * triple.real[0], 2.0 * triple.imag[0]);
 
         let diag_norm_terms = d[0] * self.off[0].norm_sq_complex()
             + d[1] * self.off[1].norm_sq_complex()
@@ -126,9 +130,9 @@ impl ComplexAlbertElement {
 /// Layout: 3 real diagonal entries + 3 octonion off-diagonal entries = 27D.
 ///
 /// The matrix is:
-///   `[ d[0]`     o`[2]`*   o`[1]`  ]
-///   `[ o[2]`     d`[1]`    o`[0]`* ]
-///   `[ o[1]`*    o`[0]`    d`[2]`  ]
+///   `[ d[0]`     o`[2]`    o`[1]`  ]
+///   `[ o[2]`*    d`[1]`    o`[0]`  ]
+///   `[ o[1]`*    o`[0]`*   d`[2]`  ]
 ///
 /// where * denotes octonion conjugation.
 #[derive(Debug, Clone)]
@@ -252,19 +256,17 @@ impl AlbertElement {
 
     /// Determinant: det(X) (Freudenthal formula).
     ///
-    /// det(X) = xi_1*xi_2*xi_3 + 2*Re(x_1 * x_2 * x_3)
+    /// det(X) = xi_1*xi_2*xi_3 + 2*Re((x_3 * x_1) * conj(x_2))
     ///          - xi_1*|x_1|^2 - xi_2*|x_2|^2 - xi_3*|x_3|^2
     ///
-    /// Note: the triple product x_1*x_2*x_3 is NOT associative,
-    /// so we take the real part of (x_1*x_2)*x_3.
+    /// Re((a*b)*c) = Re(a*(b*c)) in the octonions, so the bracketing is free; the order
+    /// of the factors and the conjugate are fixed by the matrix layout.
     pub fn det(&self) -> f64 {
         let d = &self.diag;
         let triple_diag = d[0] * d[1] * d[2];
 
-        // Triple product: (x_1 * x_2) * x_3
-        let x1x2 = oct_multiply(&self.off[0], &self.off[1]);
-        let x1x2x3 = oct_multiply(&x1x2, &self.off[2]);
-        let re_triple = 2.0 * x1x2x3[0]; // Re(q) = q[0]
+        let x3x1 = oct_multiply(&self.off[2], &self.off[0]);
+        let re_triple = 2.0 * oct_multiply(&x3x1, &oct_conjugate(&self.off[1]))[0];
 
         let diag_norm_terms = d[0] * oct_norm_sq(&self.off[0])
             + d[1] * oct_norm_sq(&self.off[1])
