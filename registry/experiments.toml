@@ -5,8 +5,8 @@
 
 [experiments]
 authoritative = true
-deterministic_count = 211
-experiment_count = 285
+deterministic_count = 212
+experiment_count = 286
 gpu_count = 33
 seeded_count = 49
 status_allowlist = ["active", "deprecated", "planned", "blocked"]
@@ -7510,4 +7510,31 @@ status = "active"
 status_note = "32 solar tests and 126 LBM library tests pass. The synthetic source-radius-zero model establishes implementation conformance; gravitational frame, physical boundaries and coupled physical sensitivity remain separate."
 status_token = "ACTIVE"
 title = "Synthetic Parker SI driver initialization and radial-law conformance"
+truth_surface_consumption = []
+
+[[experiment]]
+binary = "cargo-test:gororoba_algebra:test_kozyrev_wavelet_eigenbasis"
+binary_experiment_declared = "E-318"
+binary_registered = true
+claim_refs = ["C-042"]
+claims = ["C-042"]
+dataset_label_refs = []
+dataset_refs = []
+deterministic = true
+external_source_refs = []
+gpu = false
+id = "E-318"
+input = "Seven balls (p, N, alpha) of the protocol; the wavelets of arXiv:math-ph/0012019, Theorem 2, of level 1 to N supported in Z_p."
+input_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"]
+lineage_id = "XL-286"
+method = "Compare the operator with its kernel on every point mass, a signed function and the constant; apply it to each wavelet in exact cyclotomic integers and compare the eigenvalue with p^(alpha (1 - gamma)); check pairwise orthogonality, nonzero norms and the count p^N; reject a wrong level and a wrong support."
+output = ["data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"]
+output_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"]
+reproducibility_class = "deterministic_replay"
+run = "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation"
+run_command_sha256 = "bd7123a11b6247a644fe03104432aecbe1c8f1428993d9a72803617d338d863d"
+status = "active"
+status_note = "Four integration tests pass on the seven balls, and each prediction of the protocol holds exactly. The check covers wavelets of level 1 to N supported in Z_p at positive integer alpha; completeness in L^2(Q_p) rests on Theorem 2 of the source."
+status_token = "ACTIVE"
+title = "Kozyrev wavelets as an exact eigenbasis of the Vladimirov operator on finite balls"
 truth_surface_consumption = []
