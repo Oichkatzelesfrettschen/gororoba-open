@@ -17,4 +17,8 @@ Claims put to the readers, each confirmed by their own commands
 
 Observation | Reader | Disposition
 --- | --- | ---
-The database counts lacunae by other statuses than the exported pair (176 resolved, 2 closed, 4 disclosed). | agy | Boundary: registry-integrity generates the pair, the database table is the older ingest, and this change touches neither. The difference predates the split.
+The database counts lacunae by other statuses than the exported pair (176 resolved, 2 closed, 4 disclosed). | agy | Boundary: this change does not touch the table. Measured on the database of this branch: the table holds 186 gaps and the pair 273; 14 ids stand in the table alone, 101 in the pair alone, and one shared id has another status. The cause is open.
+
+The Advisor held the change and asked for the measurement above in place of an
+unchecked cause. The full ci run 51723794274 read c8b99785a; the later commits
+add this record and merge main.
