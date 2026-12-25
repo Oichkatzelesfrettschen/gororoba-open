@@ -1,4 +1,6 @@
 name: ci
+# ci/nightly_gate.sh reads the scope from this name.
+run-name: ci ${{ github.event.schedule == '17 6 * * 0,2-6' && 'nightly' || (github.ref == 'refs/heads/main' || inputs.full) && 'full' || 'partial' }}
 
 # Pull requests and pushes run pr.yml, which ends within two minutes; ci/nightly_gate.sh holds a pull request while the
 # newest run of this workflow on main is red or older than three days. The nightly run covers the full workspace,

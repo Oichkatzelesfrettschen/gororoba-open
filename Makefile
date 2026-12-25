@@ -483,8 +483,9 @@ knowledge-source-digest-check: require-ci-validation-authority
 	    { echo "ERROR: registry/knowledge_sources.toml lists no complete document entries." >&2; exit 1; }; \
 	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
 	    { echo "ERROR: registry/knowledge_sources.toml is stale; run make registry-knowledge and commit it." >&2; exit 1; }; \
-	unlisted="$$(git -c core.quotePath=false ls-files -- '*.md' ':!data/output' | \
-	    { printf '%s\n' "$$sums" | cut -c 67-; echo ==; cat; } | awk '/^==$$/ { files = 1; next } !files { listed[$$0]; next } !($$0 in listed)')"; \
+	files="$$(git -c core.quotePath=false ls-files -- '*.md' ':!data/output')" && [ -n "$$files" ] || \
+	    { echo "ERROR: git lists no Markdown file." >&2; exit 1; }; \
+	unlisted="$$({ printf '%s\n' "$$sums" | cut -c 67-; echo ==; printf '%s\n' "$$files"; } | awk '/^==$$/ { files = 1; next } !files { listed[$$0]; next } !($$0 in listed)')"; \
 	[ -z "$$unlisted" ] || \
 	    { echo "ERROR: registry/knowledge_sources.toml does not list:" >&2; printf '%s\n' "$$unlisted" >&2; echo "run make registry-knowledge and commit it." >&2; exit 1; }
 	@echo "OK: every Markdown digest of the knowledge source index matches."
