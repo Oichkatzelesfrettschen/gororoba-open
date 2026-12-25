@@ -97,17 +97,31 @@ pub fn is_product_tripotent(p: &Sedenion, tol: f64) -> bool {
     true
 }
 
-/// Checks {p, p, p} = p for the triple product {x, y, z} = ((x y*) z + (z y*) x) / 2.
+/// The triple product {x, y, z} = ((x y*) z + (z y*) x) / 2.
+///
+/// It satisfies the Jordan triple identity on the 8D (octonions) subalgebra and fails it on the
+/// 16D (sedenions) algebra; {x, x, x} = N(x) x at both.
+pub fn triple_product(x: &Sedenion, y: &Sedenion, z: &Sedenion) -> Sedenion {
+    let mut conj = *y;
+    for c in conj.iter_mut().skip(1) {
+        *c = -*c;
+    }
+    let left = cd_multiply(&cd_multiply(x, &conj), z);
+    let right = cd_multiply(&cd_multiply(z, &conj), x);
+
+    let mut out = [0.0; 16];
+    for i in 0..16 {
+        out[i] = (left[i] + right[i]) / 2.0;
+    }
+    out
+}
+
+/// Checks {p, p, p} = p for [`triple_product`].
 ///
 /// {p, p, p} = (p p*) p = N(p) p, so up to `tol` this accepts 0 and the unit sphere N(p) = 1,
 /// the zero divisors of unit norm included.
 pub fn is_triple_tripotent(p: &Sedenion, tol: f64) -> bool {
-    let mut conj = *p;
-    for c in conj.iter_mut().skip(1) {
-        *c = -*c;
-    }
-    let norm = cd_multiply(p, &conj);
-    let cube = cd_multiply(&norm, p);
+    let cube = triple_product(p, p, p);
 
     for i in 0..16 {
         if (cube[i] - p[i]).abs() > tol {
@@ -218,28 +232,13 @@ mod tests {
         assert!(!is_product_tripotent(&unit, 1e-12));
     }
 
-    /// Twice the triple product: (x y*) z + (z y*) x.
-    fn triple2(x: &Sedenion, y: &Sedenion, z: &Sedenion) -> Sedenion {
-        let mut conj = *y;
-        for c in conj.iter_mut().skip(1) {
-            *c = -*c;
-        }
-        let left = cd_multiply(&cd_multiply(x, &conj), z);
-        let right = cd_multiply(&cd_multiply(z, &conj), x);
-        let mut out = [0.0; 16];
-        for i in 0..16 {
-            out[i] = left[i] + right[i];
-        }
-        out
-    }
-
-    /// Four times the defect of the Jordan triple identity on (a, b, x, y, z).
+    /// The defect of the Jordan triple identity on (a, b, x, y, z).
     fn jordan_defect(args: [&Sedenion; 5]) -> Sedenion {
         let [a, b, x, y, z] = args;
-        let lhs = triple2(a, b, &triple2(x, y, z));
-        let first = triple2(&triple2(a, b, x), y, z);
-        let second = triple2(x, &triple2(b, a, y), z);
-        let third = triple2(x, y, &triple2(a, b, z));
+        let lhs = triple_product(a, b, &triple_product(x, y, z));
+        let first = triple_product(&triple_product(a, b, x), y, z);
+        let second = triple_product(x, &triple_product(b, a, y), z);
+        let third = triple_product(x, y, &triple_product(a, b, z));
         let mut out = [0.0; 16];
         for i in 0..16 {
             out[i] = lhs[i] - first[i] + second[i] - third[i];
@@ -247,13 +246,71 @@ mod tests {
         out
     }
 
+    fn assert_is(actual: &Sedenion, coefficient: f64, index: usize) {
+        for (i, c) in actual.iter().enumerate() {
+            let expected = if i == index { coefficient } else { 0.0 };
+            assert!((c - expected).abs() < 1e-12);
+        }
+    }
+
     #[test]
     fn triple_product_conjugates_its_middle_argument() {
-        // {e_1, e_1, e_1} = (e_1 e_1*) e_1 = e_1; without the conjugate the sign flips.
-        let t = triple2(&basis(1), &basis(1), &basis(1));
-        for (i, c) in t.iter().enumerate() {
-            let expected = if i == 1 { 2.0 } else { 0.0 };
-            assert!((c - expected).abs() < 1e-12);
+        // {e_1, y, e_1} = (e_1 y*) e_1: a real, a low imaginary and a high imaginary y each fix
+        // one part of the conjugate.
+        assert_is(&triple_product(&basis(1), &basis(0), &basis(1)), -1.0, 0);
+        assert_is(&triple_product(&basis(1), &basis(1), &basis(1)), 1.0, 1);
+        assert_is(&triple_product(&basis(1), &basis(9), &basis(1)), -1.0, 9);
+    }
+
+    type Term = Option<(usize, f64)>;
+
+    /// The signed basis element a vector equals, or `None` for zero.
+    fn signed_basis(v: &Sedenion) -> Term {
+        let mut hit = None;
+        for (i, c) in v.iter().enumerate() {
+            if c.abs() > 1e-12 {
+                assert!(hit.is_none() && (c.abs() - 1.0).abs() < 1e-12);
+                hit = Some((i, *c));
+            }
+        }
+        hit
+    }
+
+    fn nest(inner: Term, outer: impl Fn(usize) -> Term) -> Term {
+        inner.and_then(|(k, s)| outer(k).map(|(o, t)| (o, s * t)))
+    }
+
+    #[test]
+    fn jordan_triple_identity_holds_on_every_8d_basis_tuple() {
+        // A triple product of basis elements is zero or a signed basis element, so the 512
+        // products of the 8D basis give every nested product of the identity by linearity.
+        let mut table = [[[None; 8]; 8]; 8];
+        for (x, plane) in table.iter_mut().enumerate() {
+            for (y, row) in plane.iter_mut().enumerate() {
+                for (z, entry) in row.iter_mut().enumerate() {
+                    *entry = signed_basis(&triple_product(&basis(x), &basis(y), &basis(z)));
+                }
+            }
+        }
+        let t = |x: usize, y: usize, z: usize| -> Term { table[x][y][z] };
+        let index = |i: usize| (0..5).map(|k| (i >> (3 * k)) & 7).collect::<Vec<_>>();
+        for i in 0..8usize.pow(5) {
+            let [a, b, x, y, z] = index(i)[..] else {
+                unreachable!()
+            };
+            let terms = [
+                (nest(t(x, y, z), |k| t(a, b, k)), 1.0),
+                (nest(t(a, b, x), |k| t(k, y, z)), -1.0),
+                (nest(t(b, a, y), |k| t(x, k, z)), 1.0),
+                (nest(t(a, b, z), |k| t(x, y, k)), -1.0),
+            ];
+            let mut defect = [0.0; 16];
+            for (term, sign) in terms {
+                if let Some((o, c)) = term {
+                    defect[o] += sign * c;
+                }
+            }
+            assert!(defect.iter().all(|c: &f64| c.abs() < 1e-12));
         }
     }
 
@@ -270,22 +327,12 @@ mod tests {
         let x = octonion([2.0, 0.0, 1.0, 1.0, -2.0, 3.0, 0.0, 1.0]);
         let y = octonion([-1.0, 3.0, 2.0, 0.0, 1.0, -1.0, 2.0, 0.0]);
         let z = octonion([1.0, -1.0, 0.0, 2.0, 1.0, 0.0, -3.0, 2.0]);
-        assert!(
-            jordan_defect([&a, &b, &x, &y, &z])
-                .iter()
-                .all(|c| c.abs() < 1e-9)
-        );
-        assert!(
-            jordan_defect([&basis(1), &basis(2), &basis(3), &basis(4), &basis(7)])
-                .iter()
-                .all(|c| c.abs() < 1e-12)
-        );
-        // The defect on (e_1, e_2, e_3, e_4, e_9) is -4 e_13.
-        let d = jordan_defect([&basis(1), &basis(2), &basis(3), &basis(4), &basis(9)]);
-        for (i, c) in d.iter().enumerate() {
-            let expected = if i == 13 { -4.0 } else { 0.0 };
-            assert!((c - expected).abs() < 1e-12);
-        }
+        assert_is(&jordan_defect([&a, &b, &x, &y, &z]), 0.0, 0);
+        let inside = [&basis(1), &basis(2), &basis(3), &basis(4), &basis(7)];
+        assert_is(&jordan_defect(inside), 0.0, 0);
+        // The defect on (e_1, e_2, e_3, e_4, e_9) is -e_13.
+        let outside = [&basis(1), &basis(2), &basis(3), &basis(4), &basis(9)];
+        assert_is(&jordan_defect(outside), -1.0, 13);
     }
 
     #[test]
