@@ -2620,11 +2620,17 @@ fn cmd_build(
     .map(|relative| repo_root.join(relative));
     let [claims_source, other_sources @ ..] = &control_plane_sources;
     let lacunae_path = repo_root.join("registry/lacunae.tsv");
-    // Half a pair stops the build here, while the existing database is intact.
-    let lacunae_present = provenance_store::registry_present(&lacunae_path)?;
-    let control_plane_proof_tree = if provenance_store::registry_present(claims_source)?
-        && other_sources.iter().all(|path| path.exists())
-    {
+    // Half a pair, or a pair that does not parse, stops the build here, while the
+    // existing database is intact.
+    let read_pair = |path: &Path| -> Result<Option<String>> {
+        provenance_store::registry_present(path)?
+            .then(|| provenance_store::read_registry_text(path))
+            .transpose()
+    };
+    let lacunae_text = read_pair(&lacunae_path)?;
+    let control_plane_present = read_pair(claims_source)?.is_some()
+        && other_sources.iter().all(|path| path.exists());
+    let control_plane_proof_tree = if control_plane_present {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
              checkout at the commit named by ci/gororoba_math.pin",
@@ -2762,8 +2768,7 @@ fn cmd_build(
     }
 
     // Ingest lacunae.
-    if lacunae_present {
-        let text = provenance_store::read_registry_text(&lacunae_path)?;
+    if let Some(text) = lacunae_text {
         let count = store.ingest_lacunae(&text)?;
         println!("  Lacunae: {count}");
     }
@@ -3194,6 +3199,52 @@ mod tests {
             );
             assert_eq!(built.table_row_count("theorem_identity_events")?, 0);
         }
+        Ok(())
+    }
+
+    #[test]
+    fn build_refuses_a_broken_registry_pair_before_deleting_the_database() -> Result<()> {
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "gororoba-build-broken-pair-{}-{nonce}",
+            std::process::id()
+        ));
+        fs::create_dir(&root)?;
+        struct Cleanup(PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let _cleanup = Cleanup(root.clone());
+        let database = root.join("canonical.sqlite3");
+        drop(ProvenanceStore::open(&database)?);
+        let bytes = fs::read(&database)?;
+        let build_error = || {
+            let arguments = BuildArgs {
+                verify: false,
+                allow_transition_history_loss: false,
+            };
+            let error = cmd_build(&root, &database, &arguments, None).unwrap_err();
+            format!("{error:#}")
+        };
+        let open = root.join("registry/lacunae.tsv");
+        let resolved = root.join("registry/lacunae_resolved.tsv");
+        provenance_store::write_registry_text(
+            &open,
+            "[[lacuna]]\nid = \"L-1\"\nstatus = \"open\"\n",
+        )?;
+        // The open row copied into the resolved file is a misfiled row.
+        fs::copy(&open, &resolved)?;
+        let error = build_error();
+        assert!(error.contains("belongs in the other file"), "{error}");
+        assert_eq!(fs::read(&database)?, bytes);
+        fs::remove_file(&open)?;
+        let error = build_error();
+        assert!(error.contains("without its partner"), "{error}");
+        assert_eq!(fs::read(&database)?, bytes);
         Ok(())
     }
 

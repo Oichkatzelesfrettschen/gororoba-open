@@ -100,7 +100,9 @@ in `docs/engineering/evidence_ledger_operating_contract_2026_08_01.md`.
   with a header line that begins
   `# AUTO-GENERATED: READ-ONLY COMPATIBILITY EXPORT.` -- if you see
   that header, do not edit by hand. The claims pair is TSV with the column
-  names in row one and no such header; it is generated all the same.
+  names in row one and no such header; it is generated all the same. The
+  lacunae pair has the same form, and `registry-integrity` writes it from the
+  claims and the research narratives.
 
 - **Layer 3, Rust mirrors.** Generated from Layer 2 by `registry-emit`
   (in `gororoba_cli_data`). Each module has `// @generated` so
@@ -458,8 +460,10 @@ report.
 ## Known footguns
 
 - **Editing `registry/*.toml` or `registry/*.tsv` by hand.** The
-  `# AUTO-GENERATED` header is the warning in a TOML file; a TSV file has none. A hand edit is silently overwritten the next time anyone runs
-  `provenance export-control-plane`. Always edit Layer 1.
+  `# AUTO-GENERATED` header is the warning in a TOML file; a TSV file has
+  none. A hand edit is silently overwritten the next time anyone runs
+  `provenance export-control-plane`, or `registry-integrity` for the lacunae
+  pair. Always edit Layer 1.
 
 - **Forgetting `make registry-export-markdown` after a batch with
   `--regen-toml false`.** Layer 1 will be ahead of Layer 2; consumers

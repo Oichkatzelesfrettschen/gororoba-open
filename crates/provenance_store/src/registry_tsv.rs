@@ -12,6 +12,7 @@
 
 use std::{
     collections::BTreeSet,
+    fs,
     path::{Path, PathBuf},
 };
 
@@ -164,9 +165,28 @@ pub fn read_registry_text(path: &Path) -> Result<String> {
 
 /// Writes registry TOML text to `path`, split into the open and resolved files
 /// when the path is a `.tsv` lane.
+///
+/// Both files of a pair are written beside their targets first and renamed after
+/// that, so a full disk or a refused write leaves the old pair whole. A row that
+/// changes files would otherwise be in neither.
 pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
-    for (target, body) in registry_files(path, toml_text)? {
-        write_text(&target, &body)?;
+    let files = registry_files(path, toml_text)?;
+    if let [(target, body)] = files.as_slice() {
+        return write_text(target, body);
+    }
+    let mut staged = Vec::with_capacity(files.len());
+    for (target, body) in &files {
+        let stage = target.with_extension("tsv.staged");
+        if let Err(error) = write_text(&stage, body) {
+            for (stage, _) in &staged {
+                let _ = fs::remove_file(stage);
+            }
+            return Err(error);
+        }
+        staged.push((stage, target));
+    }
+    for (stage, target) in staged {
+        fs::rename(&stage, target).with_context(|| format!("replace {}", target.display()))?;
     }
     Ok(())
 }
@@ -453,6 +473,24 @@ where_stated = "docs"
         let read: Value = toml::from_str(&read_registry_text(&open).unwrap()).unwrap();
         let expected: Value = toml::from_str(CLAIMS_TOML).unwrap();
         assert_eq!(read, expected);
+    }
+
+    #[test]
+    fn a_refused_write_leaves_the_old_pair() {
+        let directory = Fixture::new("staged");
+        let open = directory.path().join("claims.tsv");
+        write_registry_text(&open, CLAIMS_TOML).unwrap();
+        let before = read_registry_text(&open).unwrap();
+        // A directory at the second staging path refuses the second write.
+        let blocked = directory.path().join("claims_resolved.tsv.staged");
+        std::fs::create_dir(&blocked).unwrap();
+        let moved = CLAIMS_TOML.replace("Provisional", "Refuted");
+        assert!(write_registry_text(&open, &moved).is_err());
+        assert_eq!(read_registry_text(&open).unwrap(), before);
+        assert!(!directory.path().join("claims.tsv.staged").exists());
+        std::fs::remove_dir(&blocked).unwrap();
+        write_registry_text(&open, &moved).unwrap();
+        assert!(ids(&open).is_empty());
     }
 
     #[test]
