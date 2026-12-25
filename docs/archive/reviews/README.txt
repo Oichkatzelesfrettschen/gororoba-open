@@ -47,3 +47,4 @@ during their review. Paths are repository-relative.
 - us-spelling-gate/README.txt: Review record: ci: the spelling job, which runs the checker of gororoba-math
 - casimir-input-digest-check/README.txt: Review record: ci: rebind the Casimir audit manifest and check its input digests in the policy job (gororoba-open pull request 381)
 - vladimirov-ball-operator/README.txt: Review record: the Vladimirov operator on Z/p^N in gororoba_algebra (gororoba-open pull request 405)
+- albert-determinant-layout/README.txt: Review record: gororoba_algebra: determinant and Cayley-plane adapter on the stored Albert layout
