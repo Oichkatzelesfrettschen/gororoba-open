@@ -65,7 +65,7 @@ pub mod gpu;
 #[cfg(feature = "core")]
 pub use construction::{
     auxiliary::{Rational, padic_distance},
-    padic::vp_int,
+    padic::{VladimirovBall, vp_int},
 };
 
 // -- construction re-exports (core) -------------------------------------
