@@ -2623,7 +2623,7 @@ link_sample = []
 [[document]]
 id = "DOC-0141"
 path = "experiments/identifiability/RESULTS_2026-09-10.md"
-title = "Executed next experiments \\u2014 2026-09-10"
+title = "Executed next experiments -- 2026-09-10"
 kind = "manual_source"
 authoring_mode = "manual"
 generated = false
