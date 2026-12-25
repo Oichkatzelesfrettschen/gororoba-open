@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T06:51:29Z"
+transition_key = "c-1132-false-clause-superseded"
+source_claim_id = "C-1132"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+exercised_falsifier = "Test the clause 'the potential is bounded for r > 0, and H tau > 0 guarantees well-posedness' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "For G = M = 1 and any K > 0, r = 1/(2K) gives G M / r = 2K > K, so the potential has no bound on r > 0. No theorem of the cited file states well-posedness; wick_contractivity states H tau > 0. The bound holds on r >= r_min > 0, and the modulus identity holds for dt > 0."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+expected_source_state_sha256 = "2b5941d6415746c2d1eed0f6620bccfc87fde0b39fc5bf4f41ce3f905941368e"
+expected_claim_id_max = 1807
+
+[[successor]]
+proposal_key = "newtonian-potential-bound-and-wick-modulus"
+statement = "For real G, M > 0: G M / r is positive at every r > 0 and at most G M / r_min at every r >= r_min > 0. For dt > 0 and every real theta the squared modulus of dt (cos theta + i sin theta) equals dt^2, and H tau > 0 for H, tau > 0. Well-posedness of a Wick-rotated evolution is not stated."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Rocq theorems of proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity) at the commit of ci/gororoba_math.pin."
+required_falsifier = "A point r >= r_min > 0 with G M / r above G M / r_min, or a pair dt > 0 and theta whose squared modulus differs from dt^2, falsifies the statement."
+where_stated = ["proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity)", "data/output/audit/claim-proof-scope/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+predecessor_relation_kind = "narrows"

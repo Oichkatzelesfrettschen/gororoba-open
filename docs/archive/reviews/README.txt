@@ -17,6 +17,8 @@ during their review. Paths are repository-relative.
 - stats-core-score-covariance/README.txt: Review record: stats_core: retain full multinomial score covariance
 - subsystem-entropy-mps-contractions/README.txt: Review record: quantum_core: checked subsystem entropy and two-sided MPS contractions
 - teleportation-pauli-frame-readout/README.txt: Review record: quantum_core: exact Pauli-frame algebra for teleportation readout
+- tripotent-identity-proof/README.txt: Review record: reviews: tripotent record cites the proof of the Jordan identity range (gororoba-open pull request 413)
+- tripotent-topology-triple-product/README.txt: Review record: tripotent_topology: zero-divisor witness and the Jordan identity range (gororoba-open pull request 404)
 - twisted-tower-module/README.txt: Review record: cd_kernel: twisted-tower group algebra with exact associators
 - registry-c1783-heldout-evidence/README.txt: Review record: registry: C-1783 carries its held-out P13d evaluation
 - sedenion-index-plane-supersessions/README.txt: Review record: registry supersession of C-581, C-124 and C-1469 by proved statements on the sedenion index planes
@@ -47,5 +49,9 @@ during their review. Paths are repository-relative.
 - us-spelling-gate/README.txt: Review record: ci: the spelling job, which runs the checker of gororoba-math
 - casimir-input-digest-check/README.txt: Review record: ci: rebind the Casimir audit manifest and check its input digests in the policy job (gororoba-open pull request 381)
 - vladimirov-ball-operator/README.txt: Review record: the Vladimirov operator on Z/p^N in gororoba_algebra (gororoba-open pull request 405)
+- albert-determinant-layout/README.txt: Review record: gororoba_algebra: determinant and Cayley-plane adapter on the stored Albert layout
 - registry-open-resolved-tsv/README.txt: Review record: claims and gap registries exported as open and resolved TSV pairs (gororoba-open pull request 406)
 - codebook-even-sum-prefix/README.txt: Review record: S_base as a prefix of the even-sum vectors (gororoba-open pull request 412)
+||||||| bccbf8c96
+- registry-wont-fix-open/README.txt: Review record: a wont_fix gap stays in the open file (gororoba-open pull request 411)
+- claim-proof-scope-and-bindings/README.txt: Review record: registry: supersede four falsified claims, bind 29 to proofs (gororoba-open pull request 409)

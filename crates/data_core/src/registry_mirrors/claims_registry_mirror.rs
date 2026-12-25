@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1618
+//! Total claims: 1622
 //!
 //! ## C-001
 //!
@@ -813,7 +813,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Flexibility identity A(x,y,x)=0 holds at ALL Cayley-Dickson dimensions through 2048.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)
 //! - What would verify/refute it:
 //!
 //! ## C-102
@@ -1154,7 +1154,7 @@
 //!
 //! ## C-144
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-01
 //! - Statement: ZD kernel spectrum at dim=64 has 9 distinct values {4, 12, 16, 20, 24, 28, 32, 36, 40}, all multiples of 4. This is substantially richer than dim=32 ({4, 8, 12, 16}) and dim=16 ({4}). Source ZD kernels also vary: {4, 8, 16, 20, 24, 28}.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
@@ -1293,7 +1293,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: The associator is multilinear (trilinear): A(alpha*a,b,c) = alpha*A(a,b,c) and A(a+a',b,c) = A(a,b,c) + A(a',b,c), in all three slots, at ALL CD dimensions. Max residual < 2e-15 everywhere. This is universal.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)
 //! - What would verify/refute it:
 //!
 //! ## C-162
@@ -1501,7 +1501,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Every nonzero CD element has a two-sided inverse: a * conj(a)/||a||^2 = conj(a)/||a||^2 * a = e_0 EXACTLY at ALL dimensions through 512. This is universal: CD algebras are "division-like" for every nonzero element (not just non-zero-divisors).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`; gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r); gororoba-math rocq/open/theories/OctonionInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_mul_inv_r); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv)
 //! - What would verify/refute it:
 //!
 //! ## C-188
@@ -2037,7 +2037,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate reversal: conj(ab) = conj(b)*conj(a) holds EXACTLY at ALL CD dims 2-256. Conjugation is a universal anti-involution. This follows from the CD doubling construction: the conjugation map reverses the order of multiplication at every level.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)
 //! - What would verify/refute it:
 //!
 //! ## C-255
@@ -2101,7 +2101,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator trilinearity: A(a+b,c,d) = A(a,c,d) + A(b,c,d) and A(alpha*a,c,d) = alpha*A(a,c,d), likewise in 2nd and 3rd arguments. Holds EXACTLY at ALL CD dims 4-256. This is a structural consequence of bilinearity of the CD product. The associator is a trilinear map at every level of the CD tower.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)
 //! - What would verify/refute it:
 //!
 //! ## C-263
@@ -2349,7 +2349,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate anti-automorphism: conj(ab) = conj(b)*conj(a) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is a structural identity of the CD construction itself -- conjugation reverses multiplication order. It holds because CD doubling defines conj by component negation.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)
 //! - What would verify/refute it:
 //!
 //! ## C-294
@@ -2413,7 +2413,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Derivation algebra dimension: dim(Der(R))=0, dim(Der(C))=0, dim(Der(H))=3 (=so(3)), dim(Der(O))=14 (=G2), dim(Der(S))=14 (same as O). Computed via rank of the derivation condition constraint matrix. The sedenion derivation algebra has the same dimension as the octonion derivation algebra, consistent with Der(S)=G2 embedding.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/DerivationRestriction.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.real_derivationLie_nonempty); gororoba-math rocq/quantum/CdTowerIntegralDerivations.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (real_sedenion_derivation_basis); gororoba-math rocq/open/theories/G2StabilizerDimension.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (dimension_chain, lines_through_1, lines_through_2); gororoba-math lean/GororobaMath/CayleyDickson/OctonionIdeals.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.tower_simple, CayleyDickson.Tower.RootPlane.tower_centroid); gororoba-math lean/GororobaMath/CayleyDickson/OctonionCartan.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.g2_roots, CayleyDickson.Tower.RootPlane.tower_g2); gororoba-math lean/GororobaMath/CayleyDickson/QuaternionRotations.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.QuaternionRotations.real_equiv)
 //! - What would verify/refute it:
 //!
 //! ## C-302
@@ -2421,7 +2421,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator (1,3)-swap antisymmetry: A(a,b,c) = -A(c,b,a) holds at ALL CD dims (universal). This is stronger than expected -- we initially predicted it would fail beyond dim=8 like the (1,2)-swap. It follows from flexibility A(a,b,a)=0 and trilinearity. The (1,3) swap is a fundamentally different symmetry from the (1,2) swap, which only holds at dim<=8.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/AssociatorUnrestricted.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_associator_rev', CayleyDickson.Tower.associator_eq_neg_associator_rev); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_swap_left_of_le_three, CayleyDickson.Tower.exists_associator_swap_left_ne)
 //! - What would verify/refute it:
 //!
 //! ## C-303
@@ -3013,7 +3013,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexibility identity: a(ba) = (ab)a holds universally at all CD dimensions 4-128. This follows from the quadratic identity by linearization and is strictly weaker than alternativity. Exact to machine precision at all dims tested.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)
 //! - What would verify/refute it:
 //!
 //! ## C-377
@@ -3317,7 +3317,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
 //! - Statement: Adjoint identity `L_a^T = L_{conj(a)}` holds universally at all Cayley-Dickson dimensions (tested up to 64).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`; gororoba-math rocq/open/theories/CDInnerProduct.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_inner_adj_left, sed_inner_adj_left); gororoba-math lean/GororobaMath/CayleyDickson/LeftMulMatrix.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.toMatrix_mulLeft_star)
 //! - What would verify/refute it:
 //!
 //! ## C-415
@@ -4676,8 +4676,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Albert algebra J_3(O) implementation: trace, S_2, determinant, and Cardano eigenvalue solver all pass for diagonal, unit trace, and random elements. The characteristic polynomial chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) has correct roots.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs)` (test_diagonal_eigenvalues, test_unit_trace_element, test_jordan_product_symmetric)
+//! - Statement: Albert algebra J_3(O) implementation: trace, S_2, determinant and Cardano eigenvalue solver. On a generic integer element and on all 512 triples of octonion units the determinant satisfies X^3 - tr(X)*X^2 + S_2(X)*X - det(X) = 0 exactly under the implemented Jordan product, so chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) is the characteristic polynomial. The solver is tested on diagonal elements.
+//! - Where stated: `crates/gororoba_algebra/src/construction/albert.rs` (test_albert_diagonal_eigenvalues, test_albert_identity_eigenvalues, test_albert_characteristic_polynomial); `crates/gororoba_algebra/tests/test_albert_algebra.rs` (determinant_satisfies_cubic_identity_on_generic_element, determinant_satisfies_cubic_identity_on_unit_triples)
 //! - What would verify/refute it:
 //!
 //! ## C-585
@@ -5148,8 +5148,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
-//! - Statement: Singh's delta^2 prediction (3/8 = 0.375 for trace-free Albert algebra elements) represents a special case, not a universal invariant. Broad survey shows mean delta^2 approx 3.27 with range [2.51, 3.75].
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/tests/test_albert_algebra.rs (LEGACY::PATH crates/algebra_core/tests/test_albert_algebra.rs)` (test_singh_delta_squared_statistics, raw output log)
+//! - Statement: Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467].
+//! - Where stated: `crates/gororoba_algebra/tests/test_albert_algebra.rs` (test_albert_singh_delta_squared_statistics); `crates/gororoba_cli_algebra/src/bin/algebra_refutation_audit.rs` (E-205, summarize_c585)
 //! - What would verify/refute it:
 //!
 //! ## C-644
@@ -5365,7 +5365,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: SedenionField4D: 4D extension of the SedenionField lattice abstraction treats the w-dimension as independent 3D slices. Each w-slice gets independent imbalance computation (Harary-Zaslavsky per cell). Inter-slice Pearson correlations are near-zero for uniform fields and finite for spatially-varied fields. At 16^4 (65,536 cells), computation is feasible in CPU mode.
-//! - Where stated: crates/sign_imbalance/src/bridge.rs (SedenionField4D), 6 tests passing
+//! - Where stated: crates/sign_imbalance/src/bridge/mod.rs (SedenionField4D), 6 tests passing
 //! - What would verify/refute it:
 //!
 //! ## C-671
@@ -5453,7 +5453,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: KuboResponse First-Principles Coupling Model: ViscosityCouplingModel::KuboResponse replaces the tautological linear coupling nu=nu_base*(1+lambda*f) with a 21-point lookup table derived from exact diagonalization of the Kubo formula. The table maps imbalance to Drude weight suppression ratio via linear interpolation. At f=0, enhancement=1 (no coupling); enhancement grows monotonically on average but with non-monotonic level-crossing dips. This is the first physics-derived (not postulated) viscosity coupling in the synthesis pipeline.
-//! - Where stated: crates/sign_imbalance/src/bridge.rs (ViscosityCouplingModel::KuboResponse)
+//! - Where stated: crates/sign_imbalance/src/bridge/mod.rs (ViscosityCouplingModel::KuboResponse)
 //! - What would verify/refute it:
 //!
 //! ## C-682
@@ -6461,7 +6461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Hamilton quaternions over R are associative, alternative, and division.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-001)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-001); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.left_alternative_of_le_three, CayleyDickson.Tower.right_alternative_of_le_three); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv); gororoba-math rocq/open/theories/CayleyDicksonAlgebra.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_assoc); gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r, quat_mul_inv_l)
 //! - What would verify/refute it:
 //!
 //! ## C-808
@@ -7026,7 +7026,7 @@
 //!
 //! ## C-878
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-28
 //! - Statement: Imbalance imbalance attractor (3/8) gives zero York time correction and zero stress-energy source.
 //! - Where stated: crates/gr_core/src/adm_algebra_bridge.rs (test_imbalance_attractor_gives_zero_correction, test_sedenion_stress_energy_at_vacuum)
@@ -7962,7 +7962,7 @@
 //!
 //! ## C-1132
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-07
 //! - Statement: Complex-time gravitational potential is finite and bounded for r > 0. Wick rotation preserves modulus: |dt*(cos(theta)+i*sin(theta))|^2 = dt^2 via Pythagorean identity. The contractive property H*tau > 0 for H,tau > 0 guarantees well-posedness of the Wick-rotated evolution. Kernel-checked via Rocq 9.1.
 //! - Where stated: proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity)
@@ -8741,7 +8741,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-10
 //! - Statement: Voyager CRS compare sets chi2_best = chi2_null when amplitude_hat is clamped from negative to zero, preventing the optimizer from reporting a spurious improvement.
-//! - Where stated: crates/gororoba_cli_physics/src/bin/voyager_crs_compare.rs
+//! - Where stated: crates/gororoba_cli_physics/src/bin/voyager/crs_compare.rs
 //! - What would verify/refute it:
 //!
 //! ## C-1230
@@ -9613,7 +9613,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-12
 //! - Statement: Harmonic halo stacking pipeline correctly detects the SPARC mass discrepancy (+13.3% mean NFW underprediction) and its collapse upon quality filtering (to +1.7% at chi2<3, c200>=2). The full-sample k1 power spike (1.4e-3) is the Fourier signature of the well-known mass discrepancy-acceleration relation. Purified stack shows inner positive (x<1: +24%), outer negative (x>3: -10%) residual pattern consistent with NFW cusp-core mismatch, not harmonic halo structure. Three MW datasets (Jiao 2023, Ou 2024, Mroz 2019) show monotonically decreasing Fourier power from mode 1 to 7 with smooth phase rotation -- the spectral signature of the Keplerian decline, not a 7-mode harmonic.
-//! - Where stated: crates/gororoba_cli_physics/src/bin/harmonic_halo_stacking.rs, crates/gororoba_cli_physics/src/bin/harmonic_halo_mw.rs
+//! - Where stated: crates/gororoba_cli_physics/src/bin/harmonic_halo/stacking.rs, crates/gororoba_cli_physics/src/bin/harmonic_halo/mw.rs
 //! - What would verify/refute it:
 //!
 //! ## C-1341
@@ -12402,7 +12402,7 @@
 //!
 //! ## C-1735
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-09-02
 //! - Statement: For every 8x8 real coefficient matrix and every 8-vector of inputs, the 32-multiply even-odd butterfly factorization of the 8-point inverse DCT (even half E0..E3, odd half O0..O3, x_k = E_k + O_k, x_{7-k} = E_k - O_k) produces the same eight outputs as the 64-multiply dense matrix-vector form; the Rocq theorem C1628_idct8_butterfly_eq_dense states the eight equalities and IDCT8EvenOdd proves them by ring normalization over the reals.
 //! - Where stated: proofs/verified/C1628_IDCT8ButterflyCompaction.v; proofs/theories/IDCT8EvenOdd.v
@@ -12805,7 +12805,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: For u in 1..15 let in_sub u be the real span of the 8 basis units of the 16D (sedenions) whose index k has even parity of (u land k), under the Cayley-Dickson product sed_mul over the reals. All 15 spans are closed under the product and pairwise distinct (C029_family_closed, C029_family_distinct). Exactly the 8 spans with u <= 8 are isomorphic to the octonions through an explicit linear product-preserving map; each of the 7 spans with 9 <= u <= 15 contains a pair violating left alternativity (C029_octonion_subalgebra_iff, C029_octonion_subalgebra_count). The high-half image and the diagonal image of the octonions are not closed under the product (C029_high_half_not_closed, C029_diagonal_not_closed, C029_FermionGenerationArithmetic.C029_hi_image_not_closed, C029_diag_image_not_closed). The statement classifies this family of 15 and asserts nothing about other subalgebras, about C tensor S, or about fermion generations.
-//! - Where stated: data/output/audit/formal-proof-scope/source-map.toml
+//! - Where stated: data/output/audit/formal-proof-scope/source-map.toml; gororoba-math rocq/open/verified/C029_FermionGenerationArithmetic.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_hi_image_not_closed, C029_diag_image_not_closed)
 //! - What would verify/refute it:
 //!
 //! ## C-1788
@@ -12845,7 +12845,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: In the 16D (sedenions) with basis index group {0..15} under xor, exactly 15 of the 6435 eight-element index sets containing 0 are closed under xor; they are the sets {i : parity(u land i) = 0} for u in 1..15 (C582_IndexPlaneIncidence.closed_octets_are_planes). Each holds 7 of the 35 lines {a, b, a xor b}, each line lies in 3 of them, and two distinct sets share 4 indices and exactly one line (plane_line_incidence). Both alternative laws hold on basis units: (e_a e_a) e_b = e_a (e_a e_b) and (e_a e_b) e_b = e_a (e_b e_b) for all indices (basis_units_alternate). The real spans are not all alternative algebras: C-1787 records that exactly the 8 spans with u <= 8 are isomorphic to the octonions and that each of the 7 spans with 9 <= u holds a pair violating left alternativity.
-//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml
+//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff, not_left_alt_9, not_left_alt_10, not_left_alt_11, not_left_alt_12, not_left_alt_13, not_left_alt_14, not_left_alt_15, emb_in_sub_9, emb_in_sub_10, emb_in_sub_11, emb_in_sub_12, emb_in_sub_13, emb_in_sub_14, emb_in_sub_15)
 //! - What would verify/refute it:
 //!
 //! ## C-1793
@@ -12853,7 +12853,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: The middle Moufang identity (ab)(ca) = a((bc)a) holds at every Cayley-Dickson level k <= 3, that is through dim=8 (octonions), over every commutative ring whose star is the identity (CayleyDickson.Tower.moufang_middle_of_le_three). At every level k >= 4, from the 16D (sedenions) on, it fails over every not necessarily associative ring with a star in which 2 is nonzero (CayleyDickson.Tower.exists_moufang_middle_ne). The flexible law (ab)a = a(ba) is a different identity; it holds at every level over every commutative ring whose star is the identity (CayleyDickson.Tower.mul_mul_self_eq'), and C-100 and C-101 record tested real instances through dimensions 256 and 2048. The growth of the violation with dimension reported by C-124 is a measurement and is not part of this statement.
-//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml
+//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/FlexibleLaw.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.mul_mul_self_eq')
 //! - What would verify/refute it:
 //!
 //! ## C-1794
@@ -12877,7 +12877,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-26
 //! - Statement: At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over an ordered commutative ring with trivial star and no zero divisors). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs.
-//! - Where stated: data/output/audit/c1342-c168-status/source-map.toml
+//! - Where stated: data/output/audit/c1342-c168-status/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.card_indexPairs_128_zero_or_64, CayleyDickson.card_indexPairs_128)
 //! - What would verify/refute it:
 //!
 //! ## C-1797
@@ -12950,4 +12950,36 @@
 //! - Last verified: 2026-12-22
 //! - Statement: Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension.
 //! - Where stated: crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73; gororoba-math lean/GororobaMath/CayleyDickson/AlternativeIdentities.lean::normInv_mul_mul_of_le_three at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73
+//! - What would verify/refute it:
+//!
+//! ## C-1806
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: Let e_i + s e_j (1 <= i < j <= D - 1, s = +1 or -1) range over the two-term zero divisors of the D-dimensional Cayley-Dickson algebra. The nonzero left-multiplication nullities of the products of two of them are {4} at 16D, {4, 8, 12, 16} at 32D and {4, 8, 12, 16, 20, 24, 28, 32, 36, 40} at 64D, and the sets are the same when both factors have s = +1. At 64D the 3,036 factors up to sign give 82,260 distinct nonzero products up to scale, of which 12,496 have nullity 0. Nothing is stated for factors of larger support or for D above 64.
+//! - Where stated: data/output/audit/c144-product-kernel-spectrum/source-map.toml; data/output/audit/c144-product-kernel-spectrum/result.json
+//! - What would verify/refute it:
+//!
+//! ## C-1807
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the ADM algebra bridge the York-time correction alpha_s (F - 3/8) theta is zero at F = 3/8 for every alpha_s and theta, and the stress-energy source at F = 3/8 with zero beta coupling equals nu_0 K^2 / 2, which is nonzero for nu_0 K^2 nonzero.
+//! - Where stated: proofs/verified/C878_ImbalanceAttractor.v (C878_attractor_zeroes_correction, C878_stress_energy_at_attractor_zero_beta); data/output/audit/claim-proof-scope/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1808
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: For real G, M > 0: G M / r is positive at every r > 0 and at most G M / r_min at every r >= r_min > 0. For dt > 0 and every real theta the squared modulus of dt (cos theta + i sin theta) equals dt^2, and H tau > 0 for H, tau > 0. Well-posedness of a Wick-rotated evolution is not stated.
+//! - Where stated: proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity); data/output/audit/claim-proof-scope/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1809
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: For every 8x8 real matrix C with C[k][7-n] = (-1)^k C[k][n] (32 free coefficients) and every real 8-vector F, the 32-multiply even-odd butterfly x_n = E_n + O_n, x_(7-n) = E_n - O_n (n = 0..3), with E_n the sum of F_k C[k][n] over even k and O_n over odd k, equals the 64-multiply dense product x_n = sum_k F_k C[k][n] at all eight outputs over the reals.
+//! - Where stated: proofs/verified/C1628_IDCT8ButterflyCompaction.v (C1628_idct8_butterfly_eq_dense); data/output/audit/claim-proof-scope/source-map.toml
 //! - What would verify/refute it:
