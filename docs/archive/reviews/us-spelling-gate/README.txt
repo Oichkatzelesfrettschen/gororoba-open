@@ -38,3 +38,12 @@ Readers: `agy` on gemini-4-neon-low (A) and `opencode` on subq-savant-1.4-free (
 The owner chose no further reader. The Advisor read the head after those fixes, confirmed them and the refutations, and
 found no new defect in the checker. It found that a tracked `.py` file breaks this repository's guide, so the job checks out gororoba-math at a commit and runs
 the checker from there; the checker finds the repository from its working directory.
+
+A minimum version in place of one release (2026-12-25)
+
+The pin of the spelling job moves to gororoba-math 5726bcf480476887d524174e34f1401db4ddce93. Its check accepts typos
+1.44.0 or later and exits 2 on an older or unreadable version; its lock holds typos 1.53.0. This replaces the clause
+"another typos version" of the claims above. The two files the job reads were reviewed in gororoba-math
+(docs/archive/reviews/us-spelling-gate/record.md there). One reader of this pin, gemini-4-neon-high, confirmed that
+the commit is on main of gororoba-math, that both files have the reviewed bytes, that the job reads no other file of
+that commit, and that no file here names the former one. It asked for this section.
