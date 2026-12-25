@@ -24,8 +24,9 @@
 //!   +-2 e_{a ^ b ^ c} when omega(a, b, c) = -1 (checked on every basis triple through D = 32 by
 //!   the tests below).
 //! - The number of non-associating ordered triples of distinct imaginary units equals
-//!   N(D) = (D - 2)(D - 4)(D + 6) / 2; the tests enumerate it through D = 64. No proof for
-//!   general D is recorded here.
+//!   N(D) = (D - 2)(D - 4)(D + 6) / 2; the tests enumerate it through D = 64, and through
+//!   D = 256 as the count of all nonzero basis associators. No proof for general D is recorded
+//!   here.
 //! - A two-blade product (e_i + t e_j)(e_k + s e_l) with disjoint nonzero supports vanishes iff
 //!   i ^ j = k ^ l and the cross-ratio chi(i, j; k, l) = +1, with t s = -sigma(i, k) sigma(j, l).
 //!   The four terms land pairwise on e_{i ^ k} = e_{j ^ l} and e_{i ^ l} = e_{j ^ k}; chi = +1 is
