@@ -5,8 +5,8 @@
 # Only names on the list below pass, so a new account fails without being named here: the neutral account, placeholders,
 # the accounts of hosted runners and containers, and the folders that published third-party material cites.
 # A path that follows a letter, a digit, a dot, a hyphen, an underscore, # or ] belongs to a URL or a longer path and is
-# not read, except after a compiler flag of one letter (-I, -L). A site route such as /home/index.html after a quote looks
-# like a home folder and fails. Files that git compares as binary are counted and not read.
+# not read, except after a compiler flag of one letter (-I, -L). A page address that begins at a home route looks like a
+# home folder and fails. Files that git compares as binary are counted and not read.
 # Exit: 0 clean; 1 a path was found; 2 the comparison could not be read.
 set -eu
 
