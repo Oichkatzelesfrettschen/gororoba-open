@@ -233,8 +233,8 @@ contrast), and adaptive bit-allocation for LLM KV-cache quantization
 include nacelle warp-bubble geometry with ADM decomposition,
 impedance-matched metamaterial absorbers ($A = 0.969$), worldline
 Monte Carlo Casimir energy, SFWM phase-matching, and cosmological
-model comparison (quantum bounce disfavored against $\Lambda$CDM,
-$\Delta\mathrm{BIC} = +7.4$).  A seven-method falsification pipeline
+model comparison (a quantum bounce fits as well as $\Lambda$CDM, with one
+parameter more).  A seven-method falsification pipeline
 definitively rules out a hypothesized ghost frequency in LBM density
 fields.  Nine falsified claims are disclosed with full evidence.
 
@@ -366,9 +366,9 @@ $A = 0.969$ peak absorptance at 11.485\,GHz.  In optics, worldline
 Monte Carlo Casimir energy calculations are implemented for five
 geometries (three with formal proofs), and SFWM phase-matching
 analysis reproduces coherence lengths in LiNbO$_3$.  In cosmology,
-a quantum bounce model is disfavored against $\Lambda$CDM
-($\Delta\mathrm{BIC} = +7.4$) using joint Pantheon+ and DESI BAO
-data, and the spectral-dimension mapping to primordial tilt is
+joint Pantheon+ and DESI BAO data do not tell a quantum bounce model
+from $\Lambda$CDM ($\Delta\mathrm{BIC} = +7.4$ is the penalty of its
+extra parameter), and the spectral-dimension mapping to primordial tilt is
 falsified.  In statistics, the ghost frequency pipeline calibrated
 on 17 synthetic datasets achieves zero false negatives.
 
@@ -1595,7 +1595,7 @@ Materials & \texttt{materials\_core} & 28 &
 Optics & \texttt{optics\_core} & 35 &
   $L_{\mathrm{coh}}^{\mathrm{SFWM}} = 33.3\,\mu$m \\
 Cosmology & \texttt{cosmology\_core} & 14 &
-  $\Delta\mathrm{BIC} = +7.4$ ($\Lambda$CDM preferred) \\
+  $\Delta\mathrm{BIC} = +7.4$ (equal $\chi^2$) \\
 Statistics & \texttt{spectral\_core} & 22 &
   Fisher $p = 1.0$ (ghost falsified) \\
 \bottomrule
@@ -1941,8 +1941,8 @@ varying $< 5\%$ across models (C-804).
 Quantum bounce models modify the Friedmann equation at high curvature
 to avoid the initial singularity, replacing the Big Bang with a
 contraction-to-expansion transition.  We confront this scenario with
-observational data: 1578 Pantheon+ Type~Ia supernovae and 12 BAO
-distance measurements (7 DESI Y1 bins, 5 pre-DESI).  The joint fit
+observational data: 1578 Pantheon+ Type~Ia supernovae, 12 BAO distances in
+the 7 redshift bins of DESI DR1, and the CMB shift parameter.  The joint fit
 (C-441) yields:
 \begin{center}
 \begin{tabular}{lccc}
@@ -1960,14 +1960,17 @@ information about a bounce.  The table used a correction
 $+q_{\mathrm{corr}}(1+z)^7$, which has no bounce.  The de~Broglie--Bohm
 solution for dust (Pinto-Neto and Fabris 2013, Eq.~88) gives instead the
 repulsive term $-q_{\mathrm{corr}}(1+z)^6$ with
-$q_{\mathrm{corr}} = \Omega_m a_b^3$ for a bounce at scale factor $a_b$.
-A bounce before last scattering at $z = 1089$ requires
+$q_{\mathrm{corr}} \simeq \Omega_m a_b^3$ for a bounce at scale factor
+$a_b \ll 1$.  A bounce before last scattering at $z = 1089$ requires
 $q_{\mathrm{corr}} < 2.5 \times 10^{-10}$, and below that bound the
 supernova, BAO and chronometer data cannot tell the model from
-$\Lambda$CDM.  A refit of the corrected model to the same supernovae, the
-7 DESI bins, the CMB shift parameter and 31 chronometer points gives
-$\Delta\chi^2 < 0.01$ and $\Delta\mathrm{BIC} = 7.39 = \ln 1622$.  These
-data prefer neither model; $\Lambda$CDM is the one with fewer parameters.
+$\Lambda$CDM.  A refit of the corrected model to the same data and 31
+chronometer points gives $|\Delta\chi^2| < 0.01$ and
+$\Delta\mathrm{BIC} = 7.39 = \ln 1622$.  The CMB shift parameter does
+resist a bounce close to last scattering: with $q_{\mathrm{corr}}$ fixed at
+50\% and 99\% of the bound, $\chi^2$ rises by 1.5 and 7.7.  For an earlier
+bounce these data prefer neither model, and
+$\Lambda$CDM is the one with fewer parameters.
 
 \paragraph{Spectral dimension flow.}
 In causal dynamical triangulations (CDT) and asymptotic safety,
@@ -2755,8 +2758,8 @@ framework, but a physical mechanism linking non-associativity to
 interior pressure is not established.  Third, the spectral dimension
 mapping to the primordial tilt is refuted (C-040), indicating that
 simple dimensional arguments are insufficient for inflationary
-cosmology.  Fourth, the cosmological bounce model adds no explanatory
-power beyond $\Lambda$CDM ($\Delta\mathrm{BIC} = +7.4$), and the
+cosmology.  Fourth, the cosmological bounce model fits the data no better
+than $\Lambda$CDM ($\Delta\mathrm{BIC} = +7.4$ is its parameter penalty), and the
 algebraic framework makes no prediction about quantum gravity
 corrections to the Friedmann equation.
 

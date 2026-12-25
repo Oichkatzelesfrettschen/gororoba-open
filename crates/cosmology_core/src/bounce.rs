@@ -8,8 +8,9 @@
 //!
 //! in units of H_0, with Omega_m = 4 a_b^3 / (9 t_b^2). The quantum term is
 //! a repulsive a^{-6} term of strength q_corr = Omega_m a_b^3. This module adds
-//! a cosmological constant, which the source does not contain and which is
-//! negligible at the bounce, and closes the sum at a = 1:
+//! a cosmological constant, which the source does not contain, and closes the
+//! sum at a = 1. The bounce then satisfies q_corr = Omega_m a_b^3 +
+//! Omega_Lambda a_b^6, whose last term is negligible for a_b << 1:
 //!
 //!   E^2(z) = Omega_m (1+z)^3 + (1 - Omega_m + q_corr) - q_corr (1+z)^6
 //!
@@ -228,7 +229,7 @@ pub(crate) fn bounce_covers(z: f64, omega_m: f64, q_corr: f64) -> bool {
 
 /// Largest fraction of [`q_corr_limit`] that a fit tries. 1/E has an
 /// integrable singularity at the bounce, and at this fraction the 80-node
-/// rule of [`cmb_shift_parameter`] still holds 1e-5.
+/// rule of [`cmb_shift_parameter`] still holds 2e-6.
 pub(crate) const MAX_Q_FRACTION: f64 = 0.99;
 
 /// Luminosity distance d_L(z) in Mpc.
@@ -268,16 +269,19 @@ pub fn distance_modulus(z: f64, omega_m: f64, h0: f64, q_corr: f64) -> f64 {
 
 /// CMB shift parameter R = sqrt(Omega_m) * d_C(z_*) * H_0 / c.
 pub fn cmb_shift_parameter(omega_m: f64, q_corr: f64, z_star: f64) -> f64 {
+    // In u = ln(1+z) the integrand stays smooth from z = 0 to z = 1089.
     let integral = crate::gl_integrate(
-        |z| {
-            if q_corr == 0.0 {
-                1.0 / hubble_e_lcdm(z, omega_m)
+        |u| {
+            let z = u.exp_m1();
+            let e = if q_corr == 0.0 {
+                hubble_e_lcdm(z, omega_m)
             } else {
-                1.0 / hubble_e_bounce(z, omega_m, q_corr)
-            }
+                hubble_e_bounce(z, omega_m, q_corr)
+            };
+            (1.0 + z) / e
         },
         0.0,
-        z_star,
+        z_star.ln_1p(),
         80,
     );
 
@@ -292,23 +296,6 @@ pub fn bao_sound_horizon(omega_m: f64, h0: f64) -> f64 {
     let h = h0 / 100.0;
     let omega_mh2 = omega_m * h * h;
     147.05 * (omega_mh2 / 0.1326).powf(-0.255) * (OMEGA_B_H2 / 0.02273).powf(-0.128)
-}
-
-/// Spectral index n_s for bounce model.
-///
-/// n_s ~ 1 - 2 * (q_corr / omega_m)^{1/3}
-///
-/// hypothesis: this scaling has no derivation in the cited sources. For a
-/// perfect fluid with p = w rho, Pinto-Neto & Fabris (2013), eq. 239, derive
-/// n_s = 1 + 12 w / (1 + 3 w), which is independent of q_corr and equals 1 for
-/// dust. In the model above, (q_corr / omega_m)^{1/3} is the scale factor at
-/// the bounce.
-pub fn spectral_index_bounce(q_corr: f64, omega_m: f64) -> f64 {
-    if q_corr <= 0.0 {
-        return 1.0;
-    }
-    let ratio = q_corr / omega_m;
-    1.0 - 2.0 * ratio.powf(1.0 / 3.0)
 }
 
 /// Fit result for cosmological model.
@@ -519,12 +506,18 @@ pub(crate) fn q_fraction_guesses() -> Vec<Vec<f64>> {
 /// For "bounce": fits [omega_m, h0, q_corr].
 ///
 /// Returns a FitResult with best-fit parameters, chi2, AIC, and BIC.
+///
+/// # Panics
+///
+/// Panics for the bounce model when no datum has a positive redshift, since
+/// q_corr then has no limit.
 pub fn fit_model(sn: &SyntheticSnData, bao: &SyntheticBaoData, is_bounce: bool) -> FitResult {
     let n_data = sn.z.len() + bao.z_eff.len();
 
     if is_bounce {
         // The third parameter is q_corr over its limit at the largest data redshift.
         let z_max = sn.z.iter().chain(&bao.z_eff).copied().fold(0.0, f64::max);
+        assert!(z_max > 0.0, "a bounce fit needs a positive redshift");
         let q_of = |p: &[f64]| p[2] * q_corr_limit(p[0], z_max);
         let objective =
             |p: &[f64]| chi2_sn(p[0], p[1], q_of(p), sn) + chi2_bao(p[0], p[1], q_of(p), bao);
@@ -578,10 +571,9 @@ pub fn fit_model(sn: &SyntheticSnData, bao: &SyntheticBaoData, is_bounce: bool) 
 /// 2. Fit Lambda-CDM model (2 params: Omega_m, H_0).
 /// 3. Fit bounce model (3 params: Omega_m, H_0, q_corr).
 /// 4. Compare AIC/BIC.
-/// 5. Compute spectral index n_s for best-fit q_corr.
 ///
-/// Returns (lcdm_result, bounce_result, delta_bic, n_s).
-pub fn run_observational_fit(seed: u64) -> (FitResult, FitResult, f64, f64) {
+/// Returns (lcdm_result, bounce_result, delta_bic).
+pub fn run_observational_fit(seed: u64) -> (FitResult, FitResult, f64) {
     let sn = generate_synthetic_sn_data(200, 0.315, 67.4, seed);
     let bao = generate_synthetic_bao_data(0.315, 67.4, seed + 100);
 
@@ -589,9 +581,8 @@ pub fn run_observational_fit(seed: u64) -> (FitResult, FitResult, f64, f64) {
     let bounce = fit_model(&sn, &bao, true);
 
     let delta_bic = bounce.bic - lcdm.bic;
-    let n_s = spectral_index_bounce(bounce.q_corr, 0.315);
 
-    (lcdm, bounce, delta_bic, n_s)
+    (lcdm, bounce, delta_bic)
 }
 
 #[cfg(test)]
@@ -641,21 +632,33 @@ mod tests {
     }
 
     #[test]
+    fn test_cmb_shift_parameter_is_converged() {
+        for omega_m in [0.1, 0.3, 0.5] {
+            for fraction in [0.0, 0.5, MAX_Q_FRACTION] {
+                let q_corr = fraction * q_corr_limit(omega_m, 1089.0);
+                // 400 panels of 8 nodes in ln(1+z), against one rule of 80 nodes.
+                let width = 1090.0_f64.ln() / 400.0;
+                let panels: f64 = (0..400)
+                    .map(|i| {
+                        crate::gl_integrate(
+                            |u| u.exp() / hubble_e_bounce(u.exp_m1(), omega_m, q_corr),
+                            f64::from(i) * width,
+                            f64::from(i + 1) * width,
+                            8,
+                        )
+                    })
+                    .sum();
+                let r = cmb_shift_parameter(omega_m, q_corr, 1089.0);
+                assert_relative_eq!(r, omega_m.sqrt() * panels, max_relative = 2e-6);
+            }
+        }
+    }
+
+    #[test]
     fn test_bao_sound_horizon() {
         let r_d = bao_sound_horizon(0.315, 67.4);
         // Should be around 147 Mpc for Planck 2018 parameters
         assert!(r_d > 140.0 && r_d < 155.0, "r_d = {} Mpc", r_d);
-    }
-
-    #[test]
-    fn test_spectral_index_limits() {
-        // At q_corr=0, n_s = 1 (Harrison-Zeldovich)
-        let n_s = spectral_index_bounce(0.0, 0.3);
-        assert_relative_eq!(n_s, 1.0, epsilon = 1e-12);
-
-        // Small q_corr gives red tilt (n_s < 1)
-        let n_s_bounce = spectral_index_bounce(1e-6, 0.3);
-        assert!(n_s_bounce < 1.0);
     }
 
     #[test]

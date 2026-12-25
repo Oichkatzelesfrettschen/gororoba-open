@@ -154,8 +154,6 @@ pub struct ModelComparison {
     pub delta_bic: f64,
     /// Delta AIC = AIC_bounce - AIC_lcdm.
     pub delta_aic: f64,
-    /// Bounce spectral index n_s.
-    pub n_s_bounce: f64,
 }
 
 // ---------------------------------------------------------------------------
@@ -196,6 +194,9 @@ pub fn chi2_sn_real(omega_m: f64, h0: f64, q_corr: f64, sn: &RealSnData) -> f64 
         c_sum += inv_var;
     }
 
+    if c_sum == 0.0 {
+        return 0.0;
+    }
     // Analytic marginalization over M_B
     a_sum - b_sum * b_sum / c_sum
 }
@@ -457,7 +458,7 @@ pub const CMB_SHIFT_R_ERR: f64 = 0.0046;
 /// Uses `cmb_shift_parameter()` from bounce.rs with Z_STAR = 1089.
 /// One data point per evaluation -- negligible cost.
 pub fn chi2_cmb_shift(omega_m: f64, q_corr: f64) -> f64 {
-    if !bounce_covers(Z_STAR, omega_m, q_corr) {
+    if !(0.01..=0.99).contains(&omega_m) || !bounce_covers(Z_STAR, omega_m, q_corr) {
         return 1e10;
     }
     let r_model = cmb_shift_parameter(omega_m, q_corr, Z_STAR);
@@ -848,14 +849,12 @@ pub fn compare_models(
 
     let delta_bic = bounce.bic - lcdm.bic;
     let delta_aic = bounce.aic - lcdm.aic;
-    let n_s = crate::bounce::spectral_index_bounce(bounce.q_corr, bounce.omega_m);
 
     ModelComparison {
         lcdm,
         bounce,
         delta_bic,
         delta_aic,
-        n_s_bounce: n_s,
     }
 }
 

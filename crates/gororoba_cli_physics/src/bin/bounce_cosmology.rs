@@ -1,12 +1,12 @@
 //! bounce-cosmology: Quantum bounce cosmology simulation and fitting.
 //!
 //! Usage: bounce-cosmology simulate --q-corr 0.001 --output bounce.csv
-//!        bounce-cosmology fit --omega-m 0.315 --h0 67.4
+//!        bounce-cosmology observables --omega-m 0.315 --h0 67.4
 
 use clap::{Parser, Subcommand};
 use cosmology_core::{
     BounceParams, Z_STAR, bao_sound_horizon, cmb_shift_parameter, distance_modulus,
-    hubble_e_bounce, hubble_e_lcdm, luminosity_distance, simulate_bounce, spectral_index_bounce,
+    hubble_e_bounce, hubble_e_lcdm, luminosity_distance, simulate_bounce,
 };
 
 #[derive(Parser)]
@@ -157,7 +157,7 @@ fn run_simulate(run: SimulateRun) {
         output,
         json,
     } = run;
-    if q_corr <= 0.0 {
+    if q_corr.is_nan() || q_corr <= 0.0 {
         eprintln!("ERROR: --q-corr must be positive; without the quantum term no bounce exists");
         std::process::exit(2);
     }
@@ -226,7 +226,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
     // Compute observables
     let r_d = bao_sound_horizon(omega_m, h0);
     let r_shift = cmb_shift_parameter(omega_m, q_corr, Z_STAR);
-    let n_s = spectral_index_bounce(q_corr, omega_m);
 
     if json {
         println!("{{");
@@ -235,7 +234,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
         println!("  \"q_corr\": {},", q_corr);
         println!("  \"bao_sound_horizon_mpc\": {},", r_d);
         println!("  \"cmb_shift_parameter\": {},", r_shift);
-        println!("  \"spectral_index_ns\": {},", n_s);
         println!("  \"distances\": [");
         for (i, &z) in z_values.iter().enumerate() {
             let d_l = luminosity_distance(z, omega_m, h0, q_corr);
@@ -251,7 +249,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
     } else {
         println!("BAO sound horizon: {:.2} Mpc", r_d);
         println!("CMB shift parameter R: {:.4}", r_shift);
-        println!("Spectral index n_s: {:.4}", n_s);
         println!();
         println!("z,d_L[Mpc],mu[mag]");
         for &z in &z_values {

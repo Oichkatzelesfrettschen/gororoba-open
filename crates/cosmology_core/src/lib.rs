@@ -119,7 +119,6 @@ pub use bounce::{
     luminosity_distance,
     run_observational_fit,
     simulate_bounce,
-    spectral_index_bounce,
 };
 
 pub use dimensional_geometry::{ball_volume, sample_dimensional_range, unit_sphere_surface_area};
