@@ -2619,17 +2619,13 @@ fn cmd_build(
     ]
     .map(|relative| repo_root.join(relative));
     let [claims_source, other_sources @ ..] = &control_plane_sources;
-    let lacunae_path = repo_root.join("registry/lacunae.tsv");
     // Half a pair, or a pair that does not parse, stops the build here, while the
     // existing database is intact.
-    let read_pair = |path: &Path| -> Result<Option<String>> {
-        provenance_store::registry_present(path)?
-            .then(|| provenance_store::read_registry_text(path))
-            .transpose()
-    };
-    let lacunae_text = read_pair(&lacunae_path)?;
-    let control_plane_present =
-        read_pair(claims_source)?.is_some() && other_sources.iter().all(|path| path.exists());
+    let claims_present = provenance_store::registry_present(claims_source)?;
+    if claims_present {
+        provenance_store::read_registry_text(claims_source)?;
+    }
+    let control_plane_present = claims_present && other_sources.iter().all(|path| path.exists());
     let control_plane_proof_tree = if control_plane_present {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
@@ -2765,12 +2761,6 @@ fn cmd_build(
         let text = fs::read_to_string(&edges_path)?;
         let count = store.ingest_evidence_edges(&text)?;
         println!("  Evidence edges: {count}");
-    }
-
-    // Ingest lacunae.
-    if let Some(text) = lacunae_text {
-        let count = store.ingest_lacunae(&text)?;
-        println!("  Lacunae: {count}");
     }
 
     let planning_args = ImportPlanningArgs {
@@ -3230,11 +3220,11 @@ mod tests {
             let error = cmd_build(&root, &database, &arguments, None).unwrap_err();
             format!("{error:#}")
         };
-        let open = root.join("registry/lacunae.tsv");
-        let resolved = root.join("registry/lacunae_resolved.tsv");
+        let open = root.join("registry/claims.tsv");
+        let resolved = root.join("registry/claims_resolved.tsv");
         provenance_store::write_registry_text(
             &open,
-            "[[lacuna]]\nid = \"L-1\"\nstatus = \"open\"\n",
+            "[[claim]]\nid = \"C-1\"\nstatus = \"Provisional\"\n",
         )?;
         // The open row copied into the resolved file is a misfiled row.
         fs::copy(&open, resolved)?;

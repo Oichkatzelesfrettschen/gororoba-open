@@ -817,7 +817,7 @@ status = "open"
 status_token = "OPEN"
 dependencies = ["C-820", "C-822", "C-864", "C-866", "E-073"]
 acceptance_criteria = ["Independent irreducible tadpole and external-leg contractions are retained", "The on-shell zero factor cannot make the residual pass by itself", "Complex transmission and reflection satisfy a declared flux tolerance", "The registry rows record the resulting evidence status"]
-evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "crates/gr_core/src/photon_graviton/", "crates/gr_core/src/photon_graviton_tcmt/", "registry/claims.toml", "registry/experiments.toml"]
+evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "crates/gr_core/src/photon_graviton/", "crates/gr_core/src/photon_graviton_tcmt/", "registry/claims.tsv", "registry/experiments.toml"]
 
 [[item]]
 id = "T-068"
@@ -829,7 +829,7 @@ status = "open"
 status_token = "OPEN"
 dependencies = ["C-832", "C-839", "C-849", "C-850", "E-074", "E-076"]
 acceptance_criteria = ["Lossless and lossy Mie TCMT cases are retained", "The multi-channel sweep covers the declared angular channels", "Paper-calibrated and Sellmeier paths are not mixed", "Rate dominance fringe and monotonicity tolerances are recorded", "The registry rows receive reproduced or falsified status"]
-evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "crates/optics_core/src/mie_cylinder.rs", "crates/optics_core/src/sfwm.rs", "crates/optics_core/tests/test_sfwm_son_chekhova.rs", "registry/claims.toml", "registry/experiments.toml"]
+evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "crates/optics_core/src/mie_cylinder.rs", "crates/optics_core/src/sfwm.rs", "crates/optics_core/tests/test_sfwm_son_chekhova.rs", "registry/claims.tsv", "registry/experiments.toml"]
 
 [[item]]
 id = "T-069"
@@ -841,4 +841,4 @@ status = "open"
 status_token = "OPEN"
 dependencies = ["I-137", "I-140", "I-141", "C-1101", "C-1120", "C-1121", "E-128"]
 acceptance_criteria = ["Formal theorem assumptions and proof outputs share one dated record", "AMDA-specific input bytes and parser identity are retained", "CPU and GPU LBM runs use identical inputs and metadata", "Parameter grids include boundary cases", "Every result has a named falsifier and content hash"]
-evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "docs/engineering/evidence_ledger_operating_contract_2026_08_01.md", "proofs/", "crates/gr_core/", "crates/lbm_3d/", "crates/lbm_3d_cuda/", "registry/claims.toml", "registry/experiments.toml"]
+evidence_refs = ["docs/engineering/scientific-frontier-map-2026_08_02.md", "docs/engineering/evidence_ledger_operating_contract_2026_08_01.md", "proofs/", "crates/gr_core/", "crates/lbm_3d/", "crates/lbm_3d_cuda/", "registry/claims.tsv", "registry/experiments.toml"]
