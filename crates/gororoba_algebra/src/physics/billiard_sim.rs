@@ -100,12 +100,13 @@ impl LorentzVec {
     /// Mapping: coords`[0..8]` = finite_part, coords`[8]` = lorentz`[0]`, coords`[9]` = lorentz`[1]`.
     pub fn from_kac_moody(root: &KacMoodyRoot) -> Self {
         let mut c = [0.0; 10];
-        for (i, &v) in root.finite_part.iter().enumerate().take(8) {
+        for (i, v) in root.finite_coords().into_iter().enumerate().take(8) {
             c[i] = v;
         }
-        if root.lorentz_coords.len() >= 2 {
-            c[8] = root.lorentz_coords[0];
-            c[9] = root.lorentz_coords[1];
+        let lorentz = root.lorentz_coords();
+        if lorentz.len() >= 2 {
+            c[8] = lorentz[0];
+            c[9] = lorentz[1];
         }
         Self { coords: c }
     }
@@ -207,8 +208,7 @@ impl HyperbolicBilliard {
             .collect();
 
         // Compute Weyl vector (chamber interior) by solving G*x = [1,..,1]
-        let pos_km = compute_weyl_vector(e10, &simple_roots);
-        let mut pos = LorentzVec::from_kac_moody(&pos_km);
+        let mut pos = compute_weyl_vector(e10, &simple_roots);
 
         // Ensure pos is timelike (norm_sq < 0)
         let pos_norm = pos.norm_sq();
@@ -445,9 +445,7 @@ fn compute_diagnostics(state: &BilliardState) -> ConstraintDiagnostics {
 ///
 /// This is the same algorithm as in the e10_billiard example but factored out
 /// for reuse.
-fn compute_weyl_vector(e10: &E10RootSystem, roots: &[KacMoodyRoot]) -> KacMoodyRoot {
-    use crate::lie::kac_moody::RootType;
-
+fn compute_weyl_vector(e10: &E10RootSystem, roots: &[KacMoodyRoot]) -> LorentzVec {
     let n = roots.len();
 
     // Build Gram matrix
@@ -500,24 +498,18 @@ fn compute_weyl_vector(e10: &E10RootSystem, roots: &[KacMoodyRoot]) -> KacMoodyR
     }
 
     // pos = sum_i x_i * alpha_i
-    let mut finite = vec![0.0; 8];
-    let mut lorentz = vec![0.0; 2];
-    for (i, &coeff) in x.iter().enumerate() {
-        for (j, &fp) in roots[i].finite_part.iter().enumerate().take(8) {
-            finite[j] += coeff * fp;
-        }
-        if roots[i].lorentz_coords.len() >= 2 {
-            lorentz[0] += coeff * roots[i].lorentz_coords[0];
-            lorentz[1] += coeff * roots[i].lorentz_coords[1];
+    let mut pos = LorentzVec::zero();
+    for (&coeff, root) in x.iter().zip(roots) {
+        for (c, v) in pos
+            .coords
+            .iter_mut()
+            .zip(LorentzVec::from_kac_moody(root).coords)
+        {
+            *c += coeff * v;
         }
     }
 
-    KacMoodyRoot {
-        finite_part: finite,
-        level: 0,
-        lorentz_coords: lorentz,
-        root_type: RootType::Real,
-    }
+    pos
 }
 
 // ---------------------------------------------------------------------------
@@ -821,7 +813,7 @@ mod tests {
         let pos_km = compute_weyl_vector(&e10, &simple_roots);
 
         for (i, root) in simple_roots.iter().enumerate() {
-            let ip = e10.inner_product(&pos_km, root);
+            let ip = pos_km.inner_product(&LorentzVec::from_kac_moody(root));
             assert!(ip > 0.99, "Wall {} inner product {} < 1.0", i, ip);
         }
     }

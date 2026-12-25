@@ -13,6 +13,21 @@
 
 use super::*;
 
+/// Twice each coordinate of an integer or half-integer vector.
+fn doubled(coords: &[f64]) -> Vec<i32> {
+    coords
+        .iter()
+        .map(|&x| {
+            debug_assert_eq!(
+                (2.0 * x).fract(),
+                0.0,
+                "coordinate {x} is not a half-integer"
+            );
+            (2.0 * x) as i32
+        })
+        .collect()
+}
+
 /// E9 = E8^{(1)} root system (affine E8).
 ///
 /// The root system consists of:
@@ -34,15 +49,15 @@ impl E9RootSystem {
     pub fn new() -> Self {
         let e8_simple_roots = crate::e8_basis::SIMPLE_ROOTS
             .into_iter()
-            .map(|root| KacMoodyRoot::real(root.to_vec()))
+            .map(|root| KacMoodyRoot::real(doubled(&root)))
             .collect();
 
         // Delta is the null root corresponding to the affine extension
         // It represents the imaginary direction
         let delta = KacMoodyRoot {
-            finite_part: vec![0.0; 8],
+            finite_doubled: vec![0; 8],
             level: 1,
-            lorentz_coords: vec![],
+            lorentz_doubled: vec![],
             root_type: RootType::Null,
         };
 
@@ -61,10 +76,10 @@ impl E9RootSystem {
     ///         + 6*alpha_4 + 3*alpha_5 + 4*alpha_6 + 2*alpha_7
     ///         = (1, 0, 0, 0, 0, 0, 0, -1)
     pub fn affine_simple_root(&self) -> KacMoodyRoot {
-        let labels = [2.0, 3.0, 4.0, 5.0, 6.0, 3.0, 4.0, 2.0];
-        let mut neg_theta = vec![0.0; 8];
+        let labels = [2, 3, 4, 5, 6, 3, 4, 2];
+        let mut neg_theta = vec![0; 8];
         for (root, label) in self.e8_simple_roots.iter().zip(labels) {
-            for (value, coordinate) in neg_theta.iter_mut().zip(&root.finite_part) {
+            for (value, coordinate) in neg_theta.iter_mut().zip(&root.finite_doubled) {
                 *value -= label * coordinate;
             }
         }
@@ -80,7 +95,7 @@ impl E9RootSystem {
     pub fn e8_roots(&self) -> Vec<KacMoodyRoot> {
         crate::lie::e8::root_system::generate_e8_roots()
             .into_iter()
-            .map(|root| KacMoodyRoot::real(root.coords.to_vec()))
+            .map(|root| KacMoodyRoot::real(doubled(&root.coords)))
             .collect()
     }
 
@@ -134,7 +149,7 @@ pub struct E10RootSystem {
     /// E9 embedded in E10
     pub e9_roots: E9RootSystem,
     /// The hyperbolic extension direction
-    pub hyperbolic_coord: f64,
+    pub hyperbolic_coord: i32,
     /// Cartan matrix
     pub cartan: GeneralizedCartanMatrix,
 }
@@ -144,7 +159,7 @@ impl E10RootSystem {
     pub fn new() -> Self {
         Self {
             e9_roots: E9RootSystem::new(),
-            hyperbolic_coord: 0.0,
+            hyperbolic_coord: 0,
             cartan: e10_cartan(),
         }
     }
@@ -157,23 +172,32 @@ impl E10RootSystem {
     /// Inner product for E10 (Lorentzian).
     /// Standard realization uses 8D finite space + 2D Lorentzian extension (+1, -1).
     pub fn inner_product(&self, a: &KacMoodyRoot, b: &KacMoodyRoot) -> f64 {
-        let mut result = 0.0;
+        Self::inner_product_times_four(a, b) as f64 * 0.25
+    }
+
+    /// Four times the inner product, exact in the doubled coordinates.
+    fn inner_product_times_four(a: &KacMoodyRoot, b: &KacMoodyRoot) -> i64 {
+        let term = |x: i32, y: i32| i64::from(x) * i64::from(y);
 
         // Finite part: positive definite (E8 inner product)
-        for (x, y) in a.finite_part.iter().zip(b.finite_part.iter()) {
-            result += x * y;
-        }
+        let mut result: i64 = a
+            .finite_doubled
+            .iter()
+            .zip(&b.finite_doubled)
+            .map(|(&x, &y)| term(x, y))
+            .sum();
 
         // Lorentzian extension (2D): signature (+1, -1)
-        if a.lorentz_coords.len() >= 2 && b.lorentz_coords.len() >= 2 {
-            result += a.lorentz_coords[0] * b.lorentz_coords[0]; // Spacelike
-            result -= a.lorentz_coords[1] * b.lorentz_coords[1]; // Timelike
-        } else if !a.lorentz_coords.is_empty() && !b.lorentz_coords.is_empty() {
+        let (al, bl) = (&a.lorentz_doubled, &b.lorentz_doubled);
+        if al.len() >= 2 && bl.len() >= 2 {
+            result += term(al[0], bl[0]); // Spacelike
+            result -= term(al[1], bl[1]); // Timelike
+        } else if !al.is_empty() && !bl.is_empty() {
             // Fallback for 1D: assume timelike if it's the only one
-            result -= a.lorentz_coords[0] * b.lorentz_coords[0];
+            result -= term(al[0], bl[0]);
         }
 
-        // Ignore level for E10 since we use lorentz_coords instead for consistency
+        // Ignore level for E10 since we use lorentz_doubled instead for consistency
         result
     }
 
@@ -185,23 +209,23 @@ impl E10RootSystem {
         let e8_roots = &self.e9_roots.e8_simple_roots;
         for root in e8_roots {
             let mut r = root.clone();
-            r.lorentz_coords = vec![0.0, 0.0];
+            r.lorentz_doubled = vec![0, 0];
             roots.push(r);
         }
 
         // The affine node carries the negative highest root in the finite part.
         roots.push(KacMoodyRoot {
-            finite_part: self.e9_roots.affine_simple_root().finite_part,
+            finite_doubled: self.e9_roots.affine_simple_root().finite_doubled,
             level: 0,
-            lorentz_coords: vec![1.0, 1.0],
+            lorentz_doubled: vec![2, 2],
             root_type: RootType::Real,
         });
 
         // E10 hyperbolic extension (alpha_9): (0, -1.5, -0.5)
         roots.push(KacMoodyRoot {
-            finite_part: vec![0.0; 8],
+            finite_doubled: vec![0; 8],
             level: 0,
-            lorentz_coords: vec![-1.5, -0.5],
+            lorentz_doubled: vec![-3, -1],
             root_type: RootType::Real,
         });
 
@@ -210,13 +234,10 @@ impl E10RootSystem {
 
     /// Check if a root is timelike, spacelike, or null.
     pub fn causal_type(&self, root: &KacMoodyRoot) -> &'static str {
-        let norm_sq = self.inner_product(root, root);
-        if norm_sq > 1e-10 {
-            "spacelike"
-        } else if norm_sq < -1e-10 {
-            "timelike"
-        } else {
-            "null"
+        match Self::inner_product_times_four(root, root).signum() {
+            1 => "spacelike",
+            -1 => "timelike",
+            _ => "null",
         }
     }
 }
