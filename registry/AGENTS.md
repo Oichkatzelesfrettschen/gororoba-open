@@ -28,8 +28,9 @@ Claims and lacunae export as TSV pairs. `registry/claims.tsv` holds the claims
 that wait on a verdict, and `registry/claims_resolved.tsv` holds every claim
 whose status is Verified, Established, Refuted, Superseded or begins `Closed/`.
 `registry/lacunae.tsv` and `registry/lacunae_resolved.tsv` split the same way on
-the statuses resolved and wont_fix. The exporter files each row by its status,
-so a row moves when its status changes; none of the four is edited by hand.
+the status resolved; a wont_fix gap stays open. The exporter files each row by
+its status, so a row moves when its status changes; none of the four is edited
+by hand.
 Code reads a pair through `provenance_store::read_registry_text`, which returns
 both files as one TOML document. The text `registry/claims.toml` in conflict
 markers names the claims lane, not a file: the id of each conflict gap hashes it.
