@@ -91,7 +91,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Oichkatzelesfrettschen/gororoba-math
-          ref: e673db2e579623d08499ac5be5bfe3c31f8a9221
+          ref: 5726bcf480476887d524174e34f1401db4ddce93
           path: .cache/us-spelling
           filter: blob:none
           sparse-checkout: ci
