@@ -6,16 +6,19 @@
 # the schedule no longer runs. A pull request whose own head is green in a dispatched ci.yml run passes, so the repair
 # of a red main can merge: gh workflow run ci.yml --ref BRANCH.
 #
+# The nightly run skips the benchmarks and the unsafe survey, so it cannot clear a red Monday run or a red dispatch,
+# which cover both: the newest of those must be green too.
+#
 # Usage: REPOSITORY=OWNER/NAME HEAD_SHA=SHA sh ci/nightly_gate.sh
 #        sh ci/nightly_gate.sh --self-test
 # NIGHTLY_GATE_GH names the gh command (the self-test sets a stub).
 # Exit: 0 the pull request may merge; 1 main is red or stale, or a read failed; 2 a usage error.
 set -eu
 
-# runs QUERY: TIME CONCLUSION SHA of the completed runs with a verdict, newest first.
+# runs QUERY: TIME CONCLUSION SHA SCOPE of the completed runs with a verdict, newest first.
 runs() {
 	"${NIGHTLY_GATE_GH:-gh}" api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?$1&status=completed&per_page=50" \
-		--jq '.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped") | "\(.created_at) \(.conclusion) \(.head_sha)"'
+		--jq '.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped") | "\(.created_at) \(.conclusion) \(.head_sha) \(if .event == "schedule" and (.created_at | fromdate | strftime("%u")) != "1" then "nightly" else "full" end)"'
 }
 
 # decide CUTOFF: CUTOFF is the oldest creation time, in ISO 8601 UTC, that still counts.
@@ -33,12 +36,17 @@ decide() {
 	[ -n "$main" ] || { echo "nightly_gate: main has no ci.yml verdict; run: gh workflow run ci.yml --ref main" >&2; return 1; }
 	newest=$(printf '%s\n' "$main" | sed -n 1p)
 	time=${newest%% *}
-	rest=${newest#* }
-	verdict=${rest%% *}
+	verdict=$(printf '%s\n' "$newest" | cut -d ' ' -f 2)
+	full=$(printf '%s\n' "$main" | awk '$4 == "full" { print; exit }')
+	case $full in
+	'' | *" success "*) ;;
+	*) newest=$full; time=${full%% *}; verdict=$(printf '%s\n' "$full" | cut -d ' ' -f 2) ;;
+	esac
+	head=$(printf '%s\n' "$newest" | cut -d ' ' -f 3)
 	if [ "$verdict" != success ]; then
-		green=$(printf '%s\n' "$main" | sed -n 's/^[^ ]* success //p' | sed -n 1p)
-		echo "nightly_gate: ci.yml on main reads $verdict at ${rest#* } ($time)" >&2
-		echo "nightly_gate: last green commit ${green:-unknown}; git log --oneline ${green:-?}..${rest#* } lists what landed since" >&2
+		green=$(printf '%s\n' "$main" | awk '$2 == "success" { print $3; exit }')
+		echo "nightly_gate: ci.yml on main reads $verdict at $head ($time)" >&2
+		echo "nightly_gate: last green commit ${green:-unknown}; git log --oneline ${green:-?}..$head lists what landed since" >&2
 		return 1
 	fi
 	if awk -v time="$time" -v cutoff="$1" 'BEGIN { exit !((time "") < (cutoff "")) }'; then
@@ -79,6 +87,12 @@ $green"
 $green"
 	expect fail "a head that turned red after a green run" '2026-01-12T09:00:00Z failure head
 2026-01-12T08:00:00Z success head' "$red"
+	expect fail "a red Monday run behind a green nightly run" '' '2026-01-13T06:00:00Z success c nightly
+2026-01-12T05:00:00Z failure b full'
+	expect pass "a red Monday run repaired by a dispatch" '' '2026-01-13T06:00:00Z success c full
+2026-01-12T05:00:00Z failure b full'
+	expect fail "a red nightly run after a green Monday run" '' '2026-01-13T06:00:00Z failure c nightly
+2026-01-12T05:00:00Z success b full'
 	expect fail "a schedule that stopped" '' '2026-01-09T23:59:59Z success a'
 	expect fail "a main without a verdict" '' ''
 	expect fail "an unreadable main" '' error
