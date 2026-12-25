@@ -21,7 +21,7 @@ from multiprocessing import get_context
 sys.path.insert(0, os.environ["GQ"])
 sys.path.insert(0, os.path.join(os.environ["GQ"], "gororoba_quantum"))
 import flint  # noqa: E402
-from gororoba_quantum.cd_core import cd_sign  # noqa: E402
+from gororoba_quantum.cd_core import cd_sign, left_mult_matrix_exact  # noqa: E402
 
 DIMS = (16, 32, 64)
 C144_SET = [4, 12, 16, 20, 24, 28, 32, 36, 40]
@@ -30,6 +30,28 @@ CENSUS_TWO_TERM_16 = {0: 196, 4: 168}
 R1_SPECTRUM = {16: [4], 32: [4, 8, 12, 16], 64: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]}
 # Zero divisors and zero-product edges that gororoba-open C-156 states at 16D, 32D and 64D.
 C156 = {16: (84, 168), 32: (588, 2520), 64: (3036, 26040)}
+# The counts that source-map.toml and the review record state at 64D; validate() compares each with the result.
+STATED_64 = {
+    "distinct_products_up_to_scale": 82260,
+    "distinct_products_with_real_part": 4961,
+    "ordered_pairs": 9217296,
+    "zero_products": 52080,
+    "distinct_products_by_nullity": {
+        "0": 12496, "4": 8904, "8": 6384, "12": 9408, "16": 11088, "20": 11088,
+        "24": 9800, "28": 10572, "32": 1008, "36": 1008, "40": 504,
+    },
+    "ordered_pairs_by_product_nullity": {"0": 1430832, "8": 435456},
+}
+STATED_64_PLUS = {
+    "factors": 1518,
+    "ordered_pairs": 2304324,
+    "zero_products": 13020,
+    "distinct_products_by_nullity": {
+        "0": 12496, "4": 8526, "8": 6132, "12": 9324, "16": 10584, "20": 11004,
+        "24": 9464, "28": 10314, "32": 1008, "36": 1008, "40": 504,
+    },
+    "ordered_pairs_by_product_nullity": {"8": 108864},
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -53,8 +75,28 @@ def nullity(dim: int, table: list[list[int]], vector: dict[int, int]) -> int:
     return dim - int(flint.fmpz_mat(dim, dim, flat).rank())
 
 
+def independent_nullity(dim: int, vector: dict[int, int]) -> int:
+    """Left nullity by another route: the matrix of cd_core.left_mult_matrix_exact and fraction-free elimination."""
+    matrix = [[int(entry) for entry in row] for row in left_mult_matrix_exact(dim, [vector.get(k, 0) for k in range(dim)])]
+    rank, previous = 0, 1
+    for column in range(dim):
+        pivot = next((r for r in range(rank, dim) if matrix[r][column]), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        lead = matrix[rank]
+        for r in range(rank + 1, dim):
+            row = matrix[r]
+            factor = row[column]
+            matrix[r] = [(lead[column] * row[c] - factor * lead[c]) // previous for c in range(dim)]
+        previous = lead[column]
+        rank += 1
+    return dim - rank
+
+
 def pack(vector: dict[int, int]) -> int:
-    """Canonical integer of a nonzero vector up to a positive or negative integer scale."""
+    """Canonical integer of a nonzero vector up to an integer scale, for indices below 256 and reduced coefficients
+    of absolute value below 8 (a product of two two-term elements has coefficients of absolute value at most 2)."""
     items = sorted((k, c) for k, c in vector.items() if c)
     divisor = 0
     for _, c in items:
@@ -62,6 +104,7 @@ def pack(vector: dict[int, int]) -> int:
     lead = 1 if items[0][1] > 0 else -1
     code = 0
     for k, c in items:
+        require(k < 256 and abs(c // divisor) < 8, "pack: an index or a coefficient outside its field")
         code = (code << 12) | (k << 4) | ((lead * c // divisor) + 8)
     return code
 
@@ -139,6 +182,10 @@ def level(dim: int, workers: int) -> dict[str, object]:
             real_part += 1
             require(value == 0, f"a product with a real part has nullity {value} at dimension {dim}")
     value_of = dict(zip(codes, values))
+    sample = codes[:: max(1, len(codes) // 400)] + [min(c for c in codes if value_of[c] == n) for n in sorted(by_element)]
+    for code in sample:
+        other = independent_nullity(dim, unpack(code))
+        require(other == value_of[code], f"nullity {value_of[code]} against {other} by the second route at dimension {dim}")
     plus = [factor for factor in factors if factor[2] == 1]
     seen_plus, zero_plus = products(dim, table, plus)
     plus_by_element: Counter = Counter()
@@ -147,6 +194,7 @@ def level(dim: int, workers: int) -> dict[str, object]:
         plus_by_element[value_of[code]] += 1
         plus_by_pair[value_of[code]] += count
     return {
+        "second_route_checks": len(sample),
         "plus_sign": {
             "factors": len(plus),
             "ordered_pairs": len(plus) ** 2,
@@ -208,6 +256,18 @@ def validate(result: dict[str, object]) -> None:
     require(result["values_outside_c144_set"] == [8], "P3: the R1 spectrum at 64 is the C-144 set and 8")
     require(result["c144_values_absent"] == [], "each value of C-144 occurs under R1")
     require(result["plus_sign_product_spectrum_64"] == R1_SPECTRUM[64], "P6: the R2 spectrum at 64 equals the R1 spectrum")
+    base = levels["16"]["two_term_pairs_by_nullity"]  # type: ignore[index]
+    require(result["mutant_sign_3_5_two_term_16"] != base, "P5: the stored mutant counts equal the stored 16D counts")
+    for key, stated in STATED_64.items():
+        found = levels["64"][key]  # type: ignore[index]
+        require(found == stated if not isinstance(stated, dict) else all(found[n] == c for n, c in stated.items()), f"stated {key} at 64")
+    for key, stated in STATED_64_PLUS.items():
+        found = levels["64"]["plus_sign"][key]  # type: ignore[index]
+        require(found == stated if not isinstance(stated, dict) else all(found[n] == c for n, c in stated.items()), f"stated plus-sign {key} at 64")
+    require(set(STATED_64["distinct_products_by_nullity"]) == set(levels["64"]["distinct_products_by_nullity"]), "R1 nullity keys at 64")  # type: ignore[index, arg-type]
+    for dim, census in ((16, CENSUS_TWO_TERM_16), (64, CENSUS_TWO_TERM_64)):
+        stored = levels[str(dim)]["two_term_pairs_by_nullity"]  # type: ignore[index]
+        require(all(2 * stored[str(n)] == c for n, c in census.items() if n), f"stored two-term counts at {dim} against census.json")
     for dim in DIMS:
         entry = levels[str(dim)]  # type: ignore[index]
         plus = entry["plus_sign"]
@@ -217,6 +277,12 @@ def validate(result: dict[str, object]) -> None:
         require(2 * plus["factors"] == entry["factors_up_to_sign"], f"P8: plus-sign factors at {dim}")
         require(sum(plus["ordered_pairs_by_product_nullity"].values()) + plus["zero_products"] == plus["ordered_pairs"], f"plus-sign pair total at {dim}")
         require(set(plus["distinct_products_by_nullity"]) <= set(entry["distinct_products_by_nullity"]), f"P7: plus-sign nullities at {dim}")
+        plus_spectrum = sorted(int(n) for n in plus["distinct_products_by_nullity"] if int(n))
+        require(plus_spectrum == R1_SPECTRUM[dim], f"the plus-sign spectrum at {dim} equals the R1 spectrum")
+        require(4 * plus["zero_products"] == entry["zero_products"], f"zero products: R1 is four times R2 at {dim}")
+        for n, count in entry["ordered_pairs_by_product_nullity"].items():
+            require(4 * plus["ordered_pairs_by_product_nullity"][n] == count, f"ordered pairs at nullity {n}: R1 is four times R2 at {dim}")
+        require(entry["second_route_checks"] >= len(entry["distinct_products_by_nullity"]), f"second-route checks at {dim}")
         require(sum(entry["ordered_pairs_by_product_nullity"].values()) + entry["zero_products"] == entry["ordered_pairs"], f"pair total at {dim}")
         require(sum(entry["distinct_products_by_nullity"].values()) == entry["distinct_products_up_to_scale"], f"element total at {dim}")
 
@@ -230,6 +296,9 @@ def self_test() -> None:
     require(nullity(16, table, {1: 1, 10: 1}) == 4, "e_1 + e_10 has nullity 4 at dimension 16")
     require(nullity(16, table, {1: 1, 2: 1}) == 0, "e_1 + e_2 has nullity 0 at dimension 16")
     require(nullity(16, table, {0: 1, 1: 1}) == 0, "an element with a real part has nullity 0")
+    for vector in ({1: 1, 10: 1}, {1: 1, 2: 1}, {1: 1, 10: 1, 4: -1, 15: 1}):
+        require(independent_nullity(16, vector) == nullity(16, table, vector), "the two nullity routes agree at dimension 16")
+    require(independent_nullity(16, {1: 1, 10: 1}) != independent_nullity(16, {1: 1, 2: 1}), "the second route separates 4 from 0")
     vector = {3: -2, 9: 2, 40: -4}
     require(unpack(pack(vector)) == {3: 1, 9: -1, 40: 2}, "pack normalizes scale and leading sign")
     counts, _ = two_term(16, sign_table(16, flip=(3, 5)))

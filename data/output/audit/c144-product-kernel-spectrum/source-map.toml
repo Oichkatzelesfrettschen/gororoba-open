@@ -2,19 +2,42 @@ schema_version = 1
 claims = ["C-144"]
 purpose = "C-144 states that the zero-divisor kernel spectrum at 64D has 9 distinct values. This map records what an exact recomputation of the products of two-term zero divisors establishes under two stated readings, and the parts of the statement that the recomputation does not reach. The change that adds this map applies no registry transition."
 formal_evidence_layer = "implementation_conformance"
-method = "c144_products.py.txt (run as c144_products.py with GQ naming a gororoba-quantum checkout) builds the sign table from cd_sign of gororoba_quantum/cd_core.py, lists every two-term element e_i + s e_j with 1 <= i < j <= D - 1 and s = +-1, keeps those with nonzero left-multiplication nullity, multiplies every ordered pair of them, and computes the nullity D - rank over Z (python-flint fmpz_mat) of each distinct nonzero product up to an integer scale, for D = 16, 32 and 64. The plus-sign reading restricts both factors to s = +1. No random draw enters. validate() holds a require for each count below, and --check recomputed result.json to equal bytes."
+method = "c144_products.py.txt (run as c144_products.py with GQ naming a gororoba-quantum checkout) builds the sign table from cd_sign of gororoba_quantum/cd_core.py, lists every two-term element e_i + s e_j with 1 <= i < j <= D - 1 and s = +-1, keeps those with nonzero left-multiplication nullity, multiplies every ordered pair of them, and computes the nullity D - rank over Z (python-flint fmpz_mat) of each distinct nonzero product up to an integer scale, for D = 16, 32 and 64. The plus-sign reading restricts both factors to s = +1. No random draw enters. validate() compares each count below with a literal of the script (STATED_64, STATED_64_PLUS, R1_SPECTRUM, C156, the census constants), and --check recomputed result.json to equal bytes. A second route, the matrix of cd_core.left_mult_matrix_exact reduced by fraction-free elimination in Python integers, recomputes the nullity of 774, 419 and 413 products at 16D, 32D and 64D (every 400th code and one product of each nullity) and agrees on each."
 
-[inputs]
-gororoba_quantum_commit = "36a7923aa649c83c8b30c73cb42bb79308f4f867"
-cd_core_sha256 = "3ca79d18217bf5803725a9726787cf73e170fdd0727f10156d82018cd605e4f0"
-python_flint_and_python = "0.9.0 3.14.10"
-census_json_sha256 = "05b5c6c2ec8fe0d77b4ca8a5af4b0f9795017e0339cdb25046c2ab0aae027bc8"
-predictions_sha256 = "d06131baee47e164ae8ac3d4068ebc7df6962733807d8ab7b3e835cfc20ce433"
-predictions_2_sha256 = "b930476243daa75d258b7e829d546978a2134fb4f1f45be6f83592644292ae32"
-script_sha256 = "1ed4dc337c893a4996367529ad211ebbe5ee8a5e44f5b5ed9d84bbe0aac80693"
-result_sha256 = "5ddfe19895f01e992031ec47556e8fc793fc535200da3f2bc737fad7b13287e2"
-predictions_written = "PREDICTIONS.txt at 2026-12-24T23:31Z, before the first run. PREDICTIONS-2.txt at 2026-12-24T23:49:15Z, after the first run and before any plus-sign run; its commit precedes the commit of the plus-sign result."
-run = "2026-12-24, 6 workers: 64.7 s wall, 56,408 KiB peak in the parent process"
+run_environment = "python-flint 0.9.0, Python 3.14.10; 2026-12-24 and 2026-12-25, 6 workers: 80.1 s wall, 56,124 KiB peak in the parent process"
+predictions_written = "PREDICTIONS.txt at 2026-12-24T23:31Z, before the first run; it entered the repository in the commit of the first result, so its time rests on the author's statement. PREDICTIONS-2.txt at 2026-12-24T23:49:15Z, after the first run and before any plus-sign run; its commit precedes the commit of the plus-sign result."
+
+[[input]]
+path = "data/output/audit/c144-product-kernel-spectrum/PREDICTIONS.txt"
+sha256 = "d06131baee47e164ae8ac3d4068ebc7df6962733807d8ab7b3e835cfc20ce433"
+note = "Predictions P1 to P5. Its bytes are kept as written; the working note it names for the census digest is unpublished, and the digest of census.json is the input below."
+
+[[input]]
+path = "data/output/audit/c144-product-kernel-spectrum/PREDICTIONS-2.txt"
+sha256 = "b930476243daa75d258b7e829d546978a2134fb4f1f45be6f83592644292ae32"
+note = "Predictions P6 to P8 for the plus-sign reading, with the character argument behind P6."
+
+[[input]]
+path = "data/output/audit/c144-product-kernel-spectrum/c144_products.py.txt"
+sha256 = "0cacd33517628afbf16f22a9f4f0af24df65926a7a55450974095beb3175ced6"
+note = "The program, stored under a .txt name; run as c144_products.py with --self-test, --out or --check."
+
+[[input]]
+path = "data/output/audit/c144-product-kernel-spectrum/result.json"
+sha256 = "55006537a849abb8dfa0fbe90160feff374b1a45459f2dca55580a43baa125b1"
+note = "Output of --out; --check reproduces its bytes."
+
+[[input]]
+path = "data/output/audit/c1342-c168-status/census.json"
+sha256 = "05b5c6c2ec8fe0d77b4ca8a5af4b0f9795017e0339cdb25046c2ab0aae027bc8"
+note = "Retained output of tower_census.py; the constants CENSUS_TWO_TERM_16 and CENSUS_TWO_TERM_64 are its keys 2:n."
+
+[[input]]
+path = "gororoba_quantum/cd_core.py"
+repository = "gororoba-quantum"
+commit = "36a7923aa649c83c8b30c73cb42bb79308f4f867"
+sha256 = "3ca79d18217bf5803725a9726787cf73e170fdd0727f10156d82018cd605e4f0"
+note = "cd_sign is the sign specification; left_mult_matrix_exact builds the matrix of the second route."
 
 [[implementation_edge]]
 claim = "C-144"
@@ -28,4 +51,15 @@ value_outside_claim = "8, under R1 (6,384 distinct products) and under R2 (6,132
 lower_dimensions = "16D: 84 factors, 336 zero products, nonzero spectrum {4}. 32D: 588 factors, 5,040 zero products, nonzero spectrum {4, 8, 12, 16}. The plus-sign spectra are the same sets."
 cross_checks = "The two-term counts in the unit of census.json (doubly pure elements, both global signs) equal its keys 2:0 to 2:28 at 64D and 2:0, 2:4 at 16D; the expected numbers are constants read from census.json, a retained output of another program. The factor counts 84, 588 and 3,036 and the halves of the zero-product counts, 168, 2,520 and 26,040, equal the zero divisors and edges that C-156 states. With cd_sign(3, 5) negated the 16D two-term counts differ from census.json."
 not_stated = ["cd_algebraic_experiments_v16.py and its JSON are absent from every commit of this repository (git log --all on both paths prints nothing), so the sample and the sign convention of C-144 are unknown.", "A sampled reading is neither confirmed nor refuted: nine of the ten values in a sample is consistent with both spectra.", "Nothing is claimed for factors of support above 2, for normalizations other than integer two-term elements, or for a dimension above 64D.", "The product nullities are computed by one program; the independent parts are the census constants and the counts of C-156."]
-proposed_transition = "C-144 to Superseded, and one Provisional successor that states the ten-value spectrum under R1 and R2 with the counts above and the 16D and 32D sets. The verdict on clause 1a depends on the reading: it fails as an exhaustive statement and is untested as a sample. The transition is a separate change through the registry mutation workflow."
+proposed_transition = "C-144 to Superseded, and one Provisional successor that states the ten-value spectrum under R1 and R2 with the counts above and the 16D and 32D sets. Clauses 1b to 1d hold and clauses 1a and 1e fail as exhaustive statements while staying untested as statements about a lost sample, so the verdict of the transition is scoped to the exhaustive reading or reads Inconclusive, as for C-1342. The successor stays Provisional because one program computes the product nullities. The transition is a separate change through the registry mutation workflow."
+ratio_r1_r2 = "computed: at 16D, 32D and 64D the count of zero products and the ordered-pair count of every nullity under R1 is exactly four times the count under R2 (a require per nullity). The character argument of PREDICTIONS-2.txt forces the ratio on pairs with different xor values; on pairs with equal xor values it is observed."
+reviewer_conjectures = ["hypothesis (first reviewer, computed at 16D to 64D and on one 128D fiber, unverified by this record): for factors with equal xor value x, the map (k, l) -> (k xor g, l xor g) with g the highest bit of x pairs the annihilating partners of the two sign classes and preserves the nullity of the surviving product. Cheapest test: every equal-xor fiber at 128D.", "hypothesis (first reviewer): every doubly pure four-term element with coordinates in {-1, 0, 1} and nullity above D/2 - 4 is a product of two plus-sign two-term zero divisors (the distinct counts at nullity 16 in 32D and at 32, 36 and 40 in 64D equal half the census keys 4:n). Cheapest test: the 128D nullities above 60.", "hypothesis (first reviewer): restricting the 64D plus-sign factors to the lower or the upper half reproduces the 32D plus-sign histogram with each nullity doubled. Cheapest test: the same restriction at 128D."]
+other_readings_checked_by_reviewer = "computed by the first reviewer, outside result.json: right nullity and factors scaled by 1/sqrt(2) give the same ten values at 64D; the two-term zero divisors themselves give seven; cross-half factors alone give all ten; same-half factors alone give {8, 16, 24, 32}. None gives the nine-value set."
+
+[[registry_overlap]]
+claim = "C-156"
+reading = "C-156 (Verified) states 84, 588 and 3036 zero divisors and 168, 2520 and 26040 zero-product edges at 16D, 32D and 64D, and degrees in {4, 8, 12, 16, 20, 24, 28} at 64D. The factor counts and half the ordered zero-product counts of result.json equal these (a require per dimension), and the degree set equals the two-term nullities of clause 1e."
+
+[[registry_overlap]]
+claim = "C-134, C-137"
+reading = "Both state samples (18 tested pairs; 14 zero divisors and 36 pairs) and the sets {4} at 16D and {4, 8, 12, 16} at 32D, which equal the exhaustive spectra of result.json at those dimensions. Their cited scripts v14 and v15 are absent from the history as well."

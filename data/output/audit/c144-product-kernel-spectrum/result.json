@@ -40,6 +40,7 @@
     },
     "zero_products": 84
    },
+   "second_route_checks": 774,
    "two_term_pairs_by_nullity": {
     "0": 126,
     "4": 84
@@ -85,6 +86,7 @@
     },
     "zero_products": 1260
    },
+   "second_route_checks": 419,
    "two_term_pairs_by_nullity": {
     "0": 342,
     "12": 252,
@@ -156,6 +158,7 @@
     },
     "zero_products": 13020
    },
+   "second_route_checks": 413,
    "two_term_pairs_by_nullity": {
     "0": 870,
     "12": 336,
