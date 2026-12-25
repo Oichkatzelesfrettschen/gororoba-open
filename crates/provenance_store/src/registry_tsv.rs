@@ -393,6 +393,29 @@ status_note = "note"
 where_stated = "docs"
 "#;
 
+    struct Fixture(PathBuf);
+
+    impl Fixture {
+        fn new(name: &str) -> Self {
+            let root = std::env::temp_dir().join(format!(
+                "gororoba-registry-tsv-{name}-{}",
+                std::process::id()
+            ));
+            std::fs::create_dir(&root).unwrap();
+            Self(root)
+        }
+
+        fn path(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
     fn ids(path: &Path) -> Vec<String> {
         std::fs::read_to_string(path)
             .unwrap()
@@ -404,7 +427,7 @@ where_stated = "docs"
 
     #[test]
     fn claims_split_by_verdict_and_read_back_unchanged() {
-        let directory = tempfile::tempdir().unwrap();
+        let directory = Fixture::new("split");
         let open = directory.path().join("claims.tsv");
         let resolved = directory.path().join("claims_resolved.tsv");
         write_registry_text(&open, CLAIMS_TOML).unwrap();
@@ -443,7 +466,7 @@ where_stated = "docs"
 
     #[test]
     fn a_reader_refuses_a_missing_partner_a_misfiled_row_and_a_repeated_id() {
-        let directory = tempfile::tempdir().unwrap();
+        let directory = Fixture::new("refusal");
         let open = directory.path().join("claims.tsv");
         let resolved = directory.path().join("claims_resolved.tsv");
         write_registry_text(&open, CLAIMS_TOML).unwrap();
@@ -472,7 +495,7 @@ where_stated = "docs"
 
     #[test]
     fn other_paths_keep_their_own_text() {
-        let directory = tempfile::tempdir().unwrap();
+        let directory = Fixture::new("plain");
         let path = directory.path().join("claims.toml");
         write_registry_text(&path, "claim = []\n").unwrap();
         assert_eq!(read_registry_text(&path).unwrap(), "claim = []\n");
