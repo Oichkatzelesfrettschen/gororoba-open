@@ -31,7 +31,8 @@ whose status is Verified, Established, Refuted, Superseded or begins `Closed/`.
 the statuses resolved and wont_fix. The exporter files each row by its status,
 so a row moves when its status changes; none of the four is edited by hand.
 Code reads a pair through `provenance_store::read_registry_text`, which returns
-both files as one TOML document.
+both files as one TOML document. The text `registry/claims.toml` in conflict
+markers names the claims lane, not a file: the id of each conflict gap hashes it.
 
 `registry/source_manifest.toml` lists the lanes that round-trip; unmigrated
 lanes it names stay hand-authored canonical inputs.
