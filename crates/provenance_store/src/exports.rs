@@ -8,7 +8,7 @@ impl ProvenanceStore {
     ) -> Result<()> {
         self.backfill_control_plane_compat_from_snapshots()?;
         let outputs = self.render_control_plane_compat_outputs()?;
-        write_text(paths.claims, &outputs.claims)?;
+        write_registry_text(paths.claims, &outputs.claims)?;
         write_text(paths.insights, &outputs.insights)?;
         write_text(paths.experiments, &outputs.experiments)?;
         write_text(paths.binaries, &outputs.binaries)?;
@@ -86,14 +86,17 @@ impl ProvenanceStore {
     ) -> Result<()> {
         self.backfill_control_plane_compat_from_snapshots()?;
         let outputs = self.render_control_plane_compat_outputs()?;
-        let checks = [
-            (paths.claims, outputs.claims.as_str()),
-            (paths.insights, outputs.insights.as_str()),
-            (paths.experiments, outputs.experiments.as_str()),
-            (paths.binaries, outputs.binaries.as_str()),
-            (paths.theorems, outputs.theorems.as_str()),
-            (paths.theorems_mirror, outputs.theorems_mirror.as_str()),
-        ];
+        let claims = registry_tsv::registry_files(paths.claims, &outputs.claims)?;
+        let checks = claims
+            .iter()
+            .map(|(path, expected)| (path.as_path(), expected.as_str()))
+            .chain([
+                (paths.insights, outputs.insights.as_str()),
+                (paths.experiments, outputs.experiments.as_str()),
+                (paths.binaries, outputs.binaries.as_str()),
+                (paths.theorems, outputs.theorems.as_str()),
+                (paths.theorems_mirror, outputs.theorems_mirror.as_str()),
+            ]);
         let transition_events_path = repo_root.join("registry/claim_transitions.toml");
         let transition_relations_path = repo_root.join("registry/claim_relations.toml");
         let transition_checks =

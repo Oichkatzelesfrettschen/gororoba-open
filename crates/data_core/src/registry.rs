@@ -66,32 +66,6 @@ pub struct Section {
 }
 
 // ============================================================================
-// Lacunae Registry (lacunae.toml)
-// ============================================================================
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct LacunaeRegistry {
-    pub lacunae: LacunaeMeta,
-    pub lacuna: Vec<LacunaEntry>,
-}
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct LacunaeMeta {
-    pub updated: String,
-    pub status: String,
-}
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct LacunaEntry {
-    pub id: String,
-    pub area: String,
-    pub title: String,
-    pub description: String,
-    pub priority: String, // "high", "medium", "low"
-    pub status: String,   // "open", "in_progress", "closed"
-}
-
-// ============================================================================
 // Data Artifact Narratives (data_artifact_narratives.toml)
 // ============================================================================
 

@@ -758,7 +758,7 @@ where
     }
 
     let fallback_path = args.dir.join(fallback);
-    let content = std::fs::read_to_string(&fallback_path).with_context(|| {
+    let content = provenance_store::read_registry_text(&fallback_path).with_context(|| {
         format!(
             "read legacy compatibility registry fallback {}",
             fallback_path.display()
@@ -780,7 +780,7 @@ fn main() -> Result<()> {
 
     // --- Claims ---
     let claims_registry: ClaimsRegistry =
-        load_registry_compat(&args, ControlPlaneCompatKind::Claims, "claims.toml")?;
+        load_registry_compat(&args, ControlPlaneCompatKind::Claims, "claims.tsv")?;
     let claims_tex = generate_claims_appendix(&claims_registry.claim);
     let claims_out_path = args.output_dir.join("claims_appendix.tex");
     std::fs::write(&claims_out_path, &claims_tex)

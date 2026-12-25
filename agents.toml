@@ -360,8 +360,8 @@ mirror_command = "cargo run -p gororoba_cli_data --bin registry-emit --"
 do_not_edit_generated_markdown = true
 
 [[shared.registry_table]]
-file = "registry/claims.toml"
-purpose = "scientific claims with status and evidence links"
+file = "registry/claims.tsv"
+purpose = "scientific claims with status and evidence links; claims with a verdict sit in registry/claims_resolved.tsv"
 
 [[shared.registry_table]]
 file = "registry/insights.toml"

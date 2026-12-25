@@ -2305,15 +2305,16 @@ fn cmd_archive_legacy(repo_root: &Path) -> Result<()> {
     println!("╚══════════════════════════════════════════════════════════════╝");
     println!();
 
-    // TOML files that are auto-generated read-only compatibility exports
+    // Files that are auto-generated read-only compatibility exports
     let compat_exports = [
-        "registry/claims.toml",
+        "registry/claims.tsv",
+        "registry/claims_resolved.tsv",
         "registry/experiments.toml",
         "registry/insights.toml",
         "registry/external_sources.toml",
     ];
 
-    println!("  ── Auto-generated TOML exports (read-only, generated from DB) ──");
+    println!("  ── Auto-generated exports (read-only, generated from DB) ──");
     println!("  These are compatibility layers; the database is the source of truth.");
     println!("  They can be regenerated at any time and do not need to be committed.");
     println!();
@@ -2611,13 +2612,25 @@ fn cmd_build(
     // `formal_proof` values it cannot find. The check precedes `build_fresh`,
     // which deletes the existing database.
     let control_plane_sources = [
-        "registry/claims.toml",
+        "registry/claims.tsv",
         "registry/insights.toml",
         "registry/experiments.toml",
         "registry/binaries.toml",
     ]
     .map(|relative| repo_root.join(relative));
-    let control_plane_proof_tree = if control_plane_sources.iter().all(|path| path.exists()) {
+    let [claims_source, other_sources @ ..] = &control_plane_sources;
+    let lacunae_path = repo_root.join("registry/lacunae.tsv");
+    // Half a pair, or a pair that does not parse, stops the build here, while the
+    // existing database is intact.
+    let read_pair = |path: &Path| -> Result<Option<String>> {
+        provenance_store::registry_present(path)?
+            .then(|| provenance_store::read_registry_text(path))
+            .transpose()
+    };
+    let lacunae_text = read_pair(&lacunae_path)?;
+    let control_plane_present =
+        read_pair(claims_source)?.is_some() && other_sources.iter().all(|path| path.exists());
+    let control_plane_proof_tree = if control_plane_present {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
              checkout at the commit named by ci/gororoba_math.pin",
@@ -2755,9 +2768,7 @@ fn cmd_build(
     }
 
     // Ingest lacunae.
-    let lacunae_path = repo_root.join("registry/lacunae.toml");
-    if lacunae_path.exists() {
-        let text = fs::read_to_string(&lacunae_path)?;
+    if let Some(text) = lacunae_text {
         let count = store.ingest_lacunae(&text)?;
         println!("  Lacunae: {count}");
     }
@@ -3118,8 +3129,11 @@ mod tests {
             repository_root.join("registry/source_manifest.toml"),
             "source = []\n",
         )?;
+        provenance_store::write_registry_text(
+            &repository_root.join("registry/claims.tsv"),
+            "claim = []\n",
+        )?;
         for (filename, row_name) in [
-            ("claims.toml", "claim"),
             ("insights.toml", "insight"),
             ("experiments.toml", "experiment"),
             ("binaries.toml", "binary"),
@@ -3185,6 +3199,52 @@ mod tests {
             );
             assert_eq!(built.table_row_count("theorem_identity_events")?, 0);
         }
+        Ok(())
+    }
+
+    #[test]
+    fn build_refuses_a_broken_registry_pair_before_deleting_the_database() -> Result<()> {
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "gororoba-build-broken-pair-{}-{nonce}",
+            std::process::id()
+        ));
+        fs::create_dir(&root)?;
+        struct Cleanup(PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let _cleanup = Cleanup(root.clone());
+        let database = root.join("canonical.sqlite3");
+        drop(ProvenanceStore::open(&database)?);
+        let bytes = fs::read(&database)?;
+        let build_error = || {
+            let arguments = BuildArgs {
+                verify: false,
+                allow_transition_history_loss: false,
+            };
+            let error = cmd_build(&root, &database, &arguments, None).unwrap_err();
+            format!("{error:#}")
+        };
+        let open = root.join("registry/lacunae.tsv");
+        let resolved = root.join("registry/lacunae_resolved.tsv");
+        provenance_store::write_registry_text(
+            &open,
+            "[[lacuna]]\nid = \"L-1\"\nstatus = \"open\"\n",
+        )?;
+        // The open row copied into the resolved file is a misfiled row.
+        fs::copy(&open, resolved)?;
+        let error = build_error();
+        assert!(error.contains("belongs in the other file"), "{error}");
+        assert_eq!(fs::read(&database)?, bytes);
+        fs::remove_file(&open)?;
+        let error = build_error();
+        assert!(error.contains("without its partner"), "{error}");
+        assert_eq!(fs::read(&database)?, bytes);
         Ok(())
     }
 

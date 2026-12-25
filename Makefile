@@ -184,12 +184,12 @@ PROFILE_ROOT ?= reports/validation/profiles/$(PROFILE_TIMESTAMP)
 # Layer 2 (Compatibility): registry/*.toml (legacy/export view; read-optimized for migration compatibility).
 # Layer 3 (Query):  gororoba-db CLI.
 
-REGISTRY_SOURCES := $(wildcard registry/claims.toml registry/insights.toml \
+REGISTRY_SOURCES := $(wildcard registry/claims.tsv registry/claims_resolved.tsv registry/insights.toml \
     registry/experiments.toml registry/binaries.toml registry/project.toml \
     registry/external_sources.toml data/external/SOURCES.toml \
     registry/bibliography.toml \
     registry/claims_evidence_edges.toml registry/experiment_lineage.toml \
-    registry/lacunae.toml registry/roadmap.toml registry/todo.toml \
+    registry/lacunae.tsv registry/lacunae_resolved.tsv registry/roadmap.toml registry/todo.toml \
     registry/next_actions.toml registry/requirements.toml \
     registry/artifact_source_of_truth.toml registry/research_narratives.toml \
     registry/source_manifest.toml)
@@ -1064,7 +1064,7 @@ audit-deep-structured: audit-comprehensive-structured
 
 # WHY: validate-ci-rust runs rust-regression (full workspace compile + nextest run,
 # ~9 min). For registry/governance-only edits -- TOML updates, schema changes,
-# claims.toml regeneration -- that compile overhead is pure waste. The fast
+# claims file regeneration -- that compile overhead is pure waste. The fast
 # repository validation path skips Rust compilation entirely: only
 # validate-ci-registry (governance + schema
 # checks, ~2 min) runs, and it fails fast on the first error.
@@ -1922,7 +1922,7 @@ registry-wave5-batch2: registry-strict-toml-batch2
 	@echo "DEPRECATED: make registry-wave5-batch2 is a legacy alias. Use make registry-evidence-provenance-gate."
 
 # registry-integrity regenerates registry/conflict_markers.toml and
-# registry/lacunae.toml from the canonical claims and narratives.
+# registry/lacunae.tsv, with its resolved partner, from the canonical claims and narratives.
 registry-integrity: $(REGISTRY_INTEGRITY_CACHE)
 	$(REGISTRY_INTEGRITY_CACHE) --repo-root .
 

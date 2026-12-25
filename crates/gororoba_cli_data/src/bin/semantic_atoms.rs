@@ -24,8 +24,8 @@ struct Args {
     /// Canonical SQLite control-plane DB used for live claim metadata.
     #[arg(long, default_value = "registry/canonical/control_plane.sqlite3")]
     canonical_db: PathBuf,
-    /// Compatibility-export claims TOML, used only when the canonical DB is unavailable.
-    #[arg(long, default_value = "registry/claims.toml")]
+    /// Exported claims file, used only when the canonical DB is unavailable.
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims_path: PathBuf,
     #[arg(long, default_value = "registry/knowledge/proof_atoms.toml")]
     proof_atoms_path: PathBuf,
@@ -697,7 +697,7 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
         repo_root.join(&args.proof_skeletons_out),
     ];
     for path in &required {
-        if !path.exists() {
+        if !provenance_store::registry_present(path)? {
             println!("ERROR: missing registry {}", path.display());
             std::process::exit(1);
         }
@@ -1264,7 +1264,7 @@ fn symbol_category(symbol: &str) -> String {
 }
 
 fn load_toml(path: &Path) -> Result<Value> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     toml::from_str(&text).with_context(|| format!("parse TOML {}", path.display()))
 }
 

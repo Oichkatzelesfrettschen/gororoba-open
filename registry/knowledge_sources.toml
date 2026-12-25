@@ -21,13 +21,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "8abcec84e1403ff8b8953d0e445cca484a56de6d4d4bfc8b794b2ead9f5e459a"
-size_bytes = 3258
+sha256 = "dd1187afed0695687082445124646fe5436aead67e8a06bffa294c6b2ed7d851"
+size_bytes = 3289
 line_count = 41
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 20
+link_count = 21
 link_sample = [".github/workflows/pr.yml", ".gitignore", "AGENTS.md", "ci.yml", "ci/check_rocq.sh", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "proofs.yml"]
 
 [[document]]
@@ -78,13 +78,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "ac2456e6848c1f2801b26afccc8605b09f534e3e8b728cbc357bfca5bcb832cb"
-size_bytes = 13120
-line_count = 247
+sha256 = "7bccc4b2cc6e3dfac3ba4b4a7c755b218fce429cea8d192d5017a5f141077cb6"
+size_bytes = 13230
+line_count = 248
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 124
+link_count = 125
 link_sample = [".cache/", ".cache/lit-cache/", ".claude/", ".codex", ".githooks/", ".github/", ".github/workflows/ci.yml", ".github/workflows/pr.yml"]
 
 [[document]]
@@ -1055,13 +1055,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "144cb511d7a25af688eeee04491031de77f2db500dfc7d2f8fed603954a093d6"
-size_bytes = 37648
-line_count = 675
+sha256 = "29ec31dd2dd0ba797e9b535f3aa0b2d5ff314245456fafe48bbdfca38f9a0263"
+size_bytes = 37987
+line_count = 680
 claim_ref_count = 4
 insight_ref_count = 8
 experiment_ref_count = 0
-link_count = 200
+link_count = 203
 link_sample = [".gitignore", ".vo", "// @generated", "Calc/Bracket.vo", "STEM.evidence.json", "STEM.evidence.sig", "actions/attest-build-provenance", "ci/gororoba_math.pin"]
 
 [[document]]
@@ -1852,9 +1852,9 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "068faa045373098301032d52155335c190c08d64118cf5e3cb8b46a64ae64944"
-size_bytes = 5233
-line_count = 136
+sha256 = "de6a986cbf437b4ff44a8af90fcbf5b63d4dd89999ed7a6cc59ea9cad2499388"
+size_bytes = 5241
+line_count = 137
 claim_ref_count = 5
 insight_ref_count = 0
 experiment_ref_count = 4
@@ -2683,14 +2683,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "a968c939a18250cff8d493a65dca12f11c18dcbfb4be3f22641d5055ac3eb623"
-size_bytes = 2128
-line_count = 43
+sha256 = "e83b1a52c978f8e3e2e1573890d26ca96c42393bdd968d782d7a7bf38ccf5ab2"
+size_bytes = 2903
+line_count = 55
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 25
-link_sample = ["AGENTS.md", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/conflict_markers.toml", "registry/lacunae.toml"]
+link_count = 32
+link_sample = ["AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/claims.toml"]
 
 [[document]]
 id = "DOC-0145"

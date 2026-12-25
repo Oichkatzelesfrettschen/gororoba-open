@@ -18,7 +18,7 @@ struct Cli {
     #[arg(long, default_value = ".")]
     repo_root: PathBuf,
 
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims: PathBuf,
 
     #[arg(long, default_value = "registry/insights.toml")]
@@ -285,7 +285,7 @@ fn main() -> Result<()> {
     let insights_path = cli.repo_root.join(&cli.insights);
     let experiments_path = cli.repo_root.join(&cli.experiments);
 
-    let claims: ClaimsFile = toml::from_str(&fs::read_to_string(&claims_path)?)
+    let claims: ClaimsFile = toml::from_str(&provenance_store::read_registry_text(&claims_path)?)
         .with_context(|| format!("parse {}", claims_path.display()))?;
     let insights: InsightsFile = toml::from_str(&fs::read_to_string(&insights_path)?)
         .with_context(|| format!("parse {}", insights_path.display()))?;

@@ -38,7 +38,7 @@
 //! - `docs/book/` explains architecture and navigation
 //! - `registry/canonical/control_plane.sqlite3` tracks evidence posture for
 //!   physical interpretations
-//! - `registry/claims.toml` is a generated compatibility export from that
+//! - `registry/claims.tsv` is a generated compatibility export from that
 //!   control plane
 
 use gauss_quad::GaussLegendre;

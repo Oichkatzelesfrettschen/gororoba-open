@@ -59,7 +59,7 @@ struct Cli {
     matrix: String,
 
     /// Path to compatibility claims TOML (relative to repo root).
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims_toml: String,
 
     /// Path to compatibility experiments TOML (relative to repo root).
@@ -484,8 +484,8 @@ fn render_all_audits(
 }
 
 fn load_toml<T: for<'de> Deserialize<'de>>(path: &std::path::Path) -> T {
-    let raw = fs::read_to_string(path).unwrap_or_else(|e| {
-        eprintln!("ERROR: Cannot read {}: {e}", path.display());
+    let raw = provenance_store::read_registry_text(path).unwrap_or_else(|e| {
+        eprintln!("ERROR: Cannot read {}: {e:#}", path.display());
         process::exit(2);
     });
     toml::from_str(&raw).unwrap_or_else(|e| {

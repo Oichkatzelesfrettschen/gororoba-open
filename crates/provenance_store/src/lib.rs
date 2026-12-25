@@ -616,7 +616,7 @@ impl ProvenanceStore {
             proof_tree,
         } = paths;
         let indexed_at = Utc::now().to_rfc3339();
-        let claims_text = load_toml_text(claims_path)?;
+        let claims_text = read_registry_text(claims_path)?;
         let insights_text = load_toml_text(insights_path)?;
         let experiments_text = load_toml_text(experiments_path)?;
         let binaries_text = load_toml_text(binaries_path)?;
@@ -3013,7 +3013,7 @@ impl ProvenanceStore {
         Ok(count)
     }
 
-    /// Ingest lacunae from lacunae.toml.
+    /// Ingest lacunae from the TOML text that `read_registry_text` returns.
     pub fn ingest_lacunae(&self, toml_text: &str) -> Result<u64> {
         let val: Value = toml::from_str(toml_text)?;
         let mut count = 0u64;
@@ -3516,10 +3516,12 @@ use proof_inventory::{
 // `compat_render` submodule. All items are pub(crate) and brought back
 // into lib.rs scope via plain use statements.
 mod compat_render;
+mod registry_tsv;
 use compat_render::{
     render_binaries_registry, render_claims_registry, render_experiments_registry,
     render_insights_registry, write_text,
 };
+pub use registry_tsv::{read_registry_text, registry_paths, registry_present, write_registry_text};
 
 #[cfg(test)]
 mod tests {

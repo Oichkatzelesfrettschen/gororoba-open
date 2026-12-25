@@ -56,8 +56,7 @@ fn write_output(path: &Path, text: &str) -> Result<(), String> {
 }
 
 fn read_toml_value(path: &Path) -> Result<Value, String> {
-    let text =
-        fs::read_to_string(path).map_err(|err| format!("read {}: {}", path.display(), err))?;
+    let text = provenance_store::read_registry_text(path).map_err(|err| format!("{err:#}"))?;
     toml::from_str(&text).map_err(|err| format!("parse {}: {}", path.display(), err))
 }
 

@@ -75,5 +75,5 @@
 //! ## Disclaimer
 //!
 //! Many linked narratives are hypotheses. Use registry claims and reproducible verification before asserting physical validity.
-//! - Claims source: `registry/claims.toml`
+//! - Claims source: `registry/claims.tsv`
 //! - Legacy claims mirror: `docs/CLAIMS_EVIDENCE_MATRIX.md`
