@@ -1,0 +1,17 @@
+[[experiment]]
+id = "E-318"
+title = "Kozyrev wavelets as an exact eigenbasis of the Vladimirov operator on finite balls"
+status = "active"
+binary = "cargo-test:gororoba_algebra:test_kozyrev_wavelet_eigenbasis"
+claims = ["C-042"]
+claim_refs = ["C-042"]
+deterministic = true
+gpu = false
+reproducibility_class = "deterministic_replay"
+input = "Seven balls (p, N, alpha) of the protocol; the wavelets of arXiv:math-ph/0012019, Theorem 2, of level 1 to N supported in Z_p."
+input_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"]
+method = "Compare the operator with its kernel on every point mass, a signed function and the constant; apply it to each wavelet in exact cyclotomic integers and compare the eigenvalue with p^(alpha (1 - gamma)); check pairwise orthogonality, nonzero norms and the count p^N; reject a wrong level and a wrong support."
+run = "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation"
+output = ["data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"]
+output_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"]
+status_note = "Four integration tests pass on the seven balls, and each prediction of the protocol holds exactly. The check covers wavelets of level 1 to N supported in Z_p at positive integer alpha; completeness in L^2(Q_p) rests on Theorem 2 of the source."

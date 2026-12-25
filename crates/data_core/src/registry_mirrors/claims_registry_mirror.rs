@@ -341,8 +341,8 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Kozyrev p-adic wavelets form an explicitly computable eigenbasis for the Vladimirov operator.
-//! - Where stated: `docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md`, `CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/construction/padic.rs)`
-//! - What would verify/refute it:
+//! - Where stated: `crates/gororoba_algebra/tests/test_kozyrev_wavelet_eigenbasis.rs` (test_wavelets_are_eigenfunctions_with_the_published_eigenvalue, test_wavelets_and_the_constant_are_an_orthogonal_basis), `CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/construction/padic.rs)` (VladimirovBall), `registry/bibliography.toml` (BIB-0112)
+//! - What would verify/refute it: Verification: On every ball of the protocol the four predictions hold exactly.. Revision: The operator differs from its kernel, or the value on Q_p differs from p^(alpha (1 - gamma)) while the wavelets stay eigenfunctions: the implementation or its normalization needs a repair, and the claim keeps its published statement.. Abandonment: A wavelet of Theorem 2 is no eigenfunction of the kernel sum, or the wavelets and the constant are dependent, on a ball where the operator equals its kernel.. Inconclusive: Agreement on the seven balls does not test another p, N or alpha, wavelets of a level above N, wavelets supported outside Z_p, an alpha that is no integer, or completeness in L^2(Q_p); Theorem 2 of the source covers them.
 //!
 //! ## C-043
 //!

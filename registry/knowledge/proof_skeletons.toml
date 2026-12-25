@@ -877,8 +877,8 @@ theorem_label = "C-042"
 claim_id = "C-042"
 assumptions = ["Kozyrev p-adic wavelets form an explicitly computable eigenbasis for the Vladimirov operator."]
 obligations = ["Establish evidence-backed status for C-042."]
-derivation_steps = []
-decision_rule = ""
+derivation_steps = ["Verification: On every ball of the protocol the four predictions hold exactly.", "Revision: The operator differs from its kernel, or the value on Q_p differs from p^(alpha (1 - gamma)) while the wavelets stay eigenfunctions: the implementation or its normalization needs a repair, and the claim keeps its published statement.", "Abandonment: A wavelet of Theorem 2 is no eigenfunction of the kernel sum, or the wavelets and the constant are dependent, on a ball where the operator equals its kernel.", "Inconclusive: Agreement on the seven balls does not test another p, N or alpha, wavelets of a level above N, wavelets supported outside Z_p, an alpha that is no integer, or completeness in L^2(Q_p)", "Theorem 2 of the source covers them"]
+decision_rule = "Verification: On every ball of the protocol the four predictions hold exactly.. Revision: The operator differs from its kernel, or the value on Q_p differs from p^(alpha (1 - gamma)) while the wavelets stay eigenfunctions: the implementation or its normalization needs a repair, and the claim keeps its published statement.. Abandonment: A wavelet of Theorem 2 is no eigenfunction of the kernel sum, or the wavelets and the constant are dependent, on a ball where the operator equals its kernel.. Inconclusive: Agreement on the seven balls does not test another p, N or alpha, wavelets of a level above N, wavelets supported outside Z_p, an alpha that is no integer, or completeness in L^2(Q_p); Theorem 2 of the source covers them."
 conclusion = "VERIFIED: Verified"
 source_uid = "C-042"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -886,7 +886,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-042"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/construction/padic.rs", "PADIC_ANALYSIS_FOUNDATIONS.md", "crates/algebra_core/src/construction/padic.rs", "crates/gororoba_algebra/src/construction/padic.rs", "docs/theory/PADIC_ANALYSIS_FOUNDATIONS.md", "padic.rs"]
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/construction/padic.rs (LEGACY::PATH crates/algebra_core/src/construction/padic.rs", "bibliography.toml", "crates/algebra_core/src/construction/padic.rs", "crates/gororoba_algebra/src/construction/padic.rs", "crates/gororoba_algebra/tests/test_kozyrev_wavelet_eigenbasis.rs", "padic.rs", "registry/bibliography.toml", "test_kozyrev_wavelet_eigenbasis.rs"]
 
 [[skeleton]]
 id = "PRS-00050"
