@@ -528,8 +528,9 @@ mod tests {
             coordinates(&expected.x[1].conjugate()),
             coordinates(&expected.x[2]),
         ];
-        let point = CayleyPlanePoint::from_albert_idempotent(&AlbertElement::new(expected.xi, upper))
-            .expect("v v^* / |v|^2 is a primitive idempotent");
+        let point =
+            CayleyPlanePoint::from_albert_idempotent(&AlbertElement::new(expected.xi, upper))
+                .expect("v v^* / |v|^2 is a primitive idempotent");
         for slot in 0..3 {
             assert!(
                 point.x[slot].sub(&expected.x[slot]).norm_squared() < 1e-24,
