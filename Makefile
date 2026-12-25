@@ -472,7 +472,8 @@ CASIMIR_NATIVE_MANIFEST = data/output/audit/casimir-optics-discrimination/native
 # Compares each source_model_input digest of the manifest with the file it names, without a build. The producer replay
 # in casimir-optics-discrimination-output-check owns the outputs and source_model_identity.
 # The digests of registry/knowledge_sources.toml against the Markdown files, without a build, so a pull request shows a
-# stale index. The nightly verify-knowledge-sources compares every field.
+# stale index or a file it does not list (data/output/ is outside the index). The nightly verify-knowledge-sources
+# compares every field.
 knowledge-source-digest-check: require-ci-validation-authority
 	@sums="$$(awk ' \
 	    /^\[\[/ { inside = ($$0 == "[[document]]"); entries += inside; path = ""; next } \
@@ -481,7 +482,11 @@ knowledge-source-digest-check: require-ci-validation-authority
 	    END { exit !(entries > 0 && entries == digests) }' registry/knowledge_sources.toml)" || \
 	    { echo "ERROR: registry/knowledge_sources.toml lists no complete document entries." >&2; exit 1; }; \
 	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
-	    { echo "ERROR: registry/knowledge_sources.toml is stale; run make registry-knowledge and commit it." >&2; exit 1; }
+	    { echo "ERROR: registry/knowledge_sources.toml is stale; run make registry-knowledge and commit it." >&2; exit 1; }; \
+	unlisted="$$(git -c core.quotePath=false ls-files -- '*.md' ':!data/output' | \
+	    { printf '%s\n' "$$sums" | cut -c 67-; echo ==; cat; } | awk '/^==$$/ { files = 1; next } !files { listed[$$0]; next } !($$0 in listed)')"; \
+	[ -z "$$unlisted" ] || \
+	    { echo "ERROR: registry/knowledge_sources.toml does not list:" >&2; printf '%s\n' "$$unlisted" >&2; echo "run make registry-knowledge and commit it." >&2; exit 1; }
 	@echo "OK: every Markdown digest of the knowledge source index matches."
 
 casimir-optics-discrimination-input-check: require-ci-validation-authority
