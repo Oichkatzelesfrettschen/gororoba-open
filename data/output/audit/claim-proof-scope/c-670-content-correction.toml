@@ -1,0 +1,5 @@
+claim_id = "C-670"
+expected_statement = "SedenionField4D: 4D extension of the SedenionField lattice abstraction treats the w-dimension as independent 3D slices. Each w-slice gets independent imbalance computation (Harary-Zaslavsky per cell). Inter-slice Pearson correlations are near-zero for uniform fields and finite for spatially-varied fields. At 16^4 (65,536 cells), computation is feasible in CPU mode."
+expected_where_stated = "crates/sign_imbalance/src/bridge.rs (SedenionField4D), 6 tests passing"
+statement = "SedenionField4D: 4D extension of the SedenionField lattice abstraction treats the w-dimension as independent 3D slices. Each w-slice gets independent imbalance computation (Harary-Zaslavsky per cell). Inter-slice Pearson correlations are near-zero for uniform fields and finite for spatially-varied fields. At 16^4 (65,536 cells), computation is feasible in CPU mode."
+where_stated = "crates/sign_imbalance/src/bridge/mod.rs (SedenionField4D), 6 tests passing"

@@ -1,0 +1,5 @@
+claim_id = "C-293"
+expected_statement = "Conjugate anti-automorphism: conj(ab) = conj(b)*conj(a) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is a structural identity of the CD construction itself -- conjugation reverses multiplication order. It holds because CD doubling defines conj by component negation."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+statement = "Conjugate anti-automorphism: conj(ab) = conj(b)*conj(a) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is a structural identity of the CD construction itself -- conjugation reverses multiplication order. It holds because CD doubling defines conj by component negation."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)"

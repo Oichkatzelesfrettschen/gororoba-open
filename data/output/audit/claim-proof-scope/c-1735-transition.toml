@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T06:51:29Z"
+transition_key = "c-1735-false-clause-superseded"
+source_claim_id = "C-1735"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+exercised_falsifier = "Test the clause 'for every 8x8 real coefficient matrix' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Take C[0][0] = 1 and every other entry 0, and F = (1, 0, ..., 0). The dense form gives x_7 = C[0][7] F_0 = 0, and the butterfly gives x_7 = E_0 - O_0 = C[0][0] F_0 = 1. The dense form of the theorem has 32 coefficients, with C[k][7-n] = (-1)^k C[k][n] written into its right half. The equality holds for every matrix with that reflection symmetry, among them the inverse DCT matrix."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+expected_source_state_sha256 = "f699351fe59c3debfef7cda61fad65eeec1183fef25a78342d48e40e39cdc9f8"
+expected_claim_id_max = 1808
+
+[[successor]]
+proposal_key = "idct8-butterfly-equals-dense-under-reflection-symmetry"
+statement = "For every 8x8 real matrix C with C[k][7-n] = (-1)^k C[k][n] (32 free coefficients) and every real 8-vector F, the 32-multiply even-odd butterfly x_n = E_n + O_n, x_(7-n) = E_n - O_n (n = 0..3), with E_n the sum of F_k C[k][n] over even k and O_n over odd k, equals the 64-multiply dense product x_n = sum_k F_k C[k][n] at all eight outputs over the reals."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Rocq theorems of proofs/verified/C1628_IDCT8ButterflyCompaction.v (C1628_idct8_butterfly_eq_dense) at the commit of ci/gororoba_math.pin."
+required_falsifier = "A real matrix with the stated symmetry and a vector F for which one of the eight outputs differs falsifies the statement."
+where_stated = ["proofs/verified/C1628_IDCT8ButterflyCompaction.v (C1628_idct8_butterfly_eq_dense)", "data/output/audit/claim-proof-scope/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+predecessor_relation_kind = "narrows"

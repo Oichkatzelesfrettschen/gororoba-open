@@ -1,0 +1,5 @@
+claim_id = "C-414"
+expected_statement = "Adjoint identity `L_a^T = L_{conj(a)}` holds universally at all Cayley-Dickson dimensions (tested up to 64)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Adjoint identity `L_a^T = L_{conj(a)}` holds universally at all Cayley-Dickson dimensions (tested up to 64)."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`; gororoba-math rocq/open/theories/CDInnerProduct.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_inner_adj_left, sed_inner_adj_left); gororoba-math lean/GororobaMath/CayleyDickson/LeftMulMatrix.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.toMatrix_mulLeft_star)"

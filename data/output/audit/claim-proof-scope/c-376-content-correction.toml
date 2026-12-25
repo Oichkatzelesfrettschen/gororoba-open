@@ -1,0 +1,5 @@
+claim_id = "C-376"
+expected_statement = "Flexibility identity: a(ba) = (ab)a holds universally at all CD dimensions 4-128. This follows from the quadratic identity by linearization and is strictly weaker than alternativity. Exact to machine precision at all dims tested."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
+statement = "Flexibility identity: a(ba) = (ab)a holds universally at all CD dimensions 4-128. This follows from the quadratic identity by linearization and is strictly weaker than alternativity. Exact to machine precision at all dims tested."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)"

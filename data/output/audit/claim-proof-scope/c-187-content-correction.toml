@@ -1,0 +1,5 @@
+claim_id = "C-187"
+expected_statement = "Every nonzero CD element has a two-sided inverse: a * conj(a)/||a||^2 = conj(a)/||a||^2 * a = e_0 EXACTLY at ALL dimensions through 512. This is universal: CD algebras are \"division-like\" for every nonzero element (not just non-zero-divisors)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`"
+statement = "Every nonzero CD element has a two-sided inverse: a * conj(a)/||a||^2 = conj(a)/||a||^2 * a = e_0 EXACTLY at ALL dimensions through 512. This is universal: CD algebras are \"division-like\" for every nonzero element (not just non-zero-divisors)."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`; gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r); gororoba-math rocq/open/theories/OctonionInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_mul_inv_r); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv)"

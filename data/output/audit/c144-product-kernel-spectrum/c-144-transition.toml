@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T06:51:29Z"
+transition_key = "c-144-product-nullity-spectrum-superseded"
+source_claim_id = "C-144"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-C144-PRODUCT-KERNEL-SPECTRUM"]
+exercised_falsifier = "Compute the left nullity of every product of two two-term zero divisors at 64D. Read as an exhaustive statement, C-144 survives if the nonzero nullities are exactly {4, 12, 16, 20, 24, 28, 32, 36, 40}, and it is falsified by any other nonzero value. A reading of C-144 as a statement about an unstated sample is not tested."
+proposed_claim_status = "Superseded"
+rationale = "The enumeration finds ten nonzero nullities at 64D and not nine: the nine listed values and 8, which 6,384 distinct products have with both signs of the factors and 6,132 with plus signs alone. The clause on source kernels fails as well: the two-term nullities at 64D are {4, 8, 12, 16, 20, 24, 28}, and the claim leaves out 12. The nine listed values occur, every value is a multiple of 4, and the sets {4, 8, 12, 16} at 32D and {4} at 16D hold. The verdict is scoped to the exhaustive reading. The script and JSON that C-144 cites are absent from the history of this repository, so its sample is unknown and a sampled reading is neither confirmed nor refuted."
+unresolved_assumptions = ["The sample and the sign convention of C-144 are unknown, because its script and JSON are absent from the history.", "One program computes the product nullities; the second route recomputes 774, 419 and 413 of them at 16D, 32D and 64D and shares the sign table.", "Nothing is stated for factors of support above 2 or for a dimension above 64D."]
+actor = "research"
+reason = "Retire the nine-value statement and record the exhaustive ten-value spectrum with its domain."
+expected_source_state_sha256 = "31eb1e269240dcba86c6cbe112aeb1745c80b3d9c59e179989e1a8716eed25c3"
+expected_claim_id_max = 1805
+
+[[successor]]
+proposal_key = "two-term-product-nullity-spectrum-through-64d"
+statement = "Let e_i + s e_j (1 <= i < j <= D - 1, s = +1 or -1) range over the two-term zero divisors of the D-dimensional Cayley-Dickson algebra. The nonzero left-multiplication nullities of the products of two of them are {4} at 16D, {4, 8, 12, 16} at 32D and {4, 8, 12, 16, 20, 24, 28, 32, 36, 40} at 64D, and the sets are the same when both factors have s = +1. At 64D the 3,036 factors up to sign give 82,260 distinct nonzero products up to scale, of which 12,496 have nullity 0. Nothing is stated for factors of larger support or for D above 64."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Exact integer-rank enumeration of c144_products.py (cd_sign of gororoba-quantum, python-flint), retained as result.json; a second elimination recomputes about 400 products per dimension with the same sign table. Implementation measurement with no formal proof."
+required_falsifier = "A product of two two-term zero divisors at 16D, 32D or 64D whose nonzero nullity lies outside the stated set, or a stated value that no product has, falsifies the statement."
+where_stated = ["data/output/audit/c144-product-kernel-spectrum/source-map.toml", "data/output/audit/c144-product-kernel-spectrum/result.json"]
+evidence_artifact_ids = ["LOCAL-C144-PRODUCT-KERNEL-SPECTRUM"]
+predecessor_relation_kind = "narrows"

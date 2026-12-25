@@ -1,0 +1,5 @@
+claim_id = "C-1229"
+expected_statement = "Voyager CRS compare sets chi2_best = chi2_null when amplitude_hat is clamped from negative to zero, preventing the optimizer from reporting a spurious improvement."
+expected_where_stated = "crates/gororoba_cli_physics/src/bin/voyager_crs_compare.rs"
+statement = "Voyager CRS compare sets chi2_best = chi2_null when amplitude_hat is clamped from negative to zero, preventing the optimizer from reporting a spurious improvement."
+where_stated = "crates/gororoba_cli_physics/src/bin/voyager/crs_compare.rs"

@@ -1,0 +1,5 @@
+claim_id = "C-101"
+expected_statement = "Flexibility identity A(x,y,x)=0 holds at ALL Cayley-Dickson dimensions through 2048."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v9.py`"
+statement = "Flexibility identity A(x,y,x)=0 holds at ALL Cayley-Dickson dimensions through 2048."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v9.py`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)"
