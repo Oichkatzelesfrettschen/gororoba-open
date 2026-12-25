@@ -38,6 +38,6 @@ does not meet that burden.
 
 ## Registry Links
 
-- `registry/claims.toml` entry C-041
+- the claims registry, entry C-041
 - `docs/EXCEPTIONAL_COSMOLOGY.md`
 - `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`

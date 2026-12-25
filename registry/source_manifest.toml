@@ -102,12 +102,14 @@ description = "Edge type definitions for experiment DAG"
 [[source]]
 path = "registry/lacunae.tsv"
 role = "evidence"
+# The control plane holds no table of this name; the pair is the one home of the gaps.
 table = "lacunae"
 description = "Open questions and gaps; read together with registry/lacunae_resolved.tsv"
 
 [[source]]
 path = "registry/lacunae_resolved.tsv"
 role = "evidence"
+# The control plane holds no table of this name; the pair is the one home of the gaps.
 table = "lacunae"
 description = "Gaps with status resolved"
 

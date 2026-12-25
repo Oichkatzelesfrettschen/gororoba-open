@@ -1609,7 +1609,7 @@ path_refs = [
     "docs/NAVIGATOR.md",
     "docs/EXCEPTIONAL_COSMOLOGY.md",
     "docs/SEDENION_GRAVASTAR_EQUIVALENCE.md",
-    "registry/claims.toml",
+    "registry/claims.tsv",
     "registry/experiments.toml",
 ]
 line_count = 220
@@ -1649,7 +1649,7 @@ claim_refs = [
     "C-1142",
 ]
 url_refs = []
-path_refs = ["docs/GRAND_SYNTHESIS.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "registry/claims.toml"]
+path_refs = ["docs/GRAND_SYNTHESIS.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "registry/claims.tsv"]
 line_count = 120
 
 [[document]]
@@ -1663,7 +1663,7 @@ content_kind = "synthesis"
 verification_level = "multi_scale_synthesis"
 claim_refs = ["C-035", "C-036", "C-037", "C-038", "C-039", "C-040", "C-041"]
 url_refs = []
-path_refs = ["docs/GRAND_SYNTHESIS.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "registry/claims.toml"]
+path_refs = ["docs/GRAND_SYNTHESIS.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "registry/claims.tsv"]
 line_count = 160
 
 [[document]]

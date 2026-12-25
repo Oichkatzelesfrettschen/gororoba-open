@@ -9477,13 +9477,13 @@ paragraph_index = 34
 line_start = 169
 line_end = 172
 paragraph_kind = "list_block"
-text = "- Phase 1 E-027 results: `data/e027/e027_results.toml` - 64^3 lambda sweep: `data/e027/lambda_sweep/gpu_sweep_v2.log` - E-027 decision protocol: `reports/e027_decision_protocol.toml` - Thesis 1 claims: registry/claims.toml (C-657, C-658, C-659)"
-text_sha256 = "5f5dfac59bd3412c3a184d0b3ecf097a5a083d956a6c2f6fbec320207b567c05"
+text = "- Phase 1 E-027 results: `data/e027/e027_results.toml` - 64^3 lambda sweep: `data/e027/lambda_sweep/gpu_sweep_v2.log` - E-027 decision protocol: `reports/e027_decision_protocol.toml` - Thesis 1 claims: registry/claims.tsv (C-657, C-658, C-659)"
+text_sha256 = "694d1cce8ec97ce948c085f9fa69707ad2804406866dd266343b232095cc9cab"
 claim_refs = ["C-657", "C-658", "C-659"]
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["027", "1", "3", "64", "657", "658", "659"]
-key_tokens = ["Phase", "Thesis", "claims", "data", "decision", "e027", "e027_decision_protocol", "e027_results", "gpu_sweep_v2", "lambda", "lambda_sweep", "log", "protocol", "registry", "reports", "results", "sweep", "toml"]
+key_tokens = ["Phase", "Thesis", "claims", "data", "decision", "e027", "e027_decision_protocol", "e027_results", "gpu_sweep_v2", "lambda", "lambda_sweep", "log", "protocol", "registry", "reports", "results", "sweep", "toml", "tsv"]
 
 [[paragraph]]
 id = "NPA-000558"
@@ -11364,13 +11364,13 @@ paragraph_index = 53
 line_start = 171
 line_end = 171
 paragraph_kind = "prose"
-text = "Source of truth hierarchy: claims_atoms.toml > claims.toml > any .md mirror"
-text_sha256 = "5f799c917a83fae0064e638154b17ffe062187bc0720e38216143441c6be02ca"
+text = "Source of truth hierarchy: claims_atoms.toml > claims.tsv with claims_resolved.tsv > any .md mirror"
+text_sha256 = "68a70f2679b235b5885ab5457db489ccfbac57aa208e25ef7e04b1cbb9aec2e8"
 claim_refs = ["C-012", "C-084", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
 equation_refs = []
 symbol_refs = []
 numeric_constants = []
-key_tokens = ["Source", "any", "claims", "claims_atoms", "hierarchy", "md", "mirror", "toml", "truth"]
+key_tokens = ["Source", "any", "claims", "claims_atoms", "claims_resolved", "hierarchy", "md", "mirror", "toml", "truth", "tsv"]
 
 [[paragraph]]
 id = "NPA-000669"
