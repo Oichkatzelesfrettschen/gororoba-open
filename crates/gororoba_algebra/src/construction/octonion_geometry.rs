@@ -31,10 +31,11 @@ use super::{albert::AlbertElement, octonion::Octonion};
 /// Equivalently, P = v v^* / (v^* v) for some non-zero v in O^3.
 ///
 /// We store the Hermitian matrix entries directly:
-///   P = `[[xi_1,    conj(x_3), conj(x_2)]`,
-///        `[x_3,     xi_2,      conj(x_1)]`,
-///        `[x_2,     x_1,       xi_3     ]`]
-/// where xi_i are real and x_i are octonionic.
+///   P = `[[xi_1,      x_3,       conj(x_2)]`,
+///        `[conj(x_3), xi_2,      x_1      ]`,
+///        `[x_2,       conj(x_1), xi_3     ]`]
+/// where xi_i are real and x_i are octonionic. This is the cyclic layout; AlbertElement
+/// holds the (1,3) entry, which is conj(x_2).
 #[derive(Clone, Debug)]
 pub struct CayleyPlanePoint {
     /// Diagonal entries (real)
@@ -145,7 +146,7 @@ impl AlbertPrimitiveIdempotent for AlbertElement {
             xi: self.diag,
             x: [
                 Octonion::new(self.off[0]),
-                Octonion::new(self.off[1]),
+                Octonion::new(self.off[1]).conjugate(),
                 Octonion::new(self.off[2]),
             ],
         })
@@ -509,6 +510,40 @@ mod tests {
         assert!((point.trace() - 1.0).abs() < 1e-12);
         assert!(point.verify_idempotent(1e-12));
         assert!((point.xi[0] - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn albert_adapter_agrees_with_homogeneous_coordinates() {
+        // The coordinates 1, e_1, e_2 lie in one quaternion subalgebra, so v v^* / |v|^2 is idempotent.
+        let expected = CayleyPlanePoint::from_homogeneous(
+            &Octonion::basis(0),
+            &Octonion::basis(1),
+            &Octonion::basis(2),
+        );
+        let coordinates = |x: &Octonion| -> [f64; 8] {
+            std::array::from_fn(|i| x.inner_product(&Octonion::basis(i)))
+        };
+        let upper = [
+            coordinates(&expected.x[0]),
+            coordinates(&expected.x[1].conjugate()),
+            coordinates(&expected.x[2]),
+        ];
+        let point = CayleyPlanePoint::from_albert_idempotent(&AlbertElement::new(expected.xi, upper))
+            .expect("v v^* / |v|^2 is a primitive idempotent");
+        for slot in 0..3 {
+            assert!(
+                point.x[slot].sub(&expected.x[slot]).norm_squared() < 1e-24,
+                "x_{} differs from the homogeneous construction",
+                slot + 1
+            );
+        }
+
+        let lower = [upper[0], coordinates(&expected.x[1]), upper[2]];
+        assert!(
+            CayleyPlanePoint::from_albert_idempotent(&AlbertElement::new(expected.xi, lower))
+                .is_none(),
+            "the (3,1) entry in the (1,3) place gives no idempotent"
+        );
     }
 
     #[test]
