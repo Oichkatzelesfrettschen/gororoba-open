@@ -865,14 +865,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "391617a78f8136b505fa9a98fc079afe0b675deeb95fbe517dece3846b7763d2"
-size_bytes = 7213
-line_count = 175
+sha256 = "2d225639fa848c8f800c07bb4a8fba1add8e195ab469c28be1649308c35f23a3"
+size_bytes = 7305
+line_count = 177
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 64
-link_sample = ["2503.14738", "C1262_FlatBandFractionHalf.v#flat_band_d64_le_half", "ci/gororoba_math.pin", "claim_revisions.field_name", "crates/provenance_store/src/lib.rs::claim_update_status_note", "data/output/audit/<date>/formal_proof_backfill_distribution.toml", "data/output/debt_baseline_2026_05_09.toml", "proofs/"]
+link_count = 66
+link_sample = ["2503.14738", "ci/gororoba_math.pin", "claim_revisions.field_name", "crates/provenance_store/src/lib.rs::claim_update_status_note", "data/output/audit/<date>/formal_proof_backfill_distribution.toml", "data/output/debt_baseline_2026_05_09.toml", "proofs/", "proofs/<path>"]
 
 [[document]]
 id = "DOC-0047"
