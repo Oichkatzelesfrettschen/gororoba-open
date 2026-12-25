@@ -1,0 +1,16 @@
+[transition]
+transition_key = "c-1796-zero-coordinates-lean-every-level"
+source_claim_id = "C-1796"
+expected_prior_status = "Provisional"
+experiment_verdict = "Replicates"
+evidence_artifact_ids = ["ASOT-0241", "LOCAL-C1342-C168-ZERO-DIVISOR-STATUS"]
+experiment_ids = []
+exercised_falsifier = "Does any zero divisor of a Cayley-Dickson algebra of dimension D = 2^n (n >= 1) have a nonzero coordinate at e_0 or e_(D/2), or does the count of unordered index pairs {i, j} of 0..127 that contain 0 or 64 differ from 253 of 8,128?"
+proposed_claim_status = "Verified"
+rationale = "gororoba-math lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean at commit 6508b57f08356bd9b5e7e19ca025a8559361729c (sha256 847113b94821909ac98c8798d2444467ff36a6aac0ad67d38f7134820acad361) proves CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero: when mk a b * mk c d = 0 with both factors nonzero, re a = re b = re c = re d = 0 at every level k + 1, over a commutative ring with a partial order that addition preserves, trivial star, no zero divisors and nonnegative squares (Lemma 9.5 of Biss, Dugger and Isaksen 2008). The coordinate of e_0 is re a and the coordinate of e_(D/2) is re b, so a two-term element with a nonzero coefficient at either is no zero divisor. lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at the same commit (sha256 2f1487fcf5f550709febd4f02189dac145f3bc36474b81cce3fc9355e76eac79) proves CayleyDickson.card_indexPairs_128_zero_or_64 (253 pairs contain 0 or 64) and CayleyDickson.card_indexPairs_128 (8,128 pairs). The claims ledger of gororoba-math reads the row gororoba-open:C-1796 as proved by Lean on these three theorems."
+unresolved_assumptions = ["The cited Lean files are absent at the commit of ci/gororoba_math.pin (0c818156aca7641542f62496f36e0f9ceafc710d), so no check of this repository reads the theorems until the pin moves; the digests above were read at the cited gororoba-math commit.", "The theorem holds over the stated ring class; the claim statement names that class and asserts nothing for a ring outside it (the split signs, a ring with zero divisors).", "D = 1 holds no zero divisor and lies outside the theorem's levels k + 1."]
+actor = "research"
+reason = "Bind C-1796 to the gororoba-math Lean theorems that carry each clause of its statement, transitioning Provisional -> Verified."
+transition_timestamp = "2026-12-25T03:40:00Z"
+expected_source_state_sha256 = "52a74d5cae3d404233273b5a1d482a9dc6a102b8cb9b44a5d208d824d59cc42f"
+expected_claim_id_max = 1805

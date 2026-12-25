@@ -15171,7 +15171,7 @@ assumptions = ["At every Cayley-Dickson dimension D = 2^n, a zero divisor has ze
 obligations = ["Establish evidence-backed status for C-1796."]
 derivation_steps = []
 decision_rule = ""
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "VERIFIED: Verified"
 source_uid = "C-1796"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
