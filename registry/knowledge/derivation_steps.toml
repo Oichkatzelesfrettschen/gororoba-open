@@ -79241,12 +79241,12 @@ claim_id = "C-584"
 claim_refs = ["C-584"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Albert algebra J_3(O) implementation: trace, S_2, determinant, and Cardano eigenvalue solver all pass for diagonal, unit trace, and random elements. The characteristic polynomial chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) has correct roots."
-text_sha256 = "9c56d2c3b132e65553cea095885e4e3eba8c762508687211e82455bebe3dc2f0"
+text = "Albert algebra J_3(O) implementation: trace, S_2, determinant and Cardano eigenvalue solver. On a generic integer element and on all 512 triples of octonion units the determinant satisfies X^3 - tr(X)*X^2 + S_2(X)*X - det(X) = 0 exactly under the implemented Jordan product, so chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) is the characteristic polynomial. The solver is tested on diagonal elements."
+text_sha256 = "62ebc40cb5989919897b66b49a3998a8b09b98848c64dd42c81773c3a87c2180"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["2", "3"]
-key_tokens = ["Albert", "Cardano", "J_3", "S_2", "algebra", "all", "characteristic", "chi", "correct", "det", "determinant", "diagonal", "eigenvalue", "elements", "has", "implementation", "lambda", "pass", "polynomial", "random"]
+numeric_constants = ["0", "2", "3", "512"]
+key_tokens = ["Albert", "Cardano", "J_3", "Jordan", "S_2", "algebra", "all", "characteristic", "chi", "det", "determinant", "diagonal", "eigenvalue", "element", "elements", "exactly", "generic", "implementation", "implemented", "integer"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -82461,12 +82461,12 @@ claim_id = "C-643"
 claim_refs = ["C-643"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Singh's delta^2 prediction (3/8 = 0.375 for trace-free Albert algebra elements) represents a special case, not a universal invariant. Broad survey shows mean delta^2 approx 3.27 with range [2.51, 3.75]."
-text_sha256 = "6aff3bb6bdffa3b837504fc86a73e6d0af8a28ed22854702032ed650e70806b6"
+text = "Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]."
+text_sha256 = "fcda5babf64a238b0b82c4395f857498a89b73477360d7705dac122813d064bb"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.375", "2", "2.51", "3", "3.27", "3.75", "8"]
-key_tokens = ["Albert", "Broad", "Singh", "algebra", "approx", "case", "delta", "elements", "free", "invariant", "mean", "not", "prediction", "range", "represents", "shows", "special", "survey", "trace", "universal"]
+numeric_constants = ["0.375", "2", "2.5054", "2.5256", "205", "21", "3", "3.2132", "3.2792", "3.7467", "8"]
+key_tokens = ["J_3", "Over", "Singh", "choice", "delta", "elements", "entries", "free", "has", "invariant", "mean", "not", "octonion", "range", "second", "survey", "trace", "unit", "units", "universal"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

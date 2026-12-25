@@ -22619,7 +22619,7 @@ id = "PRS-01257"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-584"
 claim_id = "C-584"
-assumptions = ["Albert algebra J_3(O) implementation: trace, S_2, determinant, and Cardano eigenvalue solver all pass for diagonal, unit trace, and random elements. The characteristic polynomial chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) has correct roots."]
+assumptions = ["Albert algebra J_3(O) implementation: trace, S_2, determinant and Cardano eigenvalue solver. On a generic integer element and on all 512 triples of octonion units the determinant satisfies X^3 - tr(X)*X^2 + S_2(X)*X - det(X) = 0 exactly under the implemented Jordan product, so chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) is the characteristic polynomial. The solver is tested on diagonal elements."]
 obligations = ["Establish evidence-backed status for C-584."]
 derivation_steps = []
 decision_rule = ""
@@ -22630,7 +22630,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-584"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs", "albert.rs", "crates/algebra_core/src/construction/albert.rs", "crates/gororoba_algebra/src/construction/albert.rs"]
+evidence_refs = ["albert.rs", "crates/gororoba_algebra/src/construction/albert.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "test_albert_algebra.rs"]
 
 [[skeleton]]
 id = "PRS-01258"
@@ -23681,7 +23681,7 @@ id = "PRS-01316"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-643"
 claim_id = "C-643"
-assumptions = ["Singh's delta^2 prediction (3/8 = 0.375 for trace-free Albert algebra elements) represents a special case, not a universal invariant. Broad survey shows mean delta^2 approx 3.27 with range [2.51, 3.75]."]
+assumptions = ["Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]."]
 obligations = ["Establish evidence-backed status for C-643."]
 derivation_steps = []
 decision_rule = ""
@@ -23691,8 +23691,8 @@ source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
-claim_refs = ["C-643"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/tests/test_albert_algebra.rs (LEGACY::PATH crates/algebra_core/tests/test_albert_algebra.rs", "crates/algebra_core/tests/test_albert_algebra.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "test_albert_algebra.rs"]
+claim_refs = ["C-643", "E-205"]
+evidence_refs = ["E-205", "algebra_refutation_audit.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "crates/gororoba_cli_algebra/src/bin/algebra_refutation_audit.rs", "test_albert_algebra.rs"]
 
 [[skeleton]]
 id = "PRS-01317"
