@@ -15,6 +15,16 @@
 //! - Fano line triples: M3 = +/-2 * e_0 (scalar)
 //! - All other distinct triples: M3 = +/-2 * e_m (vector)
 //!
+//! # Closed form
+//! For all octonions x, y, z, embedded as (x, x) and so on,
+//!   M3(x,y,z) = (z y*) x - (x y*) z.
+//! Two steps give it: h((x,x)(y,y)) = (-x y*, x y*), and
+//! p((w,-w)(z,z)) = w z, p((x,x)(w,-w)) = w* x for every octonion w.
+//! Half of (x y*) z - (z y*) x is a triple cross product of the octonions:
+//! it alternates in x, y, z, and its squared norm is the Gram determinant of
+//! x, y, z. So |M3(x,y,z)|^2 = 4 det Gram(x,y,z), which is 4 on orthonormal
+//! triples and 0 on dependent ones, and every sign and zero above follows.
+//!
 //! # Literature
 //! - de Marrais, Keenan: CD transfer and trilinear operations
 
@@ -409,6 +419,70 @@ mod tests {
                 );
             }
         }
+    }
+
+    fn unit(i: usize) -> OVec {
+        let mut v = [0i32; O_DIM];
+        v[i] = 1;
+        v
+    }
+
+    fn closed_form(oct: &OctonionTable, x: &OVec, y: &OVec, z: &OVec) -> OVec {
+        let y_conj = o_conj(y);
+        let zyx = o_mul(oct, &o_mul(oct, z, &y_conj), x);
+        let xyz = o_mul(oct, &o_mul(oct, x, &y_conj), z);
+        std::array::from_fn(|k| zyx[k] - xyz[k])
+    }
+
+    #[test]
+    fn test_m3_closed_form_on_all_basis_triples() {
+        let oct = OctonionTable::new();
+        for i in 0..O_DIM {
+            for j in 0..O_DIM {
+                for k in 0..O_DIM {
+                    let value = compute_m3_octonion_basis(i, j, k, &oct);
+                    assert_eq!(
+                        value,
+                        closed_form(&oct, &unit(i), &unit(j), &unit(k)),
+                        "closed form at ({i},{j},{k})"
+                    );
+                    let negated = value.map(|c| -c);
+                    assert_eq!(negated, compute_m3_octonion_basis(j, i, k, &oct));
+                    assert_eq!(negated, compute_m3_octonion_basis(i, k, j, &oct));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn test_m3_closed_form_squared_norm_is_four_gram_determinants() {
+        let oct = OctonionTable::new();
+        let dot = |u: &OVec, v: &OVec| -> i64 {
+            u.iter()
+                .zip(v)
+                .map(|(&a, &b)| i64::from(a) * i64::from(b))
+                .sum()
+        };
+        // Coordinates in -4..=4 from three coprime strides.
+        let vector = |seed: i32, stride: i32| -> OVec {
+            std::array::from_fn(|k| (seed * 5 + (k as i32 + 1) * stride + seed * k as i32) % 9 - 4)
+        };
+        let mut independent = 0;
+        for seed in 0..200 {
+            let (x, y, z) = (
+                vector(seed, 2),
+                vector(seed / 3 + 1, 5),
+                vector(seed / 7 + 2, 7),
+            );
+            let (xx, yy, zz) = (dot(&x, &x), dot(&y, &y), dot(&z, &z));
+            let (xy, yz, xz) = (dot(&x, &y), dot(&y, &z), dot(&x, &z));
+            let gram =
+                xx * (yy * zz - yz * yz) - xy * (xy * zz - yz * xz) + xz * (xy * yz - yy * xz);
+            let value = closed_form(&oct, &x, &y, &z);
+            assert_eq!(dot(&value, &value), 4 * gram, "seed {seed}");
+            independent += i32::from(gram > 0);
+        }
+        assert!(independent > 100, "only {independent} independent triples");
     }
 
     #[test]
