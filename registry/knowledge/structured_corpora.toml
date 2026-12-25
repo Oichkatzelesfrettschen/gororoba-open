@@ -5,7 +5,7 @@
 updated = "deterministic"
 authoritative = true
 source_count = 28
-claim_atom_count = 1637
+claim_atom_count = 1639
 equation_atom_count = 317
 proof_atom_count = 8
 
@@ -188,10 +188,10 @@ source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 derivation_input = "control_plane_claim_rows"
 origin_path_state = "not_applicable"
-canonical_body_sha256 = "9f5bde090055d340c781a5c3a1ee260e5ba55424154fbb1d3c47aa86bc1b5848"
+canonical_body_sha256 = "39aa690bd01dc513bd254470ab01e8b956dddfadff17e87e44c378d56a6b665c"
 title = "Claims / Evidence Matrix (SQLite compatibility render)"
-line_count = 1645
-claim_atom_count = 1637
+line_count = 1647
+claim_atom_count = 1639
 equation_atom_count = 2
 proof_atom_count = 1
 narrative_compaction_recommended = true

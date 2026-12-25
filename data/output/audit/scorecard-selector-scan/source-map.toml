@@ -1,0 +1,30 @@
+schema_version = 1
+claims = ["C-1499"]
+purpose = "C-1499 counts nine zero-parameter values and quotes errors against rounded targets. This map binds the scorecard with measured uncertainties and the match rate of random targets in the same scan."
+formal_evidence_layer = "implementation_conformance"
+
+[run]
+command = "cargo test --release -p algebra_experimental --lib test_3blade_scan_match_rate_of_random_targets -- --nocapture"
+output = "data/output/audit/scorecard-selector-scan/match-rate.txt"
+
+[[input]]
+path = "data/output/audit/scorecard-selector-scan/match-rate.txt"
+sha256 = "ad4462f14c0d46b655c4c00b3d410adcef2b599c2454bc7f0e0b1a315eb5063a"
+
+[[source]]
+path = "registry/scorecard.toml"
+sha256 = "fea5d5da8e8a59ff090df01518047c46168990f27a7eb247f03cafcde395ec25"
+
+[[source]]
+path = "crates/algebra_experimental/src/quark_sector.rs"
+sha256 = "8cece8b0c32ce795329139027cdb2a31596360539bed6fb29efd6725cda45390"
+
+[[finding]]
+claim = "C-1499"
+clause = "Bin 1 (9 framework-backed, zero-parameter): m_mu/m_e (0.1%), m_tau/m_e (0.0%)"
+result = "Two selector weights are solved for these two ratios, so both values restate their inputs. They move to bin 2, which leaves seven observables in bin 1 and eight in bin 2."
+
+[[finding]]
+claim = "C-1499"
+clause = "m_c/m_u (1.4%), m_t/m_c (1.6%)"
+result = "The averages of PDG 2024 review 60 give m_c/m_u = 500.3 +/- 12.4, so the value 542.4 is 8.4 percent and 3.4 standard uncertainties off. No measured m_t/m_c at one scale exists."

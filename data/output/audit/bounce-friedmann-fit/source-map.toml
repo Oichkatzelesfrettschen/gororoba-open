@@ -1,0 +1,47 @@
+schema_version = 1
+claims = ["C-441"]
+purpose = "The code of C-441 fitted E^2 = Omega_m x^3 + (1 - Omega_m) + q x^7, which has no bounce and differs from 1 today. This map binds the fit of a model that has one."
+formal_evidence_layer = "implementation_conformance"
+
+[model]
+expansion = "E^2 = Omega_m x^3 + (1 - Omega_m + q) - q x^6, x = 1 + z"
+q_range = "from 0 to the largest q that keeps E^2 positive back to last scattering"
+
+[run]
+command = "real-cosmo-fit --skip-download"
+output = "data/output/audit/bounce-friedmann-fit/real-cosmo-fit.txt"
+
+[[input]]
+path = "data/output/audit/bounce-friedmann-fit/real-cosmo-fit.txt"
+sha256 = "c0dca8c558aeb998af2a12abee4fc256877a34dc3c9b2cac5cf04be3196ecfa1"
+
+[[input]]
+path = "data/output/audit/bounce-friedmann-fit/chi-square-at-held-q.txt"
+sha256 = "f6df59b3477cb7963bb6a1ab18f3e048ea350ad170397bc6ee4c869d98b96669"
+derivation = "The same program with the bounds of q narrowed to 1e-4 below the stated fraction of its largest value."
+
+[[input]]
+path = "data/external/PantheonPlusSH0ES.dat"
+sha256 = "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
+tracked = false
+
+[[source]]
+path = "crates/cosmology_core/src/observational.rs"
+sha256 = "f1a26465cb4b534e9372a148b7ba524f20da9edad815b40bc26d6b0c9f86ae32"
+
+[[source]]
+path = "crates/cosmology_core/src/bounce.rs"
+sha256 = "954c2749e544faa83135969ff1b0355e9ba7d1745820ac5e79f6d69eed7955d0"
+
+[[source]]
+path = "crates/gororoba_cli_physics/src/bin/real_cosmo_fit.rs"
+sha256 = "8cec97962874d5200acbf2e2bd3131d3704dc5840ddaaec94803b8aee942a564"
+
+[[finding]]
+claim = "C-441"
+clause = "Bounce cosmology is disfavored by joint Pantheon+ SN Ia + DESI DR1 BAO fit"
+result = "The best q is 0 and both models have chi-square 759.32, and the Delta BIC of 7.39 is ln(1622), the penalty of one parameter. Chi-square rises by 1.54 with q held at half of the largest value that keeps E^2 positive back to last scattering, and by 7.68 at 99 percent of it, so the data resist only a bounce close to last scattering."
+
+[[retired_output]]
+path = "data/csv/bounce_cosmology_fit_results.csv"
+reason = "Its bounce row (q = 2.98e-4, Delta chi-square -1.77) comes from the former expression. The file keeps its bytes because other records name them."
