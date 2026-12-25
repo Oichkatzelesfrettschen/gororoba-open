@@ -321,8 +321,8 @@ generated = true
 status = "active"
 migration_priority = "critical"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "40e861f5cc891ef3d8861c649e3c11fbcb90d02e8c7ba4392a8c5b27bb5e2416"
-size_bytes = 13250
+sha256 = "54bca25c9a6c8cdfe797f12eacf9cc53940d6333d7080e4936c97a264f1df3bf"
+size_bytes = 13249
 line_count = 222
 claim_ref_count = 39
 insight_ref_count = 0
@@ -562,13 +562,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "8aad0ac3f6037f0b9f7430b3a018cb6f70e719ca70b5eff027aa8850f9934bfb"
-size_bytes = 7619
+sha256 = "20ac9617e01268c38e0fc04c2de7bf3c96e69a8c5d1598cdca5ddf7d61e762c1"
+size_bytes = 7637
 line_count = 161
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 16
+link_count = 17
 link_sample = ["db/migrations/", "next_actions.toml", "registry/", "registry/canonical/control_plane.sqlite3", "registry/source_manifest.toml", "requirements.toml", "roadmap.toml", "todo.toml"]
 
 [[document]]
