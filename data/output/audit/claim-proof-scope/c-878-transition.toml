@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T04:04:39Z"
+transition_key = "c-878-false-clause-superseded"
+source_claim_id = "C-878"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+exercised_falsifier = "Test the clause 'zero stress-energy source at the imbalance attractor' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "nu_0 = 1, K^2 = 1 and beta = 0 at F = 3/8 give the stress-energy 1/2: C878_stress_energy_at_attractor_zero_beta states the value nu_0 K^2 / 2, and the test test_sedenion_stress_energy_at_vacuum of crates/gr_core/src/adm_algebra_bridge.rs asserts 0.5. The York-time clause holds: the correction carries the factor F - 3/8 by definition."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+expected_source_state_sha256 = "b0afb12a876754a77976c6e8c3407516a11511e8421f49296084dccc628930f7"
+expected_claim_id_max = 1806
+
+[[successor]]
+proposal_key = "york-correction-vanishes-at-the-imbalance-attractor"
+statement = "In the ADM algebra bridge the York-time correction alpha_s (F - 3/8) theta is zero at F = 3/8 for every alpha_s and theta, and the stress-energy source at F = 3/8 with zero beta coupling equals nu_0 K^2 / 2, which is nonzero for nu_0 K^2 nonzero."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Rocq theorems of proofs/verified/C878_ImbalanceAttractor.v (C878_attractor_zeroes_correction, C878_stress_energy_at_attractor_zero_beta) at the commit of ci/gororoba_math.pin."
+required_falsifier = "Values of alpha_s and theta with a nonzero correction at F = 3/8, or values of nu_0 and K^2 whose stress-energy at F = 3/8 and beta = 0 differs from nu_0 K^2 / 2, falsify the statement."
+where_stated = ["proofs/verified/C878_ImbalanceAttractor.v (C878_attractor_zeroes_correction, C878_stress_energy_at_attractor_zero_beta)", "data/output/audit/claim-proof-scope/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+predecessor_relation_kind = "narrows"

@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1618
+//! Total claims: 1622
 //!
 //! ## C-001
 //!
@@ -1154,7 +1154,7 @@
 //!
 //! ## C-144
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-01
 //! - Statement: ZD kernel spectrum at dim=64 has 9 distinct values {4, 12, 16, 20, 24, 28, 32, 36, 40}, all multiples of 4. This is substantially richer than dim=32 ({4, 8, 12, 16}) and dim=16 ({4}). Source ZD kernels also vary: {4, 8, 16, 20, 24, 28}.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
@@ -5365,7 +5365,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: SedenionField4D: 4D extension of the SedenionField lattice abstraction treats the w-dimension as independent 3D slices. Each w-slice gets independent imbalance computation (Harary-Zaslavsky per cell). Inter-slice Pearson correlations are near-zero for uniform fields and finite for spatially-varied fields. At 16^4 (65,536 cells), computation is feasible in CPU mode.
-//! - Where stated: crates/sign_imbalance/src/bridge.rs (SedenionField4D), 6 tests passing
+//! - Where stated: crates/sign_imbalance/src/bridge/mod.rs (SedenionField4D), 6 tests passing
 //! - What would verify/refute it:
 //!
 //! ## C-671
@@ -5453,7 +5453,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: KuboResponse First-Principles Coupling Model: ViscosityCouplingModel::KuboResponse replaces the tautological linear coupling nu=nu_base*(1+lambda*f) with a 21-point lookup table derived from exact diagonalization of the Kubo formula. The table maps imbalance to Drude weight suppression ratio via linear interpolation. At f=0, enhancement=1 (no coupling); enhancement grows monotonically on average but with non-monotonic level-crossing dips. This is the first physics-derived (not postulated) viscosity coupling in the synthesis pipeline.
-//! - Where stated: crates/sign_imbalance/src/bridge.rs (ViscosityCouplingModel::KuboResponse)
+//! - Where stated: crates/sign_imbalance/src/bridge/mod.rs (ViscosityCouplingModel::KuboResponse)
 //! - What would verify/refute it:
 //!
 //! ## C-682
@@ -7026,7 +7026,7 @@
 //!
 //! ## C-878
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-28
 //! - Statement: Imbalance imbalance attractor (3/8) gives zero York time correction and zero stress-energy source.
 //! - Where stated: crates/gr_core/src/adm_algebra_bridge.rs (test_imbalance_attractor_gives_zero_correction, test_sedenion_stress_energy_at_vacuum)
@@ -7962,7 +7962,7 @@
 //!
 //! ## C-1132
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-07
 //! - Statement: Complex-time gravitational potential is finite and bounded for r > 0. Wick rotation preserves modulus: |dt*(cos(theta)+i*sin(theta))|^2 = dt^2 via Pythagorean identity. The contractive property H*tau > 0 for H,tau > 0 guarantees well-posedness of the Wick-rotated evolution. Kernel-checked via Rocq 9.1.
 //! - Where stated: proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity)
@@ -8741,7 +8741,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-10
 //! - Statement: Voyager CRS compare sets chi2_best = chi2_null when amplitude_hat is clamped from negative to zero, preventing the optimizer from reporting a spurious improvement.
-//! - Where stated: crates/gororoba_cli_physics/src/bin/voyager_crs_compare.rs
+//! - Where stated: crates/gororoba_cli_physics/src/bin/voyager/crs_compare.rs
 //! - What would verify/refute it:
 //!
 //! ## C-1230
@@ -9613,7 +9613,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-12
 //! - Statement: Harmonic halo stacking pipeline correctly detects the SPARC mass discrepancy (+13.3% mean NFW underprediction) and its collapse upon quality filtering (to +1.7% at chi2<3, c200>=2). The full-sample k1 power spike (1.4e-3) is the Fourier signature of the well-known mass discrepancy-acceleration relation. Purified stack shows inner positive (x<1: +24%), outer negative (x>3: -10%) residual pattern consistent with NFW cusp-core mismatch, not harmonic halo structure. Three MW datasets (Jiao 2023, Ou 2024, Mroz 2019) show monotonically decreasing Fourier power from mode 1 to 7 with smooth phase rotation -- the spectral signature of the Keplerian decline, not a 7-mode harmonic.
-//! - Where stated: crates/gororoba_cli_physics/src/bin/harmonic_halo_stacking.rs, crates/gororoba_cli_physics/src/bin/harmonic_halo_mw.rs
+//! - Where stated: crates/gororoba_cli_physics/src/bin/harmonic_halo/stacking.rs, crates/gororoba_cli_physics/src/bin/harmonic_halo/mw.rs
 //! - What would verify/refute it:
 //!
 //! ## C-1341
@@ -12402,7 +12402,7 @@
 //!
 //! ## C-1735
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-09-02
 //! - Statement: For every 8x8 real coefficient matrix and every 8-vector of inputs, the 32-multiply even-odd butterfly factorization of the 8-point inverse DCT (even half E0..E3, odd half O0..O3, x_k = E_k + O_k, x_{7-k} = E_k - O_k) produces the same eight outputs as the 64-multiply dense matrix-vector form; the Rocq theorem C1628_idct8_butterfly_eq_dense states the eight equalities and IDCT8EvenOdd proves them by ring normalization over the reals.
 //! - Where stated: proofs/verified/C1628_IDCT8ButterflyCompaction.v; proofs/theories/IDCT8EvenOdd.v
@@ -12845,7 +12845,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: In the 16D (sedenions) with basis index group {0..15} under xor, exactly 15 of the 6435 eight-element index sets containing 0 are closed under xor; they are the sets {i : parity(u land i) = 0} for u in 1..15 (C582_IndexPlaneIncidence.closed_octets_are_planes). Each holds 7 of the 35 lines {a, b, a xor b}, each line lies in 3 of them, and two distinct sets share 4 indices and exactly one line (plane_line_incidence). Both alternative laws hold on basis units: (e_a e_a) e_b = e_a (e_a e_b) and (e_a e_b) e_b = e_a (e_b e_b) for all indices (basis_units_alternate). The real spans are not all alternative algebras: C-1787 records that exactly the 8 spans with u <= 8 are isomorphic to the octonions and that each of the 7 spans with 9 <= u holds a pair violating left alternativity.
-//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml
+//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff)
 //! - What would verify/refute it:
 //!
 //! ## C-1793
@@ -12853,7 +12853,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: The middle Moufang identity (ab)(ca) = a((bc)a) holds at every Cayley-Dickson level k <= 3, that is through dim=8 (octonions), over every commutative ring whose star is the identity (CayleyDickson.Tower.moufang_middle_of_le_three). At every level k >= 4, from the 16D (sedenions) on, it fails over every not necessarily associative ring with a star in which 2 is nonzero (CayleyDickson.Tower.exists_moufang_middle_ne). The flexible law (ab)a = a(ba) is a different identity; it holds at every level over every commutative ring whose star is the identity (CayleyDickson.Tower.mul_mul_self_eq'), and C-100 and C-101 record tested real instances through dimensions 256 and 2048. The growth of the violation with dimension reported by C-124 is a measurement and is not part of this statement.
-//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml
+//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/FlexibleLaw.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.mul_mul_self_eq')
 //! - What would verify/refute it:
 //!
 //! ## C-1794
@@ -12877,7 +12877,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-26
 //! - Statement: At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over an ordered commutative ring with trivial star and no zero divisors). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs.
-//! - Where stated: data/output/audit/c1342-c168-status/source-map.toml
+//! - Where stated: data/output/audit/c1342-c168-status/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.card_indexPairs_128_zero_or_64, CayleyDickson.card_indexPairs_128)
 //! - What would verify/refute it:
 //!
 //! ## C-1797
@@ -12950,4 +12950,36 @@
 //! - Last verified: 2026-12-22
 //! - Statement: Over a field in which 2 is not zero, left multiplication by a nonzero element a of the Cayley-Dickson algebra of dimension d = 1, 2, 4 or 8 has nullity d/2 when the norm sum(a_i^2) is 0, which happens at no a for d = 1, and nullity 0 otherwise; at every level of the tower and over every field the nullity of a nonzero element is below the dimension.
 //! - Where stated: crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_on_every_vector; crates/cd_kernel/src/cayley_dickson/level_folds.rs::mod_p_fold_matches_exact_rank_at_large_primes; gororoba-math lean/GororobaMath/CayleyDickson/SplitNullCone.lean at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73; gororoba-math lean/GororobaMath/CayleyDickson/AlternativeIdentities.lean::normInv_mul_mul_of_le_three at 9a8b4f0ff9c992d75f1946d251137ba530ca4a73
+//! - What would verify/refute it:
+//!
+//! ## C-1806
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: Let e_i + s e_j (1 <= i < j <= D - 1, s = +1 or -1) range over the two-term zero divisors of the D-dimensional Cayley-Dickson algebra. The nonzero left-multiplication nullities of the products of two of them are {4} at 16D, {4, 8, 12, 16} at 32D and {4, 8, 12, 16, 20, 24, 28, 32, 36, 40} at 64D, and the sets are the same when both factors have s = +1. At 64D the 3,036 factors up to sign give 82,260 distinct nonzero products up to scale, of which 12,496 have nullity 0. Nothing is stated for factors of larger support or for D above 64.
+//! - Where stated: data/output/audit/c144-product-kernel-spectrum/source-map.toml; data/output/audit/c144-product-kernel-spectrum/result.json
+//! - What would verify/refute it:
+//!
+//! ## C-1807
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the ADM algebra bridge the York-time correction alpha_s (F - 3/8) theta is zero at F = 3/8 for every alpha_s and theta, and the stress-energy source at F = 3/8 with zero beta coupling equals nu_0 K^2 / 2, which is nonzero for nu_0 K^2 nonzero.
+//! - Where stated: proofs/verified/C878_ImbalanceAttractor.v (C878_attractor_zeroes_correction, C878_stress_energy_at_attractor_zero_beta); data/output/audit/claim-proof-scope/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1808
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: For real G, M > 0: G M / r is positive at every r > 0 and at most G M / r_min at every r >= r_min > 0. For dt > 0 and every real theta the squared modulus of dt (cos theta + i sin theta) equals dt^2, and H tau > 0 for H, tau > 0. Well-posedness of a Wick-rotated evolution is not stated.
+//! - Where stated: proofs/theories/ComplexTimeEIH.v (potential_finite, potential_bounded_below, rotation_preserves_modulus, wick_contractivity); data/output/audit/claim-proof-scope/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1809
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: For every 8x8 real matrix C with C[k][7-n] = (-1)^k C[k][n] (32 free coefficients) and every real 8-vector F, the 32-multiply even-odd butterfly x_n = E_n + O_n, x_(7-n) = E_n - O_n (n = 0..3), with E_n the sum of F_k C[k][n] over even k and O_n over odd k, equals the 64-multiply dense product x_n = sum_k F_k C[k][n] at all eight outputs over the reals.
+//! - Where stated: proofs/verified/C1628_IDCT8ButterflyCompaction.v (C1628_idct8_butterfly_eq_dense); data/output/audit/claim-proof-scope/source-map.toml
 //! - What would verify/refute it:

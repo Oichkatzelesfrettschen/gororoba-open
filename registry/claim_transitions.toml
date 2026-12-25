@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 251
+event_count = 255
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5440,3 +5440,95 @@ reason = "Bind C-1539 to gororoba-math Lean MorenoKernel.lean and AnnihilatorSym
 transition_timestamp = "2026-12-23T22:00:01Z"
 transition_spec_sha256 = "d0c0068f15b714c1c24c542d53aa6d3de687b349f35e87718025736912282ec5"
 successors = []
+
+[[transition]]
+event_id = 252
+transition_key = "c-144-product-nullity-spectrum-superseded"
+source_claim_id = "C-144"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compute the left nullity of every product of two two-term zero divisors at 64D. Read as an exhaustive statement, C-144 survives if the nonzero nullities are exactly {4, 12, 16, 20, 24, 28, 32, 36, 40}, and it is falsified by any other nonzero value. A reading of C-144 as a statement about an unstated sample is not tested."
+rationale = "The enumeration finds ten nonzero nullities at 64D and not nine: the nine listed values and 8, which 6,384 distinct products have with both signs of the factors and 6,132 with plus signs alone. The clause on source kernels fails as well: the two-term nullities at 64D are {4, 8, 12, 16, 20, 24, 28}, and the claim leaves out 12. The nine listed values occur, every value is a multiple of 4, and the sets {4, 8, 12, 16} at 32D and {4} at 16D hold. The verdict is scoped to the exhaustive reading. The script and JSON that C-144 cites are absent from the history of this repository, so its sample is unknown and a sampled reading is neither confirmed nor refuted."
+unresolved_assumptions = ["The sample and the sign convention of C-144 are unknown, because its script and JSON are absent from the history.", "One program computes the product nullities; the second route recomputes 774, 419 and 413 of them at 16D, 32D and 64D and shares the sign table.", "Nothing is stated for factors of support above 2 or for a dimension above 64D."]
+evidence_artifact_ids = ["LOCAL-C144-PRODUCT-KERNEL-SPECTRUM"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the nine-value statement and record the exhaustive ten-value spectrum with its domain."
+transition_timestamp = "2026-12-25T04:04:39Z"
+transition_spec_sha256 = "e08f678367f81bb261b5d5ded3eae18b0e21ca854aa06abef9266c5963bfbc09"
+
+[[transition.successors]]
+proposal_key = "two-term-product-nullity-spectrum-through-64d"
+canonical_claim_id = "C-1806"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 253
+transition_key = "c-878-false-clause-superseded"
+source_claim_id = "C-878"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Test the clause 'zero stress-energy source at the imbalance attractor' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+rationale = "nu_0 = 1, K^2 = 1 and beta = 0 at F = 3/8 give the stress-energy 1/2: C878_stress_energy_at_attractor_zero_beta states the value nu_0 K^2 / 2, and the test test_sedenion_stress_energy_at_vacuum of crates/gr_core/src/adm_algebra_bridge.rs asserts 0.5. The York-time clause holds: the correction carries the factor F - 3/8 by definition."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+transition_timestamp = "2026-12-25T04:04:39Z"
+transition_spec_sha256 = "32b544df5a7b52b7fdddc1487a5c867aa7374602528665db95bfaa3a02040180"
+
+[[transition.successors]]
+proposal_key = "york-correction-vanishes-at-the-imbalance-attractor"
+canonical_claim_id = "C-1807"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 254
+transition_key = "c-1132-false-clause-superseded"
+source_claim_id = "C-1132"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Test the clause 'the potential is bounded for r > 0, and H tau > 0 guarantees well-posedness' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+rationale = "For G = M = 1 and any K > 0, r = 1/(2K) gives G M / r = 2K > K, so the potential has no bound on r > 0. No theorem of the cited file states well-posedness; wick_contractivity states H tau > 0. The bound holds on r >= r_min > 0, and the modulus identity holds for dt > 0."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+transition_timestamp = "2026-12-25T04:04:39Z"
+transition_spec_sha256 = "8b786e2fe8d945ab9b46a7d756cd1895a843c2aab1c801522241e2f8a1c1429b"
+
+[[transition.successors]]
+proposal_key = "newtonian-potential-bound-and-wick-modulus"
+canonical_claim_id = "C-1808"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 255
+transition_key = "c-1735-false-clause-superseded"
+source_claim_id = "C-1735"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Test the clause 'for every 8x8 real coefficient matrix' at an explicit point of its stated domain. One point where it fails falsifies the claim as worded."
+rationale = "Take C[0][0] = 1 and every other entry 0, and F = (1, 0, ..., 0). The dense form gives x_7 = C[0][7] F_0 = 0, and the butterfly gives x_7 = E_0 - O_0 = C[0][0] F_0 = 1. The dense form of the theorem has 32 coefficients, with C[k][7-n] = (-1)^k C[k][n] written into its right half. The equality holds for every matrix with that reflection symmetry, among them the inverse DCT matrix."
+unresolved_assumptions = ["The proof files are read at the commit of ci/gororoba_math.pin; no proof was rebuilt for this transition."]
+evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement with the false clause and record what the cited theorems prove."
+transition_timestamp = "2026-12-25T04:04:39Z"
+transition_spec_sha256 = "c30b76c47e90c73cec98eccffc36da0da03d26b6792f494219106122a02d2074"
+
+[[transition.successors]]
+proposal_key = "idct8-butterfly-equals-dense-under-reflection-symmetry"
+canonical_claim_id = "C-1809"
+relation_kind = "narrows"
