@@ -7,7 +7,9 @@
 //! {x, y, z} = ((x y*) z + (z y*) x) / 2, the cube is {p, p, p} = (p p*) p = N(p) p, so
 //! {p, p, p} = p holds for 0 and the unit sphere N(p) = 1. A real scalar has p* = p, where the
 //! two conditions coincide: the product tripotents are the triple tripotents that conjugation
-//! fixes.
+//! fixes. The triple product satisfies the Jordan triple identity
+//! {a, b, {x, y, z}} = {{a, b, x}, y, z} - {x, {b, a, y}, z} + {x, y, {a, b, z}} on the 8D
+//! (octonions) subalgebra and fails it at 16D.
 //!
 //! Distilled from advanced theoretical frameworks regarding quantum foam and
 //! exceptional symmetries.
@@ -185,7 +187,7 @@ mod tests {
     fn triple_tripotents_are_zero_and_the_unit_sphere() {
         assert!(is_triple_tripotent(&[0.0; 16], 1e-12));
         assert!(is_triple_tripotent(&basis(1), 1e-12));
-        // (3 e_1 + 4 e_10) / 5 is half of a unit-norm zero divisor pair and has u^3 = -u.
+        // (3 e_1 + 4 e_10) / 5 has unit norm and u^3 = -u.
         let mut u = [0.0; 16];
         u[1] = 0.6;
         u[10] = 0.8;
@@ -195,6 +197,82 @@ mod tests {
         let mut double = [0.0; 16];
         double[1] = 2.0;
         assert!(!is_triple_tripotent(&double, 1e-12));
+    }
+
+    #[test]
+    fn a_unit_norm_zero_divisor_is_a_triple_tripotent() {
+        // (e_1 + e_10)(e_4 - e_15) = 0 under the doubling formula of `cd_multiply`.
+        let mut divisor = [0.0; 16];
+        divisor[1] = 1.0;
+        divisor[10] = 1.0;
+        let mut partner = [0.0; 16];
+        partner[4] = 1.0;
+        partner[15] = -1.0;
+        assert!(
+            cd_multiply(&divisor, &partner)
+                .iter()
+                .all(|c| c.abs() < 1e-12)
+        );
+        let unit = divisor.map(|c| c * std::f64::consts::FRAC_1_SQRT_2);
+        assert!(is_triple_tripotent(&unit, 1e-12));
+        assert!(!is_product_tripotent(&unit, 1e-12));
+    }
+
+    /// Twice the triple product: (x y*) z + (z y*) x.
+    fn triple2(x: &Sedenion, y: &Sedenion, z: &Sedenion) -> Sedenion {
+        let mut conj = *y;
+        for c in conj.iter_mut().skip(1) {
+            *c = -*c;
+        }
+        let left = cd_multiply(&cd_multiply(x, &conj), z);
+        let right = cd_multiply(&cd_multiply(z, &conj), x);
+        let mut out = [0.0; 16];
+        for i in 0..16 {
+            out[i] = left[i] + right[i];
+        }
+        out
+    }
+
+    /// Four times the defect of the Jordan triple identity on (a, b, x, y, z).
+    fn jordan_defect(args: [&Sedenion; 5]) -> Sedenion {
+        let [a, b, x, y, z] = args;
+        let lhs = triple2(a, b, &triple2(x, y, z));
+        let first = triple2(&triple2(a, b, x), y, z);
+        let second = triple2(x, &triple2(b, a, y), z);
+        let third = triple2(x, y, &triple2(a, b, z));
+        let mut out = [0.0; 16];
+        for i in 0..16 {
+            out[i] = lhs[i] - first[i] + second[i] - third[i];
+        }
+        out
+    }
+
+    #[test]
+    fn jordan_triple_identity_holds_at_8d_and_fails_at_16d() {
+        // Integer coordinates keep every product exact in f64.
+        let octonion = |c: [f64; 8]| {
+            let mut x = [0.0; 16];
+            x[..8].copy_from_slice(&c);
+            x
+        };
+        let a = octonion([1.0, 2.0, 0.0, -1.0, 3.0, 0.0, 1.0, -2.0]);
+        let b = octonion([0.0, 1.0, -3.0, 2.0, 0.0, 1.0, -1.0, 1.0]);
+        let x = octonion([2.0, 0.0, 1.0, 1.0, -2.0, 3.0, 0.0, 1.0]);
+        let y = octonion([-1.0, 3.0, 2.0, 0.0, 1.0, -1.0, 2.0, 0.0]);
+        let z = octonion([1.0, -1.0, 0.0, 2.0, 1.0, 0.0, -3.0, 2.0]);
+        assert!(
+            jordan_defect([&a, &b, &x, &y, &z])
+                .iter()
+                .all(|c| c.abs() < 1e-9)
+        );
+        assert!(
+            jordan_defect([&basis(1), &basis(2), &basis(3), &basis(4), &basis(7)])
+                .iter()
+                .all(|c| c.abs() < 1e-12)
+        );
+        // The component e_13 of the defect on (e_1, e_2, e_3, e_4, e_9) is -4.
+        let d = jordan_defect([&basis(1), &basis(2), &basis(3), &basis(4), &basis(9)]);
+        assert!((d[13] + 4.0).abs() < 1e-12);
     }
 
     #[test]
