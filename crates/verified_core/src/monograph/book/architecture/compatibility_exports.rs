@@ -13,7 +13,7 @@
 //!
 //! ## Examples
 //!
-//! - `registry/claims.toml`
+//! - `registry/claims.tsv`
 //! - `registry/insights.toml`
 //! - `registry/experiments.toml`
 //! - `registry/binaries.toml`

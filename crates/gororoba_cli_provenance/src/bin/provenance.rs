@@ -194,7 +194,7 @@ struct VerifyArgs {
 
 #[derive(Parser, Debug)]
 struct IndexControlPlaneArgs {
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims: PathBuf,
 
     #[arg(long, default_value = "registry/insights.toml")]
@@ -213,7 +213,7 @@ struct IndexControlPlaneArgs {
 
 #[derive(Parser, Debug)]
 struct ExportControlPlaneArgs {
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims: PathBuf,
 
     #[arg(long, default_value = "registry/insights.toml")]
@@ -237,7 +237,7 @@ struct VerifyControlPlaneArgs {
     #[arg(long, default_value_t = true)]
     verify_compat_exports: bool,
 
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims: PathBuf,
 
     #[arg(long, default_value = "registry/insights.toml")]

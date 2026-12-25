@@ -466,14 +466,14 @@ const VALID_INSIGHT_STATUSES: &[&str] = &[
 
 fn canonical_registry_parse_paths(registry_dir: &Path) -> Vec<PathBuf> {
     [
-        "claims.toml",
+        "claims.tsv",
         "insights.toml",
         "experiments.toml",
         "binaries.toml",
         "project.toml",
         "identity_gap_policy.toml",
         "monograph.toml",
-        "lacunae.toml",
+        "lacunae.tsv",
         "data_artifact_narratives.toml",
     ]
     .into_iter()
@@ -497,15 +497,16 @@ fn parse_all_registry_toml_files(
             .filter(|entry| entry.file_type().is_file())
             .map(|entry| entry.into_path())
             .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("toml"))
+            .chain(["claims.tsv", "lacunae.tsv"].map(|name| registry_dir.join(name)))
             .collect(),
     };
 
     for path in parse_paths {
         parsed_files += 1;
-        let content = match std::fs::read_to_string(&path) {
+        let content = match provenance_store::read_registry_text(&path) {
             Ok(content) => content,
             Err(err) => {
-                parse_errors.push(format!("{} (read error: {err})", path.display()));
+                parse_errors.push(format!("{} (read error: {err:#})", path.display()));
                 continue;
             }
         };
@@ -963,7 +964,7 @@ fn main() {
         report_phase_timing(args.timings, "parse_sweep", parse_sweep_started_at);
     }
 
-    let claims_path = args.dir.join("claims.toml");
+    let claims_path = args.dir.join("claims.tsv");
     let insights_path = args.dir.join("insights.toml");
     let experiments_path = args.dir.join("experiments.toml");
     let binaries_path = args.dir.join("binaries.toml");
@@ -1122,7 +1123,7 @@ fn main() {
             }
         }
     } else if claims_path.exists() {
-        match std::fs::read_to_string(&claims_path) {
+        match provenance_store::read_registry_text(&claims_path) {
             Ok(content) => match toml::from_str(&content) {
                 Ok(registry) => Some(registry),
                 Err(err) => {

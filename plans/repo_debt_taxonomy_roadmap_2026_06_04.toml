@@ -139,7 +139,7 @@ audit_command = "REPO_AUDIT_OUT=data/output/audit/2026-06-04 make repo-audit  # 
 audit_strict_command = "make repo-audit-strict  # compares against data/output/audit/2026-07-09/repo_audit_anchored_2026_07_10.toml by default (cache-invariant walker + shadow marker + kernel metrics)"
 metric_taxonomy_doc = "docs/engineering/repo_audit_metric_taxonomy.md"
 monolith_inventory_command = "find crates xtask -name '*.rs' -not -path '*/registry_mirrors/*' | xargs wc -l | sort -rn"
-registry_count_command = "grep -c '^\\[\\[claim\\]\\]' registry/claims.toml  # and insights/experiments/binaries"
+registry_count_command = "tail -q -n +2 registry/claims.tsv registry/claims_resolved.tsv | wc -l  # and insights/experiments/binaries"
 measured_at = "2026-06-04"
 
 # ----------------------------------------------------------------------------
@@ -339,7 +339,7 @@ axis = "C_test_verification"
 label = "Binding between Rocq-proven models and shipping Rust code"
 risk = "A proof can be internally complete yet prove a property of an idealized model that the Rust executable does not actually implement. Without a binding, the formal-verification badge overclaims: the proof constrains a definition, not the kernel that runs. This is the single highest research-integrity risk for arXiv-grade claims."
 current_magnitude = "The repo proves theorems about Cayley-Dickson structures (Moreno 1997, Brown 1972) and ships Rust kernels (cd_kernel) computing in those algebras. The first explicit proof-to-executable binding now exists: crates/cd_kernel/tests/proof_extraction_fidelity.rs reimplements the Rocq CDDoubleFunctor::cd_mul / cd_conj recurrence as an independent oracle and asserts all three production multiply paths (recursive cd_multiply, SIMD cd_multiply_simd, sign-table multiply_via_table) match it on seeded random inputs at dims 8..256, plus the octonion composition identity at dim 8. Remaining: most of the other 144-of-1441 proof-backed claims still bind by naming convention, not by a parity test."
-magnitude_reproduce = "grep -c 'formal_proof' registry/claims.toml ; ls proofs/extraction 2>/dev/null ; rg 'Brown1972|Moreno1997' crates/cd_kernel/src | wc -l"
+magnitude_reproduce = "tail -q -n +2 registry/claims.tsv registry/claims_resolved.tsv | awk -F '\\t' '$6 != \"\"' | wc -l ; ls proofs/extraction 2>/dev/null ; rg 'Brown1972|Moreno1997' crates/cd_kernel/src | wc -l"
 confirmed_examples = [
     "cd_kernel Rust multiplication vs Rocq sed_mul / oct_mul definitions (parity asserted by naming, not by a generated oracle).",
     "FidelityCD / tower-instantiation proofs referenced in scattered DEBT-PROOF tags.",
@@ -500,7 +500,7 @@ axis = "E_scientific_methodology"
 label = "Claim-to-evidence linkage and reproducible verifiers"
 risk = "Mathematical, materials, cosmology, algebra, and physics claims can outpace reproducible evidence links; an experiment registered without a binary cannot be re-run; a claim without an offline-checkable verifier is an assertion, not a result."
 current_magnitude = "1441 claims (1201+ verified, 121 provisional, 57 refuted, plus closed/falsified categories); 227 experiments with 33 flagged binary_registered=false; 182 insights; 144 claims carry formal_proof_present. The verified:provisional ratio is healthy; the 33 binary-less experiments are the actionable surface (DEBT-EXPERIMENT-1)."
-magnitude_reproduce = "grep -c '^\\[\\[claim\\]\\]' registry/claims.toml ; rg -c 'binary_registered = false' registry/experiments.toml"
+magnitude_reproduce = "tail -q -n +2 registry/claims.tsv registry/claims_resolved.tsv | wc -l ; rg -c 'binary_registered = false' registry/experiments.toml"
 confirmed_examples = [
     "33 experiments with binary_registered=false (docs/engineering/experiments_missing_binary_disposition_2026_05_09.md).",
     "MaNGA null result chain E-183/E-192/E-201/E-202 with offline CSV evidence.",
@@ -517,7 +517,7 @@ axis = "E_scientific_methodology"
 label = "Experimental-design and statistical-methodology rigor"
 risk = "A pipeline can produce a confident number that is a methodological artifact rather than a physical signal: sparse-bin denominator inflation, undetected multiple-comparison inflation, a sensitivity pipeline blind to injected signal, or a null result mistaken for a non-result. For arXiv-grade work this is the difference between a result and a retraction."
 current_magnitude = "Qualitative, with a worked precedent: the MaNGA Q3 SNR=3.60 (C-1408) was confirmed to be a SPARSE-BIN ARTIFACT, and a blind-injection test (E-202) proved the pipeline was blind at 6 bins. This establishes the methodology bar; the debt is making blind-injection and artifact-control standard for every signal-detection claim, not retrofit after the fact."
-magnitude_reproduce = "rg -n 'blind|injection|null|artifact|multiple comparison|look-elsewhere' registry/insights.toml registry/claims.toml | wc -l"
+magnitude_reproduce = "rg -n 'blind|injection|null|artifact|multiple comparison|look-elsewhere' registry/insights.toml registry/claims.tsv registry/claims_resolved.tsv | wc -l"
 confirmed_examples = [
     "MaNGA Q3 SNR artifact -> blind-injection falsification (C-1408, C-1432, E-202).",
     "E-197 miscalibrated, correctly flagged as unusable for sensitivity validation (C-1409).",

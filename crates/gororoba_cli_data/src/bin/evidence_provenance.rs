@@ -502,7 +502,7 @@ fn load_claim_ids(repo_root: &Path, canonical_db: &Path) -> Result<BTreeSet<Stri
         }
     }
 
-    let claims_raw = load_toml(&repo_root.join("registry/claims.toml"))?;
+    let claims_raw = load_toml(&repo_root.join("registry/claims.tsv"))?;
     Ok(claim_set(table_array(&claims_raw, "claim")))
 }
 
@@ -1578,7 +1578,7 @@ fn has_paragraph_payload(body: &str) -> bool {
 }
 
 fn load_toml(path: &Path) -> Result<Value> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     toml::from_str(&text).with_context(|| format!("parse TOML {}", path.display()))
 }
 
@@ -1789,8 +1789,8 @@ mod tests {
         let temp = tempfile::tempdir()?;
         let registry = temp.path().join("registry");
         std::fs::create_dir_all(&registry)?;
-        std::fs::write(
-            registry.join("claims.toml"),
+        provenance_store::write_registry_text(
+            &registry.join("claims.tsv"),
             r#"
 [[claim]]
 id = "C-703"
@@ -1816,8 +1816,8 @@ id = "T-065"
         let temp = tempfile::tempdir()?;
         let registry = temp.path().join("registry");
         std::fs::create_dir_all(&registry)?;
-        std::fs::write(
-            registry.join("claims.toml"),
+        provenance_store::write_registry_text(
+            &registry.join("claims.tsv"),
             r#"
 [[claim]]
 id = "C-703"

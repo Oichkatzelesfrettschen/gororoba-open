@@ -498,7 +498,7 @@ path_refs = [
     "docs/INSIGHTS.md",
     "docs/THEOREMS.md",
     "registry/binaries.toml",
-    "registry/claims.toml",
+    "registry/claims.tsv",
     "registry/control_plane_compatibility_exports.toml",
     "registry/experiments.toml",
     "registry/insights.toml",
@@ -517,7 +517,7 @@ Canonical machine-readable inventory:
 
 ## Examples
 
-- `registry/claims.toml`
+- `registry/claims.tsv`
 - `registry/insights.toml`
 - `registry/experiments.toml`
 - `registry/binaries.toml`
@@ -659,7 +659,7 @@ title = "DB Authoring Workflow"
 claim_refs = []
 path_refs = [
     "registry/canonical/control_plane.sqlite3",
-    "registry/claims.toml",
+    "registry/claims.tsv",
     "registry/experiments.toml",
 ]
 line_count = 55
@@ -700,7 +700,7 @@ Operationally, contributors should think in this order:
 ## Canonical-path writers that already sync through the DB
 
 - `claims-consolidate`
-  In-place writes to `registry/claims.toml` reindex and re-export through the DB.
+  In-place writes to `registry/claims.tsv` reindex and re-export through the DB.
 - `execution-planning`
   Canonical writes to `registry/experiments.toml` now replace the experiments
   slice in the DB and re-export the compat files.
@@ -834,7 +834,7 @@ crates/
 
 registry/
   canonical/          Canonical SQLite control plane and migration ledger
-  claims.toml         SQLite-exported claims compatibility view
+  claims.tsv          SQLite-exported claims compatibility view
   insights.toml       SQLite-exported insights compatibility view
   experiments.toml    SQLite-exported experiments compatibility view
   binaries.toml       SQLite-exported CLI inventory compatibility view
@@ -995,7 +995,7 @@ path_refs = [
     "docs/THEOREMS.md",
     "proofs/_RocqProject",
     "registry/canonical/control_plane.sqlite3",
-    "registry/claims.toml",
+    "registry/claims.tsv",
 ]
 line_count = 85
 body_markdown = '''
@@ -1068,7 +1068,7 @@ Exploratory code with explicitly tracked falsification criteria.
 
 **Standard:** Claims tracked in `registry/canonical/control_plane.sqlite3`
 with `where_stated` and falsification criteria. Compatibility exports such as
-`registry/claims.toml` are downstream views, not the primary source of truth.
+`registry/claims.tsv` are downstream views, not the primary source of truth.
 
 ## Claims workflow
 
@@ -1592,7 +1592,7 @@ path_refs = [
     "registry/*.toml",
     "registry/binaries.toml",
     "registry/canonical/control_plane.sqlite3",
-    "registry/claims.toml",
+    "registry/claims.tsv",
     "registry/experiments.toml",
     "registry/insights.toml",
     "registry/project.toml",
@@ -1669,7 +1669,7 @@ SQLite control plane over hard-coded narrative snapshots:
 - `registry/project.toml` for synchronized top-level counters
 - `registry/canonical/control_plane.sqlite3` for tracked claims, insights,
   experiments, binaries, and theorem rows
-- `registry/claims.toml`, `registry/insights.toml`, `registry/experiments.toml`,
+- `registry/claims.tsv`, `registry/insights.toml`, `registry/experiments.toml`,
   and `registry/binaries.toml` as generated compatibility exports
 
 ## Quick Start
@@ -2286,7 +2286,7 @@ path_refs = [
     "docs/CLAIMS_EVIDENCE_MATRIX.md",
     "docs/latex/claims_appendix.tex",
     "registry/canonical/control_plane.sqlite3",
-    "registry/claims.toml",
+    "registry/claims.tsv",
 ]
 line_count = 95
 body_markdown = '''
@@ -2309,7 +2309,7 @@ body_markdown = '''
 
 Claims are authored canonically in the SQLite control plane at
 `registry/canonical/control_plane.sqlite3`. The compatibility file
-`registry/claims.toml` and the web-viewable `docs/CLAIMS_EVIDENCE_MATRIX.md`
+`registry/claims.tsv` and the web-viewable `docs/CLAIMS_EVIDENCE_MATRIX.md`
 are downstream exports.
 
 Each claim records a testable statement about the codebase's mathematical or
@@ -2376,7 +2376,7 @@ current canonical DB state.
 ## Auto-generated appendix
 
 The `generate-latex` binary produces `docs/latex/claims_appendix.tex`, a
-publication appendix from `registry/claims.toml`. That appendix is an export,
+publication appendix from `registry/claims.tsv`. That appendix is an export,
 not a source of truth.
 
 ## Markdown mirror

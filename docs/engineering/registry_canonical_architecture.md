@@ -31,8 +31,8 @@ value", read this file first.
                           | provenance export-control-plane
                           v
 +-----------------------------------------------------------+
-| Layer 2 -- compatibility-export TOML                      |
-|   registry/claims.toml                                    |
+| Layer 2 -- compatibility-export TOML and TSV              |
+|   registry/claims.tsv, registry/claims_resolved.tsv       |
 |   registry/insights.toml                                  |
 |   registry/experiments.toml                               |
 |   registry/binaries.toml                                  |
@@ -92,14 +92,15 @@ in `docs/engineering/evidence_ledger_operating_contract_2026_08_01.md`.
   the row state plus an append-only revisions audit. Schema lives in
   `db/migrations/*.sql`. The `gororoba-db` CLI is the canonical mutator.
 
-- **Layer 2, compat TOML.** These files exist so any pre-existing tool
+- **Layer 2, compat TOML and TSV.** These files exist so any pre-existing tool
   or downstream consumer that knew the TOML format keeps working. They
   are regenerated from Layer 1 by `provenance export-control-plane`
   (binary in `gororoba_cli_provenance`, source in
   `gororoba_cli_provenance/src/bin/provenance.rs`). Each Layer-2 TOML starts
   with a header line that begins
   `# AUTO-GENERATED: READ-ONLY COMPATIBILITY EXPORT.` -- if you see
-  that header, do not edit by hand.
+  that header, do not edit by hand. The claims pair is TSV with the column
+  names in row one and no such header; it is generated all the same.
 
 - **Layer 3, Rust mirrors.** Generated from Layer 2 by `registry-emit`
   (in `gororoba_cli_data`). Each module has `// @generated` so
