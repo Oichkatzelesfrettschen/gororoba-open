@@ -5,7 +5,8 @@ bd3d15b09. Tier T3 (workspace/review_tier.py: 355 changed lines). The first
 pass reads head 91708ef31: agy (gemini-4-neon-high). The second reads the
 resolved head b120946e3 with the first pass's dispositions: opencode
 (deepseek-v4.1-flash, high). Both end with "proceed". The Advisor reads
-ea1709f93 and finds no defect in the code. Raw reports stay in ignored files.
+ea1709f93 and finds no defect in the code. The hosted Codex round on 5fa919eae
+is clean, with no thread. Raw reports stay in ignored files.
 
 Claims put to the readers
 
