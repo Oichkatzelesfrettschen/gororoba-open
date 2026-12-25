@@ -46,4 +46,5 @@ Conjectures the readers raised, each checked by the exact integer computation (n
   theorems CayleyDickson.Tower.jordanTripleOn_iff_isAlternative and CayleyDickson.Tower.jordanTripleOn_univ_iff. Their
   product is twice {x, y, z}, which multiplies both sides of the identity by 4. The computation agrees: of the 15 spans
   of 8 basis elements closed under the product, 8 satisfy both the identity and the alternative laws and 7 satisfy
-  neither; the span of indices 0 to 3 with 12 to 15 is one of the 7, with 5568 nonzero defect entries.
+  neither; the span of indices 0 to 3 with 12 to 15 is one of the 7, with 5568 nonzero defect
+  entries and 96 nonzero entries of the linearized left alternator.
