@@ -77,7 +77,7 @@ const LACUNAE: Lane = Lane {
 
 /// A status outside this list keeps its row in the open file, so a new status
 /// stays visible until someone decides that it closes a claim.
-pub fn claim_is_resolved(status: &str) -> bool {
+fn claim_is_resolved(status: &str) -> bool {
     matches!(
         status,
         "Verified" | "Established" | "Refuted" | "Superseded"
