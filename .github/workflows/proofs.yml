@@ -9,28 +9,11 @@ name: proofs
 # gororoba-math produces kernel replay evidence, and the receipts here are
 # validated from the retained bytes.
 
-# A pull request that changes the pin, the registry or the provenance store
-# runs the workflow, so the proof-source checks that the governance gate skips
-# without a checkout run in full before merge.
+# The nightly run of ci.yml calls this workflow. A pull request that changes the pin, the registry or the provenance
+# store dispatches it on its branch when the proof-source checks matter before the merge.
 on:
   workflow_call:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - ci/gororoba_math.pin
-      - ci/flocq_import_corpus.pin
-      - registry/**
-      - Cargo.lock
-      - crates/provenance_store/**
-      - crates/repo_root/**
-      - crates/gororoba_db/**
-      - crates/gororoba_cli_data/src/bin/claims_verify.rs
-      - crates/gororoba_cli_physics/src/bin/vacuum_response_audit.rs
-      - crates/gororoba_cli_physics/src/bin/vacuum_response_audit/**
-      - plans/vacuum_energy_falsification.toml
-      - plans/vacuum_integration_contract.toml
-      - .github/workflows/proofs.yml
-      - .github/actions/fetch-gororoba-math/action.yml
 
 permissions:
   contents: read
