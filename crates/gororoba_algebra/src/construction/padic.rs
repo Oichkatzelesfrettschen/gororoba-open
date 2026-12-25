@@ -766,6 +766,10 @@ pub struct VladimirovBall {
     size: usize,
 }
 
+/// Largest `p^N` that [`VladimirovBall::try_new`] accepts. `level_basis` holds
+/// up to `(p - 1) p^{N-1}` vectors of `p^N` values, under 256 MiB at this size.
+const MAX_BALL_POINTS: usize = 1 << 12;
+
 fn ball_overflow() -> AlgebraError {
     AlgebraError::NumericalError("Vladimirov ball arithmetic overflows".to_string())
 }
@@ -775,7 +779,7 @@ impl VladimirovBall {
     ///
     /// # Errors
     /// - If `p` is not prime, `depth == 0` or `alpha == 0`
-    /// - If `p^{N (2 + alpha)}` overflows `i128` or `p^N` overflows `usize`
+    /// - If `p^{N (2 + alpha)}` overflows `i128` or `p^N` exceeds 4096
     pub fn try_new(p: u64, depth: u32, alpha: u32) -> AlgebraResult<Self> {
         if p < 2 || depth == 0 || alpha == 0 {
             return Err(AlgebraError::NumericalError(
@@ -789,7 +793,14 @@ impl VladimirovBall {
             .and_then(|e| e.checked_mul(depth))
             .and_then(|e| i128::from(p).checked_pow(e))
             .ok_or_else(ball_overflow)?;
-        let size = usize::try_from(checked_prime_power(p, depth)?).map_err(|_| ball_overflow())?;
+        let size = usize::try_from(checked_prime_power(p, depth)?)
+            .ok()
+            .filter(|&size| size <= MAX_BALL_POINTS)
+            .ok_or_else(|| {
+                AlgebraError::NumericalError(format!(
+                    "p^N exceeds the {MAX_BALL_POINTS} points a ball holds"
+                ))
+            })?;
         Ok(Self {
             p,
             depth,
@@ -916,7 +927,8 @@ impl VladimirovBall {
 
     /// Eigenvalue on `W_j` of the Vladimirov operator of `Q_p`,
     /// `D^alpha f(x) = c int (f(x) - f(y)) |x - y|_p^{-(1+alpha)} dy` with
-    /// `c = (p^alpha - 1) / (1 - p^{-1-alpha})` (arXiv:math-ph/0012019,
+    /// `c = (p^alpha - 1) / (1 - p^{-1-alpha})` (S. V. Kozyrev, "Wavelet
+    /// analysis as a p-adic spectral analysis", arXiv:math-ph/0012019,
     /// equation (1)), for `W_j` extended by zero outside `Z_p`.
     ///
     /// The integral over `Z_p` is `p^{-N} L f` and the integral over its
@@ -1299,6 +1311,8 @@ mod tests {
         assert!(VladimirovBall::try_new(3, 3, 0).is_err());
         assert!(VladimirovBall::try_new(3, 30, 1).is_err());
         assert!(VladimirovBall::try_new(3, 3, u32::MAX).is_err());
+        assert!(VladimirovBall::try_new(2, 12, 1).is_ok());
+        assert!(VladimirovBall::try_new(2, 13, 1).is_err());
 
         let ball = VladimirovBall::try_new(3, 2, 1).unwrap();
         assert!(ball.eigenvalue(0).is_err());
