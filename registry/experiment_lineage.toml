@@ -5,8 +5,8 @@
 updated = "2026-02-10"
 authoritative = true
 source_registry = "registry/experiments.toml"
-lineage_count = 285
-edge_count = 1551
+lineage_count = 286
+edge_count = 1555
 
 [[lineage]]
 id = "XL-001"
@@ -5185,6 +5185,24 @@ dataset_label_refs = []
 external_source_refs = []
 truth_surface_consumption = []
 replay_steps = ["Confirm required input paths are available.", "cargo test -p gororoba_cli_physics --bin solar synthetic_parker --profile validation && cargo test -p lbm_3d --lib --profile validation", "Verify expected outputs or stdout artifacts are produced."]
+acceptance_criteria = ["Claim references resolve in the claims registry.", "Execution target is registered in registry/binaries.toml or the workspace bench catalog.", "Reproducibility class is explicitly declared."]
+
+[[lineage]]
+id = "XL-286"
+experiment_id = "E-318"
+binary = "cargo-test:gororoba_algebra:test_kozyrev_wavelet_eigenbasis"
+deterministic = true
+gpu = false
+run_command = "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation"
+run_command_sha256 = "bd7123a11b6247a644fe03104432aecbe1c8f1428993d9a72803617d338d863d"
+claim_refs = ["C-042"]
+input_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"]
+output_path_refs = ["data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"]
+dataset_refs = []
+dataset_label_refs = []
+external_source_refs = []
+truth_surface_consumption = []
+replay_steps = ["Confirm required input paths are available.", "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation", "Verify expected outputs or stdout artifacts are produced."]
 acceptance_criteria = ["Claim references resolve in the claims registry.", "Execution target is registered in registry/binaries.toml or the workspace bench catalog.", "Reproducibility class is explicitly declared."]
 
 [[edge]]
@@ -19142,6 +19160,42 @@ id = "XLE-01551"
 lineage_id = "XL-285"
 from_id = "E-317"
 to_ref = "data/output/audit/proton-collisional-scale-admission/findings.toml"
+to_kind = "path"
+edge_kind = "produces_path"
+verified = true
+
+[[edge]]
+id = "XLE-01552"
+lineage_id = "XL-286"
+from_id = "E-318"
+to_ref = "cargo-test:gororoba_algebra:test_kozyrev_wavelet_eigenbasis"
+to_kind = "binary"
+edge_kind = "implemented_by_binary"
+verified = true
+
+[[edge]]
+id = "XLE-01553"
+lineage_id = "XL-286"
+from_id = "E-318"
+to_ref = "C-042"
+to_kind = "claim"
+edge_kind = "supports_claim"
+verified = true
+
+[[edge]]
+id = "XLE-01554"
+lineage_id = "XL-286"
+from_id = "E-318"
+to_ref = "data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"
+to_kind = "path"
+edge_kind = "consumes_path"
+verified = true
+
+[[edge]]
+id = "XLE-01555"
+lineage_id = "XL-286"
+from_id = "E-318"
+to_ref = "data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml"
 to_kind = "path"
 edge_kind = "produces_path"
 verified = true

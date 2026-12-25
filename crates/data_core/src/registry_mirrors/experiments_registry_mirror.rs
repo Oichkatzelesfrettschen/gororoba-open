@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total experiments: 285
+//! Total experiments: 286
 //!
 //! ## E-001: Cayley-Dickson Motif Census
 //!
@@ -4926,4 +4926,21 @@
 //! Run command:
 //! ```bash
 //! cargo test -p gororoba_cli_physics --bin solar synthetic_parker --profile validation && cargo test -p lbm_3d --lib --profile validation
+//! ```
+//!
+//! ## E-318: Kozyrev wavelets as an exact eigenbasis of the Vladimirov operator on finite balls
+//!
+//! - Binary: `cargo-test:gororoba_algebra:test_kozyrev_wavelet_eigenbasis`
+//! - Input: Seven balls (p, N, alpha) of the protocol; the wavelets of arXiv:math-ph/0012019, Theorem 2, of level 1 to N supported in Z_p.
+//! - Output: data/output/audit/kozyrev-wavelet-eigenbasis/findings.toml
+//! - Deterministic: `true`
+//! - GPU: `false`
+//! - Claims: C-042
+//!
+//! Method:
+//! Compare the operator with its kernel on every point mass, a signed function and the constant; apply it to each wavelet in exact cyclotomic integers and compare the eigenvalue with p^(alpha (1 - gamma)); check pairwise orthogonality, nonzero norms and the count p^N; reject a wrong level and a wrong support.
+//!
+//! Run command:
+//! ```bash
+//! cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation
 //! ```
