@@ -103,10 +103,22 @@ mod tests {
     // directory), so they serialize on one lock.
     static PROCESS_STATE: Mutex<()> = Mutex::new(());
 
+    /// The should_panic test panics while it holds the lock, which poisons it; the guard of every
+    /// test restores the environment and the working directory during unwinding, so a poisoned
+    /// lock still serializes the tests that change process state.
+    fn lock_process_state() -> std::sync::MutexGuard<'static, ()> {
+        PROCESS_STATE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
     fn make_workspace(dir: &Path) {
         std::fs::create_dir_all(dir.join("crates/tool")).unwrap();
-        std::fs::write(dir.join("Cargo.toml"), "[workspace]\nmembers = [\"crates/tool\"]\n")
-            .unwrap();
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[workspace]\nmembers = [\"crates/tool\"]\n",
+        )
+        .unwrap();
         std::fs::write(dir.join("AGENTS.md"), "# guide\n").unwrap();
         std::fs::write(
             dir.join("crates/tool/Cargo.toml"),
@@ -172,7 +184,7 @@ mod tests {
 
     #[test]
     fn the_working_directory_wins_over_the_compile_time_path() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let _guard = EnvGuard::new();
         let tmp = tempfile::tempdir().unwrap();
         let invoking = tmp.path().join("invoking");
@@ -182,12 +194,15 @@ mod tests {
         set_root_env(None);
         env::set_current_dir(invoking.join("crates/tool")).unwrap();
         let root = resolve_from(compiled_in.join("crates/tool").to_str().unwrap());
-        assert_eq!(root.canonicalize().unwrap(), invoking.canonicalize().unwrap());
+        assert_eq!(
+            root.canonicalize().unwrap(),
+            invoking.canonicalize().unwrap()
+        );
     }
 
     #[test]
     fn the_environment_wins_over_the_working_directory() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let _guard = EnvGuard::new();
         let tmp = tempfile::tempdir().unwrap();
         let explicit = tmp.path().join("explicit");
@@ -201,7 +216,7 @@ mod tests {
 
     #[test]
     fn an_environment_value_that_is_not_a_root_is_ignored() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let _guard = EnvGuard::new();
         let tmp = tempfile::tempdir().unwrap();
         let real = tmp.path().join("real");
@@ -216,7 +231,7 @@ mod tests {
 
     #[test]
     fn the_compile_time_path_is_the_last_resort() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let _guard = EnvGuard::new();
         let tmp = tempfile::tempdir().unwrap();
         let compiled_in = tmp.path().join("compiled-in");
@@ -234,7 +249,7 @@ mod tests {
     #[test]
     #[should_panic(expected = "no workspace root")]
     fn no_strategy_panics_with_all_three_named() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let _guard = EnvGuard::new();
         let tmp = tempfile::tempdir().unwrap();
         set_root_env(None);
@@ -244,7 +259,7 @@ mod tests {
 
     #[test]
     fn the_macros_resolve_this_repository_under_cargo() {
-        let _lock = PROCESS_STATE.lock().unwrap();
+        let _lock = lock_process_state();
         let root = crate::resolve!();
         assert!(root.join("AGENTS.md").is_file());
         assert_eq!(crate::path!("Cargo.toml"), root.join("Cargo.toml"));
