@@ -7,7 +7,7 @@
 # of a red main can merge: gh workflow run ci.yml --ref BRANCH.
 #
 # The nightly run skips the benchmarks and the unsafe survey, so it cannot clear a red Monday run or a red dispatch,
-# which cover both: the newest of those must be green too.
+# which cover both: the newest of those must be green too, and at most eight days old.
 #
 # Usage: REPOSITORY=OWNER/NAME HEAD_SHA=SHA sh ci/nightly_gate.sh
 #        sh ci/nightly_gate.sh --self-test
@@ -21,7 +21,8 @@ runs() {
 		--jq '.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped") | "\(.created_at) \(.conclusion) \(.head_sha) \(if .event == "schedule" and (.created_at | fromdate | strftime("%u")) != "1" then "nightly" else "full" end)"'
 }
 
-# decide CUTOFF: CUTOFF is the oldest creation time, in ISO 8601 UTC, that still counts.
+# decide CUTOFF FULL_CUTOFF: the oldest creation times, in ISO 8601 UTC, that still count for the newest verdict and
+# for the newest full one.
 decide() {
 	own=$(runs "head_sha=$HEAD_SHA") || { echo "nightly_gate: reading the runs of $HEAD_SHA failed" >&2; return 1; }
 	case $own in
@@ -39,7 +40,8 @@ decide() {
 	verdict=$(printf '%s\n' "$newest" | cut -d ' ' -f 2)
 	full=$(printf '%s\n' "$main" | awk '$4 == "full" { print; exit }')
 	case $full in
-	'' | *" success "*) ;;
+	'') echo "nightly_gate: main has no full ci.yml verdict; run: gh workflow run ci.yml --ref main" >&2; return 1 ;;
+	*" success "*) ;;
 	*) newest=$full; time=${full%% *}; verdict=$(printf '%s\n' "$full" | cut -d ' ' -f 2) ;;
 	esac
 	head=$(printf '%s\n' "$newest" | cut -d ' ' -f 3)
@@ -51,6 +53,10 @@ decide() {
 	fi
 	if awk -v time="$time" -v cutoff="$1" 'BEGIN { exit !((time "") < (cutoff "")) }'; then
 		echo "nightly_gate: the newest verdict of main is from $time, before $1; the schedule of ci.yml has stopped" >&2
+		return 1
+	fi
+	if awk -v time="${full%% *}" -v cutoff="$2" 'BEGIN { exit !((time "") < (cutoff "")) }'; then
+		echo "nightly_gate: the newest full verdict of main is from ${full%% *}, before $2; the Monday run has stopped" >&2
 		return 1
 	fi
 	echo "nightly_gate: ci.yml on main is green since $time"
@@ -75,11 +81,11 @@ self_test() {
 		own_runs=$3
 		main_runs=$4
 		got=pass
-		decide 2026-01-10T00:00:00Z >/dev/null 2>&1 || got=fail
+		decide 2026-01-10T00:00:00Z 2026-01-05T00:00:00Z >/dev/null 2>&1 || got=fail
 		[ "$got" = "$1" ] || { echo "self-test: $2 gives $got, expected $1" >&2; failed=1; }
 	}
-	red='2026-01-12T06:00:00Z failure b'
-	green='2026-01-11T06:00:00Z success a'
+	red='2026-01-12T06:00:00Z failure b full'
+	green='2026-01-11T06:00:00Z success a full'
 	expect pass "a green main" '' "$green"
 	expect fail "a red main" '' "$red
 $green"
@@ -93,7 +99,12 @@ $green"
 2026-01-12T05:00:00Z failure b full'
 	expect fail "a red nightly run after a green Monday run" '' '2026-01-13T06:00:00Z failure c nightly
 2026-01-12T05:00:00Z success b full'
-	expect fail "a schedule that stopped" '' '2026-01-09T23:59:59Z success a'
+	expect fail "a schedule that stopped" '' '2026-01-09T23:59:59Z success a full'
+	expect pass "a green nightly run and a full verdict of the week" '' '2026-01-12T06:00:00Z success c nightly
+2026-01-05T05:23:00Z success b full'
+	expect fail "a Monday run that stopped" '' '2026-01-12T06:00:00Z success c nightly
+2026-01-04T23:59:59Z success b full'
+	expect fail "a main without a full verdict" '' '2026-01-12T06:00:00Z success c nightly'
 	expect fail "a main without a verdict" '' ''
 	expect fail "an unreadable main" '' error
 	expect fail "an unreadable head" error "$green"
@@ -107,4 +118,4 @@ case ${1-} in
 *) echo "usage: nightly_gate.sh [--self-test]" >&2; exit 2 ;;
 esac
 : "${REPOSITORY:?REPOSITORY is not set}" "${HEAD_SHA:?HEAD_SHA is not set}"
-decide "$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+decide "$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)" "$(date -u -d '8 days ago' +%Y-%m-%dT%H:%M:%SZ)"
