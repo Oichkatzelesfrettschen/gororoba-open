@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 //! Tab-separated registry files for the claims and lacunae lanes.
 //!
 //! `<lane>.tsv` holds the rows that still wait on a verdict and
