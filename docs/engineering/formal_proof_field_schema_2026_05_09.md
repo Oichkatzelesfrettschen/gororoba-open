@@ -56,13 +56,15 @@ A formal proof is INTENDED but not yet written. The reason is one of:
 - `pending:literature` -- the result is known in published mathematical
   literature but no Rocq port exists yet.
 
-### `proofs/verified/<file>.v[#theorem]`
+### `proofs/verified/<file>.v`
 
-A complete proof exists in `proofs/verified/`. The fragment after `#` is
-the specific theorem name when one .v file proves multiple claims (e.g.,
-`C1262_FlatBandFractionHalf.v#flat_band_d64_le_half`).
+A complete proof exists in `proofs/verified/`. The cell names the file alone:
+`gororoba-db theorem identity validate` reads the whole cell as a path, so a
+`#theorem` suffix fails it. When one .v file proves several claims,
+`where_stated` names the theorem of each (e.g.,
+`proofs/verified/C1262_FlatBandFractionHalf.v (flat_band_d64_le_half)`).
 
-### `proofs/theories/<file>.v[#theorem]`
+### `proofs/theories/<file>.v`
 
 The proof exists at the Module Type level only (signature + axioms; no
 body for the bound theorem). This is a half-step between `pending` and
@@ -163,8 +165,8 @@ take the column name, allowing reuse.
   (registry/bibliography_normalized.toml already exists; the `external:`
   tag points at a key there). Commit a cross-reference rule.
 - **Multi-claim proofs**: when one .v proves three claims (C1262 does
-  this), do all three rows share the same `formal_proof` path or do we
-  break them apart with `#theorem` fragments? Recommend the latter.
+  this), all three rows share the same `formal_proof` path, and
+  `where_stated` names the theorem of each.
 
 ## See also
 
