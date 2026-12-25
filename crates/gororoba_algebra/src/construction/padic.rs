@@ -754,6 +754,10 @@ pub fn has_primitive_quaternion_isotropic_mod_8() -> bool {
 ///
 /// `(L f)(x) = sum_{y != x} p^{k (1 + alpha)} (f(x) - f(y))` with
 /// `k = v_p(x - y)`, so the weight equals `|x - y|_p^{-(1 + alpha)}`.
+///
+/// `L` is the unnormalized kernel sum over the ball. The operator `D^alpha`
+/// of `Q_p` adds the normalization and the integral outside `Z_p`;
+/// [`VladimirovBall::continuum_eigenvalue`] maps one spectrum to the other.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct VladimirovBall {
     p: u64,
@@ -778,7 +782,8 @@ impl VladimirovBall {
                 "need p >= 2, depth >= 1 and alpha >= 1".to_string(),
             ));
         }
-        // The bound precedes the primality test, which then runs on a small p.
+        // The bound precedes the primality test and caps its input:
+        // p^3 <= p^{N (2 + alpha)} <= i128::MAX.
         alpha
             .checked_add(2)
             .and_then(|e| e.checked_mul(depth))
@@ -849,35 +854,34 @@ impl VladimirovBall {
         Ok(())
     }
 
-    /// Spanning set of the level space `W_j`: functions of `x mod p^j` that sum
-    /// to zero over each coset of `p^{j-1}`. `dim W_j = (p - 1) p^{j-1}`.
+    /// Basis of the level space `W_j`: functions of `x mod p^j` that sum to
+    /// zero over each coset of `p^{j-1}`. `dim W_j = (p - 1) p^{j-1}`.
     ///
-    /// Each vector is the indicator of `x = a + c p^{j-1} (mod p^j)` minus that
-    /// of `x = a + d p^{j-1} (mod p^j)`, for `a < p^{j-1}` and `c < d < p`.
-    /// The set spans the same space as the Kozyrev wavelets of scale `1 - j`
-    /// (Kozyrev, Izv. Math. 66 (2002) 367).
+    /// Each vector is the indicator of `x = a (mod p^j)` minus that of
+    /// `x = a + d p^{j-1} (mod p^j)`, for `a < p^{j-1}` and `1 <= d < p`.
+    /// `W_j` is the span of the wavelets of scale `gamma = 1 - j` supported in
+    /// `Z_p` (S. V. Kozyrev, "Wavelet analysis as a p-adic spectral analysis",
+    /// arXiv:math-ph/0012019, Theorem 2).
     ///
     /// # Errors
     /// - If `level` is outside `1..=N`
-    pub fn level_spanning_set(&self, level: u32) -> AlgebraResult<Vec<Vec<i128>>> {
+    pub fn level_basis(&self, level: u32) -> AlgebraResult<Vec<Vec<i128>>> {
         self.check_level(level)?;
         let p = self.p as usize;
         let coarse = p.pow(level - 1);
         let fine = coarse * p;
         let mut vectors = Vec::new();
         for a in 0..coarse {
-            for c in 0..p {
-                for d in c + 1..p {
-                    let (plus, minus) = (a + c * coarse, a + d * coarse);
-                    vectors.push(
-                        (0..self.size)
-                            .map(|x| {
-                                let r = x % fine;
-                                i128::from(r == plus) - i128::from(r == minus)
-                            })
-                            .collect(),
-                    );
-                }
+            for d in 1..p {
+                let minus = a + d * coarse;
+                vectors.push(
+                    (0..self.size)
+                        .map(|x| {
+                            let r = x % fine;
+                            i128::from(r == a) - i128::from(r == minus)
+                        })
+                        .collect(),
+                );
             }
         }
         Ok(vectors)
@@ -912,36 +916,38 @@ impl VladimirovBall {
 
     /// Eigenvalue on `W_j` of the Vladimirov operator of `Q_p`,
     /// `D^alpha f(x) = c int (f(x) - f(y)) |x - y|_p^{-(1+alpha)} dy` with
-    /// `c = (p^alpha - 1) / (1 - p^{-1-alpha})` (Vladimirov, Volovich, Zelenov,
-    /// "p-Adic Analysis and Mathematical Physics", 1994, section IX), for
-    /// `W_j` extended by zero outside `Z_p`.
+    /// `c = (p^alpha - 1) / (1 - p^{-1-alpha})` (arXiv:math-ph/0012019,
+    /// equation (1)), for `W_j` extended by zero outside `Z_p`.
     ///
     /// The integral over `Z_p` is `p^{-N} L f` and the integral over its
     /// complement is `t f` with `t = (1 - 1/p) / (p^alpha - 1)`, so the value is
-    /// `c (Lambda_j / p^N + t)`. It equals Kozyrev's `p^{alpha j}`.
+    /// `c (Lambda_j / p^N + t)`. It equals `p^{alpha j}`, the eigenvalue
+    /// `p^{alpha (1 - gamma)}` of Theorem 2 there at `gamma = 1 - j`.
     ///
     /// # Errors
     /// - If `level` is outside `1..=N`
     /// - If an intermediate value overflows, or the result does not fit
     ///   [`Rational`]
-    pub fn vladimirov_eigenvalue(&self, level: u32) -> AlgebraResult<Rational> {
+    pub fn continuum_eigenvalue(&self, level: u32) -> AlgebraResult<Rational> {
         let lambda = self.eigenvalue(level)?;
         let p = i128::from(self.p);
         let q = p.pow(self.alpha);
         // Lambda_j is a multiple of p^{N-1}; with m = Lambda_j / p^{N-1},
         // c (Lambda_j / p^N + t) = q (m (q - 1) + p - 1) / (p q - 1).
         let m = lambda / p.pow(self.depth - 1);
-        let num = m
+        let inner = m
             .checked_mul(q - 1)
             .and_then(|v| v.checked_add(p - 1))
-            .and_then(|v| v.checked_mul(q))
             .ok_or_else(ball_overflow)?;
         let den = p.checked_mul(q).ok_or_else(ball_overflow)? - 1;
-        let (mut a, mut b) = (num, den);
+        // gcd(q, p q - 1) = 1, so the fraction reduces through gcd(inner, den)
+        // alone, and q joins the reduced numerator.
+        let (mut a, mut b) = (inner, den);
         while b != 0 {
             (a, b) = (b, a % b);
         }
-        let num = i64::try_from(num / a).map_err(|_| ball_overflow())?;
+        let num = (inner / a).checked_mul(q).ok_or_else(ball_overflow)?;
+        let num = i64::try_from(num).map_err(|_| ball_overflow())?;
         let den = i64::try_from(den / a).map_err(|_| ball_overflow())?;
         Rational::try_new(num, den)
     }
@@ -1218,7 +1224,7 @@ mod tests {
             let mut all = vec![constant];
             for j in 1..=n {
                 let lambda = ball.eigenvalue(j).unwrap();
-                let vectors = ball.level_spanning_set(j).unwrap();
+                let vectors = ball.level_basis(j).unwrap();
                 for f in &vectors {
                     assert_eq!(
                         ball.apply(f).unwrap(),
@@ -1226,8 +1232,9 @@ mod tests {
                         "p={p} N={n} alpha={alpha} j={j}"
                     );
                 }
-                let dimension = (p - 1) * p.pow(j - 1);
-                assert_eq!(rank_mod_prime(&vectors), dimension as usize);
+                let dimension = ((p - 1) * p.pow(j - 1)) as usize;
+                assert_eq!(vectors.len(), dimension);
+                assert_eq!(rank_mod_prime(&vectors), dimension);
                 all.extend(vectors);
             }
             assert_eq!(rank_mod_prime(&all), ball.size());
@@ -1240,7 +1247,7 @@ mod tests {
         for (j, lambda, continuum) in [(1, 27, 3), (2, 99, 9), (3, 315, 27)] {
             assert_eq!(ball.eigenvalue(j).unwrap(), lambda);
             assert_eq!(
-                ball.vladimirov_eigenvalue(j).unwrap(),
+                ball.continuum_eigenvalue(j).unwrap(),
                 Rational::from_int(continuum)
             );
         }
@@ -1252,7 +1259,7 @@ mod tests {
             let ball = VladimirovBall::try_new(p, n, alpha).unwrap();
             for j in 1..=n {
                 assert_eq!(
-                    ball.vladimirov_eigenvalue(j).unwrap(),
+                    ball.continuum_eigenvalue(j).unwrap(),
                     Rational::from_int((p as i64).pow(alpha * j)),
                     "p={p} N={n} alpha={alpha} j={j}"
                 );
@@ -1263,11 +1270,19 @@ mod tests {
     #[test]
     fn test_vladimirov_non_eigenvector_controls() {
         let ball = VladimirovBall::try_new(3, 3, 1).unwrap();
-        let level_two = ball.level_spanning_set(2).unwrap().swap_remove(0);
-        assert_ne!(
-            ball.apply(&level_two).unwrap(),
-            scaled(&level_two, ball.eigenvalue(1).unwrap())
-        );
+        let level_one = ball.level_basis(1).unwrap().swap_remove(0);
+        let level_two = ball.level_basis(2).unwrap().swap_remove(0);
+        let mixed: Vec<i128> = level_one
+            .iter()
+            .zip(&level_two)
+            .map(|(a, b)| a + b)
+            .collect();
+        let image = ball.apply(&mixed).unwrap();
+        // The spectrum is 0 and the three level eigenvalues.
+        assert_ne!(image, scaled(&mixed, 0));
+        for j in 1..=3 {
+            assert_ne!(image, scaled(&mixed, ball.eigenvalue(j).unwrap()));
+        }
 
         let mut point = vec![0i128; ball.size()];
         point[0] = 1;
@@ -1288,11 +1303,28 @@ mod tests {
         let ball = VladimirovBall::try_new(3, 2, 1).unwrap();
         assert!(ball.eigenvalue(0).is_err());
         assert!(ball.eigenvalue(3).is_err());
-        assert!(ball.level_spanning_set(3).is_err());
+        assert!(ball.level_basis(0).is_err());
+        assert!(ball.level_basis(3).is_err());
+        assert!(ball.continuum_eigenvalue(0).is_err());
+        assert!(ball.continuum_eigenvalue(3).is_err());
         assert!(ball.apply(&[0; 8]).is_err());
         let mut huge = vec![0i128; 9];
         huge[0] = i128::MAX;
         huge[1] = i128::MIN;
         assert!(ball.apply(&huge).is_err());
+
+        // 2^63 exceeds i64, the numerator type of Rational.
+        let wide = VladimirovBall::try_new(2, 1, 63).unwrap();
+        assert!(wide.continuum_eigenvalue(1).is_err());
+    }
+
+    #[test]
+    fn test_vladimirov_continuum_eigenvalue_reduces_before_scaling() {
+        // q (p q - 1) = 5^27 (5^28 - 1) exceeds i128 while q = 5^27 fits i64.
+        let ball = VladimirovBall::try_new(5, 1, 27).unwrap();
+        assert_eq!(
+            ball.continuum_eigenvalue(1).unwrap(),
+            Rational::from_int(5i64.pow(27))
+        );
     }
 }
