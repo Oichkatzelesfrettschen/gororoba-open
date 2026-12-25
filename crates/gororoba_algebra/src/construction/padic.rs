@@ -745,6 +745,208 @@ pub fn has_primitive_quaternion_isotropic_mod_8() -> bool {
     false
 }
 
+// ============================================================================
+// Vladimirov operator on the finite ball Z / p^N Z
+// ============================================================================
+
+/// The Vladimirov operator of integer order `alpha` on integer functions on
+/// `Z / p^N Z`, represented by their values at the residues `0..p^N`.
+///
+/// `(L f)(x) = sum_{y != x} p^{k (1 + alpha)} (f(x) - f(y))` with
+/// `k = v_p(x - y)`, so the weight equals `|x - y|_p^{-(1 + alpha)}`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VladimirovBall {
+    p: u64,
+    depth: u32,
+    alpha: u32,
+    size: usize,
+}
+
+fn ball_overflow() -> AlgebraError {
+    AlgebraError::NumericalError("Vladimirov ball arithmetic overflows".to_string())
+}
+
+impl VladimirovBall {
+    /// Ball of depth `N = depth` and order `alpha`.
+    ///
+    /// # Errors
+    /// - If `p` is not prime, `depth == 0` or `alpha == 0`
+    /// - If `p^{N (2 + alpha)}` overflows `i128` or `p^N` overflows `usize`
+    pub fn try_new(p: u64, depth: u32, alpha: u32) -> AlgebraResult<Self> {
+        if p < 2 || depth == 0 || alpha == 0 {
+            return Err(AlgebraError::NumericalError(
+                "need p >= 2, depth >= 1 and alpha >= 1".to_string(),
+            ));
+        }
+        // The bound precedes the primality test, which then runs on a small p.
+        alpha
+            .checked_add(2)
+            .and_then(|e| e.checked_mul(depth))
+            .and_then(|e| i128::from(p).checked_pow(e))
+            .ok_or_else(ball_overflow)?;
+        let size = usize::try_from(checked_prime_power(p, depth)?).map_err(|_| ball_overflow())?;
+        Ok(Self {
+            p,
+            depth,
+            alpha,
+            size,
+        })
+    }
+
+    /// Number of points `p^N`.
+    pub fn size(&self) -> usize {
+        self.size
+    }
+
+    /// `(L f)(x)` for every residue `x`.
+    ///
+    /// # Errors
+    /// - If `f.len() != p^N`
+    /// - If an intermediate value overflows `i128`
+    pub fn apply(&self, f: &[i128]) -> AlgebraResult<Vec<i128>> {
+        if f.len() != self.size {
+            return Err(AlgebraError::NumericalError(format!(
+                "function has {} values, the ball has {}",
+                f.len(),
+                self.size
+            )));
+        }
+        // weights[k] = p^{k (1 + alpha)}; try_new bounds every exponent.
+        let step = i128::from(self.p).pow(self.alpha + 1);
+        let weights: Vec<i128> = (0..self.depth).map(|k| step.pow(k)).collect();
+        let p = self.p as usize;
+        let mut image = Vec::with_capacity(self.size);
+        for (x, &fx) in f.iter().enumerate() {
+            let mut sum = 0i128;
+            for (y, &fy) in f.iter().enumerate() {
+                if x == y {
+                    continue;
+                }
+                let mut difference = x.abs_diff(y);
+                let mut k = 0;
+                while difference.is_multiple_of(p) {
+                    difference /= p;
+                    k += 1;
+                }
+                sum = fx
+                    .checked_sub(fy)
+                    .and_then(|d| d.checked_mul(weights[k]))
+                    .and_then(|term| sum.checked_add(term))
+                    .ok_or_else(ball_overflow)?;
+            }
+            image.push(sum);
+        }
+        Ok(image)
+    }
+
+    fn check_level(&self, level: u32) -> AlgebraResult<()> {
+        if level == 0 || level > self.depth {
+            return Err(AlgebraError::NumericalError(format!(
+                "level {level} is outside 1..={}",
+                self.depth
+            )));
+        }
+        Ok(())
+    }
+
+    /// Spanning set of the level space `W_j`: functions of `x mod p^j` that sum
+    /// to zero over each coset of `p^{j-1}`. `dim W_j = (p - 1) p^{j-1}`.
+    ///
+    /// Each vector is the indicator of `x = a + c p^{j-1} (mod p^j)` minus that
+    /// of `x = a + d p^{j-1} (mod p^j)`, for `a < p^{j-1}` and `c < d < p`.
+    /// The set spans the same space as the Kozyrev wavelets of scale `1 - j`
+    /// (Kozyrev, Izv. Math. 66 (2002) 367).
+    ///
+    /// # Errors
+    /// - If `level` is outside `1..=N`
+    pub fn level_spanning_set(&self, level: u32) -> AlgebraResult<Vec<Vec<i128>>> {
+        self.check_level(level)?;
+        let p = self.p as usize;
+        let coarse = p.pow(level - 1);
+        let fine = coarse * p;
+        let mut vectors = Vec::new();
+        for a in 0..coarse {
+            for c in 0..p {
+                for d in c + 1..p {
+                    let (plus, minus) = (a + c * coarse, a + d * coarse);
+                    vectors.push(
+                        (0..self.size)
+                            .map(|x| {
+                                let r = x % fine;
+                                i128::from(r == plus) - i128::from(r == minus)
+                            })
+                            .collect(),
+                    );
+                }
+            }
+        }
+        Ok(vectors)
+    }
+
+    /// Eigenvalue of `L` on `W_j`:
+    /// `p^N p^{(j-1) alpha} + p^{N-1} (p - 1) sum_{i=0}^{j-2} p^{i alpha}`.
+    ///
+    /// # Errors
+    /// - If `level` is outside `1..=N`
+    /// - If the value overflows `i128`
+    pub fn eigenvalue(&self, level: u32) -> AlgebraResult<i128> {
+        self.check_level(level)?;
+        let p = i128::from(self.p);
+        let ratio = p.pow(self.alpha);
+        let mut power = 1i128;
+        let mut geometric = 0i128;
+        for _ in 1..level {
+            geometric = geometric.checked_add(power).ok_or_else(ball_overflow)?;
+            power = power.checked_mul(ratio).ok_or_else(ball_overflow)?;
+        }
+        let near = p
+            .pow(self.depth)
+            .checked_mul(power)
+            .ok_or_else(ball_overflow)?;
+        p.pow(self.depth - 1)
+            .checked_mul(p - 1)
+            .and_then(|m| m.checked_mul(geometric))
+            .and_then(|far| near.checked_add(far))
+            .ok_or_else(ball_overflow)
+    }
+
+    /// Eigenvalue on `W_j` of the Vladimirov operator of `Q_p`,
+    /// `D^alpha f(x) = c int (f(x) - f(y)) |x - y|_p^{-(1+alpha)} dy` with
+    /// `c = (p^alpha - 1) / (1 - p^{-1-alpha})` (Vladimirov, Volovich, Zelenov,
+    /// "p-Adic Analysis and Mathematical Physics", 1994, section IX), for
+    /// `W_j` extended by zero outside `Z_p`.
+    ///
+    /// The integral over `Z_p` is `p^{-N} L f` and the integral over its
+    /// complement is `t f` with `t = (1 - 1/p) / (p^alpha - 1)`, so the value is
+    /// `c (Lambda_j / p^N + t)`. It equals Kozyrev's `p^{alpha j}`.
+    ///
+    /// # Errors
+    /// - If `level` is outside `1..=N`
+    /// - If an intermediate value overflows, or the result does not fit
+    ///   [`Rational`]
+    pub fn vladimirov_eigenvalue(&self, level: u32) -> AlgebraResult<Rational> {
+        let lambda = self.eigenvalue(level)?;
+        let p = i128::from(self.p);
+        let q = p.pow(self.alpha);
+        // Lambda_j is a multiple of p^{N-1}; with m = Lambda_j / p^{N-1},
+        // c (Lambda_j / p^N + t) = q (m (q - 1) + p - 1) / (p q - 1).
+        let m = lambda / p.pow(self.depth - 1);
+        let num = m
+            .checked_mul(q - 1)
+            .and_then(|v| v.checked_add(p - 1))
+            .and_then(|v| v.checked_mul(q))
+            .ok_or_else(ball_overflow)?;
+        let den = p.checked_mul(q).ok_or_else(ball_overflow)? - 1;
+        let (mut a, mut b) = (num, den);
+        while b != 0 {
+            (a, b) = (b, a % b);
+        }
+        let num = i64::try_from(num / a).map_err(|_| ball_overflow())?;
+        let den = i64::try_from(den / a).map_err(|_| ball_overflow())?;
+        Rational::try_new(num, den)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -973,5 +1175,124 @@ mod tests {
                 .is_primitive_zd_pair(&PadicModPkCd::try_new(2, 16, p32_b).unwrap())
                 .unwrap()
         );
+    }
+
+    const BALLS: [(u64, u32, u32); 4] = [(2, 4, 1), (3, 3, 1), (3, 3, 2), (5, 2, 1)];
+
+    fn scaled(f: &[i128], factor: i128) -> Vec<i128> {
+        f.iter().map(|v| v * factor).collect()
+    }
+
+    fn rank_mod_prime(vectors: &[Vec<i128>]) -> usize {
+        const Q: i128 = 1_000_000_007;
+        let mut rows: Vec<Vec<i128>> = vectors
+            .iter()
+            .map(|v| v.iter().map(|x| x.rem_euclid(Q)).collect())
+            .collect();
+        let width = rows.first().map_or(0, Vec::len);
+        let mut rank = 0;
+        for col in 0..width {
+            let Some(pivot) = (rank..rows.len()).find(|&r| rows[r][col] != 0) else {
+                continue;
+            };
+            rows.swap(rank, pivot);
+            let inverse = mod_inv_u128(rows[rank][col] as u128, Q as u128).unwrap() as i128;
+            let lead: Vec<i128> = rows[rank].iter().map(|x| x * inverse % Q).collect();
+            for row in rows.iter_mut().skip(rank + 1) {
+                let factor = row[col];
+                for (x, l) in row.iter_mut().zip(&lead) {
+                    *x = (*x - factor * l).rem_euclid(Q);
+                }
+            }
+            rank += 1;
+        }
+        rank
+    }
+
+    #[test]
+    fn test_vladimirov_level_spaces_are_eigenspaces() {
+        for (p, n, alpha) in BALLS {
+            let ball = VladimirovBall::try_new(p, n, alpha).unwrap();
+            let constant = vec![1i128; ball.size()];
+            assert_eq!(ball.apply(&constant).unwrap(), vec![0i128; ball.size()]);
+            let mut all = vec![constant];
+            for j in 1..=n {
+                let lambda = ball.eigenvalue(j).unwrap();
+                let vectors = ball.level_spanning_set(j).unwrap();
+                for f in &vectors {
+                    assert_eq!(
+                        ball.apply(f).unwrap(),
+                        scaled(f, lambda),
+                        "p={p} N={n} alpha={alpha} j={j}"
+                    );
+                }
+                let dimension = (p - 1) * p.pow(j - 1);
+                assert_eq!(rank_mod_prime(&vectors), dimension as usize);
+                all.extend(vectors);
+            }
+            assert_eq!(rank_mod_prime(&all), ball.size());
+        }
+    }
+
+    #[test]
+    fn test_vladimirov_literal_eigenvalues() {
+        let ball = VladimirovBall::try_new(3, 3, 1).unwrap();
+        for (j, lambda, continuum) in [(1, 27, 3), (2, 99, 9), (3, 315, 27)] {
+            assert_eq!(ball.eigenvalue(j).unwrap(), lambda);
+            assert_eq!(
+                ball.vladimirov_eigenvalue(j).unwrap(),
+                Rational::from_int(continuum)
+            );
+        }
+    }
+
+    #[test]
+    fn test_vladimirov_matches_kozyrev_eigenvalue() {
+        for (p, n, alpha) in BALLS {
+            let ball = VladimirovBall::try_new(p, n, alpha).unwrap();
+            for j in 1..=n {
+                assert_eq!(
+                    ball.vladimirov_eigenvalue(j).unwrap(),
+                    Rational::from_int((p as i64).pow(alpha * j)),
+                    "p={p} N={n} alpha={alpha} j={j}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_vladimirov_non_eigenvector_controls() {
+        let ball = VladimirovBall::try_new(3, 3, 1).unwrap();
+        let level_two = ball.level_spanning_set(2).unwrap().swap_remove(0);
+        assert_ne!(
+            ball.apply(&level_two).unwrap(),
+            scaled(&level_two, ball.eigenvalue(1).unwrap())
+        );
+
+        let mut point = vec![0i128; ball.size()];
+        point[0] = 1;
+        let image = ball.apply(&point).unwrap();
+        // An eigenvalue of the indicator of 0 is forced to be (L f)(0).
+        assert_ne!(image, scaled(&point, image[0]));
+    }
+
+    #[test]
+    fn test_vladimirov_error_paths() {
+        assert!(VladimirovBall::try_new(1, 3, 1).is_err());
+        assert!(VladimirovBall::try_new(4, 3, 1).is_err());
+        assert!(VladimirovBall::try_new(3, 0, 1).is_err());
+        assert!(VladimirovBall::try_new(3, 3, 0).is_err());
+        assert!(VladimirovBall::try_new(3, 30, 1).is_err());
+        assert!(VladimirovBall::try_new(3, 3, u32::MAX).is_err());
+
+        let ball = VladimirovBall::try_new(3, 2, 1).unwrap();
+        assert!(ball.eigenvalue(0).is_err());
+        assert!(ball.eigenvalue(3).is_err());
+        assert!(ball.level_spanning_set(3).is_err());
+        assert!(ball.apply(&[0; 8]).is_err());
+        let mut huge = vec![0i128; 9];
+        huge[0] = i128::MAX;
+        huge[1] = i128::MIN;
+        assert!(ball.apply(&huge).is_err());
     }
 }
