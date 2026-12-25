@@ -2980,6 +2980,7 @@ binary = "sterile-neutrino-audit"
 claims = ["C-703"]
 input = "None (hardcoded stream statuses from claims.toml)"
 output = ["reports/sterile_neutrino_audit.toml"]
+output_path_refs = ["reports/sterile_neutrino_audit.toml"]
 deterministic = true
 "#,
         )?;
