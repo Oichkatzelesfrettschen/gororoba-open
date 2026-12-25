@@ -31,8 +31,8 @@ Hosted round on pull request 420:
 
 13. With q = 1e-10 the simulation overflowed in its second step, since the bounce is far shorter than the default step
     (Codex). Survives: the program integrates y = a^3, whose equation y'' = (9/2) Omega_m + 9 Omega_Lambda y is linear and
-    has no short timescale. Substeps in (a, H) were tried first and left an error of 1e-6 at a = 1, because an error in the
-    constraint falls more slowly than H. The new test follows the exact solution from q = 1e-14 to 1e-3 at the default step.
+    has no short timescale. Substeps in (a, H) were tried first and missed the limit of 1e-6: 1.5e-6 at the first output
+    with a step of 0.01 timescales, 1.0e-6 at a = 0.83 with 0.005. The new test follows the exact solution from q = 1e-14 to 1e-3 at the default step.
 14. A distance just beyond the bounce came out finite, since a quadrature samples no end point (Codex). Survives: the
     distance and the shift parameter compare the redshift with the bounce first.
 
