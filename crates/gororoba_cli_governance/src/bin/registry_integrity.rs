@@ -621,16 +621,21 @@ fn conflict_lacuna_id(marker: &ConflictMarker) -> String {
 }
 
 /// The resolved record of a claim-status lacuna whose claim has reached a
-/// verdict. The earlier text stays, because it can hold a hand-written reason.
+/// verdict. The earlier text stays, because it can hold a hand-written reason,
+/// and so does an earlier status that a person set, such as `disclosed`.
 fn resolved_claim_lacuna(row: &Value, lacuna_id: &str, claim_status: &str) -> Lacuna {
     let claim_id = lacuna_id.replacen("L-", "C-", 1);
+    let earlier_status = match collapse(table_str(row, "status")).as_str() {
+        "" | "open" => String::new(),
+        status => format!(" Earlier gap status: {status}."),
+    };
     Lacuna {
         id: lacuna_id.to_string(),
         origin: CLAIM_STATUS_HISTORY.to_string(),
         area: "claims".to_string(),
         title: collapse(table_str(row, "title")),
         description: format!(
-            "{claim_id} reached status {claim_status}. Earlier gap text: {}",
+            "{claim_id} reached status {claim_status}.{earlier_status} Earlier gap text: {}",
             collapse(table_str(row, "description"))
         ),
         priority: collapse(table_str(row, "priority")),
@@ -1593,9 +1598,17 @@ body_markdown = "# Result\nThe confirmed computation fails the first constraint.
              with status token PARTIAL: A probe."
         );
         assert_eq!(regenerate("Refuted", &resolved), resolved);
+        let mut disclosed = open.clone();
+        disclosed[0]["status"] = Value::String("disclosed".to_string());
+        assert!(
+            table_str(&regenerate("Refuted", &disclosed)[0], "description").starts_with(
+                "C-401 reached status Refuted. Earlier gap status: disclosed. Earlier"
+            )
+        );
         assert_eq!(regenerate("Provisional", &resolved), resolved);
         assert_eq!(regenerate("Partial", &resolved), open);
-        assert!(regenerate("Provisional", &open).is_empty());
+        let (undecided, _) = build_lacunae(&claim("Provisional"), &[], &[], &[], &open).unwrap();
+        assert!(undecided.is_empty());
     }
 
     #[test]
