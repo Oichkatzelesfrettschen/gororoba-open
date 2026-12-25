@@ -1,0 +1,5 @@
+claim_id = "C-411"
+expected_statement = "Spontaneous four-wave mixing (SFWM) dominates in thin LN layers due to relaxed phase matching, enabling flat entangled photon sources."
+expected_where_stated = "`docs/BIBLIOGRAPHY.md` (Son & Chekhova 2026), `data/papers/corpus/arxiv_2601.23137v1_son_chekhova_2026_sfwm_thin_layer.pdf`, `src/scripts/analysis/c411_sfwm_thin_layer_check.py`, `tests/test_c411_sfwm_thin_layer.py`"
+statement = "Spontaneous four-wave mixing (SFWM) dominates in thin LN layers due to relaxed phase matching, enabling flat entangled photon sources."
+where_stated = "`docs/BIBLIOGRAPHY.md` (Son & Chekhova 2026), `data/papers/corpus/arxiv_2601.23137v1_son_chekhova_2026_sfwm_thin_layer.pdf`, `src/scripts/analysis/c411_sfwm_thin_layer_check.py`, `tests/test_c411_sfwm_thin_layer.py`; docs/BIBLIOGRAPHY.md is git blob ac6dba43893f79f8a2a6756476ac27c0431b09a8; src/scripts/analysis/c411_sfwm_thin_layer_check.py is git blob 2168e65776ec8f572069ae5f79020f237d690b26; tests/test_c411_sfwm_thin_layer.py is git blob 7d2f642bef9f3f39ececdcbdbeee8e379c36bfa9"

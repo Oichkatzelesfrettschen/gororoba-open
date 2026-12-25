@@ -1,0 +1,5 @@
+claim_id = "C-816"
+expected_statement = "Chingon, routon, and voudon labels map to 64, 128, and 256 dimensions in the same ladder."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (P-002, P-003, P-004)"
+statement = "Chingon, routon, and voudon labels map to 64, 128, and 256 dimensions in the same ladder."
+where_stated = "registry/hypercomplex_taxonomy.toml (P-002, P-003, P-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b"

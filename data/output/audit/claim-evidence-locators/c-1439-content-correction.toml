@@ -1,0 +1,5 @@
+claim_id = "C-1439"
+expected_statement = "Cross-algebra mutual information: all 6 pairwise NMI=0.000 (KSG estimator, k=5). Raw MI ranges 2.8-4.4 nats. Linear correlation (Pearson r) ranges 0.848-0.958. Despite high linear correlation (algebra degeneracy), there is zero non-linear coupling between framework DFT phases. FALSIFICATION: no hidden dependencies beyond linear correlation."
+expected_where_stated = "src/ghost_stats/mutual_information_phase.py"
+statement = "Cross-algebra mutual information: all 6 pairwise NMI=0.000 (KSG estimator, k=5). Raw MI ranges 2.8-4.4 nats. Linear correlation (Pearson r) ranges 0.848-0.958. Despite high linear correlation (algebra degeneracy), there is zero non-linear coupling between framework DFT phases. FALSIFICATION: no hidden dependencies beyond linear correlation."
+where_stated = "src/ghost_stats/mutual_information_phase.py; src/ghost_stats/mutual_information_phase.py is git blob 1e2048ec47dd8b4d8f68366a60dc9690b456e0b5"

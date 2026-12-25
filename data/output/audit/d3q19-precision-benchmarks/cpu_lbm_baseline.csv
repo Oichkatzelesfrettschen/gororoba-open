@@ -1,0 +1,7 @@
+backend,workload,precision,variant,grid_size,param2,n_steps,warmup,elapsed_ms,mlups,bandwidth_gbs,bandwidth_pct_peak,vram_dist_mb,notes
+cpu,lbm_sweep,FP64,standard,32,tau=0.7,100,10,865.523,3.79,1.39,,9,"CPU BGK f64"
+cpu,lbm_sweep,FP64,standard,64,tau=0.7,100,10,6270.281,4.18,1.54,,76,"CPU BGK f64"
+cpu,lbm_sweep,FP64,standard,128,tau=0.7,50,10,29659.849,3.54,1.30,,608,"CPU BGK f64"
+cpu,lbm_sweep,FP64,mrt,32,tau=0.7,100,10,886.479,3.70,1.36,,9,"CPU MRT f64"
+cpu,lbm_sweep,FP64,mrt,64,tau=0.7,100,10,6239.768,4.20,1.55,,76,"CPU MRT f64"
+cpu,lbm_sweep,FP64,mrt,128,tau=0.7,50,10,29262.007,3.58,1.32,,608,"CPU MRT f64"

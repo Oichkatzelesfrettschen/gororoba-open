@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1464-clause-differs-from-the-rerun"
+source_claim_id = "C-1464"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'theta_23 = 47.1 degrees at alpha_ch = 3.75 and alpha_nu = 1.30'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited scan takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The scan prints 47.07 at (3.75, 1.30) at 941375b41, and at f16db0b88 its best point is another, (3.90, 1.30) with 46.89. With the charged leptons in mass order and the columns in descending |U_e|, two other tests give 42.93 at (3.75, 1.30), the complement of 47.07 to 90 degrees and 12.4 percent below 49.0."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "d401b636ce79ac85d5ff9d048713b2b2475e7622511e20f0165ae9c33fcdde2d"
+expected_claim_id_max = 1810
+
+[[successor]]
+proposal_key = "theta23-at-the-two-parameter-point-in-pdg-order"
+statement = "At alpha_ch = 3.75 and alpha_nu = 1.30 the psi off-diagonal coupling gives theta_12 = 28.54, theta_13 = 8.63 and theta_23 = 42.93 degrees, with the charged leptons in mass order and the columns in descending |U_e|. The value 47.07 is its complement to 90 degrees under a row and column order that follows the largest diagonal sum."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A computation at this point, in the stated order, whose theta_23 differs from 42.93 by more than 0.5 degrees falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_jacobian_solar_selectivity", "crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_pmns_two_param_baseline_regression", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

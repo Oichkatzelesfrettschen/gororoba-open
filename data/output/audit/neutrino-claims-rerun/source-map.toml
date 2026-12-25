@@ -1,0 +1,62 @@
+schema_version = 1
+claims = ["C-1462", "C-1464", "C-1478", "C-1489", "C-1490", "C-1496", "C-1508"]
+purpose = "Each claim is Verified on a printed result of a neutrino test, and one clause differs from what the test prints. This map names the clause and the printed value."
+formal_evidence_layer = "implementation_conformance"
+
+[[input]]
+path = "data/output/audit/neutrino-claims-rerun/pdg-order.patch"
+sha256 = "7134d99a5ef52d3b20398269c7760f2456b94a94ee1fe757c74ca11527d43141"
+
+[[input]]
+path = "data/output/audit/neutrino-claims-rerun/printed-at-941375b41.txt"
+sha256 = "69621b20e61abee95974e80b346fa4f57e5f616fc0dd8d5f4f20374ff592cd36"
+
+[[input]]
+path = "data/output/audit/neutrino-claims-rerun/printed-at-f16db0b88.txt"
+sha256 = "e090e4823b2673af202cf4c38230b7dd03b5cfc9c56e4adacdd60902222a7134"
+
+[[input]]
+path = "data/output/audit/neutrino-claims-rerun/printed-with-pdg-order.txt"
+sha256 = "73e4ece8f03e50103c2f035f833c14c1e95b126ea1c6d06ef4c1894ce6c17edd"
+
+[[finding]]
+claim = "C-1462"
+clause = "the charged lepton optimal selector is the CKM up-type selector, which confirms the SU(5) prediction"
+printed = "The scan over 420 assignments gives three assignments the lowest score 0.1320: (e_9,e_12) with (e_5,e_8), (e_10,e_12) with (e_6,e_8), and (e_11,e_12) with (e_7,e_8). The scan of 941375b41 lists the third first and the scan of f16db0b88 lists the first, so the order of a tie chose the selector of the claim."
+tests = ["test_pmns_selector_pair_scan"]
+
+[[finding]]
+claim = "C-1464"
+clause = "theta_23 = 47.1 degrees at alpha_ch = 3.75 and alpha_nu = 1.30"
+printed = "The cited scan takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The scan prints 47.07 at (3.75, 1.30) at 941375b41, and at f16db0b88 its best point is another, (3.90, 1.30) with 46.89. With the charged leptons in mass order and the columns in descending |U_e|, two other tests give 42.93 at (3.75, 1.30), the complement of 47.07 to 90 degrees and 12.4 percent below 49.0."
+tests = ["test_v6_jacobian_solar_selectivity", "test_pmns_two_param_baseline_regression"]
+
+[[finding]]
+claim = "C-1478"
+clause = "theta_23 = 47.08 degrees, and all three angles lie within 4 percent of the PDG values"
+printed = "Commit dc254c3f3 replaced the order rule in the cited test. The old rule takes a row and column order with the largest sum of |U| on the diagonal, a rule for the CKM matrix. That sum is unchanged when rows and columns are permuted alike, so six orders tie exactly and rounding picks one. The new rule keeps the charged leptons in mass order and sorts the columns by descending |U_e|. The two values of theta_23, 47.07 and 42.93, sum to 90 degrees. At f16db0b88 the corrected point gives 42.93, 12.4 percent below 49.0, and the test test_pmns_v6_corrected_regression expects that value."
+tests = ["test_v6_tensor_element_lift_jacobian", "test_pmns_v6_corrected_regression"]
+
+[[finding]]
+claim = "C-1489"
+clause = "psi acts as the scalar 0.25 on V_6"
+printed = "Both commits print rho_V6(psi) = -0.2215 times the identity, the value that C-1502 states. The printed norm of psi^3 - I is 2.476, so the projected psi has no order 3 and gives no representation of S_3 on V_6."
+tests = ["test_intertwiner_analysis", "test_s3_intertwiner_analysis"]
+
+[[finding]]
+claim = "C-1490"
+clause = "the 2D scan reaches theta_12 = 33.37, theta_13 = 8.52 and theta_23 = 47.40 degrees"
+printed = "The scan prints these angles at 941375b41. At f16db0b88 it accepts no grid point and passes, since it asserts nothing about the optimum. This test kept the CKM rule, whose maximum six orders share exactly, so rounding picks the order; the order at f16db0b88 puts theta_13 more than 0.5 degrees from 8.54 on the whole grid. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the scan ends at theta_12 = 31.39, theta_13 = 8.57 and theta_23 = 50.91."
+tests = ["test_v6_2d_constrained_scan"]
+
+[[finding]]
+claim = "C-1496"
+clause = "for all k = 1..7 the two values of |J_CP| lie within 3 percent of each other"
+printed = "Both commits print |J_CP| = 2.4004e-4 for the 6D action and 2.0281e-4 for the 16D action at k = 2 and k = 6, a difference of 16 percent of the larger value. The tests check none of the reasons that the claim gives for the agreement."
+tests = ["test_cp_violation_jk_dimension_comparison"]
+
+[[finding]]
+claim = "C-1508"
+clause = "the framework robustly predicts delta ~ 87-93 degrees"
+printed = "Four of the eight combinations print 86.9 degrees. The other four print 161.8 at f16db0b88 and 128.8 at 941375b41, both outside the stated range, for a matrix with theta_23 below 2 degrees and |J| below 4e-5. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the test prints the eight rows of f16db0b88 again, so the order rule does not remove the second outcome."
+tests = ["test_delta_cp_sign_systematics"]

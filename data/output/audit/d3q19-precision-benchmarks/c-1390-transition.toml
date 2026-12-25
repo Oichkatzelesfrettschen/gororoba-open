@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1390-clause-differs-from-the-files"
+source_claim_id = "C-1390"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause '79.7 percent of the peak bandwidth, 304 MB against 608 MB, and 3532 MLUPS for the FP16 pull kernel at 128^3'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file gives A-A streaming at FP32 and 128^3 as 2153.86 MLUPS and 78.6 percent of 504 GB/s. It gives 304 MB for the A-A and for the ping-pong kernels. It gives the FP16 pull kernel 3378.52 MLUPS at 128^3; 3532.23 is the FP32 pull kernel at 32^3. The kernel times of 928, 949 and 966 us are medians in the retained profile table (A-A, pull and fused MRT); no FP32 kernel in it has a median of 1018 us, the time stated for the push kernel."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "e5ca6684be0f25c2276d6e678737473bb81a1da566f946d7347ee7c388bee677"
+expected_claim_id_max = 1816
+
+[[successor]]
+proposal_key = "a-a-streaming-leads-the-fp32-variants-at-128"
+statement = "In the retained run of 2026-03-16 at 128^3, A-A streaming is the fastest of the eleven FP32 kernels: 2153.86 MLUPS, 78.6 percent of the 504 GB/s peak, against 1948.71 for pull and 1872.36 for the standard kernel. The FP64 standard kernel reaches 589.17 MLUPS, 166.4 times the 3.54 MLUPS of the CPU solver."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of cuda-precision-bench on 2026-03-16."
+required_falsifier = "A repeated run of 100 steps after 20 warm-up steps in which another FP32 kernel is faster at 128^3 falsifies the statement."
+where_stated = ["data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv", "data/output/audit/d3q19-precision-benchmarks/parity_report.txt", "data/output/audit/d3q19-precision-benchmarks/nsys_kernel_times.tsv", "data/output/audit/d3q19-precision-benchmarks/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+predecessor_relation_kind = "narrows"

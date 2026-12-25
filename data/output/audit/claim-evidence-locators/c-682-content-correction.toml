@@ -1,0 +1,5 @@
+claim_id = "C-682"
+expected_statement = "Integrable Heisenberg Chain Fully Ballistic: At alpha=0 (pure nearest-neighbor Heisenberg chain), the ballistic fraction B = D_S / I0_S = 1.000000, confirming fully ballistic spin transport for the integrable model at N=10, B=3.0, T=0.1. All spin spectral weight resides in the Drude peak."
+expected_where_stated = "data/kubo_transport/validation/j1j2_validation_report.toml"
+statement = "Integrable Heisenberg Chain Fully Ballistic: At alpha=0 (pure nearest-neighbor Heisenberg chain), the ballistic fraction B = D_S / I0_S = 1.000000, confirming fully ballistic spin transport for the integrable model at N=10, B=3.0, T=0.1. All spin spectral weight resides in the Drude peak."
+where_stated = "data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60"

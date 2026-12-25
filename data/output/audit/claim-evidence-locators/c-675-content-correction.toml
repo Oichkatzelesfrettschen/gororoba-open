@@ -1,0 +1,5 @@
+claim_id = "C-675"
+expected_statement = "E-027 Multi-Scale GPU Convergence: Imbalance-velocity anti-correlation is robust across 4 grid scales (16^3 to 128^3, 4K to 2M cells). Best Spearman correlation at lambda=10: -0.976 (16^3), -1.000 (32^3), -0.999 (64^3), -0.998 (128^3). Pearson r > -0.999 at all scales. The signal does not weaken with grid refinement."
+expected_where_stated = "data/e027/v2/e027_v2_128cubed.toml"
+statement = "E-027 Multi-Scale GPU Convergence: Imbalance-velocity anti-correlation is robust across 4 grid scales (16^3 to 128^3, 4K to 2M cells). Best Spearman correlation at lambda=10: -0.976 (16^3), -1.000 (32^3), -0.999 (64^3), -0.998 (128^3). Pearson r > -0.999 at all scales. The signal does not weaken with grid refinement."
+where_stated = "data/e027/v2/e027_v2_128cubed.toml; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e"

@@ -1,0 +1,5 @@
+claim_id = "C-1474"
+expected_statement = "V_6 Jacobian solar selectivity: the 6D orthogonal complement of B/C column space in X incidence matrix (rank=6, all SV=3.420) has epsilon-stable finite-difference gradients (angular deviation <0.1 deg across eps=0.01/0.05/0.1). Gradients g_12, g_13, g_23 are nearly collinear in V_6, so no unit direction achieves positive solar selectivity S(u) = |g_12.u| - 10|g_13.u| - 3|g_23.u| under the default (12/12/6) assessor partition."
+expected_where_stated = "crates/algebra_experimental/src/neutrino_sector.rs::test_v6_jacobian_solar_selectivity"
+statement = "V_6 Jacobian solar selectivity: the 6D orthogonal complement of B/C column space in X incidence matrix (rank=6, all SV=3.420) has epsilon-stable finite-difference gradients (angular deviation <0.1 deg across eps=0.01/0.05/0.1). Gradients g_12, g_13, g_23 are nearly collinear in V_6, so no unit direction achieves positive solar selectivity S(u) = |g_12.u| - 10|g_13.u| - 3|g_23.u| under the default (12/12/6) assessor partition."
+where_stated = "crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_jacobian_solar_selectivity"

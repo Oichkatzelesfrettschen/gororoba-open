@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1508-clause-differs-from-the-rerun"
+source_claim_id = "C-1508"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the framework robustly predicts delta ~ 87-93 degrees'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Four of the eight combinations print 86.9 degrees. The other four print 161.8 at f16db0b88 and 128.8 at 941375b41, both outside the stated range, for a matrix with theta_23 below 2 degrees and |J| below 4e-5. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the test prints the eight rows of f16db0b88 again, so the order rule does not remove the second outcome."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "4b33020710be1f6265a197c13e18f91fb571403193a354c2aa810c9fb2df64c8"
+expected_claim_id_max = 1815
+
+[[successor]]
+proposal_key = "delta-cp-sign-combinations-give-86-9-or-a-collapsed-matrix"
+statement = "Of the eight combinations of selector swap, multiplication side and epsilon sign, four give delta_CP = 86.9 degrees with |J| = 4.968e-2 at the angles (32.78, 13.35, 45.37) degrees. The other four give a matrix with theta_13 = 0.06 and theta_23 = 1.79 degrees and |J| = 4.9e-6, where the printed delta_CP of 161.8 degrees carries little weight. The epsilon flip changes no printed value, and no combination comes within 25 degrees of 195."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A combination whose printed delta_CP lies within 25 degrees of 195, or an epsilon flip that changes a printed value, falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_delta_cp_sign_systematics", "data/output/audit/neutrino-claims-rerun/printed-with-pdg-order.txt", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

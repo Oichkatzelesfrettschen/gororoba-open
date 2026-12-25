@@ -1,0 +1,5 @@
+claim_id = "C-810"
+expected_statement = "Dual quaternions inherit zero divisors from dual-number coefficients."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (Q-005)"
+statement = "Dual quaternions inherit zero divisors from dual-number coefficients."
+where_stated = "registry/hypercomplex_taxonomy.toml (Q-005); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b"

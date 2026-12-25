@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1412-clause-differs-from-the-files"
+source_claim_id = "C-1412"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'a mean difference against the baseline of +0.011, +0.009 and -0.001, and delta_snr = +0.17 at alpha = 5.0'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file gives +0.0123, +0.0109 and +0.0007 against CD_ZD_D16 in the full sample, so the third sign differs, and it holds no run at alpha = 5.0. Its delta_snr field, the change within one run, is negative in all 180 injection runs."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "b973fea841f59e033f6bafdf69d1a38f1856aae1df6578d982defd4e6ecf6ced"
+expected_claim_id_max = 1820
+
+[[successor]]
+proposal_key = "injection-lowers-the-within-run-statistic"
+statement = "In the retained run the change of the statistic on injection, delta_snr, is negative in all 180 injection runs and grows in size with the amplitude: -0.0009, -0.0022 and -0.0124 on average at alpha = 0.004, 0.01 and 0.05. The reported SNR of the same runs exceeds that of CD_ZD_D16 by 0.0123, 0.0109 and 0.0007 in the full sample. The file does not test a cause."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of experiments/manga_zd_null/main.py, git blob ccf7d24e3dfb."
+required_falsifier = "An injection run in the retained file with a positive delta_snr falsifies the statement."
+where_stated = ["experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f", "data/output/audit/manga-null-run/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+predecessor_relation_kind = "narrows"

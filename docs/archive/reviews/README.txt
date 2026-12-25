@@ -54,3 +54,5 @@ during their review. Paths are repository-relative.
 - codebook-even-sum-prefix/README.txt: Review record: S_base as a prefix of the even-sum vectors (gororoba-open pull request 412)
 - registry-wont-fix-open/README.txt: Review record: a wont_fix gap stays in the open file (gororoba-open pull request 411)
 - claim-proof-scope-and-bindings/README.txt: Review record: registry: supersede four falsified claims, bind 29 to proofs (gororoba-open pull request 409)
+- registry-formal-proof-file-alone/README.txt: Review record: registry: name the proof file alone in three formal_proof cells (gororoba-open pull request 414)
+- claim-clauses-against-their-sources/README.txt: Review record: registry: supersede 15 claims their sources contradict, repair 49 locators
