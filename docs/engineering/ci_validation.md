@@ -1,6 +1,6 @@
 ---
 description: Hosted validation chain, CPU policy, sccache, failure collection, and audit lanes
-last_verified: 2026-10-30
+last_verified: 2026-12-25
 status: active
 ---
 
@@ -56,32 +56,39 @@ document carries the hosted-job policies and the audit-lane table.
 The repository carries no hook installer, tracked pre-push executable, or
 local compatibility gate target.
 
-One CI workflow admits pull requests and main pushes, with superseded runs
-canceled per event and ref. Pull requests compile, test and lint the affected
-crates and run governance and documentation checks; benchmark, paper,
-unsafe-survey, Casimir-audit and certificate jobs never run on a pull request,
-and `proofs.yml` runs there on its own paths alone.
-Main pushes route those jobs by changed paths. The nightly schedule covers the
-whole workspace, the paper and the Casimir audit; the weekly schedule adds
-proofs, the unsafe survey, benchmarks and certificates.
+Two workflows share the validation. `pr.yml` runs on pull requests and on pushes
+to main, and each run ends within two minutes of its runners' start: workflow
+lint, the resource contract, the Casimir input digests, American spelling and
+the nightly gate. `ci/check_ci_limits.sh` holds that limit: a job of such a
+workflow sets a limit of at most two minutes and waits for no other job, and no
+workflow names a macOS runner.
+
+`ci.yml` holds every check that takes longer: the Rust compile, lint and test
+matrix, governance, documentation, the paper, the proof receipts, the Casimir
+audit and the certificates each night, and on Mondays the unsafe survey and the
+benchmarks too. `ci/nightly_gate.sh` holds every pull request while the newest
+`ci.yml` run on main is red or older than three days, and it prints the last
+green commit. A change that can break the build runs those checks before its
+merge by `gh workflow run ci.yml --ref BRANCH`, which routes by the paths that
+differ from main; `-f full=true` covers the workspace. A repair of a red main
+merges once its own head is green in such a run.
 
 The policy job compares the inputs recorded in the native output manifest of
-the Casimir audit with the tree on every run, without a build. When it reports
+the Casimir audit with the tree on every pull request and push, without a build. When it reports
 a stale manifest, run `make casimir-optics-discrimination-input-refresh` and
 commit the manifest: the target rewrites the input digests in place. The next
-main push or night run replays the audit and fails if an output changed. For a
-change that can alter a result, commit the manifest alone as the last commit
-and dispatch `ci` on the branch before the merge; without `full`, the run
-routes by the last commit and takes the audit and governance jobs (14.5 minutes
-and 20 job-minutes on 2026-12-22). A changed output digest is a finding to
+night run replays the audit and fails if an output changed. For a change that
+can alter a result, dispatch `ci` on the branch before the merge; without
+`full`, the run routes by what differs from main (the audit and governance jobs
+took 14.5 minutes and 20 job-minutes on 2026-12-22). A changed output digest is a finding to
 explain, and the new files stand in the artifact
 `repository-validation-casimir-audit-reports`.
 
-Explicit full dispatch covers everything.
-Pull-request documentation checks render the registry-backed mdBook with a
-two-minute job budget. A separate workflow publishes the full default-feature
-Rust API and book site after successful main CI; Pages deployment requires
-that publication to pass. A green pull-request book check does not prove full
+A dispatch on main and an explicit full dispatch cover everything.
+Documentation checks render the registry-backed mdBook. A separate workflow
+publishes the full default-feature Rust API and book site after a successful
+`ci.yml` run on main; Pages deployment requires that publication to pass. A
+green book check does not prove full
 Rust API documentation freshness. Set `DOCS_FEATURE_FLAGS=--all-features` only
 on a host with the required SDKs.
 

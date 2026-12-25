@@ -1,0 +1,103 @@
+name: pr
+
+# Every check of a pull request and of a push to main. Each job stops at two minutes and none waits for another, so a
+# run ends within two minutes of its runners' start (ci/check_ci_limits.sh). The compile, test, governance and audit
+# jobs run in ci.yml on a schedule or by dispatch.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned actionlint release
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          printf '%s  %s\n' 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 "$RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/actionlint-bin"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/actionlint-bin" actionlint
+          echo "$RUNNER_TEMP/actionlint-bin" >> "$GITHUB_PATH"
+
+      - name: Validate workflow syntax and embedded shell
+        if: always()
+        run: actionlint
+
+      - name: Hold every pull-request job to two minutes
+        if: always()
+        run: |
+          sh ci/check_ci_limits.sh --self-test
+          sh ci/check_ci_limits.sh
+
+      - name: Validate CI-only execution and worker boundaries
+        if: always()
+        run: make --keep-going validation-resource-contract
+
+      - name: Compare the Casimir audit inputs with their recorded digests
+        if: always()
+        run: make casimir-optics-discrimination-input-check
+
+  nightly-gate:
+    name: nightly-gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require a green and recent scheduled run on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          sh ci/nightly_gate.sh --self-test
+          sh ci/nightly_gate.sh
+
+  # American spelling on the lines a pull request adds. This repository tracks no Python, so the job runs the checker of
+  # gororoba-math at the commit below. The merge commit's first parent is the base branch, so two commits of history
+  # hold the whole comparison.
+  spelling:
+    name: spelling
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Oichkatzelesfrettschen/gororoba-math
+          ref: e673db2e579623d08499ac5be5bfe3c31f8a9221
+          path: .cache/us-spelling
+          filter: blob:none
+          sparse-checkout: ci
+      - name: Install the pinned typos
+        run: |
+          python3 -m venv "$RUNNER_TEMP/typos"
+          "$RUNNER_TEMP/typos/bin/python" -m pip install --quiet --require-hashes --only-binary :all: -r .cache/us-spelling/ci/us_spelling_tools.txt
+          echo "$RUNNER_TEMP/typos/bin" >> "$GITHUB_PATH"
+      - name: Calibrate the check, then read the added lines
+        run: |
+          git rev-parse --quiet --verify 'HEAD^2' >/dev/null || { echo "HEAD is not the merge commit"; exit 2; }
+          python3 -I .cache/us-spelling/ci/check_us_spelling.py --self-test
+          python3 -I .cache/us-spelling/ci/check_us_spelling.py HEAD^1

@@ -26,10 +26,9 @@ claim to test, not a fact to summarize.
 
 Repository rules a review checks here (`AGENTS.md` holds them in full):
 
-- Validation runs in GitHub Actions. `.github/workflows/ci.yml` routes components per event, and `proofs.yml` runs
-  on the push to main, the schedule and dispatch, and on a pull request that changes `ci/gororoba_math.pin`,
-  `registry/`, `crates/provenance_store/` or the workflow; a body that claims a proof check on any other pull
-  request is wrong unless it cites a dispatched run. The Rocq build runs in gororoba-math (`ci/check_rocq.sh`);
+- Validation runs in GitHub Actions. `.github/workflows/pr.yml` runs on pull requests and pushes and ends within two
+  minutes; `ci.yml` and `proofs.yml` run on the schedule and by dispatch. A body that claims a compile, test,
+  governance or proof check is wrong unless it cites a dispatched run. The Rocq build runs in gororoba-math (`ci/check_rocq.sh`);
   `proofs.yml` fetches the commit named by `ci/gororoba_math.pin`.
 - Rocq: kernel-checked theorem receipts bind the sha256 of gororoba-math `rocq/open/_RocqProject` (recorded as
   `proofs/_RocqProject`) and of the theories they name, so a change to either needs a receipt renewal; a new theory

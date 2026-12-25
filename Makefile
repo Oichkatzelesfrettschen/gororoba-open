@@ -349,9 +349,8 @@ validation-resource-contract-workers:
 	for workflow in .github/workflows/proofs.yml .github/workflows/bench-cd-kernel.yml .github/workflows/paper.yml .github/workflows/unsafe-survey.yml .github/workflows/navier-stokes-certificates.yml; do \
 	    if ! grep -Fq 'workflow_call:' "$$workflow"; then echo "ERROR: component evidence workflow is not reusable: $$workflow" >&2; status=1; fi; \
 	    if grep -Eq '^  push:' "$$workflow"; then echo "ERROR: component workflow retains an independent push admission root: $$workflow" >&2; status=1; fi; \
-	    if [ "$$workflow" != .github/workflows/proofs.yml ] && grep -Eq '^  pull_request:' "$$workflow"; then echo "ERROR: component workflow retains an independent pull-request admission root: $$workflow" >&2; status=1; fi; \
+	    if grep -Eq '^  pull_request:' "$$workflow"; then echo "ERROR: component workflow retains an independent pull-request admission root: $$workflow" >&2; status=1; fi; \
 	done; \
-	if ! awk '/^  pull_request:/ { inpr = 1; next } inpr && /^    paths:/ { found = 1 } inpr && /^  [a-z_]+:/ { inpr = 0 } END { exit !found }' .github/workflows/proofs.yml; then echo "ERROR: proof workflow pull-request trigger lacks its path filter." >&2; status=1; fi; \
 	exit "$$status"
 
 validation-resource-contract-collectors:
