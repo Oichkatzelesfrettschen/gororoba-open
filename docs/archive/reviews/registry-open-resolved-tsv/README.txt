@@ -46,3 +46,6 @@ The architecture guide and the glossary named the wrong writer or the old gap fi
 registry/AGENTS.md called every manifest entry a lane that round-trips. | opencode | Fixed: a pair has one entry per file.
 Readers outside this repository were not checked. | Advisor | Checked by a search of the default branch of the sibling repositories: ci/claims/expected_sources.py of gororoba-math reads registry/claims.toml at pinned earlier commits, which this change leaves in place. A pin moved past this change needs a pair reader. One note script of the infrastructure repository changes after the merge.
 A path rule might skip governance when a resolved file alone changes. | Advisor | Checked: validation-governance runs on every dispatch of ci.yml, without a path rule.
+The new module lacked the SPDX header that the root AGENTS.md asks of a new file. | hosted Codex round on 58d964e54 | Fixed: the header line stands first.
+
+The ci run 51714395703 on 58d964e54 is green, the proofs job included.
