@@ -31,8 +31,8 @@ value", read this file first.
                           | provenance export-control-plane
                           v
 +-----------------------------------------------------------+
-| Layer 2 -- compatibility-export TOML                      |
-|   registry/claims.toml                                    |
+| Layer 2 -- compatibility-export TOML and TSV              |
+|   registry/claims.tsv, registry/claims_resolved.tsv       |
 |   registry/insights.toml                                  |
 |   registry/experiments.toml                               |
 |   registry/binaries.toml                                  |
@@ -92,14 +92,17 @@ in `docs/engineering/evidence_ledger_operating_contract_2026_08_01.md`.
   the row state plus an append-only revisions audit. Schema lives in
   `db/migrations/*.sql`. The `gororoba-db` CLI is the canonical mutator.
 
-- **Layer 2, compat TOML.** These files exist so any pre-existing tool
+- **Layer 2, compat TOML and TSV.** These files exist so any pre-existing tool
   or downstream consumer that knew the TOML format keeps working. They
   are regenerated from Layer 1 by `provenance export-control-plane`
   (binary in `gororoba_cli_provenance`, source in
   `gororoba_cli_provenance/src/bin/provenance.rs`). Each Layer-2 TOML starts
   with a header line that begins
   `# AUTO-GENERATED: READ-ONLY COMPATIBILITY EXPORT.` -- if you see
-  that header, do not edit by hand.
+  that header, do not edit by hand. The claims pair is TSV with the column
+  names in row one and no such header; it is generated all the same. The
+  lacunae pair has the same form, and `registry-integrity` writes it from the
+  claims and the research narratives.
 
 - **Layer 3, Rust mirrors.** Generated from Layer 2 by `registry-emit`
   (in `gororoba_cli_data`). Each module has `// @generated` so
@@ -136,7 +139,7 @@ What happens, step by step:
 5. The transaction commits.
 6. If `--regen-toml true` (default), `gororoba-db` spawns
    `cargo run -p gororoba_cli_provenance --bin provenance --
-    export-control-plane`, which regenerates all six Layer-2 outputs.
+    export-control-plane`, which regenerates every Layer-2 output.
 7. The CLI prints a one-line revision summary including the new SHA.
 
 If you pass `--regen-toml false` (useful for batch updates), Layer 1
@@ -456,9 +459,11 @@ report.
 
 ## Known footguns
 
-- **Editing `registry/*.toml` by hand.** The `# AUTO-GENERATED` header
-  is the warning. A hand edit is silently overwritten the next time anyone runs
-  `provenance export-control-plane`. Always edit Layer 1.
+- **Editing `registry/*.toml` or `registry/*.tsv` by hand.** The
+  `# AUTO-GENERATED` header is the warning in a TOML file; a TSV file has
+  none. A hand edit is silently overwritten the next time anyone runs
+  `provenance export-control-plane`, or `registry-integrity` for the lacunae
+  pair. Always edit Layer 1.
 
 - **Forgetting `make registry-export-markdown` after a batch with
   `--regen-toml false`.** Layer 1 will be ahead of Layer 2; consumers

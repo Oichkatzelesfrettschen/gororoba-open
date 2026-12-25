@@ -25,7 +25,7 @@ pub const CANONICAL_CLAIMS_STATUS_TOKENS: &[&str] = &[
     "Established",
 ];
 
-/// Canonical TOML claim status tokens (authoritative for registry/claims.toml).
+/// Canonical claim status tokens (authoritative for the exported claims files).
 ///
 /// Derived from the actual status distribution in the registry:
 /// - 8 terminal states for resolved claims

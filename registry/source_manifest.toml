@@ -1,10 +1,10 @@
 # Source Manifest: Registry Compatibility Layer
 #
-# This file declares which TOML files are compatibility artifacts for SQLite-first
+# This file declares which TOML and TSV files are compatibility artifacts for SQLite-first
 # migration and verification flows.
 #
-# The `gororoba-db build` command reads this manifest to discover which files
-# feed compatibility ingest and export consistency checks against the canonical DB.
+# The `gororoba-db build` command reports the number of sources listed here; the
+# paths it ingests are named in its own source.
 
 [manifest]
 version = 1
@@ -13,10 +13,16 @@ description = "Compatibility manifest for TOML artifacts in SQLite-first workflo
 # ── Core research registries ─────────────────────────────────────────
 
 [[source]]
-path = "registry/claims.toml"
+path = "registry/claims.tsv"
 role = "core"
 table = "claims"
-description = "1300+ formal research claims with verification status"
+description = "Claims without a verdict; read together with registry/claims_resolved.tsv"
+
+[[source]]
+path = "registry/claims_resolved.tsv"
+role = "core"
+table = "claims"
+description = "Claims with a verdict: Verified, Established, Refuted, Superseded and Closed/*"
 
 [[source]]
 path = "registry/claim_transitions.toml"
@@ -94,10 +100,16 @@ table = "experiment_lineage_edges"
 description = "Edge type definitions for experiment DAG"
 
 [[source]]
-path = "registry/lacunae.toml"
+path = "registry/lacunae.tsv"
 role = "evidence"
 table = "lacunae"
-description = "Open questions and gaps"
+description = "Open questions and gaps; read together with registry/lacunae_resolved.tsv"
+
+[[source]]
+path = "registry/lacunae_resolved.tsv"
+role = "evidence"
+table = "lacunae"
+description = "Gaps with status resolved or wont_fix"
 
 [[source]]
 path = "registry/claim_tickets.toml"

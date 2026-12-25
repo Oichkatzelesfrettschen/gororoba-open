@@ -38,7 +38,7 @@ impl ProvenanceRecorder {
 
         // Append to the compatibility artifact hash ledger.
         // The canonical control plane ingests this downstream; this helper
-        // intentionally avoids writing into registry/claims.toml directly.
+        // intentionally avoids writing into the claims registry directly.
         let mut registry = std::fs::OpenOptions::new()
             .create(true)
             .append(true)

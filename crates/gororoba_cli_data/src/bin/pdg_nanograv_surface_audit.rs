@@ -465,7 +465,7 @@ fn main() {
         "rust_nanograv_surface_present = {}",
         render_bool(rust_nanograv_surface_path.exists())
     );
-    let _ = writeln!(out, "claim_surface = \"registry/claims.toml\"");
+    let _ = writeln!(out, "claim_surface = \"registry/claims.tsv\"");
 
     write_or_exit(&args.output, &out);
 }

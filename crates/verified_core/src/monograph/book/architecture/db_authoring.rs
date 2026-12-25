@@ -37,7 +37,7 @@
 //! ## Canonical-path writers that already sync through the DB
 //!
 //! - `claims-consolidate`
-//!   In-place writes to `registry/claims.toml` reindex and re-export through the DB.
+//!   In-place writes to the claims pair reindex and re-export through the DB.
 //! - `execution-planning`
 //!   Canonical writes to `registry/experiments.toml` now replace the experiments
 //!   slice in the DB and re-export the compat files.

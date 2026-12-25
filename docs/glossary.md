@@ -133,4 +133,5 @@ The 36 `registry/*.toml` files. Each starts with the header
 ### registry-integrity
 
 The binary that regenerates `registry/conflict_markers.toml` and
-`registry/lacunae.toml` from the canonical claims and research narratives.
+the `registry/lacunae.tsv` pair from the canonical claims and research
+narratives.
