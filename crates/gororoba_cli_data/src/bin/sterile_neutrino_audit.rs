@@ -8,7 +8,7 @@
 //!
 //! Usage:
 //!   sterile-neutrino-audit
-//!   sterile-neutrino-audit --claims registry/claims.toml
+//!   sterile-neutrino-audit --claims registry/claims.tsv
 //!   sterile-neutrino-audit --output reports/sterile_neutrino_audit.toml
 
 use anyhow::{Context, Result, bail};
@@ -150,7 +150,7 @@ fn build_streams(
 }
 
 fn load_claim_statuses(path: &Path) -> Result<BTreeMap<String, String>> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     let raw: Value =
         toml::from_str(&text).with_context(|| format!("parse TOML {}", path.display()))?;
     let rows = raw
@@ -214,7 +214,7 @@ fn render_toml(streams: &[Stream], verdict: AuditVerdict) -> String {
 )]
 struct Args {
     /// Claim registry used to derive stream status.
-    #[arg(long, default_value = "registry/claims.toml")]
+    #[arg(long, default_value = "registry/claims.tsv")]
     claims: PathBuf,
     /// Write TOML report to this path instead of stdout.
     #[arg(long)]

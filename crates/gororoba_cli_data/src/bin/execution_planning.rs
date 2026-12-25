@@ -63,7 +63,7 @@ fn build_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
             repo_root,
             &args.db,
             ControlPlaneCompatKind::Claims,
-            "registry/claims.toml",
+            "registry/claims.tsv",
         )?,
         "claim",
     )?;
@@ -244,7 +244,7 @@ fn verify_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
             repo_root,
             &args.db,
             ControlPlaneCompatKind::Claims,
-            "registry/claims.toml",
+            "registry/claims.tsv",
         )?,
         "claim",
     )?;
@@ -1055,7 +1055,7 @@ fn build_experiment_lineage(
                 "Verify expected outputs or stdout artifacts are produced.".to_string(),
             ],
             acceptance_criteria: vec![
-                "Claim references resolve in registry/claims.toml.".to_string(),
+                "Claim references resolve in the claims registry.".to_string(),
                 if row.binary.is_empty() {
                     "Execution command is explicitly declared.".to_string()
                 } else {
@@ -1213,7 +1213,7 @@ fn build_hardened_planning_rows(
         ];
         if !string_list_field(row, "claims").is_empty() {
             acceptance
-                .push("Claim references remain resolvable in registry/claims.toml.".to_string());
+                .push("Claim references remain resolvable in the claims registry.".to_string());
         }
         if !evidence_refs.is_empty() {
             acceptance.push("Evidence references point to maintained canonical paths.".to_string());
@@ -2473,7 +2473,7 @@ fn module_dependency_defaults(module_id: &str) -> Vec<String> {
 }
 
 fn load_toml(path: &Path) -> Result<Table> {
-    let text = fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let text = provenance_store::read_registry_text(path)?;
     // Use toml::from_str rather than .parse::<Value>(): in toml 1.1 the FromStr
     // implementation uses a stricter parser that rejects valid [table] headers.
     let value =
@@ -2566,7 +2566,7 @@ fn sync_or_write_experiments_registry(repo_root: &Path, args: &Args, content: &s
             &canonical_experiments_path,
             content,
         )?;
-        let claims = repo_root.join("registry/claims.toml");
+        let claims = repo_root.join("registry/claims.tsv");
         let insights = repo_root.join("registry/insights.toml");
         let binaries = repo_root.join("registry/binaries.toml");
         let theorems = repo_root.join("docs/THEOREMS.md");
@@ -2889,7 +2889,7 @@ deterministic = true
         let proof_tree =
             provenance_store::ProofTree::at_root(fixture.root.join("gororoba-math/rocq/open"))?;
         store.verify_control_plane_invariants(&fixture.root, Some(&proof_tree))?;
-        let claims = fixture.root.join("registry/claims.toml");
+        let claims = fixture.root.join("registry/claims.tsv");
         let insights = fixture.root.join("registry/insights.toml");
         let experiments = fixture.root.join("registry/experiments.toml");
         let binaries = fixture.root.join("registry/binaries.toml");
@@ -3023,8 +3023,8 @@ path = "benches/x87_bench.rs"
             "fn main() {}\n",
         )?;
 
-        write_checked(
-            &root.join("registry/claims.toml"),
+        provenance_store::write_registry_text(
+            &root.join("registry/claims.tsv"),
             r#"[[claim]]
 id = "C-001"
 statement = "Mini claim"
@@ -3083,7 +3083,7 @@ experiment = "E-001"
         store.reindex_control_plane_from_registries(
             &root,
             provenance_store::RegistryImportPaths {
-                claims: &root.join("registry/claims.toml"),
+                claims: &root.join("registry/claims.tsv"),
                 insights: &root.join("registry/insights.toml"),
                 experiments: &root.join("registry/experiments.toml"),
                 binaries: &root.join("registry/binaries.toml"),
@@ -3091,7 +3091,7 @@ experiment = "E-001"
             },
             provenance_store::ReimportOptions::bootstrap(),
         )?;
-        let claims = root.join("registry/claims.toml");
+        let claims = root.join("registry/claims.tsv");
         let insights = root.join("registry/insights.toml");
         let experiments = root.join("registry/experiments.toml");
         let binaries = root.join("registry/binaries.toml");

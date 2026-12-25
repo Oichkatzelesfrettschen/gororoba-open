@@ -955,8 +955,8 @@ pub fn analyze(
 
 /// Load claims registry from a TOML file.
 pub fn load_claims(path: &Path) -> Result<Vec<FullClaimEntry>, String> {
-    let content = std::fs::read_to_string(path)
-        .map_err(|e| format!("Failed to read {}: {e}", path.display()))?;
+    let content = provenance_store::read_registry_text(path)
+        .map_err(|e| format!("Failed to read {}: {e:#}", path.display()))?;
     load_claims_from_str(&content, &path.display().to_string())
 }
 
@@ -1022,7 +1022,8 @@ pub fn write_claims(path: &Path, claims: &[FullClaimEntry]) -> Result<(), String
     };
     let content =
         toml::to_string_pretty(&file).map_err(|e| format!("Failed to serialize claims: {e}"))?;
-    std::fs::write(path, content).map_err(|e| format!("Failed to write {}: {e}", path.display()))
+    provenance_store::write_registry_text(path, &content)
+        .map_err(|e| format!("Failed to write {}: {e:#}", path.display()))
 }
 
 /// Write conflict markers to a TOML file.

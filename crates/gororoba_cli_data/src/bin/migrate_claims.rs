@@ -1,6 +1,6 @@
 //! Legacy bootstrap: migrate claims from CLAIMS_EVIDENCE_MATRIX.md (markdown table) to TOML.
 //!
-//! Parses the pipe-delimited markdown table and outputs registry/claims.toml.
+//! Parses the pipe-delimited markdown table and outputs the claims registry files.
 //! This is a recovery/import utility only; the canonical operational source of
 //! truth for claims now lives in registry/canonical/control_plane.sqlite3.
 
@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use clap::Parser;
 use regex::Regex;
 
-/// Legacy bootstrap utility for migrating the markdown evidence matrix into TOML.
+/// Legacy bootstrap utility for migrating the markdown evidence matrix into the claims registry.
 #[derive(Parser)]
 #[command(name = "migrate-claims")]
 struct Args {
@@ -17,8 +17,8 @@ struct Args {
     #[arg(long, default_value = "docs/CLAIMS_EVIDENCE_MATRIX.md")]
     input: PathBuf,
 
-    /// Output TOML compatibility file.
-    #[arg(long, default_value = "registry/claims.toml")]
+    /// Output claims file; a `.tsv` path writes its resolved partner beside it.
+    #[arg(long, default_value = "registry/claims.tsv")]
     output: PathBuf,
 }
 
@@ -123,14 +123,14 @@ fn main() {
         std::fs::create_dir_all(parent).ok();
     }
 
-    match std::fs::write(&args.output, &toml_str) {
+    match provenance_store::write_registry_text(&args.output, &toml_str) {
         Ok(()) => println!(
-            "Wrote {} bytes to {}",
-            toml_str.len(),
+            "Wrote {} claims to {}",
+            registry.claim.len(),
             args.output.display()
         ),
         Err(e) => {
-            eprintln!("ERROR: cannot write {}: {e}", args.output.display());
+            eprintln!("ERROR: cannot write {}: {e:#}", args.output.display());
             std::process::exit(1);
         }
     }

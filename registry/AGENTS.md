@@ -2,7 +2,7 @@
 
 Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 `docs/engineering/registry_canonical_architecture.md` describes the four layers
-(SQLite -> compatibility TOMLs -> Rust mirrors -> docs) and
+(SQLite -> compatibility files -> Rust mirrors -> docs) and
 `docs/engineering/repo_audit_metric_taxonomy.md` the audit metrics.
 
 ## Mutation workflow
@@ -13,7 +13,7 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
    `provenance export-control-plane` first and the Rust mirror emitter last;
    between them it refreshes the compatibility lanes, rebuilds the knowledge
    atoms (through `registry-artifact-scrolls`) and regenerates
-   `registry/conflict_markers.toml` and `registry/lacunae.toml`
+   `registry/conflict_markers.toml` and the `registry/lacunae.tsv` pair
    (`registry-integrity`). Each run appends its record to
    `control_plane_runs`, so the database changes on every run. The hosted
    lane runs `knowledge-atoms verify` and the mirror freshness check, not
@@ -22,8 +22,20 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 3. Commit the SQLite delta and every file the target regenerated in one
    commit.
 
-`registry/source_manifest.toml` lists the lanes that round-trip; unmigrated
-lanes it names stay hand-authored canonical inputs.
+## Open and resolved files
+
+Claims and lacunae export as TSV pairs. `registry/claims.tsv` holds the claims
+that wait on a verdict, and `registry/claims_resolved.tsv` holds every claim
+whose status is Verified, Established, Refuted, Superseded or begins `Closed/`.
+`registry/lacunae.tsv` and `registry/lacunae_resolved.tsv` split the same way on
+the statuses resolved and wont_fix. The exporter files each row by its status,
+so a row moves when its status changes; none of the four is edited by hand.
+Code reads a pair through `provenance_store::read_registry_text`, which returns
+both files as one TOML document. The text `registry/claims.toml` in conflict
+markers names the claims lane, not a file: the id of each conflict gap hashes it.
+
+`registry/source_manifest.toml` lists the lane files, each file of a pair in its
+own entry; unmigrated lanes it names stay hand-authored canonical inputs.
 
 ## Destructive import
 

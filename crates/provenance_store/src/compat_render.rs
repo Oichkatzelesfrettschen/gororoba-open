@@ -171,7 +171,7 @@ pub(crate) fn render_claim_row(row: &ClaimRecord) -> String {
         // Splice live SQLite columns (status, formal_proof, status_note) into the
         // cached compat_toml_text. Without this, mutations applied via
         // `gororoba-db claim update-*` land in the database but never reach
-        // the registry/claims.toml consumer surface.
+        // the exported claims files.
         splice_compat_toml_overrides(
             &row.compat_toml_text,
             &[

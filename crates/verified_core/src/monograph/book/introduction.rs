@@ -25,7 +25,7 @@
 //! - this mdBook for architecture and navigation
 //! - `registry/canonical/control_plane.sqlite3` for claims, experiments, theorem
 //!   inventory, and evidence indexing
-//! - `registry/*.toml` as generated compatibility exports for legacy tooling and
+//! - `registry/*.toml` and `registry/*.tsv` as generated exports for legacy tooling and
 //!   lightweight browsing
 //!
 //! The LaTeX tree under `docs/latex/` is publication output, not the primary
@@ -68,7 +68,7 @@
 //! - `registry/project.toml` for the project version, baseline tags and sprint history
 //! - `registry/canonical/control_plane.sqlite3` for tracked claims, insights,
 //!   experiments, binaries, and theorem rows
-//! - `registry/claims.toml`, `registry/insights.toml`, `registry/experiments.toml`,
+//! - `registry/claims.tsv`, `registry/insights.toml`, `registry/experiments.toml`,
 //!   and `registry/binaries.toml` as generated compatibility exports
 //!
 //! ## Quick Start

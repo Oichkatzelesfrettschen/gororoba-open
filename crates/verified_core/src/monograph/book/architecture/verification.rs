@@ -67,7 +67,7 @@
 //!
 //! **Standard:** Claims tracked in `registry/canonical/control_plane.sqlite3`
 //! with `where_stated` and falsification criteria. Compatibility exports such as
-//! `registry/claims.toml` are downstream views, not the primary source of truth.
+//! `registry/claims.tsv` are downstream views, not the primary source of truth.
 //!
 //! ## Claims workflow
 //!
