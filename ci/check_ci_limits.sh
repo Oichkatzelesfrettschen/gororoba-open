@@ -14,41 +14,46 @@ set -eu
 judge() {
 	awk -v name="$1" '
 		function report(text) { print name ": " text; bad = 1 }
+		# The trigger may follow the jobs, so the findings of a job wait until the whole file is read.
+		function hold(text) { held[++holds] = text }
 		function close_job() {
 			if (job == "") return
-			if (limit == "") report("job " job " sets no timeout-minutes of its own")
-			else if (limit !~ /^[12]$/) report("job " job " may run " limit " minutes")
-			if (waits) report("job " job " waits for another job (needs)")
-			if (calls) report("job " job " calls a reusable workflow")
+			if (limit == "") hold("job " job " sets no timeout-minutes of its own")
+			else if (limit !~ /^[12]$/) hold("job " job " may run " limit " minutes")
+			if (waits) hold("job " job " waits for another job (needs)")
+			if (calls) hold("job " job " calls a reusable workflow")
+			job = ""
 		}
 		{ sub(/\r$/, "") }
 		/^[ \t]*(#|$)/ { next }
 		tolower($0) ~ /macos/ { report("line " NR " names macOS") }
 		/^[^ \t]/ {
-			if (section == "jobs" && fast) close_job()
-			job = ""
-			section = $0
-			sub(/:.*/, "", section)
+			close_job()
+			section = tolower($0)
+			sub(/[ \t]*:.*/, "", section)
 			gsub(/["\047]/, "", section)
+			# YAML 1.1 reads the bare key on as the boolean true.
+			if (section == "true") section = "on"
+			if (section == "on") triggers = 1
 			if (section == "on" && $0 ~ /(push|pull_request|pull_request_target|merge_group)/) fast = 1
-			if (section == "jobs") jobs_seen = 1
 			next
 		}
-		section == "on" && /^ +(- )?(push|pull_request|pull_request_target|merge_group)([: ]|$)/ { fast = 1 }
-		section == "jobs" && !fast { count++ }
-		section == "jobs" && fast && /^  [^ ]/ {
+		section == "on" && /^ +(- +)?["\047]?(push|pull_request|pull_request_target|merge_group)["\047]?([ \t]*:|[ \t]*$)/ { fast = 1 }
+		section == "jobs" && /^  [^ ]/ {
 			close_job()
 			job = $1
 			sub(/:.*/, "", job)
 			limit = ""; waits = 0; calls = 0; count++
 			next
 		}
-		section == "jobs" && /^    timeout-minutes:/ { limit = $2 }
+		section == "jobs" && /^    timeout-minutes:/ { limit = $2; gsub(/["\047]/, "", limit) }
 		section == "jobs" && /^    needs:/ { waits = 1 }
 		section == "jobs" && /^    uses:/ { calls = 1 }
 		END {
-			if (section == "jobs" && fast) close_job()
-			if (!jobs_seen || !count) report("holds no job this check can read")
+			close_job()
+			if (!triggers) report("holds no trigger this check can read")
+			if (!count) report("holds no job this check can read")
+			if (fast) for (i = 1; i <= holds; i++) report(held[i])
 			exit bad
 		}'
 }
@@ -137,6 +142,31 @@ jobs:
   a:
     runs-on: macos-26
     steps: []"
+	expect fail "jobs before the trigger" "jobs:
+  a:
+$steps
+on:
+  pull_request:"
+	expect fail "the trigger key read as a boolean" "true:
+  push:
+jobs:
+  a:
+$steps"
+	expect fail "a quoted trigger" "\"on\":
+  'pull_request':
+jobs:
+  a:
+$steps"
+	expect pass "a quoted limit" "on:
+  pull_request:
+jobs:
+  a:
+    timeout-minutes: '2'
+$steps"
+	expect fail "a workflow without a trigger" "jobs:
+  a:
+    timeout-minutes: 2
+$steps"
 	expect fail "an empty file" ""
 	[ "$failed" -eq 0 ] || return 1
 	echo "check_ci_limits: self-test, $total of $total cases pass"
