@@ -9,7 +9,7 @@
 //! two conditions coincide: the product tripotents are the triple tripotents that conjugation
 //! fixes. The triple product satisfies the Jordan triple identity
 //! {a, b, {x, y, z}} = {{a, b, x}, y, z} - {x, {b, a, y}, z} + {x, y, {a, b, z}} on the 8D
-//! (octonions) subalgebra and fails it at 16D.
+//! (octonions) subalgebra and fails it on the 16D (sedenions) algebra.
 //!
 //! Distilled from advanced theoretical frameworks regarding quantum foam and
 //! exceptional symmetries.
@@ -248,6 +248,16 @@ mod tests {
     }
 
     #[test]
+    fn triple_product_conjugates_its_middle_argument() {
+        // {e_1, e_1, e_1} = (e_1 e_1*) e_1 = e_1; without the conjugate the sign flips.
+        let t = triple2(&basis(1), &basis(1), &basis(1));
+        for (i, c) in t.iter().enumerate() {
+            let expected = if i == 1 { 2.0 } else { 0.0 };
+            assert!((c - expected).abs() < 1e-12);
+        }
+    }
+
+    #[test]
     fn jordan_triple_identity_holds_at_8d_and_fails_at_16d() {
         // Integer coordinates keep every product exact in f64.
         let octonion = |c: [f64; 8]| {
@@ -270,9 +280,12 @@ mod tests {
                 .iter()
                 .all(|c| c.abs() < 1e-12)
         );
-        // The component e_13 of the defect on (e_1, e_2, e_3, e_4, e_9) is -4.
+        // The defect on (e_1, e_2, e_3, e_4, e_9) is -4 e_13.
         let d = jordan_defect([&basis(1), &basis(2), &basis(3), &basis(4), &basis(9)]);
-        assert!((d[13] + 4.0).abs() < 1e-12);
+        for (i, c) in d.iter().enumerate() {
+            let expected = if i == 13 { -4.0 } else { 0.0 };
+            assert!((c - expected).abs() < 1e-12);
+        }
     }
 
     #[test]
