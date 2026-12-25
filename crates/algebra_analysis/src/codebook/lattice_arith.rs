@@ -17,7 +17,7 @@ use super::{LatticeVector, enumerate_lambda_256};
 /// The slice is defined as { v in Lambda_256 : v[0..k] = (-1, ..., -1) }
 /// for some prefix length k. When the prefix is all -1s, every trie-cut
 /// exclusion rule in the filtration chain is vacuously satisfied, so the
-/// slice reduces to the base universe constraint (even sum + even weight)
+/// slice reduces to the base universe constraint (even sum)
 /// applied to the tail coordinates.
 #[derive(Debug, Clone)]
 pub struct SliceCharacterization {

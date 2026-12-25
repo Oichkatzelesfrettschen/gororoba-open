@@ -4,7 +4,7 @@
 //! Lambda_256 <= Lambda_512 <= Lambda_1024 <= Lambda_2048 <= {-1, 0, 1}^8.
 //!
 //! # Hierarchy
-//! - Base: Trinary vectors, even sum, even weight.
+//! - Base: Trinary vectors, even sum, l_0 != +1 (even weight follows from even sum).
 //! - 2048D: Base minus 139 forbidden prefixes.
 //! - 1024D: 2048D intersected with {l_0 = -1} minus 70 prefixes.
 //! - 512D: 1024D minus 6 forbidden regions (trie cuts).
@@ -378,6 +378,26 @@ mod tests {
         assert!(is_in_base_universe(&[0, 0, 0, 0, 0, 0, 0, 0])); // sum=0, wt=0
         assert!(!is_in_base_universe(&[1, 0, 0, 0, 0, 0, 0, 0])); // l_0=1 forbidden
         assert!(!is_in_base_universe(&[-1, 0, 0, 0, 0, 0, 0, 0])); // sum=-1 odd
+    }
+
+    #[test]
+    fn test_base_universe_is_even_sum_prefix() {
+        let even_sum = |v: &LatticeVector| v.iter().map(|&x| i32::from(x)).sum::<i32>() % 2 == 0;
+        let even_weight =
+            |v: &LatticeVector| v.iter().filter(|&&x| x != 0).count().is_multiple_of(2);
+        assert_eq!(enumerate_lattice_by_predicate(|_| true).len(), 6561);
+        assert!(
+            enumerate_lattice_by_predicate(|v| even_sum(v) != even_weight(v)).is_empty(),
+            "sum and weight parity agree on every ternary vector"
+        );
+
+        // enumerate_lattice_by_predicate returns its vectors in lexicographic order.
+        let even = enumerate_lattice_by_predicate(even_sum);
+        assert_eq!(even.len(), 3281);
+        let base = enumerate_lattice_by_predicate(is_in_base_universe);
+        assert_eq!(base.len(), 2187);
+        assert_eq!(base[..], even[..2187], "S_base is a prefix");
+        assert_eq!(even[2187][0], 1, "l_0 != +1 is the cut");
     }
 
     #[test]
