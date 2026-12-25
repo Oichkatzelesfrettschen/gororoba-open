@@ -1,0 +1,24 @@
+schema_version = 1
+claims = ["C-042"]
+experiment = "E-318"
+evidence_layer = "implementation_conformance"
+test_target = "crates/gororoba_algebra/tests/test_kozyrev_wavelet_eigenbasis.rs"
+source = "S. V. Kozyrev, Wavelet analysis as a p-adic spectral analysis, arXiv:math-ph/0012019, equation (1) and Theorem 2 (BIB-0112)"
+operator = "L f(x) = sum over y != x of |x - y|_p^(-(1 + alpha)) (f(x) - f(y)) on the residues modulo p^N, as VladimirovBall of gororoba_algebra computes it. The operator of Q_p has eigenvalue c (Lambda / p^N + t) on a function of the ball with mean zero and L-eigenvalue Lambda, extended by zero, with c = (p^alpha - 1) / (1 - p^(-1 - alpha)) and t = (1 - 1/p) / (p^alpha - 1)."
+wavelets = "Kozyrev wavelets of scale gamma = 1 - level for level 1 to N, supported in Z_p: the character exp(2 pi i j x / p^level), 1 <= j < p, on the coset a + p^(level - 1) Z_p. The normalization p^(-gamma/2) is left out."
+arithmetic = "Exact integers in Z[zeta] with zeta a primitive root of unity of order p^N. A combination of powers of zeta vanishes exactly when its coefficients have period p^(N - 1). No floating-point number and no tolerance enters."
+balls = [
+    { p = 2, depth = 4, alpha = 1 },
+    { p = 2, depth = 3, alpha = 3 },
+    { p = 3, depth = 3, alpha = 1 },
+    { p = 3, depth = 2, alpha = 2 },
+    { p = 5, depth = 2, alpha = 1 },
+    { p = 7, depth = 1, alpha = 2 },
+]
+fitted_parameter_count = 0
+prediction_kernel = "On each ball the image of each point mass equals the kernel column computed in the test."
+prediction_eigenfunctions = "Each wavelet of level j satisfies L f = Lambda_j f, and the value on Q_p equals p^(alpha j)."
+prediction_basis = "The p^N - 1 wavelets and the constant function are pairwise orthogonal and nonzero, so they are a basis of the functions on the ball."
+prediction_controls = "A wavelet fails at every eigenvalue of another level and at zero, and the same character on a coset of p^level is an eigenfunction for no eigenvalue of L."
+recorded = "2026-12-25, before the first compile and run of the test target"
+scope = "Finite balls inside Z_p with integer alpha. That the wavelets of every scale are a complete orthonormal system of L^2(Q_p), and that they are eigenfunctions for every real alpha > 0, is Theorem 2 of the source and is not tested here."
