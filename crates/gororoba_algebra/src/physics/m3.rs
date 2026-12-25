@@ -20,9 +20,10 @@
 //!   M3(x,y,z) = (z y*) x - (x y*) z.
 //! Two steps give it: h((x,x)(y,y)) = (-x y*, x y*), and
 //! p((w,-w)(z,z)) = w z, p((x,x)(w,-w)) = w* x for every octonion w.
-//! Half of (x y*) z - (z y*) x is a triple cross product of the octonions:
-//! it alternates in x, y, z, and its squared norm is the Gram determinant of
-//! x, y, z. So |M3(x,y,z)|^2 = 4 det Gram(x,y,z), which is 4 on orthonormal
+//! M3 is trilinear, so the 512 basis triples of the test decide the form.
+//! Half of (x y*) z - (z y*) x is a triple cross product of the octonions, and
+//! M3 is minus twice that product. It alternates in x, y, z, and its squared
+//! norm is the Gram determinant of x, y, z. So |M3(x,y,z)|^2 = 4 det Gram(x,y,z), which is 4 on orthonormal
 //! triples and 0 on dependent ones, and every sign and zero above follows.
 //!
 //! # Literature
