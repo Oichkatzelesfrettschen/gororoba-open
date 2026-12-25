@@ -383,7 +383,8 @@ mod tests {
     #[test]
     fn test_base_universe_is_even_sum_prefix() {
         let even_sum = |v: &LatticeVector| v.iter().map(|&x| i32::from(x)).sum::<i32>() % 2 == 0;
-        let even_weight = |v: &LatticeVector| v.iter().filter(|&&x| x != 0).count().is_multiple_of(2);
+        let even_weight =
+            |v: &LatticeVector| v.iter().filter(|&&x| x != 0).count().is_multiple_of(2);
         assert_eq!(enumerate_lattice_by_predicate(|_| true).len(), 6561);
         assert!(
             enumerate_lattice_by_predicate(|v| even_sum(v) != even_weight(v)).is_empty(),
