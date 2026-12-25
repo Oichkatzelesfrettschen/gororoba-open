@@ -1,0 +1,5 @@
+claim_id = "C-691"
+expected_statement = "Intake batch RI-2026-02-14-hypercomplex-news currently has 34 entries with 31 resolved source mappings and exactly 3 unresolved mappings (RI-026, RI-027, RI-032), all tied to aggregator video payloads lacking direct DOI/arXiv links in the intake record."
+expected_where_stated = "registry/research_intake_2026_02_14.toml"
+statement = "Intake batch RI-2026-02-14-hypercomplex-news currently has 34 entries with 31 resolved source mappings and exactly 3 unresolved mappings (RI-026, RI-027, RI-032), all tied to aggregator video payloads lacking direct DOI/arXiv links in the intake record."
+where_stated = "registry/research_intake_2026_02_14.toml; registry/research_intake_2026_02_14.toml is git blob b50526e4c073639eb3afb8272e627aa8612344f7"

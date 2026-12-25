@@ -1,0 +1,5 @@
+claim_id = "C-1505"
+expected_statement = "Rephasing-invariant delta_CP extraction via atan2(sin_delta, cos_delta) using Jarlskog invariant for sin(delta) and |U_mu1|^2 unitarity relation for cos(delta). Validated against 7 known delta values (0, 45, 93, 180, 195, 270, -30 deg), all recovered within 1e-14 deg. Added delta_cp_invariant field to CpScanResult."
+expected_where_stated = "crates/algebra_experimental/src/neutrino_sector.rs::test_delta_cp_invariant_extraction"
+statement = "Rephasing-invariant delta_CP extraction via atan2(sin_delta, cos_delta) using Jarlskog invariant for sin(delta) and |U_mu1|^2 unitarity relation for cos(delta). Validated against 7 known delta values (0, 45, 93, 180, 195, 270, -30 deg), all recovered within 1e-14 deg. Added delta_cp_invariant field to CpScanResult."
+where_stated = "crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_delta_cp_invariant_extraction"

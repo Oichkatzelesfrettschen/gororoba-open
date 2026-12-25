@@ -1,0 +1,5 @@
+claim_id = "C-676"
+expected_statement = "GPU Guo Forcing Validation: CUDA D3Q19 solver with Guo forcing scheme produces Kolmogorov flow with velocity scaling v_max ~ N^(2/3): 0.008 (16^3), 0.032 (32^3), 0.087 (64^3), 0.128 (128^3). Matches expected Kolmogorov physics. Streaming bug and double-conversion bug fixed."
+expected_where_stated = "data/e027/v2/e027_v2_64cubed.toml"
+statement = "GPU Guo Forcing Validation: CUDA D3Q19 solver with Guo forcing scheme produces Kolmogorov flow with velocity scaling v_max ~ N^(2/3): 0.008 (16^3), 0.032 (32^3), 0.087 (64^3), 0.128 (128^3). Matches expected Kolmogorov physics. Streaming bug and double-conversion bug fixed."
+where_stated = "data/e027/v2/e027_v2_64cubed.toml; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41"

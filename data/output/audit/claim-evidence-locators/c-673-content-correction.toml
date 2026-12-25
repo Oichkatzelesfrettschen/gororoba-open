@@ -1,0 +1,5 @@
+claim_id = "C-673"
+expected_statement = "Neural Correction Tensor Perturbation Robustness: At 5% noise perturbation of the sedenion multiplication table, the neural model's pentagon violation increases only 10.5% (from 0.547 to 0.604). At 10% noise, only 10.2% of table entries change. The correction tensor is robust to small algebraic perturbations."
+expected_where_stated = "data/evidence/e029_perturb/e029_neural_homotopy.toml"
+statement = "Neural Correction Tensor Perturbation Robustness: At 5% noise perturbation of the sedenion multiplication table, the neural model's pentagon violation increases only 10.5% (from 0.547 to 0.604). At 10% noise, only 10.2% of table entries change. The correction tensor is robust to small algebraic perturbations."
+where_stated = "data/evidence/e029_perturb/e029_neural_homotopy.toml; data/evidence/e029_perturb/e029_neural_homotopy.toml is git blob 067f27ecd13330ae32730338c78cb2ae748a31c0; data/evidence/e029_neural_homotopy.toml is git blob 9625a0b3485434c901f8149e2ce28549de393504"

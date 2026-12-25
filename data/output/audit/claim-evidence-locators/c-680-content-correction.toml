@@ -1,0 +1,5 @@
+claim_id = "C-680"
+expected_statement = "Full CD Kubo Enhancement Upper Bound: At lambda=1.0 (full octonion algebra, f_CD=0.5429), the Drude weight suppression ratio reaches g=216x for dim=8 at T=0.5. This is the maximum first-principles viscosity enhancement achievable from Cayley-Dickson algebraic imbalance. Exponential fit R^2=0.89 captures the trend but misses level-crossing oscillations; lookup table interpolation is the correct coupling method."
+expected_where_stated = "data/kubo_transport/coupling_analysis.toml"
+statement = "Full CD Kubo Enhancement Upper Bound: At lambda=1.0 (full octonion algebra, f_CD=0.5429), the Drude weight suppression ratio reaches g=216x for dim=8 at T=0.5. This is the maximum first-principles viscosity enhancement achievable from Cayley-Dickson algebraic imbalance. Exponential fit R^2=0.89 captures the trend but misses level-crossing oscillations; lookup table interpolation is the correct coupling method."
+where_stated = "data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84"

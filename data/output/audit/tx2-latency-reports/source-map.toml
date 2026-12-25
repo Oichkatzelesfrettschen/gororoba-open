@@ -1,0 +1,27 @@
+schema_version = 1
+claims = ["C-677"]
+purpose = "Three reports that left the tree on 2026-02-19 give the exponents that the claim summarizes. This map names their blobs."
+formal_evidence_layer = "implementation_conformance"
+
+[[finding]]
+claim = "C-677"
+clause = "Gamma values range 0.10-0.14 at 16^3, 32^3 and 64^3"
+files = "The report of the 16^3 grid gives 0.355 to 0.388. The other two reports lie in the range of the claim, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. All fifteen runs are classified Undetermined, so the null result stands."
+
+[[report]]
+source_path = "data/thesis_lab/tx2/tx2_report.toml"
+grid_size = 16
+source_git_blob = "d6fb119bb1e585ee660556388435ea150455a525"
+exponent_range = [0.355, 0.388]
+
+[[report]]
+source_path = "data/thesis_lab/tx2/tx2_report.toml"
+grid_size = 32
+source_git_blob = "9b76d2156c412f7d241477622a2ae677a6e8345b"
+exponent_range = [0.115, 0.128]
+
+[[report]]
+source_path = "data/thesis_lab/tx2/grid64/tx2_report.toml"
+grid_size = 64
+source_git_blob = "ac333f4e66f601b462725361000300ae08fc5058"
+exponent_range = [0.100, 0.137]

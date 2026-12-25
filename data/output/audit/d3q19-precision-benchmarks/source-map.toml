@@ -1,0 +1,41 @@
+schema_version = 1
+claims = ["C-1388", "C-1389", "C-1390", "C-1391", "C-1392"]
+purpose = "Four benchmark files and the kernel times of one nsys profile, all of 2026-03-16, kept so that the claims that cite them can be read against them."
+formal_evidence_layer = "implementation_conformance"
+scope = "The files hold no perf stat output for C-1388, no run of A-A streaming at a precision other than FP32, and none of the throughput figures of C-1375 to C-1387, which a run of 2026-03-15 gave."
+
+[[input]]
+path = "data/output/audit/d3q19-precision-benchmarks/cpu_lbm_baseline.csv"
+sha256 = "d34a02bbafc1458cd6421426ba46588386da3cf5f9f2e8122b6147b32824042d"
+
+[[input]]
+path = "data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv"
+sha256 = "f9fdfd03516e79aadcd3c904eff2afe3fa86fb4dc4710e051da398ca02de8d65"
+
+[[input]]
+path = "data/output/audit/d3q19-precision-benchmarks/cuda_mrt_sweep.csv"
+sha256 = "6b6ad43069e65d6fcfd7e1109ae0ce3b481a21be27ea1d05e7e7dc9f8383f0a4"
+
+[[input]]
+path = "data/output/audit/d3q19-precision-benchmarks/parity_report.txt"
+sha256 = "a8e98abdec92c628bb6af689ddafa167bb8b3542fc6fdb60a738527c33402e2d"
+
+[[input]]
+path = "data/output/audit/d3q19-precision-benchmarks/nsys_kernel_times.tsv"
+sha256 = "9300ebf0dc3c6838e1c627421b4fbcda8b65ca40cb9bb8fa400575bea062424c"
+derived_from = "sqlite export of the nsys profile cuda_parity_20260316_093257, which records the system environment and is not retained here"
+
+[[finding]]
+claim = "C-1390"
+clause = "79.7 percent of the peak bandwidth, 304 MB against 608 MB, and 3532 MLUPS for the FP16 pull kernel at 128^3"
+files = "The cited file gives A-A streaming at FP32 and 128^3 as 2153.86 MLUPS and 78.6 percent of 504 GB/s. It gives 304 MB for the A-A and for the ping-pong kernels. It gives the FP16 pull kernel 3378.52 MLUPS at 128^3; 3532.23 is the FP32 pull kernel at 32^3. The kernel times of 928, 949 and 966 us are medians in the retained profile table (A-A, pull and fused MRT); no FP32 kernel in it has a median of 1018 us, the time stated for the push kernel."
+
+[[finding]]
+claim = "C-1391"
+clause = "only FP16_H2 shows an MRT slowdown"
+files = "The cited file also shows one at FP32, where the MRT form is slower for four kernels: pull 1860.20 against 1974.02, coarsened 1800.43 against 2015.45, tiled 1186.95 against 1205.98 and A-A 1979.22 against 2088.72. The seven ratios of the claim stand in the file. Each compares runs of 10 steps after 3 warm-up steps. In the retained run of 100 steps (30 for FP64) the same BGK kernels reach 1.04 to 3.8 times their 10-step figure, and in five of the seven tiers they exceed the 10-step MRT figure: INT8 5410.38 against 5142.06, FP8_e4m3 5526.96 against 5209.51, BF16 3419.57 against 3260.39, INT16 3552.99 against 3397.00, FP64 653.78 against 397.77."
+
+[[finding]]
+claim = "C-1392"
+clause = "INT8 MRT with A-A streaming takes 76 MB at 128^3, half the VRAM of ping-pong storage"
+files = "Both retained files list 76 MB at 128^3 for the INT8 kernels with two buffers, and 304 MB for the FP32 kernels with and without A-A streaming. They hold no A-A run below FP32, so the kernel that the claim ranks first has no run. The clause that MRT is free below FP16_H2 rests on C-1391; at FP32 with A-A streaming the MRT form is slower, 1979.22 against 2088.72 MLUPS."

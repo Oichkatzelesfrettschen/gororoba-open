@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1490-clause-differs-from-the-rerun"
+source_claim_id = "C-1490"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the 2D scan reaches theta_12 = 33.37, theta_13 = 8.52 and theta_23 = 47.40 degrees'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The scan prints these angles at 941375b41. At f16db0b88 it accepts no grid point and passes, since it asserts nothing about the optimum. This test kept the CKM rule, whose maximum six orders share exactly, so rounding picks the order; the order at f16db0b88 puts theta_13 more than 0.5 degrees from 8.54 on the whole grid. With the leptons in mass order and the columns in descending |U_e| (pdg-order.patch) the scan ends at theta_12 = 31.39, theta_13 = 8.57 and theta_23 = 50.91."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "816182c5d6bd6c0f3a3f437208b40e6be6c5d0cb26e5399a810094f6f551e983"
+expected_claim_id_max = 1813
+
+[[successor]]
+proposal_key = "v6-two-direction-scan-in-pdg-order"
+statement = "At alpha_ch = 3.75 and alpha_nu = 1.30, with the charged leptons in mass order and the columns in descending |U_e|, the grid scan over the constrained solar and atmospheric directions of the TensorElementLift ends at t_solar = 0.65 and t_atmo = 2.09 with theta_12 = 31.39, theta_13 = 8.57 and theta_23 = 50.91 degrees, 6.0, 0.4 and 3.9 percent from the PDG values. The test at f16db0b88 gives this result with pdg-order.patch alone."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of test_v6_2d_constrained_scan at commit f16db0b88 with pdg-order.patch applied; the test without the patch accepts no grid point."
+required_falsifier = "The scan with pdg-order.patch applied ends at angles more than 0.5 degrees from the stated ones."
+where_stated = ["data/output/audit/neutrino-claims-rerun/printed-with-pdg-order.txt", "data/output/audit/neutrino-claims-rerun/pdg-order.patch", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

@@ -1,0 +1,5 @@
+claim_id = "C-693"
+expected_statement = "Primary-source mapping candidate: RI-030/RI-031 ('magic particles' coverage chain) maps to DOI 10.1103/PhysRevD.110.116016."
+expected_where_stated = "registry/hypercomplex_taxonomy_promotion.toml (HCTP-014), registry/research_intake_2026_02_14.toml (RI-030, RI-031)"
+statement = "Primary-source mapping candidate: RI-030/RI-031 ('magic particles' coverage chain) maps to DOI 10.1103/PhysRevD.110.116016."
+where_stated = "registry/hypercomplex_taxonomy_promotion.toml (HCTP-014), registry/research_intake_2026_02_14.toml (RI-030, RI-031); registry/hypercomplex_taxonomy_promotion.toml is git blob 617d7f763cde217d38b560b1f3badac0e7d84b44; registry/research_intake_2026_02_14.toml is git blob 8f865c8cd298edde43655d6a575a06b415678adc"

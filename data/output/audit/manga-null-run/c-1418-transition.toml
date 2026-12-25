@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1418-clause-differs-from-the-files"
+source_claim_id = "C-1418"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'random wavenumbers are statistically indistinguishable from the CD_ZD_D16 set'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file gives a paired difference of 0.0019 with standard error 0.0001 over 20 seeds, about 20 standard errors, positive for every seed. The difference is small, 0.4 percent of the value, and it is resolved."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "bd2bf94ea1f69b0e0bc4d9440a9b77433849e7a20a95c9a1e5ea47b09d6794d8"
+expected_claim_id_max = 1822
+
+[[successor]]
+proposal_key = "random-wavenumbers-exceed-the-algebraic-set-by-0-4-percent"
+statement = "In the retained run seven random wavenumbers give a full-sample SNR of 0.482, above the 0.480 of the CD_ZD_D16 set for each of the 20 seeds. The paired difference is 0.0019 with standard error 0.0001, 0.4 percent of the value, so the algebraic set has no advantage in this statistic."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of experiments/manga_zd_null/main.py, git blob ccf7d24e3dfb."
+required_falsifier = "A seed in the retained file for which the algebraic set gives the larger SNR falsifies the statement."
+where_stated = ["experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f", "data/output/audit/manga-null-run/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+predecessor_relation_kind = "narrows"

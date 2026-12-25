@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1411-clause-differs-from-the-files"
+source_claim_id = "C-1411"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause '660 runs produce zero false positives, all SNR well below 2.0, with 0.471 to 0.486 for the algebraic conditions'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The cited file holds the 660 runs. All 60 runs of the no-harmonics ablation have an SNR between 2.22 and 2.59, above the threshold of 2.0. The 240 runs of the four algebraic conditions span 0.458 to 0.491, and their twelve means 0.4704 to 0.4825."
+unresolved_assumptions = ["The run was not repeated; the Rust port of the experiment has other defaults and was not compared."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "5c881234badd1ff7378b602948e731f9fbf03f4bc8cd0cdc6b7e1509dcd22d23"
+expected_claim_id_max = 1819
+
+[[successor]]
+proposal_key = "null-run-below-half-except-the-ablation"
+statement = "In the retained run of 11 conditions, 3 regimes and 20 seeds on 6,992 synthetic galaxies, the 600 runs of the ten Fourier conditions have a detection SNR between 0.446 and 0.501, below the threshold of 2.0, and the 60 runs of the no-harmonics ablation lie between 2.22 and 2.59, above it."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of experiments/manga_zd_null/main.py, git blob ccf7d24e3dfb."
+required_falsifier = "A run in the retained file outside the stated range of its group falsifies the statement."
+where_stated = ["experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f", "data/output/audit/manga-null-run/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-MANGA-NULL-RUN"]
+predecessor_relation_kind = "narrows"

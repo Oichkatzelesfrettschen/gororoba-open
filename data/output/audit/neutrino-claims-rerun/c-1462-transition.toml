@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1462-clause-differs-from-the-rerun"
+source_claim_id = "C-1462"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+exercised_falsifier = "Compare the printed values of the cited test with the clause 'the charged lepton optimal selector is the CKM up-type selector, which confirms the SU(5) prediction'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The scan over 420 assignments gives three assignments the lowest score 0.1320: (e_9,e_12) with (e_5,e_8), (e_10,e_12) with (e_6,e_8), and (e_11,e_12) with (e_7,e_8). The scan of 941375b41 lists the third first and the scan of f16db0b88 lists the first, so the order of a tie chose the selector of the claim."
+unresolved_assumptions = ["The printed values come from one x86-64 host. The successor rests on the same code as the claim, not on a second implementation."]
+actor = "research"
+reason = "Retire the statement whose clause the rerun contradicts, and record what the test prints."
+expected_source_state_sha256 = "029c1719fe9eb7166c982b2230c242fd1e8e82cf640e81671edc00059ce3a83a"
+expected_claim_id_max = 1809
+
+[[successor]]
+proposal_key = "ckm-up-type-pair-ties-in-the-pmns-scan"
+statement = "In the PMNS selector scan over 420 pairs of braid assignments, three assignments share the lowest score 0.1320 with theta_12 = 29.2, theta_13 = 8.6 and theta_23 = 32.3 degrees. The assignment whose charged-lepton pair is the CKM up-type pair (e_11,e_12) is one of the three, so the scan does not single it out."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Floating-point output of the named tests at commit f16db0b88."
+required_falsifier = "A run of the scan in which one of the three assignments scores apart from the other two falsifies the statement."
+where_stated = ["crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_pmns_selector_pair_scan", "data/output/audit/neutrino-claims-rerun/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-NEUTRINO-CLAIMS-RERUN"]
+predecessor_relation_kind = "narrows"

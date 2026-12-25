@@ -1,0 +1,5 @@
+claim_id = "C-678"
+expected_statement = "Kubo Drude Weight Onset Catastrophe: Any nonzero Cayley-Dickson interpolation (lambda > 0) causes a 44x collapse of the spin Drude weight D_S in a dim=8 imbalanced Heisenberg chain at T=0.5. The ballistic transport fraction drops from 33% to below 1% at lambda=0.02. This is a first-principles quantum phase transition from ballistic to diffusive transport driven by algebraic imbalance."
+expected_where_stated = "data/kubo_transport/coupling_analysis.toml"
+statement = "Kubo Drude Weight Onset Catastrophe: Any nonzero Cayley-Dickson interpolation (lambda > 0) causes a 44x collapse of the spin Drude weight D_S in a dim=8 imbalanced Heisenberg chain at T=0.5. The ballistic transport fraction drops from 33% to below 1% at lambda=0.02. This is a first-principles quantum phase transition from ballistic to diffusive transport driven by algebraic imbalance."
+where_stated = "data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84"

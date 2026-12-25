@@ -1,0 +1,5 @@
+claim_id = "C-1458"
+expected_statement = "Electroweak mixing angle from associator flux ratio: SU(2) total flux / SU(3) total flux = 0.529 across three generations gives sin^2(theta_W)=0.199 (PDG 0.231, 14% error). SU(2) flux is generation-independent (8.49 per generation) while SU(3) flux varies (19.80, 11.31, 16.97), reflecting the structural asymmetry between weak and color sectors."
+expected_where_stated = "crates/algebra_experimental/src/neutrino_sector.rs::test_electroweak_mixing_angle_from_associator_flux"
+statement = "Electroweak mixing angle from associator flux ratio: SU(2) total flux / SU(3) total flux = 0.529 across three generations gives sin^2(theta_W)=0.199 (PDG 0.231, 14% error). SU(2) flux is generation-independent (8.49 per generation) while SU(3) flux varies (19.80, 11.31, 16.97), reflecting the structural asymmetry between weak and color sectors."
+where_stated = "crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_electroweak_mixing_angle_from_associator_flux"

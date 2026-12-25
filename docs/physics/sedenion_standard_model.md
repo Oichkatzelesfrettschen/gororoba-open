@@ -129,7 +129,7 @@ different object with different intended phenomenology.
 **(C) Project-specific constructions**: CKM/PMNS angle-sector fits via
 selector/friction/psi coupling, V_6 SVD extraction, rank-2 no-go for
 42D->3D lift families (C-1476/77), TensorElementLift (42D->6D) solar
-correction (C-1478), Gauss-Newton 4D optimization (C-1492, all angles
+correction (C-1812), Gauss-Newton 4D optimization (C-1492, all angles
 within 0.15% of PDG). The specific 7-assessor block assignment is
 heuristic (44% alignment, psi orbits cross blocks). TensorElementLift
 is the minimal successful project lift, not yet derived from the algebra.
@@ -270,17 +270,21 @@ Best pair: charged lepton = (e_11, e_12), neutrino = (e_7, e_8).
 | theta_13  | 8.64 deg  | 8.54     | 1.2%  |
 | theta_23  | 32.3 deg  | 49.0     | 34%   |
 
-**With psi-automorphism off-diagonal coupling (C-1464):**
+**With psi-automorphism off-diagonal coupling (C-1811):**
 
 | Parameter | This work | PDG 2025 | Error |
 | --------- | --------- | -------- | ----- |
 | theta_12  | 28.5 deg  | 33.4     | 15%   |
 | theta_13  | 8.63 deg  | 8.54     | 1.1%  |
-| theta_23  | 47.1 deg  | 49.0     | 3.9%  |
+| theta_23  | 42.9 deg  | 49.0     | 12.4% |
 
 The off-diagonal coupling uses the Gourlay/Gresnigt psi automorphism
 (order-3 S3 generator) to inject cross-generational friction.
 Two independent parameters: alpha_ch = 3.75, alpha_nu = 1.30.
+The charged leptons stand in mass order and the columns in descending |U_e|.
+Under the row and column order with the largest diagonal sum, a rule for the
+CKM matrix, the same matrix reads theta_23 = 47.1 deg, the complement to
+90 deg; C-1464 stated that value and is superseded.
 
 The psi overlap/norm ratio is -0.5 = cos(2*pi/3) for all generations,
 confirming the S3 120-degree rotation directly drives atmospheric mixing.
@@ -292,12 +296,12 @@ confirming the S3 120-degree rotation directly drives atmospheric mixing.
 | Diagonal-only baseline         | 32.3 deg  | Ceiling identified: no off-diagonal coupling |
 | First psi injection            | 37.6 deg  | Ceiling broken: psi couples M_ij for i != j  |
 | Full-profile psi overlap       | 39.0 deg  | Score 0.044 (3x improvement)                 |
-| Two-param (alpha_ch, alpha_nu) | 47.1 deg  | Near-maximal: 3.9% PDG error (C-1464)        |
+| Two-param (alpha_ch, alpha_nu) | 42.9 deg  | 12.4% PDG error (C-1811)                     |
 | Gauss-Newton 4-param           | 48.99 deg | 0.02% PDG error (C-1492)                     |
 
-The charged lepton selector (e_11, e_12) is identical to the CKM up-type
-selector -- consistent with the SU(5) prediction that charged leptons
-partner with up-type quarks (C-1462).
+The charged lepton selector (e_11, e_12), which is the CKM up-type selector,
+ties with (e_9, e_12) and (e_10, e_12) for the lowest score of the scan, so
+the scan does not single it out (C-1810).
 
 ### V_6 Solar Angle Correction Pipeline (C-1474, C-1475)
 
@@ -331,7 +335,7 @@ Rank-2 lock (C-1476): under FlavorLifts that collapse 42D to 3 generation
 factors, g_12 lies 100% in span{g_13, g_23} (residual 4.57e-5 to 5.18e-4).
 This is a no-go for the 42D->3D lift family, not all V_6 couplings.
 
-**Solar correction achieved (C-1478)**: TensorElementLift (42D->6D, 6 blocks
+**Solar correction achieved (C-1812)**: TensorElementLift (42D->6D, 6 blocks
 of 7 assessors mapping to all 6 independent Herm_3 elements) breaks the lock.
 Residual fraction = 75.7%. Constrained Gram-Schmidt direction at t=2.47:
 
@@ -339,7 +343,7 @@ Residual fraction = 75.7%. Constrained Gram-Schmidt direction at t=2.47:
 | --------- | --------- | -------- | ----- |
 | theta_12  | 33.42 deg | 33.41    | 0.02% |
 | theta_13  | 8.63 deg  | 8.54     | 1.05% |
-| theta_23  | 47.08 deg | 49.0     | 3.93% |
+| theta_23  | 42.93 deg | 49.0     | 12.4% |
 
 **1D solar correction** (3 parameters: alpha_ch=3.75, alpha_nu=1.30, t_V6=2.47).
 
@@ -385,7 +389,8 @@ All three angles within 0.15% of PDG. Gauss-Newton + LM damping (34s runtime).
 Invariance audit: block alignment MODERATE (44% max concentration, 16.7%
 would be uniform). Psi orbits cross blocks (30 cross, 12 within). The lift
 works because it preserves 6 DOFs, not because the blocks are canonical.
-V_6 is a psi-eigenspace (scalar 0.25*I_6) -- generation-invariant (C-1489).
+The projection of psi to V_6 is the scalar -0.2215, and its cube is not the
+identity, so it gives no representation of S_3 on V_6 (C-1813).
 
 ### Electroweak Mixing Angle (C-1458)
 
@@ -646,7 +651,7 @@ failures. They narrow the search space and make the positive results
    AssessorToFlavorMap all collapse 42D to 3 effective DOFs, producing a
    rank-2 Jacobian that cannot independently steer theta_12 without
    contaminating theta_13. TensorElementLift (42->6) breaks this lock by
-   preserving 6 independent DOFs matching the V_6 dimension (C-1478).
+   preserving 6 independent DOFs matching the V_6 dimension (C-1812).
 
 4. **Current psi linearization does not define faithful order-3 on V_6**:
    The assessor-level psi restriction satisfies psi^3 != I on V_6 under
@@ -661,10 +666,10 @@ failures. They narrow the search space and make the positive results
    has Im = 0 exactly (psi symmetric, cancels). CP violation is a
    cross-sector phenomenon.
 
-6. **16D vs 6D J_k action gives identical results (C-1496)**: Full 16D J_k
-   (both octonion halves) produces identical |J_CP| to 6D perp-only action.
-   Friction profiles from (e_7, e_8) associators have zero upper-block
-   components. The gap is algebraic, not dimensional.
+6. **16D vs 6D J_k action (C-1815)**: Full 16D J_k (both octonion halves)
+   gives the same |J_CP| as the 6D perp-only action at k = 3 and 4, values
+   within 3% of it at k = 1, 5 and 7, and values 16% apart at k = 2 and 6.
+   No embedding exceeds 8.8e-3 in the phase-only scan.
 
 ## IX. CP Violation from Cross-Sector Gram Phase
 
@@ -701,11 +706,11 @@ invariant:
 
 | alpha_CP | theta_12 | theta_13 | theta_23 | J_CP    | delta_CP |
 | -------- | -------- | -------- | -------- | ------- | -------- |
-| 0.0      | 28.54    | 8.63     | 47.07    | 0       | 0        |
-| 0.4      | 28.54    | 8.63     | 47.07    | 2.43e-2 | 52.2     |
-| 0.6      | 28.54    | 8.63     | 47.07    | 3.14e-2 | 90.0     |
-| 0.8      | 28.54    | 8.63     | 47.07    | 3.33e-2 | 90.0     |
-| 1.0      | 28.54    | 8.63     | 47.07    | 2.99e-2 | 76.6     |
+| 0.0      | 28.54    | 8.63     | 42.93    | 0       | 0        |
+| 0.4      | 28.54    | 8.63     | 42.93    | 2.43e-2 | 52.2     |
+| 0.6      | 28.54    | 8.63     | 42.93    | 3.14e-2 | 90.0     |
+| 0.8      | 28.54    | 8.63     | 42.93    | 3.33e-2 | 90.0     |
+| 1.0      | 28.54    | 8.63     | 42.93    | 2.99e-2 | 76.6     |
 
 **Jarlskog magnitude**: |J_CP| = 3.3e-2 at alpha_CP ~ 0.8 (PDG target: ~3e-2).
 The magnitude matches within 10%.
@@ -867,13 +872,14 @@ Key observations:
 
 - All mixing angles within 1.5% of PDG (vs 50-300% distortion with additive)
 - |J_CP| = 8.5e-3 (25% of PDG target) with alpha_CP = 0.05
-- Z_2 conjugation symmetry: k and (8-k) give |J| same, sign flipped
+- Z_2 conjugation symmetry of the 6D action: k and (8-k) give opposite signs,
+  with |J| within 6%
 - k=3,4 now active (were zero under additive injection)
 - delta_CP ~ 165 deg (PDG: 195 deg) -- correct quadrant
 
-**16D vs 6D J_k action (C-1496)**: NULL result -- full 16D J_k (both octonion
-halves) produces identical |J_CP| to 6D perp-only action. Friction profiles from
-(e_7,e_8) associators have zero upper-block components. Gap is algebraic.
+**16D vs 6D J_k action (C-1815)**: full 16D J_k (both octonion halves) gives the
+|J_CP| of the 6D perp-only action at k = 3 and 4, within 3% of it at k = 1, 5
+and 7, and 16% apart at k = 2 and 6. It does not close the gap to PDG.
 
 **Joint 3D optimization (C-1497)**: Scanning (alpha_CP, t_solar, t_atmo) jointly
 instead of fixing V_6 at the real-matrix optimum closes the gap completely:
@@ -899,10 +905,13 @@ Nelder-Mead refinement yields chi2 table: angles < 0.2 sigma, but
 | Level                     | chi2  | chi2/3 | t12   | t13  | t23   |
 | ------------------------- | ----- | ------ | ----- | ---- | ----- |
 | Diagonal only             | 262.3 | 87.4   | 29.2  | 8.64 | 32.3  |
-| Psi coupling (C-1464)     | 32.7  | 10.9   | 29.2  | 8.64 | 47.1  |
-| V_6 correction (C-1490)   | 2.6   | 0.87   | 33.42 | 8.63 | 47.08 |
+| Psi coupling (former)     | 32.7  | 10.9   | 29.2  | 8.64 | 47.1  |
+| V_6 correction (former)   | 2.6   | 0.87   | 33.42 | 8.63 | 47.08 |
 | 4D joint optimum (C-1491) | 0.41  | 0.14   | 33.84 | 8.56 | 48.74 |
 | Gauss-Newton (C-1492)     | ~0.01 | ~0.003 | 33.36 | 8.54 | 48.99 |
+
+The two rows marked former take theta_23 in the order that C-1811 and C-1812
+replace, where the values are 42.93; their chi2 is not computed again here.
 
 All pulls below 0.6 sigma at the 4D optimum. The Gauss-Newton optimizer
 achieves all angles within 0.15% of PDG.
@@ -910,8 +919,8 @@ achieves all angles within 0.15% of PDG.
 ### Selector Pair Scan
 
 Exhaustive scan of 11,025 (charged, neutrino) selector-pair combinations.
-Best fit: (11,12)/(7,8) with chi2 = 262.3 (diagonal only). This pair
-confirmed as optimal across all pipeline levels (C-1462).
+Best fit: (11,12)/(7,8) with chi2 = 262.3 (diagonal only). In the scan of 420
+assignments this pair ties with (9,12)/(5,8) and (10,12)/(6,8) (C-1810).
 
 ## XI. Mass Ordering and Absolute Masses
 
@@ -977,7 +986,7 @@ Given algebraic ratio r and one input m1 (lightest mass):
 2. [x] Rocq SU(3): COMPLETE Jacobi in Z[sqrt(3)] -- all 56 triples verified
 3. [x] Delta_CP + J_CP: joint 3D scan gives |J_CP|=3.33e-2 = J_max (C-1497 AMENDED).
        Framework predicts maximal CP (delta~93), PDG measures non-maximal (delta=195, |J|=8.6e-3).
-       Discrepancy 3.9x. Phase-only baseline: |J_CP|=8.5e-3 (C-1494). 16D vs 6D: null (C-1496).
+       Discrepancy 3.9x. Phase-only baseline: |J_CP|=8.5e-3 (C-1494). 16D vs 6D: within 3% for five of seven embeddings (C-1815).
 4. [x] TensorElementLift: S_3 intertwiner proves NO equivariant map exists
        (null space dim=0, V_6 scalar representation incompatible with Sym_3(R)).
        The lift is response-fitted, not algebraically canonical.
@@ -989,7 +998,7 @@ Given algebraic ratio r and one input m1 (lightest mass):
 8. [x] Phase-only CP violation: |J_CP| = 8.5e-3 at alpha_CP=0.05 (C-1494)
 9. [x] CDDoubleTower Rocq: generic functor chain R through Pathion (C-1495)
 10. [x] Cariow analysis: 122 muls vs 256 naive; not adopted for SIMD (C-1493)
-11. [x] J_CP gap closure: 16D J_k null result (C-1496); joint 3D scan achieves
+11. [x] J_CP gap closure: 16D J_k does not close it (C-1815); joint 3D scan achieves
         |J_CP|=3.33e-2 = J_max (C-1497 AMENDED). This is 3.9x > PDG |J|=8.6e-3.
 12. Unification beyond 3x3 mass matrices: need higher-dimensional framework
     (6x6 block-diagonal, or separate mass/mixing matrices) to decouple the
@@ -1140,15 +1149,16 @@ The psi automorphism (order 3) cycles O_1 -> O_2 -> O_3. Key properties:
 - Psi overlap/norm ratio = cos(2*pi/3) = -0.5 for all generation pairs
 - Type X defect vectors (all 3 associators nonzero, 252 triads) are psi
   FIXED POINTS with overlap = +1.0 -- they are generation-invariant
-- V_6 is a psi-eigenspace (scalar 0.25*I_6) -- generation-invariant
+- The projection of psi to V_6 is the scalar -0.2215 (C-1813)
 
 The psi automorphism is the primary driver of atmospheric mixing:
 theta_23 progression: 32.3 (diagonal) -> 37.6 (1st coupling) -> 39.0
-(full-profile) -> 47.1 (two-param) -> 48.99 (Gauss-Newton, 0.02% PDG).
+(full-profile) -> 42.9 (two-param) -> 48.99 (Gauss-Newton, 0.02% PDG).
 
-### Sedenion Anticommutation and Closure (C-1464..C-1466)
+### Sedenion Anticommutation and Closure (C-1465, C-1466)
 
-- C-1464: All 120 sedenion basis pairs anticommute ({e_i, e_j} = 0 for i != j)
+- Distinct imaginary units anticommute; proofs/verified/C1464_SedenionAnticommutation.v
+  proves sampled pairs (the registry's C-1464 is another claim, on theta_23)
 - C-1465: Sedenion sign 2-cochain identities and finite associator-defect census
 - C-1466: Octonionic subalgebra closure verified for O_1, O_2, O_3
 - C-1467: Octonion Fano census: 7 associative and 28 non-associative distinct triads
@@ -1432,7 +1442,7 @@ The epsilon automorphism (order 2) acts as parity on the upper block.
 Together they generate S_3 acting on the three generations.
 
 **Verification**: cd_kernel::gourlay_psi() (psi^3 = Id verified).
-C-1464 (sedenion anticommutation). Epsilon splits SU(5) into SU(3) +
+C1464_SedenionAnticommutation.v states the anticommutation. Epsilon splits SU(5) into SU(3) +
 leptoquark (C-1463).
 
 ### Step 5: Topological Friction from Braid Associators
@@ -1588,11 +1598,12 @@ rather than unstated weaknesses discovered in peer review.
 **Parametric** = depends on the optimizer trade-off (Pareto frontier).
 
 **T1 (delta_CP, FALSIFIED)**: Sign systematics (8 combinations of selector
-swap, L/R multiplication, epsilon sign flip) confirm NO route to delta=195.
-The framework robustly predicts maximal CP violation (|sin(delta)| ~ 1).
+swap, L/R multiplication, epsilon sign flip) give no delta within 25 deg of 195:
+four give 86.9 deg, and four a matrix with theta_23 below 2 deg and |J| = 4.9e-6.
+The combinations with a usable matrix give maximal CP violation (|sin(delta)| ~ 1).
 PDG measures non-maximal (|sin(delta)| ~ 0.26). Three independent
 extraction methods agree: arg(-U_e3)=97.9, Jarlskog quartet=92.8,
-atan2 invariant=86.5 deg. (C-1498, C-1508)
+atan2 invariant=86.5 deg. (C-1498, C-1816)
 
 **T2 (J_CP, 3.9x excess)**: |J_CP| = 3.33e-2 is the kinematic maximum
 J_max = c12*s12*c23*s23*s13*c13^2, attained because delta ~ 90. The
@@ -2143,9 +2154,9 @@ C-1458: Electroweak mixing angle sin^2(theta_W) = 0.199
 C-1459: 3-blade ZD ratio = 3/2, friction quantized in 2*sqrt(2)
 C-1460: Gresnigt Cl(8) S_3 correspondence
 C-1461: Refuted full-octonion V_2(R^8) interpretation; scalar constraints are essential
-C-1462: SU(5) lepton-quark selector identity
+C-1462: Superseded by C-1810: the CKM up-type pair ties in the PMNS scan
 C-1463: Arithmetic inventory (Rocq boolean reflection)
-C-1464: Sedenion anticommutation: all 120 basis pairs anticommute
+C-1464: Superseded by C-1811: two-parameter psi coupling, theta_23 = 42.93 deg in PDG order
 C-1465: Sedenion sign 2-cochain reflection and finite associator-defect census
 C-1760: Equal octonion-half norms for four named vectors, including invertible e_1+e_9
 C-1466: Octonionic subalgebra closure: O_1, O_2, O_3 closed under multiplication
@@ -2160,15 +2171,15 @@ C-1474: V_6 Jacobian: epsilon-stable gradients, collinear in assessor space
 C-1475: V_6 solar pipeline: compositional, beta=0 exact, partition null result
 C-1476: V_6 constrained scan: g_12 100% in span{g_13,g_23}, linear injection insufficient
 C-1477: V_6 alpha-modulation: 10x gradient boost but rank-2 lock persists (42D->3D collapse)
-C-1478: V_6 TensorElementLift: rank broken (75.7%), theta_12 = 33.42 deg (0.02% PDG)
-C-1489: V_6 psi-eigenspace (0.25*I_6), no S_3-equivariant intertwiner, su(3) reducible
-C-1490: 2D constrained scan: (33.37, 8.52, 47.40) deg, all within 3.3% of PDG
+C-1478: Superseded by C-1812: rank broken (75.7%), theta_12 = 33.42, theta_23 = 42.93 deg
+C-1489: Superseded by C-1813: V_6 reducible under su(3), projected psi scalar -0.2215
+C-1490: Superseded by C-1814: 2D scan in PDG order ends at (31.39, 8.57, 50.91) deg
 C-1491: Joint 4D grid: (33.84, 8.56, 48.74) deg, all within 1.3% of PDG
 C-1492: Gauss-Newton 4D: (33.36, 8.54, 48.99) deg, all within 0.15% of PDG
 C-1493: Cariow sedenion mult analysis: WHT 122 muls vs 256 naive; NOT adopted (SIMD ILP)
 C-1494: Phase-only CP violation: |J_CP|=8.5e-3, delta=165 deg, angles within 1.5% PDG
 C-1495: CDDoubleTower Rocq: functor chain R->C->H->O->S->P, 42 theorems from 7 base proofs
-C-1496: 16D vs 6D J_k: null result, friction profiles have zero upper-block components
+C-1496: Superseded by C-1815: 16D and 6D J_k agree within 3% for five of seven embeddings
 C-1497: Joint 3D scan: |J_CP|=3.33e-2 = J_max (AMENDED: 3.9x > PDG |J|=8.6e-3), k=5
 C-1498: delta_CP = 93 deg (maximal CP, |sin|~1). PDG: 195 deg (non-maximal, |sin|~0.26)
 C-1499: Canonical scorecard: 17 observables, 3 epistemic bins (registry/scorecard.toml)
@@ -2180,7 +2191,7 @@ C-1504: Cardano eigensolver correctness and eigenvector phase canonicalization
 C-1505: Rephasing-invariant delta_CP extraction from matrix observables
 C-1506: Pathion V_k spectrum comparison; separate from M3IsAssociator.v
 C-1507: Cardano eigensolver polynomial identities in CardanoEigensolver.v
-C-1508: delta_CP sign systematics: Z_2 symmetry, maximal CP robust across 8 combinations
+C-1508: Superseded by C-1816: four of 8 sign combinations give 86.9 deg, four a collapsed matrix
 C-1509: Sign-nullity stratification: exact 1:1 balance at every CD dimension
 C-1510: Unnormalized pairs (e1+e10,e4-e15) and (e3+e10,e6-e15): numerical 16-by-32 product-Jacobian rank 16, kernel dimension 16 at pivot tolerance 1e-10; global geometry remains unadmitted
 C-1511: Bales sign 50% match, p-adic norm isotropy, A_3(Q_p) division status OPEN

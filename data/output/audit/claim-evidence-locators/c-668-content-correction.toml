@@ -1,0 +1,5 @@
+claim_id = "C-668"
+expected_statement = "Thesis 2 Power-Index Sensitivity Hierarchy: Velocity reduction from associator-coupled non-Newtonian flow depends strongly on power-law index. At alpha=100: n=1.2 gives 10.88% reduction, n=1.5 gives 3.52%, n=2.0 gives 0.30%. Lower power indices (closer to Newtonian n=1) produce stronger shear thickening, consistent with strain-rate-dependent viscosity enhancement being a first-order effect."
+expected_where_stated = "data/thesis_lab/thesis2_3d/thesis2_3d.toml"
+statement = "Thesis 2 Power-Index Sensitivity Hierarchy: Velocity reduction from associator-coupled non-Newtonian flow depends strongly on power-law index. At alpha=100: n=1.2 gives 10.88% reduction, n=1.5 gives 3.52%, n=2.0 gives 0.30%. Lower power indices (closer to Newtonian n=1) produce stronger shear thickening, consistent with strain-rate-dependent viscosity enhancement being a first-order effect."
+where_stated = "data/thesis_lab/thesis2_3d/thesis2_3d.toml; data/thesis_lab/thesis2_3d/thesis2_3d.toml is git blob 8105175a3e0cc8f8c4a5c98d7b3b26aae1f9172f"

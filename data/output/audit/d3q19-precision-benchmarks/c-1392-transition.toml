@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T09:19:55Z"
+transition_key = "c-1392-clause-differs-from-the-files"
+source_claim_id = "C-1392"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+exercised_falsifier = "Compare the recorded values of the cited files with the clause 'INT8 MRT with A-A streaming takes 76 MB at 128^3, half the VRAM of ping-pong storage'. A differing value falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "Both retained files list 76 MB at 128^3 for the INT8 kernels with two buffers, and 304 MB for the FP32 kernels with and without A-A streaming. They hold no A-A run below FP32, so the kernel that the claim ranks first has no run. The clause that MRT is free below FP16_H2 rests on C-1391; at FP32 with A-A streaming the MRT form is slower, 1979.22 against 2088.72 MLUPS."
+unresolved_assumptions = ["The benchmark was not run again; the files record one GPU and one day."]
+actor = "research"
+reason = "Retire the statement that its cited files contradict, and record what they hold."
+expected_source_state_sha256 = "2def2f6e5b48fff302a9b501aa36b9b9d09b25fa26fcff82f36a6397b9c13638"
+expected_claim_id_max = 1818
+
+[[successor]]
+proposal_key = "retained-throughput-by-precision-at-128"
+statement = "In the retained longer run at 128^3 the BGK pull kernels reach 5526.96 MLUPS at FP8_e4m3, 5410.38 at INT8, 5396.41 at FP8_e5m2, 3552.99 at INT16, 3419.57 at BF16 and 3378.52 at FP16; FP32 A-A streaming reaches 2153.86 and FP64 pull 653.78. A-A streaming below FP32 was not run, the files list no VRAM saving for it at FP32, and they do not measure accuracy."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Recorded output of cuda-precision-bench on 2026-03-16."
+required_falsifier = "A value in the retained file that differs from a stated one, or a retained A-A run below FP32, falsifies the statement."
+where_stated = ["data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv", "data/output/audit/d3q19-precision-benchmarks/cuda_mrt_sweep.csv", "data/output/audit/d3q19-precision-benchmarks/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-D3Q19-PRECISION-BENCHMARKS"]
+predecessor_relation_kind = "narrows"

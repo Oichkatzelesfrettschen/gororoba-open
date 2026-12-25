@@ -1,0 +1,5 @@
+claim_id = "C-814"
+expected_statement = "Complexified and dual sedenions remain non-division with zero-divisor structure."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (S-003, S-004)"
+statement = "Complexified and dual sedenions remain non-division with zero-divisor structure."
+where_stated = "registry/hypercomplex_taxonomy.toml (S-003, S-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b"

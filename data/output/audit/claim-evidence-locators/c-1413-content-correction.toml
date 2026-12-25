@@ -1,0 +1,5 @@
+claim_id = "C-1413"
+expected_statement = "Red-noise correction is neutral on synthetic null data: red_noise_corrected condition (data-driven gamma fit) produces detection_snr identical to CD_ZD_D16 baseline (mean_diff=0.0000, std_diff=0.0000) across all 3 regimes and 20 seeds. This confirms the correction only has effect when real astrophysical red-noise structure is present (as in E-183 real MaNGA data)."
+expected_where_stated = "experiments/manga_zd_null/models.py (RedNoiseCorrectedSearch class)"
+statement = "Red-noise correction is neutral on synthetic null data: red_noise_corrected condition (data-driven gamma fit) produces detection_snr identical to CD_ZD_D16 baseline (mean_diff=0.0000, std_diff=0.0000) across all 3 regimes and 20 seeds. This confirms the correction only has effect when real astrophysical red-noise structure is present (as in E-183 real MaNGA data)."
+where_stated = "experiments/manga_zd_null/models.py (RedNoiseCorrectedSearch class); experiments/manga_zd_null/models.py is git blob b085004980dd0482bddafd4d1576a9755264e4cb; experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f"

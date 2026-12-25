@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_relations
 [meta]
 surface = "typed predecessor and successor claim relations"
-relation_count = 152
+relation_count = 167
 relation_kinds = ["source_split", "implementation_split", "narrows", "refines", "supersedes"]
 
 [[relation]]
@@ -1070,3 +1070,108 @@ predecessor_claim_id = "C-1735"
 successor_claim_id = "C-1809"
 relation_kind = "narrows"
 transition_event_id = 255
+
+[[relation]]
+relation_id = 153
+predecessor_claim_id = "C-1462"
+successor_claim_id = "C-1810"
+relation_kind = "narrows"
+transition_event_id = 256
+
+[[relation]]
+relation_id = 154
+predecessor_claim_id = "C-1464"
+successor_claim_id = "C-1811"
+relation_kind = "narrows"
+transition_event_id = 257
+
+[[relation]]
+relation_id = 155
+predecessor_claim_id = "C-1478"
+successor_claim_id = "C-1812"
+relation_kind = "narrows"
+transition_event_id = 258
+
+[[relation]]
+relation_id = 156
+predecessor_claim_id = "C-1489"
+successor_claim_id = "C-1813"
+relation_kind = "narrows"
+transition_event_id = 259
+
+[[relation]]
+relation_id = 157
+predecessor_claim_id = "C-1490"
+successor_claim_id = "C-1814"
+relation_kind = "narrows"
+transition_event_id = 260
+
+[[relation]]
+relation_id = 158
+predecessor_claim_id = "C-1496"
+successor_claim_id = "C-1815"
+relation_kind = "narrows"
+transition_event_id = 261
+
+[[relation]]
+relation_id = 159
+predecessor_claim_id = "C-1508"
+successor_claim_id = "C-1816"
+relation_kind = "narrows"
+transition_event_id = 262
+
+[[relation]]
+relation_id = 160
+predecessor_claim_id = "C-1390"
+successor_claim_id = "C-1817"
+relation_kind = "narrows"
+transition_event_id = 263
+
+[[relation]]
+relation_id = 161
+predecessor_claim_id = "C-1391"
+successor_claim_id = "C-1818"
+relation_kind = "narrows"
+transition_event_id = 264
+
+[[relation]]
+relation_id = 162
+predecessor_claim_id = "C-1392"
+successor_claim_id = "C-1819"
+relation_kind = "narrows"
+transition_event_id = 265
+
+[[relation]]
+relation_id = 163
+predecessor_claim_id = "C-1411"
+successor_claim_id = "C-1820"
+relation_kind = "narrows"
+transition_event_id = 266
+
+[[relation]]
+relation_id = 164
+predecessor_claim_id = "C-1412"
+successor_claim_id = "C-1821"
+relation_kind = "narrows"
+transition_event_id = 267
+
+[[relation]]
+relation_id = 165
+predecessor_claim_id = "C-1417"
+successor_claim_id = "C-1822"
+relation_kind = "narrows"
+transition_event_id = 268
+
+[[relation]]
+relation_id = 166
+predecessor_claim_id = "C-1418"
+successor_claim_id = "C-1823"
+relation_kind = "narrows"
+transition_event_id = 269
+
+[[relation]]
+relation_id = 167
+predecessor_claim_id = "C-677"
+successor_claim_id = "C-1824"
+relation_kind = "narrows"
+transition_event_id = 270

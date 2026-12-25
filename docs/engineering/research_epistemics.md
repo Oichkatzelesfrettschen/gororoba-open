@@ -48,7 +48,7 @@ the result.
 | ----- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | Associator applied directly to a signal      | Structure-specific: scrambling the CD sign table at identical 1848-term support collapses ROC-AUC 0.8274 to 0.4750 (C-1632)                             |
 | 1     | Algebraically-selected wavenumbers, stacked  | Degenerate null: CD-ZD, G2 Aut(O) and Albert J3(O) each return SNR 0.29 and sl(2) returns 0.23 (C-1372); D=16 through 262144 return identical RMS (C-1366) |
-| 2     | 42 assessors -> Herm_3 -> mixing angles      | Fitted agreement at four free parameters through a lift proved non-S_3-equivariant, hence underivable from the algebra (C-1502, C-1489, C-1492)         |
+| 2     | 42 assessors -> Herm_3 -> mixing angles      | Fitted agreement at four free parameters through a lift proved non-S_3-equivariant, hence underivable from the algebra (C-1502, C-1813, C-1492)         |
 
 Rules:
 
@@ -64,8 +64,8 @@ Rules:
 - A lift that cannot be derived from the structure it expresses MUST
   be recorded as a construction with its free-parameter count, and
   MUST NOT be cited as evidence for that structure. C-1476 is the
-  obstruction (rank-2 Jacobian lock on the 42D->3D family), C-1478 the
-  construction that breaks it, C-1489 the concession that it is
+  obstruction (rank-2 Jacobian lock on the 42D->3D family), C-1812 the
+  construction that breaks it, C-1813 the concession that it is
   project-specific.
 
 `ClaimEvidenceSpec` in `provenance_store::claim_evidence` records maps by

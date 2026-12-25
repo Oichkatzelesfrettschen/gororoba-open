@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1622
+//! Total claims: 1637
 //!
 //! ## C-001
 //!
@@ -149,7 +149,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-28
 //! - Statement: "Wheels" (Carlstrom) are commutative monoid-based structures <H,0,1,+,*,/> with a total reciprocal operation and defining axioms (1)-(8) (Carlstrom 2001, Definition 1.1) that provide division-by-zero semantics without partiality.
-//! - Where stated: `docs/WHEELS_DIVISION_BY_ZERO.md`, convos "wheel" mentions
+//! - Where stated: `docs/WHEELS_DIVISION_BY_ZERO.md`, convos "wheel" mentions; docs/WHEELS_DIVISION_BY_ZERO.md is git blob 0b71fee29737cfe57fba5e75fcaedf53f54a51fb
 //! - What would verify/refute it:
 //!
 //! ## C-019
@@ -3293,7 +3293,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: Spontaneous four-wave mixing (SFWM) dominates in thin LN layers due to relaxed phase matching, enabling flat entangled photon sources.
-//! - Where stated: `docs/BIBLIOGRAPHY.md` (Son & Chekhova 2026), `data/papers/corpus/arxiv_2601.23137v1_son_chekhova_2026_sfwm_thin_layer.pdf`, `src/scripts/analysis/c411_sfwm_thin_layer_check.py`, `tests/test_c411_sfwm_thin_layer.py`
+//! - Where stated: `docs/BIBLIOGRAPHY.md` (Son & Chekhova 2026), `data/papers/corpus/arxiv_2601.23137v1_son_chekhova_2026_sfwm_thin_layer.pdf`, `src/scripts/analysis/c411_sfwm_thin_layer_check.py`, `tests/test_c411_sfwm_thin_layer.py`; docs/BIBLIOGRAPHY.md is git blob ac6dba43893f79f8a2a6756476ac27c0431b09a8; src/scripts/analysis/c411_sfwm_thin_layer_check.py is git blob 2168e65776ec8f572069ae5f79020f237d690b26; tests/test_c411_sfwm_thin_layer.py is git blob 7d2f642bef9f3f39ececdcbdbeee8e379c36bfa9
 //! - What would verify/refute it:
 //!
 //! ## C-412
@@ -5349,7 +5349,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: Thesis 2 Power-Index Sensitivity Hierarchy: Velocity reduction from associator-coupled non-Newtonian flow depends strongly on power-law index. At alpha=100: n=1.2 gives 10.88% reduction, n=1.5 gives 3.52%, n=2.0 gives 0.30%. Lower power indices (closer to Newtonian n=1) produce stronger shear thickening, consistent with strain-rate-dependent viscosity enhancement being a first-order effect.
-//! - Where stated: data/thesis_lab/thesis2_3d/thesis2_3d.toml
+//! - Where stated: data/thesis_lab/thesis2_3d/thesis2_3d.toml; data/thesis_lab/thesis2_3d/thesis2_3d.toml is git blob 8105175a3e0cc8f8c4a5c98d7b3b26aae1f9172f
 //! - What would verify/refute it:
 //!
 //! ## C-669
@@ -5381,7 +5381,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: Algebraic Optimization Trapped by Associator Basin: Without neural initialization, coordinate descent from the algebraic associator achieves only 0.23% violation reduction (2.500->2.494, 37 accepted steps out of 2500). The associator is a local minimum in the 65536-dimensional correction tensor space. Neural initialization escapes this basin, enabling 78% reduction.
-//! - Where stated: data/evidence/e029_algebraic/e029_neural_homotopy.toml, data/evidence/e029_neural_homotopy.toml
+//! - Where stated: data/evidence/e029_algebraic/e029_neural_homotopy.toml, data/evidence/e029_neural_homotopy.toml; data/evidence/e029_algebraic/e029_neural_homotopy.toml is git blob a608742fb6955f46e16087217dc9180a061c16fa; data/evidence/e029_neural_homotopy.toml is git blob 9625a0b3485434c901f8149e2ce28549de393504
 //! - What would verify/refute it:
 //!
 //! ## C-673
@@ -5389,7 +5389,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: Neural Correction Tensor Perturbation Robustness: At 5% noise perturbation of the sedenion multiplication table, the neural model's pentagon violation increases only 10.5% (from 0.547 to 0.604). At 10% noise, only 10.2% of table entries change. The correction tensor is robust to small algebraic perturbations.
-//! - Where stated: data/evidence/e029_perturb/e029_neural_homotopy.toml
+//! - Where stated: data/evidence/e029_perturb/e029_neural_homotopy.toml; data/evidence/e029_perturb/e029_neural_homotopy.toml is git blob 067f27ecd13330ae32730338c78cb2ae748a31c0; data/evidence/e029_neural_homotopy.toml is git blob 9625a0b3485434c901f8149e2ce28549de393504
 //! - What would verify/refute it:
 //!
 //! ## C-674
@@ -5397,7 +5397,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-12
 //! - Statement: Synthesis Engine 4/4 Gate Pass: All four grand synthesis theses pass their falsification gates in the thesis synthesis-engine orchestrator. T1: Spearman r=-1.0 (threshold 0.5), T2: viscosity ratio 1.254 (threshold 1.05), T3: optimization reduces violation (ratio<1.0), T4: R^2=0.995 gamma=-2.41 (threshold 0.60). The four theses form a coherent physics synthesis connecting CD algebra to continuum observables.
-//! - Where stated: data/evidence/synthesis_final/synthesis_summary.toml
+//! - Where stated: data/evidence/synthesis_final/synthesis_summary.toml; data/evidence/synthesis_final/synthesis_summary.toml is git blob 34c6e4e39e7743e841c6c665d033ccba553df1f8
 //! - What would verify/refute it:
 //!
 //! ## C-675
@@ -5405,7 +5405,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: E-027 Multi-Scale GPU Convergence: Imbalance-velocity anti-correlation is robust across 4 grid scales (16^3 to 128^3, 4K to 2M cells). Best Spearman correlation at lambda=10: -0.976 (16^3), -1.000 (32^3), -0.999 (64^3), -0.998 (128^3). Pearson r > -0.999 at all scales. The signal does not weaken with grid refinement.
-//! - Where stated: data/e027/v2/e027_v2_128cubed.toml
+//! - Where stated: data/e027/v2/e027_v2_128cubed.toml; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e
 //! - What would verify/refute it:
 //!
 //! ## C-676
@@ -5413,12 +5413,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: GPU Guo Forcing Validation: CUDA D3Q19 solver with Guo forcing scheme produces Kolmogorov flow with velocity scaling v_max ~ N^(2/3): 0.008 (16^3), 0.032 (32^3), 0.087 (64^3), 0.128 (128^3). Matches expected Kolmogorov physics. Streaming bug and double-conversion bug fixed.
-//! - Where stated: data/e027/v2/e027_v2_64cubed.toml
+//! - Where stated: data/e027/v2/e027_v2_64cubed.toml; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41
 //! - What would verify/refute it:
 //!
 //! ## C-677
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-13
 //! - Statement: TX-2 Null Result at All Grid Scales: The viscosity-to-filtration cross-thesis (T2 x T4) produces 'Undetermined' latency law classification at 16^3, 32^3, and 64^3 grids. Gamma values range 0.10-0.14, insufficient for power-law or exponential classification. Kolmogorov shear produces smooth velocity gradients incompatible with sharp return-time structures. Documented negative result.
 //! - Where stated: data/thesis_lab/tx2/grid64/tx2_report.toml
@@ -5429,7 +5429,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Kubo Drude Weight Onset Catastrophe: Any nonzero Cayley-Dickson interpolation (lambda > 0) causes a 44x collapse of the spin Drude weight D_S in a dim=8 imbalanced Heisenberg chain at T=0.5. The ballistic transport fraction drops from 33% to below 1% at lambda=0.02. This is a first-principles quantum phase transition from ballistic to diffusive transport driven by algebraic imbalance.
-//! - Where stated: data/kubo_transport/coupling_analysis.toml
+//! - Where stated: data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84
 //! - What would verify/refute it:
 //!
 //! ## C-679
@@ -5437,7 +5437,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Imbalance Attractor Kubo Enhancement: At the Cayley-Dickson imbalance attractor imbalance f=3/8=0.375, the Drude weight suppression ratio g(lambda) = D_S(0)/D_S(lambda) equals 83.4x for dim=8 at T=0.5. This provides first-principles physical grounding for the imbalance attractor coupling strength previously derived from algebraic arguments alone.
-//! - Where stated: data/kubo_transport/coupling_analysis.toml
+//! - Where stated: data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84
 //! - What would verify/refute it:
 //!
 //! ## C-680
@@ -5445,7 +5445,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Full CD Kubo Enhancement Upper Bound: At lambda=1.0 (full octonion algebra, f_CD=0.5429), the Drude weight suppression ratio reaches g=216x for dim=8 at T=0.5. This is the maximum first-principles viscosity enhancement achievable from Cayley-Dickson algebraic imbalance. Exponential fit R^2=0.89 captures the trend but misses level-crossing oscillations; lookup table interpolation is the correct coupling method.
-//! - Where stated: data/kubo_transport/coupling_analysis.toml
+//! - Where stated: data/kubo_transport/coupling_analysis.toml; data/kubo_transport/coupling_analysis.toml is git blob 8a7bbfc97f7a6b348d884fdd582f4bf3a8376e84
 //! - What would verify/refute it:
 //!
 //! ## C-681
@@ -5461,7 +5461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Integrable Heisenberg Chain Fully Ballistic: At alpha=0 (pure nearest-neighbor Heisenberg chain), the ballistic fraction B = D_S / I0_S = 1.000000, confirming fully ballistic spin transport for the integrable model at N=10, B=3.0, T=0.1. All spin spectral weight resides in the Drude peak.
-//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml
+//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60
 //! - What would verify/refute it:
 //!
 //! ## C-683
@@ -5469,7 +5469,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: D_S Enhancement in Polarized Regime: The spin Drude weight D_S increases 30,778x from alpha=0 to alpha=1.1 for the N=10 J1-J2 chain at B=3.0, T=0.1. This is a finite-size + strong-field effect: the magnetic field polarizes the chain, gapping excitations. Increasing J2 competes with polarization, creating low-energy spin excitations and larger D_S.
-//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml
+//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60
 //! - What would verify/refute it:
 //!
 //! ## C-684
@@ -5485,7 +5485,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Published Benchmark: Integrable Ballistic Fraction Exact Match. Our N=10 B=3.0 T=0.1 computation yields B(alpha=0) = 1.000000, exactly matching the theoretical prediction of Castella, Zotos, Prelovsek PRL 74, 972 (1995) that the spin-1/2 XXX Heisenberg chain has D_S = I0_S (fully ballistic transport). This validates the Kubo transport implementation.
-//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml
+//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60
 //! - What would verify/refute it:
 //!
 //! ## C-686
@@ -5493,7 +5493,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Published Benchmark: Polarized-Regime Enhancement Consistent with Varma Mechanism. The 30,778x D_S enhancement with imbalance at B=3.0 is physically consistent with the interaction-induced Drude weight enhancement mechanism of Varma & Sanchez PRB 92, 195143 (2015), where interactions suppress imbalance effects at intermediate coupling, producing non-monotonic transport behavior. At B>>J, field polarization gaps excitations; J2 competes with polarization, reopening low-energy channels.
-//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml
+//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60
 //! - What would verify/refute it:
 //!
 //! ## C-687
@@ -5501,7 +5501,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Published Benchmark: C_V Crossover Shifted by Strong Field. The specific heat peak occurs at alpha=0.80 in our B=3.0, T=0.1, N=10 data, compared to the Okamoto-Nomura critical point alpha_c = 0.2411 at B=0 (PLA 169, 433, 1992). The strong magnetic field shifts the imbalance crossover to higher alpha, consistent with field-induced modification of the singlet-triplet gap structure.
-//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml
+//! - Where stated: data/kubo_transport/validation/j1j2_validation_report.toml; data/kubo_transport/validation/j1j2_validation_report.toml is git blob 2f577d97c3689bf84c074e559bd308620e7bed60
 //! - What would verify/refute it:
 //!
 //! ## C-688
@@ -5509,7 +5509,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: Canonical Transport Benchmark Dataset: 12 published benchmark values, 6 Bethe ansatz D_s(T=0) reference curves, 10 Karrasch DMRG finite-T Drude weights, 12 Heidrich-Meisner finite-size scaling ratios, 8 Stolpp effective mass values, 10 Stolpp K_th ratios at saturation, 9 Stolpp ED high-magnetization points, and 9 Stolpp ED low-magnetization contrast points encoded as machine-readable TOML in published_transport_benchmarks.toml. Covers 8 papers from Shastry-Sutherland PRL 65 (1990) through Stolpp PRB 99 (2019).
-//! - Where stated: data/kubo_transport/validation/published_transport_benchmarks.toml
+//! - Where stated: data/kubo_transport/validation/published_transport_benchmarks.toml; data/kubo_transport/validation/published_transport_benchmarks.toml is git blob dbd1939f8309f4007e704fb377c25ff2e9fdbb8c
 //! - What would verify/refute it:
 //!
 //! ## C-689
@@ -5533,7 +5533,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-14
 //! - Statement: Intake batch RI-2026-02-14-hypercomplex-news currently has 34 entries with 31 resolved source mappings and exactly 3 unresolved mappings (RI-026, RI-027, RI-032), all tied to aggregator video payloads lacking direct DOI/arXiv links in the intake record.
-//! - Where stated: registry/research_intake_2026_02_14.toml
+//! - Where stated: registry/research_intake_2026_02_14.toml; registry/research_intake_2026_02_14.toml is git blob b50526e4c073639eb3afb8272e627aa8612344f7
 //! - What would verify/refute it:
 //!
 //! ## C-692
@@ -5541,7 +5541,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-14
 //! - Statement: Primary-source mapping candidate: RI-028 ('inside-out system' aggregator headline) maps to DOI 10.1126/science.adl2348.
-//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-013), registry/research_intake_2026_02_14.toml (RI-028)
+//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-013), registry/research_intake_2026_02_14.toml (RI-028); registry/hypercomplex_taxonomy_promotion.toml is git blob 617d7f763cde217d38b560b1f3badac0e7d84b44; registry/research_intake_2026_02_14.toml is git blob 8f865c8cd298edde43655d6a575a06b415678adc
 //! - What would verify/refute it:
 //!
 //! ## C-693
@@ -5549,7 +5549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-14
 //! - Statement: Primary-source mapping candidate: RI-030/RI-031 ('magic particles' coverage chain) maps to DOI 10.1103/PhysRevD.110.116016.
-//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-014), registry/research_intake_2026_02_14.toml (RI-030, RI-031)
+//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-014), registry/research_intake_2026_02_14.toml (RI-030, RI-031); registry/hypercomplex_taxonomy_promotion.toml is git blob 617d7f763cde217d38b560b1f3badac0e7d84b44; registry/research_intake_2026_02_14.toml is git blob 8f865c8cd298edde43655d6a575a06b415678adc
 //! - What would verify/refute it:
 //!
 //! ## C-694
@@ -5557,7 +5557,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-14
 //! - Statement: Primary-source mapping candidate: RI-033 maps to Nature DOI 10.1038/s41586-025-09917-9.
-//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-015), registry/research_intake_2026_02_14.toml (RI-033)
+//! - Where stated: registry/hypercomplex_taxonomy_promotion.toml (HCTP-015), registry/research_intake_2026_02_14.toml (RI-033); registry/hypercomplex_taxonomy_promotion.toml is git blob 617d7f763cde217d38b560b1f3badac0e7d84b44; registry/research_intake_2026_02_14.toml is git blob 8f865c8cd298edde43655d6a575a06b415678adc
 //! - What would verify/refute it:
 //!
 //! ## C-695
@@ -6477,7 +6477,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Biquaternions H tensor C are associative but lose division over real embedding due to zero divisors.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-004)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b
 //! - What would verify/refute it:
 //!
 //! ## C-810
@@ -6485,7 +6485,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Dual quaternions inherit zero divisors from dual-number coefficients.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-005)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-005); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b
 //! - What would verify/refute it:
 //!
 //! ## C-811
@@ -6517,7 +6517,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Complexified and dual sedenions remain non-division with zero-divisor structure.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (S-003, S-004)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (S-003, S-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b
 //! - What would verify/refute it:
 //!
 //! ## C-815
@@ -6533,7 +6533,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Chingon, routon, and voudon labels map to 64, 128, and 256 dimensions in the same ladder.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (P-002, P-003, P-004)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (P-002, P-003, P-004); registry/hypercomplex_taxonomy.toml is git blob ee44c4f9246512fd39844dd8f4021666a74b009b
 //! - What would verify/refute it:
 //!
 //! ## C-817
@@ -9997,7 +9997,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-16
 //! - Statement: CPU D3Q19 LBM on Ryzen 5600X3D (96 MB V-Cache) is compute-bound, not memory-bound. Evidence: (1) MLUPS nearly flat across 32^3/64^3/128^3 (3.8/4.2/3.5), (2) perf stat IPC=2.24 with L1 miss rate=2.7% and cache miss rate=14.6%, (3) 3124 instructions per cell-update confirming FMA-chain latency is the bottleneck. The V-Cache prevents L3 miss penalties but cannot accelerate FMA throughput. Optimization path: AVX2 f64x4 vectorization of the feq/collision loop (4x theoretical), not cache tiling.
-//! - Where stated: data/benchmarks/cpu_lbm_baseline.csv + perf stat output (cpu-lbm-bench, 2026-03-16)
+//! - Where stated: data/output/audit/d3q19-precision-benchmarks/cpu_lbm_baseline.csv + perf stat output (cpu-lbm-bench, 2026-03-16)
 //! - What would verify/refute it:
 //!
 //! ## C-1389
@@ -10005,12 +10005,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-16
 //! - Statement: CUDA shared-memory tiled D3Q19 LBM (8x8x4 tile) is a net negative on Ada Lovelace at grids <=128^3. Evidence from nsys profiling at 128^3: lbm_step_soa_tiled avg=1870 us (2.01x slower than aa at 928 us), lbm_step_soa_mrt_tiled avg=1895 us (2.04x slower). The RTX 4070 Ti 48 MB L2 cache makes hardware prefetch more efficient than manual LDS tiling for contiguous SoA memory. __syncthreads() overhead and potential bank conflicts dominate. Recommendation: use tiled only at 256^3+ where L2 misses exceed prefetch capacity.
-//! - Where stated: data/benchmarks/nsys/cuda_parity_20260316_093257.nsys-rep (nsys profile, 2026-03-16)
+//! - Where stated: data/output/audit/d3q19-precision-benchmarks/nsys_kernel_times.tsv (nsys profile, 2026-03-16)
 //! - What would verify/refute it:
 //!
 //! ## C-1390
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-16
 //! - Statement: A-A streaming is the Pareto-optimal D3Q19 kernel variant on Ada at 128^3 FP32: 2154 MLUPS at 79.7% of 504 GB/s peak bandwidth, half VRAM of ping-pong (304 MB vs 608 MB). nsys-confirmed avg kernel time 928 us/step vs standard push 1018 us, pull 949 us, MRT 966 us. Further software optimization is mathematically impossible without precision reduction (FP16 pull achieves 3532 MLUPS by halving bytes/cell). The CUDA/CPU speedup at FP64 128^3 is 166.4x (589 vs 3.5 MLUPS), increasing with grid size due to CPU being compute-bound while GPU is memory-bound.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv + data/benchmarks/parity_report.md (2026-03-16)
@@ -10018,7 +10018,7 @@
 //!
 //! ## C-1391
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-16
 //! - Statement: MRT collision is FASTER than BGK in 7/9 CUDA precision tiers at 128^3 on Ada SM 8.9. MRT/BGK MLUPS ratios: FP8_e5m2_SoA 2.89x (5442 vs 1883), INT8_SoA 1.84x (5142 vs 2789), FP8_e4m3_SoA 1.60x (5210 vs 3265), BF16_SoA 1.26x (3260 vs 2597), FP16_SoA 1.08x (3486 vs 3240), INT16_SoA 1.02x (3397 vs 3316), FP64_SoA 2.29x (398 vs 174). Only FP16_H2 shows MRT slowdown (0.91x). Mechanism: in memory-bound regimes, MRT's 722 FMA/cell (vs BGK's 57) fill pipeline bubbles that were idle during memory stalls, improving warp scheduler utilization (latency hiding). The conventional wisdom that MRT is slower than BGK is falsified for Ada Lovelace LBM at production grid sizes.
 //! - Where stated: data/benchmarks/cuda_mrt_sweep.csv (cuda-precision-bench, 2026-03-16)
@@ -10026,7 +10026,7 @@
 //!
 //! ## C-1392
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-16
 //! - Statement: Formal kernel decision table for Ada SM 8.9 D3Q19 LBM at grid <= 256^3. Three compounding optimizations: (1) A-A streaming MANDATORY -- halves VRAM, prevents register-induced occupancy starvation (C-1389/C-1390). (2) MRT collision FREE for all tiers below FP16_H2 -- 722 FMA/cell fills memory-stall pipeline bubbles (C-1391). (3) Low-precision storage: INT8_SoA MRT A-A is Pareto-optimal (predicted 5000+ MLUPS, 76 MB at 128^3, 317 MB at 256^3). Recommended configurations ranked: Tier 1 (max throughput): INT8_SoA MRT A-A -- 5142 MLUPS at MRT, half VRAM vs ping-pong. Tier 2 (max throughput, float): FP8_e4m3_SoA MRT A-A -- 5210 MLUPS, lower quantization noise than INT8. Tier 3 (balanced accuracy): FP16_SoA MRT -- 3486 MLUPS, 10-bit mantissa for moderate-Re flows. Tier 4 (high accuracy): FP32 MRT A-A -- 1979 MLUPS, full f32 precision. Tier 5 (validation): FP64 SoA MRT -- 398 MLUPS, reference precision. NEVER use tiled variants on Ada (C-1389 + __launch_bounds__(256,2) experiment proves smem demotion to local memory).
 //! - Where stated: data/benchmarks/cuda_mrt_sweep.csv + C-1389/C-1390/C-1391 evidence chain (2026-03-16)
@@ -10178,7 +10178,7 @@
 //!
 //! ## C-1411
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-17
 //! - Statement: Synthetic MaNGA pipeline validation: 11 conditions x 3 regimes x 20 seeds = 660 runs on N=6992 synthetic galaxies produce zero false positives (all SNR << 2.0, range 0.471-0.486 for algebraic conditions). The analysis pipeline used for E-183/E-184 real-data null results does not hallucinate signals on synthetic null data.
 //! - Where stated: experiments/manga_zd_null/main.py, experiments/manga_zd_null/results.json
@@ -10186,7 +10186,7 @@
 //!
 //! ## C-1412
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-17
 //! - Statement: Injection recovery anti-correlation: injecting ZD-wavenumber signals at alpha=0.004, 0.01, and 0.05 into synthetic MaNGA galaxies produces NEGATIVE delta_snr (mean_diff vs baseline: +0.011, +0.009, -0.001 respectively). The exp(-x) injection envelope concentrates power at x~0.5 where baryonic systematics dominate (+5% bulge excess), causing destructive interference. Even alpha=5.0 (1250x SKA threshold) yields delta_snr=+0.17, below recovery threshold of 2.0.
 //! - Where stated: experiments/manga_zd_null/models.py (InjectionRecovery class), experiments/manga_zd_null/results.json
@@ -10197,7 +10197,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-17
 //! - Statement: Red-noise correction is neutral on synthetic null data: red_noise_corrected condition (data-driven gamma fit) produces detection_snr identical to CD_ZD_D16 baseline (mean_diff=0.0000, std_diff=0.0000) across all 3 regimes and 20 seeds. This confirms the correction only has effect when real astrophysical red-noise structure is present (as in E-183 real MaNGA data).
-//! - Where stated: experiments/manga_zd_null/models.py (RedNoiseCorrectedSearch class)
+//! - Where stated: experiments/manga_zd_null/models.py (RedNoiseCorrectedSearch class); experiments/manga_zd_null/models.py is git blob b085004980dd0482bddafd4d1576a9755264e4cb; experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f
 //! - What would verify/refute it:
 //!
 //! ## C-1414
@@ -10213,7 +10213,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-17
 //! - Statement: Robustness convergence: three successive REFINE iterations of the MaNGA ZD synthetic validation (E-192) produce identical primary metric values. The sl2_partner/mass_Q3 condition converges to detection_snr_mean = 0.4704 +/- 0.0070 across 20 seeds. Full_sample Fourier conditions cluster at 0.4675-0.4825 across all 3 iterations. This convergence is not a pipeline bug: it is the analytic fixed point of a deterministic analysis on synthetic null data with fixed baryonic systematics (+5% bulge, -12% cusp, +5% IFU edge). Further REFINE iterations on the same pipeline and data cannot change this value.
-//! - Where stated: experiments/manga_zd_null/results.json, experiments/manga_zd_null/main.py
+//! - Where stated: experiments/manga_zd_null/results.json, experiments/manga_zd_null/main.py; experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f
 //! - What would verify/refute it:
 //!
 //! ## C-1416
@@ -10221,12 +10221,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-17
 //! - Statement: Ablation separation: the no_harmonics_ablation condition (peak-to-RMS metric without Fourier decomposition) produces detection_snr = 2.270 +/- 0.040 (full_sample), 2.333 +/- 0.054 (face_on), 2.395 +/- 0.084 (mass_Q3). This is 4.7x higher than the CD_ZD_D16 Fourier SNR of 0.480 +/- 0.003. The separation confirms that Fourier projection at algebraic wavenumbers reduces the effective noise floor relative to broadband peak detection, and validates the no_harmonics condition as a functioning positive control.
-//! - Where stated: experiments/manga_zd_null/results.json
+//! - Where stated: experiments/manga_zd_null/results.json; experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f
 //! - What would verify/refute it:
 //!
 //! ## C-1417
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-17
 //! - Statement: Cross-regime stability: all 11 conditions produce consistent detection_snr across the 3 distribution-shift regimes (full_sample, face_on, mass_Q3). For Fourier-based algebraic conditions (CD_ZD_D16, G2_Aut_O, Albert_J3O, sl2_partner), the maximum regime-to-regime spread is 0.012 (Albert_J3O: 0.479-0.483). For the no_harmonics_ablation, the spread is 0.125 (2.270-2.395), proportionally consistent at 5.5%. The null result is robust to sample composition including face-on selection and mass quartile restriction.
 //! - Where stated: experiments/manga_zd_null/results.json
@@ -10234,7 +10234,7 @@
 //!
 //! ## C-1418
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-17
 //! - Statement: Random wavenumber control: 7 wavenumbers drawn uniformly from [0.5, 7.0] with seed=314159 produce detection_snr = 0.482 +/- 0.003 (full_sample), statistically indistinguishable from the algebraically-motivated CD_ZD_D16 wavenumbers (0.480 +/- 0.003). Paired difference: +0.0018 +/- 0.0001. No particular set of wavenumbers in this frequency range has privileged access to the residual structure at x = 0.5-1.35 r/r_s. The null result is wavenumber-independent.
 //! - Where stated: experiments/manga_zd_null/results.json
@@ -10269,7 +10269,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-18
 //! - Statement: H4 cross-algebra mutual information FALSIFIED as ZD-selective: KSG MI estimator (k=5 neighbors, unit-circle phase embedding) shows strong algebra-universal dependence across all 6 cross-algebra pairs. MI ranges from 2.82 nats (J3O vs sl2) to 4.45 nats (CD-ZD vs G2), with Pearson correlations r=0.85-0.96 confirming overwhelmingly linear coupling. No selective cross-algebraic pattern detected: all pairs show similar MI magnitude. NMI normalization fails due to negative differential entropy on compact circular domain (artifact, not physical). The quasi-degeneracy (rho > 0.97 from E-184) extends to the full non-linear dependence structure.
-//! - Where stated: src/ghost_stats/mutual_information_phase.py
+//! - Where stated: src/ghost_stats/mutual_information_phase.py; src/ghost_stats/mutual_information_phase.py is git blob 1e2048ec47dd8b4d8f68366a60dc9690b456e0b5
 //! - What would verify/refute it:
 //!
 //! ## C-1423
@@ -10285,7 +10285,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-18
 //! - Statement: P2 GP model comparison: Matern-only kernel (Model A, LML=-20.48) outperforms Matern+Periodic kernel (Model B, LML=-20.54, Delta=-0.064, Bayes factor=0.94). Adding a periodic component at CD-ZD frequency makes the fit WORSE due to complexity penalty. The optimized periodicity drifted to 4.77 (predicted 7.0), confirming no period-7 structure exists. A smooth baryonic model with Matern length_scale=0.056 (comparable to bin spacing 0.048) captures all structure in the 16-bin stacked residual.
-//! - Where stated: src/ghost_stats/gp_model_comparison.py
+//! - Where stated: src/ghost_stats/gp_model_comparison.py; src/ghost_stats/gp_model_comparison.py is git blob de373b1e8fb0873d5062678b69846e0a11631925
 //! - What would verify/refute it:
 //!
 //! ## C-1425
@@ -10405,7 +10405,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-18
 //! - Statement: Cross-algebra mutual information: all 6 pairwise NMI=0.000 (KSG estimator, k=5). Raw MI ranges 2.8-4.4 nats. Linear correlation (Pearson r) ranges 0.848-0.958. Despite high linear correlation (algebra degeneracy), there is zero non-linear coupling between framework DFT phases. FALSIFICATION: no hidden dependencies beyond linear correlation.
-//! - Where stated: src/ghost_stats/mutual_information_phase.py
+//! - Where stated: src/ghost_stats/mutual_information_phase.py; src/ghost_stats/mutual_information_phase.py is git blob 1e2048ec47dd8b4d8f68366a60dc9690b456e0b5
 //! - What would verify/refute it:
 //!
 //! ## C-1440
@@ -10549,7 +10549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: PMNS neutrino mixing matrix from selector pair scan: charged lepton pair (e_11,e_12) and neutrino pair (e_7,e_8) gives theta_13=8.64 deg (PDG 8.54, 1.2% error), theta_12=29.2 deg (PDG 33.4, 13% error), theta_23=32.3 deg (PDG 49.0, 34% error). The PMNS/CKM theta_13 ratio is 39.3 (observed 39.9, within 1.6%).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_pmns_selector_pair_scan
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_pmns_selector_pair_scan
 //! - What would verify/refute it:
 //!
 //! ## C-1458
@@ -10557,7 +10557,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: Electroweak mixing angle from associator flux ratio: SU(2) total flux / SU(3) total flux = 0.529 across three generations gives sin^2(theta_W)=0.199 (PDG 0.231, 14% error). SU(2) flux is generation-independent (8.49 per generation) while SU(3) flux varies (19.80, 11.31, 16.97), reflecting the structural asymmetry between weak and color sectors.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_electroweak_mixing_angle_from_associator_flux
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_electroweak_mixing_angle_from_associator_flux
 //! - What would verify/refute it:
 //!
 //! ## C-1459
@@ -10586,7 +10586,7 @@
 //!
 //! ## C-1462
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-21
 //! - Statement: The charged lepton CKM-optimal selector (e_11,e_12) is identical to the CKM up-type selector, confirming the SU(5) prediction that charged leptons partner with up-type quarks. The neutrino selector (e_7,e_8) belongs to the lower CD-doubling block, while quark selectors occupy the upper block -- a structural prediction of the sedenion algebra.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_pmns_selector_pair_scan
@@ -10602,7 +10602,7 @@
 //!
 //! ## C-1464
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-21
 //! - Statement: PMNS neutrino mixing angle theta_23 = 47.1 deg (PDG 49.0, 3.9% error) achieved via psi-automorphism off-diagonal coupling with two independent parameters alpha_ch=3.75, alpha_nu=1.30. The psi overlap/norm ratio of -0.5 = cos(2*pi/3) confirms the S3 120-degree rotation directly drives atmospheric mixing. Previous diagonal-only approach was limited to 32.3 deg.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_pmns_offdiag_two_param
@@ -10685,7 +10685,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 Jacobian solar selectivity: the 6D orthogonal complement of B/C column space in X incidence matrix (rank=6, all SV=3.420) has epsilon-stable finite-difference gradients (angular deviation <0.1 deg across eps=0.01/0.05/0.1). Gradients g_12, g_13, g_23 are nearly collinear in V_6, so no unit direction achieves positive solar selectivity S(u) = |g_12.u| - 10|g_13.u| - 3|g_23.u| under the default (12/12/6) assessor partition.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_jacobian_solar_selectivity
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_jacobian_solar_selectivity
 //! - What would verify/refute it:
 //!
 //! ## C-1475
@@ -10693,7 +10693,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 solar correction pipeline: compositional construct_pmns_matrices_two_param -> apply_v6_perturbation -> eigendecompose pipeline verified. beta=0 recovery exact. 1D scan along optimal V_6 direction (t in [-10,10]) shows theta_12 shift < 0.04 deg, theta_13 locked within 0.006 deg, confirming that the default AssessorToFlavorMap (12/12/6) partition does not couple V_6 to generation-discriminant eigenvalue sensitivity. The pipeline infrastructure is correct; the assessor-to-flavor mapping needs revision for solar selectivity.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_solar_1d_scan
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_solar_1d_scan
 //! - What would verify/refute it:
 //!
 //! ## C-1476
@@ -10701,7 +10701,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 constrained solar scan: under FlavorLift maps that factor through a 3D generation-scalar intermediate (DirectOffDiagonalLift, AssessorToFlavorMap), the PMNS angle Jacobian has at most rank 2 in V_6. Gram-Schmidt residual fraction = 4.57e-5 (DirectOffDiagonal) to 5.18e-4 (alpha-modulation). This is a no-go for the current 42D->3D lift family, not for all conceivable V_6 couplings. SUPERSEDED by C-1478: the 42D->6D TensorElementLift breaks the lock (residual 75.7%).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_constrained_solar_scan
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_constrained_solar_scan; crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_alpha_modulated_jacobian; crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_tensor_element_lift_jacobian
 //! - What would verify/refute it:
 //!
 //! ## C-1477
@@ -10709,12 +10709,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 alpha-modulation: nonlinear exponential modulation of psi coupling strengths alpha_ch/alpha_nu via V_6 field increases gradient magnitudes 10x (|g_12| = 37.9 vs 3.3) but preserves the rank-2 Jacobian lock under the 42D->3D generation-factor partition. Residual fraction = 5.18e-4. The lock is specific to FlavorLift maps that collapse 42 assessors to 3 generation scalars. SUPERSEDED by C-1478.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_alpha_modulated_jacobian
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_alpha_modulated_jacobian; crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_constrained_solar_scan; crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_tensor_element_lift_jacobian
 //! - What would verify/refute it:
 //!
 //! ## C-1478
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 solar angle correction via TensorElementLift: 42D->6D tensor partition (6 blocks of 7 assessors, one per independent element of Herm_3) breaks the rank-2 Jacobian lock. Residual fraction = 75.7% (g_12 is 75.7% outside the {g_13, g_23} constraint plane). Constrained Gram-Schmidt direction achieves g_13.u = 5.7e-15, g_23.u = 2.6e-15 (machine-zero reactor/atmospheric leakage). 1D scan at t=2.47: theta_12 = 33.42 deg (PDG 33.41, 0.02% error), theta_13 = 8.63 deg (1.05%), theta_23 = 47.08 deg (3.93%). All three PMNS angles now within 4% of PDG.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_tensor_element_lift_jacobian
@@ -10802,7 +10802,7 @@
 //!
 //! ## C-1489
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 representation analysis: (1) SU(3) stabilizer acts nontrivially on V_6 (all 8 generators have identical Frobenius norm 0.436). V_6 is REDUCIBLE under su(3) (Casimir not proportional to I, diagonal average -0.254, off-diagonal max 0.063). (2) psi (S_3 generator) acts as SCALAR 0.25*I_6 on V_6 -- V_6 is a psi-eigenspace. Since Sym_3(R) has psi eigenvalues {1, omega, omega^2}, no S_3-equivariant intertwiner exists. TensorElementLift cannot be derived as an S_3-equivariant map; it is a project-specific construction.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_intertwiner_analysis, test_s3_intertwiner_analysis
@@ -10810,7 +10810,7 @@
 //!
 //! ## C-1490
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-21
 //! - Statement: V_6 2D constrained scan: two orthogonal constrained directions in V_6 (solar + atmospheric, machine-precise orthogonality 2.8e-17) optimize theta_12 AND theta_23 simultaneously while locking theta_13. 4-parameter model (alpha_ch=3.75, alpha_nu=1.30, t_solar=2.49, t_atmo=0.11): theta_12 = 33.37 deg (0.11% PDG), theta_13 = 8.52 deg (0.26% PDG), theta_23 = 47.40 deg (3.27% PDG). All three PMNS angles within 3.3% of PDG 2025. Combined score 0.0011.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_2d_constrained_scan
@@ -10821,7 +10821,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: Joint 4D PMNS optimization: re-optimizing (alpha_ch, alpha_nu) jointly with (t_solar, t_atmo) via TensorElementLift yields all three PMNS angles within 1.3% of PDG 2025. Optimal: alpha_ch=3.50, alpha_nu=1.35, t_solar=1.54, t_atmo=2.00. Results: theta_12=33.84 deg (1.28%), theta_13=8.56 deg (0.24%), theta_23=48.74 deg (0.54%). Combined score 0.000221 (4.9x improvement over fixed-alpha 4-param model). Rayon-parallel 4D scan: 1302 (alpha_ch,alpha_nu) points x ~663 inner evaluations.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_joint_4d_optimization
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/cp.rs::test_pmns_4d_optimum_regression
 //! - What would verify/refute it:
 //!
 //! ## C-1492
@@ -10829,7 +10829,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-21
 //! - Statement: PMNS angle-sector fit via Gauss-Newton 4D optimization: all three angles within 0.15% of PDG 2025. alpha_ch=3.00, alpha_nu=1.35, t_solar=1.35, t_atmo=2.24 (TensorElementLift). theta_12 = 33.36 deg (0.15%), theta_13 = 8.54 deg (0.01%), theta_23 = 48.99 deg (0.02%). Combined score 2e-6 (499x improvement over grid search). Gauss-Newton with Levenberg-Marquardt damping + backtracking line search replaces 651-point inner grid with ~15 iterations (4.8x total speedup).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_v6_joint_4d_optimization
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/cp.rs::test_pmns_gauss_newton_regression
 //! - What would verify/refute it:
 //!
 //! ## C-1493
@@ -10845,7 +10845,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Phase-only CP violation via J_k complex structure: multiplicative phase complexification M[i][j] -> |M[i][j]| * exp(i * alpha_CP * phi[i][j]) preserves mixing angles within 1.5% of PDG while producing nonzero Jarlskog invariant. Best results across k-embeddings: |J_CP| ~ 8.5e-3 (25% of PDG 3.3e-2), delta_CP ~ 165 deg (PDG: 195). Angles: theta_12=33.35 (0.2%), theta_13=8.66 (1.5%), theta_23=48.93 (0.1%). Phase phi[i][j] = atan2(<profile_i, J_k(psi(profile_j))>, <profile_i, psi(profile_j)>) is the natural Fano-derived complex angle. Critical improvement over additive approach (C-old): additive M += i*alpha*template distorted angles by 50-300%; multiplicative phase preserves eigenvalue magnitudes exactly. Z_2 symmetry: k and (8-k) give conjugate J_CP signs.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_cp_violation_phase_only
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_cp_violation_jk_dimension_comparison
 //! - What would verify/refute it:
 //!
 //! ## C-1495
@@ -10858,7 +10858,7 @@
 //!
 //! ## C-1496
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-22
 //! - Statement: Full 16D J_k action (both octonion halves) vs 6D perp-only action: NULL RESULT. For all k=1..7, the two J_k implementations produce nearly identical |J_CP| values (within 3% of each other). This is because friction profiles from associators [a,x,b] with selectors (e_7,e_8) have zero components in upper octonion indices (8-15), so the full sedenion J_k upper-block multiplication acts on zeros. The |J_CP| gap to PDG is algebraic (from associator structure), not from truncating J_k to 6D. Example: k=3: 6D gives |J_CP|=8.4909e-3, 16D gives |J_CP|=8.4909e-3 (identical). k=7: 6D gives 8.7193e-3, 16D gives 8.5251e-3.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_cp_violation_jk_dimension_comparison
@@ -10869,7 +10869,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Joint 3D optimization (alpha_CP, t_solar, t_atmo) with two-pass grid (coarse rayon-parallel + fine refinement) achieves |J_CP| = 3.3315e-2 = J_max (kinematic maximum for these mixing angles at delta ~ 90 deg, |sin(delta)| ~ 1). AMENDED: this is NOT 101% of the PDG measured |J|. PDG measured |J| = J_max * |sin(195)| = 3.3e-2 * 0.259 = 8.6e-3. The framework predicts near-maximal CP violation (delta ~ 90), yielding |J| = J_max, which is 3.9x LARGER than the experimental value. All three mixing angles within 2% of PDG. Refined parameters: k=5, alpha_CP=0.450, t_sol=1.027, t_atm=3.927. Z_2 symmetry: k=1 and k=5 give conjugate results (same |J|, opposite sign). Cardano eigensolver q-sign bug fixed (was negated).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_cp_violation_joint_3d_scan
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_cp_violation_joint_3d_scan
 //! - What would verify/refute it:
 //!
 //! ## C-1498
@@ -10877,7 +10877,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Rephasing-invariant delta_CP: framework predicts delta ~ 93 deg (near-maximal CP violation, |sin(delta)| ~ 1). PDG best-fit: 195 +/- 25 deg (non-maximal, |sin(delta)| ~ 0.26). Three extraction methods agree: arg(Jarlskog quartet) = 92.8 deg, arg(-U_e3) = 97.9 deg, atan2(sin_delta, cos_delta) invariant. The |J_CP| = 3.33e-2 is the kinematic maximum J_max = c12*s12*c23*s23*s13*c13^2, attained when |sin(delta)| = 1. PDG |J| = 8.6e-3 corresponds to |sin(195)| = 0.26. Discrepancy factor 3.9x in |J| magnitude. The framework CANNOT accommodate PDG delta = 195 without breaking the angle fit. Testable by DUNE and Hyper-Kamiokande.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_cp_violation_joint_3d_scan
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_cp_violation_joint_3d_scan
 //! - What would verify/refute it:
 //!
 //! ## C-1499
@@ -10909,7 +10909,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: S_3 lift derivation (Epic B): V_6 is a psi-eigenspace with eigenvalue -0.2215 (6-fold degenerate scalar). Epsilon eigenvalue -0.2658, also scalar. The assessor-level induced S_3 action has ||psi^3 - I|| = 746 on 42D -- NOT a faithful representation. Non-integer irrep multiplicities (n_triv=-0.24, n_sgn=1.35, n_std=2.44) confirm the action is defective. Formal dim Hom_{S_3}(V_6, Sym_3) = 4.4 (meaningless non-integer). Sym_3(R) decomposition verified analytically: 2 trivial + 0 sign + 2 standard. STRUCTURAL INSIGHT: V_6 carries trivial-like psi action while Sym_3 carries permutation action. By Schur's lemma, TensorElementLift CANNOT be S_3-equivariant under this action. Result is PROVISIONAL on the current assessor-level action (psi^3 != I on V_6).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_s3_action_on_v6_and_lift_derivation
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_s3_action_on_v6_and_lift_derivation
 //! - What would verify/refute it:
 //!
 //! ## C-1503
@@ -10925,7 +10925,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Cardano eigensolver correctness: (1) Fixed sign error in depressed cubic constant q -- code had +2*tr^3/27 - s2*tr/3 + det, corrected to s2*tr/3 - 2*tr^3/27 - det. Bug was latent because scan loop uses faer, not Cardano. (2) Added U(1) phase canonicalization making largest-magnitude eigenvector component real+nonneg. (3) Test validates: eigenvalue agreement with faer < 1e-12, projector Frobenius distance < 1e-10, residual < 1e-12, phase convention verified.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_cardano_phase_canonicalization
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_cardano_phase_canonicalization
 //! - What would verify/refute it:
 //!
 //! ## C-1505
@@ -10933,7 +10933,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Rephasing-invariant delta_CP extraction via atan2(sin_delta, cos_delta) using Jarlskog invariant for sin(delta) and |U_mu1|^2 unitarity relation for cos(delta). Validated against 7 known delta values (0, 45, 93, 180, 195, 270, -30 deg), all recovered within 1e-14 deg. Added delta_cp_invariant field to CpScanResult.
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_delta_cp_invariant_extraction
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_delta_cp_invariant_extraction
 //! - What would verify/refute it:
 //!
 //! ## C-1506
@@ -10941,7 +10941,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-22
 //! - Statement: Pathion (32D) V_k spectrum: assessor complement has rank 1 (single sv=2.03), compared to sedenion (16D) rank 6 (6-fold degenerate sv=3.42). The sedenion is the unique CD dimension where the assessor complement has exactly rank 6 -- the minimum needed for independent 3-angle + 3-ratio steering. Higher CD dimensions DESTROY this structure by flooding the assessor space with B/C constraints. CDDoubleLift is therefore pointless (only 1 independent direction in 32D).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_pathion_vk_spectrum
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_pathion_vk_spectrum
 //! - What would verify/refute it:
 //!
 //! ## C-1507
@@ -10954,7 +10954,7 @@
 //!
 //! ## C-1508
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-22
 //! - Statement: delta_CP sign systematics: 8 combinations tested (selector swap (7,8)<->(8,7), L/R multiplication swap, epsilon sign flip). Only two distinct outcomes (Z_2 symmetry). Epsilon flip has NO effect. No combination gives delta near 195 deg -- framework robustly predicts delta ~ 87-93 deg (maximal CP violation). This is a genuine falsification of the CP phase prediction vs PDG delta = 195 +/- 25 deg.
 //! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_delta_cp_sign_systematics
@@ -11109,7 +11109,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-23
 //! - Statement: faer selfadjoint_eigendecomposition (divide-and-conquer) replaces nalgebra symmetric_eigen (Jacobi) in extract_vk_basis. Measured speedup at dim=64: ~280s -> 1.66s (~170x). Per-stage VK_PROFILE timing: Stage 2 rayon Gram accumulation is now the dominant cost at 46% (0.763s); eigendecomp Stages 4+7 combined 34% (0.56s); Stage 6 complement matmul 9%. Decision gate 8e (low-rank projector trick) NOT triggered. Frobenius-relative noise guard (sv_max/||G_x||_F < 1e-8) correctly forces dim=64 V_k rank to 0 (was spuriously 20 at abs threshold 1e-6 due to noise eigenvalues at sqrt(3.4e-12) = 1.8e-6).
-//! - Where stated: crates/algebra_experimental/src/neutrino_sector.rs::test_pathion_vk_spectrum, commit a704495b
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_pathion_vk_spectrum, commit a704495b
 //! - What would verify/refute it:
 //!
 //! ## C-1528
@@ -12982,4 +12982,124 @@
 //! - Last verified: 2026-12-25
 //! - Statement: For every 8x8 real matrix C with C[k][7-n] = (-1)^k C[k][n] (32 free coefficients) and every real 8-vector F, the 32-multiply even-odd butterfly x_n = E_n + O_n, x_(7-n) = E_n - O_n (n = 0..3), with E_n the sum of F_k C[k][n] over even k and O_n over odd k, equals the 64-multiply dense product x_n = sum_k F_k C[k][n] at all eight outputs over the reals.
 //! - Where stated: proofs/verified/C1628_IDCT8ButterflyCompaction.v (C1628_idct8_butterfly_eq_dense); data/output/audit/claim-proof-scope/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1810
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the PMNS selector scan over 420 pairs of braid assignments, three assignments share the lowest score 0.1320 with theta_12 = 29.2, theta_13 = 8.6 and theta_23 = 32.3 degrees. The assignment whose charged-lepton pair is the CKM up-type pair (e_11,e_12) is one of the three, so the scan does not single it out.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_pmns_selector_pair_scan; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1811
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: At alpha_ch = 3.75 and alpha_nu = 1.30 the psi off-diagonal coupling gives theta_12 = 28.54, theta_13 = 8.63 and theta_23 = 42.93 degrees, with the charged leptons in mass order and the columns in descending |U_e|. The value 47.07 is its complement to 90 degrees under a row and column order that follows the largest diagonal sum.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_jacobian_solar_selectivity; crates/algebra_experimental/src/neutrino_sector/tests/pmns.rs::test_pmns_two_param_baseline_regression; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1812
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: The TensorElementLift, a partition of the 42 assessors into six blocks of seven, breaks the rank-2 Jacobian lock: 75.7 percent of the theta_12 gradient lies outside the plane of the theta_13 and theta_23 gradients. At t = 2.47 along the constrained direction theta_12 = 33.42 and theta_13 = 8.63 degrees lie within 1.1 percent of the PDG values, and theta_23 = 42.93 degrees lies 12.4 percent below 49.0.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_v6_tensor_element_lift_jacobian; crates/algebra_experimental/src/neutrino_sector/tests/lift.rs::test_pmns_v6_corrected_regression; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1813
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: The eight generators of the SU(3) stabilizer act on V_6 with Frobenius norm 0.436 each, and their Casimir is not a multiple of the identity, so V_6 is reducible under su(3). The projection of psi to V_6 is -0.2215 times the identity, its cube differs from the identity, and the linear intertwining equations between it and the generation permutation on Sym_3(R) have only the zero solution.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs::test_intertwiner_analysis; crates/algebra_experimental/src/neutrino_sector/tests/intertwiner.rs::test_s3_intertwiner_analysis; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1814
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: At alpha_ch = 3.75 and alpha_nu = 1.30, with the charged leptons in mass order and the columns in descending |U_e|, the grid scan over the constrained solar and atmospheric directions of the TensorElementLift ends at t_solar = 0.65 and t_atmo = 2.09 with theta_12 = 31.39, theta_13 = 8.57 and theta_23 = 50.91 degrees, 6.0, 0.4 and 3.9 percent from the PDG values. The test at f16db0b88 gives this result with pdg-order.patch alone.
+//! - Where stated: data/output/audit/neutrino-claims-rerun/printed-with-pdg-order.txt; data/output/audit/neutrino-claims-rerun/pdg-order.patch; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1815
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: The 6D and the full 16D action of J_k give the same |J_CP| = 8.4909e-3 at k = 3 and 4, values within 3 percent of each other at k = 1, 5 and 7, and values 16 percent apart (2.4004e-4 and 2.0281e-4) at k = 2 and 6. No embedding brings |J_CP| above 8.8e-3 in this phase-only scan.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/regression.rs::test_cp_violation_jk_dimension_comparison; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1816
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: Of the eight combinations of selector swap, multiplication side and epsilon sign, four give delta_CP = 86.9 degrees with |J| = 4.968e-2 at the angles (32.78, 13.35, 45.37) degrees. The other four give a matrix with theta_13 = 0.06 and theta_23 = 1.79 degrees and |J| = 4.9e-6, where the printed delta_CP of 161.8 degrees carries little weight. The epsilon flip changes no printed value, and no combination comes within 25 degrees of 195.
+//! - Where stated: crates/algebra_experimental/src/neutrino_sector/tests/spectrum.rs::test_delta_cp_sign_systematics; data/output/audit/neutrino-claims-rerun/printed-with-pdg-order.txt; data/output/audit/neutrino-claims-rerun/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1817
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained run of 2026-03-16 at 128^3, A-A streaming is the fastest of the eleven FP32 kernels: 2153.86 MLUPS, 78.6 percent of the 504 GB/s peak, against 1948.71 for pull and 1872.36 for the standard kernel. The FP64 standard kernel reaches 589.17 MLUPS, 166.4 times the 3.54 MLUPS of the CPU solver.
+//! - Where stated: data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv; data/output/audit/d3q19-precision-benchmarks/parity_report.txt; data/output/audit/d3q19-precision-benchmarks/nsys_kernel_times.tsv; data/output/audit/d3q19-precision-benchmarks/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1818
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained sweep of 10 steps after 3 warm-up steps at 128^3, MRT gives more MLUPS than BGK pull in seven SoA precision tiers and fewer at FP16_H2 and in four FP32 kernels. The BGK kernels of the same tiers reach 1.04 to 3.8 times those figures in the retained longer run and exceed the 10-step MRT figure in five of the seven. No longer MRT run of these tiers is retained, so the files do not order the two collision operators.
+//! - Where stated: data/output/audit/d3q19-precision-benchmarks/cuda_mrt_sweep.csv; data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv; data/output/audit/d3q19-precision-benchmarks/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1819
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained longer run at 128^3 the BGK pull kernels reach 5526.96 MLUPS at FP8_e4m3, 5410.38 at INT8, 5396.41 at FP8_e5m2, 3552.99 at INT16, 3419.57 at BF16 and 3378.52 at FP16; FP32 A-A streaming reaches 2153.86 and FP64 pull 653.78. A-A streaming below FP32 was not run, the files list no VRAM saving for it at FP32, and they do not measure accuracy.
+//! - Where stated: data/output/audit/d3q19-precision-benchmarks/cuda_kernel_baseline.csv; data/output/audit/d3q19-precision-benchmarks/cuda_mrt_sweep.csv; data/output/audit/d3q19-precision-benchmarks/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1820
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained run of 11 conditions, 3 regimes and 20 seeds on 6,992 synthetic galaxies, the 600 runs of the ten Fourier conditions have a detection SNR between 0.446 and 0.501, below the threshold of 2.0, and the 60 runs of the no-harmonics ablation lie between 2.22 and 2.59, above it.
+//! - Where stated: experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f; data/output/audit/manga-null-run/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1821
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained run the change of the statistic on injection, delta_snr, is negative in all 180 injection runs and grows in size with the amplitude: -0.0009, -0.0022 and -0.0124 on average at alpha = 0.004, 0.01 and 0.05. The reported SNR of the same runs exceeds that of CD_ZD_D16 by 0.0123, 0.0109 and 0.0007 in the full sample. The file does not test a cause.
+//! - Where stated: experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f; data/output/audit/manga-null-run/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1822
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained run the means of the four algebraic conditions differ between the regimes full_sample, face_on and mass_Q3 by at most 0.0044 (sl2_partner), and those of the no-harmonics ablation by 0.124.
+//! - Where stated: experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f; data/output/audit/manga-null-run/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1823
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: In the retained run seven random wavenumbers give a full-sample SNR of 0.482, above the 0.480 of the CD_ZD_D16 set for each of the 20 seeds. The paired difference is 0.0019 with standard error 0.0001, 0.4 percent of the value, so the algebraic set has no advantage in this statistic.
+//! - Where stated: experiments/manga_zd_null/results.json is git blob ccf7d24e3dfbffa5e716addb03f61640f511cf8f; data/output/audit/manga-null-run/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1824
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: The retained reports of the viscosity-to-filtration test classify the latency law as Undetermined in all five runs at each of the grids 16^3, 32^3 and 64^3. The fitted exponent is 0.355 to 0.388 at 16^3, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. The reports do not test why the law stays undetermined.
+//! - Where stated: data/thesis_lab/tx2/tx2_report.toml is git blob d6fb119bb1e585ee660556388435ea150455a525; data/thesis_lab/tx2/tx2_report.toml is git blob 9b76d2156c412f7d241477622a2ae677a6e8345b; data/thesis_lab/tx2/grid64/tx2_report.toml is git blob ac333f4e66f601b462725361000300ae08fc5058; data/output/audit/tx2-latency-reports/source-map.toml
 //! - What would verify/refute it:

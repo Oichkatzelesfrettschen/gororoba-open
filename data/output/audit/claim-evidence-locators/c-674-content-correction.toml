@@ -1,0 +1,5 @@
+claim_id = "C-674"
+expected_statement = "Synthesis Engine 4/4 Gate Pass: All four grand synthesis theses pass their falsification gates in the thesis synthesis-engine orchestrator. T1: Spearman r=-1.0 (threshold 0.5), T2: viscosity ratio 1.254 (threshold 1.05), T3: optimization reduces violation (ratio<1.0), T4: R^2=0.995 gamma=-2.41 (threshold 0.60). The four theses form a coherent physics synthesis connecting CD algebra to continuum observables."
+expected_where_stated = "data/evidence/synthesis_final/synthesis_summary.toml"
+statement = "Synthesis Engine 4/4 Gate Pass: All four grand synthesis theses pass their falsification gates in the thesis synthesis-engine orchestrator. T1: Spearman r=-1.0 (threshold 0.5), T2: viscosity ratio 1.254 (threshold 1.05), T3: optimization reduces violation (ratio<1.0), T4: R^2=0.995 gamma=-2.41 (threshold 0.60). The four theses form a coherent physics synthesis connecting CD algebra to continuum observables."
+where_stated = "data/evidence/synthesis_final/synthesis_summary.toml; data/evidence/synthesis_final/synthesis_summary.toml is git blob 34c6e4e39e7743e841c6c665d033ccba553df1f8"
