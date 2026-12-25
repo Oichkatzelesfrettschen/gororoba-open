@@ -9,7 +9,7 @@
 //! two conditions coincide: the product tripotents are the triple tripotents that conjugation
 //! fixes. The triple product satisfies the Jordan triple identity
 //! {a, b, {x, y, z}} = {{a, b, x}, y, z} - {x, {b, a, y}, z} + {x, y, {a, b, z}} on the 8D
-//! (octonions) subalgebra and fails it on the 16D (sedenions) algebra.
+//! (octonions) subalgebra spanned by e_0, ..., e_7 and fails it on the 16D (sedenions) algebra.
 //!
 //! Distilled from advanced theoretical frameworks regarding quantum foam and
 //! exceptional symmetries.
