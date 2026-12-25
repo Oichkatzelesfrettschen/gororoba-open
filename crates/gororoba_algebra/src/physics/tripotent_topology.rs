@@ -255,11 +255,16 @@ mod tests {
 
     #[test]
     fn triple_product_conjugates_its_middle_argument() {
-        // {e_1, y, e_1} = (e_1 y*) e_1: a real, a low imaginary and a high imaginary y each fix
-        // one part of the conjugate.
-        assert_is(&triple_product(&basis(1), &basis(0), &basis(1)), -1.0, 0);
-        assert_is(&triple_product(&basis(1), &basis(1), &basis(1)), 1.0, 1);
-        assert_is(&triple_product(&basis(1), &basis(9), &basis(1)), -1.0, 9);
+        // {e_1, e_k, e_1} = (e_1 e_k*) e_1 is e_1 at k = 1 and -e_k elsewhere, so each basis
+        // element fixes the sign the conjugate gives its own component.
+        for k in 0..16 {
+            let coefficient = if k == 1 { 1.0 } else { -1.0 };
+            assert_is(
+                &triple_product(&basis(1), &basis(k), &basis(1)),
+                coefficient,
+                k,
+            );
+        }
     }
 
     type Term = Option<(usize, f64)>;
