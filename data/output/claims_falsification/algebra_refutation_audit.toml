@@ -62,9 +62,9 @@ fiber_counts = [{ a_lo = -1, a_hi = -1, pure = 4634, mixed = 11718 }, { a_lo = -
 [c585.tracefree_survey]
 tracefree_diagonal_delta_squared = 1.000000000000
 sample_count = 21
-min_delta_squared = 2.505418797327
+min_delta_squared = 2.525625000000
 max_delta_squared = 3.746658732489
-mean_delta_squared = 3.267887225636
-closest_to_three_eighths = 2.505418797327
-closest_absolute_error = 2.130418797327
+mean_delta_squared = 3.279202288245
+closest_to_three_eighths = 2.525625000000
+closest_absolute_error = 2.150625000000
 exact_match_count = 0

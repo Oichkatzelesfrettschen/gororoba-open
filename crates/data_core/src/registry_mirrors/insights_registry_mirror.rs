@@ -532,7 +532,7 @@
 //! - Sprint: 35
 //! - Claims: C-643
 //!
-//! Singh's delta^2 = 3/8 conjecture for Albert algebra is element-dependent, not universal. Empirical survey across trace-free elements shows mean delta^2 approx 3.27 with broad variance (range 2.51--3.75), suggesting delta^2 is a sensitive invariant tied to specific element properties (rank, eigenvalue structure, octonion component distribution) rather than a universal constant. The prediction likely applies to special rank-1 projector bases, not generic elements.
+//! Singh's delta^2 = 3/8 conjecture for Albert algebra is element-dependent, not universal. Two surveys of 21 trace-free elements with unit octonion entries give mean delta^2 3.21 (range 2.51--3.75) and 3.28 (range 2.53--3.75), suggesting delta^2 is a sensitive invariant tied to specific element properties (rank, eigenvalue structure, octonion component distribution) rather than a universal constant. The prediction likely applies to special rank-1 projector bases, not generic elements.
 //!
 //! ## I-059: Two-Axis Taxonomy of Composition Algebras
 //!
