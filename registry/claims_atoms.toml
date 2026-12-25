@@ -17482,14 +17482,14 @@ cross_refs = []
 [[atom]]
 id = "CLA-1249"
 claim_id = "C-584"
-statement = "Albert algebra J_3(O) implementation: trace, S_2, determinant, and Cardano eigenvalue solver all pass for diagonal, unit trace, and random elements. The characteristic polynomial chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) has correct roots."
+statement = "Albert algebra J_3(O) implementation: trace, S_2, determinant and Cardano eigenvalue solver. On a generic integer element and on all 512 triples of octonion units the determinant satisfies X^3 - tr(X)*X^2 + S_2(X)*X - det(X) = 0 exactly under the implemented Jordan product, so chi(lambda) = lambda^3 - tr(X)*lambda^2 + S_2(X)*lambda - det(X) is the characteristic polynomial. The solver is tested on diagonal elements."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs)` (test_diagonal_eigenvalues, test_unit_trace_element, test_jordan_product_symmetric)"
+where_stated = "`crates/gororoba_algebra/src/construction/albert.rs` (test_albert_diagonal_eigenvalues, test_albert_identity_eigenvalues, test_albert_characteristic_polynomial); `crates/gororoba_algebra/tests/test_albert_algebra.rs` (determinant_satisfies_cubic_identity_on_generic_element, determinant_satisfies_cubic_identity_on_unit_triples)"
 verification_rule = ""
-where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs", "albert.rs", "crates/algebra_core/src/construction/albert.rs", "crates/gororoba_algebra/src/construction/albert.rs"]
+where_stated_refs = ["albert.rs", "crates/gororoba_algebra/src/construction/albert.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "test_albert_algebra.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -18308,16 +18308,16 @@ cross_refs = []
 [[atom]]
 id = "CLA-1308"
 claim_id = "C-643"
-statement = "Singh's delta^2 prediction (3/8 = 0.375 for trace-free Albert algebra elements) represents a special case, not a universal invariant. Broad survey shows mean delta^2 approx 3.27 with range [2.51, 3.75]."
+statement = "Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-10"
-where_stated = "`CURRENT::PATH crates/gororoba_algebra/tests/test_albert_algebra.rs (LEGACY::PATH crates/algebra_core/tests/test_albert_algebra.rs)` (test_singh_delta_squared_statistics, raw output log)"
+where_stated = "`crates/gororoba_algebra/tests/test_albert_algebra.rs` (test_albert_singh_delta_squared_statistics); `crates/gororoba_cli_algebra/src/bin/algebra_refutation_audit.rs` (E-205, summarize_c585)"
 verification_rule = ""
-where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/tests/test_albert_algebra.rs (LEGACY::PATH crates/algebra_core/tests/test_albert_algebra.rs", "crates/algebra_core/tests/test_albert_algebra.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "test_albert_algebra.rs"]
+where_stated_refs = ["algebra_refutation_audit.rs", "crates/gororoba_algebra/tests/test_albert_algebra.rs", "crates/gororoba_cli_algebra/src/bin/algebra_refutation_audit.rs", "test_albert_algebra.rs"]
 verification_refs = []
-cross_refs = []
+cross_refs = ["E-205"]
 
 [[atom]]
 id = "CLA-1309"
