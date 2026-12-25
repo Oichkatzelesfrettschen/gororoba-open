@@ -163,7 +163,7 @@ pub fn learn_full_filtration_cuts() -> Vec<(usize, usize, LexPrefixCut)> {
 // ---------------------------------------------------------------------------
 
 /// Enumerate the base universe S_base: all vectors in {-1,0,1}^8 satisfying
-/// `coord[0] != +1`, even sum, and even nonzero count.
+/// `coord[0] != +1` and even sum, which implies an even nonzero count.
 pub fn enumerate_base_universe() -> BTreeSet<Vec<i32>> {
     let mut result = BTreeSet::new();
     // coord[0] in {-1, 0}, coords[1..8] in {-1, 0, 1}
@@ -236,7 +236,9 @@ mod tests {
             .lines()
             .skip(1)
             .map(|line| {
-                parse_lattice_point(&parse_csv_line_internal(line)[1])
+                parse_csv_line_internal(line)
+                    .get(1)
+                    .and_then(|field| parse_lattice_point(field))
                     .unwrap_or_else(|| panic!("unreadable lattice point: {line}"))
             })
             .collect();

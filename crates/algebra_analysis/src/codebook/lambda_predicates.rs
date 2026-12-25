@@ -32,7 +32,7 @@ pub fn is_in_base_universe(v: &LatticeVector) -> bool {
     if sum % 2 != 0 {
         return false;
     }
-    // 3. Even Hamming weight: implied by 2, since x = |x| (mod 2) on {-1, 0, 1}
+    // 3. Even Hamming weight: implied by 2, since x and |x| agree mod 2 on {-1, 0, 1}
     let weight = v.iter().filter(|&&x| x != 0).count();
     if weight % 2 != 0 {
         return false;
@@ -99,7 +99,7 @@ pub fn is_in_lambda_2048(v: &LatticeVector) -> bool {
 
 /// Check if a vector is in Lambda_4096 (superset of Lambda_2048).
 ///
-/// At dim=4096, the base universe constraints (trinary, even sum, even weight,
+/// At dim=4096, the base universe constraints (trinary, even sum,
 /// l_0 != +1) are sufficient -- no additional prefix exclusions are needed.
 /// This means Lambda_4096 = S_base (the full base universe).
 ///
