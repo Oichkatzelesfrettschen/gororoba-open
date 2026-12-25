@@ -13,61 +13,49 @@
 
 use super::GeneralizedCartanMatrix;
 
-/// Root system representation for Kac-Moody algebras.
+/// Simple roots and coroots of a generalized Cartan matrix, in integer coordinates.
+///
+/// Weights are written in the basis of the simple roots, so `simple_roots` is the
+/// identity and row `i` of `simple_coroots` holds the values
+/// `<alpha_j, alpha_i^v> = a_ij`. The simple roots stay independent when the
+/// Cartan matrix is singular, as at `E_9`.
 #[derive(Debug, Clone)]
 pub struct KacMoodyRootSystem {
-    /// Simple roots (alpha_1, ..., alpha_n) as column vectors
-    pub simple_roots: Vec<Vec<f64>>,
-    /// Simple coroots (alpha_1^v, ..., alpha_n^v)
-    pub simple_coroots: Vec<Vec<f64>>,
+    /// Simple roots (alpha_1, ..., alpha_n) as coordinate vectors
+    pub simple_roots: Vec<Vec<i32>>,
+    /// Simple coroots (alpha_1^v, ..., alpha_n^v) as linear forms on the coordinates
+    pub simple_coroots: Vec<Vec<i32>>,
     /// The GCM
     pub cartan_matrix: GeneralizedCartanMatrix,
 }
 
 impl KacMoodyRootSystem {
-    /// Create a root system from a GCM using the standard realization.
+    /// Create a root system from a GCM in the basis of its simple roots.
     pub fn from_gcm(gcm: GeneralizedCartanMatrix) -> Self {
         let n = gcm.rank();
-
-        // Standard realization in R^n (for finite case)
-        // Simple roots are rows of the identity matrix scaled by 2
-        // Coroots are adjusted for non-simply-laced cases
-
-        let simple_roots: Vec<Vec<f64>> = (0..n)
-            .map(|i| {
-                let mut root = vec![0.0; n];
-                root[i] = 1.0;
-                root
-            })
-            .collect();
-
-        // For simply-laced, coroots = roots
-        // For non-simply-laced, need to adjust by root lengths
-        let simple_coroots = simple_roots.clone();
-
         Self {
-            simple_roots,
-            simple_coroots,
+            simple_roots: (0..n)
+                .map(|i| (0..n).map(|j| i32::from(i == j)).collect())
+                .collect(),
+            simple_coroots: (0..n)
+                .map(|i| (0..n).map(|j| gcm.get(i, j)).collect())
+                .collect(),
             cartan_matrix: gcm,
         }
     }
 
-    /// Apply a simple reflection s_i to a weight vector.
-    pub fn simple_reflection(&self, weight: &[f64], i: usize) -> Vec<f64> {
-        let mut result = weight.to_vec();
-
-        // s_i(lambda) = lambda - <lambda, alpha_i^v> * alpha_i
-        let pairing: f64 = weight
+    /// Apply the simple reflection s_i(lambda) = lambda - <lambda, alpha_i^v> alpha_i.
+    pub fn simple_reflection(&self, weight: &[i32], i: usize) -> Vec<i32> {
+        let pairing: i32 = weight
             .iter()
             .zip(&self.simple_coroots[i])
             .map(|(w, c)| w * c)
             .sum();
-
-        for (r_j, &s_ij) in result.iter_mut().zip(self.simple_roots[i].iter()) {
-            *r_j -= pairing * s_ij;
-        }
-
-        result
+        weight
+            .iter()
+            .zip(&self.simple_roots[i])
+            .map(|(w, r)| w - pairing * r)
+            .collect()
     }
 }
 

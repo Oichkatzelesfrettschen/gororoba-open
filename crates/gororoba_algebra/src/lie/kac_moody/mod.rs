@@ -144,16 +144,40 @@ mod tests {
 
     #[test]
     fn test_root_system_reflection() {
-        let a2 = a_n_cartan(2);
-        let root_sys = KacMoodyRootSystem::from_gcm(a2);
+        // Multiplicity a_ij a_ji of a bond -> order of s_i s_j; G_2 has 3 and order 6.
+        let g2 = GeneralizedCartanMatrix::from_array([[2, -1], [-3, 2]]).expect("G_2");
+        for gcm in [a_n_cartan(2), g2, e8_cartan(), e9_cartan(), e10_cartan()] {
+            let n = gcm.rank();
+            let system = KacMoodyRootSystem::from_gcm(gcm);
+            let reflect = |w: &[i32], i: usize| system.simple_reflection(w, i);
+            for i in 0..n {
+                let negative: Vec<i32> = system.simple_roots[i].iter().map(|x| -x).collect();
+                assert_eq!(reflect(&system.simple_roots[i], i), negative);
+                for j in (0..n).filter(|&j| j != i) {
+                    let bond = system.cartan_matrix.get(i, j) * system.cartan_matrix.get(j, i);
+                    let order = match bond {
+                        0 => 2,
+                        1 => 3,
+                        3 => 6,
+                        _ => panic!("no such bond here"),
+                    };
+                    for root in &system.simple_roots {
+                        assert_eq!(&reflect(&reflect(root, i), i), root);
+                        let mut image = root.clone();
+                        for _ in 0..order {
+                            image = reflect(&reflect(&image, j), i);
+                        }
+                        assert_eq!(&image, root);
+                    }
+                }
+            }
+        }
+    }
 
-        let weight = vec![1.0, 0.0];
-        let reflected = root_sys.simple_reflection(&weight, 0);
-
-        // s_1(e_1) should give something different
-        assert!(
-            (reflected[0] - weight[0]).abs() > 1e-10 || (reflected[1] - weight[1]).abs() > 1e-10
-        );
+    #[test]
+    #[should_panic(expected = "not a half-integer")]
+    fn test_doubled_rejects_other_coordinates() {
+        e_series::doubled(&[0.25]);
     }
 
     #[test]
