@@ -48,3 +48,4 @@ during their review. Paths are repository-relative.
 - casimir-input-digest-check/README.txt: Review record: ci: rebind the Casimir audit manifest and check its input digests in the policy job (gororoba-open pull request 381)
 - vladimirov-ball-operator/README.txt: Review record: the Vladimirov operator on Z/p^N in gororoba_algebra (gororoba-open pull request 405)
 - registry-open-resolved-tsv/README.txt: Review record: claims and gap registries exported as open and resolved TSV pairs (gororoba-open pull request 406)
+- codebook-even-sum-prefix/README.txt: Review record: S_base as a prefix of the even-sum vectors (gororoba-open pull request 412)
