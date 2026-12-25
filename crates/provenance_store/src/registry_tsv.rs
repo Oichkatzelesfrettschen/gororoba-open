@@ -186,7 +186,7 @@ pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
         staged.push((stage, target));
     }
     for (stage, target) in staged {
-        fs::rename(&stage, target).with_context(|| format!("replace {}", target.display()))?;
+        fs::rename(stage, target).with_context(|| format!("replace {}", target.display()))?;
     }
     Ok(())
 }

@@ -3237,7 +3237,7 @@ mod tests {
             "[[lacuna]]\nid = \"L-1\"\nstatus = \"open\"\n",
         )?;
         // The open row copied into the resolved file is a misfiled row.
-        fs::copy(&open, &resolved)?;
+        fs::copy(&open, resolved)?;
         let error = build_error();
         assert!(error.contains("belongs in the other file"), "{error}");
         assert_eq!(fs::read(&database)?, bytes);
