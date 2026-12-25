@@ -161,6 +161,10 @@ mod tests {
                         3 => 6,
                         _ => panic!("no such bond here"),
                     };
+                    // s_i(alpha_j) = alpha_j - a_ij alpha_i, which a transposed matrix breaks at G_2.
+                    let mut expected = system.simple_roots[j].clone();
+                    expected[i] -= system.cartan_matrix.get(i, j);
+                    assert_eq!(reflect(&system.simple_roots[j], i), expected);
                     for root in &system.simple_roots {
                         assert_eq!(&reflect(&reflect(root, i), i), root);
                         let mut image = root.clone();
