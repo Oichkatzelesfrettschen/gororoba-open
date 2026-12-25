@@ -74,14 +74,17 @@ impl KacMoodyRootSystem {
 // === Extended E-series Root Systems ===
 
 /// Root type for affine and indefinite Kac-Moody algebras.
+///
+/// Coordinates are stored doubled: every E-series root coordinate is an integer
+/// or a half-integer, so twice the coordinate is an exact integer.
 #[derive(Debug, Clone, PartialEq)]
 pub struct KacMoodyRoot {
-    /// Finite part in R^n (embedding of simple roots)
-    pub finite_part: Vec<f64>,
+    /// Twice the finite part in R^n (embedding of simple roots)
+    pub finite_doubled: Vec<i32>,
     /// Affine/imaginary level (coefficient of delta)
     pub level: i32,
-    /// For E10+: additional Lorentzian coordinates
-    pub lorentz_coords: Vec<f64>,
+    /// For E10+: twice the additional Lorentzian coordinates
+    pub lorentz_doubled: Vec<i32>,
     /// Real/imaginary classification
     pub root_type: RootType,
 }
@@ -98,22 +101,22 @@ pub enum RootType {
 }
 
 impl KacMoodyRoot {
-    /// Create a real root from finite coordinates.
-    pub fn real(coords: Vec<f64>) -> Self {
+    /// Create a real root from doubled finite coordinates.
+    pub fn real(finite_doubled: Vec<i32>) -> Self {
         Self {
-            finite_part: coords,
+            finite_doubled,
             level: 0,
-            lorentz_coords: vec![],
+            lorentz_doubled: vec![],
             root_type: RootType::Real,
         }
     }
 
-    /// Create an affine root at a given level.
-    pub fn affine(finite_part: Vec<f64>, level: i32) -> Self {
+    /// Create an affine root at a given level from doubled finite coordinates.
+    pub fn affine(finite_doubled: Vec<i32>, level: i32) -> Self {
         Self {
-            finite_part,
+            finite_doubled,
             level,
-            lorentz_coords: vec![],
+            lorentz_doubled: vec![],
             root_type: if level == 0 {
                 RootType::Real
             } else {
@@ -122,61 +125,69 @@ impl KacMoodyRoot {
         }
     }
 
-    /// Create a root with Lorentzian extension (for E10+).
-    pub fn lorentzian(finite_part: Vec<f64>, level: i32, lorentz: Vec<f64>) -> Self {
+    /// Create a root with Lorentzian extension (for E10+) from doubled coordinates.
+    pub fn lorentzian(finite_doubled: Vec<i32>, level: i32, lorentz_doubled: Vec<i32>) -> Self {
         Self {
-            finite_part,
+            finite_doubled,
             level,
-            lorentz_coords: lorentz,
+            lorentz_doubled,
             root_type: RootType::Real, // Will be determined by norm
         }
     }
 
+    /// The finite part as floating-point coordinates.
+    pub fn finite_coords(&self) -> Vec<f64> {
+        self.finite_doubled
+            .iter()
+            .map(|&x| f64::from(x) * 0.5)
+            .collect()
+    }
+
+    /// The Lorentzian coordinates as floating-point values.
+    pub fn lorentz_coords(&self) -> Vec<f64> {
+        self.lorentz_doubled
+            .iter()
+            .map(|&x| f64::from(x) * 0.5)
+            .collect()
+    }
+
     /// Compute the squared norm using the appropriate inner product.
     pub fn norm_squared(&self, signature: &[i32]) -> f64 {
-        let mut result = 0.0;
-
         // Finite part: positive definite
-        for &x in &self.finite_part {
-            result += x * x;
-        }
+        let finite: i64 = self
+            .finite_doubled
+            .iter()
+            .map(|&x| i64::from(x) * i64::from(x))
+            .sum();
 
         // Lorentzian part: use signature
-        for (i, &x) in self.lorentz_coords.iter().enumerate() {
-            if i < signature.len() {
-                result += signature[i] as f64 * x * x;
-            }
-        }
+        let lorentz: i64 = self
+            .lorentz_doubled
+            .iter()
+            .zip(signature)
+            .map(|(&x, &sign)| i64::from(sign) * i64::from(x) * i64::from(x))
+            .sum();
 
-        result
+        (finite + lorentz) as f64 * 0.25
     }
 
     /// Add two roots.
     pub fn add(&self, other: &Self) -> Self {
-        let max_finite = self.finite_part.len().max(other.finite_part.len());
-        let max_lorentz = self.lorentz_coords.len().max(other.lorentz_coords.len());
-
-        let mut finite_part = vec![0.0; max_finite];
-        let mut lorentz_coords = vec![0.0; max_lorentz];
-
-        for (i, &x) in self.finite_part.iter().enumerate() {
-            finite_part[i] += x;
-        }
-        for (i, &x) in other.finite_part.iter().enumerate() {
-            finite_part[i] += x;
-        }
-
-        for (i, &x) in self.lorentz_coords.iter().enumerate() {
-            lorentz_coords[i] += x;
-        }
-        for (i, &x) in other.lorentz_coords.iter().enumerate() {
-            lorentz_coords[i] += x;
-        }
+        let sum = |a: &[i32], b: &[i32]| -> Vec<i32> {
+            let mut out = vec![0; a.len().max(b.len())];
+            for (o, &x) in out.iter_mut().zip(a) {
+                *o += x;
+            }
+            for (o, &x) in out.iter_mut().zip(b) {
+                *o += x;
+            }
+            out
+        };
 
         Self {
-            finite_part,
+            finite_doubled: sum(&self.finite_doubled, &other.finite_doubled),
             level: self.level + other.level,
-            lorentz_coords,
+            lorentz_doubled: sum(&self.lorentz_doubled, &other.lorentz_doubled),
             root_type: RootType::Real, // Will be recomputed
         }
     }

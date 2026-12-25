@@ -228,17 +228,17 @@ mod tests {
         // Every real root has finite part of squared length 2, and the
         // level-0 slice is closed under negation.
         for root in &roots {
-            let norm_sq: f64 = root.finite_part.iter().map(|x| x * x).sum();
+            let norm_sq: f64 = root.finite_coords().iter().map(|x| x * x).sum();
             assert!((norm_sq - 2.0).abs() < 1e-10);
             assert_eq!(root.root_type, RootType::Real);
         }
-        let level0: Vec<Vec<i64>> = roots
+        let level0: Vec<Vec<i32>> = roots
             .iter()
             .filter(|r| r.level == 0)
-            .map(|r| r.finite_part.iter().map(|x| (x * 2.0) as i64).collect())
+            .map(|r| r.finite_doubled.clone())
             .collect();
         for coords in &level0 {
-            let neg: Vec<i64> = coords.iter().map(|c| -c).collect();
+            let neg: Vec<i32> = coords.iter().map(|c| -c).collect();
             assert!(level0.contains(&neg));
         }
     }
@@ -281,7 +281,7 @@ mod tests {
 
         // Last root should have Lorentzian coordinates
         let hyperbolic = &simple_roots[9];
-        assert!(!hyperbolic.lorentz_coords.is_empty());
+        assert!(!hyperbolic.lorentz_doubled.is_empty());
     }
 
     #[test]
@@ -289,16 +289,15 @@ mod tests {
         let e10 = E10RootSystem::new();
 
         // Create a spacelike root
-        let spacelike = KacMoodyRoot::real(vec![1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
+        let spacelike = KacMoodyRoot::real(vec![2, 0, 0, 0, 0, 0, 0, 0]);
         assert_eq!(e10.causal_type(&spacelike), "spacelike");
 
         // Create a timelike root (Lorentzian direction dominant)
-        let timelike = KacMoodyRoot::lorentzian(vec![0.0; 8], 0, vec![2.0]);
+        let timelike = KacMoodyRoot::lorentzian(vec![0; 8], 0, vec![4]);
         assert_eq!(e10.causal_type(&timelike), "timelike");
 
         // Create a null root
-        let null =
-            KacMoodyRoot::lorentzian(vec![1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0, vec![1.0]);
+        let null = KacMoodyRoot::lorentzian(vec![2, 0, 0, 0, 0, 0, 0, 0], 0, vec![2]);
         assert_eq!(e10.causal_type(&null), "null");
     }
 
@@ -334,12 +333,12 @@ mod tests {
 
     #[test]
     fn test_kac_moody_root_arithmetic() {
-        let a = KacMoodyRoot::affine(vec![1.0, 0.0, 0.0], 1);
-        let b = KacMoodyRoot::affine(vec![0.0, 1.0, 0.0], 2);
+        let a = KacMoodyRoot::affine(vec![2, 0, 0], 1);
+        let b = KacMoodyRoot::affine(vec![0, 2, 0], 2);
 
         let sum = a.add(&b);
 
-        assert_eq!(sum.finite_part, vec![1.0, 1.0, 0.0]);
+        assert_eq!(sum.finite_coords(), vec![1.0, 1.0, 0.0]);
         assert_eq!(sum.level, 3);
     }
 
@@ -388,9 +387,9 @@ mod tests {
         for i in 0..8 {
             for j in 0..8 {
                 let gram: f64 = roots[i]
-                    .finite_part
+                    .finite_coords()
                     .iter()
-                    .zip(roots[j].finite_part.iter())
+                    .zip(roots[j].finite_coords().iter())
                     .map(|(a, b)| a * b)
                     .sum();
                 let cartan = e8_cartan.get(i, j) as f64;
@@ -448,12 +447,12 @@ mod tests {
         let labels: [f64; 8] = [2.0, 3.0, 4.0, 5.0, 6.0, 3.0, 4.0, 2.0];
         let mut theta = [0.0f64; 8];
         for (i, &label) in labels.iter().enumerate() {
-            for (t, &r) in theta.iter_mut().zip(roots[i].finite_part.iter()) {
+            for (t, r) in theta.iter_mut().zip(roots[i].finite_coords()) {
                 *t += label * r;
             }
         }
 
-        assert_eq!(e9.affine_simple_root().finite_part, theta.map(|x| -x));
+        assert_eq!(e9.affine_simple_root().finite_coords(), theta.map(|x| -x));
 
         // theta should be (1, 0, 0, 0, 0, 0, 0, -1)
         assert!((theta[0] - 1.0).abs() < 1e-10, "theta[0] = {}", theta[0]);
@@ -470,7 +469,7 @@ mod tests {
         for (i, root) in roots.iter().enumerate() {
             let ip: f64 = theta
                 .iter()
-                .zip(root.finite_part.iter())
+                .zip(root.finite_coords())
                 .map(|(a, b)| a * b)
                 .sum();
             if i == 0 {
