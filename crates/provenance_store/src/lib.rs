@@ -3521,7 +3521,7 @@ use compat_render::{
     render_binaries_registry, render_claims_registry, render_experiments_registry,
     render_insights_registry, write_text,
 };
-pub use registry_tsv::{read_registry_text, write_registry_text};
+pub use registry_tsv::{read_registry_text, registry_paths, registry_present, write_registry_text};
 
 #[cfg(test)]
 mod tests {

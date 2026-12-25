@@ -499,6 +499,7 @@ path_refs = [
     "docs/THEOREMS.md",
     "registry/binaries.toml",
     "registry/claims.tsv",
+    "registry/claims_resolved.tsv",
     "registry/control_plane_compatibility_exports.toml",
     "registry/experiments.toml",
     "registry/insights.toml",
@@ -517,7 +518,7 @@ Canonical machine-readable inventory:
 
 ## Examples
 
-- `registry/claims.tsv`
+- `registry/claims.tsv` and `registry/claims_resolved.tsv`
 - `registry/insights.toml`
 - `registry/experiments.toml`
 - `registry/binaries.toml`
@@ -700,7 +701,7 @@ Operationally, contributors should think in this order:
 ## Canonical-path writers that already sync through the DB
 
 - `claims-consolidate`
-  In-place writes to `registry/claims.tsv` reindex and re-export through the DB.
+  In-place writes to the claims pair reindex and re-export through the DB.
 - `execution-planning`
   Canonical writes to `registry/experiments.toml` now replace the experiments
   slice in the DB and re-export the compat files.
@@ -834,7 +835,7 @@ crates/
 
 registry/
   canonical/          Canonical SQLite control plane and migration ledger
-  claims.tsv          SQLite-exported claims compatibility view
+  claims*.tsv         SQLite-exported claims, open and resolved
   insights.toml       SQLite-exported insights compatibility view
   experiments.toml    SQLite-exported experiments compatibility view
   binaries.toml       SQLite-exported CLI inventory compatibility view
@@ -1626,7 +1627,7 @@ The canonical documentation path is now:
 - this mdBook for architecture and navigation
 - `registry/canonical/control_plane.sqlite3` for claims, experiments, theorem
   inventory, and evidence indexing
-- `registry/*.toml` as generated compatibility exports for legacy tooling and
+- `registry/*.toml` and `registry/*.tsv` as generated exports for legacy tooling and
   lightweight browsing
 
 The LaTeX tree under `docs/latex/` is publication output, not the primary
@@ -2309,7 +2310,7 @@ body_markdown = '''
 
 Claims are authored canonically in the SQLite control plane at
 `registry/canonical/control_plane.sqlite3`. The compatibility file
-`registry/claims.tsv` and the web-viewable `docs/CLAIMS_EVIDENCE_MATRIX.md`
+`registry/claims.tsv`, its resolved partner and `docs/CLAIMS_EVIDENCE_MATRIX.md`
 are downstream exports.
 
 Each claim records a testable statement about the codebase's mathematical or
@@ -2362,7 +2363,7 @@ cargo run --release -p gororoba_cli_data --bin registry-check -- \
 ```
 
 For direct inspection, prefer querying the DB instead of opening the exported
-TOML:
+files:
 
 ```sh
 cargo run --release -p gororoba_cli_provenance --bin provenance -- \
@@ -2376,7 +2377,7 @@ current canonical DB state.
 ## Auto-generated appendix
 
 The `generate-latex` binary produces `docs/latex/claims_appendix.tex`, a
-publication appendix from `registry/claims.tsv`. That appendix is an export,
+publication appendix from the claims registry. That appendix is an export,
 not a source of truth.
 
 ## Markdown mirror

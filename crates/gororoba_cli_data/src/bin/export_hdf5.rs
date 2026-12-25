@@ -80,7 +80,7 @@ fn run_export() -> anyhow::Result<()> {
                     args.canonical_db.display()
                 )
             })?
-    } else if claims_path.exists() {
+    } else if provenance_store::registry_present(&claims_path)? {
         provenance_store::read_registry_text(&claims_path)?
     } else {
         String::new()

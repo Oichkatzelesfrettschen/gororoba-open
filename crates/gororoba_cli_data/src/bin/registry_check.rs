@@ -478,7 +478,8 @@ fn canonical_registry_parse_paths(registry_dir: &Path) -> Vec<PathBuf> {
     ]
     .into_iter()
     .map(|name| registry_dir.join(name))
-    .filter(|path| path.exists())
+    // Half a pair stays in the sweep, whose read reports the missing file.
+    .filter(|path| provenance_store::registry_present(path).unwrap_or(true))
     .collect()
 }
 
@@ -1122,7 +1123,7 @@ fn main() {
                 None
             }
         }
-    } else if claims_path.exists() {
+    } else if provenance_store::registry_present(&claims_path).unwrap_or(true) {
         match provenance_store::read_registry_text(&claims_path) {
             Ok(content) => match toml::from_str(&content) {
                 Ok(registry) => Some(registry),
