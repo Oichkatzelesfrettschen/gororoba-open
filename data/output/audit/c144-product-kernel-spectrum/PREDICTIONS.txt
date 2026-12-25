@@ -1,0 +1,30 @@
+# C-144 review: predictions, written before the first run of c144_products.py
+
+Written 2026-12-24T23:31:23.173Z (UTC). Informed by retained records already read in this session:
+gororoba-open data/output/audit/c1342-c168-status/census.json (sha256 05b5c6c2...27bc8 per gororoba-math
+local/a5-tower/research/wave4/results.md) and the registry text of C-134, C-137, C-144 and C-156.
+
+Reading of C-144 under test. The cited script and JSON are absent from every commit of gororoba-open
+(git log --all on both paths prints nothing). C-134 and C-137, from the sibling scripts v14 and v15, use
+"kernel" for the left nullity of a product u*v of two diagonal-form zero divisors (e_i +- e_j)/sqrt(2).
+Reading R1: the "ZD kernel spectrum" of C-144 is the set of nonzero left nullities of such products at
+dimension 64, and "source ZD kernels" are the nullities of the factors.
+
+Inputs: cd_core.cd_sign of gororoba-quantum (the specification), D = 16, 32, 64; two-term elements
+e_i + s e_j, 1 <= i < j <= D - 1, s = +-1; exact rank over Z by python-flint fmpz_mat. No random draw.
+
+P1 (replay, expected from census.json): the two-term nullity counts at D = 64, times 2 for the global
+   sign, equal the census keys 2:0 1492 (doubly pure only), 2:4 1008, 2:8 672, 2:12 672, 2:16 672,
+   2:20 672, 2:24 1008, 2:28 1368. Against: any count differs.
+P2: the factor set at D = 64 has 3,036 zero divisors up to global sign (C-156 states 3036).
+   Against: another count.
+P3 (new): under R1 the product spectrum at D = 64, over all ordered pairs of the 3,036 factors,
+   contains the value 8, so it is not the nine-value set {4, 12, 16, 20, 24, 28, 32, 36, 40} of C-144.
+   Against: the nonzero nullities of the products are exactly those nine values; C-144 then holds as an
+   exhaustive statement under R1 and the tower census counts a different family.
+P4 (level-down controls, expected from C-134 and C-137): the product spectrum is {4} at D = 16 and a
+   subset of {4, 8, 12, 16} at D = 32. Against: another value appears.
+P5 (mutant): with cd_sign(3, 5) negated the D = 16 two-term counts differ from 196 and 168 (census
+   2:0 and 2:4), so the comparison detects a one-entry table change. Against: counts unchanged.
+Control baseline: the factor nullities at D = 64 are {4, 8, 12, 16, 20, 24, 28}; C-144 lists the source
+   kernels {4, 8, 16, 20, 24, 28}, a set without 12 (expected: a sampled subset).
