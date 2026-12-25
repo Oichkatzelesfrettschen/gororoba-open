@@ -136,5 +136,6 @@ pub(crate) fn migrations() -> Migrations<'static> {
         M::up(include_str!(
             "../../../db/migrations/0023_insight_admission.sql"
         )),
+        M::up(include_str!("../../../db/migrations/0024_drop_lacunae.sql")),
     ])
 }

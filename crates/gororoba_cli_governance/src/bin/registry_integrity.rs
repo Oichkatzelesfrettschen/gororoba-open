@@ -107,10 +107,14 @@ const NEGATIVE_TERMS: &[&str] = &[
     "inconclusive",
     "insufficient",
 ];
-/// Title prefix that identifies a lacuna derived from live claim status. Rows
-/// carrying it are re-derived on every run, so the prefix is both the writer's
-/// format and the reader's discriminator against the carried-forward set.
+/// Title prefix that identifies a lacuna derived from live claim status. The
+/// prefix is both the writer's format and the reader's discriminator against
+/// the other carried-forward rows.
 const CLAIM_STATUS_LACUNA_TITLE_PREFIX: &str = "Unresolved claim status for ";
+const CLAIM_STATUS_SCAN: &str = "claims_status_scan";
+/// Origin of a claim-status lacuna whose claim has reached a verdict. The row
+/// stays in the resolved file and is carried forward unchanged.
+const CLAIM_STATUS_HISTORY: &str = "claims_status_history";
 const UNRESOLVED_STATUS_TOKENS: &[&str] = &["PARTIAL", "INCONCLUSIVE", "THEORETICAL"];
 const VERIFIED_STATUS_TOKENS: &[&str] = &["VERIFIED", "ESTABLISHED"];
 const REFUTED_STATUS_TOKENS: &[&str] = &[
@@ -616,6 +620,28 @@ fn conflict_lacuna_id(marker: &ConflictMarker) -> String {
     format!("L-CM-v1-{}", sha256_hex(identity.to_string().as_bytes()))
 }
 
+/// The resolved record of a claim-status lacuna whose claim has reached a
+/// verdict. The earlier text stays, because it can hold a hand-written reason.
+fn resolved_claim_lacuna(row: &Value, lacuna_id: &str, claim_status: &str) -> Lacuna {
+    let claim_id = lacuna_id.replacen("L-", "C-", 1);
+    Lacuna {
+        id: lacuna_id.to_string(),
+        origin: CLAIM_STATUS_HISTORY.to_string(),
+        area: "claims".to_string(),
+        title: collapse(table_str(row, "title")),
+        description: format!(
+            "{claim_id} reached status {claim_status}. Earlier gap text: {}",
+            collapse(table_str(row, "description"))
+        ),
+        priority: collapse(table_str(row, "priority")),
+        status: "resolved".to_string(),
+        claim_refs: vec![claim_id],
+        source_refs: vec!["registry/claims.tsv".to_string()],
+        related_marker_ids: Vec::new(),
+        historical_marker_ids: Vec::new(),
+    }
+}
+
 fn build_lacunae(
     claims_rows: &[Value],
     conflict_markers: &[ConflictMarker],
@@ -633,9 +659,19 @@ fn build_lacunae(
             .push(marker);
     }
 
-    // Claim-status lacunae follow live status and are regenerated. Retained
-    // conflict resolutions receive an active marker link only when the source
-    // and evidence identity matches; unmatched records retain their history.
+    let mut claim_status_by_lacuna = BTreeMap::new();
+    for row in claims_rows {
+        if let Some(number) = table_str(row, "id").trim().strip_prefix("C-") {
+            claim_status_by_lacuna
+                .insert(format!("L-{number}"), collapse(table_str(row, "status")));
+        }
+    }
+
+    // Claim-status lacunae follow live status: an unresolved claim regenerates
+    // its row, and a claim that reaches a verdict turns its row resolved.
+    // Retained conflict resolutions receive an active marker link only when the
+    // source and evidence identity matches; unmatched records retain their
+    // history.
     for row in legacy_lacunae {
         let lacuna_id = collapse(table_str(row, "id"));
         if lacuna_id.is_empty() {
@@ -643,16 +679,33 @@ fn build_lacunae(
         }
         let legacy_origin = collapse(table_str(row, "origin"));
         let legacy_title = collapse(table_str(row, "title"));
-        if legacy_origin == "claims_status_scan"
-            || legacy_title.starts_with(CLAIM_STATUS_LACUNA_TITLE_PREFIX)
-        {
-            continue;
+        let claim_derived = legacy_origin == CLAIM_STATUS_SCAN
+            || legacy_origin == CLAIM_STATUS_HISTORY
+            || legacy_title.starts_with(CLAIM_STATUS_LACUNA_TITLE_PREFIX);
+        let claim_status = claim_status_by_lacuna.get(&lacuna_id);
+        if claim_derived {
+            let live = claim_status.is_some_and(|status| {
+                UNRESOLVED_STATUS_TOKENS.contains(&status_token(status).as_str())
+            });
+            let decided =
+                claim_status.is_some_and(|status| provenance_store::claim_is_resolved(status));
+            if live || (legacy_origin != CLAIM_STATUS_HISTORY && !decided) {
+                continue;
+            }
         }
         if !seen_ids.insert(lacuna_id.clone()) {
             bail!(
                 "retained lacuna id {lacuna_id} appears twice in the lacunae registry; \
                  rename or merge one record before regenerating"
             );
+        }
+        if claim_derived && legacy_origin != CLAIM_STATUS_HISTORY {
+            rows.push(resolved_claim_lacuna(
+                row,
+                &lacuna_id,
+                claim_status.map_or("", String::as_str),
+            ));
+            continue;
         }
         let conflict_derived = legacy_origin == "conflict_marker_scan"
             || legacy_origin == "conflict_marker_history"
@@ -752,7 +805,7 @@ fn build_lacunae(
         let statement = collapse(table_str(row, "statement"));
         rows.push(Lacuna {
             id: lacuna_id,
-            origin: "claims_status_scan".to_string(),
+            origin: CLAIM_STATUS_SCAN.to_string(),
             area: "claims".to_string(),
             title: format!("{}{}", CLAIM_STATUS_LACUNA_TITLE_PREFIX, claim_id),
             description: format!(
@@ -1447,7 +1500,6 @@ body_markdown = "# Result\nThe confirmed computation fails the first constraint.
         fs::write(&marker_path, &marker_text).unwrap();
         let mut store = ProvenanceStore::open(Path::new(":memory:")).unwrap();
         for _ in 0..3 {
-            assert_eq!(store.ingest_lacunae(&lacunae_text).unwrap(), 1);
             store
                 .record_registry_snapshot(&fixture, "lacunae", &lacunae_path, &lacunae_text)
                 .unwrap();
@@ -1511,6 +1563,39 @@ body_markdown = "# Result\nThe confirmed computation fails the first constraint.
         }
         fs::remove_dir(&registry).unwrap();
         fs::remove_dir(&fixture).unwrap();
+    }
+
+    #[test]
+    fn claim_verdict_turns_its_gap_resolved_and_a_reopened_claim_reopens_it() {
+        let claim = |status: &str| {
+            table_rows(
+                &format!(
+                    "[[claim]]\nid = \"C-401\"\nstatus = \"{status}\"\nstatement = \"A probe.\"\n"
+                ),
+                "claim",
+            )
+        };
+        let regenerate = |status: &str, gaps: &[Value]| {
+            let (rows, meta) = build_lacunae(&claim(status), &[], &[], &[], gaps).unwrap();
+            table_rows(&render_lacunae(&rows, &meta), "lacuna")
+        };
+        let open = regenerate("Partial", &[]);
+        assert_eq!(table_str(&open[0], "status"), "open");
+
+        let resolved = regenerate("Refuted", &open);
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(table_str(&resolved[0], "id"), "L-401");
+        assert_eq!(table_str(&resolved[0], "status"), "resolved");
+        assert_eq!(table_str(&resolved[0], "origin"), CLAIM_STATUS_HISTORY);
+        assert_eq!(
+            table_str(&resolved[0], "description"),
+            "C-401 reached status Refuted. Earlier gap text: C-401 remains unresolved \
+             with status token PARTIAL: A probe."
+        );
+        assert_eq!(regenerate("Refuted", &resolved), resolved);
+        assert_eq!(regenerate("Provisional", &resolved), resolved);
+        assert_eq!(regenerate("Partial", &resolved), open);
+        assert!(regenerate("Provisional", &open).is_empty());
     }
 
     #[test]

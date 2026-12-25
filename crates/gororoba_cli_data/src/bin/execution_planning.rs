@@ -114,8 +114,9 @@ fn build_execution_planning(repo_root: &Path, args: &Args) -> Result<()> {
         &dataset_path_index,
         &dataset_label_aliases,
     )?;
+    let tracked_paths = load_tracked_paths(repo_root)?;
     let (lineage_rows, lineage_edges) =
-        build_experiment_lineage(&experiment_rows, &claim_ids, &dataset_ids);
+        build_experiment_lineage(&experiment_rows, &claim_ids, &dataset_ids, &tracked_paths);
 
     let roadmap_raw = load_toml(&repo_root.join("registry/roadmap.toml"))?;
     let mut roadmap_meta = table_value(&roadmap_raw, "roadmap");
@@ -1028,6 +1029,7 @@ fn build_experiment_lineage(
     experiment_rows: &[ExperimentRow],
     claim_ids: &BTreeSet<String>,
     dataset_ids: &BTreeSet<String>,
+    tracked_paths: &BTreeSet<String>,
 ) -> (Vec<LineageRow>, Vec<LineageEdge>) {
     let mut lineages = Vec::new();
     let mut edges = Vec::new();
@@ -1097,7 +1099,7 @@ fn build_experiment_lineage(
                 to_ref: path.clone(),
                 to_kind: "path".to_string(),
                 edge_kind: "consumes_path".to_string(),
-                verified: true,
+                verified: path_is_tracked(tracked_paths, path),
             });
         }
         for path in &row.output_path_refs {
@@ -1109,7 +1111,7 @@ fn build_experiment_lineage(
                 to_ref: path.clone(),
                 to_kind: "path".to_string(),
                 edge_kind: "produces_path".to_string(),
-                verified: true,
+                verified: path_is_tracked(tracked_paths, path),
             });
         }
         for did in &row.dataset_refs {
@@ -1150,6 +1152,37 @@ fn build_experiment_lineage(
         }
     }
     (lineages, edges)
+}
+
+/// The files Git tracks, so that a lineage edge reads the same on a clean
+/// checkout and on a host that holds ignored outputs.
+fn load_tracked_paths(repo_root: &Path) -> Result<BTreeSet<String>> {
+    let output = std::process::Command::new("git")
+        .args(["ls-files", "-z"])
+        .current_dir(repo_root)
+        .output()
+        .context("run git ls-files for the lineage paths")?;
+    if !output.status.success() {
+        bail!(
+            "git ls-files failed for the lineage paths: {}",
+            String::from_utf8_lossy(&output.stderr).trim()
+        );
+    }
+    Ok(String::from_utf8(output.stdout)
+        .context("Git returned a non-UTF-8 path")?
+        .split_terminator('\0')
+        .map(str::to_string)
+        .collect())
+}
+
+/// Whether `path` names a tracked file or a directory that holds one.
+fn path_is_tracked(tracked_paths: &BTreeSet<String>, path: &str) -> bool {
+    let directory = format!("{}/", path.trim_end_matches('/'));
+    tracked_paths.contains(path)
+        || tracked_paths
+            .range(directory.clone()..)
+            .next()
+            .is_some_and(|tracked| tracked.starts_with(&directory))
 }
 
 fn build_hardened_planning_rows(
@@ -2914,13 +2947,13 @@ deterministic = true
     #[test]
     fn extract_paths_normalizes_bare_registry_claims_file() {
         let paths = extract_paths("None (hardcoded stream statuses from claims.toml)");
-        assert_eq!(paths, vec!["registry/claims.toml"]);
+        assert_eq!(paths, vec!["registry/claims.tsv"]);
     }
 
     #[test]
     fn extract_paths_normalizes_bare_registry_basename_before_sentence_period() {
         let paths = extract_paths(r#"input = "Compare against claims.toml.""#);
-        assert_eq!(paths, vec!["registry/claims.toml"]);
+        assert_eq!(paths, vec!["registry/claims.tsv"]);
     }
 
     #[test]
@@ -2963,19 +2996,26 @@ deterministic = true
         )?;
         assert_eq!(
             experiment_rows[0].input_path_refs,
-            vec!["registry/claims.toml"]
+            vec!["registry/claims.tsv"]
         );
 
         let claim_ids = BTreeSet::from(["C-703".to_string()]);
+        let tracked = BTreeSet::from(["registry/claims.tsv".to_string()]);
         let (lineages, edges) =
-            build_experiment_lineage(&experiment_rows, &claim_ids, &BTreeSet::new());
+            build_experiment_lineage(&experiment_rows, &claim_ids, &BTreeSet::new(), &tracked);
 
-        assert_eq!(lineages[0].input_path_refs, vec!["registry/claims.toml"]);
-        assert!(edges.iter().any(|edge| {
-            edge.from_id == "E-079"
-                && edge.to_ref == "registry/claims.toml"
-                && edge.edge_kind == "consumes_path"
-        }));
+        assert_eq!(lineages[0].input_path_refs, vec!["registry/claims.tsv"]);
+        let verified = |kind: &str, path: &str| {
+            edges
+                .iter()
+                .find(|edge| edge.edge_kind == kind && edge.to_ref == path)
+                .map(|edge| edge.verified)
+        };
+        assert_eq!(verified("consumes_path", "registry/claims.tsv"), Some(true));
+        assert_eq!(
+            verified("produces_path", "reports/sterile_neutrino_audit.toml"),
+            Some(false)
+        );
         Ok(())
     }
 
@@ -3197,7 +3237,9 @@ fn registry_basename_match_is_bare(text: &str, start: usize, end: usize) -> bool
 
 fn registry_basename_path(name: &str) -> Option<String> {
     match name {
-        "binaries.toml" | "claims.toml" | "experiments.toml" | "insights.toml" | "todo.toml" => {
+        // The claims registry is a TSV pair, and the open file names both.
+        "claims.toml" => Some("registry/claims.tsv".to_string()),
+        "binaries.toml" | "experiments.toml" | "insights.toml" | "todo.toml" => {
             Some(format!("registry/{name}"))
         }
         _ => None,

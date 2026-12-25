@@ -500,7 +500,7 @@ If 128^3 runs encounter issues:
 - Phase 1 E-027 results: `data/e027/e027_results.toml`
 - 64^3 lambda sweep: `data/e027/lambda_sweep/gpu_sweep_v2.log`
 - E-027 decision protocol: `reports/e027_decision_protocol.toml`
-- Thesis 1 claims: registry/claims.toml (C-657, C-658, C-659)
+- Thesis 1 claims: registry/claims.tsv (C-657, C-658, C-659)
 '''
 
 [[document]]
@@ -1860,7 +1860,7 @@ Anti-hallucination properties:
 4. Unit discipline: bridge outputs typed (m^2/s), not ambiguous
 5. Thesis scoping: Theses 1-4 address fluids/topology/algebra, NOT cosmology
 
-Source of truth hierarchy: claims_atoms.toml > claims.toml > any .md mirror
+Source of truth hierarchy: claims_atoms.toml > claims.tsv with claims_resolved.tsv > any .md mirror
 
 ---
 
