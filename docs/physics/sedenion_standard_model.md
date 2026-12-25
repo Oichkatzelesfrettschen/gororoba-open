@@ -18,26 +18,30 @@ Results are organized into three epistemic bins (see registry/scorecard.toml):
 
 | Observable     | Value  | Measured (PDG 2024) | Difference | In units of the uncertainty | Strength              |
 | -------------- | ------ | ------------------- | ---------- | --------------------------- | --------------------- |
-| m_c/m_u        | 542.4  | 509(15)             | +6.6%      | +2.2                        | consistent, selected  |
+| m_c/m_u        | 542.4  | 500(12)             | +8.4%      | +3.4                        | weak                  |
 | m_t/m_c        | 127.9  | none at one scale   | -          | -                           | not comparable        |
-| r = dm21/dm31  | 0.0304 | 0.02976(76)         | +2.1%      | +0.8                        | consistent, selected  |
-| m_b/m_s        | 52.3   | 53.95(21)           | -3.1%      | -7.9                        | approximate, selected |
-| m_s/m_d        | 15.7   | 19.89(28)           | -21%       | -15                         | weak                  |
+| r = dm21/dm31  | 0.0304 | 0.02976(76)         | +2.2%      | +0.8                        | consistent, selected  |
+| m_b/m_s        | 52.3   | 53.95(21)           | -3.1%      | -7.7                        | approximate, selected |
+| m_s/m_d        | 15.7   | 20.11(24)           | -22%       | -18                         | weak                  |
 | sin^2(theta_W) | 0.250  | 0.23129(4)          | +8.1%      | +468                        | heuristic             |
 | Mass ordering  | Normal | Normal preferred    | -          | -                           | categorical           |
 
 A percent difference alone says little: a value a few percent off is excluded
 where the measurement is good to a part in a thousand. The distances use the
 measured uncertainty alone, since no value here states a theory uncertainty.
-The quark ratios are products of scale-independent lattice averages from the
-PDG quark-mass review; `registry/scorecard.toml` gives each product and its
-source. The PDG states no m_t/m_c at one scale.
+The quark ratios are products of lattice averages from the PDG quark-mass
+review, with uncertainties added as if independent; `registry/scorecard.toml`
+gives each product and its source. The PDG states no m_t/m_c at one scale.
 
 "Selected" marks the best of 207,025 ordered pairs of selector triples, scored
 against the measured ratios of its own sector. The up-type pair gives
 m_s/m_d = 263 and m_b/m_s = 1117, so the down-type ratios use another pair.
-How often such a scan matches random targets as closely is not measured, and
-until it is, these matches are no evidence for the mechanism.
+A scan of this size often matches random targets as closely. At the error each
+scan reached against its own hard-coded targets, that happens for 2.1% of
+random up-type targets, 37% of neutrino targets and 95% of down-type targets
+(quark targets log-uniform on [10, 1000], the neutrino ratio on [0.001, 0.5];
+`test_3blade_scan_match_rate_of_random_targets`). None is below 1% over three
+sectors, so these matches are no evidence for the mechanism.
 
 Note: sin^2(theta_W) = 0.250 is a tree-level structural estimate from
 the G2 stabilizer/coset structure constant ratio, NOT a precision
@@ -226,7 +230,7 @@ Selectors: Sel(e_1, e_4) and Sel(e_2, e_4). Assignment: e=O_2, mu=O_3, tau=O_1.
 Progression: single-pair exp(|f|) gave 1:17:4843 (tau overshoot 39%).
 Composite operator (e_1,e_4)+(e_9,e_12) gave ratio 5/3 = 1.667 (target
 1.529, 2300x improvement over single-pair 255000% error). Final weighted
-fit (w_1=-0.9488, w_2=-0.9609) has two weights for these two ratios, so it
+fit (w_1=-0.6569, w_2=-0.7420) has two weights for these two ratios, so it
 solves them exactly and predicts neither.
 
 ### 3-Blade Zero-Divisor Hierarchy (C-1459)
@@ -1007,7 +1011,7 @@ Given algebraic ratio r and one input m1 (lightest mass):
 
 **Open**:
 
-1. [x] Mass ratio: 3-blade friction gives r = 0.0304 (PDG 0.0307, 1.0% error)
+1. [x] Mass ratio: 3-blade scan selects r = 0.0304 (PDG 2024: 0.02976(76), +2.2%)
 2. [x] Rocq SU(3): COMPLETE Jacobi in Z[sqrt(3)] -- all 56 triples verified
 3. [x] Delta_CP + J_CP: joint 3D scan gives |J_CP|=3.33e-2 = J_max (C-1497 AMENDED).
        Framework predicts maximal CP (delta~93), PDG measures non-maximal (delta=195, |J|=8.6e-3).
@@ -1487,8 +1491,8 @@ values (one per generation). A 3-blade selector (e_i, e_j, e_k) sums
 3 pairwise frictions, producing quantized values in 2*sqrt(2) steps.
 
 **Verification**: C-1459 (3-blade quantization). 3-blade mass ratio
-scan: 207,025 triple pairs, r = 0.0304 (1% PDG). 3-blade quark scan:
-m_c/m_u = 542 (1.4% PDG), m_t/m_c = 128 (1.6% PDG).
+scan: 207,025 triple pairs, r = 0.0304 (+0.8 uncertainties from PDG). 3-blade
+quark scan: m_c/m_u = 542 (+3.4), m_t/m_c = 128 (no ratio at one scale).
 
 ### Step 7: Mass Matrices
 
@@ -1612,13 +1616,13 @@ rather than unstated weaknesses discovered in peer review.
 
 ### Quantitative Tensions Table (2026-03-22)
 
-| #  | Observable                 | Framework | PDG              | Pull            | Type        |
-| -- | -------------------------- | --------- | ---------------- | --------------- | ----------- |
-| T1 | delta_CP                   | ~93 deg   | 195 +/- 25 deg   | **FALSIFIED**   | Structural  |
-| T2 |                            | J_CP      |                  | 3.33e-2 (J_max) | 8.6e-3      |
-| T3 | r = dm21/dm31 (at NM opt.) | 0.0353    | 0.0307 +/- 0.001 | +4.6 sigma      | Parametric  |
-| T4 | sin^2(theta_W)             | 0.250     | 0.231            | ~8%             | Tree-level  |
-| T5 | m_s/m_d                    | 15.7      | 20.2             | ~22%            | Weak sector |
+| #  | Observable                 | Framework | PDG            | Pull            | Type        |
+| -- | -------------------------- | --------- | -------------- | --------------- | ----------- |
+| T1 | delta_CP                   | ~93 deg   | 195 +/- 25 deg | **FALSIFIED**   | Structural  |
+| T2 |                            | J_CP      |                | 3.33e-2 (J_max) | 8.6e-3      |
+| T3 | r = dm21/dm31 (at NM opt.) | 0.0353    | 0.02976(76)    | +7.2 sigma      | Parametric  |
+| T4 | sin^2(theta_W)             | 0.250     | 0.23129(4)     | ~8%, +468 sigma | Tree-level  |
+| T5 | m_s/m_d                    | 15.7      | 20.11(24)      | ~22%, -18 sigma | Weak sector |
 
 **Structural** = cannot be resolved by parameter tuning within the framework.
 **Parametric** = depends on the optimizer trade-off (Pareto frontier).
@@ -1676,8 +1680,8 @@ No point has angles < 2% AND r < 3 sigma. (Complementarity theorem)
    from PDG 0.231 is plausibly the size of omitted radiative corrections.
 
 9. **Down-type quark mass ratios are asymmetrically weaker**: m_b/m_s =
-   52.3 (1.5% PDG) is strong, but m_s/m_d = 15.7 (22% PDG) needs a
-   different triple structure.
+   52.3 is 3.1% off (-7.7 uncertainties), and m_s/m_d = 15.7 is 22% off
+   (-18) and needs a different triple structure.
 
 ## References and Bibliography
 

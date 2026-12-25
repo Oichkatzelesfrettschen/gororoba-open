@@ -461,7 +461,8 @@ pub struct JunoMassOrderingSensitivity {
     pub dm21_precision_frac: f64,
     /// Expected fractional precision on dm31_sq.
     pub dm31_precision_frac: f64,
-    /// Our r_nu = dm21_sq / dm31_sq prediction (scorecard OBS-005, C-1459).
+    /// Our r_nu = dm21_sq / dm31_sq, the best of a scan scored against the
+    /// measured ratio (scorecard OBS-005, C-1459).
     pub our_r_nu: f64,
     /// NuFit 6.0 best-fit r_nu for reference.
     pub nufit_r_nu: f64,
@@ -695,9 +696,9 @@ mod tests {
         );
     }
 
-    /// r_nu = dm21/dm31 prediction matches NuFit 6.0 within 3%.
+    /// The scan value of r_nu = dm21/dm31 (C-1459) matches NuFit 6.0 within 3%.
     ///
-    /// This is the Bin 1 falsifiable prediction (C-1459).  JUNO precision
+    /// The scan selected it against an earlier measured value. JUNO precision
     /// on dm21 (0.6%) will tighten this constraint significantly.
     #[test]
     fn test_juno_r_nu_within_three_percent() {

@@ -16,8 +16,13 @@
 #   "approximate, selected" outside 3 sigma, within 5 percent, same selection
 #   "weak", "heuristic"    outside 3 sigma and 5 percent
 #   "not comparable"       no measured ratio at one scale exists
+# Products of lattice ratios add the relative uncertainties in quadrature, as
+# if the averages were independent.
 # A best-of-scan match is evidence only against the match rate of random
-# targets, which no record here measures.
+# targets, which test_3blade_scan_match_rate_of_random_targets measures: 2.1
+# percent for the up-type pair, 37 percent for the neutrino ratio and 95
+# percent for the down-type pair, each at the error the scan reached against
+# its own hard-coded targets. None passes 1 percent over three sectors.
 #
 # All public-facing text MUST reference this file for observable counts.
 # Do NOT write a specific count without checking this registry first.
@@ -65,15 +70,15 @@ name = "m_c/m_u"
 bin = 1
 method = "3-blade up-type quark zero-divisor friction"
 value = 542.4
-pdg_value = 509.0
-pdg_uncertainty = 15.0
-sigma = 2.2
-pdg_source = "PDG 2024 review 60 (quark masses), four-flavor lattice averages: (m_c/m_s)(m_s/m_ud)(m_ud/m_u) = 11.769(35) x 27.25(8) x (1 + 1/0.460(20))/2"
-error_pct = 6.6
+pdg_value = 500.3
+pdg_uncertainty = 12.4
+sigma = 3.4
+pdg_source = "PDG 2024 review 60 (quark masses): (m_c/m_s)(m_s/m_ud)(m_ud/m_u) = 11.769(35) x 27.30(8) x (1 + 1/0.473(17))/2, eqs. 60.6 and 60.9"
+error_pct = 8.4
 parameter_count = 0
 claim_id = "C-1459"
-strength = "consistent, selected"
-notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit."
+strength = "weak"
+notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit. Against its own hard-coded targets 550 and 130 the error of the pair is 2.1 percent, which 2.1 percent of random target pairs reach."
 
 [[observable]]
 id = "OBS-004"
@@ -98,11 +103,11 @@ pdg_value = 0.02976
 pdg_uncertainty = 0.00076
 sigma = 0.8
 pdg_source = "PDG 2024 lepton summary table, normal order: 7.53(18)e-5 / (2.455(28)e-3 + 7.53e-5)"
-error_pct = 2.1
+error_pct = 2.2
 parameter_count = 0
 claim_id = "C-1459"
 strength = "consistent, selected"
-notes = "Best of the scanned selector-triple pairs, scored against the measured ratio; the weights come from the lepton fit."
+notes = "Best of the scanned selector-triple pairs, scored against the measured ratio; the weights come from the lepton fit. 55 percent of random targets find a pair as close."
 
 [[observable]]
 id = "OBS-006"
@@ -112,13 +117,13 @@ method = "3-blade down-type quark zero-divisor friction"
 value = 52.3
 pdg_value = 53.95
 pdg_uncertainty = 0.21
-sigma = -7.9
-pdg_source = "PDG 2024 review 60 (quark masses), four-flavor lattice averages: (m_b/m_c)(m_c/m_s) = 4.584(12) x 11.769(35)"
+sigma = -7.7
+pdg_source = "PDG 2024 review 60 (quark masses): (m_b/m_c)(m_c/m_s) = 4.584(12) x 11.769(35); the first ratio is in the MS-bar scheme at 3 GeV"
 error_pct = 3.1
 parameter_count = 0
 claim_id = "C-1459"
 strength = "approximate, selected"
-notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit."
+notes = "Best of 207025 ordered pairs of selector triples, scored against the PDG ratios of its sector; the weights come from the lepton fit. 94 percent of random target pairs find a pair as close as this one is to m_s/m_d and m_b/m_s together."
 
 [[observable]]
 id = "OBS-007"
@@ -126,11 +131,11 @@ name = "m_s/m_d"
 bin = 1
 method = "3-blade down-type quark zero-divisor friction"
 value = 15.7
-pdg_value = 19.89
-pdg_uncertainty = 0.28
-sigma = -15.0
-pdg_source = "PDG 2024 review 60 (quark masses), four-flavor lattice averages: (m_s/m_ud)(1 + m_u/m_d)/2 = 27.25(8) x (1 + 0.460(20))/2"
-error_pct = 21.1
+pdg_value = 20.11
+pdg_uncertainty = 0.24
+sigma = -18.4
+pdg_source = "PDG 2024 review 60 (quark masses): (m_s/m_ud)(1 + m_u/m_d)/2 = 27.30(8) x (1 + 0.473(17))/2, eqs. 60.6 and 60.9"
+error_pct = 21.9
 parameter_count = 0
 claim_id = "C-1459"
 strength = "weak"
