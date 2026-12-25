@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2026-12-25T04:04:39Z"
+transition_timestamp = "2026-12-25T04:24:33Z"
 transition_key = "c-144-product-nullity-spectrum-superseded"
 source_claim_id = "C-144"
 expected_prior_status = "Verified"

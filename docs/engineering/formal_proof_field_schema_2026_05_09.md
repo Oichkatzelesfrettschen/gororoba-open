@@ -78,8 +78,8 @@ arXiv id (e.g., `external:hurwitz_1898`, `external:moreno_1997`).
 
 The proof is a kernel-checked theorem of gororoba-math that a `proofs/`
 locator cannot name: a Lean theorem, or a Rocq theorem of a `rocq/open` file
-that the commit of `ci/gororoba_math.pin` lacks. Once a later pin holds that
-Rocq file, the binding takes its `proofs/` form. `<path>` is relative to
+that the commit of `ci/gororoba_math.pin` lacks. After a pin move that brings
+the Rocq file in, the recorded binding stays valid. `<path>` is relative to
 gororoba-math, `<commit>` is the full id of a commit whose gate passed, and each `<theorem>` stands in that
 file. A claim that needs a theorem of a second file names it in
 `where_stated` at the same commit. The commit is the record's own locator and

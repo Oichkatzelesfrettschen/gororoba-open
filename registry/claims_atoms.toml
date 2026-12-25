@@ -226,7 +226,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
 where_stated = "`docs/CONVOS_CONCEPTS_STATUS_INDEX.md`, `CURRENT::PATH crates/gororoba_algebra/src/physics/m3.rs (LEGACY::PATH crates/algebra_core/src/physics/m3.rs)` (test_m3_distinct_triples_split_42_scalar_168_vector, test_m3_scalar_outputs_are_exactly_fano_lines, test_m3_scalar_sign_flips_with_permutation_parity), `docs/BIBLIOGRAPHY.md`"
-verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C016_M3TrilinearSplit.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Numeral arithmetic 7*3+7*3=42 and 42+168=210 only; m3 on octonion triples, Fano-line correspondence and parity flips unstated.."
+verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C016_M3TrilinearSplit.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Numeral arithmetic 7*3+7*3=42 and 42+168=210 only; m3 on octonion triples, Fano-line correspondence and parity flips unstated."
 where_stated_refs = ["BIBLIOGRAPHY.md", "CONVOS_CONCEPTS_STATUS_INDEX.md", "CURRENT::PATH crates/gororoba_algebra/src/physics/m3.rs (LEGACY::PATH crates/algebra_core/src/physics/m3.rs", "crates/algebra_core/src/physics/m3.rs", "crates/gororoba_algebra/src/physics/m3.rs", "docs/BIBLIOGRAPHY.md", "docs/CONVOS_CONCEPTS_STATUS_INDEX.md", "m3.rs"]
 verification_refs = ["proofs/verified/C016_M3TrilinearSplit.v"]
 cross_refs = []
@@ -254,7 +254,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-01-28"
 where_stated = "`docs/WHEELS_DIVISION_BY_ZERO.md`, convos \"wheel\" mentions"
-verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C018_WheelsAxioms.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; the claim quotes a definition; the fraction wheel of every field satisfies its axioms (1) to (8); open: division by zero without partiality as a statement; the Rocq file the registry cites holds one three-element table, which C018_WheelAxiomsModel.v proves to be no wheel."
+verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C018_WheelsAxioms.v | Proof scope: partial; the claim quotes a definition; the fraction wheel of every field satisfies its axioms (1) to (8); open: division by zero without partiality as a statement. C018_WheelsAxioms.v, which the registry named before, holds one three-element table, and C018_WheelAxiomsModel.v proves that table to be no wheel."
 where_stated_refs = ["WHEELS_DIVISION_BY_ZERO.md", "docs/WHEELS_DIVISION_BY_ZERO.md"]
 verification_refs = ["proofs/verified/C018_WheelsAxioms.v"]
 cross_refs = []
@@ -1415,9 +1415,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-01-31"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v9.py`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v9.py", "src/scripts/analysis/cd_algebraic_experiments_v9.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v9.py`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; every level over the reals (a ring in which 2 is left regular); the Rocq entries are the dimension 4, 8 and 16 cases."
+where_stated_refs = ["cd_algebraic_experiments_v9.py", "rocq/open/theories/CDPowerAssociative.v", "src/scripts/analysis/cd_algebraic_experiments_v9.py"]
 verification_refs = []
 cross_refs = []
 
@@ -2116,7 +2116,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-07"
 where_stated = "proofs/verified/C957_VoudonZD.v (sedenion_zd_graph_nonempty, sed_zd_norm_mismatch, hurwitz_fails_implies_zd_persistent)"
-verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Dim 16 only: norms stated positive, not both 2; Hurwitz failure at every dim >= 16 not stated.."
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Dim 16 only: norms stated positive, not both 2; Hurwitz failure at every dim >= 16 not stated."
 where_stated_refs = ["proofs/verified/C957_VoudonZD.v"]
 verification_refs = []
 cross_refs = []
@@ -3054,7 +3054,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-01-31"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`"
-verification_rule = ""
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; both Bol identities at levels up to 3 over a commutative ring with trivial star, and the failure of each at every level from 4 over a ring with a star in which 2 != 0; the left-right symmetry and growth of the violations are measurements."
 where_stated_refs = ["cd_algebraic_experiments_v12.json", "cd_algebraic_experiments_v12.py", "data/csv/cd_algebraic_experiments_v12.json", "src/scripts/analysis/cd_algebraic_experiments_v12.py"]
 verification_refs = []
 cross_refs = []
@@ -4622,7 +4622,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-11"
 where_stated = "E-168 D=64 flat band fraction verification"
-verification_rule = "Legacy status token: Active | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed. DURABLE CHECK that would decide this claim: Un-ignore and run flat_band_localization.rs::test_d64_flat_band_fraction, tightened to assert exact equality (|fbf - 0.5| < 1e-9) per motif class rather than within 0.05 on the aggregate; evidence artifact data/csv/zd_motif_invariants.csv Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml | Proof scope per the gororoba-math claims ledger at commit a62384f64: owed; no theorem of gororoba-math states the flat-band fraction at D = 64."
+verification_rule = "Legacy status token: Active | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed. DURABLE CHECK that would decide this claim: Un-ignore and run flat_band_localization.rs::test_d64_flat_band_fraction, tightened to assert exact equality (|fbf - 0.5| < 1e-9) per motif class rather than within 0.05 on the aggregate; evidence artifact data/csv/zd_motif_invariants.csv Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml | Proof scope: owed; no theorem of gororoba-math states the flat-band fraction at D = 64."
 where_stated_refs = []
 verification_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "data/csv/zd_motif_invariants.csv", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml", "flat_band_localization.rs", "zd_motif_invariants.csv"]
 cross_refs = ["E-168"]
@@ -5532,7 +5532,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-12"
 where_stated = "crates/algebra_experimental/src/majorana_braiding.rs:626-645 (test_missing_edge_associator_structure), proofs/verified/C1137_MissingEdgeQuantizedGap.v"
-verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Gap 4 proved at the seven dim-16 missing edges only; other dimensions, braid fidelity and the 42-versus-4 separation unstated.."
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Gap 4 proved at the seven dim-16 missing edges only; other dimensions, braid fidelity and the 42-versus-4 separation unstated."
 where_stated_refs = ["crates/algebra_experimental/src/majorana_braiding.rs", "majorana_braiding.rs", "proofs/verified/C1137_MissingEdgeQuantizedGap.v"]
 verification_refs = []
 cross_refs = []
@@ -5588,7 +5588,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-12"
 where_stated = "proofs/verified/C1137_MissingEdgeQuantizedGap.v, crates/algebra_experimental/src/majorana_braiding.rs:626-645 (test_missing_edge_associator_structure)"
-verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Gap 4 proved at dim 16 (7 pairs) and dim 32 (15 pairs); dim >= 64 and the 42-versus-4 separation unstated.."
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Gap 4 proved at dim 16 (7 pairs) and dim 32 (15 pairs); dim >= 64 and the 42-versus-4 separation unstated."
 where_stated_refs = ["crates/algebra_experimental/src/majorana_braiding.rs", "majorana_braiding.rs", "proofs/verified/C1137_MissingEdgeQuantizedGap.v"]
 verification_refs = []
 cross_refs = []
@@ -7856,7 +7856,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-22"
 where_stated = "proofs/theories/CDTowerInstantiation.v"
-verification_rule = "Kernel-checked via Rocq 9.1: proofs/theories/CDTowerInstantiation.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; mul_scale_left proved at dim 16, 32 and the base only; six other laws and levels 2, 4, 8 not stated.."
+verification_rule = "Kernel-checked via Rocq 9.1: proofs/theories/CDTowerInstantiation.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; mul_scale_left proved at dim 16, 32 and the base only; six other laws and levels 2, 4, 8 not stated."
 where_stated_refs = ["proofs/theories/CDTowerInstantiation.v"]
 verification_refs = ["proofs/theories/CDTowerInstantiation.v"]
 cross_refs = []
@@ -8849,9 +8849,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`"
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)"
 verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v19.json", "cd_algebraic_experiments_v19.py", "data/csv/cd_algebraic_experiments_v19.json", "src/scripts/analysis/cd_algebraic_experiments_v19.py"]
+where_stated_refs = ["cd_algebraic_experiments_v19.json", "cd_algebraic_experiments_v19.py", "data/csv/cd_algebraic_experiments_v19.json", "rocq/open/theories/CDLinearLemmas.v", "rocq/open/verified/C1470_PathionTrilinearity.v", "rocq/open/verified/C1471_HigherCDTrilinearity.v", "src/scripts/analysis/cd_algebraic_experiments_v19.py"]
 verification_refs = []
 cross_refs = []
 
@@ -9116,7 +9116,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-07-16"
 where_stated = "proofs/theories/AlternatorTraceExclusion.v (alternator_no_codim4, dim_eig1_neq_codim4)"
-verification_rule = "Kernel-checked under Rocq 9.1.1 in the full proof-tree build (296 .vo, exit 0). The BCDI eigenspace-divisibility and integer-trace hypotheses are taken as premises, not proved here; this is the easy half of Question 9.2. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Integer core only: (N-4)q+4L=qN forces L=q; alternator, 2^n-dimensional CD algebra and eigenspace hypotheses not modeled.."
+verification_rule = "Kernel-checked under Rocq 9.1.1 in the full proof-tree build (296 .vo, exit 0). The BCDI eigenspace-divisibility and integer-trace hypotheses are taken as premises, not proved here; this is the easy half of Question 9.2. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Integer core only: (N-4)q+4L=qN forces L=q; alternator, 2^n-dimensional CD algebra and eigenspace hypotheses not modeled."
 where_stated_refs = ["proofs/theories/AlternatorTraceExclusion.v"]
 verification_refs = []
 cross_refs = []
@@ -9410,7 +9410,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-08-04"
 where_stated = "proofs/verified/C1636_Cariow2013SedenionSchedule.v; docs/engineering/theorem-identity-disambiguation-2026_08_04.md"
-verification_rule = "Kernel-checked formal proposition for THM-CARIOW-SEDENION-SCHEDULE-001. Scope is limited to the stated assumptions and does not establish a physical or implementation claim. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Extensional equality with the sedenion product proved; 16 diagonal and 106 sparse counts appear only as numerals, not counted from the schedule.."
+verification_rule = "Kernel-checked formal proposition for THM-CARIOW-SEDENION-SCHEDULE-001. Scope is limited to the stated assumptions and does not establish a physical or implementation claim. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Extensional equality with the sedenion product proved; 16 diagonal and 106 sparse counts appear only as numerals, not counted from the schedule."
 where_stated_refs = ["docs/engineering/theorem-identity-disambiguation-2026_08_04.md", "proofs/verified/C1636_Cariow2013SedenionSchedule.v", "theorem-identity-disambiguation-2026_08_04.md"]
 verification_refs = []
 cross_refs = []
@@ -11454,7 +11454,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-11-02"
 where_stated = "proofs/verified/C004_PSL27Order168.v"
-verification_rule = "Kernel-checked via Rocq: C004_gl3_gf2_order and C004_fano_matches_boxkites in proofs/verified/C004_PSL27Order168.v. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Arithmetic (2^3-1)(2^3-2)(2^3-4)=168 and Fano line count 7 proved; group GL(3,2), PSL(2,7) isomorphism and box-kite match not stated.."
+verification_rule = "Kernel-checked via Rocq: C004_gl3_gf2_order and C004_fano_matches_boxkites in proofs/verified/C004_PSL27Order168.v. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Arithmetic (2^3-1)(2^3-2)(2^3-4)=168 and Fano line count 7 proved; group GL(3,2), PSL(2,7) isomorphism and box-kite match not stated."
 where_stated_refs = ["proofs/verified/C004_PSL27Order168.v"]
 verification_refs = ["proofs/verified/C004_PSL27Order168.v"]
 cross_refs = []
@@ -11551,9 +11551,9 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "closed_claim"
 last_verified = "2026-11-23"
-where_stated = "data/output/audit/formal-proof-scope/source-map.toml"
+where_stated = "data/output/audit/formal-proof-scope/source-map.toml; gororoba-math rocq/open/verified/C029_FermionGenerationArithmetic.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_hi_image_not_closed, C029_diag_image_not_closed)"
 verification_rule = ""
-where_stated_refs = ["data/output/audit/formal-proof-scope/source-map.toml", "source-map.toml"]
+where_stated_refs = ["data/output/audit/formal-proof-scope/source-map.toml", "rocq/open/verified/C029_FermionGenerationArithmetic.v", "source-map.toml"]
 verification_refs = []
 cross_refs = []
 
@@ -11635,7 +11635,7 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "closed_claim"
 last_verified = "2026-11-23"
-where_stated = "data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff)"
+where_stated = "data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff, not_left_alt_9, not_left_alt_10, not_left_alt_11, not_left_alt_12, not_left_alt_13, not_left_alt_14, not_left_alt_15, emb_in_sub_9, emb_in_sub_10, emb_in_sub_11, emb_in_sub_12, emb_in_sub_13, emb_in_sub_14, emb_in_sub_15)"
 verification_rule = ""
 where_stated_refs = ["data/output/audit/sedenion-index-planes/source-map.toml", "rocq/open/verified/C029_SedenionOctonionSubalgebras.v", "source-map.toml"]
 verification_refs = []
@@ -11985,9 +11985,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v23.json", "cd_algebraic_experiments_v23.py", "data/csv/cd_algebraic_experiments_v23.json", "src/scripts/analysis/cd_algebraic_experiments_v23.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`; gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r); gororoba-math rocq/open/theories/OctonionInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_mul_inv_r); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; every nonzero element at every level over an ordered field has the two-sided inverse (dot x x)^-1 * star x; the 512-dimension exactness sentence is a measurement."
+where_stated_refs = ["cd_algebraic_experiments_v23.json", "cd_algebraic_experiments_v23.py", "data/csv/cd_algebraic_experiments_v23.json", "lean/GororobaMath/CayleyDickson/TowerInverse.lean", "rocq/open/theories/CDInverse.v", "rocq/open/theories/OctonionInverse.v", "src/scripts/analysis/cd_algebraic_experiments_v23.py"]
 verification_refs = []
 cross_refs = []
 
@@ -12168,7 +12168,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`"
-verification_rule = ""
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; Rearrange the commutator defect by additive cancellation. The identity holds in every nonassociative ring."
 where_stated_refs = ["cd_algebraic_experiments_v25.json", "cd_algebraic_experiments_v25.py", "data/csv/cd_algebraic_experiments_v25.json", "src/scripts/analysis/cd_algebraic_experiments_v25.py"]
 verification_refs = []
 cross_refs = []
@@ -12392,7 +12392,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`"
-verification_rule = ""
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; Lean: the associator is alternating (skew in each adjacent transposition, invariant under cyclic permutation) at every level <= 3 over a commutative ring with the identity as star, and each of the three symmetries fails at every level >= 4 over a ring with 2 != 0; the failures are stated one by one, as the claim lists them."
 where_stated_refs = ["cd_algebraic_experiments_v28.json", "cd_algebraic_experiments_v28.py", "data/csv/cd_algebraic_experiments_v28.json", "src/scripts/analysis/cd_algebraic_experiments_v28.py"]
 verification_refs = []
 cross_refs = []
@@ -12756,7 +12756,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`"
-verification_rule = ""
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; every level; the agreement of cd_multiply_batch to machine precision is a software measurement outside the statement."
 where_stated_refs = ["cd_algebraic_experiments_v32.json", "cd_algebraic_experiments_v32.py", "data/csv/cd_algebraic_experiments_v32.json", "src/scripts/analysis/cd_algebraic_experiments_v32.py"]
 verification_refs = []
 cross_refs = []
@@ -12923,9 +12923,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)"
 verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v34.json", "cd_algebraic_experiments_v34.py", "data/csv/cd_algebraic_experiments_v34.json", "src/scripts/analysis/cd_algebraic_experiments_v34.py"]
+where_stated_refs = ["cd_algebraic_experiments_v34.json", "cd_algebraic_experiments_v34.py", "data/csv/cd_algebraic_experiments_v34.json", "rocq/open/theories/CDConjAntimorph.v", "src/scripts/analysis/cd_algebraic_experiments_v34.py"]
 verification_refs = []
 cross_refs = []
 
@@ -13035,9 +13035,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`"
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)"
 verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v36.json", "cd_algebraic_experiments_v36.py", "data/csv/cd_algebraic_experiments_v36.json", "src/scripts/analysis/cd_algebraic_experiments_v36.py"]
+where_stated_refs = ["cd_algebraic_experiments_v36.json", "cd_algebraic_experiments_v36.py", "data/csv/cd_algebraic_experiments_v36.json", "rocq/open/theories/CDLinearLemmas.v", "rocq/open/verified/C1470_PathionTrilinearity.v", "rocq/open/verified/C1471_HigherCDTrilinearity.v", "src/scripts/analysis/cd_algebraic_experiments_v36.py"]
 verification_refs = []
 cross_refs = []
 
@@ -13469,9 +13469,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)"
 verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v41.json", "cd_algebraic_experiments_v41.py", "data/csv/cd_algebraic_experiments_v41.json", "src/scripts/analysis/cd_algebraic_experiments_v41.py"]
+where_stated_refs = ["cd_algebraic_experiments_v41.json", "cd_algebraic_experiments_v41.py", "data/csv/cd_algebraic_experiments_v41.json", "rocq/open/theories/CDConjAntimorph.v", "src/scripts/analysis/cd_algebraic_experiments_v41.py"]
 verification_refs = []
 cross_refs = []
 
@@ -13581,9 +13581,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v42.json", "cd_algebraic_experiments_v42.py", "data/csv/cd_algebraic_experiments_v42.json", "src/scripts/analysis/cd_algebraic_experiments_v42.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/DerivationRestriction.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.real_derivationLie_nonempty); gororoba-math rocq/quantum/CdTowerIntegralDerivations.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (real_sedenion_derivation_basis); gororoba-math rocq/open/theories/G2StabilizerDimension.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (dimension_chain, lines_through_1, lines_through_2); gororoba-math lean/GororobaMath/CayleyDickson/OctonionIdeals.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.tower_simple, CayleyDickson.Tower.RootPlane.tower_centroid); gororoba-math lean/GororobaMath/CayleyDickson/OctonionCartan.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.g2_roots, CayleyDickson.Tower.RootPlane.tower_g2); gororoba-math lean/GororobaMath/CayleyDickson/QuaternionRotations.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.QuaternionRotations.real_equiv)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; Lean proves all real dimensions and real_derivationLie_nonempty gives the Lie equivalence from level three. Rocq verifies a real basis at level four. Lean proves central simplicity and the complexified type G2 root coordinates from level three. Restriction to the imaginary axes identifies quaternion derivations with so(3). The source computation is empirical."
+where_stated_refs = ["cd_algebraic_experiments_v42.json", "cd_algebraic_experiments_v42.py", "data/csv/cd_algebraic_experiments_v42.json", "lean/GororobaMath/CayleyDickson/DerivationRestriction.lean", "lean/GororobaMath/CayleyDickson/OctonionCartan.lean", "lean/GororobaMath/CayleyDickson/OctonionIdeals.lean", "lean/GororobaMath/CayleyDickson/QuaternionRotations.lean", "rocq/open/theories/G2StabilizerDimension.v", "rocq/quantum/CdTowerIntegralDerivations.v", "src/scripts/analysis/cd_algebraic_experiments_v42.py"]
 verification_refs = []
 cross_refs = []
 
@@ -13595,9 +13595,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v42.json", "cd_algebraic_experiments_v42.py", "data/csv/cd_algebraic_experiments_v42.json", "src/scripts/analysis/cd_algebraic_experiments_v42.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/AssociatorUnrestricted.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_associator_rev', CayleyDickson.Tower.associator_eq_neg_associator_rev); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_swap_left_of_le_three, CayleyDickson.Tower.exists_associator_swap_left_ne)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; A(a, b, c) = -A(c, b, a) at every level over every commutative ring with the identity as star, no hypothesis on 2; the (1,2) swap is antisymmetric at every level up to 3 (dimension 8) and fails at every level from 4 over a ring with 2 != 0, the reals included."
+where_stated_refs = ["cd_algebraic_experiments_v42.json", "cd_algebraic_experiments_v42.py", "data/csv/cd_algebraic_experiments_v42.json", "lean/GororobaMath/CayleyDickson/Alternative.lean", "lean/GororobaMath/CayleyDickson/AssociatorUnrestricted.lean", "src/scripts/analysis/cd_algebraic_experiments_v42.py"]
 verification_refs = []
 cross_refs = []
 
@@ -13708,7 +13708,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`"
-verification_rule = ""
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; the agreement of cd_multiply_batch to machine precision is a software measurement outside the statement."
 where_stated_refs = ["cd_algebraic_experiments_v44.json", "cd_algebraic_experiments_v44.py", "data/csv/cd_algebraic_experiments_v44.json", "src/scripts/analysis/cd_algebraic_experiments_v44.py"]
 verification_refs = []
 cross_refs = []
@@ -14631,9 +14631,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-01"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v55.json", "cd_algebraic_experiments_v55.py", "data/csv/cd_algebraic_experiments_v55.json", "src/scripts/analysis/cd_algebraic_experiments_v55.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; every level over the reals (a ring in which 2 is left regular); the Rocq entries are the dimension 4, 8 and 16 cases; agreement to machine precision is a software measurement outside the statement."
+where_stated_refs = ["cd_algebraic_experiments_v55.json", "cd_algebraic_experiments_v55.py", "data/csv/cd_algebraic_experiments_v55.json", "rocq/open/theories/CDPowerAssociative.v", "src/scripts/analysis/cd_algebraic_experiments_v55.py"]
 verification_refs = []
 cross_refs = []
 
@@ -15163,9 +15163,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-02"
-where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`"
-verification_rule = ""
-where_stated_refs = ["cd_algebraic_experiments_v58.json", "cd_algebraic_experiments_v58.py", "data/csv/cd_algebraic_experiments_v58.json", "src/scripts/analysis/cd_algebraic_experiments_v58.py"]
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`; gororoba-math rocq/open/theories/CDInnerProduct.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_inner_adj_left, sed_inner_adj_left); gororoba-math lean/GororobaMath/CayleyDickson/LeftMulMatrix.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.toMatrix_mulLeft_star)"
+verification_rule = "Proof scope per the gororoba-math claims ledger at commit a62384f64: proved; the matrix of left multiplication by star a in the basis Tower.basis is the transpose of that of a, at every level over a commutative ring with the identity as star."
+where_stated_refs = ["cd_algebraic_experiments_v58.json", "cd_algebraic_experiments_v58.py", "data/csv/cd_algebraic_experiments_v58.json", "lean/GororobaMath/CayleyDickson/LeftMulMatrix.lean", "rocq/open/theories/CDInnerProduct.v", "src/scripts/analysis/cd_algebraic_experiments_v58.py"]
 verification_refs = []
 cross_refs = []
 
@@ -20665,9 +20665,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-19"
-where_stated = "registry/hypercomplex_taxonomy.toml (Q-001)"
+where_stated = "registry/hypercomplex_taxonomy.toml (Q-001); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.left_alternative_of_le_three, CayleyDickson.Tower.right_alternative_of_le_three); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv); gororoba-math rocq/open/theories/CayleyDicksonAlgebra.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_assoc); gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r, quat_mul_inv_l)"
 verification_rule = "Sprint 55: Verified. AlgebraType::Quaternion tests associativity, alternativity, and division in hypercomplex.rs + cayley_dickson.rs. 40+ CD tests pass. Classical result (Hamilton 1843)."
-where_stated_refs = ["hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml"]
+where_stated_refs = ["hypercomplex_taxonomy.toml", "lean/GororobaMath/CayleyDickson/Alternative.lean", "lean/GororobaMath/CayleyDickson/TowerInverse.lean", "registry/hypercomplex_taxonomy.toml", "rocq/open/theories/CDInverse.v", "rocq/open/theories/CayleyDicksonAlgebra.v"]
 verification_refs = ["cayley_dickson.rs", "hypercomplex.rs"]
 cross_refs = []
 
@@ -21632,7 +21632,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-28"
 where_stated = "CURRENT::PATH crates/gororoba_algebra/src/physics/quat_rotation.rs (LEGACY::PATH crates/algebra_core/src/physics/quat_rotation.rs) (test_90_deg_about_z, test_composition_matches_matrix)"
-verification_rule = "Formal proof: proofs/verified/C876_QuaternionRotation.v (Rocq kernel-checked). Proves q*v*conj(q)=R(q)*v for ALL unit q via ring after unit-constraint substitution. Also proves norm preservation (nsatz) and identity rotation. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; the Rocq file proves the rotation formula for real quaternions; the agreement of cd_multiply with it is a software test."
+verification_rule = "Formal proof: proofs/verified/C876_QuaternionRotation.v (Rocq kernel-checked). Proves q*v*conj(q)=R(q)*v for ALL unit q via ring after unit-constraint substitution. Also proves norm preservation (nsatz) and identity rotation. | Proof scope: partial; the Rocq file proves the rotation formula for real quaternions; the agreement of cd_multiply with it is a software test."
 where_stated_refs = ["crates/algebra_core/src/physics/quat_rotation.rs", "crates/gororoba_algebra/src/physics/quat_rotation.rs", "quat_rotation.rs"]
 verification_refs = ["proofs/verified/C876_QuaternionRotation.v"]
 cross_refs = []
@@ -21674,7 +21674,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-28"
 where_stated = "crates/gr_core/src/adm_algebra_bridge.rs (test_cd_dimension_map)"
-verification_rule = "Formal proof: proofs/verified/C879_DimensionBijection.v (Rocq kernel-checked). Proves nacelle_count=cd_dim_nat for all CDDim values by destruct/reflexivity. Also proves injectivity by exhaustive case analysis (25 cases). | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; the Rocq file proves the map on its own five-valued type; the agreement with cd_dimension_nacelle_map is a software test."
+verification_rule = "Formal proof: proofs/verified/C879_DimensionBijection.v (Rocq kernel-checked). Proves nacelle_count=cd_dim_nat for all CDDim values by destruct/reflexivity. Also proves injectivity by exhaustive case analysis (25 cases). | Proof scope: partial; the Rocq file proves the map on its own five-valued type; the agreement with cd_dimension_nacelle_map is a software test."
 where_stated_refs = ["adm_algebra_bridge.rs", "crates/gr_core/src/adm_algebra_bridge.rs"]
 verification_refs = ["destruct/reflexivity", "proofs/verified/C879_DimensionBijection.v"]
 cross_refs = []
@@ -21688,7 +21688,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-28"
 where_stated = "crates/sign_imbalance/src/sedenion_foliation.rs (test_single_slice_matches_sedenion_field)"
-verification_rule = "Formal proof: proofs/verified/C880_FoliationSlice.v (Rocq kernel-checked). Proves nth_slice [s] 0 = Some s by simpl/reflexivity. Single-element foliation trivially reduces. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; the Rocq file proves that the single slice of a one-element foliation is that element; the agreement with SedenionField output is a software test."
+verification_rule = "Formal proof: proofs/verified/C880_FoliationSlice.v (Rocq kernel-checked). Proves nth_slice [s] 0 = Some s by simpl/reflexivity. Single-element foliation trivially reduces. | Proof scope: partial; the Rocq file proves that the single slice of a one-element foliation is that element; the agreement with SedenionField output is a software test."
 where_stated_refs = ["crates/sign_imbalance/src/sedenion_foliation.rs", "sedenion_foliation.rs"]
 verification_refs = ["proofs/verified/C880_FoliationSlice.v", "simpl/reflexivity"]
 cross_refs = []
@@ -22038,7 +22038,7 @@ status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-01"
 where_stated = "crates/verified_core/src/cayley_dickson.rs"
-verification_rule = "Formal proof: proofs/verified/C905_QuatJordanIdentity.v (Rocq kernel-checked). Uses CDAssociator theory. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Quaternion case proved; the remark that it holds in all alternative algebras is not stated.."
+verification_rule = "Formal proof: proofs/verified/C905_QuatJordanIdentity.v (Rocq kernel-checked). Uses CDAssociator theory. | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Quaternion case proved; the remark that it holds in all alternative algebras is not stated."
 where_stated_refs = ["cayley_dickson.rs", "crates/verified_core/src/cayley_dickson.rs"]
 verification_refs = ["proofs/verified/C905_QuatJordanIdentity.v"]
 cross_refs = []

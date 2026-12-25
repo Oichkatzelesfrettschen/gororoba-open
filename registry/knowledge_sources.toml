@@ -865,13 +865,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "b4a918a2b96be43a73cff5923e10bd9168bcf44838e1ce84e68ab4e1054653c3"
-size_bytes = 7209
+sha256 = "391617a78f8136b505fa9a98fc079afe0b675deeb95fbe517dece3846b7763d2"
+size_bytes = 7213
 line_count = 175
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 65
+link_count = 64
 link_sample = ["2503.14738", "C1262_FlatBandFractionHalf.v#flat_band_d64_le_half", "ci/gororoba_math.pin", "claim_revisions.field_name", "crates/provenance_store/src/lib.rs::claim_update_status_note", "data/output/audit/<date>/formal_proof_backfill_distribution.toml", "data/output/debt_baseline_2026_05_09.toml", "proofs/"]
 
 [[document]]

@@ -5456,8 +5456,8 @@ evidence_artifact_ids = ["LOCAL-C144-PRODUCT-KERNEL-SPECTRUM"]
 experiment_ids = []
 actor = "research"
 reason = "Retire the nine-value statement and record the exhaustive ten-value spectrum with its domain."
-transition_timestamp = "2026-12-25T04:04:39Z"
-transition_spec_sha256 = "e08f678367f81bb261b5d5ded3eae18b0e21ca854aa06abef9266c5963bfbc09"
+transition_timestamp = "2026-12-25T04:24:33Z"
+transition_spec_sha256 = "1b26a98d447bf1d1659c0211a2e3930e0f2012b726312a0dc085c68e46789edd"
 
 [[transition.successors]]
 proposal_key = "two-term-product-nullity-spectrum-through-64d"
@@ -5479,8 +5479,8 @@ evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
 experiment_ids = []
 actor = "research"
 reason = "Retire the statement with the false clause and record what the cited theorems prove."
-transition_timestamp = "2026-12-25T04:04:39Z"
-transition_spec_sha256 = "32b544df5a7b52b7fdddc1487a5c867aa7374602528665db95bfaa3a02040180"
+transition_timestamp = "2026-12-25T04:24:34Z"
+transition_spec_sha256 = "2bfbfc5331105aca5113b68ff3c851e168692d103c656fec3d77d6180c6db04a"
 
 [[transition.successors]]
 proposal_key = "york-correction-vanishes-at-the-imbalance-attractor"
@@ -5502,8 +5502,8 @@ evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
 experiment_ids = []
 actor = "research"
 reason = "Retire the statement with the false clause and record what the cited theorems prove."
-transition_timestamp = "2026-12-25T04:04:39Z"
-transition_spec_sha256 = "8b786e2fe8d945ab9b46a7d756cd1895a843c2aab1c801522241e2f8a1c1429b"
+transition_timestamp = "2026-12-25T04:24:34Z"
+transition_spec_sha256 = "a8c2f4ea12273df2bdb579dbab94bc2416994e5b5b7610ddb7b8e07cd4c507ed"
 
 [[transition.successors]]
 proposal_key = "newtonian-potential-bound-and-wick-modulus"
@@ -5525,8 +5525,8 @@ evidence_artifact_ids = ["LOCAL-CLAIM-PROOF-SCOPE"]
 experiment_ids = []
 actor = "research"
 reason = "Retire the statement with the false clause and record what the cited theorems prove."
-transition_timestamp = "2026-12-25T04:04:39Z"
-transition_spec_sha256 = "c30b76c47e90c73cec98eccffc36da0da03d26b6792f494219106122a02d2074"
+transition_timestamp = "2026-12-25T04:24:34Z"
+transition_spec_sha256 = "2f6ce52633b342440277c6fb200953333c265c291d0c99a085d119b7f5817f5d"
 
 [[transition.successors]]
 proposal_key = "idct8-butterfly-equals-dense-under-reflection-symmetry"

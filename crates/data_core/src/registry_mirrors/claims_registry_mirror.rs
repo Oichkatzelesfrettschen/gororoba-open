@@ -813,7 +813,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Flexibility identity A(x,y,x)=0 holds at ALL Cayley-Dickson dimensions through 2048.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)
 //! - What would verify/refute it:
 //!
 //! ## C-102
@@ -1293,7 +1293,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: The associator is multilinear (trilinear): A(alpha*a,b,c) = alpha*A(a,b,c) and A(a+a',b,c) = A(a,b,c) + A(a',b,c), in all three slots, at ALL CD dimensions. Max residual < 2e-15 everywhere. This is universal.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)
 //! - What would verify/refute it:
 //!
 //! ## C-162
@@ -1501,7 +1501,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Every nonzero CD element has a two-sided inverse: a * conj(a)/||a||^2 = conj(a)/||a||^2 * a = e_0 EXACTLY at ALL dimensions through 512. This is universal: CD algebras are "division-like" for every nonzero element (not just non-zero-divisors).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`; gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r); gororoba-math rocq/open/theories/OctonionInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_mul_inv_r); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv)
 //! - What would verify/refute it:
 //!
 //! ## C-188
@@ -2037,7 +2037,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate reversal: conj(ab) = conj(b)*conj(a) holds EXACTLY at ALL CD dims 2-256. Conjugation is a universal anti-involution. This follows from the CD doubling construction: the conjugation map reverses the order of multiplication at every level.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)
 //! - What would verify/refute it:
 //!
 //! ## C-255
@@ -2101,7 +2101,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator trilinearity: A(a+b,c,d) = A(a,c,d) + A(b,c,d) and A(alpha*a,c,d) = alpha*A(a,c,d), likewise in 2nd and 3rd arguments. Holds EXACTLY at ALL CD dims 4-256. This is a structural consequence of bilinearity of the CD product. The associator is a trilinear map at every level of the CD tower.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`; gororoba-math rocq/open/verified/C1470_PathionTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (pathion_assoc_trilinear_scale_1, pathion_mul_scale_left, pathion_scale_sub); gororoba-math rocq/open/verified/C1471_HigherCDTrilinearity.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (cd16384_assoc_trilinear, cd16384_conj_scale, cd16384_mul_scale_left); gororoba-math rocq/open/theories/CDLinearLemmas.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_add, oct_conj_scale, oct_mul_add_left)
 //! - What would verify/refute it:
 //!
 //! ## C-263
@@ -2349,7 +2349,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate anti-automorphism: conj(ab) = conj(b)*conj(a) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is a structural identity of the CD construction itself -- conjugation reverses multiplication order. It holds because CD doubling defines conj by component negation.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)
 //! - What would verify/refute it:
 //!
 //! ## C-294
@@ -2413,7 +2413,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Derivation algebra dimension: dim(Der(R))=0, dim(Der(C))=0, dim(Der(H))=3 (=so(3)), dim(Der(O))=14 (=G2), dim(Der(S))=14 (same as O). Computed via rank of the derivation condition constraint matrix. The sedenion derivation algebra has the same dimension as the octonion derivation algebra, consistent with Der(S)=G2 embedding.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/DerivationRestriction.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.real_derivationLie_nonempty); gororoba-math rocq/quantum/CdTowerIntegralDerivations.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (real_sedenion_derivation_basis); gororoba-math rocq/open/theories/G2StabilizerDimension.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (dimension_chain, lines_through_1, lines_through_2); gororoba-math lean/GororobaMath/CayleyDickson/OctonionIdeals.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.tower_simple, CayleyDickson.Tower.RootPlane.tower_centroid); gororoba-math lean/GororobaMath/CayleyDickson/OctonionCartan.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.RootPlane.g2_roots, CayleyDickson.Tower.RootPlane.tower_g2); gororoba-math lean/GororobaMath/CayleyDickson/QuaternionRotations.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.QuaternionRotations.real_equiv)
 //! - What would verify/refute it:
 //!
 //! ## C-302
@@ -2421,7 +2421,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator (1,3)-swap antisymmetry: A(a,b,c) = -A(c,b,a) holds at ALL CD dims (universal). This is stronger than expected -- we initially predicted it would fail beyond dim=8 like the (1,2)-swap. It follows from flexibility A(a,b,a)=0 and trilinearity. The (1,3) swap is a fundamentally different symmetry from the (1,2) swap, which only holds at dim<=8.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`; gororoba-math lean/GororobaMath/CayleyDickson/AssociatorUnrestricted.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_associator_rev', CayleyDickson.Tower.associator_eq_neg_associator_rev); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.associator_add_swap_left_of_le_three, CayleyDickson.Tower.exists_associator_swap_left_ne)
 //! - What would verify/refute it:
 //!
 //! ## C-303
@@ -3013,7 +3013,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexibility identity: a(ba) = (ab)a holds universally at all CD dimensions 4-128. This follows from the quadratic identity by linearization and is strictly weaker than alternativity. Exact to machine precision at all dims tested.
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`; gororoba-math rocq/open/theories/CDPowerAssociative.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_flexible, oct_flexible, sed_flexible)
 //! - What would verify/refute it:
 //!
 //! ## C-377
@@ -3317,7 +3317,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
 //! - Statement: Adjoint identity `L_a^T = L_{conj(a)}` holds universally at all Cayley-Dickson dimensions (tested up to 64).
-//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LG), `data/csv/cd_algebraic_experiments_v58.json`; gororoba-math rocq/open/theories/CDInnerProduct.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_inner_adj_left, sed_inner_adj_left); gororoba-math lean/GororobaMath/CayleyDickson/LeftMulMatrix.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.toMatrix_mulLeft_star)
 //! - What would verify/refute it:
 //!
 //! ## C-415
@@ -6461,7 +6461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Hamilton quaternions over R are associative, alternative, and division.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-001)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-001); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.left_alternative_of_le_three, CayleyDickson.Tower.right_alternative_of_le_three); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv); gororoba-math rocq/open/theories/CayleyDicksonAlgebra.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_assoc); gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r, quat_mul_inv_l)
 //! - What would verify/refute it:
 //!
 //! ## C-808
@@ -12805,7 +12805,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: For u in 1..15 let in_sub u be the real span of the 8 basis units of the 16D (sedenions) whose index k has even parity of (u land k), under the Cayley-Dickson product sed_mul over the reals. All 15 spans are closed under the product and pairwise distinct (C029_family_closed, C029_family_distinct). Exactly the 8 spans with u <= 8 are isomorphic to the octonions through an explicit linear product-preserving map; each of the 7 spans with 9 <= u <= 15 contains a pair violating left alternativity (C029_octonion_subalgebra_iff, C029_octonion_subalgebra_count). The high-half image and the diagonal image of the octonions are not closed under the product (C029_high_half_not_closed, C029_diagonal_not_closed, C029_FermionGenerationArithmetic.C029_hi_image_not_closed, C029_diag_image_not_closed). The statement classifies this family of 15 and asserts nothing about other subalgebras, about C tensor S, or about fermion generations.
-//! - Where stated: data/output/audit/formal-proof-scope/source-map.toml
+//! - Where stated: data/output/audit/formal-proof-scope/source-map.toml; gororoba-math rocq/open/verified/C029_FermionGenerationArithmetic.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_hi_image_not_closed, C029_diag_image_not_closed)
 //! - What would verify/refute it:
 //!
 //! ## C-1788
@@ -12845,7 +12845,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-11-23
 //! - Statement: In the 16D (sedenions) with basis index group {0..15} under xor, exactly 15 of the 6435 eight-element index sets containing 0 are closed under xor; they are the sets {i : parity(u land i) = 0} for u in 1..15 (C582_IndexPlaneIncidence.closed_octets_are_planes). Each holds 7 of the 35 lines {a, b, a xor b}, each line lies in 3 of them, and two distinct sets share 4 indices and exactly one line (plane_line_incidence). Both alternative laws hold on basis units: (e_a e_a) e_b = e_a (e_a e_b) and (e_a e_b) e_b = e_a (e_b e_b) for all indices (basis_units_alternate). The real spans are not all alternative algebras: C-1787 records that exactly the 8 spans with u <= 8 are isomorphic to the octonions and that each of the 7 spans with 9 <= u holds a pair violating left alternativity.
-//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff)
+//! - Where stated: data/output/audit/sedenion-index-planes/source-map.toml; gororoba-math rocq/open/verified/C029_SedenionOctonionSubalgebras.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (C029_octonion_subalgebra_iff, not_left_alt_9, not_left_alt_10, not_left_alt_11, not_left_alt_12, not_left_alt_13, not_left_alt_14, not_left_alt_15, emb_in_sub_9, emb_in_sub_10, emb_in_sub_11, emb_in_sub_12, emb_in_sub_13, emb_in_sub_14, emb_in_sub_15)
 //! - What would verify/refute it:
 //!
 //! ## C-1793

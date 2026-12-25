@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2026-12-25T04:04:39Z"
+transition_timestamp = "2026-12-25T04:24:34Z"
 transition_key = "c-1132-false-clause-superseded"
 source_claim_id = "C-1132"
 expected_prior_status = "Verified"
