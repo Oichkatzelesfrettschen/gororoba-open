@@ -76,6 +76,22 @@ jobs:
           sh ci/nightly_gate.sh --self-test
           sh ci/nightly_gate.sh
 
+  # The merge commit's first parent is the base branch, so two commits of history hold the whole comparison.
+  home-paths:
+    name: home-paths
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - name: Calibrate the check, then read the added lines
+        run: |
+          git rev-parse --quiet --verify 'HEAD^2' >/dev/null || { echo "HEAD is not the merge commit"; exit 2; }
+          sh ci/home_path_check.sh --self-test
+          sh ci/home_path_check.sh 'HEAD^1'
+
   # American spelling on the lines a pull request adds. This repository tracks no Python, so the job runs the checker of
   # gororoba-math at the commit below. The merge commit's first parent is the base branch, so two commits of history
   # hold the whole comparison.
