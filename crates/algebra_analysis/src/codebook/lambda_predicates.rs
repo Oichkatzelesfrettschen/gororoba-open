@@ -1,7 +1,7 @@
 //! Lambda lattice filtration predicates: Lambda_256 <= Lambda_512 <= Lambda_1024 <= Lambda_2048 <= base.
 //!
 //! Implements the "predicate cut" filtration from the codebook analysis:
-//! - Base: Trinary vectors with even sum and even weight.
+//! - Base: Trinary vectors with even sum and l_0 != +1; even weight follows from even sum.
 //! - 2048D: Base minus 139 forbidden prefixes.
 //! - 1024D: 2048D intersected with {l_0 = -1} minus 70 prefixes.
 //! - 512D: 1024D minus 6 forbidden trie-cut regions.
@@ -18,7 +18,10 @@ use super::enumerate_lattice_by_predicate;
 /// A vector in the 8D integer lattice (typically {-1, 0, 1}).
 pub type LatticeVector = [i8; 8];
 
-/// Check if a vector is in the "Base Universe" (Trinary, Even Sum, Even Weight).
+/// Check if a vector is in the "Base Universe" (Trinary, Even Sum, l_0 != +1).
+///
+/// The base universe is the first 2187 of the 3281 even-sum vectors of
+/// {-1, 0, 1}^8 in lexicographic order: `l_0 != +1` is the cut.
 pub fn is_in_base_universe(v: &LatticeVector) -> bool {
     // 1. Trinary
     if v.iter().any(|&x| !(-1..=1).contains(&x)) {
@@ -29,7 +32,7 @@ pub fn is_in_base_universe(v: &LatticeVector) -> bool {
     if sum % 2 != 0 {
         return false;
     }
-    // 3. Even Hamming weight (nonzero count)
+    // 3. Even Hamming weight: implied by 2, since x and |x| agree mod 2 on {-1, 0, 1}
     let weight = v.iter().filter(|&&x| x != 0).count();
     if weight % 2 != 0 {
         return false;
@@ -96,14 +99,14 @@ pub fn is_in_lambda_2048(v: &LatticeVector) -> bool {
 
 /// Check if a vector is in Lambda_4096 (superset of Lambda_2048).
 ///
-/// At dim=4096, the base universe constraints (trinary, even sum, even weight,
+/// At dim=4096, the base universe constraints (trinary, even sum,
 /// l_0 != +1) are sufficient -- no additional prefix exclusions are needed.
 /// This means Lambda_4096 = S_base (the full base universe).
 ///
 /// The 4 octonion parity constraints that define the base universe:
 /// 1. Trinary: all coordinates in {-1, 0, 1}
 /// 2. Even coordinate sum: sum(v) mod 2 = 0
-/// 3. Even Hamming weight: |{i : v_i != 0}| mod 2 = 0
+/// 3. Even Hamming weight: |{i : v_i != 0}| mod 2 = 0 (implied by 1 and 2)
 /// 4. l_0 constraint: `v[0] != +1`
 ///
 /// These are structurally forced by the octonion algebra (C-589).

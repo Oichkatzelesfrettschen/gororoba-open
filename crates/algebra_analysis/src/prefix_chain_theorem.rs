@@ -3,6 +3,8 @@
 //! # Theorem Statement
 //!
 //! Let S_base = {v in Z^8 : v_i in {-1,0,1}, sum(v) even, |{i: v_i != 0}| even, v_0 != +1}.
+//! The weight condition is implied by the sum condition, since x and |x| agree mod 2, and S_base
+//! is the first 2187 of the 3281 even-sum vectors of {-1,0,1}^8 in lexicographic order.
 //! Then |S_base| = 2187 and the Cayley-Dickson lattice embeddings form a strict chain of
 //! lexicographic prefix-cuts:
 //!

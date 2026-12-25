@@ -163,7 +163,7 @@ pub fn learn_full_filtration_cuts() -> Vec<(usize, usize, LexPrefixCut)> {
 // ---------------------------------------------------------------------------
 
 /// Enumerate the base universe S_base: all vectors in {-1,0,1}^8 satisfying
-/// `coord[0] != +1`, even sum, and even nonzero count.
+/// `coord[0] != +1` and even sum, which implies an even nonzero count.
 pub fn enumerate_base_universe() -> BTreeSet<Vec<i32>> {
     let mut result = BTreeSet::new();
     // coord[0] in {-1, 0}, coords[1..8] in {-1, 0, 1}
@@ -193,4 +193,62 @@ pub fn enumerate_base_universe() -> BTreeSet<Vec<i32>> {
         }
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{load_lattice_points, parse_csv_line_internal, parse_lattice_point};
+    use super::enumerate_base_universe;
+
+    /// Even-sum vectors of {-1, 0, 1}^8 in lexicographic order.
+    fn even_sum_vectors_in_order() -> Vec<Vec<i32>> {
+        (0..3i32.pow(8))
+            .map(|code| {
+                (0..8u32)
+                    .map(|k| code / 3i32.pow(7 - k) % 3 - 1)
+                    .collect::<Vec<i32>>()
+            })
+            .filter(|v| v.iter().sum::<i32>() % 2 == 0)
+            .collect()
+    }
+
+    #[test]
+    fn test_lattice_csv_rows_follow_even_sum_order() {
+        let rule = even_sum_vectors_in_order();
+        assert_eq!(rule.len(), 3281);
+        for dim in [256usize, 512, 1024, 2048] {
+            assert_eq!(
+                load_lattice_points(dim)[..],
+                rule[..dim],
+                "row i of the {dim}D table is the i-th even-sum vector"
+            );
+        }
+    }
+
+    #[test]
+    fn test_curated_32_row_table_is_the_first_32_even_sum_vectors() {
+        let path = repo_root::path!(
+            "curated/01_theory_frameworks/Reverse_Mapping__Pathions_to_421_E__Lattice.csv"
+        );
+        let content = std::fs::read_to_string(&path)
+            .unwrap_or_else(|_| panic!("32-row table not found: {}", path.display()));
+        let rows: Vec<Vec<i32>> = content
+            .lines()
+            .skip(1)
+            .map(|line| {
+                parse_csv_line_internal(line)
+                    .get(1)
+                    .and_then(|field| parse_lattice_point(field))
+                    .unwrap_or_else(|| panic!("unreadable lattice point: {line}"))
+            })
+            .collect();
+        assert_eq!(rows[..], even_sum_vectors_in_order()[..32]);
+        assert_eq!(rows[..], load_lattice_points(256)[..32]);
+    }
+
+    #[test]
+    fn test_base_universe_is_the_first_2187_even_sum_vectors() {
+        let base: Vec<Vec<i32>> = enumerate_base_universe().into_iter().collect();
+        assert_eq!(base[..], even_sum_vectors_in_order()[..2187]);
+    }
 }
