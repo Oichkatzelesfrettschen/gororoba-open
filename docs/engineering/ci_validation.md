@@ -67,11 +67,12 @@ workflow names a macOS runner.
 matrix, governance, documentation, the paper, the proof receipts, the Casimir
 audit and the certificates each night, and on Mondays the unsafe survey and the
 benchmarks too. `ci/nightly_gate.sh` holds every pull request while the newest
-`ci.yml` run on main is red or older than three days, and it prints the last
-green commit. A change that can break the build runs those checks before its
-merge by `gh workflow run ci.yml --ref BRANCH`, which routes by the paths that
-differ from main; `-f full=true` covers the workspace. A repair of a red main
-merges once its own head is green in such a run.
+`ci.yml` run on main is red or older than three days, or the newest full one
+(Monday or a dispatch) is red or older than eight, and it prints the last green
+commit. A change that can break the build runs those checks before its merge by
+`gh workflow run ci.yml --ref BRANCH`, which routes by the paths that differ
+from main; `-f full=true` covers the workspace. A repair of a red main merges
+once its own head is green in such a full run.
 
 The policy job compares the inputs recorded in the native output manifest of
 the Casimir audit with the tree on every pull request and push, without a build. When it reports

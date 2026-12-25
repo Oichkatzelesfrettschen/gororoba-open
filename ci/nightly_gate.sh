@@ -4,7 +4,8 @@
 # A pull request runs the checks that end within two minutes (.github/workflows/pr.yml); the longer ones run in ci.yml
 # on a schedule. The newest ci.yml run on main with a verdict decides, and a verdict older than three days means that
 # the schedule no longer runs. A pull request whose own head is green in a dispatched ci.yml run passes, so the repair
-# of a red main can merge: gh workflow run ci.yml --ref BRANCH.
+# of a red main can merge: gh workflow run ci.yml --ref BRANCH -f full=true. The run-name of ci.yml states the scope of
+# a run, and a partial run, which covers what differs from main, clears nothing.
 #
 # The nightly run skips the benchmarks and the unsafe survey, so it cannot clear a red Monday run or a red dispatch,
 # which cover both: the newest of those must be green too, and at most eight days old.
@@ -18,13 +19,14 @@ set -eu
 # runs QUERY: TIME CONCLUSION SHA SCOPE of the completed runs with a verdict, newest first.
 runs() {
 	"${NIGHTLY_GATE_GH:-gh}" api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?$1&status=completed&per_page=50" \
-		--jq '.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped") | "\(.created_at) \(.conclusion) \(.head_sha) \(if .event == "schedule" and (.created_at | fromdate | strftime("%u")) != "1" then "nightly" else "full" end)"'
+		--jq '.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped") | "\(.created_at) \(.conclusion) \(.head_sha) \({"ci nightly": "nightly", "ci partial": "partial"}[.display_title] // "full")"'
 }
 
 # decide CUTOFF FULL_CUTOFF: the oldest creation times, in ISO 8601 UTC, that still count for the newest verdict and
 # for the newest full one.
 decide() {
 	own=$(runs "head_sha=$HEAD_SHA") || { echo "nightly_gate: reading the runs of $HEAD_SHA failed" >&2; return 1; }
+	own=$(printf '%s\n' "$own" | awk '$4 == "full"')
 	case $own in
 	*" success "*)
 		if [ "$(printf '%s\n' "$own" | sed -n '1s/^[^ ]* \([^ ]*\) .*/\1/p')" = success ]; then
@@ -89,10 +91,11 @@ self_test() {
 	expect pass "a green main" '' "$green"
 	expect fail "a red main" '' "$red
 $green"
-	expect pass "a red main repaired by this head" '2026-01-12T09:00:00Z success head' "$red
+	expect pass "a red main repaired by this head" '2026-01-12T09:00:00Z success head full' "$red
 $green"
-	expect fail "a head that turned red after a green run" '2026-01-12T09:00:00Z failure head
-2026-01-12T08:00:00Z success head' "$red"
+	expect fail "a red main and a partial green run of this head" '2026-01-12T09:00:00Z success head partial' "$red"
+	expect fail "a head that turned red after a green run" '2026-01-12T09:00:00Z failure head full
+2026-01-12T08:00:00Z success head full' "$red"
 	expect fail "a red Monday run behind a green nightly run" '' '2026-01-13T06:00:00Z success c nightly
 2026-01-12T05:00:00Z failure b full'
 	expect pass "a red Monday run repaired by a dispatch" '' '2026-01-13T06:00:00Z success c full
@@ -104,6 +107,11 @@ $green"
 2026-01-05T05:23:00Z success b full'
 	expect fail "a Monday run that stopped" '' '2026-01-12T06:00:00Z success c nightly
 2026-01-04T23:59:59Z success b full'
+	expect fail "a red full run between green ones" '' '2026-01-13T06:00:00Z success c nightly
+2026-01-12T05:00:00Z failure b full
+2026-01-11T05:00:00Z success a full'
+	expect pass "verdicts exactly at both cutoffs" '' '2026-01-10T00:00:00Z success c nightly
+2026-01-05T00:00:00Z success b full'
 	expect fail "a main without a full verdict" '' '2026-01-12T06:00:00Z success c nightly'
 	expect fail "a main without a verdict" '' ''
 	expect fail "an unreadable main" '' error
