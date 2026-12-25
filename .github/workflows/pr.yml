@@ -49,6 +49,10 @@ jobs:
         if: always()
         run: make --keep-going validation-resource-contract
 
+      - name: Compare the Markdown files with the knowledge source index
+        if: always()
+        run: make knowledge-source-digest-check
+
       - name: Compare the Casimir audit inputs with their recorded digests
         if: always()
         run: make casimir-optics-discrimination-input-check

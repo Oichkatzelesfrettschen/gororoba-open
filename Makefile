@@ -471,6 +471,19 @@ CASIMIR_NATIVE_MANIFEST = data/output/audit/casimir-optics-discrimination/native
 
 # Compares each source_model_input digest of the manifest with the file it names, without a build. The producer replay
 # in casimir-optics-discrimination-output-check owns the outputs and source_model_identity.
+# The digests of registry/knowledge_sources.toml against the Markdown files, without a build, so a pull request shows a
+# stale index. The nightly verify-knowledge-sources compares every field.
+knowledge-source-digest-check: require-ci-validation-authority
+	@sums="$$(awk ' \
+	    /^\[\[/ { inside = ($$0 == "[[document]]"); entries += inside; path = ""; next } \
+	    inside && /^path = / { path = $$0; sub(/^path = "/, "", path); sub(/"$$/, "", path) } \
+	    inside && /^sha256 = / { digest = $$3; gsub(/"/, "", digest); print digest "  " path; digests += path != ""; path = "" } \
+	    END { exit !(entries > 0 && entries == digests) }' registry/knowledge_sources.toml)" || \
+	    { echo "ERROR: registry/knowledge_sources.toml lists no complete document entries." >&2; exit 1; }; \
+	printf '%s\n' "$$sums" | sha256sum --check --strict --quiet || \
+	    { echo "ERROR: registry/knowledge_sources.toml is stale; run make registry-knowledge and commit it." >&2; exit 1; }
+	@echo "OK: every Markdown digest of the knowledge source index matches."
+
 casimir-optics-discrimination-input-check: require-ci-validation-authority
 	@sums="$$(awk ' \
 	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]"); entries += inside; path = ""; next } \

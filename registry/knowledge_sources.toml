@@ -21,14 +21,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "2aba338e75ebc069456172e67325b99eccf48b5949ceee8bc1210106d0cedacc"
-size_bytes = 3347
-line_count = 42
+sha256 = "8abcec84e1403ff8b8953d0e445cca484a56de6d4d4bfc8b794b2ead9f5e459a"
+size_bytes = 3258
+line_count = 41
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 22
-link_sample = [".github/workflows/ci.yml", ".gitignore", "AGENTS.md", "ci/check_rocq.sh", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "crates/provenance_store/", "proofs.yml"]
+link_count = 20
+link_sample = [".github/workflows/pr.yml", ".gitignore", "AGENTS.md", "ci.yml", "ci/check_rocq.sh", "ci/gororoba_math.pin", "ci/kernel_replay_evidence.py", "proofs.yml"]
 
 [[document]]
 id = "DOC-0002"
@@ -40,14 +40,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "agents.toml"
-sha256 = "3896ec7d2862b4b7b77797e72fc2440ff3f08d31f66976c1df02b05cde7778bd"
+sha256 = "fa5861c420d6cdeb84bef6f153d46c9e7036f6d7fe5bd05f21ef1a4c6f316129"
 size_bytes = 13603
 line_count = 189
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 121
-link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0"]
+link_count = 122
+link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/pr.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
 id = "DOC-0003"
@@ -59,14 +59,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "3896ec7d2862b4b7b77797e72fc2440ff3f08d31f66976c1df02b05cde7778bd"
+sha256 = "fa5861c420d6cdeb84bef6f153d46c9e7036f6d7fe5bd05f21ef1a4c6f316129"
 size_bytes = 13603
 line_count = 189
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 121
-link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/ci.yml", ".gitignore", ".py", ".sh", "0.0"]
+link_count = 122
+link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/pr.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
 id = "DOC-0004"
@@ -78,14 +78,14 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "b1ef30841afb01f6fbd23457e0b13e8c46ee64403bdba706c4cf467943c99740"
-size_bytes = 12906
-line_count = 245
+sha256 = "ac2456e6848c1f2801b26afccc8605b09f534e3e8b728cbc357bfca5bcb832cb"
+size_bytes = 13120
+line_count = 247
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 122
-link_sample = [".cache/", ".cache/lit-cache/", ".claude/", ".codex", ".githooks/", ".github/", ".github/workflows/ci.yml", ".gororoba.db"]
+link_count = 124
+link_sample = [".cache/", ".cache/lit-cache/", ".claude/", ".codex", ".githooks/", ".github/", ".github/workflows/ci.yml", ".github/workflows/pr.yml"]
 
 [[document]]
 id = "DOC-0005"
@@ -637,14 +637,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "9596ecac5e12931e38962ec3fbce1d1666a6a10b5efc4e07921af5827e9545c6"
-size_bytes = 6182
-line_count = 99
+sha256 = "2a7d6c0f31aca30e6647cb6e8e26551caa8cbb08e9d465ffbf69288f414c6960"
+size_bytes = 6661
+line_count = 106
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 18
-link_sample = [".cache/", "AGENTS.md", "proofs.yml"]
+link_count = 25
+link_sample = [".cache/", "AGENTS.md", "ci.yml", "ci/check_ci_limits.sh", "ci/nightly_gate.sh", "pr.yml"]
 
 [[document]]
 id = "DOC-0035"
