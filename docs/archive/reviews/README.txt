@@ -49,3 +49,4 @@ during their review. Paths are repository-relative.
 - vladimirov-ball-operator/README.txt: Review record: the Vladimirov operator on Z/p^N in gororoba_algebra (gororoba-open pull request 405)
 - albert-determinant-layout/README.txt: Review record: gororoba_algebra: determinant and Cayley-plane adapter on the stored Albert layout
 - registry-open-resolved-tsv/README.txt: Review record: claims and gap registries exported as open and resolved TSV pairs (gororoba-open pull request 406)
+- registry-wont-fix-open/README.txt: Review record: a wont_fix gap stays in the open file (gororoba-open pull request 411)
