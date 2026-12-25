@@ -109,7 +109,7 @@ description = "Open questions and gaps; read together with registry/lacunae_reso
 path = "registry/lacunae_resolved.tsv"
 role = "evidence"
 table = "lacunae"
-description = "Gaps with status resolved or wont_fix"
+description = "Gaps with status resolved"
 
 [[source]]
 path = "registry/claim_tickets.toml"
