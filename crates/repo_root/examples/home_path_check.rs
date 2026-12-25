@@ -106,7 +106,14 @@ fn home_folders(line: &[u8]) -> Vec<String> {
                 .take_while(|byte| is_name_byte(**byte))
                 .count();
         let account = String::from_utf8_lossy(&line[name..end]);
-        if !continues(&line[..at]) && !ALLOWED.contains(&account.trim_end_matches(['.', '-'])) {
+        // A sentence ends after the name; a dot or hyphen before a separator belongs to the name.
+        let inside = line.get(end).is_some_and(|byte| is_separator(*byte));
+        let account = if inside {
+            &*account
+        } else {
+            account.trim_end_matches(['.', '-'])
+        };
+        if !continues(&line[..at]) && !ALLOWED.contains(&account) {
             found.push(String::from_utf8_lossy(&line[at..end]).into_owned());
         }
         at = end;
@@ -187,6 +194,8 @@ fn added_since(base: &str) -> Result<Report, String> {
         "--src-prefix=a/",
         "--dst-prefix=b/",
         "--unified=0",
+        "--inter-hunk-context=0",
+        "--no-relative",
         &commit,
         "HEAD",
         "--",
@@ -229,7 +238,7 @@ fn self_test() -> Result<(), String> {
         format!("{home}/$USER/x {home}/<name>/x"),
         format!("https://example.org{home}/{name} https://example.org/#{home}/{name}"),
         format!("/homeless/{name} tests/users/{name} /srv{home}/{name}"),
-        "the home folder /var/home /home/ /home".to_owned(),
+        format!("the home folder /var/home /home/ /home, as in {home}/worker."),
     ];
     for line in &good {
         let findings = plant(line).findings;
@@ -243,6 +252,9 @@ fn self_test() -> Result<(), String> {
     if !scan(removed.as_bytes()).findings.is_empty() {
         return Err("read a removed line".to_owned());
     }
+    if plant(&format!("{home}/worker-/src")).findings.len() != 1 {
+        return Err("took a longer name for an allowed one".to_owned());
+    }
     let binary = b"diff --git a/x b/x\nBinary files a/x and b/x differ\n";
     if scan(binary).binary_files != 1 {
         return Err("lost a binary file".to_owned());
@@ -254,7 +266,10 @@ fn self_test() -> Result<(), String> {
 }
 
 fn main() -> ExitCode {
-    let arguments: Vec<String> = std::env::args().skip(1).collect();
+    let arguments: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|text| text.to_string_lossy().into_owned())
+        .collect();
     let [argument] = arguments.as_slice() else {
         eprintln!("usage: home_path_check BASE | --self-test");
         return ExitCode::from(2);
