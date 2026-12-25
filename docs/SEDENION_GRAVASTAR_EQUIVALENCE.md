@@ -115,4 +115,4 @@ This suggests that D_eff = -1.5 is a _fixed point_ of the dimensional renormalis
 
 ---
 
-_For formal proof of obstruction, see `proofs/verified/C011_AssociatorObstruction.v`. For claim text, see `registry/claims.toml` (C-011)._
+_For formal proof of obstruction, see `proofs/verified/C011_AssociatorObstruction.v`. For claim text, see `registry/claims.tsv` and `registry/claims_resolved.tsv` (C-011)._

@@ -219,4 +219,4 @@ mod lie: pub #[cfg(feature = "lie")]
 
 ---
 
-_For full claim text, see `registry/claims.tsv`. For experiment data, see `registry/experiments.toml`._
+_For full claim text, see `registry/claims.tsv` and `registry/claims_resolved.tsv`. For experiment data, see `registry/experiments.toml`._
