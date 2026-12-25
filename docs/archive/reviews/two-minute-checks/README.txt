@@ -10,3 +10,17 @@ Baseline (2026-12-24): 21 successful pull-request runs of ci.yml had a median of
 17 of proofs.yml a median of 1151 s and a maximum of 1977 s.
 
 Readers and findings
+Reader: opencode Iceman contributor (free Go row; the paid DeepSeek row was closed by the allowance gate at 79 percent),
+on 1c22dc1a0.
+1. A branch dispatch cannot find origin/main, since the checkout is shallow. Refuted: the checkout of validation-core
+   and validation-policy sets fetch-depth: 0, which fetches every branch.
+2. A pull request can merge without a compile or a test of its own head. Boundary: this is the owner's rule of
+   2026-12-24 (2 minutes, longer work at night); a dispatched ci.yml run on the branch covers a change that needs it.
+3. ci/check_ci_limits.sh passes a workflow whose trigger key is quoted. Fixed in d6ace0091, with a self-test case.
+4. The rustdoc check of directly changed crates runs on dispatched branch runs alone. Boundary: docs-publish.yml builds
+   the full rustdoc after each green nightly run.
+The reader of the same script in gororoba-pkgbuilds found two more cases: jobs written before the trigger, and the
+trigger key spelled as a boolean. Both fixed in d6ace0091, with self-test cases (16 of 16 pass).
+
+Measured: the first pr.yml run ended 35 s after its first job started (spelling 32 s, policy 21 s, nightly-gate 20 s);
+the prediction of 60 s held.
