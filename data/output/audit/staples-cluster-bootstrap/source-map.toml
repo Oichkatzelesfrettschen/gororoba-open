@@ -25,5 +25,5 @@ sha256 = "02a1d4bce20f64e7cd295499c69f619dc4b2887a0bb4cc0ae472bee68a98fb73"
 
 [scope]
 agreement = "Every bootstrap figure in the four statements equals the retained value at the printed precision: sample, positive and file counts, pooled ROC-AUC, bulk and stratum differences, simultaneous margins and their intervals."
-not_held = ["The score table behind the files (5.1 GB) is not in the repository.", "C-1628: the counts of the superseded match list (836 rows, 834 parsed, 21 days listed twice) are in none of the five files."]
+not_held = ["The score table behind the files (5.1 GB) is not in the repository.", "C-1628: the counts of the superseded match list (836 rows, 834 parsed, 21 days listed twice) are in none of the five files.", "C-1628: the count of 815 unique days; the files record 813 days with a parsed row.", "C-1632: the generator and seed of the scramble and its count of 1848 terms.", "C-1633: the channel permutation [1,2,0]."]
 rerun = "None. The files are the recorded output of the run."

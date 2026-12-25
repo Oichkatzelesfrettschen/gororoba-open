@@ -30,12 +30,12 @@ sha256 = "7eedaef83ec2985740bbaff9aa39e36dc1bfed51619b16b485d816936c42297c"
 [[finding]]
 claim = "C-075"
 result = "256 vectors, seed 42: 33 distinct positive eigenvalues at 6 decimals, from 0.128484 to 252.590436, a span of 3.2935678538 decades."
-basis = "The first version of the script, recovered from a session log, ran unchanged with the two library files of the first commit. Python 3.14.10, NumPy 2.5.5, Numba 0.68.1."
+basis = "The first version of the script, recovered from a session log, ran unchanged with the two library files of the first commit, which were placed at the package paths the script imports (gemini_physics.algebra.optimized_algebra and gemini_physics.cd.de_marrais_boxkites). Python 3.14.10, NumPy 2.5.5, Numba 0.68.1."
 
 [[finding]]
 claim = "C-082"
-result = "The mean of |[x, y, z]|^2 over independent uniform unit vectors is 2 - 56/D^2 + 96/D^3, checked by counting at D = 4 to 256 in the test and to 1024 in a separate run."
-basis = "Exact count. The old Monte Carlo run is lost; its fit gave a limit of 2.002381 and an exponent of 1.83228. The same one-power model fitted to the exact means at D = 8 to 1024 gives 2.0010 and 1.823."
+result = "The mean of |[x, y, z]|^2 over independent uniform unit vectors is 2 - 56/D^2 + 96/D^3, checked by counting at D = 4 to 256 in the test."
+basis = "Exact count. The old Monte Carlo run is lost; the note of this claim in the first version of registry/claims.toml gives its fit, a limit of 2.002381 and an exponent of 1.83228. A least-squares fit of the same one-power model, A (1 - c D^-p), to the closed form at the eight powers of two from 8 to 1024 gives 2.0010 and 1.823, so the exponent belongs to the model and not to the exact mean."
 tests = ["mean_associator_norm_saturates_at_two"]
 
 [[finding]]
@@ -45,4 +45,5 @@ basis = "Exact count. The old diagnostics swap_err 0.1237 and sv_ratio 2.8284 an
 tests = ["closed_forms_equal_enumeration", "basis_associator_swap_antisymmetry_ends_at_sixteen"]
 
 [scope]
+not_held = ["C-075: the full eigenvalue list that the summary file names.", "C-096: the run behind swap_err and sv_ratio, whose figures stand in the note of the claim in the first version of registry/claims.toml."]
 other_claims = "predictions.txt also covers C-050, C-067, C-094 and C-099, whose reruns this folder does not hold."

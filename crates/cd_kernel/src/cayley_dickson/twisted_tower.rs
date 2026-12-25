@@ -739,7 +739,7 @@ mod tests {
 
     #[test]
     fn mean_associator_norm_saturates_at_two() {
-        // 4 N(D) / D^3 = 2 - 56 / D^2 + 96 / D^3; every term is a dyadic rational, so f64 is exact.
+        // 4 N(D) / D^3 = 2 - 56 / D^2 + 96 / D^3; the terms are dyadic rationals that f64 holds exactly at these D.
         for dim in [4usize, 8, 16, 32, 64, 128, 256] {
             let d = dim as f64;
             let closed = 2.0 - 56.0 / (d * d) + 96.0 / (d * d * d);
