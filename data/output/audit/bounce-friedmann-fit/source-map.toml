@@ -31,7 +31,7 @@ sha256 = "f1a26465cb4b534e9372a148b7ba524f20da9edad815b40bc26d6b0c9f86ae32"
 
 [[source]]
 path = "crates/cosmology_core/src/bounce.rs"
-sha256 = "7ed00533c41f6c334b640f98dd64b22e7cd5db60ed7be16bcb89782901ee905d"
+sha256 = "15abe1e68438495794cdaa2a551b3a6a46e98d4a0ed3eb72904d84aa5446f04d"
 
 [[source]]
 path = "crates/gororoba_cli_physics/src/bin/real_cosmo_fit.rs"

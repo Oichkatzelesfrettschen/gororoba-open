@@ -57,3 +57,4 @@ during their review. Paths are repository-relative.
 - registry-formal-proof-file-alone/README.txt: Review record: registry: name the proof file alone in three formal_proof cells (gororoba-open pull request 414)
 - claim-clauses-against-their-sources/README.txt: Review record: registry: supersede 15 claims their sources contradict, repair 49 locators
 - bounce-carter-scorecard/README.txt: Review record: bounce model with one Friedmann equation, Carter constant with mass, scorecard with measured uncertainties
+- kozyrev-wavelet-evidence/README.txt: Review record: an exact wavelet test and an evidence contract for C-042

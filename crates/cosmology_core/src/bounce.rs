@@ -100,9 +100,11 @@ pub struct BounceResult {
 
 /// Second derivative of the volume y = a^3 over tau = H_0 t.
 ///
-/// The Friedmann constraint reads (dy/dtau)^2 = 9 (Omega_m y + Omega_Lambda y^2
-/// - q_corr), and its time derivative is linear:
+/// The Friedmann constraint and its time derivative, which is linear, read
+///
+///   (dy/dtau)^2 = 9 (Omega_Lambda y^2 + Omega_m y - q_corr)
 ///   d^2y/dtau^2 = (9/2) Omega_m + 9 Omega_Lambda y
+///
 /// q_corr is the first integral and enters through the start alone, so the
 /// equation has no short timescale at the bounce.
 fn volume_acceleration(y: f64, params: &BounceParams) -> f64 {
