@@ -38,8 +38,8 @@ files for rebuild and export consistency.
 
 | Category          | Files | Examples                                                    |
 | ----------------- | ----- | ----------------------------------------------------------- |
-| Core research     | 6     | claims.toml, insights.toml, experiments.toml, binaries.toml |
-| Evidence graph    | 6     | bibliography.toml, claims_evidence_edges.toml, lacunae.toml |
+| Core research     | 6     | claims.tsv, insights.toml, experiments.toml, binaries.toml  |
+| Evidence graph    | 6     | bibliography.toml, claims_evidence_edges.toml, lacunae.tsv  |
 | Data governance   | 7     | artifact_source_of_truth.toml, data_governance.toml         |
 | Narrative content | 6     | research_narratives.toml, book_docs.toml                    |
 | Project config    | 7     | roadmap.toml, terminology_standards.toml                    |
@@ -51,7 +51,7 @@ exports are rewritten:
 
 1. Reads `registry/source_manifest.toml` for compatible descriptors
 2. Rebuilds `registry/canonical/control_plane.sqlite3` from scratch
-3. Creates a fresh DB with all 14 migrations
+3. Creates a fresh DB with every migration of `db/migrations/`
 4. Sets `PRAGMA journal_mode=WAL` for concurrent read safety
 5. Ingests compatibility TOML inputs into canonical tables
 6. Rewrites DB-backed planning and requirements compatibility exports

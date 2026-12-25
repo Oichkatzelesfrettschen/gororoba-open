@@ -15,7 +15,7 @@ predictions.
 
 ## Registry Surfaces
 
-- `registry/claims.toml` records C-035 through C-041.
+- `registry/claims.tsv` and `registry/claims_resolved.tsv` record C-035 through C-041.
 - `docs/EXCEPTIONAL_COSMOLOGY.md` summarizes the programme and the status of
   each claim.
 - `docs/C037_NUMERICAL_COINCIDENCE_AUDIT.md` records the Barbero-Immirzi,

@@ -144,5 +144,5 @@ gate_1 = "All edge types must be in [derives_from, extends, refutes, complements
 gate_2 = "Strength values must be in [0.0, 1.0] interval"
 gate_3 = "source_experiment and target_experiment must exist in experiments.toml"
 gate_4 = "No circular edges (DAG constraint on lineage_structure)"
-gate_5 = "claim_refs must resolve in registry/claims.toml"
+gate_5 = "claim_refs must resolve in the claims registry"
 gate_6 = "Edge strength correlates with data_flow_completeness (derives_from) or methodological_similarity (extends)"

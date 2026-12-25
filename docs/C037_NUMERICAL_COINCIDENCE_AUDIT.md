@@ -46,6 +46,6 @@ anchors the present negative result.
 
 ## Registry Links
 
-- `registry/claims.toml` entry C-037
+- the claims registry, entry C-037
 - `docs/EXCEPTIONAL_COSMOLOGY.md`
 - `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`

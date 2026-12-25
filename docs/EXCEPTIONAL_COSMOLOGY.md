@@ -158,4 +158,4 @@ If the exceptional cosmology programme is to be revived, the following would nee
 
 ---
 
-_For claim provenance, see `registry/claims.toml` (C-035 through C-041). For data sources, see `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`._
+_For claim provenance, see `registry/claims.tsv` and `registry/claims_resolved.tsv` (C-035 through C-041). For data sources, see `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`._
