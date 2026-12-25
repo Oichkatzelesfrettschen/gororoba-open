@@ -2618,7 +2618,13 @@ fn cmd_build(
         "registry/binaries.toml",
     ]
     .map(|relative| repo_root.join(relative));
-    let control_plane_proof_tree = if control_plane_sources.iter().all(|path| path.exists()) {
+    let [claims_source, other_sources @ ..] = &control_plane_sources;
+    let lacunae_path = repo_root.join("registry/lacunae.tsv");
+    // Half a pair stops the build here, while the existing database is intact.
+    let lacunae_present = provenance_store::registry_present(&lacunae_path)?;
+    let control_plane_proof_tree = if provenance_store::registry_present(claims_source)?
+        && other_sources.iter().all(|path| path.exists())
+    {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
              checkout at the commit named by ci/gororoba_math.pin",
@@ -2756,8 +2762,7 @@ fn cmd_build(
     }
 
     // Ingest lacunae.
-    let lacunae_path = repo_root.join("registry/lacunae.tsv");
-    if lacunae_path.exists() {
+    if lacunae_present {
         let text = provenance_store::read_registry_text(&lacunae_path)?;
         let count = store.ingest_lacunae(&text)?;
         println!("  Lacunae: {count}");

@@ -697,7 +697,7 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
         repo_root.join(&args.proof_skeletons_out),
     ];
     for path in &required {
-        if !path.exists() {
+        if !provenance_store::registry_present(path)? {
             println!("ERROR: missing registry {}", path.display());
             std::process::exit(1);
         }

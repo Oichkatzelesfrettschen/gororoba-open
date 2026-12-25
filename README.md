@@ -70,24 +70,23 @@ The repository root is treated as a workspace entrypoint, not a scratchpad.
 ## Registry and claims system
 
 The project tracks every conjecture, measurement, and computation as a
-**claim** with a unique ID (C-001 through C-1551). Each claim has a
+**claim** with a unique ID (C-001 through C-1805). Each claim has a
 status (`Verified`, `Refuted`, `Provisional`), a source location in
 the codebase, and optionally a formal proof in Rocq.
 
 | Registry                    | Entries | Purpose                             |
 | --------------------------- | ------- | ----------------------------------- |
 | `registry/claims.tsv`       | 1618    | Conjectures, theorems, measurements |
-| `registry/insights.toml`    | 182     | Cross-domain research discoveries   |
-| `registry/experiments.toml` | 210     | Reproducible experiment definitions |
-| `registry/binaries.toml`    | 377     | CLI binary inventory                |
+| `registry/insights.toml`    | 183     | Cross-domain research discoveries   |
+| `registry/experiments.toml` | 285     | Reproducible experiment definitions |
+| `registry/binaries.toml`    | 392     | CLI binary inventory                |
 
 ### SQLite source of truth
 
 The `registry/canonical/control_plane.sqlite3` database is the
 **authoritative source of truth** for all structured metadata. TOML
 and TSV files are read-only compatibility exports. A claim with a verdict
-sits in the resolved partner of the claims file, and the count above covers
-both. The database provides:
+sits in `registry/claims_resolved.tsv`, and the count above covers both files. The database provides:
 
 - 73 tables across 14 migrations
 - FTS5 full-text search over research narratives

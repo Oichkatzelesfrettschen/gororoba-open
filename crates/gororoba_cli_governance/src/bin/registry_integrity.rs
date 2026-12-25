@@ -191,7 +191,8 @@ fn build_integrity_resolution(repo_root: &Path, args: &Args) -> Result<()> {
         "document",
     )
     .to_vec();
-    let legacy_lacunae = if repo_root.join(&args.lacunae_out).exists() {
+    let legacy_lacunae = if provenance_store::registry_present(&repo_root.join(&args.lacunae_out))?
+    {
         table_array(&load_toml(&repo_root.join(&args.lacunae_out))?, "lacuna").to_vec()
     } else {
         Vec::new()

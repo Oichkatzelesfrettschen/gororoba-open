@@ -78,13 +78,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "9b34c03ec59c3a33a118c9463986189e6f77fa7e66ef11a91e2bbac6c07c3280"
-size_bytes = 13233
-line_count = 249
+sha256 = "7bccc4b2cc6e3dfac3ba4b4a7c755b218fce429cea8d192d5017a5f141077cb6"
+size_bytes = 13230
+line_count = 248
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 124
+link_count = 125
 link_sample = [".cache/", ".cache/lit-cache/", ".claude/", ".codex", ".githooks/", ".github/", ".github/workflows/ci.yml", ".github/workflows/pr.yml"]
 
 [[document]]
@@ -1055,13 +1055,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "9b47d115443b24b8751cea5cdde67b9ee387781904d08b4cee99d64cbe640610"
-size_bytes = 37764
+sha256 = "0fab15fe69ef234fefcd7424accdfd0a63ff6a8bc940adab874cea06ec95f9c3"
+size_bytes = 37817
 line_count = 676
 claim_ref_count = 4
 insight_ref_count = 8
 experiment_ref_count = 0
-link_count = 200
+link_count = 201
 link_sample = [".gitignore", ".vo", "// @generated", "Calc/Bracket.vo", "STEM.evidence.json", "STEM.evidence.sig", "actions/attest-build-provenance", "ci/gororoba_math.pin"]
 
 [[document]]
@@ -2683,14 +2683,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "bbbce36879415ec88e9fa362b80571f60b842243642e1335a4ca6d84f107c67a"
-size_bytes = 2731
+sha256 = "8ee6732ac134ee46ae603076882102eb20d68c66e0fabf8b51e8d1190b7fcfb5"
+size_bytes = 2750
 line_count = 54
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 30
-link_sample = ["AGENTS.md", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/claims.tsv", "registry/claims_resolved.tsv"]
+link_count = 31
+link_sample = ["AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/claims.tsv"]
 
 [[document]]
 id = "DOC-0145"

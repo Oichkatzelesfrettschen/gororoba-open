@@ -13,7 +13,7 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
    `provenance export-control-plane` first and the Rust mirror emitter last;
    between them it refreshes the compatibility lanes, rebuilds the knowledge
    atoms (through `registry-artifact-scrolls`) and regenerates
-   `registry/conflict_markers.toml` and `registry/lacunae.tsv`
+   `registry/conflict_markers.toml` and the `registry/lacunae.tsv` pair
    (`registry-integrity`). Each run appends its record to
    `control_plane_runs`, so the database changes on every run. The hosted
    lane runs `knowledge-atoms verify` and the mirror freshness check, not
@@ -26,7 +26,7 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 
 Claims and lacunae export as TSV pairs. `registry/claims.tsv` holds the claims
 that wait on a verdict, and `registry/claims_resolved.tsv` holds every claim
-whose status is Verified, Established, Refuted, Superseded or Closed.
+whose status is Verified, Established, Refuted, Superseded or begins `Closed/`.
 `registry/lacunae.tsv` and `registry/lacunae_resolved.tsv` split the same way on
 the statuses resolved and wont_fix. The exporter files each row by its status,
 so a row moves when its status changes; none of the four is edited by hand.

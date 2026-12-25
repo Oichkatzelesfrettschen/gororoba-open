@@ -137,7 +137,7 @@ What happens, step by step:
 5. The transaction commits.
 6. If `--regen-toml true` (default), `gororoba-db` spawns
    `cargo run -p gororoba_cli_provenance --bin provenance --
-    export-control-plane`, which regenerates all six Layer-2 outputs.
+    export-control-plane`, which regenerates every Layer-2 output.
 7. The CLI prints a one-line revision summary including the new SHA.
 
 If you pass `--regen-toml false` (useful for batch updates), Layer 1
@@ -457,8 +457,8 @@ report.
 
 ## Known footguns
 
-- **Editing `registry/*.toml` by hand.** The `# AUTO-GENERATED` header
-  is the warning. A hand edit is silently overwritten the next time anyone runs
+- **Editing `registry/*.toml` or `registry/*.tsv` by hand.** The
+  `# AUTO-GENERATED` header is the warning in a TOML file; a TSV file has none. A hand edit is silently overwritten the next time anyone runs
   `provenance export-control-plane`. Always edit Layer 1.
 
 - **Forgetting `make registry-export-markdown` after a batch with

@@ -7,7 +7,8 @@
 //!
 //! Row one is the header. A cell escapes tab, newline, carriage return and
 //! backslash as `\t`, `\n`, `\r` and `\\`. An empty cell is an empty text in a
-//! column every row carries and an absent field in every other column.
+//! column every row carries and an absent field in every other column. Rows come
+//! back in id order, and tables beside the row array are not part of a pair.
 
 use std::{
     collections::BTreeSet,
@@ -30,12 +31,14 @@ enum Cell {
 }
 
 struct Lane {
+    file_stem: &'static str,
     array_key: &'static str,
     columns: &'static [(&'static str, Cell)],
     is_resolved: fn(&str) -> bool,
 }
 
 const CLAIMS: Lane = Lane {
+    file_stem: "claims",
     array_key: "claim",
     columns: &[
         ("id", Cell::Text),
@@ -51,6 +54,7 @@ const CLAIMS: Lane = Lane {
 };
 
 const LACUNAE: Lane = Lane {
+    file_stem: "lacunae",
     array_key: "lacuna",
     columns: &[
         ("id", Cell::Text),
@@ -64,7 +68,6 @@ const LACUNAE: Lane = Lane {
         ("source_refs", Cell::List),
         ("related_marker_ids", Cell::List),
         ("historical_marker_ids", Cell::List),
-        ("detail", Cell::Detail),
     ],
     is_resolved: lacuna_is_resolved,
 };
@@ -87,23 +90,48 @@ fn is_tsv(path: &Path) -> bool {
 }
 
 fn lane_for(path: &Path) -> Result<&'static Lane> {
-    match path.file_name().and_then(|name| name.to_str()) {
-        Some("claims.tsv") => Ok(&CLAIMS),
-        Some("lacunae.tsv") => Ok(&LACUNAE),
-        _ => bail!(
-            "{} names no tabular registry lane; expected claims.tsv or lacunae.tsv",
-            path.display()
-        ),
-    }
+    let stem = path.file_stem().and_then(|stem| stem.to_str());
+    [&CLAIMS, &LACUNAE]
+        .into_iter()
+        .find(|lane| stem == Some(lane.file_stem))
+        .with_context(|| {
+            format!(
+                "{} names no tabular registry lane; expected claims.tsv or lacunae.tsv",
+                path.display()
+            )
+        })
 }
 
 fn resolved_path(open: &Path, lane: &Lane) -> PathBuf {
-    let name = if lane.array_key == CLAIMS.array_key {
-        "claims_resolved.tsv"
-    } else {
-        "lacunae_resolved.tsv"
-    };
-    open.with_file_name(name)
+    open.with_file_name(format!("{}_resolved.tsv", lane.file_stem))
+}
+
+/// The files a registry path stands for: the open file and its resolved partner
+/// for a `.tsv` lane, the path itself otherwise.
+pub fn registry_paths(path: &Path) -> Result<Vec<PathBuf>> {
+    if !is_tsv(path) {
+        return Ok(vec![path.to_path_buf()]);
+    }
+    Ok(vec![
+        path.to_path_buf(),
+        resolved_path(path, lane_for(path)?),
+    ])
+}
+
+/// Whether the registry at `path` is on disk. Half a pair is an error, because a
+/// caller that took it for an absent registry would drop the other half's rows.
+pub fn registry_present(path: &Path) -> Result<bool> {
+    let (present, missing): (Vec<PathBuf>, Vec<PathBuf>) = registry_paths(path)?
+        .into_iter()
+        .partition(|file| file.exists());
+    if let (Some(present), Some(missing)) = (present.first(), missing.first()) {
+        bail!(
+            "{} exists without its partner {}",
+            present.display(),
+            missing.display()
+        );
+    }
+    Ok(!present.is_empty())
 }
 
 /// Reads a registry file as TOML text. A `.tsv` path reads the open file and its
@@ -151,21 +179,26 @@ pub(crate) fn registry_files(path: &Path, toml_text: &str) -> Result<Vec<(PathBu
     let lane = lane_for(path)?;
     let document: Table = toml::from_str(toml_text)
         .with_context(|| format!("parse the registry text for {}", path.display()))?;
-    let header = header_line(lane);
-    let mut open = header.clone();
-    let mut resolved = header;
-    if let Some(rows) = document.get(lane.array_key).and_then(Value::as_array) {
-        for row in rows {
-            let row = row
-                .as_table()
-                .with_context(|| format!("a {} row is not a table", lane.array_key))?;
-            let target = if (lane.is_resolved)(row_text(row, "status")) {
-                &mut resolved
-            } else {
-                &mut open
-            };
-            target.push_str(&render_row(lane, row)?);
-        }
+    let rows: &[Value] = match document.get(lane.array_key) {
+        None => &[],
+        Some(Value::Array(rows)) => rows,
+        Some(other) => bail!("{} holds a {}", lane.array_key, other.type_str()),
+    };
+    let mut open = header_line(lane);
+    let mut resolved = open.clone();
+    let mut seen = BTreeSet::new();
+    for row in rows {
+        let row = row
+            .as_table()
+            .with_context(|| format!("a {} row is not a table", lane.array_key))?;
+        let id = row_text(row, "id");
+        ensure!(seen.insert(id), "{} row {id} appears twice", lane.array_key);
+        let target = if (lane.is_resolved)(row_text(row, "status")) {
+            &mut resolved
+        } else {
+            &mut open
+        };
+        target.push_str(&render_row(lane, row)?);
     }
     Ok(vec![
         (path.to_path_buf(), open),
@@ -185,13 +218,15 @@ fn header_line(lane: &Lane) -> String {
 fn render_row(lane: &Lane, row: &Table) -> Result<String> {
     let id = row_text(row, "id");
     ensure!(!id.is_empty(), "a {} row has no id", lane.array_key);
+    let mut rest = row.clone();
     let mut cells = Vec::with_capacity(lane.columns.len());
     for (name, cell) in lane.columns {
-        let text = match (cell, row.get(*name)) {
-            (Cell::Detail, _) => render_detail(lane, row),
+        let text = match (cell, rest.remove(*name)) {
+            (Cell::Detail, None) if rest.is_empty() => Ok(String::new()),
+            (Cell::Detail, None) => canonical_json(&Value::Table(std::mem::take(&mut rest))),
             (_, None) => Ok(String::new()),
-            (Cell::Text | Cell::OptionalText, Some(Value::String(value))) => Ok(escape(value)),
-            (Cell::List, Some(value @ Value::Array(_))) => canonical_json(value),
+            (Cell::Text | Cell::OptionalText, Some(Value::String(value))) => Ok(escape(&value)),
+            (Cell::List, Some(value @ Value::Array(_))) => canonical_json(&value),
             (_, Some(value)) => bail!(
                 "{} {id}: field {name} holds a {}",
                 lane.array_key,
@@ -200,28 +235,10 @@ fn render_row(lane: &Lane, row: &Table) -> Result<String> {
         };
         cells.push(text.with_context(|| format!("render {} {id}", lane.array_key))?);
     }
-    Ok(format!("{}\n", cells.join("\t")))
-}
-
-fn render_detail(lane: &Lane, row: &Table) -> Result<String> {
-    let rest: Table = row
-        .iter()
-        .filter(|(key, _)| {
-            !lane
-                .columns
-                .iter()
-                .any(|(name, cell)| name == key && *cell != Cell::Detail)
-        })
-        .map(|(key, value)| (key.clone(), value.clone()))
-        .collect();
-    ensure!(
-        !rest.contains_key("detail"),
-        "the field name detail is reserved for the column of the same name"
-    );
-    if rest.is_empty() {
-        return Ok(String::new());
+    if let Some(key) = rest.keys().next() {
+        bail!("{} {id}: field {key} has no column", lane.array_key);
     }
-    canonical_json(&Value::Table(rest))
+    Ok(format!("{}\n", cells.join("\t")))
 }
 
 /// JSON with sorted keys. Cargo features can switch the map types of `toml` and
@@ -491,6 +508,33 @@ where_stated = "docs"
 
         std::fs::remove_file(&resolved).unwrap();
         assert!(read_registry_text(&open).is_err());
+        let error = registry_present(&open).unwrap_err().to_string();
+        assert!(error.contains("without its partner"), "{error}");
+        std::fs::remove_file(&open).unwrap();
+        assert!(!registry_present(&open).unwrap());
+    }
+
+    #[test]
+    fn a_writer_refuses_what_a_pair_cannot_hold() {
+        let path = Path::new("lacunae.tsv");
+        for (text, expected) in [
+            (
+                "[[lacuna]]\nid = \"L-1\"\nowner = \"x\"\n",
+                "field owner has no column",
+            ),
+            (
+                "[[lacuna]]\nid = \"L-1\"\ntitle = 3\n",
+                "field title holds a integer",
+            ),
+            (
+                "[[lacuna]]\nid = \"L-1\"\n[[lacuna]]\nid = \"L-1\"\n",
+                "appears twice",
+            ),
+            ("lacuna = 3\n", "lacuna holds a integer"),
+        ] {
+            let error = format!("{:#}", registry_files(path, text).unwrap_err());
+            assert!(error.contains(expected), "{error}");
+        }
     }
 
     #[test]
