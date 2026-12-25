@@ -391,7 +391,10 @@ fn complexified_determinant_satisfies_cubic_identity() {
                 residual.imag[0] -= det.im;
             }
             assert_eq!(residual.real, [0.0; 8], "real part of entry ({i}, {j})");
-            assert_eq!(residual.imag, [0.0; 8], "imaginary part of entry ({i}, {j})");
+            assert_eq!(
+                residual.imag, [0.0; 8],
+                "imaginary part of entry ({i}, {j})"
+            );
         }
     }
 }
