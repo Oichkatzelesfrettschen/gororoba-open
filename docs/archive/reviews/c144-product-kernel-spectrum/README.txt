@@ -44,3 +44,8 @@ is named with the check that stops it); both nullity routes share cd_sign (state
 source-map.toml); "every 400th code" misdescribed the sample (fixed); the plus-sign ordered-pair
 counts other than nullity 8 have no literal (stated: a required ratio of four to the R1 counts
 holds them). A literal now holds the three sample counts.
+
+Last reviewer (the Advisor, on d3a52dbb8): the dispositions of both readers hold. It found that
+three wording fixes of the second pass had not reached source-map.toml (the sample description, the
+shared sign specification and the ratio that holds the plus-sign pair counts); they are written in
+the commit that adds this paragraph. Hosted round: one Codex review on the pull request.
