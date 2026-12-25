@@ -37,7 +37,14 @@ Conjectures the readers raised, each checked by the exact integer computation (n
 - Helium: four times the defect takes the absolute values 4, 8 and 12 alone; it vanishes when a = b and when all five
   indices are 8 or above. Holds.
 - Hy4: the left kernel of e_1 + e_10 equals its right kernel. Holds: both have rank 4 and their join has rank 4.
-- Hy4: the identity holds on every 8D octonion subalgebra of the 16D algebra. Open. It holds on the four basis
-  subalgebras tested that satisfy the alternative laws (indices 0 to 7; 0 to 3 with 8 to 11; 0, 1, 4, 5, 8, 9, 12, 13; the
-  even indices). The closed 8D span of indices 0 to 3 with 12 to 15 fails it on 5568 entries, and that span fails the
-  alternative laws (96 nonzero alternator entries), so it is no octonion algebra and no counterexample.
+- Hy4: the identity holds on every 8D octonion subalgebra of the 16D algebra. Holds (proved after pull request 404). A
+  subalgebra of a real Cayley-Dickson algebra satisfies the identity exactly when its product is alternative, and every
+  octonion algebra is alternative. The whole algebra satisfies it exactly at dimensions 1, 2, 4 and 8. Lean proof in
+  gororoba-math at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627:
+  lean/GororobaMath/CayleyDickson/JordanTripleIdentity.lean,
+  sha256 05321902737a48ec34a6feae4bed7bb0a8c81f075562ba9912b4427a7bd61a1e,
+  theorems CayleyDickson.Tower.jordanTripleOn_iff_isAlternative and CayleyDickson.Tower.jordanTripleOn_univ_iff. Their
+  product is twice {x, y, z}, which multiplies both sides of the identity by 4. The computation agrees: of the 15 spans
+  of 8 basis elements closed under the product, 8 satisfy both the identity and the alternative laws and 7 satisfy
+  neither; the span of indices 0 to 3 with 12 to 15 is one of the 7, with 5568 nonzero defect
+  entries and 96 nonzero entries of the linearized left alternator.
