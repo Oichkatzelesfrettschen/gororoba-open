@@ -42,7 +42,7 @@ pub const OMEGA_B_H2: f64 = 0.02237;
 /// CMB last scattering redshift.
 pub const Z_STAR: f64 = 1089.0;
 
-/// State for bounce cosmology ODE: [a, H]
+/// Start of a bounce cosmology run: [a, H]
 #[derive(Clone, Copy, Debug)]
 pub struct BounceState {
     /// Scale factor
@@ -98,45 +98,28 @@ pub struct BounceResult {
     pub q: Vec<f64>,
 }
 
-/// Compute the RHS of the bounce cosmology ODE.
+/// Second derivative of the volume y = a^3 over tau = H_0 t.
 ///
-/// The time derivative of the Friedmann constraint in the module header:
-///   dH/dtau = -H^2 - (1/2) Omega_m a^{-3} + Omega_Lambda + 2 q_corr a^{-6}
-///   da/dtau = a H
-fn bounce_rhs(state: BounceState, params: &BounceParams) -> (f64, f64) {
-    let BounceState { a, h } = state;
-    let h_dot = -h * h - 0.5 * params.omega_m * a.powi(-3)
-        + params.omega_lambda()
-        + 2.0 * params.q_corr * a.powi(-6);
-    (a * h, h_dot)
+/// The Friedmann constraint reads (dy/dtau)^2 = 9 (Omega_m y + Omega_Lambda y^2
+/// - q_corr), and its time derivative is linear:
+///   d^2y/dtau^2 = (9/2) Omega_m + 9 Omega_Lambda y
+/// q_corr is the first integral and enters through the start alone, so the
+/// equation has no short timescale at the bounce.
+fn volume_acceleration(y: f64, params: &BounceParams) -> f64 {
+    4.5 * params.omega_m + 9.0 * params.omega_lambda() * y
 }
 
-/// RK4 step for bounce cosmology ODE.
-fn rk4_step(state: BounceState, dt: f64, params: &BounceParams) -> BounceState {
-    let (k1_a, k1_h) = bounce_rhs(state, params);
-
-    let s2 = BounceState {
-        a: state.a + 0.5 * dt * k1_a,
-        h: state.h + 0.5 * dt * k1_h,
-    };
-    let (k2_a, k2_h) = bounce_rhs(s2, params);
-
-    let s3 = BounceState {
-        a: state.a + 0.5 * dt * k2_a,
-        h: state.h + 0.5 * dt * k2_h,
-    };
-    let (k3_a, k3_h) = bounce_rhs(s3, params);
-
-    let s4 = BounceState {
-        a: state.a + dt * k3_a,
-        h: state.h + dt * k3_h,
-    };
-    let (k4_a, k4_h) = bounce_rhs(s4, params);
-
-    BounceState {
-        a: state.a + dt * (k1_a + 2.0 * k2_a + 2.0 * k3_a + k4_a) / 6.0,
-        h: state.h + dt * (k1_h + 2.0 * k2_h + 2.0 * k3_h + k4_h) / 6.0,
-    }
+/// RK4 step for the volume y and its derivative v.
+fn rk4_step((y, v): (f64, f64), dt: f64, params: &BounceParams) -> (f64, f64) {
+    let rhs = |y: f64, v: f64| (v, volume_acceleration(y, params));
+    let (k1_y, k1_v) = rhs(y, v);
+    let (k2_y, k2_v) = rhs(y + 0.5 * dt * k1_y, v + 0.5 * dt * k1_v);
+    let (k3_y, k3_v) = rhs(y + 0.5 * dt * k2_y, v + 0.5 * dt * k2_v);
+    let (k4_y, k4_v) = rhs(y + dt * k3_y, v + dt * k3_v);
+    (
+        y + dt * (k1_y + 2.0 * k2_y + 2.0 * k3_y + k4_y) / 6.0,
+        v + dt * (k1_v + 2.0 * k2_v + 2.0 * k3_v + k4_v) / 6.0,
+    )
 }
 
 /// Simulate bounce cosmology using RK4 integration.
@@ -156,44 +139,35 @@ pub fn simulate_bounce(params: &BounceParams, t_end: f64, steps: usize) -> Bounc
     integrate(params, start, t_end, steps)
 }
 
-/// RK4 integration of [`bounce_rhs`] from `start`.
+/// RK4 integration of the evolution equation from `start`.
 fn integrate(params: &BounceParams, start: BounceState, t_end: f64, steps: usize) -> BounceResult {
     let dt = t_end / steps as f64;
-    let mut time = Vec::with_capacity(steps + 1);
-    let mut a = Vec::with_capacity(steps + 1);
-    let mut h = Vec::with_capacity(steps + 1);
-
-    let mut state = start;
-
-    time.push(0.0);
-    a.push(state.a);
-    h.push(state.h);
-
-    for i in 0..steps {
-        state = rk4_step(state, dt, params);
-        time.push((i + 1) as f64 * dt);
-        a.push(state.a);
-        h.push(state.h);
+    let mut run = BounceResult {
+        time: Vec::with_capacity(steps + 1),
+        a: Vec::with_capacity(steps + 1),
+        h: Vec::with_capacity(steps + 1),
+        q: Vec::with_capacity(steps + 1),
+    };
+    let y = start.a.powi(3);
+    let mut state = (y, 3.0 * y * start.h);
+    for i in 0..=steps {
+        if i > 0 {
+            state = rk4_step(state, dt, params);
+        }
+        let (y, v) = state;
+        let h = v / (3.0 * y);
+        let h_dot = volume_acceleration(y, params) / (3.0 * y) - 3.0 * h * h;
+        run.time.push(i as f64 * dt);
+        run.a.push(y.cbrt());
+        run.h.push(h);
+        // q = -1 - H_dot / H^2 has no value at H = 0.
+        run.q.push(if h * h > 1e-10 {
+            -1.0 - h_dot / (h * h)
+        } else {
+            0.0
+        });
     }
-
-    // Compute deceleration parameter: q = -1 - H_dot / H^2
-    let q: Vec<f64> = (0..=steps)
-        .map(|i| {
-            if i == 0 || i == steps {
-                0.0
-            } else {
-                let h_dot = (h[i + 1] - h[i - 1]) / (2.0 * dt);
-                let h_sq = h[i] * h[i];
-                if h_sq.abs() > 1e-10 {
-                    -1.0 - h_dot / h_sq
-                } else {
-                    0.0
-                }
-            }
-        })
-        .collect();
-
-    BounceResult { time, a, h, q }
+    run
 }
 
 /// Dimensionless Hubble parameter E(z) = H(z)/H_0 for flat Lambda-CDM.
@@ -227,6 +201,12 @@ pub(crate) fn bounce_covers(z: f64, omega_m: f64, q_corr: f64) -> bool {
     q_corr == 0.0 || (q_corr > 0.0 && q_corr < q_corr_limit(omega_m, z))
 }
 
+/// Whether redshift `z` lies at the bounce or before it. A quadrature samples
+/// no end point, so an integral up to such a redshift can come out finite.
+fn beyond_bounce(z: f64, omega_m: f64, q_corr: f64) -> bool {
+    q_corr > 0.0 && q_corr >= q_corr_limit(omega_m, z)
+}
+
 /// Largest fraction of [`q_corr_limit`] that a fit tries. 1/E has an
 /// integrable singularity at the bounce, and at this fraction the 80-node
 /// rule of [`cmb_shift_parameter`] still holds 2e-6.
@@ -235,9 +215,14 @@ pub(crate) const MAX_Q_FRACTION: f64 = 0.99;
 /// Luminosity distance d_L(z) in Mpc.
 ///
 /// d_L(z) = (c/H_0) * (1+z) * integral_0^z dz' / E(z')
+///
+/// Returns NaN from the redshift of the bounce on, which no epoch has.
 pub fn luminosity_distance(z: f64, omega_m: f64, h0: f64, q_corr: f64) -> f64 {
     if z <= 0.0 {
         return 0.0;
+    }
+    if beyond_bounce(z, omega_m, q_corr) {
+        return f64::NAN;
     }
 
     let integral = crate::gl_integrate(
@@ -268,7 +253,12 @@ pub fn distance_modulus(z: f64, omega_m: f64, h0: f64, q_corr: f64) -> f64 {
 }
 
 /// CMB shift parameter R = sqrt(Omega_m) * d_C(z_*) * H_0 / c.
+///
+/// Returns NaN when the bounce does not precede `z_star`.
 pub fn cmb_shift_parameter(omega_m: f64, q_corr: f64, z_star: f64) -> f64 {
+    if beyond_bounce(z_star, omega_m, q_corr) {
+        return f64::NAN;
+    }
     // In u = ln(1+z) the integrand stays smooth from z = 0 to z = 1089.
     let integral = crate::gl_integrate(
         |u| {
@@ -686,6 +676,46 @@ mod tests {
             mu_err: vec![0.1],
         };
         assert_relative_eq!(chi2_sn(0.3, 70.0, params.q_corr, &sn), 1e10);
+    }
+
+    #[test]
+    fn test_distances_stop_at_the_bounce() {
+        let params = BounceParams::default();
+        let z_b = 1.0 / params.bounce_scale_factor() - 1.0;
+        // The quadrature nodes stay below the bounce at both relative distances.
+        for excess in [1e-8, 1e-4] {
+            let z = z_b * (1.0 + excess);
+            assert!(luminosity_distance(z, 0.3, 70.0, params.q_corr).is_nan());
+            assert!(distance_modulus(z, 0.3, 70.0, params.q_corr).is_nan());
+            assert!(cmb_shift_parameter(0.3, params.q_corr, z).is_nan());
+        }
+        let z = z_b * (1.0 - 1e-4);
+        assert!(luminosity_distance(z, 0.3, 70.0, params.q_corr) > 0.0);
+        assert!(cmb_shift_parameter(0.3, params.q_corr, z) > 0.0);
+    }
+
+    #[test]
+    fn test_coarse_output_steps_resolve_a_small_bounce() {
+        for q_corr in [1e-14, 1e-10, 1e-6, 1e-3] {
+            let params = BounceParams {
+                omega_m: 0.3,
+                q_corr,
+            };
+            let omega_l = params.omega_lambda();
+            let y_b = params.bounce_scale_factor().powi(3);
+            // 1000 steps to tau = 10, the default of bounce-cosmology simulate.
+            let run = simulate_bounce(&params, 10.0, 1000);
+            for i in 1..run.a.len() {
+                let s = (1.5 * omega_l.sqrt() * run.time[i]).sinh();
+                let exact = (y_b + (2.0 * y_b + params.omega_m / omega_l) * s * s).cbrt();
+                assert_relative_eq!(run.a[i], exact, max_relative = 1e-6);
+                let y = exact.powi(3);
+                let e_sq = params.omega_m / y + omega_l - q_corr / (y * y);
+                let q_exact =
+                    0.5 * (params.omega_m / y - 2.0 * omega_l - 4.0 * q_corr / (y * y)) / e_sq;
+                assert_relative_eq!(run.q[i], q_exact, epsilon = 1e-5, max_relative = 1e-5);
+            }
+        }
     }
 
     /// Largest relative distance between H of the integrated evolution

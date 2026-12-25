@@ -27,6 +27,15 @@ made after both readings.
 12. The null test scores a grid, and a generated appendix of another experiment holds the old name (Iceman). Boundary: the
    scan that chose the published pair scores the same grid; the appendix belongs to its own record.
 
+Hosted round on pull request 420:
+
+13. With q = 1e-10 the simulation overflowed in its second step, since the bounce is far shorter than the default step
+    (Codex). Survives: the program integrates y = a^3, whose equation y'' = (9/2) Omega_m + 9 Omega_Lambda y is linear and
+    has no short timescale. Substeps in (a, H) were tried first and left an error of 1e-6 at a = 1, because an error in the
+    constraint falls more slowly than H. The new test follows the exact solution from q = 1e-14 to 1e-3 at the default step.
+14. A distance just beyond the bounce came out finite, since a quadrature samples no end point (Codex). Survives: the
+    distance and the shift parameter compare the redshift with the bounce first.
+
 Transitions: C-441 is superseded by C-1825 and C-1499 by C-1826. The registry database was changed by gororoba-db, and the
 exports come from make registry-export-markdown. The file data/csv/bounce_cosmology_fit_results.csv keeps its bytes; the
 source map of the fit names it as output of the former expression.
