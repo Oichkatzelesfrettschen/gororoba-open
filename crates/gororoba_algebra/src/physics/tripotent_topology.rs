@@ -1,8 +1,13 @@
 //! Topological-Algebraic Bridge Theory.
 //!
 //! Holds the normalized associator of three 16D (sedenions) elements, its sampled supremum on
-//! the span of two, the strata that threshold it, and the test of p^3 = p under the algebra
-//! product, which 0, 1 and -1 alone pass.
+//! the span of two, the strata that threshold it, and two tripotent tests.
+//!
+//! Under the algebra product, p^3 = p holds for 0, 1 and -1 alone. Under the triple product
+//! {x, y, z} = ((x y*) z + (z y*) x) / 2, the cube is {p, p, p} = (p p*) p = N(p) p, so
+//! {p, p, p} = p holds for 0 and the unit sphere N(p) = 1. A real scalar has p* = p, where the
+//! two conditions coincide: the product tripotents are the triple tripotents that conjugation
+//! fixes.
 //!
 //! Distilled from advanced theoretical frameworks regarding quantum foam and
 //! exceptional symmetries.
@@ -72,13 +77,13 @@ pub fn stability_transition(x: &Sedenion, y: &Sedenion, samples: usize) -> f64 {
     max_a
 }
 
-/// Checks if an element acts as a tripotent: p^3 = p.
+/// Checks p^3 = p under the algebra product.
 ///
 /// Up to `tol` this accepts 0, 1 and -1 alone. The quadratic law x^2 = 2 Re(x) x - N(x) makes every other
 /// solution satisfy N(x) = -1 with Re(x) = 0, or N(x) = 0 with Re(x) = 1/2 or -1/2, and N is a sum of
 /// squares over the reals (`Tower.mul_mul_self_eq_self_iff` in the Lean module `PotentCounts` of
 /// gororoba-math). Other tripotents need a coefficient field in which a sum of squares vanishes.
-pub fn is_tripotent(p: &Sedenion, tol: f64) -> bool {
+pub fn is_product_tripotent(p: &Sedenion, tol: f64) -> bool {
     let p2 = cd_multiply(p, p);
     let p3 = cd_multiply(&p2, p);
 
@@ -88,6 +93,32 @@ pub fn is_tripotent(p: &Sedenion, tol: f64) -> bool {
         }
     }
     true
+}
+
+/// Checks {p, p, p} = p for the triple product {x, y, z} = ((x y*) z + (z y*) x) / 2.
+///
+/// {p, p, p} = (p p*) p = N(p) p, so up to `tol` this accepts 0 and the unit sphere N(p) = 1,
+/// the zero divisors of unit norm included.
+pub fn is_triple_tripotent(p: &Sedenion, tol: f64) -> bool {
+    let mut conj = *p;
+    for c in conj.iter_mut().skip(1) {
+        *c = -*c;
+    }
+    let norm = cd_multiply(p, &conj);
+    let cube = cd_multiply(&norm, p);
+
+    for i in 0..16 {
+        if (cube[i] - p[i]).abs() > tol {
+            return false;
+        }
+    }
+    true
+}
+
+/// Checks if an element is a tripotent in the triple sense; see [`is_triple_tripotent`] and,
+/// for the algebra product, [`is_product_tripotent`].
+pub fn is_tripotent(p: &Sedenion, tol: f64) -> bool {
+    is_triple_tripotent(p, tol)
 }
 
 /// Classifies an element into stability strata based on its local associativity domain.
@@ -127,27 +158,55 @@ mod tests {
     use super::*;
 
     #[test]
-    fn real_sedenion_tripotents_are_scalars() {
+    fn real_sedenion_product_tripotents_are_scalars() {
         let scalar = |c: f64| {
             let mut x = [0.0; 16];
             x[0] = c;
             x
         };
         for c in [0.0, 1.0, -1.0] {
-            assert!(is_tripotent(&scalar(c), 1e-12));
+            assert!(is_product_tripotent(&scalar(c), 1e-12));
         }
-        assert!(!is_tripotent(&scalar(0.5), 1e-12));
+        assert!(!is_product_tripotent(&scalar(0.5), 1e-12));
         // A unit has e^3 = -e, and (1 + e)/2 and the zero divisor e_1 + e_10 are no tripotents either.
         let mut unit = [0.0; 16];
         unit[1] = 1.0;
-        assert!(!is_tripotent(&unit, 1e-12));
+        assert!(!is_product_tripotent(&unit, 1e-12));
         let mut half = scalar(0.5);
         half[1] = 0.5;
-        assert!(!is_tripotent(&half, 1e-12));
+        assert!(!is_product_tripotent(&half, 1e-12));
         let mut divisor = [0.0; 16];
         divisor[1] = 1.0;
         divisor[10] = 1.0;
-        assert!(!is_tripotent(&divisor, 1e-12));
+        assert!(!is_product_tripotent(&divisor, 1e-12));
+    }
+
+    #[test]
+    fn triple_tripotents_are_zero_and_the_unit_sphere() {
+        assert!(is_triple_tripotent(&[0.0; 16], 1e-12));
+        assert!(is_triple_tripotent(&basis(1), 1e-12));
+        // (3 e_1 + 4 e_10) / 5 is half of a unit-norm zero divisor pair and has u^3 = -u.
+        let mut u = [0.0; 16];
+        u[1] = 0.6;
+        u[10] = 0.8;
+        assert!(is_triple_tripotent(&u, 1e-12));
+        assert!(is_tripotent(&u, 1e-12));
+        assert!(!is_product_tripotent(&u, 1e-12));
+        let mut double = [0.0; 16];
+        double[1] = 2.0;
+        assert!(!is_triple_tripotent(&double, 1e-12));
+    }
+
+    #[test]
+    fn the_two_senses_agree_on_real_scalars() {
+        for c in [0.0, 1.0, -1.0, 0.5, -2.0] {
+            let mut x = [0.0; 16];
+            x[0] = c;
+            assert_eq!(
+                is_product_tripotent(&x, 1e-12),
+                is_triple_tripotent(&x, 1e-12)
+            );
+        }
     }
 
     fn basis(i: usize) -> Sedenion {
