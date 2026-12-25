@@ -20,5 +20,10 @@ Before the first reader, the Advisor stopped an earlier draft that was never com
 C-1735 in place under their Verified status, and it added notes that named absent files; the extractor of evidence edges
 turns each path in a note into an edge. The three claims took the typed transition instead, and those notes were dropped.
 
+The Advisor ruled last among the local readers, on 5b403ee8e: the change is sound. It set three checks, each run before
+the hosted round. Pull requests 412 and 413 leave the database alone, and 410 replays after this one. The pull-request
+workflow does not run the registry verify targets, so three of them ran locally (knowledge atoms, artifact scrolls and
+evidence provenance, exit 0) and the body says what did not run. No registry file holds a digest of this record.
+
 Pull request 407 landed first and edits the same database, so the mutations were replayed on main 8f6e33759 by the same
 generator. The same cells change, and the specifications differ from the reviewed ones in the four timestamps alone.
