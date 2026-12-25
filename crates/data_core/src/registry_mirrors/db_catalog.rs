@@ -9,7 +9,7 @@
 //! - Source of truth: `db/schema.sql`
 //! - Canonical migrations: `db/migrations/*.sql`
 //! - Regenerate with: `cargo run -p xtask -- db-docs`
-//! - Objects: `79`
+//! - Objects: `78`
 //!
 //! ## `artifact_links` (table)
 //!
@@ -1194,28 +1194,6 @@
 //! | seq | name | unique | origin | partial | columns |
 //! | --- | --- | --- | --- | --- | --- |
 //! | 0 | `sqlite_autoindex_insights_1` | `true` | `pk` | `false` | `id, <expr>` |
-//!
-//! ## `lacunae` (table)
-//!
-//! - Strict: `false`
-//! - Without rowid: `false`
-//! - Declared columns: `7`
-//!
-//! | cid | name | type | not null | default | pk | hidden |
-//! | --- | --- | --- | --- | --- | --- | --- |
-//! | 0 | `id` | `TEXT` | `false` | `` | `1` | `0` |
-//! | 1 | `title` | `TEXT` | `true` | `''` | `0` | `0` |
-//! | 2 | `status` | `TEXT` | `true` | `'open'` | `0` | `0` |
-//! | 3 | `domain` | `TEXT` | `true` | `''` | `0` | `0` |
-//! | 4 | `description` | `TEXT` | `true` | `''` | `0` | `0` |
-//! | 5 | `claim_refs_json` | `TEXT` | `true` | `'[]'` | `0` | `0` |
-//! | 6 | `created_at` | `TEXT` | `true` | `datetime('now')` | `0` | `0` |
-//!
-//! Indexes:
-//!
-//! | seq | name | unique | origin | partial | columns |
-//! | --- | --- | --- | --- | --- | --- |
-//! | 0 | `sqlite_autoindex_lacunae_1` | `true` | `pk` | `false` | `id, <expr>` |
 //!
 //! ## `lane_assignments` (table)
 //!

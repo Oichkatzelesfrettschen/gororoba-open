@@ -1,6 +1,6 @@
 {
   "generated_from": "db/migrations/*.sql via SQLite pragma introspection",
-  "object_count": 79,
+  "object_count": 78,
   "objects": [
     {
       "schema": "main",
@@ -5618,107 +5618,6 @@
         {
           "seq": 0,
           "name": "sqlite_autoindex_insights_1",
-          "unique": true,
-          "origin": "pk",
-          "partial": false,
-          "columns": [
-            {
-              "seqno": 0,
-              "cid": 0,
-              "name": "id",
-              "descending": false,
-              "collation": "BINARY",
-              "key": true
-            },
-            {
-              "seqno": 1,
-              "cid": -1,
-              "name": null,
-              "descending": false,
-              "collation": "BINARY",
-              "key": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "schema": "main",
-      "name": "lacunae",
-      "object_type": "table",
-      "column_count": 7,
-      "without_rowid": false,
-      "strict": false,
-      "columns": [
-        {
-          "cid": 0,
-          "name": "id",
-          "declared_type": "TEXT",
-          "not_null": false,
-          "default_value": null,
-          "primary_key_position": 1,
-          "hidden": 0
-        },
-        {
-          "cid": 1,
-          "name": "title",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "''",
-          "primary_key_position": 0,
-          "hidden": 0
-        },
-        {
-          "cid": 2,
-          "name": "status",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "'open'",
-          "primary_key_position": 0,
-          "hidden": 0
-        },
-        {
-          "cid": 3,
-          "name": "domain",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "''",
-          "primary_key_position": 0,
-          "hidden": 0
-        },
-        {
-          "cid": 4,
-          "name": "description",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "''",
-          "primary_key_position": 0,
-          "hidden": 0
-        },
-        {
-          "cid": 5,
-          "name": "claim_refs_json",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "'[]'",
-          "primary_key_position": 0,
-          "hidden": 0
-        },
-        {
-          "cid": 6,
-          "name": "created_at",
-          "declared_type": "TEXT",
-          "not_null": true,
-          "default_value": "datetime('now')",
-          "primary_key_position": 0,
-          "hidden": 0
-        }
-      ],
-      "foreign_keys": [],
-      "indexes": [
-        {
-          "seq": 0,
-          "name": "sqlite_autoindex_lacunae_1",
           "unique": true,
           "origin": "pk",
           "partial": false,

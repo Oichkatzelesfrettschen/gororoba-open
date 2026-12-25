@@ -920,7 +920,7 @@
 //!   - `docs/engineering/scientific-frontier-map-2026_08_02.md`
 //!   - `crates/gr_core/src/photon_graviton/`
 //!   - `crates/gr_core/src/photon_graviton_tcmt/`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/experiments.toml`
 //!
 //! ### T-068: Reproduce Mie TCMT and SFWM primary comparisons
@@ -941,7 +941,7 @@
 //!   - `crates/optics_core/src/mie_cylinder.rs`
 //!   - `crates/optics_core/src/sfwm.rs`
 //!   - `crates/optics_core/tests/test_sfwm_son_chekhova.rs`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/experiments.toml`
 //!
 //! ### T-069: Bind formal and numerical rows to replay manifests
@@ -964,5 +964,5 @@
 //!   - `crates/gr_core/`
 //!   - `crates/lbm_3d/`
 //!   - `crates/lbm_3d_cuda/`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/experiments.toml`
