@@ -31,7 +31,7 @@ kind = "computational"
 branch = "finite_ball"
 count = 0
 names = []
-training_boundary = "The test fits no parameter; the balls are fixed in the protocol before the first run."
+training_boundary = "The test fits no parameter; the protocol names each ball before the run that first uses it."
 
 [decisive_experiment]
 experiment_ids = ["E-318"]
