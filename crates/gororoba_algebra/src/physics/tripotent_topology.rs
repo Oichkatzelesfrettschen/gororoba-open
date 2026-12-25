@@ -1,7 +1,8 @@
 //! Topological-Algebraic Bridge Theory.
 //!
-//! Explores tripotent ($p^3 = p$) geometry, fractional associativity,
-//! and stability strata in hypercomplex algebras.
+//! Holds the normalized associator of three 16D (sedenions) elements, its sampled supremum on
+//! the span of two, the strata that threshold it, and the test of p^3 = p under the algebra
+//! product, which 0, 1 and -1 alone pass.
 //!
 //! Distilled from advanced theoretical frameworks regarding quantum foam and
 //! exceptional symmetries.
@@ -10,10 +11,10 @@ use crate::{construction::cayley_dickson::cd_multiply, physics::sedenion_field::
 
 /// Normalized measure of non-associativity: A(a,b,c) = ||(ab)c - a(bc)|| / (||a|| ||b|| ||c||).
 ///
-/// A = 0 exactly when (ab)c = a(bc). The value exceeds 1: the basis triple (e_1, e_2, e_4) gives
-/// 2, the largest value on the 8D (octonions) subalgebra, whose norm is multiplicative. The
-/// flexible law (xy)x = x(yx) gives A(p, x, p) = 0 for every p and x (`Tower.mul_mul_self_eq'` in
-/// the Lean module `FlexibleLaw` of gororoba-math).
+/// A = 0 exactly when (ab)c = a(bc). The value can exceed 1: the basis triple (e_1, e_2, e_4)
+/// gives 2, the largest value on the 8D (octonions) subalgebra, whose norm is multiplicative, and
+/// a 16D triple can exceed 2. The flexible law (xy)x = x(yx) gives A(p, x, p) = 0 for every p
+/// and x (`Tower.mul_mul_self_eq'` in the Lean module `FlexibleLaw` of gororoba-math).
 pub fn fractional_associativity(a: &Sedenion, b: &Sedenion, c: &Sedenion) -> f64 {
     let ab = cd_multiply(a, b);
     let bc = cd_multiply(b, c);
@@ -173,7 +174,8 @@ mod tests {
         x[7] = -1.0;
         x[15] = 0.25;
         assert!(fractional_associativity(&p, &x, &p) <= 1e-12);
-        // The same measure is nonzero once the outer arguments differ.
-        assert!(fractional_associativity(&p, &x, &basis(2)) > 1e-3);
+        // With a different third argument the squared measure is 2900/693, above the 8D bound 4.
+        let a = fractional_associativity(&p, &x, &basis(2));
+        assert!((a * a - 2900.0 / 693.0).abs() < 1e-12);
     }
 }
