@@ -2628,8 +2628,8 @@ fn cmd_build(
             .transpose()
     };
     let lacunae_text = read_pair(&lacunae_path)?;
-    let control_plane_present = read_pair(claims_source)?.is_some()
-        && other_sources.iter().all(|path| path.exists());
+    let control_plane_present =
+        read_pair(claims_source)?.is_some() && other_sources.iter().all(|path| path.exists());
     let control_plane_proof_tree = if control_plane_present {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
