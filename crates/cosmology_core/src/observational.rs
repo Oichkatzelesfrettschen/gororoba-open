@@ -20,10 +20,11 @@
 
 use crate::{
     bounce::{
-        C_KM_S, Z_STAR, bao_sound_horizon, cmb_shift_parameter, hubble_e_bounce, hubble_e_lcdm,
+        C_KM_S, MAX_Q_FRACTION, Z_STAR, bao_sound_horizon, bounce_covers, cmb_shift_parameter,
+        hubble_e_bounce, hubble_e_lcdm, q_corr_limit, q_fraction_guesses,
     },
     gl_integrate,
-    optimizer::{NelderMeadConfig, bounded_nelder_mead_single},
+    optimizer::{NelderMeadConfig, bounded_nelder_mead, bounded_nelder_mead_single},
 };
 use rayon::prelude::*;
 
@@ -173,7 +174,11 @@ pub struct ModelComparison {
 /// This removes one degree of freedom (M_B) without explicitly fitting it,
 /// following Conley et al. (2011).
 pub fn chi2_sn_real(omega_m: f64, h0: f64, q_corr: f64, sn: &RealSnData) -> f64 {
-    if !(0.01..=0.99).contains(&omega_m) || !(50.0..=90.0).contains(&h0) || q_corr < 0.0 {
+    let z_max = sn.z.iter().copied().fold(0.0, f64::max);
+    if !(0.01..=0.99).contains(&omega_m)
+        || !(50.0..=90.0).contains(&h0)
+        || !bounce_covers(z_max, omega_m, q_corr)
+    {
         return 1e10;
     }
 
@@ -211,7 +216,11 @@ pub fn chi2_sn_real(omega_m: f64, h0: f64, q_corr: f64, sn: &RealSnData) -> f64 
 /// - DESI Collaboration (2024), arXiv:2404.03002
 /// - Eisenstein et al. (2005), ApJ 633, 560
 pub fn chi2_bao_real(omega_m: f64, h0: f64, q_corr: f64, bao: &RealBaoData) -> f64 {
-    if !(0.01..=0.99).contains(&omega_m) || !(50.0..=90.0).contains(&h0) {
+    let z_max = bao.z_eff.iter().copied().fold(0.0, f64::max);
+    if !(0.01..=0.99).contains(&omega_m)
+        || !(50.0..=90.0).contains(&h0)
+        || !bounce_covers(z_max, omega_m, q_corr)
+    {
         return 1e10;
     }
 
@@ -448,6 +457,9 @@ pub const CMB_SHIFT_R_ERR: f64 = 0.0046;
 /// Uses `cmb_shift_parameter()` from bounce.rs with Z_STAR = 1089.
 /// One data point per evaluation -- negligible cost.
 pub fn chi2_cmb_shift(omega_m: f64, q_corr: f64) -> f64 {
+    if !bounce_covers(Z_STAR, omega_m, q_corr) {
+        return 1e10;
+    }
     let r_model = cmb_shift_parameter(omega_m, q_corr, Z_STAR);
     let residual = (r_model - CMB_SHIFT_R_OBS) / CMB_SHIFT_R_ERR;
     residual * residual
@@ -507,7 +519,11 @@ pub fn cosmic_chronometer_data() -> Vec<CcMeasurement> {
 ///
 /// Model: H(z) = H_0 * E(z). Pure algebraic for LCDM, no quadrature needed.
 pub fn chi2_cc(omega_m: f64, h0: f64, q_corr: f64, cc: &[CcMeasurement]) -> f64 {
-    if !(0.01..=0.99).contains(&omega_m) || !(50.0..=90.0).contains(&h0) {
+    let z_max = cc.iter().map(|m| m.z).fold(0.0, f64::max);
+    if !(0.01..=0.99).contains(&omega_m)
+        || !(50.0..=90.0).contains(&h0)
+        || !bounce_covers(z_max, omega_m, q_corr)
+    {
         return 1e10;
     }
 
@@ -720,7 +736,11 @@ pub fn chi2_fsig8(omega_m: f64, fsig: &[FsigMeasurement]) -> f64 {
 /// Fit Lambda-CDM or bounce model to real SN + BAO + CC + f*sigma8 data.
 ///
 /// Lambda-CDM: 2 free parameters (Omega_m, H_0), q_corr = 0.
-/// Bounce: 3 free parameters (Omega_m, H_0, q_corr).
+/// Bounce: 3 free parameters (Omega_m, H_0, q_corr). The CMB term needs a
+/// bounce before z = 1089, so the fit varies q_corr as a fraction of
+/// `q_corr_limit(omega_m, 1089)`. Over that range the late-time data see
+/// Lambda-CDM, and Delta BIC is close to the penalty ln(n_data) of one extra
+/// parameter.
 ///
 /// Objective includes: SN chi2 + BAO chi2 + CMB shift chi2 + CC chi2 + f*sigma8 chi2.
 /// Pass `&[]` for `cc` or `fsig` to omit those constraints.
@@ -744,18 +764,21 @@ pub fn fit_real_data(
     let (best, n_params, model_name) = if is_bounce {
         // Bounce: keep sequential path (q_corr != 0, no grid optimization)
         let objective = |p: &[f64]| {
-            chi2_sn_real(p[0], p[1], p[2], sn)
-                + chi2_bao_real(p[0], p[1], p[2], bao)
-                + chi2_cmb_shift(p[0], p[2])
-                + chi2_cc(p[0], p[1], p[2], cc)
+            let q_corr = p[2] * q_corr_limit(p[0], Z_STAR);
+            chi2_sn_real(p[0], p[1], q_corr, sn)
+                + chi2_bao_real(p[0], p[1], q_corr, bao)
+                + chi2_cmb_shift(p[0], q_corr)
+                + chi2_cc(p[0], p[1], q_corr, cc)
         };
         let config = NelderMeadConfig {
-            bounds: vec![(0.1, 0.5), (60.0, 80.0), (0.0, 1e-2)],
+            bounds: vec![(0.1, 0.5), (60.0, 80.0), (0.0, MAX_Q_FRACTION)],
             max_iter: 5000,
             tol: 1e-10,
             ..Default::default()
         };
-        let (best, _chi2) = bounded_nelder_mead_single(&objective, &[0.3, 70.0, 1e-6], &config);
+        let guesses = q_fraction_guesses();
+        let (mut best, _chi2) = bounded_nelder_mead(objective, &guesses, &config);
+        best[2] *= q_corr_limit(best[0], Z_STAR);
         (best, 3, "Bounce")
     } else {
         // LCDM: grid-accelerated + rayon parallel SN reduction
@@ -1120,8 +1143,9 @@ mod tests {
 
         assert_eq!(result.n_params, 3);
         assert_eq!(result.model, "Bounce");
-        // q_corr should be small for Lambda-CDM-generated data
-        assert!(result.q_corr < 0.01, "q_corr = {}", result.q_corr);
+        // The CMB term leaves no larger q_corr
+        let limit = q_corr_limit(result.omega_m, Z_STAR);
+        assert!(result.q_corr < limit, "q_corr = {}", result.q_corr);
     }
 
     #[test]

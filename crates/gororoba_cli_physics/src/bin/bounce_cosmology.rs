@@ -25,11 +25,8 @@ enum Commands {
         #[arg(long, default_value = "0.3")]
         omega_m: f64,
 
-        /// Cosmological constant density parameter
-        #[arg(long, default_value = "0.7")]
-        omega_l: f64,
-
-        /// Quantum correction strength
+        /// Quantum correction strength; the bounce lies at a = (q_corr / omega_m)^(1/3)
+        /// for small values
         #[arg(long, default_value = "0.001")]
         q_corr: f64,
 
@@ -40,10 +37,6 @@ enum Commands {
         /// Number of time steps
         #[arg(long, default_value = "1000")]
         steps: usize,
-
-        /// Initial scale factor
-        #[arg(long, default_value = "0.5")]
-        a0: f64,
 
         /// Output CSV file
         #[arg(short, long)]
@@ -107,21 +100,17 @@ fn main() {
     match args.command {
         Commands::Simulate {
             omega_m,
-            omega_l,
             q_corr,
             t_end,
             steps,
-            a0,
             output,
             json,
         } => {
             run_simulate(SimulateRun {
                 omega_m,
-                omega_l,
                 q_corr,
                 t_end,
                 steps,
-                a0,
                 output,
                 json,
             });
@@ -147,16 +136,14 @@ fn main() {
     }
 }
 
-/// Bounce-cosmology simulation control: physical params (BounceParams
-/// triple), integration window (t_end + steps + a0 initial scale factor),
-/// and report target (output path + json flag).
+/// Bounce-cosmology simulation control: physical params (BounceParams),
+/// integration window (t_end + steps, from the bounce), and report target
+/// (output path + json flag).
 struct SimulateRun {
     omega_m: f64,
-    omega_l: f64,
     q_corr: f64,
     t_end: f64,
     steps: usize,
-    a0: f64,
     output: Option<String>,
     json: bool,
 }
@@ -164,25 +151,24 @@ struct SimulateRun {
 fn run_simulate(run: SimulateRun) {
     let SimulateRun {
         omega_m,
-        omega_l,
         q_corr,
         t_end,
         steps,
-        a0,
         output,
         json,
     } = run;
+    if q_corr <= 0.0 {
+        eprintln!("ERROR: --q-corr must be positive; without the quantum term no bounce exists");
+        std::process::exit(2);
+    }
+    let params = BounceParams { omega_m, q_corr };
+    let omega_l = params.omega_lambda();
     eprintln!(
         "Bounce cosmology: omega_m={}, omega_l={}, q_corr={}",
         omega_m, omega_l, q_corr
     );
 
-    let params = BounceParams {
-        omega_m,
-        omega_l,
-        q_corr,
-    };
-    let result = simulate_bounce(&params, t_end, steps, a0);
+    let result = simulate_bounce(&params, t_end, steps);
 
     let a_min: f64 = result.a.iter().cloned().fold(f64::INFINITY, f64::min);
     let a_max: f64 = result.a.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
@@ -195,7 +181,7 @@ fn run_simulate(run: SimulateRun) {
         println!("  \"omega_m\": {},", omega_m);
         println!("  \"omega_l\": {},", omega_l);
         println!("  \"q_corr\": {},", q_corr);
-        println!("  \"a0\": {},", a0);
+        println!("  \"a0\": {},", result.a[0]);
         println!("  \"a_min\": {},", a_min);
         println!("  \"a_max\": {},", a_max);
         println!("  \"h_max\": {},", h_max);
