@@ -10,8 +10,10 @@ use crate::{construction::cayley_dickson::cd_multiply, physics::sedenion_field::
 
 /// Normalized measure of non-associativity: A(a,b,c) = ||(ab)c - a(bc)|| / (||a|| ||b|| ||c||).
 ///
-/// Gives a continuous measure of how associative three elements are.
-/// A = 0 means fully associative. A = 1 means maximally non-associative.
+/// A = 0 exactly when (ab)c = a(bc). The value exceeds 1: the basis triple (e_1, e_2, e_4) gives
+/// 2, the largest value on the 8D (octonions) subalgebra, whose norm is multiplicative. The
+/// flexible law (xy)x = x(yx) gives A(p, x, p) = 0 for every p and x (`Tower.mul_mul_self_eq'` in
+/// the Lean module `FlexibleLaw` of gororoba-math).
 pub fn fractional_associativity(a: &Sedenion, b: &Sedenion, c: &Sedenion) -> f64 {
     let ab = cd_multiply(a, b);
     let bc = cd_multiply(b, c);
@@ -145,5 +147,33 @@ mod tests {
         divisor[1] = 1.0;
         divisor[10] = 1.0;
         assert!(!is_tripotent(&divisor, 1e-12));
+    }
+
+    fn basis(i: usize) -> Sedenion {
+        let mut x = [0.0; 16];
+        x[i] = 1.0;
+        x
+    }
+
+    #[test]
+    fn associator_measure_of_a_basis_triple_is_two() {
+        let a = fractional_associativity(&basis(1), &basis(2), &basis(4));
+        assert!((a - 2.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn flexible_law_zeroes_the_measure() {
+        // Dyadic coordinates keep every product exact in f64.
+        let mut p = [0.0; 16];
+        p[1] = 1.0;
+        p[3] = -2.0;
+        p[10] = 0.5;
+        let mut x = [0.0; 16];
+        x[4] = 1.0;
+        x[7] = -1.0;
+        x[15] = 0.25;
+        assert!(fractional_associativity(&p, &x, &p) <= 1e-12);
+        // The same measure is nonzero once the outer arguments differ.
+        assert!(fractional_associativity(&p, &x, &basis(2)) > 1e-3);
     }
 }
