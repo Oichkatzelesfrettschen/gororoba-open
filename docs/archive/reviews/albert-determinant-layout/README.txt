@@ -20,4 +20,17 @@ opencode-go/deepseek-v4.1-flash, reasoning high, on a5923def9 (proceed, no findi
 6. The formula, the exactness of the f64 comparisons, the callers, the registry diff and the numbers of both surveys were
    recomputed and confirmed by Neon and DeepSeek.
 
-The Advisor tool was unavailable to the session after the third reader (2026-12-25).
+The Advisor ruled last among the local readers, on a5923def9: the mathematics and dispositions 1 to 6 stand, disposition 5
+because the appendices already lacked C-1805 before this change. It set four checks, run before the hosted round:
+- albert_delta_sq of spin_tomography_core. A reader held the bridge unaffected because off[0] is real; that reason is wrong,
+  since for real off[0] = t the terms differ by 4 t <Im off[1], Im off[2]>, nonzero for a polarized state. The function has
+  no caller, and its module's test prints values with b = 0 and asserts none, so no output or claim changes.
+- Former numbers in rounded form remain only in generated snapshots and dated records: docs/latex, registry/markdown_export,
+  reports/claim_route_recertification_2026-03-18.toml and data/output/audit. They keep their bytes.
+- The digests of the two catalog files edited by hand stand in no derived file and not in SQLite.
+- main moved: pull request 406 replaced registry/claims.toml by a TSV pair and left the database as it was. The export was
+  rerun on the merge, so C-584 and C-643 stand in registry/claims_resolved.tsv.
+
+The Helium run ended with exit 5, since another worktree of the repository changed its git metadata during the run; the
+reviewed tree stayed clean. The full tests of gororoba_algebra (539 unit tests) and spin_tomography_core and clippy ran on
+4239c264c; later commits change comments, digests and exports, and the determinant and adapter tests ran again on the merge.
