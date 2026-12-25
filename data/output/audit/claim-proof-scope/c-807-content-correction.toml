@@ -1,0 +1,5 @@
+claim_id = "C-807"
+expected_statement = "Hamilton quaternions over R are associative, alternative, and division."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (Q-001)"
+statement = "Hamilton quaternions over R are associative, alternative, and division."
+where_stated = "registry/hypercomplex_taxonomy.toml (Q-001); gororoba-math lean/GororobaMath/CayleyDickson/Alternative.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.left_alternative_of_le_three, CayleyDickson.Tower.right_alternative_of_le_three); gororoba-math lean/GororobaMath/CayleyDickson/TowerInverse.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.Tower.exists_two_sided_inv); gororoba-math rocq/open/theories/CayleyDicksonAlgebra.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_assoc); gororoba-math rocq/open/theories/CDInverse.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (quat_mul_inv_r, quat_mul_inv_l)"

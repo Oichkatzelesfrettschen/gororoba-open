@@ -1,0 +1,5 @@
+claim_id = "C-254"
+expected_statement = "Conjugate reversal: conj(ab) = conj(b)*conj(a) holds EXACTLY at ALL CD dims 2-256. Conjugation is a universal anti-involution. This follows from the CD doubling construction: the conjugation map reverses the order of multiplication at every level."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+statement = "Conjugate reversal: conj(ab) = conj(b)*conj(a) holds EXACTLY at ALL CD dims 2-256. Conjugation is a universal anti-involution. This follows from the CD doubling construction: the conjugation map reverses the order of multiplication at every level."
+where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`; gororoba-math rocq/open/theories/CDConjAntimorph.v at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (oct_conj_antimorphism, sed_conj_antimorphism)"

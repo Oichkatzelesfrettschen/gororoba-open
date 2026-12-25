@@ -50,3 +50,4 @@ during their review. Paths are repository-relative.
 - albert-determinant-layout/README.txt: Review record: gororoba_algebra: determinant and Cayley-plane adapter on the stored Albert layout
 - registry-open-resolved-tsv/README.txt: Review record: claims and gap registries exported as open and resolved TSV pairs (gororoba-open pull request 406)
 - registry-wont-fix-open/README.txt: Review record: a wont_fix gap stays in the open file (gororoba-open pull request 411)
+- claim-proof-scope-and-bindings/README.txt: Review record: registry: supersede four falsified claims, bind 29 to proofs (gororoba-open pull request 409)
