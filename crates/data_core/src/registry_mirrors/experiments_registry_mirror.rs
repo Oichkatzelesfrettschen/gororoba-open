@@ -1332,7 +1332,7 @@
 //! ## E-079: Sterile-Neutrino Null-Result Audit (Seven-Stream)
 //!
 //! - Binary: `sterile-neutrino-audit`
-//! - Input: None (hardcoded stream statuses from claims.toml)
+//! - Input: None (stream statuses hardcoded from the claims registry)
 //! - Output: reports/sterile_neutrino_audit.toml
 //! - Deterministic: `true`
 //! - Seed: `0`

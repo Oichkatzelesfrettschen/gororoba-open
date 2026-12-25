@@ -220,4 +220,4 @@ The 100-galaxy 128^3 GPU LBM simulation recovered D_f = 2.732 ± 0.034, placing 
 
 ---
 
-_This document is maintained by the registry pipeline. For claim status, see `registry/claims.toml`. For experiment results, see `registry/experiments.toml`._
+_This document is maintained by the registry pipeline. For claim status, see `registry/claims.tsv` and `registry/claims_resolved.tsv`. For experiment results, see `registry/experiments.toml`._
