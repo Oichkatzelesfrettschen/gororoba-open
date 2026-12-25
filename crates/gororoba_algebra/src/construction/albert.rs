@@ -46,7 +46,7 @@ use num_complex::Complex;
 pub mod observable;
 pub use observable::{AlbertLinearizedAssociator, AlbertObservableError};
 
-/// A 3x3 Hermitian matrix over the Complexified Octonions $J_3(\mathbb{O}_\mathbb{C})$.
+/// An element of the complexified Albert algebra $J_3(\mathbb{O}_\mathbb{C})$.
 ///
 /// Layout: 3 complex diagonal entries + 3 complex octonion off-diagonal entries.
 ///
@@ -86,6 +86,9 @@ impl ComplexAlbertElement {
     }
 
     /// Determinant: det(X) (Freudenthal formula).
+    ///
+    /// det(X) = d_1*d_2*d_3 + 2*Re((x_3 * x_1) * conj(x_2)) - sum d_i*|x_i|^2, where Re takes
+    /// the e_0 coefficient and |x|^2 is the complex quadratic form.
     pub fn det(&self) -> Complex<f64> {
         let d = &self.diag;
         let triple_diag = d[0] * d[1] * d[2];
@@ -109,12 +112,14 @@ impl ComplexAlbertElement {
         (self.trace(), self.s2(), self.det())
     }
 
-    /// Compute eigenvalues via x87 80-bit extended precision Cardano solver.
-    /// Note: By definition, Hermitian matrices over J_3(O_C) have real eigenvalues
-    /// even though their characteristic coefficients may have negligible imaginary parts.
+    /// Roots of the cubic with the real parts of the characteristic coefficients, via the
+    /// x87 80-bit extended precision Cardano solver.
+    ///
+    /// These are the eigenvalues of X where the coefficients are real, as for an element of
+    /// the real form J_3(O). The coefficients of a general element are complex, and the
+    /// roots then belong to another cubic.
     pub fn eigenvalues_x87(&self) -> [f64; 3] {
         let (tr, s2, det) = self.characteristic_coefficients();
-        // Discard negligible imaginary parts for the solver
         verified_core::x87_math::x87_cubic_roots(tr.re, s2.re, det.re)
     }
 

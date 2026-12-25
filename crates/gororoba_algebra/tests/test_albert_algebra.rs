@@ -116,7 +116,7 @@ fn test_albert_jordan_identity_property() {
 #[test]
 fn test_albert_singh_delta_squared_statistics() {
     // Research Singh's claim that delta^2 = 3/8 for certain trace-free elements
-    // Survey shows: delta^2 typically in range [2.5, 3.8], mean ~3.27
+    // Survey shows: delta^2 typically in range [2.5, 3.8], mean ~3.21
 
     let mut delta_sq_samples = Vec::new();
 
