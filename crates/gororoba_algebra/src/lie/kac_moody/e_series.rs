@@ -14,11 +14,11 @@
 use super::*;
 
 /// Twice each coordinate of an integer or half-integer vector.
-fn doubled(coords: &[f64]) -> Vec<i32> {
+pub(super) fn doubled(coords: &[f64]) -> Vec<i32> {
     coords
         .iter()
         .map(|&x| {
-            debug_assert_eq!(
+            assert_eq!(
                 (2.0 * x).fract(),
                 0.0,
                 "coordinate {x} is not a half-integer"
