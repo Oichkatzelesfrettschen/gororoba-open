@@ -3,9 +3,9 @@ experiment = "E-318"
 claims = ["C-042"]
 protocol = "data/output/audit/kozyrev-wavelet-eigenbasis/protocol.toml"
 run = "cargo test -p gororoba_algebra --test test_kozyrev_wavelet_eigenbasis --profile validation"
-test_target_sha256 = "4478f509b891a5ff2a91f30a8639aa198dccf2d61875c3de21d5d663826e1673"
+test_target_sha256 = "667c8b9e83d907931adbd79f80461dcd73df219e912fe1296ed051cf452ba8f9"
 platform = "Linux x86_64, toolchain of rust-toolchain.toml, validation profile, CPU only"
-first_run = "The first compile and run after the protocol was recorded passed 4 of 4 tests. One loop was then rewritten for clippy, without a change to an assertion or a parameter, and the digest names the rewritten file."
+runs = "The first run after the protocol was recorded passed 4 of 4 tests on six balls. The run after the amendment passed 4 of 4 on seven balls; the digest names the file of that run."
 result = "4 passed, 0 failed"
 
 [[finding]]

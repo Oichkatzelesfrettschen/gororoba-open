@@ -11,8 +11,9 @@
 use gororoba_algebra::{Rational, VladimirovBall};
 
 /// `(p, N, alpha)`.
-const BALLS: [(usize, u32, u32); 6] = [
+const BALLS: [(usize, u32, u32); 7] = [
     (2, 4, 1),
+    (2, 4, 2),
     (2, 3, 3),
     (3, 3, 1),
     (3, 2, 2),
@@ -92,9 +93,9 @@ fn test_operator_matches_the_kernel_entry_by_entry() {
                 .unwrap();
             (p as i128).pow(k * (1 + alpha))
         };
-        for y in 0..size {
-            let point: Vec<i128> = (0..size).map(|x| i128::from(x == y)).collect();
-            let expected: Vec<i128> = (0..size)
+        // Column y of the kernel matrix is the image of the point mass at y.
+        let column = |y: usize| -> Vec<i128> {
+            (0..size)
                 .map(|x| {
                     if x == y {
                         (0..size).filter(|&z| z != x).map(|z| weight(x, z)).sum()
@@ -102,13 +103,25 @@ fn test_operator_matches_the_kernel_entry_by_entry() {
                         -weight(x, y)
                     }
                 })
-                .collect();
+                .collect()
+        };
+        // Distinct values of both signs, so the image also tests linearity.
+        let signed: Vec<i128> = (0..size).map(|x| 3 * x as i128 - size as i128).collect();
+        let mut combination = vec![0i128; size];
+        for (y, &value) in signed.iter().enumerate() {
+            let expected = column(y);
+            for (sum, entry) in combination.iter_mut().zip(&expected) {
+                *sum += value * entry;
+            }
+            let point: Vec<i128> = (0..size).map(|x| i128::from(x == y)).collect();
             assert_eq!(
                 ball.apply(&point).unwrap(),
                 expected,
                 "p={p} N={depth} y={y}"
             );
         }
+        assert_eq!(ball.apply(&signed).unwrap(), combination, "p={p} N={depth}");
+        assert_eq!(ball.apply(&vec![1; size]).unwrap(), vec![0; size]);
     }
 }
 
@@ -125,9 +138,19 @@ fn test_wavelets_are_eigenfunctions_with_the_published_eigenvalue() {
                 );
             }
             // p^{alpha (1 - gamma)} at gamma = 1 - level.
+            let published = (p as i64).pow(alpha * level);
             assert_eq!(
                 ball.continuum_eigenvalue(level).unwrap(),
-                Rational::from_int((p as i64).pow(alpha * level))
+                Rational::from_int(published)
+            );
+            // c (lambda / p^N + t) = published, with c = (q - 1) / (1 - 1 / (p q)),
+            // t = (1 - 1 / p) / (q - 1) and q = p^alpha, cleared of denominators.
+            let (p, q) = (p as i128, (p as i128).pow(alpha));
+            let unit = p.pow(depth - 1);
+            assert_eq!(lambda % unit, 0);
+            assert_eq!(
+                q * (lambda / unit * (q - 1) + p - 1),
+                (p * q - 1) * i128::from(published)
             );
         }
     }
