@@ -132,50 +132,6 @@ path = "data/output/audit/cayley-dickson-algebra-claims/structures.txt"
 sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
 
 [[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-076-transition.toml"
-sha256 = "0e8173e1677095077c424f42ac19d8f55a62e0dae6a22c3de933adfe236b9fa5"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-086-transition.toml"
-sha256 = "39447a0f94bbc0a86cb3913532169946ec4792ff925bfbad3e616e9d685edd3a"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-104-transition.toml"
-sha256 = "de03171c00d9a510a99151e9a5c4ef2a44d4aff5d6958c6ed0e21d05607399c4"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-106-transition.toml"
-sha256 = "21e61229c5ca8ff6c7035a8cd961b143f5768fd3743e3446cd054f553f6a2ed2"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-113-transition.toml"
-sha256 = "7f84b55e72095377dadfefe1338410b21d745afdde6c0954647616c599937e6b"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-116-transition.toml"
-sha256 = "00c04f1f97cdc8ba94b1e6498cdc7ded45036347bb40be9f726831202d9910fe"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-131-transition.toml"
-sha256 = "794b0072cf0da1edc541d4fa94ba7e0b158d81e6623878628d14362c02bc07b9"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-151-transition.toml"
-sha256 = "0be3018a14953effec832db06554aaf114dd0ec461d3fdd8b7aaa92562fafe3c"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-192-transition.toml"
-sha256 = "d0fcf880cf6ef7448da3436474ec300be38d94cd6cfdf6c8dbc117aedd14e2ac"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-227-transition.toml"
-sha256 = "a5f7f3f714efbd5d55072c67787f0cd582828ce5aa6a8fec76dabb8c6fd15917"
-
-[[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-335-transition.toml"
-sha256 = "2a1b41a6718aee8ab39c1d659a878c49edc3b7714ff5956f202c86b95b4b25fa"
-
-[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
 sha256 = "f572e7748d94938a895f550ec03b569b3265db0a6ed6091f9471adb9890c5aeb"
 
@@ -270,10 +226,12 @@ states = "The mean of |A(a,a,b)|^2 over independent unit vectors, for every leve
 [specs]
 folder = "specs"
 basis = "One content correction for each claim that keeps its status: 118 that hold, 143 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
+transitions = "The files of the status changes are written after this map; the registry holds the digest of each (claim_transition_events, transition_spec_sha256)."
 
 [review]
 first_pass = "The author marked 234 claims as holding."
-second_reader = "A second reader read all 234 and disputed a clause in 28; 27 were taken over. Two more duplicates and two cut-off statements followed from them. The first pass therefore missed about one in eight, so a claim marked as holding has no failing clause after two passes and no stronger warrant."
+second_reader = "A second reader read all 234 and disputed a clause in 28; 27 were taken over. Two more duplicates and two cut-off statements followed from them. The first pass therefore missed about one in eight."
+later_readers = "A third reader retested 45 of the claims then marked as holding and disputed about half of them. The figure checks then replaced figures in 40 statements marked as holding. The 118 that remain passed an identity test or a comparison with a larger sample, and not all of them were retested by a second person or model."
 
 [scope]
 run = "The scripts ran under the names without .script.txt, with the suffix .py, in one folder. Python 3.14.10, NumPy 2.5.5."

@@ -80,7 +80,14 @@ The Advisor on e746bde73 (fix first). The registry change was reverted and repla
 35. C-131 is refuted and C-139 corrected for the same false clause. Fixed: both are refuted.
 36. The proof was cited by name alone. Fixed: file, digest and commit stand in source-map.toml.
 37. C-122 cites sampled figures for an exact formula. Fixed: alternativity_exact counts it at 8 to 256.
-38. The locator of C-400 is an arXiv identifier. Boundary: the paper is the source, and its copy is not in this repository.
+38. The locator of C-400 is an arXiv identifier. Fixed: it is the link to the paper. An earlier disposition left it, and
+    claims-verify then failed on it in the full CI run.
+
+The hosted Codex round on 63cc1518c, one finding.
+
+39. source-map.toml lists digests of 11 transition files that do not match. Fixed: the list was refreshed while the files
+    of the earlier replay were present. It now covers the evidence that exists before the registry change, and the
+    registry holds the digest of each transition file (claim_transition_events, transition_spec_sha256).
 
 The Advisor on 7a73e671f set four points on the verdicts. Fixed in bed362de8: figures without a stated definition were tried
 under several readings, so C-150 and C-372 hold with their definition named and C-192 is not rerun; each figure that differs
