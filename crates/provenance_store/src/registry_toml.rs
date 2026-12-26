@@ -146,8 +146,14 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
     }
     let head: Table = toml::from_str(&header)
         .with_context(|| format!("parse the text before the first {} row", lane.array_key))?;
+    let rows_in_head = match head.get(lane.array_key) {
+        None => false,
+        // The serializer writes a registry without rows as an empty array.
+        Some(Value::Array(rows)) => !rows.is_empty() || !blocks.is_empty(),
+        Some(_) => true,
+    };
     ensure!(
-        !head.contains_key(lane.array_key),
+        !rows_in_head,
         "a {} row starts with a line other than {marker}",
         lane.array_key
     );
@@ -367,6 +373,14 @@ mod tests {
         assert!(refusal(TASKS.replace("\"TODO\"", "true")).contains("holds a boolean"));
         assert!(refusal(TASKS.replace("\"DONE\"", "\" DONE\"")).contains("blank space"));
         assert!(refusal(TASKS.replace("Text.", "[[task]]")).contains("parse one task block"));
+    }
+
+    #[test]
+    fn a_registry_without_rows_splits_and_reads_back() {
+        let directory = Fixture::new("toml-empty");
+        let open = directory.path().join("claims_tasks.toml");
+        write_registry_text(&open, "task = []\n").unwrap();
+        assert_eq!(read_registry_text(&open).unwrap(), "task = []\n");
     }
 
     #[test]
