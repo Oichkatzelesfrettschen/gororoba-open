@@ -58,7 +58,8 @@ V2 holds with 3, 4 and 5 regions per axis at every lambda. With 2 it fails: 8 re
    sign to the claim.
 V3 holds at lambda = 10 with 3 and 4 regions at 32 and 64 cubed (-0.70 to -0.81). It fails with 5 regions, with 3 at 16 cubed,
    and with 3 at lambda = 100.
-V4 holds at lambda = 10 and 100: the original field lies inside the re-signed or the random set in every setting.
+V4 holds at lambda = 10 and 100: in no setting does the original field lie outside both sets. It lies inside both in 22 of 24;
+   at 64 cubed it is outside the random set with 5 regions at lambda = 10 and with 3 at lambda = 100.
 V5 holds for the bounds in every run that stayed finite. Five random fields at lambda = 100 diverged, four at 32 cubed and one
    at 64 cubed; their lowest viscosity is at most 1.2e-6. Its second half is refuted: the plain mean is nearer to nu_eff than
    <w nu> in 5 of the 9 settings of the original field.
@@ -77,3 +78,12 @@ Y2. No permuted or turned field gives -0.9 or less with 3 regions per axis or ce
 Y3. Cell by cell the excess speed over the uniform control correlates positively with imbalance in the original field and in
     at least nine of ten permuted fields, since thinner cells (F high, viscosity low) move faster at the same stress.
 Y4. The effective viscosity lies within its bounds in every run.
+
+Outcomes of the third block, written 2026-12-26T21:34Z
+Without the new arguments the program gives the tables of 128/ and the coefficients at 32 cubed again, digit for digit.
+Y1 holds: -0.100, -0.099, -0.092 and -0.093 on 16, 32, 64 and 128 cubed. The uniform control gives -0.094 to -0.101.
+Y2 holds: the lowest value is -0.85 (32 cubed, 3 regions), and that field gives -0.84 with a uniform viscosity. With 3 regions the
+   permuted fields lie on both sides of zero, cell by cell all 90 lie between -0.17 and +0.15.
+Y3 refuted: the excess speed cell by cell has either sign, in the original field (-0.09 at 16 cubed, +0.05 to +0.07 above) and in
+   the permuted ones. A thin cell does not simply move faster: its neighbors and the pressure carry it.
+Y4 holds in all 100 runs.

@@ -1113,20 +1113,22 @@ all three grid resolutions, confirming that the monotonic relationship is
 preserved under grid refinement.
 
 \paragraph{Methodology.}
-Experiment E-027 evaluates Thesis~1 via persistent-homology analysis of the
-coupled flow field.  Five coupling models (\cref{fig:coupling-curves}) are
-run at grid sizes $N = 16, 32, 64, 128$ ($4{,}096$ to $2{,}097{,}152$
-cells) for 500 LBM time steps (100 at $N = 16$) with $\lambda = 10$.  At each resolution,
-the imbalance--viscosity Spearman correlation is measured.  On the regional
-means it is $r_s = -0.976$ at $N = 16$, $r_s = -1.000$ at $N = 32$, and
-$r_s = -0.999$ at $N = 64$ and $128$.  These values compare $\phi$ with
-$\nu(\phi)$ and contain no velocity.  The flow does not follow them: on the
-corrected solver the regional speed correlates with $\phi$ at $+0.46$ to
-$+0.53$ over the four grids (three regions per axis), where a uniform
-viscosity gives $+0.41$ to $+0.44$ (claim C-675, provisional).  The maximum
-speed follows the laminar law $A/(\nu k^2)\,(1 - e^{-\nu k^2 t})$ with
-$k = 2\pi/N$, which grows as $N^2$ in steady flow (claim C-1828, which
-replaces C-676).
+Experiment E-027 evaluates Thesis~1 on the coupled flow field.  Five
+coupling models (\cref{fig:coupling-curves}) are defined; the runs at grid
+sizes $N = 16, 32, 64, 128$ ($4{,}096$ to $2{,}097{,}152$ cells) use the
+exponential one with $\lambda = 10$.  On regional means the
+imbalance--viscosity Spearman correlation is $r_s = -0.976$ at $N = 16$,
+$-1.000$ at $N = 32$, $-0.999$ at $N = 64$ and $-0.998$ at $N = 128$.  These
+values compare $\phi$ with $\nu(\phi)$ and contain no velocity.  The flow
+does not follow them.  In slow steady flow on the corrected solver the speed
+of 27 regions correlates with $\phi$ at $r_s = +0.53$ to $+0.70$ (Pearson
+$+0.46$ to $+0.53$) over the four grids, where a uniform viscosity gives
+$+0.33$ (Pearson $+0.41$ to $+0.44$); cell by cell the coefficients lie
+within $0.1$ of zero for either viscosity (claim C-675, provisional).  Under a
+force $A\sin(ky)$ from rest the maximum speed follows the laminar law
+$A/(\bar\nu k^2)\,(1 - e^{-\bar\nu k^2 t})$, with $k = 2\pi/N$ and the mean
+viscosity $\bar\nu$, within $8.1$ percent; in steady flow it grows as $N^2$
+(claim C-1828, which replaces C-676).
 
 \paragraph{Tautology note.}
 The exponential coupling is a strictly monotone function of
