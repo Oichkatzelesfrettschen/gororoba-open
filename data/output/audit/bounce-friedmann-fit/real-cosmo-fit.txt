@@ -1,0 +1,52 @@
+================================================================
+    REAL OBSERVATIONAL COSMOLOGY FIT RESULTS
+================================================================
+
+Data summary:
+  Pantheon+ SN Ia:     1578 supernovae
+  DESI DR1 BAO:        7 bins (12 data pts)
+  CMB shift parameter: 1 data point (R = 1.7502 +/- 0.0046)
+  Cosmic chronometers: 31 H(z) measurements
+  Total data points:   1622
+
+----------------------------------------------------------------
+  Lambda-CDM (2 params: Omega_m, H_0)
+----------------------------------------------------------------
+  Omega_m       = 0.3074
+  H_0           = 71.03 km/s/Mpc
+  chi2_total    = 759.32
+    chi2_SN     = 728.00
+    chi2_BAO    = 13.96
+    chi2_CMB    = 0.63
+    chi2_CC     = 16.73
+  chi2/dof      = 0.469 (759/1620)
+  AIC           = 763.32
+  BIC           = 774.11
+
+----------------------------------------------------------------
+  Bounce Cosmology (3 params: Omega_m, H_0, q_corr)
+----------------------------------------------------------------
+  Omega_m       = 0.3074
+  H_0           = 71.03 km/s/Mpc
+  q_corr        = 0.00e0
+  chi2_total    = 759.32
+    chi2_SN     = 728.02
+    chi2_BAO    = 13.96
+    chi2_CMB    = 0.62
+    chi2_CC     = 16.73
+  chi2/dof      = 0.469 (759/1619)
+  AIC           = 765.32
+  BIC           = 781.50
+
+================================================================
+  MODEL COMPARISON
+================================================================
+  Delta chi2 = -0.00 (bounce - LCDM)
+  Delta AIC  = 2.00 (bounce - LCDM)
+  Delta BIC  = 7.39 (bounce - LCDM)
+  BIC penalty of the extra parameter = ln(1622) = 7.39
+
+  Verdict: Equal fits; Delta BIC is the penalty of q_corr alone.
+
+  (Kass & Raftery 1995 BIC interpretation scale)
+================================================================

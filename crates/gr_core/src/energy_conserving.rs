@@ -73,9 +73,11 @@ pub fn compute_angular_momentum(g: &MetricComponents, v: &[f64; DIM]) -> f64 {
 ///
 /// Q = p_theta^2 + cos^2(theta) * (a^2(m^2 - E^2) + L^2/sin^2(theta))
 ///
-/// where p_theta = g_{theta theta} v^theta.
+/// where p_theta = g_{theta theta} v^theta and m^2 = -g_{ab} v^a v^b, so that
+/// m^2 = 1 for a timelike orbit with proper-time parameter and 0 for a null one.
 ///
-/// Returns 0 for equatorial orbits (theta = pi/2). Clamps to Q >= 0.
+/// Returns 0 for equatorial orbits (theta = pi/2). Orbits that stay on one
+/// side of the equator can have Q < 0 (Carter 1968).
 pub fn compute_carter_constant(g: &MetricComponents, v: &[f64; DIM], theta: f64, a: f64) -> f64 {
     let sin_th = theta.sin();
     let cos_th = theta.cos();
@@ -90,11 +92,9 @@ pub fn compute_carter_constant(g: &MetricComponents, v: &[f64; DIM], theta: f64,
     let p_theta = g[THETA][THETA] * v[THETA];
     let e = compute_energy(g, v);
     let l = compute_angular_momentum(g, v);
-    let m2 = null_constraint::null_constraint(g, v);
+    let m2 = -null_constraint::null_constraint(g, v);
 
-    let q = p_theta * p_theta + cos2 * (a * a * (m2 - e * e) + l * l / sin2);
-
-    q.max(0.0)
+    p_theta * p_theta + cos2 * (a * a * (m2 - e * e) + l * l / sin2)
 }
 
 /// Extract all conserved quantities from the current state.
@@ -366,6 +366,7 @@ pub fn relative_angular_momentum_drift(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::{kerr::Kerr, metric::SpacetimeMetric};
     use std::f64::consts::FRAC_PI_2;
 
     // -- Schwarzschild helpers --
@@ -486,6 +487,83 @@ mod tests {
         let g = schwarzschild_metric(&state.x);
         let q = compute_carter_constant(&g, &state.v, state.x[THETA], 0.0);
         assert!(q.abs() < 1e-10, "Q = {q} (should be ~0 for equatorial)");
+    }
+
+    /// Largest relative distance of the Carter constant from its start along
+    /// an inclined Kerr orbit (M = 1, a = 0.9), and the range of theta covered.
+    fn carter_drift(spatial: [f64; 3], mass: f64) -> (f64, f64) {
+        const SPIN: f64 = 0.9;
+        let kerr = Kerr::new(1.0, SPIN);
+        let x = [0.0, 10.0, 1.0, 0.0];
+        let g = kerr.metric_components(&x);
+        let [vr, vth, vph] = spatial;
+        // Future root of g_tt vt^2 + 2 g_tphi vph vt + c = 0.
+        let b = g[T][PHI] * vph;
+        let c =
+            g[R][R] * vr * vr + g[THETA][THETA] * vth * vth + g[PHI][PHI] * vph * vph + mass * mass;
+        let vt = (-b - (b * b - g[T][T] * c).sqrt()) / g[T][T];
+        let mut state = FullGeodesicState {
+            x,
+            v: [vt, vr, vth, vph],
+        };
+
+        let carter = |s: &FullGeodesicState| {
+            compute_carter_constant(&kerr.metric_components(&s.x), &s.v, s.x[THETA], SPIN)
+        };
+        let q0 = carter(&state);
+        let (mut drift, mut low, mut high) = (0.0_f64, x[THETA], x[THETA]);
+        for _ in 0..20_000 {
+            state = energy_conserving_step(
+                &state,
+                0.05,
+                |x| kerr.metric_components(x),
+                |x| kerr.christoffel(x),
+                -mass * mass,
+            );
+            drift = drift.max((carter(&state) / q0 - 1.0).abs());
+            low = low.min(state.x[THETA]);
+            high = high.max(state.x[THETA]);
+        }
+        (drift, high - low)
+    }
+
+    #[test]
+    fn test_carter_constant_along_inclined_kerr_orbits() {
+        let (timelike, swing) = carter_drift([0.0, 0.02, 0.03], 1.0);
+        assert!(swing > 0.5, "theta covers {swing}");
+        assert!(timelike < 1e-6, "timelike drift = {timelike:e}");
+
+        let (null, swing) = carter_drift([0.0, 0.02, 0.03], 0.0);
+        assert!(swing > 0.5, "theta covers {swing}");
+        assert!(null < 1e-6, "null drift = {null:e}");
+    }
+
+    #[test]
+    fn test_carter_constant_of_a_massive_equatorial_kerr_orbit() {
+        // Q = 0 for motion in the equatorial plane, so a constant c m^2 added to Q
+        // shows here. The sign of the a^2 m^2 cos^2(theta) term shows on the inclined orbit.
+        let a = 0.9;
+        let g = Kerr::new(1.0, a).metric_components(&[0.0, 10.0, FRAC_PI_2, 0.0]);
+        let vph = 0.03;
+        let b = g[T][PHI] * vph;
+        let c = g[PHI][PHI] * vph * vph + 1.0;
+        let vt = (-b - (b * b - g[T][T] * c).sqrt()) / g[T][T];
+        let q = compute_carter_constant(&g, &[vt, 0.0, 0.0, vph], FRAC_PI_2, a);
+        assert!(q.abs() < 1e-10, "Q = {q}");
+    }
+
+    #[test]
+    fn test_carter_constant_of_a_principal_null_ray() {
+        // The ingoing principal null ray has E = 1 and L = a sin^2(theta), so Q = -a^2 cos^4(theta).
+        let (a, theta) = (0.9_f64, 1.0_f64);
+        let kerr = Kerr::new(1.0, a);
+        let r = 10.0;
+        let delta = r * r - 2.0 * r + a * a;
+        let g = kerr.metric_components(&[0.0, r, theta, 0.0]);
+        let v = [(r * r + a * a) / delta, -1.0, 0.0, a / delta];
+        let expected = -a * a * theta.cos().powi(4);
+        let q = compute_carter_constant(&g, &v, theta, a);
+        assert!((q - expected).abs() < 1e-10, "Q = {q}, expected {expected}");
     }
 
     // -- Geodesic acceleration test --

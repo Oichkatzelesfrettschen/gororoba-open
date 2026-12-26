@@ -3013,40 +3013,6 @@ impl ProvenanceStore {
         Ok(count)
     }
 
-    /// Ingest lacunae from the TOML text that `read_registry_text` returns.
-    pub fn ingest_lacunae(&self, toml_text: &str) -> Result<u64> {
-        let val: Value = toml::from_str(toml_text)?;
-        let mut count = 0u64;
-        if let Some(items) = val.get("lacuna").and_then(|v| v.as_array()) {
-            for item in items {
-                let id = item.get("id").and_then(|v| v.as_str()).unwrap_or("");
-                if id.is_empty() {
-                    continue;
-                }
-                let title = item.get("title").and_then(|v| v.as_str()).unwrap_or("");
-                let status = item
-                    .get("status")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("open");
-                let domain = item.get("domain").and_then(|v| v.as_str()).unwrap_or("");
-                let description = item
-                    .get("description")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("");
-                let claim_refs = toml_array_to_json_string(item, "claim_refs");
-
-                self.conn.execute(
-                    "INSERT OR REPLACE INTO lacunae
-                     (id, title, status, domain, description, claim_refs_json)
-                     VALUES (?1,?2,?3,?4,?5,?6)",
-                    params![id, title, status, domain, description, claim_refs],
-                )?;
-                count += 1;
-            }
-        }
-        Ok(count)
-    }
-
     /// Build crossref join tables by parsing claim_refs from insights and experiments.
     pub fn build_crossrefs(&self) -> Result<(u64, u64)> {
         // claim <-> experiment refs

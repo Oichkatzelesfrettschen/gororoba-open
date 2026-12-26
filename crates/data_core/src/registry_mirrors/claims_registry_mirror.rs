@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1637
+//! Total claims: 1639
 //!
 //! ## C-001
 //!
@@ -3530,7 +3530,7 @@
 //!
 //! ## C-441
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-02-06
 //! - Statement: Bounce cosmology (quantum-corrected Friedmann equation) is disfavored by joint Pantheon+ SN Ia + DESI DR1 BAO fit; Lambda-CDM is the simpler adequate model.
 //! - Where stated: `crates/cosmology_core/src/observational.rs`, `crates/gororoba_cli_physics/src/bin/real_cosmo_fit.rs`, `docs/INSIGHTS.md`
@@ -10882,7 +10882,7 @@
 //!
 //! ## C-1499
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-22
 //! - Statement: Canonical observable scorecard (registry/scorecard.toml): 17 observables across 3 epistemic bins. Bin 1 (9 framework-backed, zero-parameter): m_mu/m_e (0.1%), m_tau/m_e (0.0%), m_c/m_u (1.4%), m_t/m_c (1.6%), r_nu (1.0%), m_b/m_s (1.5%), m_s/m_d (22%, weak), sin^2(theta_W) (8.1%, tree-level structural estimate), mass ordering (categorical). Bin 2 (6 optimized fits): theta_12/13/23 PMNS (0.15/0.01/0.02%, 4 params), |V_us|/|V_ub|/|V_cb| CKM (8.9/2.4/5.0%, 2 params). Bin 3 (2 CP exploratory): |J_CP| and delta_CP with two materially different pipelines (CP-A phase-only vs CP-B Gram/rephasing). Resolves the 9/11/13 observable count drift across sessions.
 //! - Where stated: registry/scorecard.toml, docs/physics/sedenion_standard_model.md (abstract)
@@ -13102,4 +13102,20 @@
 //! - Last verified: 2026-12-25
 //! - Statement: The retained reports of the viscosity-to-filtration test classify the latency law as Undetermined in all five runs at each of the grids 16^3, 32^3 and 64^3. The fitted exponent is 0.355 to 0.388 at 16^3, 0.115 to 0.128 at 32^3 and 0.100 to 0.137 at 64^3. The reports do not test why the law stays undetermined.
 //! - Where stated: data/thesis_lab/tx2/tx2_report.toml is git blob d6fb119bb1e585ee660556388435ea150455a525; data/thesis_lab/tx2/tx2_report.toml is git blob 9b76d2156c412f7d241477622a2ae677a6e8345b; data/thesis_lab/tx2/grid64/tx2_report.toml is git blob ac333f4e66f601b462725361000300ae08fc5058; data/output/audit/tx2-latency-reports/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1825
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: The bounce model E^2 = Omega_m x^3 + (1 - Omega_m + q) - q x^6 with x = 1 + z was fitted to 1578 Pantheon+ supernovae, 12 DESI DR1 distances, 31 cosmic chronometers and the CMB shift parameter. The best q is 0, and the model has the chi-square of Lambda-CDM, 759.32. The Delta BIC of 7.39 is ln(1622), the penalty of one parameter, so the fit gives no support to the term. With q held at half of the bound that last scattering sets, chi-square rises by 1.54, and at 99 percent of the bound by 7.68, so the data resist only a bounce close to last scattering.
+//! - Where stated: crates/cosmology_core/src/observational.rs; crates/gororoba_cli_physics/src/bin/real_cosmo_fit.rs; data/output/audit/bounce-friedmann-fit/source-map.toml
+//! - What would verify/refute it:
+//!
+//! ## C-1826
+//!
+//! - Status: `Provisional`
+//! - Last verified: 2026-12-25
+//! - Statement: registry/scorecard.toml lists 17 observables: 7 in bin 1, 8 fits in bin 2 and 2 exploratory CP values in bin 3. Of the six quantitative values of bin 1, r_nu lies within 3 measured standard uncertainties, m_c/m_u, m_b/m_s, m_s/m_d and sin^2(theta_W) lie outside, and m_t/m_c has no measured ratio at one scale. The mass ratios are the best members of a scan, which matches random targets as closely at rates of 2.1 percent (up-type pair), 37 percent (neutrino ratio) and 95 percent (down-type pair), so these matches are no evidence for the mechanism.
+//! - Where stated: registry/scorecard.toml; crates/algebra_experimental/src/quark_sector.rs::test_3blade_scan_match_rate_of_random_targets; data/output/audit/scorecard-selector-scan/source-map.toml
 //! - What would verify/refute it:

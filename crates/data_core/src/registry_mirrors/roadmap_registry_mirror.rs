@@ -27,7 +27,7 @@
 //!   - `CURRENT::PATH crates/gororoba_algebra/src/lie/e7_geometry.rs (LEGACY::PATH crates/algebra_core/src/lie/e7_geometry.rs)`
 //!   - `crates/lbm_core/src/turbulence.rs`
 //!   - `registry/monograph.toml`
-//!   - `registry/lacunae.toml`
+//!   - `registry/lacunae.tsv`
 //!
 //! ### WS-CLAIM-TRANSITION-001: Canonical Claim Transition Schema
 //!
@@ -45,7 +45,7 @@
 //! - Status: `active`
 //! - Description: Maintain claim lifecycle with TOML registry authority and markdown mirrors. Perpetual-maintenance workstream: no terminal deliverable, the discipline is in place and operating.
 //! - Primary outputs:
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `docs/CLAIMS_EVIDENCE_MATRIX.md`
 //!   - `docs/CLAIMS_TASKS.md`
 //!
@@ -56,7 +56,7 @@
 //! - Description: Phase 6 verified that CD non-commutativity at dim>=4 is universal across the standard parameter space. Literature search across 7 mathematical domains (20+ papers) found zero counterexamples. Exhaustive computational verification across all 28 standard gamma signatures (dim=4: 4, dim=8: 8, dim=16: 16, dim=32: 8 sampled) found 0 commuting pairs in ~1200 basis element pairs. Combined confidence: 99%. This cross-validates C-589 (octonion-driven lattice) and strengthens C-546 (universal non-commutativity) by establishing it as a STRUCTURAL property of the CD doubling formula's conjugation asymmetry.
 //! - Primary outputs:
 //!   - `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/insights.toml`
 //!   - `docs/PHASE_5_6_CONSOLIDATION.md`
 //!
@@ -82,7 +82,7 @@
 //! - Description: Phase 5 combined GPU tensor network implementation (PEPS row contraction via cudarc 0.19.1) with the octonion-lattice connection breakthrough. GPU benchmarking revealed memory transfer overhead dominates at small problem sizes (~130 ms baseline). The critical finding was I-040: the 8D lattice dimension in CD codebook is structurally driven by octonion algebra (Hurwitz unique 8D normed division algebra), NOT by E8 roots. Evidence chain: C-453 (8D invariance), C-455 (E8 refuted), C-458 (parity constraints), C-589 (octonion-driven lattice). 199 quantum_core tests pass.
 //! - Primary outputs:
 //!   - `crates/quantum_core/`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/insights.toml`
 //!   - `docs/PHASE_5_6_CONSOLIDATION.md`
 //!
@@ -93,7 +93,7 @@
 //! - Description: Complete mechanistic explanation for the Universal 3:1 Theorem (C-487). The GF(2) twist exponent psi(i,j) per edge yields a 2-bit anti-diagonal XOR invariant eta. Per triangle, the Klein-four invariant F = (eta_ab XOR eta_bc, eta_bc XOR eta_ac) in GF(2)^2 has 1 zero state (pure) and 3 nonzero states (mixed), forcing the 1:3 ratio combinatorially. Verified at dims 16/32/64/128/256. Key sub-results: sigma correspondence (C-515), Half-Half Edge Law (C-517), GF(2) coboundary phase transition at dim=16 (C-523), Klein-four fiber symmetry F(1,0)=F(1,1) universal (C-524), eta regime independence (C-525), CD doubling recursion eta=1 XOR eta_half (C-526), psi ANF degree=log2(dim) and eta degree=log2(dim)-1 (C-527).
 //! - Primary outputs:
 //!   - `crates/algebra_analysis/src/boxkites.rs`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/insights.toml`
 //!
 //! ### WS-OPTICS-GR-001: Optics + GR Infrastructure Expansion
@@ -148,7 +148,7 @@
 //!   - `registry/claims_tasks.toml`
 //!   - `registry/claims_domains.toml`
 //!   - `registry/claim_tickets.toml`
-//!   - `registry/lacunae.toml`
+//!   - `registry/lacunae.tsv`
 //!   - `registry/monograph.toml`
 //!   - `crates/gororoba_cli_data/src/bin/verify_registry_mirror_freshness.rs`
 //!   - `docs/generated/CLAIMS_TASKS_REGISTRY_MIRROR.md`
@@ -180,7 +180,7 @@
 //!   - `crates/gororoba_cli_physics/src/bin/entropy_trap.rs`
 //!   - `crates/gororoba_cli/tests/integration_gravastar.rs`
 //!   - `crates/algebra_experimental/src/cd_external.rs`
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/insights.toml`
 //!   - `registry/next_actions.toml`
 //!   - `registry/todo.toml`

@@ -20,7 +20,7 @@
 //!   - `docs/CLAIMS_EVIDENCE_MATRIX.md`
 //!   - `docs/CLAIMS_TASKS.md`
 //! - Authoritative TOML:
-//!   - `registry/claims.toml`
+//!   - `registry/claims.tsv`
 //!   - `registry/claims_tasks.toml`
 //! - Generated mirrors:
 //!   - `docs/CLAIMS_EVIDENCE_MATRIX.md`

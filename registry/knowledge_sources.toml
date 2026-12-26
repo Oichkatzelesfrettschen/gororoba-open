@@ -226,14 +226,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "d9f9c01fdec17645e48f5fa718fd1ef29d550f38bbc1b81bd064e3683d7351b8"
-size_bytes = 1520
+sha256 = "9eda9da5f6828c0683ddd9c5542f433940a37d34535f8f930c1727513d262fb4"
+size_bytes = 1518
 line_count = 51
 claim_ref_count = 1
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 10
-link_sample = ["docs/EXCEPTIONAL_COSMOLOGY.md", "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md", "proofs/verified/C035_CasimirQuarter.v", "proofs/verified/C037_EpsilonNotGamma.v", "registry/claims.toml"]
+link_count = 9
+link_sample = ["docs/EXCEPTIONAL_COSMOLOGY.md", "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md", "proofs/verified/C035_CasimirQuarter.v", "proofs/verified/C037_EpsilonNotGamma.v"]
 
 [[document]]
 id = "DOC-0013"
@@ -245,14 +245,14 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "0ba0b2dd038be975d8ee8295adf542b028650c3e837ebfcae4215d22f868d1f2"
-size_bytes = 1460
+sha256 = "10acda1203aea11bc2cde8c56fcb399bbe35f2f3f8fd26edb9870c5f9f9b029a"
+size_bytes = 1458
 line_count = 43
 claim_ref_count = 1
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 4
-link_sample = ["docs/EXCEPTIONAL_COSMOLOGY.md", "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md", "registry/claims.toml"]
+link_count = 3
+link_sample = ["docs/EXCEPTIONAL_COSMOLOGY.md", "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md"]
 
 [[document]]
 id = "DOC-0014"
@@ -264,13 +264,13 @@ generated = true
 status = "active"
 migration_priority = "critical"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "d4549b9346a68b2543a3d3e4a01fdfb88d82b5034d4a086d740ed1c0ee5a13f5"
-size_bytes = 9545
+sha256 = "96d702bf39af56b489d78d8528e6229173be9c8c96744ff87d43c1cdb8cac7b5"
+size_bytes = 9579
 line_count = 161
 claim_ref_count = 7
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 13
+link_count = 14
 link_sample = ["data/csv/c039_spectral_dimension_bigraph_curve.csv", "data/csv/c040_primordial_tilt_deff_curve.csv", "docs/GRAND_SYNTHESIS.md", "docs/NAVIGATOR.md", "docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md", "docs/external_sources/PIONEER_FLYBY_ANOMALY_SOURCES.md", "proofs/verified/C035_CasimirQuarter.v", "proofs/verified/C036_TrialityClusteringBound.v"]
 
 [[document]]
@@ -283,14 +283,14 @@ generated = true
 status = "active"
 migration_priority = "critical"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "d07e33e562a73fcda1816ab57d3b348bda466aac2f736648551f9a729dd2a1c2"
-size_bytes = 19136
+sha256 = "1860a5c8861336b94443b684044724c49e49298f187305efc7d23c83e1b33552"
+size_bytes = 19170
 line_count = 223
 claim_ref_count = 36
 insight_ref_count = 0
 experiment_ref_count = 1
-link_count = 15
-link_sample = ["crates/quantum_core", "crates/quantum_core/src/{tight_binding,magnonic_crystal}.rs", "data/csv/c010_nonlocal_material_calibrations.csv", "docs/EXCEPTIONAL_COSMOLOGY.md", "docs/NAVIGATOR.md", "docs/SEDENION_GRAVASTAR_EQUIVALENCE.md", "docs/research/high_dimensional_algebra_unification_2026.md", "registry/claims.toml"]
+link_count = 16
+link_sample = ["crates/quantum_core", "crates/quantum_core/src/{tight_binding,magnonic_crystal}.rs", "data/csv/c010_nonlocal_material_calibrations.csv", "docs/EXCEPTIONAL_COSMOLOGY.md", "docs/NAVIGATOR.md", "docs/SEDENION_GRAVASTAR_EQUIVALENCE.md", "docs/research/high_dimensional_algebra_unification_2026.md", "registry/claims.tsv"]
 
 [[document]]
 id = "DOC-0016"
@@ -321,13 +321,13 @@ generated = true
 status = "active"
 migration_priority = "critical"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "40e861f5cc891ef3d8861c649e3c11fbcb90d02e8c7ba4392a8c5b27bb5e2416"
-size_bytes = 13250
+sha256 = "1a0342325e77bc9a4bf586fd0ea462e350b1d6a7f2544e2c48a30432873de09a"
+size_bytes = 13284
 line_count = 222
 claim_ref_count = 39
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 77
+link_count = 78
 link_sample = ["crates/algebra_analysis/", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/cd_mul.rs", "crates/algebra_analysis/src/hurwitz.rs", "crates/algebra_analysis/src/phase_transition.rs", "crates/algebra_analysis/src/reggiani.rs", "crates/algebra_experimental/src/novel_algorithms/sedenion_zd_pair.rs"]
 
 [[document]]
@@ -378,13 +378,13 @@ generated = true
 status = "active"
 migration_priority = "critical"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "31a6cebf3b617b0dfc8f918b1462fc8b8755b9c6758aee4c3ebf86aeb371caf5"
-size_bytes = 7218
+sha256 = "9d658469ecacaa8948ddb095ff103aa389d85d458c09173efb5d56852bee4e4e"
+size_bytes = 7252
 line_count = 118
 claim_ref_count = 5
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 16
+link_count = 17
 link_sample = ["crates/cosmology_core/src/gravastar.rs", "crates/cosmology_core/src/tov.rs", "crates/cosmology_core/src/{gravastar,tov}.rs", "crates/gororoba_cli_physics/src/bin/gravastar_sweep.rs", "data/csv/genesis_gravastar_bridge.csv", "data/csv/gravastar_anisotropic_stability.csv", "data/csv/gravastar_ligo_mass_sweep.csv", "data/csv/gravastar_polytropic_sweep.csv"]
 
 [[document]]
@@ -562,13 +562,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "8aad0ac3f6037f0b9f7430b3a018cb6f70e719ca70b5eff027aa8850f9934bfb"
-size_bytes = 7619
+sha256 = "20ac9617e01268c38e0fc04c2de7bf3c96e69a8c5d1598cdca5ddf7d61e762c1"
+size_bytes = 7637
 line_count = 161
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 16
+link_count = 17
 link_sample = ["db/migrations/", "next_actions.toml", "registry/", "registry/canonical/control_plane.sqlite3", "registry/source_manifest.toml", "requirements.toml", "roadmap.toml", "todo.toml"]
 
 [[document]]
@@ -1435,13 +1435,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/external_sources.toml"
-sha256 = "50935d016e844da4057434d5edbca4ed211c81ec2475386ad258434ed5de0e29"
-size_bytes = 1869
+sha256 = "b0c025a8cec892c94584942afc5fdb2190571e21b1d2efebc55683af872c51dd"
+size_bytes = 1902
 line_count = 47
 claim_ref_count = 7
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 13
+link_count = 14
 link_sample = ["crates/cosmology_core/src/spectral.rs", "crates/gororoba_cli_data/src/bin/zd_spectral_dimension.rs", "data/results/spectral_dimension_manifold_coupling.csv", "docs/C037_NUMERICAL_COINCIDENCE_AUDIT.md", "docs/C041_F4_STRING_DIMENSION_COINCIDENCE_AUDIT.md", "docs/EXCEPTIONAL_COSMOLOGY.md", "proofs/verified/C035_CasimirQuarter.v", "proofs/verified/C036_TrialityClusteringBound.v"]
 
 [[document]]
@@ -1852,9 +1852,9 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/docs_root_narratives.toml"
-sha256 = "de6a986cbf437b4ff44a8af90fcbf5b63d4dd89999ed7a6cc59ea9cad2499388"
-size_bytes = 5241
-line_count = 137
+sha256 = "ffde40762ec139caeb79ae7a8fe6cdace65db25781933d6508ab007e7dd7ab8c"
+size_bytes = 5342
+line_count = 138
 claim_ref_count = 5
 insight_ref_count = 0
 experiment_ref_count = 4
@@ -1907,13 +1907,13 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "d5146c2e5423652ee98cc554d6abaef90a1de1642b288e7348d88d7fcb0f8efe"
-size_bytes = 158712
-line_count = 2934
+sha256 = "abb3096d0cd4a19e0c77c9563fedb24166b8437a6345ecd1bcf291e6d9231ffe"
+size_bytes = 161330
+line_count = 2964
 claim_ref_count = 89
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 276
+link_count = 278
 link_sample = [".djvu.txt", ".pdf", ".venv", "/Export", "/_next/data/.../title/<id>.json", "/page/<printed-page>/mode/1up", "10.1007/978-1-4612-3694-8_24", "10.1007/BF00233101"]
 
 [[document]]

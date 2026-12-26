@@ -1,0 +1,27 @@
+q held at the fraction 0.0000 of the last-scattering bound
+  Omega_m       = 0.3074
+  H_0           = 71.03 km/s/Mpc
+  q_corr        = 0.00e0
+  chi2_total    = 759.32
+    chi2_SN     = 728.02
+    chi2_BAO    = 13.96
+    chi2_CMB    = 0.62
+    chi2_CC     = 16.73
+q held at the fraction 0.5000 of the last-scattering bound
+  Omega_m       = 0.3031
+  H_0           = 71.03 km/s/Mpc
+  q_corr        = 1.17e-10
+  chi2_total    = 760.86
+    chi2_SN     = 729.79
+    chi2_BAO    = 13.48
+    chi2_CMB    = 1.19
+    chi2_CC     = 16.40
+q held at the fraction 0.9900 of the last-scattering bound
+  Omega_m       = 0.2924
+  H_0           = 71.01 km/s/Mpc
+  q_corr        = 2.24e-10
+  chi2_total    = 767.00
+    chi2_SN     = 734.81
+    chi2_BAO    = 13.02
+    chi2_CMB    = 3.41
+    chi2_CC     = 15.76

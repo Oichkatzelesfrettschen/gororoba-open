@@ -801,16 +801,6 @@ CREATE VIRTUAL TABLE insights_fts USING fts5(
     content_rowid='ROWID'
 );
 
-CREATE TABLE lacunae (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL DEFAULT '',
-    status TEXT NOT NULL DEFAULT 'open',
-    domain TEXT NOT NULL DEFAULT '',
-    description TEXT NOT NULL DEFAULT '',
-    claim_refs_json TEXT NOT NULL DEFAULT '[]',
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
 CREATE TABLE lane_assignments (
     artifact_id TEXT NOT NULL,
     lane_name TEXT NOT NULL,

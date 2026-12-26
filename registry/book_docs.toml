@@ -1064,7 +1064,7 @@ Exploratory code with explicitly tracked falsification criteria.
 
 **Examples:**
 - Gravastar TOV parameter sweep (C-400 through C-410)
-- Bounce cosmology vs Lambda-CDM (C-200 through C-210, Delta BIC = +7.37)
+- Bounce cosmology vs Lambda-CDM (C-1825, Delta BIC = +7.39, the penalty of one parameter)
 - Negative-dimension eigenvalue convergence (C-420 through C-425)
 
 **Standard:** Claims tracked in `registry/canonical/control_plane.sqlite3`
@@ -1361,9 +1361,10 @@ cargo run --release --bin real-cosmo-fit
 
 ## Key result
 
-Delta BIC = +7.37 favoring Lambda-CDM over the bounce cosmology model (I-004).
-The quantum correction parameter converges to zero, indicating no evidence for
-bouncing cosmology in current data.
+The bounce model and Lambda-CDM fit equally well, with chi-square 759.32, and the
+quantum correction parameter converges to zero. Delta BIC = +7.39 is ln(1622), the
+penalty of that parameter (C-1825). The data give no evidence for a bounce, and they
+resist only one close to last scattering.
 
 Critical data quality fix: BGS/QSO bins are isotropic-only (not anisotropic).
 

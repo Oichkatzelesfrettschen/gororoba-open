@@ -62,7 +62,7 @@
 //!
 //! **Examples:**
 //! - Gravastar TOV parameter sweep (C-400 through C-410)
-//! - Bounce cosmology vs Lambda-CDM (C-200 through C-210, Delta BIC = +7.37)
+//! - Bounce cosmology vs Lambda-CDM (C-1825, Delta BIC = +7.39, the penalty of one parameter)
 //! - Negative-dimension eigenvalue convergence (C-420 through C-425)
 //!
 //! **Standard:** Claims tracked in `registry/canonical/control_plane.sqlite3`
