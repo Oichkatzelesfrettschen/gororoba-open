@@ -24,6 +24,7 @@ mod bf16;
 mod cuda;
 #[cfg(feature = "gpu")]
 mod four_d;
+mod reference;
 mod sweep;
 
 #[derive(Parser)]
@@ -48,6 +49,8 @@ enum Command {
     /// Multi-subcommand CUDA ZD resonance detection at 128^3 and 256^3
     #[cfg(feature = "gpu")]
     Cuda(cuda::Cli),
+    /// Coupling sweep on the FP64 CPU solver with a standing sound wave
+    Reference(reference::Args),
     /// ZD resonance falsification sweep over tau, control and lambda
     Sweep(sweep::Cli),
 }
@@ -61,6 +64,7 @@ fn main() -> anyhow::Result<()> {
         Command::Bf16(args) => bf16::run(args),
         #[cfg(feature = "gpu")]
         Command::Cuda(cli) => cuda::run(cli),
+        Command::Reference(args) => reference::run(args),
         // The sweep lane predates the workspace `anyhow` convention and returns
         // a boxed error, which is neither `Send` nor `Sync` and so cannot cross
         // `anyhow::Error::from`. Rendering it preserves the message.
