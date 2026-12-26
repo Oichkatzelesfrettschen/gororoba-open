@@ -1,5 +1,5 @@
 claim_id = "C-258"
 expected_statement = "Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the ratio has mean ~ 1.0 but std > 0 (spread). The mean stays near 1.0 at all dims (unbiased), but the variance decreases with dim. Norm multiplicativity fails symmetrically."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`"
-statement = "Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the ratio has mean ~ 1.0 but std > 0 (spread). The mean stays near 1.0 at all dims (unbiased), and the spread is 0.091 (dim=16), 0.093 (dim=32), then decreasing. Norm multiplicativity fails symmetrically."
+statement = "Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the mean of the squared ratio is exactly 1 and the mean of the ratio lies slightly below 1 (0.997 at dim=16). The spread is 0.091 (dim=16), 0.093 (dim=32), then decreasing."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

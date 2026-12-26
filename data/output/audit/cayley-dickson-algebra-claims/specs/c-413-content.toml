@@ -1,5 +1,5 @@
 claim_id = "C-413"
 expected_statement = "Determinant of left-multiplication operator `det(L_a)` equals ||a||^dim exactly iff dim <= 8; collapses to near-zero at dim >= 16 (e.g., 0.18 at dim 16)."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LF), `data/csv/cd_algebraic_experiments_v58.json`"
-statement = "Determinant of left-multiplication operator `det(L_a)` equals ||a||^dim exactly iff dim <= 8; collapses to near-zero at dim >= 16 (median 0.18 at dim 16)."
+statement = "Determinant of left-multiplication operator L_a: |det(L_a)| equals ||a||^dim for every a iff dim <= 8; the ratio |det(L_a)| / ||a||^dim collapses toward zero at dim >= 16 (median 0.18 at dim 16)."
 where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,5 +1,5 @@
 claim_id = "C-350"
 expected_statement = "Left-multiplication square identity: L_{a^2} = (L_a)^2 iff dim<=8 (alternative algebras). This is the left-alternative identity (aa)b = a(ab) rewritten in operator form. At dim>=16, spectral differences of 69-576 confirm non-alternativity."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`"
-statement = "Left-multiplication square identity: L_{a^2} = (L_a)^2 iff dim<=8 (alternative algebras). This is the left-alternative identity (aa)b = a(ab) rewritten in operator form. At dim>=16, spectral differences of 69-576 confirm non-alternativity."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "Left-multiplication square identity: L_{a^2} = (L_a)^2 iff dim<=8 (alternative algebras). This is the left-alternative identity (aa)b = a(ab) rewritten in operator form. For unit a the mean Frobenius norm of the difference is 2.10 (dim=16), 4.33 (dim=32) and 6.94 (dim=64)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

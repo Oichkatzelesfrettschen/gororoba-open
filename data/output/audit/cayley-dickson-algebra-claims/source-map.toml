@@ -21,7 +21,7 @@ sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
-sha256 = "29fe05151280f7f77b8cf00b4a8b26347ddf736a525bbf7e8765ea1e2dce4bac"
+sha256 = "b6bb6319c096de90026e2b4a0cb49ae41f33075210c4457995d3d87c828e7e1d"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
@@ -88,6 +88,14 @@ path = "data/output/audit/cayley-dickson-algebra-claims/predictions-structures.t
 sha256 = "2c556b66e7f9b4aa34bd8435bf7dcd81d9bc3b919cbf726330244ed5313bc116"
 
 [[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.script.txt"
+sha256 = "c168379efd674334ed61c762a9ce925d5e7a99bcce9953105c1adb240a4d1e15"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt"
+sha256 = "5cf3ad22f98822937206c4eb1efd50683b56ee5ce6d805bb45887065487651ed"
+
+[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/sampled_figures.script.txt"
 sha256 = "f5132faec9685aa93b256411a0569ba47fd034752d4dd2bf20c33ec57b1a512c"
 
@@ -101,7 +109,7 @@ sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
-sha256 = "cd38837dc42655475587c927946ff748e8723bb5cd2af338922d514844de031f"
+sha256 = "0f05603a2bdc1c767639713622f6899659a3ff2adf6f8bcbe7085e152f98d5ff"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.script.txt"
@@ -160,9 +168,14 @@ name = "exact Moufang mean"
 file = "moufang_exact.script.txt"
 basis = "Integer count over basis elements at 8, 16, 32, 64 and 128; the polynomial of degree 4 through these five values gives the count at 256. For larger dimensions the formula is an extrapolation and not a proof."
 
+[[method]]
+name = "reader checks"
+file = "reader_checks.script.txt"
+basis = "Figures that the third reader disputed or found without a retained file, computed with separate code."
+
 [specs]
 folder = "specs"
-basis = "One content correction for each claim that keeps its status: 180 that hold, 82 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
+basis = "One content correction for each claim that keeps its status: 158 that hold, 104 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
 
 [review]
 first_pass = "The author marked 234 claims as holding."

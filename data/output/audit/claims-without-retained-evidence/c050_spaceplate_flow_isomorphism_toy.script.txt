@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""
+C-050 toy check: spaceplate delay allocation vs multi-flavor flow allocation.
+
+This is an *optimization-structure* check only. It does not claim a physical derivation.
+
+We construct a small convex program (linear program) for each formulation and verify they
+are equivalent under a renaming map.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+
+
+@dataclass(frozen=True)
+class ToyInstance:
+    # Flavor labels are for interpretability only.
+    flavors: list[str]
+    cost_per_delay: np.ndarray
+    capacity: np.ndarray
+    total_delay: float
+
+
+def _solve_lp(*, c: np.ndarray, u: np.ndarray, d_total: float) -> tuple[np.ndarray, float]:
+    """
+    Solve the toy LP:
+        min c^T x
+        s.t. sum x = d_total
+             0 <= x_i <= u_i
+    """
+    n = int(len(c))
+    if len(u) != n:
+        raise ValueError("mismatched c/u lengths")
+    if d_total < 0:
+        raise ValueError("total_delay must be nonnegative")
+
+    res = linprog(
+        c=c.astype(float),
+        A_eq=np.ones((1, n), dtype=float),
+        b_eq=np.array([float(d_total)], dtype=float),
+        bounds=[(0.0, float(ui)) for ui in u],
+        method="highs",
+    )
+    if not res.success or res.x is None:
+        raise RuntimeError(f"LP solve failed: {res.message}")
+    x = np.array(res.x, dtype=float)
+    return x, float(res.fun)
+
+
+def solve_spaceplate_delay_allocation(inst: ToyInstance) -> tuple[np.ndarray, float]:
+    # Delay allocation variables: x_f
+    return _solve_lp(c=inst.cost_per_delay, u=inst.capacity, d_total=inst.total_delay)
+
+
+def solve_threads_flow_allocation(inst: ToyInstance) -> tuple[np.ndarray, float]:
+    # Flow allocation variables: lambda_f (identical LP under renaming)
+    return _solve_lp(c=inst.cost_per_delay, u=inst.capacity, d_total=inst.total_delay)
+
+
+def _default_instance() -> ToyInstance:
+    # Six flavors (TE/TM x 3 layers), with arbitrary but fixed toy costs/caps.
+    flavors = ["TE:L1", "TE:L2", "TE:L3", "TM:L1", "TM:L2", "TM:L3"]
+    c = np.array([1.0, 2.5, 0.6, 1.7, 0.9, 3.0], dtype=float)
+    u = np.array([4.0, 2.0, 5.0, 3.0, 6.0, 1.0], dtype=float)
+    d_total = 7.0
+    if d_total > float(u.sum()):
+        raise ValueError("default instance infeasible")
+    return ToyInstance(flavors=flavors, cost_per_delay=c, capacity=u, total_delay=float(d_total))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/csv/c050_spaceplate_flow_isomorphism_toy.csv"),
+        help="Output CSV path.",
+    )
+    parser.add_argument(
+        "--write-provenance",
+        action="store_true",
+        help="Write a JSON provenance sidecar next to --output.",
+    )
+    args = parser.parse_args()
+
+    inst = _default_instance()
+    x, obj_x = solve_spaceplate_delay_allocation(inst)
+    lam, obj_lam = solve_threads_flow_allocation(inst)
+
+    df = pd.DataFrame(
+        {
+            "flavor": inst.flavors,
+            "cost_per_delay": inst.cost_per_delay,
+            "capacity": inst.capacity,
+            "x_delay_spaceplate": x,
+            "lambda_flow_threads": lam,
+        }
+    )
+    df["x_minus_lambda"] = df["x_delay_spaceplate"] - df["lambda_flow_threads"]
+    df["total_delay"] = float(inst.total_delay)
+    df["objective_spaceplate"] = float(obj_x)
+    df["objective_threads"] = float(obj_lam)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(df.to_csv(index=False), encoding="utf-8")
+    print(f"Wrote: {args.output}")
+
+    if args.write_provenance:
+        prov = {
+            "timestamp": datetime.now(tz=timezone.utc).isoformat(),
+            "script": Path(__file__).name,
+            "version": "1.0",
+            "description": "C-050 toy LP equivalence (spaceplate delay vs flow allocation)",
+            "parameters": {
+                "flavors": inst.flavors,
+                "cost_per_delay": [float(x) for x in inst.cost_per_delay],
+                "capacity": [float(x) for x in inst.capacity],
+                "total_delay": float(inst.total_delay),
+            },
+        }
+        prov_path = args.output.parent / f"{args.output.stem}.PROVENANCE.json"
+        prov_path.write_text(json.dumps(prov, indent=2), encoding="utf-8")
+        print(f"Wrote: {prov_path}")
+
+    # Emit a small summary for humans (not parsed by tests).
+    print(f"Objective (spaceplate): {obj_x:.6g}")
+    print(f"Objective (threads):    {obj_lam:.6g}")
+    print(f"Max |x-lambda|:         {float(np.max(np.abs(x - lam))):.3g}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

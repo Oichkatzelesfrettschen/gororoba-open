@@ -2,9 +2,17 @@ schema_version = 1
 claims = ["C-006", "C-024", "C-028", "C-045", "C-048", "C-052", "C-056", "C-065", "C-066", "C-404", "C-405", "C-407", "C-412", "C-419", "C-423", "C-424", "C-428", "C-431", "C-434", "C-435", "C-552", "C-562", "C-566", "C-567", "C-568", "C-569", "C-790", "C-1375", "C-1376", "C-1377", "C-1378", "C-1379", "C-1380", "C-1381", "C-1382", "C-1383", "C-1384", "C-1385", "C-1386", "C-1387", "C-1414", "C-050", "C-067", "C-1165"]
 purpose = "Each claim cites files that are absent or that do not hold its evidence. claims.tsv gives the cited files and the reason for each claim."
 formal_evidence_layer = "source_audit"
-method = "Each cited path was looked up in the tree, in the file names of every commit and in every object that a branch, tag or remote reference reaches. A cited file that survives in history or under another folder was read against the statement."
+method = "Each cited path was looked up in the tree, in the file names of every commit and in every object that a branch, tag or remote reference reaches. A cited file that survives in history or under another folder was read against the statement. The C-050 script and the C-067 fetch scripts come from the logs of an earlier working session, not from the repository; the C-050 script was rerun."
 scope = "An absent file does not make a claim false. C-419, C-434 and C-562 cite a surviving file that disagrees with one clause; the others were not tested."
 
 [[input]]
 path = "data/output/audit/claims-without-retained-evidence/claims.tsv"
-sha256 = "eea139204aaae503707be4f3019c145f426806e2aeb7ae751bfbd6b588734eaa"
+sha256 = "24f697e1e703e04b17853c05a18430c930b398be69b8d83450f19713bde2e5f8"
+
+[[input]]
+path = "data/output/audit/claims-without-retained-evidence/c050_spaceplate_flow_isomorphism_toy.csv"
+sha256 = "f2b9eb19dc00d68aae7c2d736228d85ec13c68af16e797cae233256dbb725198"
+
+[[input]]
+path = "data/output/audit/claims-without-retained-evidence/c050_spaceplate_flow_isomorphism_toy.script.txt"
+sha256 = "196577fe45b0dd53a08c6a0ffa33ce849254417516c18f79d74b802b5bd258a3"

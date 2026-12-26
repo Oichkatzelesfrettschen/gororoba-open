@@ -1,5 +1,5 @@
 claim_id = "C-158"
 expected_statement = "Idempotent structure: the only idempotent in CD algebras is e_0 (the identity element). No nontrivial idempotents (e^2 = e, e != 0, e != e_0) found via cubic iteration (3x^2 - 2x^3) from 200+ random starting points at each dim. (1/2)*e_0 has residual 0.25; (e_0 + e_i)/2 has residual 0.5."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`"
-statement = "Idempotent structure: the only idempotent in CD algebras is e_0 (the identity element). No nontrivial idempotents (e^2 = e, e != 0, e != e_0) found via cubic iteration (3x^2 - 2x^3) from 200+ random starting points at each dim. (1/2)*e_0 has residual 0.25; (e_0 + e_i)/2 has residual 0.5."
+statement = "Idempotent structure: the only idempotents in CD algebras are 0 and e_0 (the identity element). No nontrivial idempotents (e^2 = e, e != 0, e != e_0) found via cubic iteration (3x^2 - 2x^3) from 200+ random starting points at each dim. (1/2)*e_0 has residual 0.25; (e_0 + e_i)/2 has residual 0.5."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

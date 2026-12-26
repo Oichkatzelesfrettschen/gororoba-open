@@ -1,5 +1,5 @@
 claim_id = "C-287"
 expected_statement = "Imaginary product structure: for pure imaginary a,b (Re=0), Re(ab) = -<a,b> (negative inner product) holds EXACTLY at ALL CD dims 4-128. The imaginary part ||Im(ab)||grows proportionally to dim-1. This decomposes the product into a scalar (inner product) and vector (cross product) part universally."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`"
-statement = "Imaginary product structure: for pure imaginary a,b (Re=0), Re(ab) = -<a,b> (negative inner product) holds EXACTLY at ALL CD dims 4-128. The imaginary part ||Im(ab)||grows proportionally to dim-1. This decomposes the product into a scalar (inner product) and vector (cross product) part universally."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "Imaginary product structure: for pure imaginary a,b (Re=0), Re(ab) = -<a,b> (negative inner product) holds EXACTLY at ALL CD dims 4-128. The norm of the imaginary part satisfies ||Im(ab)||^2 = ||ab||^2 - <a,b>^2; for unit a,b its mean rises from 0.79 (dim=4) toward 1. This decomposes the product into a scalar (inner product) and vector (cross product) part universally."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

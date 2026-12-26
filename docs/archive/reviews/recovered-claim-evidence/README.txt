@@ -39,6 +39,37 @@ allowance left.
 8. Six claims are not rerun and five are refuted. Boundary: this is the result; they change status in the registry.
 9. 542 paths of the old locators are absent. Boundary: their absence is the reason for the corrections.
 
+Third reader: gemini-4-neon-high on d7010eaa3 (fix first). It read all 82 corrected statements, tested 74 of them and 45 of the 180
+marked as holding, and checked the 44 reasons. Each figure below was recomputed with separate code (reader_checks) before a
+statement took it.
+
+10. C-388 calls the norm of the difference a relative error. Fixed: named as the norm for unit vectors.
+11. C-181 is false at dimensions 1 and 2, and its figures had no retained file. Fixed: it starts at 4, with recomputed figures.
+12. C-393 gave means over general unit elements for a statement on imaginary ones. Fixed: 1.34 to 1.75 and 0.41 to 0.12.
+13. C-162 calls elements with annihilator 0 zero divisors. Fixed.
+14. C-185 kept old deviations that C-258 and the retained run contradict. Fixed: 0.091, 0.093, 0.058 and 0.030.
+15. C-194 calls distances between products a spread of norms. Fixed.
+16. C-394 and C-413 need the absolute value, and C-413 the ratio to the norm. Fixed.
+17. C-213, C-214, C-143, C-149, C-152, C-164, C-205, C-210, C-251, C-264, C-288, C-316, C-134 and C-137 leave out unit,
+    nonzero or generic elements, or the pairs meant. Fixed.
+18. C-110 gives three ranks of a tensor with four indices. Fixed: four ranks.
+19. C-234, C-223, C-197, C-253 and C-358 state sample means outside the exact bounds. Fixed.
+20. C-258 and C-281 call the mean ratio unbiased. Fixed: the squared ratio has mean 1.
+21. C-352 writes the commutator identity with the product. Fixed.
+22. C-236, C-250 and C-299 give the wrong name to their identity. Fixed: middle Moufang, right Bol, middle Moufang.
+23. C-212 calls geometric growth bounded, and C-287 states a growth that belongs to normal entries. Fixed.
+24. C-126 states ratios with other denominators than the cited file. Fixed: denominators named, figures recomputed.
+25. C-150 and C-372 were edited but marked as holding, and C-150 kept the limit 1.45. Fixed: both marked as corrected, limit
+    sqrt(2).
+26. C-158, C-159, C-268 and C-346 each hold a false clause. Fixed.
+27. C-256, C-186, C-138, C-175, C-199, C-265, C-332 and C-350 cite files without their figures. Fixed: the first six cite a
+    file that holds them; the sizes of C-332 and C-350 did not reproduce and are replaced.
+28. C-240, C-329, C-360, C-396 and C-184 need a qualifier or a plain form. Fixed.
+29. The reasons for C-006, C-050 and C-067 leave out a surviving table and the origin of the rerun scripts. Fixed; the C-050
+    script is retained as text.
+30. The formula for the Moufang ratio holds for every level, with a derivation. Boundary: the statement keeps the counted
+    dimensions until a proof is checked; the two parts of the count agree with the derivation at 16, 32 and 64.
+
 The Advisor on 7a73e671f set four points on the verdicts. Fixed in bed362de8: figures without a stated definition were tried
 under several readings, so C-150 and C-372 hold with their definition named and C-192 is not rerun; each figure that differs
 carries the disposition of its claim; the rate at which the second reader overturned the first pass is stated.

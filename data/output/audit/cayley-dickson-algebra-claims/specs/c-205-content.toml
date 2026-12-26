@@ -1,5 +1,5 @@
 claim_id = "C-205"
 expected_statement = "Associator kernel dimension: dim(ker T_{a,b}) = dim at dim<=4 (all associative), exactly 4 at dim=8 (quaternionic subalgebra), and exactly 2 at ALL dim>=16 (constant!). This means rank(T_{a,b}) = dim-2 at dim>=16, independent of the specific (a,b) pair. The 2D kernel at dim>=16 contains e_0 and one other direction."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
-statement = "Associator kernel dimension: dim(ker T_{a,b}) = dim at dim<=4 (all associative), exactly 4 at dim=8 (quaternionic subalgebra), and exactly 2 at dim>=16 for generic (a,b), so rank(T_{a,b}) = dim-2. Special pairs have a larger kernel: dim/2 for (e_1,e_2). The generic kernel contains e_0 and one other direction."
+statement = "Associator kernel dimension: dim(ker T_{a,b}) = dim at dim<=4 (all associative), exactly 4 at dim=8 (quaternionic subalgebra), and exactly 2 at dim>=16 for generic (a,b), so rank(T_{a,b}) = dim-2. Special pairs have a larger kernel: dim/2 for (e_1,e_2) at dim>=8. The generic kernel contains e_0 and one other direction."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
