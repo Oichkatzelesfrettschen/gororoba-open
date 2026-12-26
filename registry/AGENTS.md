@@ -49,8 +49,9 @@ partner the proved and tested ones; no code reads that pair.
 The text `registry/claims.toml` in conflict markers names the claims lane, not a
 file: the id of each conflict gap hashes it.
 
-`registry/source_manifest.toml` lists the lane files, each file of a pair in its
-own entry; unmigrated lanes it names stay hand-authored canonical inputs.
+A save that stops halfway leaves a `.staged` file, and the reader refuses the
+registry until it is gone. `registry/source_manifest.toml` names lane files, each
+file of a pair it names in its own entry; unmigrated lanes it names stay hand-authored canonical inputs.
 
 ## Destructive import
 

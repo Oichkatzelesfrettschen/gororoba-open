@@ -231,10 +231,10 @@ fn main() {
         std::fs::create_dir_all(parent).ok();
     }
 
-    match std::fs::write(&args.output, &output) {
+    match provenance_store::write_registry_text(&args.output, &output) {
         Ok(()) => println!("Wrote {} bytes to {}", output.len(), args.output.display()),
         Err(e) => {
-            eprintln!("ERROR: cannot write {}: {e}", args.output.display());
+            eprintln!("ERROR: cannot write {}: {e:#}", args.output.display());
             std::process::exit(1);
         }
     }

@@ -6,7 +6,10 @@
 //! that still wait on work. `<lane>_resolved.toml` holds the finished rows and
 //! nothing else. A split moves whole row blocks, so a row keeps its bytes.
 
-use std::{collections::BTreeSet, path::Path};
+use std::{
+    collections::BTreeSet,
+    path::{Path, PathBuf},
+};
 
 use anyhow::{Context, Result, bail, ensure};
 use toml::{Table, Value};
@@ -73,6 +76,13 @@ pub(super) fn lane_for(path: &Path) -> Option<&'static TomlLane> {
     LANES.iter().find(|lane| lane.file_stem == stem)
 }
 
+/// The open file of the pair whose resolved file is `path`.
+pub(super) fn open_partner(path: &Path) -> Option<PathBuf> {
+    let stem = path.file_stem()?.to_str()?.strip_suffix("_resolved")?;
+    let open = path.with_file_name(format!("{stem}.toml"));
+    (path.extension()? == "toml" && lane_for(&open).is_some()).then_some(open)
+}
+
 /// Both files as one document, rows in id order.
 pub(super) fn read_pair(lane: &TomlLane, open: &Path, resolved: &Path) -> Result<String> {
     let mut document = parse(open)?;
@@ -104,6 +114,21 @@ pub(super) fn read_pair(lane: &TomlLane, open: &Path, resolved: &Path) -> Result
     toml::to_string(&document).with_context(|| format!("render {} as TOML", open.display()))
 }
 
+/// Where the comment lines that end `block` start. They introduce the next row.
+fn trailing_comment(block: &str) -> usize {
+    let mut start = block.len();
+    let mut offset = block.len();
+    for line in block.split_inclusive('\n').rev() {
+        offset -= line.len();
+        if line.starts_with('#') {
+            start = offset;
+        } else if !line.trim().is_empty() {
+            break;
+        }
+    }
+    start
+}
+
 /// The open and the resolved text of a whole registry.
 pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)> {
     let marker = format!("[[{}]]", lane.array_key);
@@ -111,10 +136,21 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
     let mut blocks: Vec<String> = Vec::new();
     for line in registry.split_inclusive('\n') {
         if line.trim_end() == marker {
-            blocks.push(String::new());
+            let comment = match blocks.last_mut() {
+                Some(previous) => previous.split_off(trailing_comment(previous)),
+                None => String::new(),
+            };
+            blocks.push(comment);
         }
         blocks.last_mut().unwrap_or(&mut header).push_str(line);
     }
+    let head: Table = toml::from_str(&header)
+        .with_context(|| format!("parse the text before the first {} row", lane.array_key))?;
+    ensure!(
+        !head.contains_key(lane.array_key),
+        "a {} row starts with a line other than {marker}",
+        lane.array_key
+    );
     let mut open = vec![header.trim_end()];
     // The leading comments say how the registry is generated or edited, which
     // holds for both files.
@@ -137,8 +173,7 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
         if let Some(key) = parsed.keys().next() {
             bail!("{key} follows the first {} row", lane.array_key);
         }
-        let status = row.get(lane.status_key).and_then(Value::as_str);
-        if (lane.is_resolved)(status.unwrap_or("")) {
+        if (lane.is_resolved)(status_of(lane, &row)?) {
             resolved.push(block.trim_end());
         } else {
             open.push(block.trim_end());
@@ -156,6 +191,21 @@ fn parse(path: &Path) -> Result<Table> {
 
 fn text<'a>(row: &'a Table, key: &str) -> &'a str {
     row.get(key).and_then(Value::as_str).unwrap_or("")
+}
+
+/// The status that files a row; a row without one stays open.
+fn status_of<'a>(lane: &TomlLane, row: &'a Value) -> Result<&'a str> {
+    let status = match row.get(lane.status_key) {
+        None => "",
+        Some(Value::String(status)) => status,
+        Some(other) => bail!("{} holds a {}", lane.status_key, other.type_str()),
+    };
+    ensure!(
+        status == status.trim(),
+        "{} {status:?} has blank space around it",
+        lane.status_key
+    );
+    Ok(status)
 }
 
 fn take_rows(
@@ -176,6 +226,9 @@ fn take_rows(
     };
     rows.into_iter()
         .map(|row| {
+            let resolves = status_of(lane, &row)
+                .map(lane.is_resolved)
+                .with_context(|| format!("{}: a {} row", path.display(), lane.array_key))?;
             let Value::Table(row) = row else {
                 bail!(
                     "{}: a {} row is not a table",
@@ -193,7 +246,7 @@ fn take_rows(
                 lane.id_key
             );
             ensure!(
-                (lane.is_resolved)(status) == resolved,
+                resolves == resolved,
                 "{}: {id} has status {status:?}, which belongs in the other file",
                 path.display()
             );
@@ -257,6 +310,63 @@ mod tests {
         fs::remove_file(&resolved).unwrap();
         assert!(read_registry_text(&open).is_err());
         assert!(registry_present(&open).is_err());
+    }
+
+    #[test]
+    fn a_reader_refuses_the_pair_of_a_stopped_write() {
+        let directory = Fixture::new("toml-stopped");
+        let open = directory.path().join("claims_tasks.toml");
+        let resolved = directory.path().join("claims_tasks_resolved.toml");
+        write_registry_text(&open, TASKS).unwrap();
+        // The first rename took T-2 out of the open file, the second never ran.
+        let done = TASKS.replace("TODO", "DONE");
+        let (open_text, resolved_text) = split(lane_for(&open).unwrap(), &done).unwrap();
+        fs::write(&open, open_text).unwrap();
+        fs::write(resolved.with_extension("toml.staged"), resolved_text).unwrap();
+        for refusal in [
+            read_registry_text(&open).unwrap_err(),
+            read_registry_text(&resolved).unwrap_err(),
+            registry_present(&open).unwrap_err(),
+        ] {
+            assert!(format!("{refusal:#}").contains("left from a write that stopped"));
+        }
+        write_registry_text(&open, &done).unwrap();
+        assert!(read_registry_text(&open).unwrap().contains("T-2"));
+    }
+
+    #[test]
+    fn the_resolved_file_reads_only_beside_a_valid_partner() {
+        let directory = Fixture::new("toml-partner");
+        let open = directory.path().join("claims_tasks.toml");
+        let resolved = directory.path().join("claims_tasks_resolved.toml");
+        write_registry_text(&open, TASKS).unwrap();
+        let text = read_registry_text(&resolved).unwrap();
+        assert!(text.contains("T-1") && !text.contains("T-2"));
+        fs::remove_file(&open).unwrap();
+        assert!(read_registry_text(&resolved).is_err());
+    }
+
+    #[test]
+    fn a_comment_above_a_row_moves_with_that_row() {
+        let lane = lane_for(Path::new("claims_tasks.toml")).unwrap();
+        let commented = TASKS.replace(
+            "[[task]]\nid = \"T-2\"",
+            "# T-2 waits.\n[[task]]\nid = \"T-2\"",
+        );
+        let (open, resolved) = split(lane, &commented).unwrap();
+        assert!(open.contains("\n\n# T-2 waits.\n[[task]]\nid = \"T-2\""));
+        assert!(!resolved.contains("waits"));
+    }
+
+    #[test]
+    fn a_split_refuses_a_row_it_cannot_file() {
+        let lane = lane_for(Path::new("claims_tasks.toml")).unwrap();
+        let refusal = |text: String| format!("{:#}", split(lane, &text).unwrap_err());
+        let annotated = TASKS.replacen("[[task]]", "[[task]] # first", 1);
+        assert!(refusal(annotated).contains("starts with a line other than"));
+        assert!(refusal(TASKS.replace("\"TODO\"", "true")).contains("holds a boolean"));
+        assert!(refusal(TASKS.replace("\"DONE\"", "\" DONE\"")).contains("blank space"));
+        assert!(refusal(TASKS.replace("Text.", "[[task]]")).contains("parse one task block"));
     }
 
     #[test]

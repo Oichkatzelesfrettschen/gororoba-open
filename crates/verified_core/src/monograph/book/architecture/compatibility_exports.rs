@@ -14,7 +14,7 @@
 //! ## Examples
 //!
 //! - `registry/claims.tsv` and `registry/claims_resolved.tsv`
-//! - `registry/insights.toml`
+//! - `registry/insights.toml` and `registry/insights_resolved.toml`
 //! - `registry/experiments.toml`
 //! - `registry/binaries.toml`
 //! - `docs/CLAIMS_EVIDENCE_MATRIX.md`

@@ -381,7 +381,7 @@ path_refs = [
     "registry/canonical/",
     "registry/canonical/control_plane.sqlite3",
 ]
-line_count = 101
+line_count = 102
 body_markdown = '''
 <!-- AUTO-GENERATED: DO NOT EDIT -->
 <!-- Source of truth: registry/book_docs.toml -->
@@ -503,6 +503,7 @@ path_refs = [
     "registry/control_plane_compatibility_exports.toml",
     "registry/experiments.toml",
     "registry/insights.toml",
+    "registry/insights_resolved.toml",
 ]
 line_count = 48
 body_markdown = '''
@@ -519,7 +520,7 @@ Canonical machine-readable inventory:
 ## Examples
 
 - `registry/claims.tsv` and `registry/claims_resolved.tsv`
-- `registry/insights.toml`
+- `registry/insights.toml` and `registry/insights_resolved.toml`
 - `registry/experiments.toml`
 - `registry/binaries.toml`
 - `docs/CLAIMS_EVIDENCE_MATRIX.md`
@@ -836,7 +837,7 @@ crates/
 registry/
   canonical/          Canonical SQLite control plane and migration ledger
   claims*.tsv         SQLite-exported claims, open and resolved
-  insights.toml       SQLite-exported insights compatibility view
+  insights*.toml      SQLite-exported insights, open and resolved
   experiments.toml    SQLite-exported experiments compatibility view
   binaries.toml       SQLite-exported CLI inventory compatibility view
   project.toml        Version, synchronized counts, sprint history
@@ -1672,7 +1673,8 @@ SQLite control plane over hard-coded narrative snapshots:
 - `registry/canonical/control_plane.sqlite3` for tracked claims, insights,
   experiments, binaries, and theorem rows
 - `registry/claims.tsv`, `registry/insights.toml`, `registry/experiments.toml`,
-  and `registry/binaries.toml` as generated compatibility exports
+  and `registry/binaries.toml` as generated compatibility exports; the first
+  two hold open rows and have a `_resolved` partner
 
 ## Quick Start
 
@@ -2513,7 +2515,7 @@ body_markdown = '''
 
 Insights are authored canonically in the SQLite control plane at
 `registry/canonical/control_plane.sqlite3`. The compatibility file
-`registry/insights.toml` and rendered Markdown views are exports.
+`registry/insights.toml`, its resolved partner and rendered Markdown views are exports.
 
 Each insight records a significant finding or interpretation from the
 computational census.
