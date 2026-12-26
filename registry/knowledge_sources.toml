@@ -562,7 +562,7 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "high"
-sha256 = "20ac9617e01268c38e0fc04c2de7bf3c96e69a8c5d1598cdca5ddf7d61e762c1"
+sha256 = "19c5bf9cda16a72990394b2dd086227ae66c016b47be0b28beba7584bfa3d0cb"
 size_bytes = 7637
 line_count = 161
 claim_ref_count = 2
@@ -1055,13 +1055,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "c37a429109700bc16c08328c2a84547e770348902548827e1cd3be6eebb70a84"
-size_bytes = 37987
-line_count = 680
+sha256 = "c045b3bbe03b0aa8483c220f5aa335d682aaad77a19d152ae0b503beda92a0fe"
+size_bytes = 38048
+line_count = 681
 claim_ref_count = 4
 insight_ref_count = 8
 experiment_ref_count = 0
-link_count = 203
+link_count = 204
 link_sample = [".gitignore", ".vo", "// @generated", "Calc/Bracket.vo", "STEM.evidence.json", "STEM.evidence.sig", "actions/attest-build-provenance", "ci/gororoba_math.pin"]
 
 [[document]]
@@ -2683,14 +2683,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "af1b458e168c0051778e243b29e1faf0c29844ef0bee3bd607da512180f807c4"
-size_bytes = 3591
-line_count = 70
+sha256 = "fb29428597d79aea516f3046faf5c6ba9ea0026fe0ff2b3e5d2ab1122a239dc6"
+size_bytes = 3701
+line_count = 71
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 41
-link_sample = ["<name>.toml", "<name>_resolved.toml", "AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md"]
+link_count = 42
+link_sample = [".staged", "<name>.toml", "<name>_resolved.toml", "AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md"]
 
 [[document]]
 id = "DOC-0145"
