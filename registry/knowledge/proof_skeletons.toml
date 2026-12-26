@@ -2857,8 +2857,8 @@ theorem_label = "C-113"
 claim_id = "C-113"
 assumptions = ["Moufang ratio||M(a,b,c)||^2/||A(a,b,c)||^2 converges to M_inf = 1.561 +/- 0.017, consistent with pi/2 (0.6 sigma), inconsistent with 3/2 (3.6 sigma)."]
 obligations = ["Establish evidence-backed status for C-113."]
-derivation_steps = ["verified_constraint"]
-decision_rule = "verified_constraint"
+derivation_steps = ["Refuted by transition c-113-refuted-evidence-recheck of 2026-12-26 on the evidence in data/output/audit/cayley-dickson-algebra-claims"]
+decision_rule = "Refuted by transition c-113-refuted-evidence-recheck of 2026-12-26 on the evidence in data/output/audit/cayley-dickson-algebra-claims."
 conclusion = "REFUTED: Refuted"
 source_uid = "C-113"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -2866,7 +2866,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-113"]
-evidence_refs = ["cd_algebraic_experiments_v11.json", "cd_algebraic_experiments_v11.py", "data/csv/cd_algebraic_experiments_v11.json", "src/scripts/analysis/cd_algebraic_experiments_v11.py"]
+evidence_refs = ["cd_algebraic_experiments_v11.json", "cd_algebraic_experiments_v11.py", "data/csv/cd_algebraic_experiments_v11.json", "data/output/audit/cayley-dickson-algebra-claims", "src/scripts/analysis/cd_algebraic_experiments_v11.py"]
 
 [[skeleton]]
 id = "PRS-00160"
@@ -3577,16 +3577,16 @@ theorem_label = "C-1165"
 claim_id = "C-1165"
 assumptions = ["Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1."]
 obligations = ["Establish evidence-backed status for C-1165."]
-derivation_steps = ["Verified via CUDA coupling sweep at 128^3 resolution", "Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline"]
-decision_rule = "Verified via CUDA coupling sweep at 128^3 resolution. Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline."
-conclusion = "PROVISIONAL: Provisional"
+derivation_steps = ["Refuted by the rerun of 2026-12-26: the retained control holds no resonance, and a sound wave placed in the detector window is detected at all eight couplings on two solvers"]
+decision_rule = "Refuted by the rerun of 2026-12-26: the retained control holds no resonance, and a sound wave placed in the detector window is detected at all eight couplings on two solvers."
+conclusion = "REFUTED: Refuted"
 source_uid = "C-1165"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1165"]
-evidence_refs = ["crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs", "zd_resonance_cuda.rs"]
+evidence_refs = ["crates/gororoba_cli/src/bin/zd_resonance/cuda.rs", "cuda.rs", "data/csv/zd_resonance_cuda_coupling_128.csv", "data/output/audit/zd-coupling-resonance/source-map.toml", "source-map.toml", "zd_resonance_cuda_coupling_128.csv"]
 
 [[skeleton]]
 id = "PRS-00200"

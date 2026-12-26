@@ -1,9 +1,7 @@
-//! High-resolution LBM simulation with Sedenion (ZD) Stabilizer.
+//! High-resolution LBM simulation with a Sedenion (ZD) modulated viscosity.
 //!
-//! Executes a 256^3 or 512^3 LBM simulation using BF16 storage and
-//! ZD-stabilized viscosity to suppress non-physical lattice resonances.
-//!
-//! Claim C-1165: ZD-coupling (lambda >= 0.1) suppresses ghost modes at f=0.2000.
+//! Executes a 256^3 or 512^3 LBM simulation using BF16 storage.
+//! Claim C-1165, that this coupling removes a resonance at f=0.2000, is refuted.
 
 use clap::Parser;
 use lbm_3d_cuda::{CudaDarkHaloResult, DarkHaloCudaSolver};

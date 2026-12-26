@@ -1,8 +1,8 @@
 [[claim]]
 id = "C-1165"
-status = "Verified"
+status = "Refuted"
 statement = "Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1."
-where_stated = "crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs"
+where_stated = "data/csv/zd_resonance_cuda_coupling_128.csv; crates/gororoba_cli/src/bin/zd_resonance/cuda.rs; data/output/audit/zd-coupling-resonance/source-map.toml"
 last_verified = "2026-03-25"
 formal_proof = ""
-status_note = "Verified via CUDA coupling sweep at 128^3 resolution. Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline."
+status_note = "Refuted by the rerun of 2026-12-26: the retained control holds no resonance, and a sound wave placed in the detector window is detected at all eight couplings on two solvers."

@@ -16,10 +16,11 @@
 // that the flow develops non-trivial structure. Without forcing, the flow decays
 // monotonically to rest and there is nothing to analyze spectrally.
 
+use crate::reference::{COUPLING_VALUES, coupled_viscosity, generate_sedenion_field};
 use anyhow::{Context, Result};
 use clap::Subcommand;
 use lbm_3d_cuda::{LbmSolver3DCuda, Precision};
-use sign_imbalance::bridge::{ImbalanceViscosityBridge, SedenionField, ViscosityCouplingModel};
+use sign_imbalance::bridge::{ImbalanceViscosityBridge, ViscosityCouplingModel};
 use spectral_core::ghost_spectral::{
     ALIASED_GHOST_FREQ, check_ghost, compute_power_spectrum, find_peaks, noise_floor, peak_fwhm,
     peak_snr,
@@ -95,9 +96,6 @@ enum Commands {
 // Tau values for the primary sweep
 const TAU_VALUES: [f64; 10] = [0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00];
 
-// Coupling strengths for the coupling sweep (lambda in Kubo model)
-const COUPLING_VALUES: [f64; 8] = [0.0, 0.1, 0.2, 0.3, 0.375, 0.5, 0.75, 1.0];
-
 // Reynolds sweep: tau values (low tau = high Re)
 const RE_TAU_VALUES: [f64; 7] = [0.501, 0.505, 0.51, 0.52, 0.55, 0.60, 0.70];
 
@@ -109,30 +107,6 @@ const DEFAULT_FORCE_AMP: f64 = 0.001;
 
 // Sampling interval: sync every N steps (balance resolution vs PCIe cost)
 const SAMPLE_INTERVAL: usize = 20;
-
-/// Generate sinusoidal Sedenion field (same pattern as zd_resonance_bf16.rs)
-fn generate_sedenion_field(nx: usize, ny: usize, nz: usize, wavelength: f64) -> SedenionField {
-    let mut field = SedenionField::uniform(nx, ny, nz);
-    for z in 0..nz {
-        for y in 0..ny {
-            for x in 0..nx {
-                let s = field.get_mut(x, y, z);
-                let px = x as f64 / nx as f64 - 0.5;
-                let py = y as f64 / ny as f64 - 0.5;
-                let pz = z as f64 / nz as f64 - 0.5;
-                for (i, si) in s.iter_mut().enumerate() {
-                    let phase = i as f64 * std::f64::consts::FRAC_PI_8;
-                    let kx = phase.sin();
-                    let ky = phase.cos();
-                    let kz = (phase * 1.3).sin();
-                    let dot = px * kx + py * ky + pz * kz;
-                    *si = (dot * wavelength).sin();
-                }
-            }
-        }
-    }
-    field
-}
 
 /// Compute viscosity field from Sedenion imbalance + coupling model.
 fn compute_viscosity_field(
@@ -643,18 +617,7 @@ fn run_coupling_sweep(
 
     for &coupling in &COUPLING_VALUES {
         let nu_base = (tau - 0.5) / 3.0;
-        let model = if coupling == 0.0 {
-            ViscosityCouplingModel::Constant { nu_base }
-        } else {
-            ViscosityCouplingModel::Exponential {
-                nu_base,
-                lambda: coupling * 10.0,
-            }
-        };
-        let mut viscosity = bridge.imbalance_to_viscosity_model(&imbalance, &model);
-        for nu in &mut viscosity {
-            *nu = nu.clamp(0.001, 0.5);
-        }
+        let viscosity = coupled_viscosity(&bridge, &imbalance, nu_base, coupling);
 
         let label = format!("lambda={coupling:.3}");
         let data = run_experiment(
