@@ -1,5 +1,5 @@
 claim_id = "C-122"
 expected_statement = "Multi-seed bootstrap: Alternativity ratio converges to R_inf = 0.504 +/- 0.002, consistent with 1/2 (1.9 sigma)."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`"
-statement = "The alternativity ratio E|A(a,a,b)|^2 / E|A(a,b,c)|^2 for unit vectors is D(D-8) / (2(D+2)(D+6)) for D >= 8 and tends to 1/2."
-where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "The alternativity ratio E|A(a,a,b)|^2 / E|A(a,b,c)|^2 for unit vectors is D(D-8) / (2(D+2)(D+6)) at D = 8 to 256 and tends to 1/2 by this formula. gororoba-math proves the two mean squares for every level (CayleyDickson DefectSphereAverage and AssociatorCensus)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt; data/output/audit/cayley-dickson-algebra-claims/source-map.toml; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,23 @@
+"""check_by_dimension.py REPO: for each figure a statement gives with its dimension, 'X (dim=D' or 'X at dim=D', the nearest retained mean, spread
+or extreme at that dimension over all quantities that figures-compared.tsv lists for the claim, else over every quantity. Reports the figures beyond
+the rounding and four standard errors."""
+import glob, json, re, sys, tomllib
+R = sys.argv[1] + '/'; B = R + 'data/output/audit/cayley-dickson-algebra-claims/'; fig = json.load(open(B + 'figures.json'))
+draws = {2: 4000, 4: 20000, 8: 20000, 16: 20000, 32: 10000, 64: 6000, 128: 3000, 256: 2000, 512: 600, 1024: 200}; Q = {}
+for l in open(B + 'figures-compared.tsv').read().split('\n')[1:]:
+    c = l.split('\t')
+    if len(c) > 6: [Q.setdefault(i, set()).add(c[1]) for i in c[6].split()]
+for f in sorted(glob.glob(B + 'specs/*.toml')):
+    s = tomllib.load(open(f, 'rb')); i = s['claim_id']; bad = []
+    if i not in Q: continue
+    for x, d in re.findall(r'(\d+\.\d+)(?:\.\.\.)?\s*(?:\(|at |in the sample at )dim=(\d+)', s['statement']):
+        if d not in fig: continue
+        dec = len(x.split('.')[1]); m = draws[int(d)]; v = float(x); best = None
+        for q in Q[i]:
+            if q not in fig[d]: continue
+            a, sp = fig[d][q][:2]; mm = (200 if int(d) <= 64 else 40) if q.startswith(('eig', 'gram', 'det', 'log_det', 'left_rep', 'right_rep', 'lr_comm')) else m
+            for y, se in ((a, (sp or abs(a) / 2 ** .5) / mm ** .5), (sp, sp / (2 * mm) ** .5)):
+                g = abs(v - y) - max(.51 * 10 ** -dec, 4 * se)
+                if best is None or g < best[0]: best = (g, q, y, se)
+        if best and best[0] > 0: bad.append(f'{x} at {d}: nearest {best[1]} {best[2]:.4f} se {best[3]:.4f}')
+    if bad: print(i, '; '.join(bad))

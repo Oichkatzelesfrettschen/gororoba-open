@@ -13,7 +13,6 @@
    8 C-199 left, right alternative, left inverse          2.161e-16 2.067e-16 1.934e-16
    8 C-265 Leibniz defect of [[a,b],x]-3A, absolute       1.376e-15
    8 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.097 1.295 1.519 1.181 1.173
-   8 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 1.853 2.331
    8 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1
    8 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.2881 0.2881
    8 C-332 |A(a,b,ab)|, standard normal entries           1.315e-14
@@ -25,7 +24,6 @@
   16 C-199 left, right alternative, left inverse          0.5242 0.5242 0.5242
   16 C-265 Leibniz defect of [[a,b],x]-3A, absolute       2.753
   16 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.321 1.806 2.465 1.367 1.364
-  16 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 1.948 2.244
   16 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1.03
   16 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.2029 0.2029
   16 C-332 |A(a,b,ab)|, standard normal entries           110.6
@@ -37,7 +35,6 @@
   32 C-199 left, right alternative, left inverse          0.7496 0.7496 0.7496
   32 C-265 Leibniz defect of [[a,b],x]-3A, absolute       4.013
   32 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.377 1.942 2.738 1.41 1.41
-  32 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 1.994 2.082
   32 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1.028
   32 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.1412 0.1412
   32 C-332 |A(a,b,ab)|, standard normal entries           696.9
@@ -49,7 +46,6 @@
   64 C-199 left, right alternative, left inverse          0.8641 0.8641 0.8641
   64 C-265 Leibniz defect of [[a,b],x]-3A, absolute       4.713
   64 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.405 1.985 2.82 1.414 1.421
-  64 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 2.029 1.956
   64 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1.015
   64 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.09979 0.09979
   64 C-332 |A(a,b,ab)|, standard normal entries           3384
@@ -61,7 +57,6 @@
  128 C-199 left, right alternative, left inverse          0.9308 0.9308 0.9308
  128 C-265 Leibniz defect of [[a,b],x]-3A, absolute       5.061
  128 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.408 2.008 2.827 1.426 1.408
- 128 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 2.059 1.845
  128 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1.002
  128 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.07208 0.07208
  128 C-332 |A(a,b,ab)|, standard normal entries           1.482e+04
@@ -71,7 +66,6 @@
  256 C-199 left, right alternative, left inverse          0.9671 0.9671 0.9671
  256 C-265 Leibniz defect of [[a,b],x]-3A, absolute       5.287
  256 C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|   1.408 2.002 2.822 1.422 1.409
- 256 C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]| 2.078 1.813
  256 C-138 |A(x,y,xz)|/|A(x,y,z)|                         1.007
  256 C-175 |Re(xw)|, |Re(wx)| for w imaginary unit        0.05289 0.05289
  256 C-332 |A(a,b,ab)|, standard normal entries           6.278e+04

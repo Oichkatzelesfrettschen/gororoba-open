@@ -1,5 +1,5 @@
 claim_id = "C-248"
 expected_statement = "Norm decomposition: 4*||ab||^2 =||{a,b}||^2 +||[a,b]||^2 holds EXACTLY at ALL CD dims 2-512 (equivalent to C-241 Pythagorean decomposition with factor of 4). Jordan fraction decreases from 1.0 (dim=2) to 0.005 (dim=512), confirming products become dominated by commutator at high dim."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`"
-statement = "Norm decomposition: 4*||ab||^2 =||{a,b}||^2 +||[a,b]||^2 holds EXACTLY at ALL CD dims 2-512 (equivalent to C-241 Pythagorean decomposition with factor of 4). Jordan fraction decreases from 1.0 (dim=2) to 0.005 (dim=512), confirming products become dominated by commutator at high dim."
+statement = "Norm decomposition: 4*||ab||^2 =||{a,b}||^2 +||[a,b]||^2 holds EXACTLY at ALL CD dims 2-512 (equivalent to C-241 Pythagorean decomposition with factor of 4). Jordan fraction decreases from 1.0 (dim=2) to 0.006 (dim=512), confirming products become dominated by commutator at high dim."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

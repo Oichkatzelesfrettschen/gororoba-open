@@ -26,7 +26,8 @@
 //! - The number of non-associating ordered triples of distinct imaginary units equals
 //!   N(D) = (D - 2)(D - 4)(D + 6) / 2; the tests enumerate it through D = 64, and through
 //!   D = 256 as the count of all nonzero basis associators. The theorem card_assocPhase_true
-//!   of gororoba-math proves it for every level.
+//!   of gororoba-math proves it for every level (file, digest and commit in
+//!   data/output/audit/cayley-dickson-algebra-claims/source-map.toml).
 //! - A two-blade product (e_i + t e_j)(e_k + s e_l) with disjoint nonzero supports vanishes iff
 //!   i ^ j = k ^ l and the cross-ratio chi(i, j; k, l) = +1, with t s = -sigma(i, k) sigma(j, l).
 //!   The four terms land pairwise on e_{i ^ k} = e_{j ^ l} and e_{i ^ l} = e_{j ^ k}; chi = +1 is

@@ -1,0 +1,6 @@
+8 nine vectors: bracket ratio 1.8393 se 0.0032 | |J|/|w| of means 2.3868 | |J|/(|b1||b2||b3|) 8.1114
+16 nine vectors: bracket ratio 1.9168 se 0.0039 | |J|/|w| of means 2.2590 | |J|/(|b1||b2||b3|) 8.3131
+32 nine vectors: bracket ratio 1.9499 se 0.0039 | |J|/|w| of means 2.0631 | |J|/(|b1||b2||b3|) 7.8770
+64 nine vectors: bracket ratio 1.9759 se 0.0081 | |J|/|w| of means 1.9199 | |J|/(|b1||b2||b3|) 7.4947
+128 nine vectors: bracket ratio 1.9830 se 0.0063 | |J|/|w| of means 1.8362 | |J|/(|b1||b2||b3|) 7.2251
+256 nine vectors: bracket ratio 1.9906 se 0.0072 | |J|/|w| of means 1.8022 | |J|/(|b1||b2||b3|) 7.0974

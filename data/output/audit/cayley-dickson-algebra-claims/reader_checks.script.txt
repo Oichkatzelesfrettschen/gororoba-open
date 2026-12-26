@@ -21,7 +21,7 @@ for d in (4, 8, 16, 32, 64, 128, 256):
     ll = D3(a, b, m(c, e)) - m(D3(a, b, c), e) - m(c, D3(a, b, e)); p(d, 'C-265 Leibniz defect of [[a,b],x]-3A, absolute', N(ll))
     if d >= 8:
         a1 = A(a, b, c); a2 = A(a1, e, f); a3 = A(a2, g, h); p(d, 'C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|', N(a1), N(a2), N(a3), N(a2) / N(a1), N(a3) / N(a2))
-        b1, b2, b3 = A(a, b, c), A(e, f, g), A(h, a, e); w = C(C(b1, b2), b3); p(d, 'C-126 |[[A1,A2],A3]|/(|[A1,A2]||A3|), |J|/|[[A1,A2],A3]|', (n(w) / (n(C(b1, b2)) * n(b3))).mean(), n(J(b1, b2, b3)).mean() / n(w).mean())
+
         p(d, 'C-138 |A(x,y,xz)|/|A(x,y,z)|', N(A(a, b, m(a, c))) / N(A(a, b, c)))
         im = A(a, b, c); im = im / n(im)[:, None]; p(d, 'C-175 |Re(xw)|, |Re(wx)| for w imaginary unit', np.abs(m(e, im)[:, 0]).mean(), np.abs(m(im, e)[:, 0]).mean())
     x, y = (rng.standard_normal((k, d)) for _ in range(2)); p(d, 'C-332 |A(a,b,ab)|, standard normal entries', N(A(x, y, m(x, y))))

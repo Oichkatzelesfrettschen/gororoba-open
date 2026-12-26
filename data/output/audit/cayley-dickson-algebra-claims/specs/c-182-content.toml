@@ -1,5 +1,5 @@
 claim_id = "C-182"
 expected_statement = "Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.61 (dim=16) toward 0.97 (dim=256)."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`"
-statement = "Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.61 (dim=16) toward 0.97 (dim=256)."
+statement = "Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.63 (dim=16) toward 0.98 (dim=256)."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

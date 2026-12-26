@@ -1,0 +1,20 @@
+"""Exact mean squares of A(a,a,b) and A(a,b,c) over independent unit vectors, counted over basis elements. The first uses the fourth moment
+of a unit vector: sum over b, i, j of (M_ii terms are 0) M_ij^2 + M_ij M_ji, over D^2 (D+2). The formulas are compared at each dimension."""
+import json
+from fractions import Fraction as F
+import numpy as np
+from pathlib import Path
+here = Path(__file__); src = next(p for p in (here.with_name('sampled_figures.py'), here.with_name('sampled_figures.script.txt')) if p.exists())
+ns = {'__file__': str(here)}; exec(src.read_text().split('res = {}')[0], ns)
+def signs(d):
+    I = np.eye(d); s = np.empty((d, d), np.int8)
+    for i in range(d):
+        p = ns['mul'](np.repeat(I[i:i + 1], d, 0), I); k = np.arange(d) ^ i
+        assert np.abs(p).sum() == d; s[i] = p[np.arange(d), k]
+    return s
+for d in (8, 16, 32, 64, 128, 256):
+    s = signs(d); r = np.arange(d); i, j = np.meshgrid(r, r, indexing='ij'); t = u = 0
+    for b in range(d):
+        m = (s[i, j] * s[i ^ j, b] - s[i, j ^ b] * s[j, b]).astype(np.int64); dg = np.trace(m); t += int(dg * dg + (m * m).sum() + (m * m.T).sum()); u += int((m * m).sum())
+    alt = F(t, d * d * (d + 2)); assoc = F(u, d ** 3)
+    print(d, 'E|A(a,a,b)|^2 =', alt, 'E|A(a,b,c)|^2 =', assoc, 'ratio', alt / assoc, 'formulas agree', alt == F((d - 2) * (d - 4) * (d - 8), d * d * (d + 2)) and assoc == F(2 * (d - 2) * (d - 4) * (d + 6), d ** 3) and alt / assoc == F(d * (d - 8), 2 * (d + 2) * (d + 6)))

@@ -24,12 +24,11 @@ clause in 28. Taken over: 27, of which nine were recomputed with separate code (
 from the retained figures or in further_checks.script.txt. Boundary: C-284, whose 1/sqrt(D/2) is stated as an approximation
 and lies 9 to 14 percent low.
 
-Second reader in the review order: opencode/flint-v1.1-free on db89afa93 (fix first); the paid row and big-pickle had no
-allowance left.
+Second reader in the review order: opencode/flint-v1.1-free on db89afa93 (fix first).
 
 6. 62 corrected statements are wrong. Refuted: the reader took the notes of verdicts.tsv, which describe the old statement,
    as faults of the new one; for C-205 it calls "for generic pairs" wrong because the note reads "for generic pairs only".
-   A check of every figure of the 271 statements against the files they cite followed from it. It found figures of lost
+   A check that some cited file holds each stated figure at its rounding followed from it. It found figures of lost
    runs that no file holds: seven more statements lose or replace them (C-194, C-195, C-239, C-291, C-320, C-326, C-384),
    C-271, C-352, C-382 and C-383 cite the file that holds theirs, and 24 claims move from "holds" to "correct". The sizes
    of violations are recomputed with their definition (violation_sizes), and the Moufang ratio is counted exactly
@@ -65,10 +64,23 @@ statement took it.
 27. C-256, C-186, C-138, C-175, C-199, C-265, C-332 and C-350 cite files without their figures. Fixed: the first six cite a
     file that holds them; the sizes of C-332 and C-350 did not reproduce and are replaced.
 28. C-240, C-329, C-360, C-396 and C-184 need a qualifier or a plain form. Fixed.
-29. The reasons for C-006, C-050 and C-067 leave out a surviving table and the origin of the rerun scripts. Fixed; the C-050
-    script is retained as text.
+29. The reasons for C-006, C-050 and C-067 leave out a surviving table and the origin of the rerun scripts. Fixed.
 30. The formula for the Moufang ratio holds for every level, with a derivation. Boundary: the statement keeps the counted
     dimensions until a proof is checked; the two parts of the count agree with the derivation at 16, 32 and 64.
+
+The Advisor on e746bde73 (fix first). The registry change was reverted and replayed on the corrected files.
+
+31. The bracket ratios of C-126 came from a script that used two vectors twice. Fixed: nine independent vectors give 1.95 to
+    1.99, as the old statement had it.
+32. The check of item 6 accepts any number of a cited file and lets an old figure match itself. Fixed: two checks compare each
+    figure with the retained value of the same quantity and dimension, within four standard errors. 40 statements
+    marked as holding take retained values. The figures still without a holder are limits, bounds, exact counts and lists.
+33. C-358 and C-388 state figures beside the exact ones. Fixed.
+34. The bytes of the recovered C-050 script were in the tree. Fixed: removed; its digest stands in the reason.
+35. C-131 is refuted and C-139 corrected for the same false clause. Fixed: both are refuted.
+36. The proof was cited by name alone. Fixed: file, digest and commit stand in source-map.toml.
+37. C-122 cites sampled figures for an exact formula. Fixed: alternativity_exact counts it at 8 to 256.
+38. The locator of C-400 is an arXiv identifier. Boundary: the paper is the source, and its copy is not in this repository.
 
 The Advisor on 7a73e671f set four points on the verdicts. Fixed in bed362de8: figures without a stated definition were tried
 under several readings, so C-150 and C-372 hold with their definition named and C-192 is not rerun; each figure that differs

@@ -1,5 +1,5 @@
 claim_id = "C-126"
 expected_statement = "The nested Lie bracket [[A1,A2],A3] has relative norm stabilizing at ~1.95 (range 0.054 at dim >= 32). The Jacobi identity does NOT hold (rel_Jacobi ~ 2.0), so the associator space is NOT a Lie algebra."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`"
-statement = "The nested Lie bracket [[A1,A2],A3] has mean norm 1.99 to 2.08 relative to |[A1,A2]| |A3| at dim=32 to 256. The Jacobi identity does NOT hold: the mean norm of the Jacobi sum is 2.08 (dim=32) to 1.81 (dim=256) times that of [[A1,A2],A3], so the associator space is NOT a Lie algebra."
-where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "The nested Lie bracket [[A1,A2],A3] has mean norm 1.95 (dim=32) to 1.99 (dim=256) relative to |[A1,A2]| |A3|. The Jacobi identity does NOT hold: the mean norm of the Jacobi sum is 2.06 (dim=32) to 1.80 (dim=256) times that of [[A1,A2],A3], so the associator space is NOT a Lie algebra."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/bracket_check.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

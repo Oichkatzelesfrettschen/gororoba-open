@@ -12,6 +12,30 @@ path = "data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt
 sha256 = "567817af1fc68bde5a64a58b316ab5cc051ffb269f9c2e6d1ccf67f06b421f6e"
 
 [[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.script.txt"
+sha256 = "1ef0e34313042139a70c6e8f37f3ae70ed2c28094ee7b2ebf7f4f85bb70bbee2"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt"
+sha256 = "756e7828f05a2a62754f6386dc3840db1393342b299c5465c15cc6dac349d87e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/bracket_check.script.txt"
+sha256 = "93575fc4d2da5519004791d49a38d9737bd9d87529b44669b89abacc22597e59"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/bracket_check.txt"
+sha256 = "04a2fb610df978fde5002bf53de66a7a0e45ba3835482bb9467ef07c654f0833"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/check_by_dimension.script.txt"
+sha256 = "4994dc8cd20c5f00998035cad69d37e1679c74d40b2725b4cb3ed273740bd1d5"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/check_figures.script.txt"
+sha256 = "ed006a99262fc3d1a53616544ea0b5a4e54714eb928ce976d119068019bef9af"
+
+[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.script.txt"
 sha256 = "f121839c68c3a1270306a8c795a6c4be1dab8796c70f7b5777c90d51a4ce8a6e"
 
@@ -21,7 +45,7 @@ sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
-sha256 = "b6bb6319c096de90026e2b4a0cb49ae41f33075210c4457995d3d87c828e7e1d"
+sha256 = "c1997744c1e7a96db3cec1ed71a9ce9d98dc712f87a9634f8f0caacfa43091d8"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
@@ -89,11 +113,11 @@ sha256 = "2c556b66e7f9b4aa34bd8435bf7dcd81d9bc3b919cbf726330244ed5313bc116"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.script.txt"
-sha256 = "c168379efd674334ed61c762a9ce925d5e7a99bcce9953105c1adb240a4d1e15"
+sha256 = "e5eec6d83d3c8ad7ab1ccc01084267e2c64a258fa240dd2616ced445b12b2b87"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt"
-sha256 = "5cf3ad22f98822937206c4eb1efd50683b56ee5ce6d805bb45887065487651ed"
+sha256 = "602cabdc45a69d2c65a67970c2f681540fd916697bafe707b02052d87395a468"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/sampled_figures.script.txt"
@@ -108,8 +132,52 @@ path = "data/output/audit/cayley-dickson-algebra-claims/structures.txt"
 sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
 
 [[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-076-transition.toml"
+sha256 = "0e8173e1677095077c424f42ac19d8f55a62e0dae6a22c3de933adfe236b9fa5"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-086-transition.toml"
+sha256 = "39447a0f94bbc0a86cb3913532169946ec4792ff925bfbad3e616e9d685edd3a"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-104-transition.toml"
+sha256 = "de03171c00d9a510a99151e9a5c4ef2a44d4aff5d6958c6ed0e21d05607399c4"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-106-transition.toml"
+sha256 = "21e61229c5ca8ff6c7035a8cd961b143f5768fd3743e3446cd054f553f6a2ed2"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-113-transition.toml"
+sha256 = "7f84b55e72095377dadfefe1338410b21d745afdde6c0954647616c599937e6b"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-116-transition.toml"
+sha256 = "00c04f1f97cdc8ba94b1e6498cdc7ded45036347bb40be9f726831202d9910fe"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-131-transition.toml"
+sha256 = "794b0072cf0da1edc541d4fa94ba7e0b158d81e6623878628d14362c02bc07b9"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-151-transition.toml"
+sha256 = "0be3018a14953effec832db06554aaf114dd0ec461d3fdd8b7aaa92562fafe3c"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-192-transition.toml"
+sha256 = "d0fcf880cf6ef7448da3436474ec300be38d94cd6cfdf6c8dbc117aedd14e2ac"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-227-transition.toml"
+sha256 = "a5f7f3f714efbd5d55072c67787f0cd582828ce5aa6a8fec76dabb8c6fd15917"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/transitions/c-335-transition.toml"
+sha256 = "2a1b41a6718aee8ab39c1d659a878c49edc3b7714ff5956f202c86b95b4b25fa"
+
+[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
-sha256 = "0f05603a2bdc1c767639713622f6899659a3ff2adf6f8bcbe7085e152f98d5ff"
+sha256 = "f572e7748d94938a895f550ec03b569b3265db0a6ed6091f9471adb9890c5aeb"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.script.txt"
@@ -173,9 +241,35 @@ name = "reader checks"
 file = "reader_checks.script.txt"
 basis = "Figures that the third reader disputed or found without a retained file, computed with separate code."
 
+[[method]]
+name = "bracket check and exact alternativity mean"
+file = "bracket_check.script.txt, alternativity_exact.script.txt"
+basis = "The bracket ratios of C-126 with nine independent vectors, and the exact mean squares behind C-122 at 8 to 256."
+
+[[method]]
+name = "figure checks"
+file = "check_figures.script.txt, check_by_dimension.script.txt"
+basis = "Each quoted figure is compared with the retained value of the same quantity and dimension, within the rounding and four standard errors. The figures that failed came from small samples of lost runs and are replaced by the retained values."
+
+[[proof]]
+repository = "gororoba-math"
+path = "lean/GororobaMath/CayleyDickson/AssociatorCensus.lean"
+theorem = "CayleyDickson.Tower.card_assocPhase_true"
+sha256 = "b45d1bcd47362b3e6be742f80fe95bb800f55f1a5d3eb96a027c1aaeefa15bdc"
+commit = "7e28fe008e2ef90e9da10d02871afaa6f7035024"
+states = "The count (D - 2)(D - 4)(D + 6) / 2 of basis triples that do not associate, for every level. The commit is later than ci/gororoba_math.pin."
+
+[[proof]]
+repository = "gororoba-math"
+path = "lean/GororobaMath/CayleyDickson/DefectSphereAverage.lean"
+theorem = "integral_sphere_alternativityDefect"
+sha256 = "bca4b0ee064c1070c3eb8bd2d494e48309fb04dd0b0a78e787c129aa58e0def7"
+commit = "7e28fe008e2ef90e9da10d02871afaa6f7035024"
+states = "The mean of |A(a,a,b)|^2 over independent unit vectors, for every level. The commit is later than ci/gororoba_math.pin."
+
 [specs]
 folder = "specs"
-basis = "One content correction for each claim that keeps its status: 158 that hold, 104 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
+basis = "One content correction for each claim that keeps its status: 118 that hold, 143 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
 
 [review]
 first_pass = "The author marked 234 claims as holding."
