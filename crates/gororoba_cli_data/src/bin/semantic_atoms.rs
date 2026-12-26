@@ -164,10 +164,10 @@ fn main() -> Result<()> {
     let proof_atoms = load_proof_atoms(&repo_root.join(&args.proof_atoms_path))?;
     let proof_skeletons = build_proof_skeletons(&claims, &proof_atoms, &claim_source);
 
-    write_checked(
-        &repo_root.join(&args.claims_atoms_out),
-        &render_claim_atoms(&claims),
-    )?;
+    let claim_atoms_out = repo_root.join(&args.claims_atoms_out);
+    let claim_atoms_text = render_claim_atoms(&claims);
+    ensure_file_text(&claim_atoms_out, &claim_atoms_text)?;
+    provenance_store::write_registry_text(&claim_atoms_out, &claim_atoms_text)?;
     write_checked(
         &repo_root.join(&args.claims_edges_out),
         &render_claim_edges(&claim_edges),
@@ -703,8 +703,8 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
         }
     }
 
-    let (mut canonical_claim_ids, _) =
-        load_canonical_claim_ids(repo_root, &args.canonical_db, &args.claims_path)?;
+    let mut canonical_claims =
+        load_canonical_claims(repo_root, &args.canonical_db, &args.claims_path)?;
     let claim_atoms_raw = load_toml(&repo_root.join(&args.claims_atoms_out))?;
     let claim_edges_raw = load_toml(&repo_root.join(&args.claims_edges_out))?;
     let equation_atoms_raw = load_toml(&repo_root.join(&args.equation_atoms_out))?;
@@ -718,18 +718,26 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
 
     let mut failures = Vec::new();
 
-    canonical_claim_ids.sort();
-    let claim_count = canonical_claim_ids.len();
+    canonical_claims.sort();
+    let claim_count = canonical_claims.len();
     let min_claims_with_edges =
         ((claim_count as f64) * MIN_CLAIMS_WITH_EVIDENCE_COVERAGE).ceil() as usize;
     let max_uncovered_claims = claim_count.saturating_sub(min_claims_with_edges);
-    let mut atom_claim_ids = claim_atoms
+    let mut atom_claims = claim_atoms
         .iter()
-        .map(|row| collapse(table_str(row, "claim_id")))
+        .map(|row| {
+            (
+                collapse(table_str(row, "claim_id")),
+                collapse(table_str(row, "status_detail")),
+            )
+        })
         .collect::<Vec<_>>();
-    atom_claim_ids.sort();
-    if canonical_claim_ids != atom_claim_ids {
-        failures.push("claims_atoms claim_id set does not match canonical claims set.".to_string());
+    atom_claims.sort();
+    // An atom is filed by its status, so a stale status is a row in the wrong file.
+    if canonical_claims != atom_claims {
+        failures.push(
+            "claims_atoms claim ids and statuses do not match the canonical claims.".to_string(),
+        );
     }
 
     let mut edges_by_claim = BTreeMap::<String, usize>::new();
@@ -737,9 +745,9 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
         let claim_id = table_str(row, "claim_id").to_string();
         *edges_by_claim.entry(claim_id).or_insert(0) += 1;
     }
-    let uncovered_claims = canonical_claim_ids
+    let uncovered_claims = canonical_claims
         .iter()
-        .filter(|claim_id| edges_by_claim.get(*claim_id).copied().unwrap_or(0) == 0)
+        .filter(|(claim_id, _)| edges_by_claim.get(claim_id).copied().unwrap_or(0) == 0)
         .collect::<Vec<_>>();
     if uncovered_claims.len() > max_uncovered_claims {
         failures.push(format!(
@@ -763,11 +771,11 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
             equation_atom_density_floor
         ));
     }
-    if proof_rows.len() < canonical_claim_ids.len() {
+    if proof_rows.len() < claim_count {
         failures.push(format!(
             "proof_skeletons too small: {} < canonical claims {}",
             proof_rows.len(),
-            canonical_claim_ids.len()
+            claim_count
         ));
     }
 
@@ -793,11 +801,12 @@ fn verify_semantic_atoms(repo_root: &Path, args: &Args) -> Result<()> {
     Ok(())
 }
 
-fn load_canonical_claim_ids(
+/// The id and status of every claim.
+fn load_canonical_claims(
     repo_root: &Path,
     canonical_db: &Path,
     claims_path: &Path,
-) -> Result<(Vec<String>, String)> {
+) -> Result<Vec<(String, String)>> {
     let db_path = repo_root.join(canonical_db);
     if db_path.exists() {
         let store = ProvenanceStore::open_read_only(&db_path)
@@ -806,21 +815,23 @@ fn load_canonical_claim_ids(
             .list_claims()
             .with_context(|| format!("load claims from {}", db_path.display()))?;
         if !claims.is_empty() {
-            return Ok((
-                claims.into_iter().map(|row| collapse(&row.id)).collect(),
-                "registry/canonical/control_plane.sqlite3".to_string(),
-            ));
+            return Ok(claims
+                .into_iter()
+                .map(|row| (collapse(&row.id), collapse(&row.status)))
+                .collect());
         }
     }
 
     let raw = load_toml(&repo_root.join(claims_path))?;
-    Ok((
-        table_array(&raw, "claim")
-            .iter()
-            .map(|row| collapse(table_str(row, "id")))
-            .collect(),
-        claims_path.to_string_lossy().to_string(),
-    ))
+    Ok(table_array(&raw, "claim")
+        .iter()
+        .map(|row| {
+            (
+                collapse(table_str(row, "id")),
+                collapse(table_str(row, "status")),
+            )
+        })
+        .collect())
 }
 
 /// Splits a decision rule into derivation steps at `|`, `;` and at a period

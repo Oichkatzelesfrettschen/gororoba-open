@@ -3482,6 +3482,7 @@ use proof_inventory::{
 // `compat_render` submodule. All items are pub(crate) and brought back
 // into lib.rs scope via plain use statements.
 mod compat_render;
+mod registry_toml;
 mod registry_tsv;
 use compat_render::{
     render_binaries_registry, render_claims_registry, render_experiments_registry,

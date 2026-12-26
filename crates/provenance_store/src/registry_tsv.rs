@@ -21,7 +21,7 @@ use std::{
 use anyhow::{Context, Result, bail, ensure};
 use toml::{Table, Value};
 
-use super::{compat_render::write_text, toml_helpers::load_text};
+use super::{compat_render::write_text, registry_toml, toml_helpers::load_text};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Cell {
@@ -77,7 +77,7 @@ const LACUNAE: Lane = Lane {
 
 /// A status outside this list keeps its row in the open file, so a new status
 /// stays visible until someone decides that it closes a claim.
-fn claim_is_resolved(status: &str) -> bool {
+pub(super) fn claim_is_resolved(status: &str) -> bool {
     matches!(
         status,
         "Verified" | "Established" | "Refuted" | "Superseded"
@@ -109,9 +109,16 @@ fn resolved_path(open: &Path, lane: &Lane) -> PathBuf {
     open.with_file_name(format!("{}_resolved.tsv", lane.file_stem))
 }
 
+fn resolved_toml_path(open: &Path, lane: &registry_toml::TomlLane) -> PathBuf {
+    open.with_file_name(format!("{}_resolved.toml", lane.file_stem))
+}
+
 /// The files a registry path stands for: the open file and its resolved partner
-/// for a `.tsv` lane, the path itself otherwise.
+/// for a `.tsv` lane or a split TOML registry, the path itself otherwise.
 pub fn registry_paths(path: &Path) -> Result<Vec<PathBuf>> {
+    if let Some(lane) = registry_toml::lane_for(path) {
+        return Ok(vec![path.to_path_buf(), resolved_toml_path(path, lane)]);
+    }
     if !is_tsv(path) {
         return Ok(vec![path.to_path_buf()]);
     }
@@ -137,9 +144,13 @@ pub fn registry_present(path: &Path) -> Result<bool> {
     Ok(!present.is_empty())
 }
 
-/// Reads a registry file as TOML text. A `.tsv` path reads the open file and its
-/// resolved partner as one document; any other path returns the file's own text.
+/// Reads a registry file as TOML text. A `.tsv` path or a split TOML registry
+/// reads the open file and its resolved partner as one document; any other path
+/// returns the file's own text.
 pub fn read_registry_text(path: &Path) -> Result<String> {
+    if let Some(lane) = registry_toml::lane_for(path) {
+        return registry_toml::read_pair(lane, path, &resolved_toml_path(path, lane));
+    }
     if !is_tsv(path) {
         return load_text(path);
     }
@@ -166,7 +177,7 @@ pub fn read_registry_text(path: &Path) -> Result<String> {
 }
 
 /// Writes registry TOML text to `path`, split into the open and resolved files
-/// when the path is a `.tsv` lane.
+/// when the path is a `.tsv` lane or a split TOML registry.
 ///
 /// Both files of a pair are written beside their targets first and renamed after
 /// that, so a full disk or a refused write leaves the old pair whole. A row that
@@ -178,7 +189,9 @@ pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
     }
     let mut staged = Vec::with_capacity(files.len());
     for (target, body) in &files {
-        let stage = target.with_extension("tsv.staged");
+        let mut stage = target.clone().into_os_string();
+        stage.push(".staged");
+        let stage = PathBuf::from(stage);
         if let Err(error) = write_text(&stage, body) {
             for (stage, _) in &staged {
                 let _ = fs::remove_file(stage);
@@ -195,6 +208,13 @@ pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
 
 /// The files `path` stands for, each with the text an export writes.
 pub(crate) fn registry_files(path: &Path, toml_text: &str) -> Result<Vec<(PathBuf, String)>> {
+    if let Some(lane) = registry_toml::lane_for(path) {
+        let (open, resolved) = registry_toml::split(lane, toml_text)?;
+        return Ok(vec![
+            (path.to_path_buf(), open),
+            (resolved_toml_path(path, lane), resolved),
+        ]);
+    }
     if !is_tsv(path) {
         return Ok(vec![(path.to_path_buf(), toml_text.to_string())]);
     }
@@ -399,7 +419,7 @@ fn unescape(cell: &str) -> Result<String> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
 
     const CLAIMS_TOML: &str = r#"
@@ -432,10 +452,10 @@ status_note = "note"
 where_stated = "docs"
 "#;
 
-    struct Fixture(PathBuf);
+    pub(crate) struct Fixture(PathBuf);
 
     impl Fixture {
-        fn new(name: &str) -> Self {
+        pub(crate) fn new(name: &str) -> Self {
             let root = std::env::temp_dir().join(format!(
                 "gororoba-registry-tsv-{name}-{}",
                 std::process::id()
@@ -444,7 +464,7 @@ where_stated = "docs"
             Self(root)
         }
 
-        fn path(&self) -> &Path {
+        pub(crate) fn path(&self) -> &Path {
             &self.0
         }
     }
