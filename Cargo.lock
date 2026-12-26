@@ -6281,7 +6281,6 @@ dependencies = [
  "criterion",
  "rayon",
  "thiserror 2.0.18",
- "verified_core",
  "wide 1.2.0",
 ]
 

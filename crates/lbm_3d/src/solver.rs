@@ -683,132 +683,51 @@ impl LbmSolver3D {
     ///   f_i(x + c_i*dt, t + dt) <- f_i(x, t)
     ///
     /// Uses pull scheme: for each destination site and direction, pull from the
-    /// source site (destination - c_i) with periodic wrapping.
+    /// source site (destination - c_i) with periodic wrapping. Chunks of the
+    /// destination are disjoint, so they stream in parallel.
     pub fn phase2_streaming(&mut self) -> ScheduleResult<()> {
-        let nx = self.nx;
-        let ny = self.ny;
-        let nz = self.nz;
-        let lattice = self.collider.lattice.clone();
+        let (nx, ny, nz) = (self.nx, self.ny, self.nz);
+        let velocities = self.collider.lattice.velocities;
         let f_src = &self.f;
+        // Lattice velocity components are -1, 0 or 1.
+        let upstream = |at: usize, step: i32, n: usize| match step {
+            1 => at.checked_sub(1).unwrap_or(n - 1),
+            -1 if at + 1 == n => 0,
+            -1 => at + 1,
+            _ => at,
+        };
 
-        // Use pre-allocated scratch buffer instead of allocating per step.
-        // AoSoA streaming: same pull scheme but reads/writes use aosoa_idx.
-        // Serial loop: at 128^3 the pull scheme reads from arbitrary source
-        // cells, making cache behavior worse under parallel writes.
-        #[allow(clippy::needless_range_loop)]
-        for z in 0..nz {
-            for y in 0..ny {
-                for x in 0..nx {
-                    let dst_idx = z * (nx * ny) + y * nx + x;
-
-                    for i in 0..19 {
-                        let c = lattice.velocities[i];
-                        let sx = (x as i32 - c[0]).rem_euclid(nx as i32) as usize;
-                        let sy = (y as i32 - c[1]).rem_euclid(ny as i32) as usize;
-                        let sz = (z as i32 - c[2]).rem_euclid(nz as i32) as usize;
-                        let src_idx = sz * (nx * ny) + sy * nx + sx;
-                        self.f_scratch[aosoa_idx(dst_idx, i)] = f_src[aosoa_idx(src_idx, i)];
+        self.f_scratch
+            .par_chunks_mut(19 * AOSOA_CHUNK)
+            .with_min_len(64)
+            .enumerate()
+            .for_each(|(chunk, populations)| {
+                let first = chunk * AOSOA_CHUNK;
+                for cell in first..(first + AOSOA_CHUNK).min(nx * ny * nz) {
+                    let (x, y, z) = (cell % nx, cell / nx % ny, cell / (nx * ny));
+                    for (i, c) in velocities.iter().enumerate() {
+                        let source = upstream(z, c[2], nz) * (nx * ny)
+                            + upstream(y, c[1], ny) * nx
+                            + upstream(x, c[0], nx);
+                        populations[i * AOSOA_CHUNK + cell - first] = f_src[aosoa_idx(source, i)];
                     }
                 }
-            }
-        }
+            });
 
         std::mem::swap(&mut self.f, &mut self.f_scratch);
         self.compute_macroscopic();
         self.timestep += 1;
-
-        Ok(())
-    }
-
-    /// Phase 2 (streaming) over a subset of Z slices.
-    ///
-    /// This tiled variant writes into the shared scratch buffer but leaves the
-    /// final swap, macroscopic recompute, and timestep increment to the caller.
-    pub fn phase2_streaming_range(
-        &mut self,
-        z_range: core::ops::Range<usize>,
-    ) -> ScheduleResult<()> {
-        let nx = self.nx;
-        let ny = self.ny;
-        let nz = self.nz;
-        let lattice = self.collider.lattice.clone();
-        let f_src = &self.f;
-
-        // 3-D LBM streaming step: nested z, y, x with 19-velocity inner
-        // loop computes dst_idx = z*(nx*ny) + y*nx + x; flat-index access
-        // requires raw indices, not iterator wrappers.
-        #[allow(clippy::needless_range_loop)]
-        for z in z_range {
-            for y in 0..ny {
-                for x in 0..nx {
-                    let dst_idx = z * (nx * ny) + y * nx + x;
-
-                    for i in 0..19 {
-                        let c = lattice.velocities[i];
-                        let sx = (x as i32 - c[0]).rem_euclid(nx as i32) as usize;
-                        let sy = (y as i32 - c[1]).rem_euclid(ny as i32) as usize;
-                        let sz = (z as i32 - c[2]).rem_euclid(nz as i32) as usize;
-                        let src_idx = sz * (nx * ny) + sy * nx + sx;
-                        self.f_scratch[aosoa_idx(dst_idx, i)] = f_src[aosoa_idx(src_idx, i)];
-                    }
-                }
-            }
-        }
 
         Ok(())
     }
 
     /// Perform one complete LBM timestep.
     ///
-    /// A grid above the L3 target advances in Z slabs that fit it. Streaming pulls
-    /// from the neighboring slabs, so every slab collides before any slab streams.
+    /// The whole grid collides before it streams: streaming pulls from neighboring
+    /// slices, so a slab streamed before its neighbor collides mixes two time levels.
     pub fn evolve_one_step(&mut self) {
-        // Calculate grid memory footprint.
-        // 19 f64s per cell for f, plus scratch, rho, and u.
-        let bytes_per_cell = 19 * 8 * 2 + 8 + 3 * 8;
-        let total_bytes = self.nx * self.ny * self.nz * bytes_per_cell;
-
-        // Dynamically detect L3 cache size via global oracle
-        let topo = verified_core::topology::HardwareTopology::current();
-        let l3_target_bytes = topo.l3_safe_working_set_bytes;
-
-        let bytes_per_z_slice = self.nx * self.ny * bytes_per_cell;
-
-        // If the entire grid fits in L3, or a single Z-slice is too big for L3,
-        // tiling won't help much. Fall back to standard.
-        if total_bytes <= l3_target_bytes || bytes_per_z_slice > l3_target_bytes {
-            let _ = self.phase1_collision();
-            let _ = self.phase2_streaming();
-            return;
-        }
-
-        // V-Cache Tiling: Determine how many Z-slices fit in our L3 target
-        let z_chunk_size = std::cmp::max(1, l3_target_bytes / bytes_per_z_slice);
-
-        if self.timestep == 0 {
-            eprintln!(
-                "LBM V-Cache Tiling: Grid uses {:.1} MB. L3 limit is {:.1} MB. Processing in {} Z-slice chunks.",
-                total_bytes as f64 / 1024.0 / 1024.0,
-                l3_target_bytes as f64 / 1024.0 / 1024.0,
-                z_chunk_size
-            );
-        }
-
-        self.evolve_one_step_in_slabs(z_chunk_size);
-    }
-
-    /// One timestep in Z slabs of `z_chunk_size` slices, equal to the whole-grid step.
-    fn evolve_one_step_in_slabs(&mut self, z_chunk_size: usize) {
-        for z in (0..self.nz).step_by(z_chunk_size) {
-            let _ = self.phase1_collision_range(z..self.nz.min(z + z_chunk_size));
-        }
-        for z in (0..self.nz).step_by(z_chunk_size) {
-            let _ = self.phase2_streaming_range(z..self.nz.min(z + z_chunk_size));
-        }
-
-        std::mem::swap(&mut self.f, &mut self.f_scratch);
-        self.compute_macroscopic();
-        self.timestep += 1;
+        let _ = self.phase1_collision();
+        let _ = self.phase2_streaming();
     }
 
     /// Perform multiple LBM timesteps.
@@ -1513,11 +1432,11 @@ mod tests {
         assert!((mass_after - mass_before).abs() < 1e-10);
     }
 
-    /// A step in slabs equals the whole-grid step to rounding: a slice of 15 cells puts slab
-    /// edges inside a SIMD chunk, whose cells then take the scalar path with its own last bits.
-    /// Slabs of 5 and 7 slices leave an uneven last slab.
+    /// Collision over ranges of slices equals collision of the whole grid to rounding. A slice of
+    /// 15 cells puts range edges inside a SIMD chunk, whose cells then take the scalar path with
+    /// its own last bits, and each of them collides once.
     #[test]
-    fn slab_step_equals_whole_grid_step() {
+    fn collision_over_ranges_equals_whole_collision() {
         let (nx, ny, nz) = (5, 3, 12);
         let start = |mode| {
             let mut solver = LbmSolver3D::new(nx, ny, nz, 0.7);
@@ -1535,28 +1454,52 @@ mod tests {
             solver.set_force_field(force).expect("force field");
             solver
         };
+        let largest = |a: &[f64], b: &[f64]| {
+            a.iter()
+                .zip(b)
+                .map(|(a, b)| (a - b).abs())
+                .fold(0.0, f64::max)
+        };
         for mode in [CollisionMode::Bgk, CollisionMode::Mrt] {
             let mut whole = start(mode);
-            for _ in 0..6 {
-                whole.phase1_collision().expect("collision");
-                whole.phase2_streaming().expect("streaming");
-            }
-            for z_chunk_size in [1, 2, 5, 7] {
-                let mut slabs = start(mode);
-                for _ in 0..6 {
-                    slabs.evolve_one_step_in_slabs(z_chunk_size);
+            whole.phase1_collision().expect("collision");
+            for slices in [1, 2, 5, 7] {
+                let mut ranges = start(mode);
+                for z in (0..nz).step_by(slices) {
+                    ranges
+                        .phase1_collision_range(z..nz.min(z + slices))
+                        .expect("collision");
                 }
-                assert_eq!(slabs.timestep, whole.timestep);
-                let difference = slabs
-                    .f
-                    .iter()
-                    .zip(&whole.f)
-                    .map(|(a, b)| (a - b).abs())
-                    .fold(0.0, f64::max);
+                let difference = largest(&ranges.f, &whole.f)
+                    .max(largest(ranges.u.as_flattened(), whole.u.as_flattened()));
                 assert!(
-                    difference < 1e-13,
-                    "{mode:?}, slabs of {z_chunk_size}: {difference:e}"
+                    difference < 1e-14,
+                    "{mode:?}, ranges of {slices}: {difference:e}"
                 );
+            }
+        }
+    }
+
+    /// Streaming moves every population one lattice velocity on, across all three periodic faces,
+    /// on a grid whose cell count leaves a partial chunk.
+    #[test]
+    fn streaming_moves_each_population_by_its_velocity() {
+        let (nx, ny, nz) = (5, 3, 7);
+        let mut solver = LbmSolver3D::new(nx, ny, nz, 0.7);
+        let label = |cell: usize, i: usize| 1.0 + (19 * cell + i) as f64;
+        for cell in 0..nx * ny * nz {
+            for i in 0..19 {
+                solver.f[aosoa_idx(cell, i)] = label(cell, i);
+            }
+        }
+        solver.phase2_streaming().expect("streaming");
+        let velocities = solver.collider.lattice.velocities;
+        let to = |at: usize, step: i32, n: usize| (at as i32 + step).rem_euclid(n as i32) as usize;
+        for cell in 0..nx * ny * nz {
+            let (x, y, z) = (cell % nx, cell / nx % ny, cell / (nx * ny));
+            for (i, c) in velocities.iter().enumerate() {
+                let target = solver.linearize(to(x, c[0], nx), to(y, c[1], ny), to(z, c[2], nz));
+                assert_eq!(solver.f[aosoa_idx(target, i)], label(cell, i));
             }
         }
     }
