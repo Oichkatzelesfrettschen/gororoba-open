@@ -4684,7 +4684,7 @@
 //!
 //! - Status: `Closed/Negative-Result`
 //! - Last verified: 2026-02-09
-//! - Statement: delta^2 = 3/8 is not a property of every element of the real algebra J_3(O). For X_0 = X - tr(X)/3, N = tr(X_0^2)/2 and D = det(X_0), half the distance delta between the outer eigenvalues satisfies 3N/4 <= delta^2 <= N, with delta^2 = N exactly when D = 0. The value 3/8 belongs to elements with N = 3/8 and D = 0, among them the matrices of arXiv:2205.06614, whose off-diagonal squared norms add to 3/8; they lie in the real algebra, and doubling their off-diagonal entries gives 3/2. The 21 elements of E-205 have N >= 3, so their delta^2, between 2.53 and 3.75, cannot reach 3/8.
+//! - Statement: delta^2 = 3/8 is not a property of every element of the real algebra J_3(O). For X_0 = X - tr(X)/3, N = tr(X_0^2)/2 and D = det(X_0), half the distance delta between the outer eigenvalues satisfies 3N/4 <= delta^2 <= N, with delta^2 = N exactly when D = 0. The value 3/8 belongs to elements with N = 3/8 and D = 0, among them the three charged-fermion matrices of arXiv:2205.06614, whose off-diagonal squared norms add to 3/8; they lie in the real algebra, and doubling their off-diagonal entries gives 3/2. The neutrino matrix there has N = 3/4 and delta^2 = 3/4. The 21 elements of E-205 have N >= 3, so their delta^2, between 2.53 and 3.75, cannot reach 3/8.
 //! - Where stated: `crates/gororoba_algebra/src/construction/albert.rs` (Eigenvalue spread; test_singh_delta_squared_tracefree); `crates/gororoba_algebra/tests/test_albert_algebra.rs` (spread_of_the_printed_matrices_is_their_squared_norm, spread_depends_on_the_determinant, spread_reaches_its_lower_bound_where_two_eigenvalues_meet)
 //! - What would verify/refute it:
 //!
