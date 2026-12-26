@@ -15,3 +15,19 @@ middle root m by bisection at 40 digits, delta^2 = N - 3 m^2/4). For X0 = X - tr
 
 What counts against it: a value off by more than 1e-12, an element outside the bound, or a test that still passes with
 the former determinant term where the list above gives two values.
+
+Result: every value above holds. With the former determinant term put back, four tests of test_albert_algebra.rs and one of
+spin_tomography_core fail.
+
+Tier T3 (over 300 changed lines, most of them derived registry exports).
+
+gemini-4-neon-high on e5b5e3af5, "fix first":
+1. The header credited arXiv:2205.06614 to Bhatt et al.; its author is Singh. Survives: fixed.
+2. C-585, I-058 and the header gave 3/8 to all four matrices; the neutrino matrix has 3/4. Survives: fixed.
+3. eigenvalues() returned NaN for diagonal(2.8, 2.8, 2.8) and lost ten digits for diagonal(2.2, 2.2, 2.2), before this change
+   too. Survives: the solver works on the trace-free part, x87_cubic_roots returns T/3 for a triple root, and both have a test.
+4. I-039 still named the complexified algebra. Survives: its status note carries the correction; the summary keeps its words.
+5. Two tests held bounds that the former determinant passes. Survives: they assert the values of the survey and of the
+   generic element. test_albert_singh_delta_squared_statistics cannot tell the two determinants apart, since the six
+   elements that differ trade places; the other tests do.
+The complexified pair eigenvalues_x87 and delta_squared_x87 had no caller left and is removed.
