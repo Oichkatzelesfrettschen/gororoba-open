@@ -1,4 +1,4 @@
-claim	verdict	checked_by	proof_on_record	change
+claim	verdict	checked_by	proof_on_record	note
 C-076	not rerun	-	owed	a statement on the Casimirs of three octonion subalgebras; no group covers it
 C-086	not rerun	-	-	a statement on PMNS angles; no group covers it
 C-088	holds	structure counts	owed	-
@@ -16,7 +16,7 @@ C-111	correct	identity census	partial	the Moufang norm is 1.46 at 64 and 1.72 at
 C-112	holds	sampled figures	no-proof-owed	-
 C-113	refuted	sampled figures	-	the squared ratio is 1.388, 1.440 and 1.466 at 256, 512 and 1024 and tends to 3/2, as C-121 states, not to pi/2
 C-114	holds	identity census	-	-
-C-115	holds	sampled figures	no-proof-owed	-
+C-115	holds	sampled figures	no-proof-owed	the old figure is the limit 0; the mean cosine is 0.061 at 64, so the perpendicular part is 0.997 as claimed
 C-116	not rerun	-	-	counts of an optimizer run that is lost; kernels of other dimensions exist at 32 and 64
 C-117	holds	structure counts	no-proof-owed	-
 C-118	holds	identity census	partial	-
@@ -26,13 +26,13 @@ C-125	holds	identity census	-	-
 C-126	holds	last group	no-proof-owed	-
 C-127	holds	identity census	-	-
 C-131	refuted	sampled figures	-	flexibility holds at every dimension, so flex/assoc is 0 and not 3/2; the other two limits hold
-C-133	holds	sampled figures	no-proof-owed	-
+C-133	holds	sampled figures	no-proof-owed	the old figure is the limit 0; the mean cosine is 0.047 at 256 and falls
 C-134	correct	structure counts	-	over all pairs the norms are 0, 1 and sqrt(2); the counts belong to 18 lost pairs
 C-136	holds	identity census; sampled figures	-	-
 C-137	correct	structure counts	-	over all pairs the norms are 0, 1 and sqrt(2); the counts belong to 36 lost pairs, and the kernels of the products are not recomputed
 C-138	holds	identity census	owed	-
 C-139	correct	sampled figures	-	the clause flex/assoc = 1.491 contradicts flexibility; the alternativity and Moufang ratios agree with 1/2 and 3/2. Dimension 8192 is not rerun
-C-140	holds	identity census; sampled figures	no-proof-owed	-
+C-140	holds	identity census; sampled figures	no-proof-owed	0.48 is the exponential of the entropy over D: 0.487 at 64
 C-141	holds	identity census	-	-
 C-142	holds	identity census	-	-
 C-143	correct	sampled figures	-	L_a is not always of full rank from 16 on: a normalized zero divisor has a kernel
@@ -41,7 +41,7 @@ C-146	holds	identity census	partial	-
 C-147	correct	identity census; sampled figures	partial	4|A|^2 = |Alt|^2 + |Sym|^2 fails from 16 on; the parallelogram law |Alt|^2 + |Sym|^2 = 2|A(a,b,c)|^2 + 2|A(b,a,c)|^2 is exact
 C-148	holds	identity census	-	-
 C-149	correct	identity census; sampled figures	-	the spread rises from 0.179 at 16 to 0.185 at 32 before it falls
-C-150	correct	last group	no-proof-owed	the fraction 1.45 is not reproduced: the derivation defect over the associator norm is 1.76 to 1.89; the other two ratios hold
+C-150	holds	last group	no-proof-owed	name the definition: 1.45 is |A(a,b,cd) - A(a,b,c)d| / |A(a,b,c)|, which gives 1.51 at 8 and 1.42 at 256
 C-151	refuted	structure counts	-	zero products and products of norm sqrt(2) occur at 64 as well: 1,163 and 1,132 of 200,000 sampled pairs
 C-152	correct	structure counts	-	the number of distinct bracketings of five generic factors is 14 from dimension 8 on, not 6
 C-153	correct	identity census	partial	the sentence on dimension 4 fails: every form is 0 there, so each holds
@@ -55,11 +55,11 @@ C-160	holds	identity census; sampled figures	-	-
 C-162	correct	structure counts	-	at 32 the annihilator dimensions are 0, 4, 8 and 12; the claim omits 4 (168 of 930 elements)
 C-163	holds	sampled figures	no-proof-owed	-
 C-164	correct	identity census	-	from 16 on a product can vanish, so [0.5, 2.0] is a range of the sample and no bound
-C-165	holds	last group	no-proof-owed	-
+C-165	correct	last group	no-proof-owed	the registry statement is cut off. The rest reads: vs |A_rot| is 13 to 29 percent at 8 to 64. The rerun gives 33, 24, 19 and 14 percent at 8, 16, 32 and 64
 C-166	holds	identity census	-	-
 C-167	holds	identity census; sampled figures	partial	-
 C-170	holds	sampled figures	no-proof-owed	-
-C-171	holds	sampled figures	-	-
+C-171	holds	sampled figures	-	0.19 at 16 lies between the median 0.18 and the mean 0.22
 C-172	holds	identity census	-	-
 C-173	holds	identity census	-	-
 C-174	holds	identity census; sampled figures	-	-
@@ -74,12 +74,12 @@ C-182	holds	identity census; sampled figures	partial	-
 C-183	holds	identity census; sampled figures	-	-
 C-184	holds	identity census	owed	-
 C-185	correct	identity census; sampled figures	-	the least norm at 16 is below 0.57 in 20,000 draws, not above 0.70, and it can be 0
-C-186	holds	sampled figures	no-proof-owed	-
-C-188	holds	identity census; sampled figures	partial	-
+C-186	holds	sampled figures	no-proof-owed	1.18 at 8 against a stated range of 1.2 to 1.5
+C-188	holds	identity census; sampled figures	partial	1.19 at 64, inside the stated range 1.0 to 1.2
 C-189	holds	identity census	partial	-
 C-190	holds	identity census; sampled figures	partial	-
 C-191	holds	sampled figures	-	-
-C-192	refuted	last group	no-proof-owed	the difference of the two formulas is 0 at 2 and 1.12 to 1.97 above, not 0.39 to 1.14, and the library it describes is gone
+C-192	not rerun	last group	no-proof-owed	the library function it describes is lost; the recovered library of the same period multiplies by the rule of the current one
 C-193	holds	identity census	-	-
 C-194	correct	sampled figures	owed	the means of the five norms agree within 0.02; for one draw they differ by 0.30 on average at 16
 C-195	correct	identity census	-	k is the largest value in a sample. Products of unit vectors reach sqrt(2) at 16, and the least constant cannot fall with dimension, since each algebra contains the one below
@@ -97,7 +97,7 @@ C-208	holds	identity census	-	-
 C-209	correct	sampled figures	no-proof-owed	the excess kurtosis at 8 is -0.54 (10^6 draws), not -0.63
 C-210	correct	identity census	-	same reason as C-384
 C-211	holds	identity census	-	-
-C-212	holds	sampled figures	no-proof-owed	-
+C-212	holds	sampled figures	no-proof-owed	1.18 at 8 against a stated range of 1.2 to 1.4
 C-213	correct	sampled figures	-	the spreads are single draws: the mean at 16 is 0.83 with spread 0.19; the other dimensions agree
 C-214	correct	identity census; sampled figures	-	same figures as C-213
 C-215	holds	identity census	-	-
@@ -118,7 +118,7 @@ C-233	holds	identity census; sampled figures	partial	-
 C-234	holds	sampled figures	-	-
 C-235	correct	sampled figures	-	a small determinant is no singularity: L_a of a generic unit a is injective at every computed dimension. 0.40 at 16 is within one spread of the mean 0.22
 C-236	holds	identity census; sampled figures	-	-
-C-237	correct	identity census; sampled figures	owed	both failures are 0.78 at 16 and 1.25 at 64 for unit vectors, not 1.5
+C-237	correct	identity census; sampled figures	owed	both failures are 0.78 at 16 and 1.25 at 64 for unit vectors, not 1.5. No tested reading gives the old figures (alternative_readings.txt)
 C-238	holds	identity census; sampled figures	partial	-
 C-239	correct	identity census	-	same exception as C-291: a real element generates a space of dimension 1
 C-240	holds	identity census; sampled figures	-	-
@@ -141,20 +141,20 @@ C-258	correct	identity census; sampled figures	-	the spread rises from 0.091 at 
 C-259	holds	sampled figures	no-proof-owed	-
 C-260	holds	identity census	owed	-
 C-261	holds	identity census	-	-
-C-263	correct	identity census; sampled figures	partial	the relative error is 0.14 at 16 and 0.12 at 64, as C-308 states, not 0.4 to 0.75, and it falls with dimension
+C-263	correct	identity census; sampled figures	partial	the relative error is 0.14 at 16 and 0.12 at 64, as C-308 states, not 0.4 to 0.75, and it falls with dimension. No tested reading gives the old figures (alternative_readings.txt)
 C-264	correct	sampled figures	no-proof-owed	the ratio is not monotonic: 1.60, 1.416, 1.402, 1.403, 1.411 at 8 to 128
 C-265	holds	identity census	partial	-
 C-266	holds	identity census	-	-
-C-267	correct	identity census; sampled figures	partial	the failure is 0.79 at 16 and 1.46 at 64 for unit vectors, as C-292 states, not 1.4 and 2.2
+C-267	correct	identity census; sampled figures	partial	the failure is 0.79 at 16 and 1.46 at 64 for unit vectors, as C-292 states, not 1.4 and 2.2. No tested reading gives the old figures (alternative_readings.txt)
 C-268	holds	identity census	-	-
 C-269	holds	identity census	-	-
 C-270	holds	identity census	no-proof-owed	-
-C-271	correct	identity census	partial	for unit a and b the norm of A(a, b, ab) is 0.43 at 16 and 0.92 at 128 on average, not 1.0 to 1.8
+C-271	correct	identity census	partial	for unit a and b the norm of A(a, b, ab) is 0.43 at 16 and 0.92 at 128 on average, not 1.0 to 1.8. No tested reading gives the old figures (alternative_readings.txt)
 C-272	holds	identity census	-	-
 C-273	holds	identity census	-	-
 C-274	holds	identity census	-	-
 C-275	holds	identity census	-	-
-C-276	correct	identity census	-	the difference is 0.77 at 4, 0.57 at 8 and 1.34 at 128 for unit vectors, not 1.0 to 1.6
+C-276	correct	identity census	-	the difference is 0.77 at 4, 0.57 at 8 and 1.34 at 128 for unit vectors, not 1.0 to 1.6. No tested reading gives the old figures (alternative_readings.txt)
 C-277	holds	identity census	-	-
 C-278	holds	identity census	owed	-
 C-279	holds	identity census	partial	-
@@ -162,7 +162,7 @@ C-280	correct	sampled figures	-	single draws: the mean standard deviation at 16 
 C-281	correct	identity census	owed	the minima are sample minima: 0.569 at 16 in 20,000 draws, and the least value is 0
 C-282	holds	identity census	-	-
 C-283	holds	sampled figures	no-proof-owed	-
-C-284	holds	last group	-	-
+C-284	holds	last group	-	the constant is 1.57 / sqrt(D) (C-234), 9 to 14 percent above 1 / sqrt(D/2)
 C-285	holds	identity census	-	-
 C-286	holds	identity census	-	-
 C-287	holds	identity census	-	-
@@ -213,10 +213,10 @@ C-335	refuted	last group	-	the least constant is 1 at every dimension: a = b/3 r
 C-336	holds	identity census	-	-
 C-338	holds	identity census	-	-
 C-339	holds	identity census	-	-
-C-340	correct	identity census	-	the mean relative error is 0.075 at 16 and 0.050 at 128, not 0.12 to 0.24
+C-340	correct	identity census	-	the mean relative error is 0.075 at 16 and 0.050 at 128; for the squared norm it is 0.14 at 16 and 0.12 at 64, inside the old range 0.12 to 0.24
 C-341	holds	identity census	-	-
 C-342	holds	identity census	-	-
-C-343	correct	last group	-	the relative deviation of log |det L_a| is 0.09 to 0.17 for normal entries, not 0.23 to 0.31
+C-343	correct	last group	-	the relative deviation of log |det L_a| is 0.09 to 0.17 for normal entries, not 0.23 to 0.31. No tested reading gives the old figures (alternative_readings.txt)
 C-344	holds	identity census	-	-
 C-345	holds	identity census	-	-
 C-346	holds	identity census	-	-
@@ -225,7 +225,7 @@ C-348	holds	identity census	partial	-
 C-349	holds	identity census	-	-
 C-350	holds	identity census	partial	-
 C-351	holds	identity census	partial	-
-C-352	correct	identity census	owed	the relative error is 0.48 at 16 and 0.92 at 128, not 10 to 18
+C-352	correct	identity census	owed	the relative error is 0.48 at 16 and 0.92 at 128. The old range 10 to 18 is near the absolute error for unit vectors, 6.9 at 16 to 15.4 at 256
 C-353	holds	identity census	partial	-
 C-354	holds	sampled figures	-	-
 C-355	holds	identity census	-	-
@@ -244,7 +244,7 @@ C-368	holds	identity census	-	-
 C-369	holds	last group	-	-
 C-370	holds	identity census	partial	-
 C-371	holds	last group	-	-
-C-372	refuted	last group	no-proof-owed	the nested associators grow with the number of arguments: means 1.4, 2.0 and 2.8 for 3, 4 and 5 arguments at 256, and maxima to 9.0 at 16
+C-372	holds	last group	no-proof-owed	name the definition: the n-fold associator is the difference of the two outer bracketings, with means 1.09 to 1.42 and maxima 1.8 to 2.9 for 3, 4 and 5 factors. Associators nested in each other do grow: 1.4, 2.0, 2.9
 C-373	holds	identity census	-	-
 C-374	correct	identity census	-	the minimum is a sample minimum: 0.569 at 16, and the least value is 0
 C-375	holds	identity census	-	-
@@ -253,10 +253,10 @@ C-378	correct	identity census	-	the figure 2.0 has no stated ratio: over |<y,z>|
 C-379	holds	identity census	-	-
 C-380	holds	identity census; sampled figures	-	-
 C-381	holds	sampled figures	-	-
-C-382	correct	identity census	partial	the relative deviation is 0.53 at 16 and 0.94 at 128, not 0.83 throughout
-C-383	correct	identity census	partial	the relative deviation is 0.52 at 16 and 0.93 at 128, not 0.78 to 0.97
+C-382	correct	identity census	partial	the relative deviation is 0.52 at 16 and 0.94 at 128, not 0.83 throughout; the absolute figures 55 to 600 belong to normal entries at 16 to 64
+C-383	correct	identity census	partial	the relative deviation is 0.52 at 16 and 0.94 at 128, not 0.78 to 0.97; the absolute figures belong to normal entries at 16 to 64
 C-384	correct	identity census	-	the identity holds, but flexibility alone does not give it: a commutative algebra is flexible and need not be Jordan. It follows from flexibility with the quadratic identity
-C-385	holds	identity census; sampled figures	-	-
+C-385	holds	identity census; sampled figures	-	6.55 at 8 against a stated range of 6.6 to 7.5
 C-386	holds	identity census	-	-
 C-387	correct	identity census	-	the minimum is a sample minimum: 0.32 for the squared ratio at 16, and the least value is 0; the variance rises from 16 to 32
 C-388	correct	identity census; sampled figures	-	the defect stays bounded: 1.59, 1.67, 1.70 and 1.72 at 128 to 1024, toward sqrt(3)
@@ -269,6 +269,6 @@ C-395	holds	identity census	-	-
 C-396	holds	identity census; sampled figures	-	-
 C-397	holds	last group	partial	-
 C-398	holds	identity census	-	-
-C-399	holds	identity census	-	-
+C-399	correct	identity census	-	the registry statement is cut off in its proof. The rest reads: alpha^2 + |v|^2. If v is not 0 then alpha = 1/2 and |v|^2 = -1/4, impossible; if v = 0 then alpha = 0 or 1. The argument is complete and holds
 C-413	correct	sampled figures	-	0.18 at 16 is the median; the mean is 0.22
 C-415	holds	identity census	-	-

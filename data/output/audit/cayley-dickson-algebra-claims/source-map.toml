@@ -4,6 +4,14 @@ formal_evidence_layer = "implementation_conformance"
 claims_table = "verdicts.tsv"
 
 [[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternative_readings.script.txt"
+sha256 = "11eeef983f43baa6e32d6f26a91a21bb2d50fa98d26867d2df66d0cd944c9b5a"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt"
+sha256 = "567817af1fc68bde5a64a58b316ab5cc051ffb269f9c2e6d1ccf67f06b421f6e"
+
+[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.script.txt"
 sha256 = "f121839c68c3a1270306a8c795a6c4be1dab8796c70f7b5777c90d51a4ce8a6e"
 
@@ -17,7 +25,7 @@ sha256 = "85800e3b310d763a448abe970fa06256f80ea11d08cac26304d90d9388c6c243"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv"
-sha256 = "531b7c206806e5b009fdfdecdd7ded14ab9865935d9ebef454b2377a733b0244"
+sha256 = "bec2c15428ec3d6a99a7a43cce58f77117f8d8a1c6e7e7f99a189da049e385bd"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/figures.json"
@@ -69,7 +77,7 @@ sha256 = "0687ccd6c43e4588d18bcb6971d9d1b7bc04da65821264dbc2f3b061c44a6665"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
-sha256 = "2d1819533549f67d1451d97a27397ae7e5c770786f5bb9e00b425027ab3d3db7"
+sha256 = "f2afffa4a75b65ca5d13e177aca32628b230a7626e915a9e634d71f5418cbeca"
 
 [[method]]
 name = "identity census"
@@ -100,6 +108,15 @@ name = "clause checks"
 file = "clause_checks.script.txt"
 basis = "Clauses that a second reader disputed, recomputed with separate code. Exploratory: written after that reader's figures were known."
 
+[[method]]
+name = "alternative readings"
+file = "alternative_readings.script.txt"
+basis = "Figures whose old definition is lost, under several normalizations. Exploratory. The recovered library of the same period multiplies by the rule of the current one, so the sampled figures are comparable."
+
+[review]
+first_pass = "The author marked 234 claims as holding."
+second_reader = "A second reader read all 234 and disputed a clause in 28; 27 were taken over. Two more duplicates and two cut-off statements followed from them. The first pass therefore missed about one in eight, so a claim marked as holding has no failing clause after two passes and no stronger warrant."
+
 [scope]
 run = "The scripts ran under the names without .script.txt, with the suffix .py, in one folder. Python 3.14.10, NumPy 2.5.5."
-not_held = ["The old scripts, seeds and sample sizes, which are lost.", "A proof for every dimension: an identity that holds here is checked to 256. The theorems of gororoba-math that cover some of the claims are cited in the claims."]
+not_held = ["Dimensions above 1024, which C-107, C-111, C-112, C-139 and others name; the reruns end at 1024.", "The old scripts, seeds and sample sizes, which are lost.", "A proof for every dimension: an identity that holds here is checked to 256. The theorems of gororoba-math that cover some of the claims are cited in the claims."]
