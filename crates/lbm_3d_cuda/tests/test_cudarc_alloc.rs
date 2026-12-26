@@ -29,7 +29,10 @@ fn managed_mode_smoke(nx: usize, mode: SparseMemoryMode) {
         .expect("build sparse map");
     let built = SparseLbmSolver::new_with_mode(map, mode);
     if concurrent == 0 {
-        assert!(built.is_err(), "{mode:?} must be refused without concurrent managed access");
+        assert!(
+            built.is_err(),
+            "{mode:?} must be refused without concurrent managed access"
+        );
         return;
     }
     let mut solver = built.expect("managed sparse solver");
