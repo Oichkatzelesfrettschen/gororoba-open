@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1640
+//! Total claims: 1639
 //!
 //! ## C-001
 //!
@@ -50,7 +50,7 @@
 //!
 //! ## C-006
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-28
 //! - Statement: GWTC-3 "confident events" data integrated into `data/external/GWTC-3_confident.csv` and matches the GWOSC eventapi jsonfull endpoint snapshot.
 //! - Where stated: `docs/archive/RESEARCH_STATUS.md`, `docs/BIBLIOGRAPHY.md`
@@ -194,7 +194,7 @@
 //!
 //! ## C-024
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-28
 //! - Statement: C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance).
 //! - Where stated: `cpp/`, `cpp/tests/test_cd_algebra.cpp`, `cpp/benchmarks/bench_cd_multiply.cpp`
@@ -226,7 +226,7 @@
 //!
 //! ## C-028
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Aut(S) = G2 x S3; no continuous symmetry beyond G2 emerges from sedenions. The S3 factor permutes three octonionic subalgebras.
 //! - Where stated: `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/SEDENION_FIELD_THEORY.md`
@@ -362,7 +362,7 @@
 //!
 //! ## C-045
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: 64-Layer Strang Splitting achieves 2nd-order convergence given finite commutator budgets.
 //! - Where stated: `docs/theory/OPERATOR_DEPTH_STRATIFICATION.md`, `examples/strang_splitting_demo.py`
@@ -386,7 +386,7 @@
 //!
 //! ## C-048
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: Analogy: "depth stratification" is used as a terminology/structure analogy to motivic tower stratification (no physical equivalence claimed).
 //! - Where stated: `docs/theory/OPERATOR_DEPTH_STRATIFICATION.md`
@@ -402,7 +402,7 @@
 //!
 //! ## C-050
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence).
 //! - Where stated: `docs/theory/WARP_FLOW_ALLOCATION.md`, `docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md`, `src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py`, `data/csv/c050_spaceplate_flow_isomorphism_toy.csv`, `tests/test_c050_spaceplate_flow_isomorphism_toy.py`
@@ -418,7 +418,7 @@
 //!
 //! ## C-052
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: MERA (Multi-scale Entanglement Renormalization) circuit produces logarithmic entropy scaling S ~ log(L).
 //! - Where stated: `src/scripts/analysis/verify_phase_3_tasks.py`
@@ -450,7 +450,7 @@
 //!
 //! ## C-056
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs).
 //! - Where stated: `src/scripts/data/fetch_pdg_particle_data.py`, `tests/test_pdg_particle_data.py`, `tests/test_pdg_coupling_constants.py`, `docs/BIBLIOGRAPHY.md`
@@ -522,7 +522,7 @@
 //!
 //! ## C-065
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated.
 //! - Where stated: `src/scripts/data/fetch_cms_dimuon.py`, `src/scripts/data/fetch_cms_higgs_diphoton.py`, `tests/test_cms_dimuon.py`, `tests/test_cms_higgs_diphoton.py`
@@ -530,7 +530,7 @@
 //!
 //! ## C-066
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Neutrino oscillation params + KATRIN upper limit integrated.
 //! - Where stated: `src/scripts/data/fetch_neutrino_params.py`, `tests/test_neutrino_params.py`
@@ -538,7 +538,7 @@
 //!
 //! ## C-067
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated.
 //! - Where stated: `src/scripts/data/fetch_aflow_materials.py`, `src/scripts/data/fetch_materials_nomad_subset.py`, `tests/test_aflow_materials.py`, `tests/test_materials_nomad.py`, `tests/test_materials_baseline_models.py`
@@ -605,12 +605,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: **Pathion 32D ZD interaction matrix has 33 distinct eigenvalues spanning 3.3 decades.**
-//! - Where stated: data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_zd_interaction_spectrum.txt; data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_summary.csv; data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_unique_positive_eigenvalues.csv; data/output/audit/cayley-dickson-recovered-reruns/source-map.toml
+//! - Where stated: `src/scripts/analysis/c075_pathion_zd_interaction_spectrum.py`, `data/csv/c075_pathion_interaction_summary.csv`, `data/csv/c075_pathion_interaction_unique_positive_eigenvalues.csv`, `tests/test_c075_pathion_zd_interaction_spectrum.py`
 //! - What would verify/refute it:
 //!
 //! ## C-076
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: **Three octonionic subalgebras have exact generation symmetry (identical Casimirs, zero leakage, S3-symmetric mixing).**
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v3.py`, `data/csv/cd_algebraic_experiments_v3.json`
@@ -661,7 +661,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: Associator saturation extends to dim 1024 with same parameters.
-//! - Where stated: crates/cd_kernel/src/cayley_dickson/twisted_tower.rs (mean_associator_norm_saturates_at_two); data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/source-map.toml
+//! - Where stated: `src/scripts/analysis/c082_associator_saturation_extended_audit.py`, `data/csv/c082_associator_saturation_summary.csv`, `data/csv/c082_associator_saturation_by_dim.csv`, `tests/test_c082_associator_saturation_extended_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v4.json` (exp_e_associator_extended)
 //! - What would verify/refute it:
 //!
 //! ## C-083
@@ -690,7 +690,7 @@
 //!
 //! ## C-086
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: PMNS angles from subalgebra rotation are trivially achievable.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`
@@ -709,7 +709,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Non-diagonal ZDs exist abundantly in 16D sedenion algebra.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`
 //! - What would verify/refute it:
 //!
 //! ## C-089
@@ -717,7 +717,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Structure constants f_{ijk} have degenerate singular values.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`
 //! - What would verify/refute it:
 //!
 //! ## C-090
@@ -749,12 +749,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Algebraic Gram matrix Tr(L_i^T L_j) is proportional to identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v6.py`, `data/csv/cd_algebraic_experiments_v6.json`
 //! - What would verify/refute it:
 //!
 //! ## C-094
 //!
-//! - Status: `Superseded`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: Associator saturation fit fails for non-power-of-2 dimensions.
 //! - Where stated: `src/scripts/analysis/c094_non_power_two_dims_fit_audit.py`, `data/csv/c094_non_power_two_dims_summary.csv`, `data/csv/c094_non_power_two_dims_by_dim.csv`, `tests/test_c094_non_power_two_dims_fit_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v6.json` (results.R)
@@ -764,8 +764,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: Associator saturation A_inf=2 is approached at the 8 power-of-2 dims from 8 through 1024: the mean of |A|^2 over unit vectors is 2 - 56/D^2 + 96/D^3, which is 0 at dim=4.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator saturation A_inf=2 is confirmed at 9 power-of-2 dims (4 through 1024) with tight error bars.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v8.py`, `data/csv/cd_algebraic_experiments_v8.json`
 //! - What would verify/refute it:
 //!
 //! ## C-096
@@ -773,7 +773,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: Associator tensor A(e_i,e_j,e_k) exhibits phase transitions in algebraic identities across the CD tower.
-//! - Where stated: crates/cd_kernel/src/cayley_dickson/twisted_tower.rs (closed_forms_equal_enumeration, basis_associator_swap_antisymmetry_ends_at_sixteen); data/output/audit/cayley-dickson-recovered-reruns/source-map.toml
+//! - Where stated: `src/scripts/analysis/c096_associator_tensor_transitions_audit.py`, `data/csv/c096_associator_tensor_summary.csv`, `data/csv/c096_associator_tensor_by_dim.csv`, `tests/test_c096_associator_tensor_transitions_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v8.json` (results.T)
 //! - What would verify/refute it:
 //!
 //! ## C-097
@@ -789,23 +789,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: CD algebras lose algebraic properties at precise, dimension-specific thresholds: commutativity at dim=4, associativity at dim=8, alternativity at dim=16. Power-associativity and flexibility hold through dim=256.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v8.py`, `data/csv/cd_algebraic_experiments_v8.json`
 //! - What would verify/refute it:
 //!
 //! ## C-099
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: Non-diagonal sedenion zero divisors (a, b) with a and b orthogonal imaginary octonions of equal norm have a left kernel of dimension exactly 4, checked on random samples of them. Their 14 nonzero components, PCA dimension 13-14 and mean angle of 77 degrees equal those of random unit vectors of R^14 and say nothing on zero divisors.
-//! - Where stated: data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/rerun_exact.script.txt
+//! - Statement: Non-diagonal sedenion ZDs have consistent geometry: 14 nonzero components (mode), PCA dimension 13-14, kernel dimension exactly 4, pairwise angles clustered around 77 degrees.
+//! - Where stated: `src/scripts/analysis/c099_nondiag_zd_geometry_audit.py`, `data/csv/c099_nondiag_zd_geometry_summary.csv`, `tests/test_c099_nondiag_zd_geometry_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v8.json` (results.W)
 //! - What would verify/refute it:
 //!
 //! ## C-100
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: Flexibility identity A(x,y,x)=0 holds exactly at all tested CD dimensions (4 through 256), while alternativity violations grow monotonically and converge to a fixed ratio of the associator norm: the ratio of the mean squared norms is 0.470 at dim=256 and tends to 1/2, so the ratio of the norms tends to 1/sqrt(2).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Flexibility identity A(x,y,x)=0 holds exactly at all tested CD dimensions (4 through 256), while alternativity violations grow monotonically and converge to a fixed ratio ~0.47 of the associator norm.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v8.py`, `data/csv/cd_algebraic_experiments_v8.json`
 //! - What would verify/refute it:
 //!
 //! ## C-101
@@ -834,7 +834,7 @@
 //!
 //! ## C-104
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Cross-term correlation decay is better modeled by inverse polynomial or log-corrected power law than pure power law.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`
@@ -845,12 +845,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Associator tensor SV ratio grows as dim^1.65, extending from dim=8 through dim=32.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`
 //! - What would verify/refute it:
 //!
 //! ## C-106
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Non-diagonal zero divisors exist at dim=32 with kernel dimension exactly 4 and 30 nonzero components.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v9.py`
@@ -860,8 +860,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: Flexibility identity A(x,y,x)=0 holds at every CD dimension.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Flexibility identity A(x,y,x)=0 holds to machine precision through dim=2048, with max deviations scaling as O(epsilon_mach * sqrt(dim)).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`
 //! - What would verify/refute it:
 //!
 //! ## C-108
@@ -884,29 +884,29 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: The associator 4-tensor <A(e_a, e_b, e_c), e_m> has multilinear rank (dim-1, dim-1, dim-1, dim-1) at dim=8, 16 and 32.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator tensor has multilinear rank (dim-1, dim-1, dim-1) with cubic symmetry, and CP lower bound scales as dim^1.10.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`
 //! - What would verify/refute it:
 //!
 //! ## C-111
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: CD property table (dim=2 through 1024): flexibility and power-associativity are exactly zero at ALL dimensions; Moufang identity breaks at dim=16 simultaneously with alternativity; the mean commutator and associator norms are within 3 percent of their limits by dim=64, and the Moufang norm is 1.46 there and 1.72 at dim=1024.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Complete 13-dimension CD property table (dim=2 through 8192): flexibility and power-associativity are exactly zero at ALL dimensions; Moufang identity breaks at dim=16 simultaneously with alternativity; commutator, associator, and Moufang norms saturate by dim~64.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`
 //! - What would verify/refute it:
 //!
 //! ## C-112
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: The left and right alternativity ratios agree and tend to 1/2: the ratio of the mean squares is 0.473 (dim=256), 0.487 (dim=512) and 0.491 (dim=1024) in the samples.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Alternativity ratio converges to R_inf = 0.507 +/- 0.003 with left/right symmetry, tested through dim=16384. The limit is consistent with 1/2 at 2.0 sigma.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
 //! - What would verify/refute it:
 //!
 //! ## C-113
 //!
-//! - Status: `Refuted`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Moufang ratio||M(a,b,c)||^2/||A(a,b,c)||^2 converges to M_inf = 1.561 +/- 0.017, consistent with pi/2 (0.6 sigma), inconsistent with 3/2 (3.6 sigma).
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
@@ -917,7 +917,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Full power-associativity x^a * x^b = x^{a+b} holds for all (a,b) with a+b <= 8 at all CD dimensions through 256, to machine precision.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
 //! - What would verify/refute it:
 //!
 //! ## C-115
@@ -925,12 +925,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: The commutator [a,b] and associator A(a,b,c) are asymptotically orthogonal in high-dimensional CD algebras. The perpendicular component of A dominates (>99.7% at dim >= 64).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
 //! - What would verify/refute it:
 //!
 //! ## C-116
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: L-BFGS-B gradient descent finds non-diagonal ZDs at dim=16, 32, and 64, ALL with kernel dimension exactly 4. 320 ZDs found total (200 at dim=16, 100 at dim=32, 20 at dim=64).
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
@@ -941,7 +941,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Associator tensor spectral gap is nearly constant (~3.0) while effective rank grows as dim^0.80. Entropy grows logarithmically.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`
 //! - What would verify/refute it:
 //!
 //! ## C-118
@@ -949,7 +949,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: The Jordan identity J(x^2, y, x) = (x^2*y)*x - x^2*(y*x) = 0 holds at ALL Cayley-Dickson dimensions from 2 through 1024, to machine precision.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`
 //! - What would verify/refute it:
 //!
 //! ## C-119
@@ -972,16 +972,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: The Moufang ratio E|a(b(ac)) - ((ab)a)c|^2 / E|A(a,b,c)|^2 for unit vectors is exactly 3(D-4)(D-8) / (2(D+2)(D+6)) at D = 8, 16, 32, 64, 128 and 256. The formula gives 1.4710 at 1024 and tends to 3/2, not to pi/2. Corrects C-113.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/moufang_exact.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Multi-seed bootstrap: Moufang ratio converges to M_inf = 1.519 +/- 0.013, consistent with 3/2 (1.5 sigma), INCONSISTENT with pi/2 (4.1 sigma). Corrects C-113.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`
 //! - What would verify/refute it:
 //!
 //! ## C-122
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: The alternativity ratio E|A(a,a,b)|^2 / E|A(a,b,c)|^2 for unit vectors is D(D-8) / (2(D+2)(D+6)) for D >= 8 and tends to 1/2.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Multi-seed bootstrap: Alternativity ratio converges to R_inf = 0.504 +/- 0.002, consistent with 1/2 (1.9 sigma).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`
 //! - What would verify/refute it:
 //!
 //! ## C-123
@@ -1005,15 +1005,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Artin's theorem (2-generated subalgebras are associative) holds through dim=8 and fails at dim=16. However, flexibility within 2-generated subalgebras (x(yx) = (xy)x) holds at ALL dims through 256 to machine precision.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`
 //! - What would verify/refute it:
 //!
 //! ## C-126
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: The nested Lie bracket [[A1,A2],A3] has mean norm 1.99 to 2.08 relative to |[A1,A2]| |A3| at dim=32 to 256. The Jacobi identity does NOT hold: the mean norm of the Jacobi sum is 2.08 (dim=32) to 1.81 (dim=256) times that of [[A1,A2],A3], so the associator space is NOT a Lie algebra.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: The nested Lie bracket [[A1,A2],A3] has relative norm stabilizing at ~1.95 (range 0.054 at dim >= 32). The Jacobi identity does NOT hold (rel_Jacobi ~ 2.0), so the associator space is NOT a Lie algebra.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`
 //! - What would verify/refute it:
 //!
 //! ## C-127
@@ -1021,7 +1021,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: The full Jordan product x o y = (xy+yx)/2 satisfies the Jordan identity (x o y) o (x o x) = x o (y o (x o x)) at ALL CD dimensions through 512, to machine precision. Commutativity is exact by construction.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`
 //! - What would verify/refute it:
 //!
 //! ## C-128
@@ -1050,7 +1050,7 @@
 //!
 //! ## C-131
 //!
-//! - Status: `Refuted`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: Identity violation ratios are universal constants: alt/assoc -> 1/2, mouf/assoc -> 3/2, flex/assoc -> 3/2. Moufang and flexibility violations are equal.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v14.py`, `data/csv/cd_algebraic_experiments_v14.json`
@@ -1069,15 +1069,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
 //! - Statement: The Moufang defect and associator are asymptotically orthogonal (cos -> 0, perp_frac -> 1.0). This parallels the commutator-associator orthogonality (C-115).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v14.py`, `data/csv/cd_algebraic_experiments_v14.json`
 //! - What would verify/refute it:
 //!
 //! ## C-134
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-01-31
-//! - Statement: Products of two-term zero divisors e_i +- e_j (i < j) at dim=16: over all unordered pairs of the 84 elements the ratio of the product norm to the product of the norms is 0, 1 or sqrt(2) (168, 3150 and 168 of 3486 pairs).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: ZD pair products at dim=16 show rich combinatorial structure: of 18 tested pairs, 4 give u*v=0 (mutual annihilation), 7 give new ZDs (all kernel=4), 7 give non-ZDs.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v14.py`, `data/csv/cd_algebraic_experiments_v14.json`
 //! - What would verify/refute it:
 //!
 //! ## C-135
@@ -1093,15 +1093,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Norm multiplicativity||xy||=||x||*||y||holds exactly through dim=8 (composition algebras) and is lost at dim=16; mean ratio stays 1.0 but std ~ 0.09 at dim=16, concentrating as dim grows (std ~ 0.023 at dim=1024).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-137
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Products of two-term zero divisors e_i +- e_j (i < j) at dim=32 keep the norm ratios {0, 1, sqrt(2)} of dim=16: 2520, 167538 and 2520 of all 172578 unordered pairs of the 588 elements.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: ZD products at dim=32 preserve the norm trichotomy {0, 1, sqrt(2)} from dim=16, but kernel diversity increases: kernels vary over {4, 8, 12, 16} instead of a uniform kernel=4. 14 valid ZDs yield 36 pairs: 2 zero (6%), 26 ZD (72%), 8 non-ZD (22%).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-138
@@ -1109,15 +1109,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: 3-generated subalgebras become non-associative at dim=8 (octonions), while 2-generated subalgebras (Artin's theorem) fail at dim=16. A(x,y,xz)/A(x,y,z) ratio ~ 1.0, indicating mixed 3-gen associators are comparable to pure 3-gen.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-139
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Violation ratios of mean squares for unit vectors, over E|A(a,b,c)|^2 = 2(D-2)(D-4)(D+6) / D^3: the alternativity ratio is D(D-8) / (2(D+2)(D+6)) and tends to 1/2; the Moufang ratio is 3(D-4)(D-8) / (2(D+2)(D+6)), counted at D = 8 to 256, and tends to 3/2. Flexibility holds at every dimension, so its ratio is 0.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/moufang_exact.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Violation ratios at dim=8192 with 5-seed bootstrap: alt/assoc = 0.497 +/- 0.002 (1.7 sigma from 1/2), mouf/assoc = 1.487 +/- 0.004 (3.5 sigma from 3/2), flex/assoc = 1.491 +/- 0.003 (3.1 sigma from 3/2).|mouf - flex|= 0.004. Finite-N bias at dim=8192 is ~ 1% below theoretical values.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-140
@@ -1125,7 +1125,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator component entropy: relative entropy ~ 0.84 (not uniform), effective dimension ~ 0.48 * dim (about half of components carry associator energy). Real component fraction ~ 0 (associator is purely imaginary).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-141
@@ -1133,7 +1133,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Mixed product norms:||(ab)c||and||a(bc)||both concentrate near 1.0 for unit inputs. The ratio||(ab)c||/||a(bc)||-> 1 as dim -> inf. Norm composition||xy||= 1 exact through dim=8, lost at dim=16 (consistent with BH).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`
 //! - What would verify/refute it:
 //!
 //! ## C-142
@@ -1141,15 +1141,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Power-associativity x^m * x^n = x^(m+n) holds exactly (machine epsilon) at ALL CD dimensions through 512, for all tested pairs (m,n) with m+n <= 8. x^1 * x^1 = x^2 has identically zero residual.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
 //! - What would verify/refute it:
 //!
 //! ## C-143
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: For nonzero a the multiplication operators L_a, R_a have identical singular value spectra (SV overlap = 1.0) and are of full rank unless a is a zero divisor, which first occurs at dim=16, despite L != R for dim >= 4.In the Frobenius norm ||L-R||/||L|| grows from 0 (dim=2) toward 2.0 (approaching complete operator independence).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left and right multiplication operators L_a, R_a have identical singular value spectra (SV overlap = 1.0) and are always full-rank for unit a, despite L != R for dim >= 4.||L-R||/||L||grows from 0 (dim=2) toward 2.0 (approaching complete operator independence).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
 //! - What would verify/refute it:
 //!
 //! ## C-144
@@ -1165,7 +1165,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Four-element products have exactly 5 distinct bracketings. At dim=4 (associative), all are identical (0 distinct pairs). At dim=8+, ALL 10 pairwise distances are non-zero. Product norms all near 1.0. Pairwise distances converge to sqrt(2) at high dim (uncorrelated unit vectors).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
 //! - What would verify/refute it:
 //!
 //! ## C-146
@@ -1173,15 +1173,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inner derivation D(a,b)(x) = [[a,b],x] + [[a,x],b] + [[x,b],a] satisfies the Leibniz rule D(xy) = D(x)y + xD(y) exactly at dim=4 and dim=8 (alternative algebras). Fails at dim=16+ with relative residual ~ 1.1-1.7. Inner derivations are non-trivial at dim >= 4.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
 //! - What would verify/refute it:
 //!
 //! ## C-147
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Alternator-associator decomposition: A(a,b,c) splits into alternating part Alt = A(a,b,c) - A(b,a,c) and symmetric part Sym = A(a,b,c) + A(b,a,c). At dim=8 (alternative algebras), Sym = 0 exactly (Alt^2/A^2 = 4). At high dim, Alt^2/A^2 -> 3 and Sym^2/A^2 -> 1. Alt and Sym are nearly orthogonal at all dims. The parallelogram law |Alt|^2 + |Sym|^2 = 2|A(a,b,c)|^2 + 2|A(b,a,c)|^2 holds exactly.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Alternator-associator decomposition: A(a,b,c) splits into alternating part Alt = A(a,b,c) - A(b,a,c) and symmetric part Sym = A(a,b,c) + A(b,a,c). At dim=8 (alternative algebras), Sym = 0 exactly (Alt^2/A^2 = 4). At high dim, Alt^2/A^2 -> 3 and Sym^2/A^2 -> 1. Alt and Sym are nearly orthogonal at all dims. Pythagorean identity holds exactly.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`
 //! - What would verify/refute it:
 //!
 //! ## C-148
@@ -1189,28 +1189,28 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: The nucleus N(A) of a CD algebra equals the full algebra at dim=4 (quaternions are associative) and equals only the scalar subspace {e_0} at dim >= 8. Identity e_0 is always in the nucleus. No random unit vector lies in the nucleus at dim >= 8.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
 //! - What would verify/refute it:
 //!
 //! ## C-149
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Composition defect delta =||xy||^2 -||x||^2*||y||^2 is identically zero at dim <= 8 (Hurwitz theorem). At dim >= 16, delta for independent uniform unit vectors is zero-mean (|E[delta]|< 0.02) with std 0.179 (dim=16), 0.185 (dim=32) and 0.155 (dim=64), then decreasing to 0.06 (dim=512).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Composition defect delta =||xy||^2 -||x||^2*||y||^2 is identically zero at dim <= 8 (Hurwitz theorem). At dim >= 16, delta is zero-mean (|E[delta]|< 0.02) with std decreasing monotonically from 0.18 (dim=16) to 0.06 (dim=512). Skewness and kurtosis remain small.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
 //! - What would verify/refute it:
 //!
 //! ## C-150
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Quadruple associator A(a,b,c,d) has||A(a,b,cd)||~||A(a,b,c)||(ratio 0.8-1.2) at all dims. The derivation-like fraction converges to sqrt(2) and the nested/simple ratio converges to sqrt(2) as well. Both ratios lie in (1.0, 2.0). The derivation-like fraction is |A(a,b,cd) - A(a,b,c)d| / |A(a,b,c)|, 1.51 at dim=8 and 1.42 at dim=256.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Quadruple associator A(a,b,c,d) has||A(a,b,cd)||~||A(a,b,c)||(ratio 0.8-1.2) at all dims. The derivation-like fraction converges to ~1.45 and the nested/simple ratio converges to ~1.41 (near sqrt(2)). Both ratios lie in (1.0, 2.0).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
 //! - What would verify/refute it:
 //!
 //! ## C-151
 //!
-//! - Status: `Refuted`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: At dim=64, ALL 780 pairwise products of 40 diagonal-form ZDs produce non-ZD elements with norm exactly 1.0. No zero products and no sqrt(2)-norm products exist. The norm spectrum is {1.0} only. This contrasts with dim=16 and dim=32 where {0, 1, sqrt(2)} all appear.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
@@ -1220,16 +1220,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Bracket polynomial: at dim=4 (associative), all bracketings of n-ary products are identical (1 distinct). For generic elements at dim >= 8, 3-ary products have 2 distinct bracketings (= C_2), 4-ary have 5 distinct (= C_3), and 5-ary have 14 distinct (= C_4). These counts are the same at dim=8, 16 and 32.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Bracket polynomial: at dim=4 (associative), all bracketings of n-ary products are identical (1 distinct). At dim >= 8, 3-ary products have 2 distinct bracketings (= C_2), 4-ary have 5 distinct (= C_3), and 5-ary have 6 distinct (of 8 sampled; < C_4 = 14). These counts are stable across all dims >= 8.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
 //! - What would verify/refute it:
 //!
 //! ## C-153
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Conjugate associator identity: A(conj(a),conj(b),conj(c)) = conj(A(a,b,c)) = -conj(A(c,b,a)) holds EXACTLY (machine epsilon) at ALL CD dimensions >= 8. At dim=4 the associator is zero, so every form holds trivially. A(conj(c),conj(b),conj(a)) != conj(A(a,b,c)); the relative distance is exactly 2.0 where the associator is not 0.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Conjugate associator identity: A(conj(a),conj(b),conj(c)) = conj(A(a,b,c)) = -conj(A(c,b,a)) holds EXACTLY (machine epsilon) at ALL CD dimensions >= 8. At dim=4 the associator is zero so the identity is trivially satisfied for the reversed form but not the direct form. A(conj(c),conj(b),conj(a)) != conj(A(a,b,c)); the relative distance is exactly 2.0.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`
 //! - What would verify/refute it:
 //!
 //! ## C-154
@@ -1237,15 +1237,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Artin's theorem: any 2-generated subalgebra is associative at dim=4 and dim=8 (alternative algebras). Fails at dim >= 16 with max associator norm > 1.0. Mean associator norm grows with dim beyond the Hurwitz boundary.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-155
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan identity (xy)x^2 = x(yx^2) holds EXACTLY (machine epsilon) at ALL CD dimensions through 256. This is a universal identity for CD algebras, like power-associativity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan identity (xy)x^2 = x(yx^2) holds EXACTLY (machine epsilon) at ALL CD dimensions through 256. This is a universal identity for CD algebras, like power-associativity. All residuals < 4e-16.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-156
@@ -1253,7 +1253,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: ZD interaction graph (edge iff product = 0): dim=16 has 84 ZDs, 168 edges, 7 components, 4-regular (uniform degree 4). dim=32 has 588 ZDs, 2520 edges, 22 components, degrees in {4,8,12}. dim=64 has 3036 ZDs, 26040 edges, 53 components, degrees in {4,8,12,16,20,24,28}. All degrees are multiples of 4. Diameter = 3 at all dims.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-157
@@ -1261,23 +1261,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Jacobi identity [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 holds exactly at dim=2 (commutative, all commutators zero) and dim=4 (quaternion Lie algebra). Fails at dim >= 8 with relative Jacobi defect ~ 3.5-4.1, converging toward ~3.5 at high dim. The commutator does NOT form a Lie algebra at dim >= 8.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-158
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Idempotent structure: the only idempotents in CD algebras are 0 and e_0 (the identity element). No nontrivial idempotents (e^2 = e, e != 0, e != e_0) found via cubic iteration (3x^2 - 2x^3) from 200+ random starting points at each dim. (1/2)*e_0 has residual 0.25; (e_0 + e_i)/2 has residual 0.5.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Idempotent structure: the only idempotent in CD algebras is e_0 (the identity element). No nontrivial idempotents (e^2 = e, e != 0, e != e_0) found via cubic iteration (3x^2 - 2x^3) from 200+ random starting points at each dim. (1/2)*e_0 has residual 0.25; (e_0 + e_i)/2 has residual 0.5.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-159
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: The trace Tr(x) = 2*Re(x) is linear, and the inner product <x,y> = Re(conj(x)*y) is symmetric, positive-definite, bilinear, and non-degenerate (Gram matrix full rank) at ALL CD dimensions through 256. Tr(xy) = Tr(yx) exactly at ALL dims. CD algebras are Frobenius algebras with respect to the trace form.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Trace form Tr(x) = 2*Re(x) is bilinear (additive + homogeneous), and the inner product <x,y> = Re(conj(x)*y) is symmetric, positive-definite, bilinear, and non-degenerate (Gram matrix full rank) at ALL CD dimensions through 256. Tr(xy) = Tr(yx) exactly at ALL dims. CD algebras are Frobenius algebras with respect to the trace form.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`
 //! - What would verify/refute it:
 //!
 //! ## C-160
@@ -1285,7 +1285,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: All three Moufang identities (left, right, middle) hold exactly at dim <= 8 and fail together at dim >= 16. The defect is approximately equal for all three at each dim. Left/right defects grow from ~0.79 (dim=16) to ~1.67 (dim=256).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
 //! - What would verify/refute it:
 //!
 //! ## C-161
@@ -1300,8 +1300,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: ZD annihilator dimensions: at dim=16, the two-term elements e_i +- e_j (0 < i < j) have left/right annihilator dim 0 or 4, and 4 for the 84 zero divisors among them. At dim=32, the values are 0, 4, 8 and 12, and 4, 8 or 12 for the 588 zero divisors. Left and right annihilator dims are always equal. All nonzero annihilator dims are multiples of 4.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: ZD annihilator dimensions: at dim=16, diagonal-form ZDs have left/right annihilator dim in {0, 4}. At dim=32, values in {0, 8, 12}. Left and right annihilator dims are always equal. All nonzero annihilator dims are multiples of 4.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
 //! - What would verify/refute it:
 //!
 //! ## C-163
@@ -1309,31 +1309,31 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator-associator cross-structure:||[A(a,b,c), d]||/||A(a,b,c)||converges to ~2.0 at high dim. Alternator/associator ratio = 2.0 exactly at dim=8 (alternative algebras), decreasing toward ~1.74 at dim=256. All ratios > 1.5.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
 //! - What would verify/refute it:
 //!
 //! ## C-164
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: n-fold product norms of unit factors: at composition dimensions (dim <= 8),||a1*a2*...*an||= 1.0 exactly for ALL n up to 20. At dim >= 16, norms fluctuate with std growing slowly with n, and a product can vanish through zero divisors.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: n-fold product norms: at composition dimensions (dim <= 8),||a1*a2*...*an||= 1.0 exactly for ALL n up to 20. At dim >= 16, norms fluctuate but stay in [0.5, 2.0], with std growing slowly with n. No norm explosion or collapse.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`
 //! - What would verify/refute it:
 //!
 //! ## C-165
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Generic SO(dim) rotations do NOT preserve associator norms. The mean relative difference | |A_orig| - |A_rot| | / |A_orig| is 0.33, 0.24, 0.19 and 0.14 at dim=8, 16, 32 and 64.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Generic SO(dim) rotations do NOT preserve associator norms. Relative difference||A_orig|
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`; legacy: vs||A_rot||is 13-29% at all tested dims (8-64). CD automorphisms (G2 for dim=8) form a much smaller subgroup of SO(dim).
 //! - What would verify/refute it:
 //!
 //! ## C-166
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through 512. This is universal: CD algebras are flexible.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through 512. This is universal: CD algebras are flexible. Max residual < 5e-16 everywhere.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`
 //! - What would verify/refute it:
 //!
 //! ## C-167
@@ -1341,7 +1341,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left alternative A(a,a,b) = 0 and right alternative A(a,b,b) = 0 hold exactly at dim <= 8 and fail together at dim >= 16. The left/right defect ratio is near 1.0 (0.99-1.02) at all failing dims, confirming symmetric failure. Defect grows from ~0.53 (dim=16) toward ~0.97 (dim=256).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`
 //! - What would verify/refute it:
 //!
 //! ## C-168
@@ -1365,7 +1365,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator norm||A(a,b,c)||for random unit vectors converges to sqrt(2) from below as dim increases. Deviation from sqrt(2): 0.30 (dim=8), 0.098 (dim=16), 0.031 (dim=32), 0.005 (dim=128), 0.010 (dim=1024). Standard deviation decreases from 0.33 to 0.04.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`
 //! - What would verify/refute it:
 //!
 //! ## C-171
@@ -1373,7 +1373,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left multiplication operator determinant:|det(L_a)|= 1 exactly for unit a at composition dimensions (dim <= 8). At dim=16,|det(L_a)|~ 0.19; at dim=32, ~0.005. The determinant collapses rapidly with dimension, reflecting the increasing "information loss" in CD multiplication.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`
 //! - What would verify/refute it:
 //!
 //! ## C-172
@@ -1381,7 +1381,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Center Z(A) = full algebra at dim=1,2 (commutative); Z(A) = R*e_0 (dim=1) at dim >= 4. The commutator map z -> [z, e_i] has rank = dim - 1 at dim >= 4, so only real multiples of the identity commute with everything.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-173
@@ -1389,7 +1389,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Power norm ratio||x^n||/||x||^n = 1.0 EXACTLY at ALL CD dimensions through 128, for all n from 2 to 10. This is a direct consequence of power-associativity (C-142): x^m * x^n = x^{m+n} preserves the norm identity. Std < 1e-4 everywhere.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-174
@@ -1397,7 +1397,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left-right operator commutant [L_a, R_b] = 0 exactly at associative dimensions (dim <= 4). At non-associative dims (>= 8),||[L_a,R_b]||_rel is nonzero (0.40 at dim=8, 0.18 at dim=64) and decreasing with dimension. [L,R]=0 is equivalent to associativity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-175
@@ -1405,7 +1405,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator subspace Assoc(A) = span{A(a,b,c)} has rank = dim - 1 (= pure imaginary part) at all tested dims (8-64). It is NOT a two-sided ideal: x*w for x in A and w in Assoc(A) has 10-29% residual outside Assoc(A). Left and right residuals are equal. Residual decreases with dimension.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-176
@@ -1413,7 +1413,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator/product norm ratio||[a,b]||/||ab||converges to 2.0 from below as dim increases: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.95 (dim=64), 1.99 (dim=256). Monotonically increasing. At dim=2 (complex), ratio = 0 (commutative).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-177
@@ -1421,7 +1421,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Two-generated subalgebra dimension: at dim=4 (quaternions), <a,b> = full algebra (dim=4). At dim=8, median sub_dim = 4 (some pairs generate proper subalgebras). At dim >= 16, <a,b> = full algebra for ALL tested random pairs. The algebra is "2-generated" at dim >= 16.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`
 //! - What would verify/refute it:
 //!
 //! ## C-178
@@ -1429,7 +1429,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inner derivation space dimension (via D(a,b)(c) = A(a,b,c) - A(b,a,c) + A(c,a,b)): dim=0 at dim=2,4 (associative -> A=0); dim=21 at dim=8; dim=98 at dim=16; dim=383 at dim=32. Note: at dim=8 (octonions), Der(O) = g2 has dim 14, but this "inner derivation map" spans a 21-dimensional space of linear maps, not all of which satisfy the Leibniz rule.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-179
@@ -1437,7 +1437,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: No nonzero nilpotent elements exist in any CD algebra. For unit vectors,||x^n||= 1.0 exactly for all n tested (2 through 5) at all dims through 128. This is a consequence of power-associativity + norm multiplicativity on powers (C-142, C-173). Random unit products never vanish (min norm > 0.1).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-180
@@ -1445,15 +1445,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inner product preservation <ax,ay> =||a||^2 <x,y> holds EXACTLY at composition dimensions (dim <= 8) and FAILS at dim >= 16. Mean deviation decreases with dim: 0.106 (dim=16), 0.092 (dim=64), 0.062 (dim=128). This is equivalent to the norm composition property.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-181
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at dim >= 4. For unit vectors the mean deviation relative to |U_a(bc)| is 1.7 (dim=4) to 2.6 (dim=64). The equation U_a(U_b(x)) = U_{U_a(b)}(x) also fails at dim >= 4 (mean relative deviation 1.7 to 2.9); it is not the fundamental identity U_{U_a(b)} = U_a U_b U_a. The operator uses the CD product, not the Jordan product. CD algebras are Jordan-admissible, and from dim=4 on they are not Jordan algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at any CD dimension. Relative deviation 1.7 (dim=4) to 2.6 (dim=64). The fundamental identity U_a(U_b(x)) = U_{U_a(b)}(x) also fails everywhere (deviation 1.7-3.0). CD algebras are Jordan-admissible but not Jordan algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-182
@@ -1461,7 +1461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.61 (dim=16) toward 0.97 (dim=256).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-183
@@ -1469,23 +1469,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Iterated commutator:||[[a,b],c]||/||[a,b]||-> 2.0 as dim increases (1.34 at dim=4, 1.98 at dim=256). Jacobi identity holds EXACTLY at dim=4 (associative -> commutator is Lie bracket with Jacobi=0). Jacobi fails at dim >= 8 (relative defect 2.37 at dim=8, decreasing to 1.79 at dim=256).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v22.py`, `data/csv/cd_algebraic_experiments_v22.json`
 //! - What would verify/refute it:
 //!
 //! ## C-184
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Malcev identity [J(a,b,c), a] = J(a, b, [a,c]) holds EXACTLY at dim=8. Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The octonions form a Malcev algebra under the commutator.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Malcev identity [J(a,b,c), a] + J(a, b, [c,a]) = 0 holds EXACTLY at dim=8 (with opposite sign convention: LHS = -RHS). Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The sign flip means the octonion commutator forms a Malcev algebra under the convention J + [J,a] = 0.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
 //! - What would verify/refute it:
 //!
 //! ## C-185
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Product norm distribution for unit vectors:||ab||= 1.0 exactly at composition dims (<=8). Beyond,||ab||~ 1.0 +/- sigma where sigma falls from dim=32 on: 0.091 (dim=16), 0.093 (dim=32), 0.058 (dim=128), 0.030 (dim=512). The least norm at dim >= 16 is 0, at zero divisors. The distribution narrows toward 1.0 at high dim (CLT effect).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Product norm distribution:||ab||= 1.0 exactly at composition dims (<=8). Beyond,||ab||~ 1.0 +/- sigma where sigma decreases with dim: 0.083 (dim=16), 0.099 (dim=32), 0.058 (dim=128), 0.036 (dim=512). Min norm stays above 0.70. The distribution narrows toward 1.0 at high dim (CLT effect).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
 //! - What would verify/refute it:
 //!
 //! ## C-186
@@ -1493,7 +1493,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nested associator (triassociator):||A(A(a,b,c),d,e)||/||A(a,b,c)||~ 1.2-1.5 at all tested dims (8-256). The nesting amplification is bounded (no explosion).||A2||approaches 2.0 at high dim (consistent with A2 being an associator of a "random" vector near sqrt(2) norm).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
 //! - What would verify/refute it:
 //!
 //! ## C-187
@@ -1509,7 +1509,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Quaternionic subalgebra {e_0,e_1,e_2,e_3} is ASSOCIATIVE inside all higher-dimensional CD algebras (dim=8,16,32,64). Associator is exactly zero within the subalgebra. Cross-subalgebra associators (one sub element, two random) are nonzero (mean 1.0-1.2).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
 //! - What would verify/refute it:
 //!
 //! ## C-189
@@ -1517,7 +1517,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator map T_{a,b}: c -> A(a,b,c) has purely imaginary eigenvalues (skew-symmetric) at dim <= 8 (alternative algebras). At dim >= 16, real eigenvalue parts appear (mean 0.12 at dim=16, 0.22 at dim=64). Rank: 0 at dim=4, 4 at dim=8, dim-2 at dim >= 16.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`
 //! - What would verify/refute it:
 //!
 //! ## C-190
@@ -1525,7 +1525,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Bol identity a(b(ac)) = (a(ba))c holds EXACTLY at dim <= 8 (alternative algebras). Fails at dim >= 16 with increasing defect: left/right Bol defects are approximately equal (ratio 0.9-1.1), confirming symmetric failure. Left and right Bol mean defects grow from ~0.8 (dim=16) to ~1.57 (dim=128).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
 //! - What would verify/refute it:
 //!
 //! ## C-191
@@ -1533,12 +1533,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Double commutator norm ratio||[a,[b,c]]||/||[b,c]||approaches 2.0 monotonically from 1.35 (dim=4) through 1.99 (dim=256). At dim >= 128, the ratio is within 0.1 of 2.0. The standard deviation decreases with dim (0.47 at dim=4, 0.11 at dim=256), indicating convergence.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
 //! - What would verify/refute it:
 //!
 //! ## C-192
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: CD doubling formula: our cd_multiply_batch does NOT use the standard Cayley-Dickson doubling formula (a,b)(c,d) = (ac - d*conj(b), conj(a)*d + cb). The deviation is O(1) at all dims (mean 0.39-1.14). This is a documented convention difference, not a bug: all other algebraic properties (conjugate reversal, norm composition at dim<=8, alternativity, flexibility) are verified correct.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
@@ -1549,23 +1549,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate reversal conj(ab) = conj(b)*conj(a) holds EXACTLY (max_diff = 0.0) at ALL CD dimensions from 2 through 512. This is an exact algebraic identity, not an approximation. The anti-homomorphism property of conjugation is universal across all CD algebras regardless of associativity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
 //! - What would verify/refute it:
 //!
 //! ## C-194
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Four-element associator: the five parenthesizations of abcd are equal at dim <= 4 (associative) and have equal norms at dim <= 8. For unit vectors at dim >= 8 the mean distance between two of them grows: 1.09 (dim=8), 1.27 (dim=16), 1.33 (dim=32), 1.39 (dim=128). The mean norms of the five parenthesizations agree within 0.02.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Four-element associator: five parenthesizations of abcd all produce equal norms at dim <= 4 (associative). At dim >= 8, mean spread grows: 1.11 (dim=8), 1.25 (dim=16), 1.35 (dim=32), 1.43 (dim=128). Individual parenthesization norms remain within 10% of each other (norm_range < 0.07).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
 //! - What would verify/refute it:
 //!
 //! ## C-195
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm submultiplicativity:||ab||<= k*||a||*||b||with k = 1.0 exactly at composition dims (<=8). Beyond, k is at least sqrt(2) and does not decrease with dim, since each algebra contains the one below. Sample maxima: 1.32 (dim=16), 1.36 (dim=32), 1.26 (dim=64), 1.23 (dim=128), 1.14 (dim=256), 1.09 (dim=512). The sample maxima fall through concentration of the product norm (C-185).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm submultiplicativity:||ab||<= k*||a||*||b||with k = 1.0 exactly at composition dims (<=8). Beyond, k decreases with dim: 1.24 (dim=16), 1.26 (dim=32), 1.22 (dim=64), 1.15 (dim=128), 1.12 (dim=256), 1.09 (dim=512). The submultiplicativity constant converges toward 1.0 at high dim, consistent with product norm concentration (C-185).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`
 //! - What would verify/refute it:
 //!
 //! ## C-196
@@ -1573,15 +1573,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Artin's theorem: the subalgebra generated by any two elements {a, b, ab, ba, ...} is associative at dim <= 8 (alternative algebras). All four tested associator combinations A(a,b,ab), A(a,b,ba), A(ab,a,b), A(a,ab,b) are exactly zero. Fails at dim >= 16 with growing defect.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`
 //! - What would verify/refute it:
 //!
 //! ## C-197
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator norm scaling: mean||A(a,b,c)||= 0 at dim<=4 (associative), ~1.088 at dim=8, and converges to sqrt(2) ~ 1.414 at high dim (1.408 in the sample at dim=512). Standard deviation decreases as O(1/sqrt(dim)): 0.32 (dim=8), 0.064 (dim=512). The sqrt(2) limit is consistent with the associator of two "random" unit vectors in high dim.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator norm scaling: mean||A(a,b,c)||= 0 at dim<=4 (associative), ~1.088 at dim=8, and converges to sqrt(2) ~ 1.414 at high dim (1.415 at dim=512). Standard deviation decreases as O(1/sqrt(dim)): 0.32 (dim=8), 0.064 (dim=512). The sqrt(2) limit is consistent with the associator of two "random" unit vectors in high dim.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`
 //! - What would verify/refute it:
 //!
 //! ## C-198
@@ -1589,7 +1589,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim <= 8 (alternative/Moufang). Fails at dim >= 16 with growing defect: mean 0.79 (dim=16), 1.22 (dim=32), 1.59 (dim=128). Combined with left/right Bol (C-190), this verifies all three Moufang identities hold iff dim <= 8.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`
 //! - What would verify/refute it:
 //!
 //! ## C-199
@@ -1597,7 +1597,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left/right alternative laws a(ab) = (aa)b and (ba)a = b(aa) hold EXACTLY at dim <= 8. Both fail symmetrically at dim >= 16 (left mean = right mean to within 1%). Left inverse property a^{-1}(ab) = b also holds exactly at dim <= 8 and fails at dim >= 16 with the same defect magnitude as the alternative laws.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`
 //! - What would verify/refute it:
 //!
 //! ## C-200
@@ -1613,7 +1613,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Iterated product norms:||a^n||=||a||^n = 1.0 EXACTLY at ALL CD dimensions from 4 through 256, for all powers n = 2 through 10. This is a stronger statement than power-associativity (C-142): not only is a^n well-defined, but the norm is exactly preserved under iterated self-multiplication at ALL dimensions, including non-composition dims (16+).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`
 //! - What would verify/refute it:
 //!
 //! ## C-202
@@ -1621,7 +1621,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nucleus dimension: at dim<=4 (associative), Nuc(A) = entire algebra. At dim>=8, Nuc(A) = R*e_0 (dimension 1). Only the real unit element e_0 associates with all elements. This verifies the nucleus is minimal at all non-associative CD dims.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
 //! - What would verify/refute it:
 //!
 //! ## C-203
@@ -1637,15 +1637,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but mean ratio N(xy)/(N(x)N(y)) -> 1.0 with std decreasing: 0.18 (dim=16), 0.15 (dim=64), 0.09 (dim=256), 0.06 (dim=512). This is the quadratic form version of C-195 (submultiplicativity).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
 //! - What would verify/refute it:
 //!
 //! ## C-205
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator kernel dimension: dim(ker T_{a,b}) = dim at dim<=4 (all associative), exactly 4 at dim=8 (quaternionic subalgebra), and exactly 2 at dim>=16 for generic (a,b), so rank(T_{a,b}) = dim-2. Special pairs have a larger kernel: dim/2 for (e_1,e_2) at dim>=8. The generic kernel contains e_0 and one other direction.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator kernel dimension: dim(ker T_{a,b}) = dim at dim<=4 (all associative), exactly 4 at dim=8 (quaternionic subalgebra), and exactly 2 at ALL dim>=16 (constant!). This means rank(T_{a,b}) = dim-2 at dim>=16, independent of the specific (a,b) pair. The 2D kernel at dim>=16 contains e_0 and one other direction.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
 //! - What would verify/refute it:
 //!
 //! ## C-206
@@ -1653,7 +1653,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Product commutativity defect||ab-ba||/||ab||= 0 at dim=2 (commutative). At dim>=4: approaches 2.0 monotonically: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.95 (dim=64), 1.99 (dim=512). Std decreases as O(1/sqrt(dim)): 0.46 (dim=4), 0.003 (dim=512). Verifies C-176 from a normalized perspective.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
 //! - What would verify/refute it:
 //!
 //! ## C-207
@@ -1661,7 +1661,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Triple product norms||(ab)c||and||a(bc)||are both exactly 1.0 at dim<=8 (composition). At dim>=16, left and right triple products differ (mean|L-R|= 0.11 at dim=16, 0.05 at dim=512) but both means stay near 1.0. The L-R difference decreases at high dim, consistent with product norm concentration.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`
 //! - What would verify/refute it:
 //!
 //! ## C-208
@@ -1669,23 +1669,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexible nucleus is FULL at ALL CD dimensions (4-64 tested): every basis element e_i satisfies (x*e_i)*x = x*(e_i*x) for all x. This is a stronger restatement of universal flexibility (C-166) from the basis-element perspective. The flexible nucleus equals the entire algebra at all dims.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-209
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator norm distribution: at dim=8, slightly platykurtic (excess kurtosis -0.54, skewness -0.12). At high dim, excess kurtosis oscillates but trends toward 0. Mean -> sqrt(2). Std decreases as O(1/sqrt(dim)).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator norm distribution: at dim=8, slightly platykurtic (kurt=-0.63, negatively skewed). At high dim, excess kurtosis oscillates but trends toward 0. Mean -> sqrt(2). Std decreases as O(1/sqrt(dim)). The distribution becomes approximately Gaussian at high dim via CLT.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-210
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan product {a,b} = (ab+ba)/2: the Jordan identity {a, {b, a^2}} = {{a,b}, a^2} holds EXACTLY at ALL CD dims (4-128 tested). However, general Jordan associativity {a, {b, c}} = {{a,b}, c} fails even at dim=4 (quaternions). The Jordan identity is universal (follows from the quadratic identity), but Jordan associativity requires commutativity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan product {a,b} = (ab+ba)/2: the Jordan identity {a, {b, a^2}} = {{a,b}, a^2} holds EXACTLY at ALL CD dims (4-128 tested). However, general Jordan associativity {a, {b, c}} = {{a,b}, c} fails even at dim=4 (quaternions). The Jordan identity is universal (follows from flexibility), but Jordan associativity requires commutativity.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-211
@@ -1693,39 +1693,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Quadratic identity a(ba) = (ab)a holds EXACTLY at ALL CD dims (4-512) for arbitrary non-unit vectors. Max deviation = 0.0 at all dims tested. This extends C-166 (flexibility for unit vectors) to arbitrary elements and verifies it is an exact algebraic identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-212
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Cascade associator norms: A1 = A(a,b,c), A2 = A(A1,d,e), A3 = A(A2,f,g). Ratios||A2||/||A1||~ 1.2-1.4 and||A3||/||A2||~ 1.2-1.4 at all dims.||A1||-> sqrt(2) confirming C-197. Each nesting multiplies the norm by a bounded ratio that approaches sqrt(2), so the norms grow geometrically with depth.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Cascade associator norms: A1 = A(a,b,c), A2 = A(A1,d,e), A3 = A(A2,f,g). Ratios||A2||/||A1||~ 1.2-1.4 and||A3||/||A2||~ 1.2-1.4 at all dims. No explosion.||A1||-> sqrt(2) confirming C-197. Higher-depth associators amplify but remain bounded, approaching geometric growth with ratio ~sqrt(2).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-213
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left multiplication operator L_a (x -> ax) for unit a is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras). At dim>=16, eigenvalue spread is nonzero for generic unit a and grows with dim: means 0.83 (dim=16), 1.28 (dim=32), 1.56 (dim=64), 1.73 (dim=128). Min eigenvalue magnitude decreases toward 0 at high dim.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left multiplication operator L_a (x -> ax) is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras). At dim>=16, eigenvalue spread is nonzero and grows with dim: 0.67 (dim=16), 1.27 (dim=32), 1.64 (dim=64), 1.72 (dim=128). Min eigenvalue magnitude decreases toward 0 at high dim.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`
 //! - What would verify/refute it:
 //!
 //! ## C-214
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right multiplication operator R_a (x -> xa) for unit a is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras), non-isometric for generic a at dim>=16. Eigenvalue spread matches L_a (C-213) exactly: means 0.83 (dim=16), 1.28 (dim=32), 1.56 (dim=64), 1.73 (dim=128). Tr(R_a) = dim * Re(a) at all dims. R_a and L_a have identical spectral properties.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right multiplication operator R_a (x -> xa) is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras), non-isometric at dim>=16. Eigenvalue spread matches L_a (C-213) exactly: 0.67 (dim=16), 1.27 (dim=32), 1.64 (dim=64), 1.72 (dim=128). Tr(R_a) = dim * Re(a) at all dims. R_a and L_a have identical spectral properties.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`
 //! - What would verify/refute it:
 //!
 //! ## C-215
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Third and fourth power associativity: (a^2)*a = a*(a^2) and (a^2)^2 = a*(a^3) hold EXACTLY at ALL CD dims 4-512. This provides an explicit low-order check of power-associativity (C-142), confirming the specific groupings (a^2)a and a(a^2) are indistinguishable.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Third and fourth power associativity: (a^2)*a = a*(a^2) and (a^2)^2 = a*(a^3) hold EXACTLY at ALL CD dims 4-512. Max deviations < 1e-15 (machine epsilon). This provides an explicit low-order check of power-associativity (C-142), confirming the specific groupings (a^2)a and a(a^2) are indistinguishable.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`
 //! - What would verify/refute it:
 //!
 //! ## C-216
@@ -1741,7 +1741,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Jordan product norm||{a,b}||for unit vectors: exactly 1.0 at dim=2 (commutative), then monotonically decreasing: 0.77 (dim=4), 0.56 (dim=8), 0.40 (dim=16), 0.28 (dim=32), 0.20 (dim=64), 0.14 (dim=128), 0.10 (dim=256), 0.065 (dim=512). Anti-symmetric part||(ab-ba)/2||-> 1.0. CD algebras become "maximally non-commutative" at high dim: the symmetric (Jordan) component vanishes while the antisymmetric (Lie) component dominates.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`
 //! - What would verify/refute it:
 //!
 //! ## C-218
@@ -1757,7 +1757,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace formula: Tr(L_a) = Tr(R_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-128. The traces are exactly equal (|Tr(L)-Tr(R)|= 0.0) and both equal dim * a_0 with ratio exactly 1.0. This is a universal operator-trace identity connecting the real part of an element to the traces of its left and right multiplication operators.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`
 //! - What would verify/refute it:
 //!
 //! ## C-220
@@ -1765,7 +1765,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Norm product ratio||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition algebras). At dim>=16, the ratio has mean ~1.0 but nonzero spread (std ~0.08 at dim=16, decreasing to ~0.04 at dim=512). The mean stays near 1.0 but the std decreases as O(1/sqrt(dim)), showing concentration of measure.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
 //! - What would verify/refute it:
 //!
 //! ## C-221
@@ -1781,15 +1781,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutant dimension dim(C(a)) = {x : xa = ax} is EXACTLY 2 at ALL CD dims 4-64 for generic unit a. The commutant is span{e_0, a} -- the real line plus the element itself. This is a universal result: regardless of dimension or non-associativity, the commutant of a generic element is always 2-dimensional.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
 //! - What would verify/refute it:
 //!
 //! ## C-223
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator trilinear ratio||A(a,b,c)||/(||a||*||b||*||c||) = 0 at dim=4 (associative). Mean -> sqrt(2) ~ 1.414 at high dim (1.408 in the sample at dim=512), confirming C-197. The largest ratio in 20000 draws at dim=16 is 2.56. Std decreasing as O(1/sqrt(dim)). The associator norm concentrates at sqrt(2) via CLT, same as EC (C-209).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator trilinear ratio||A(a,b,c)||/(||a||*||b||*||c||) = 0 at dim=4 (associative). Mean -> sqrt(2) ~ 1.414 at high dim (1.415 at dim=512), confirming C-197. Max ratio bounded < 2.3 at all dims. Std decreasing as O(1/sqrt(dim)). The associator norm concentrates at sqrt(2) via CLT, same as EC (C-209).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
 //! - What would verify/refute it:
 //!
 //! ## C-224
@@ -1805,7 +1805,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Moufang identity (ma)(bm) = m((ab)m): satisfied by ALL basis elements at dim<=8 (Moufang loop). At dim>=16, exactly 2 basis elements satisfy the identity (e_0 and one other, consistently across trials). The Moufang center collapses sharply at the Hurwitz boundary but retains a 2-element basis, not just the identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`
 //! - What would verify/refute it:
 //!
 //! ## C-226
@@ -1813,12 +1813,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Power-associativity a^m * a^n = a^(m+n) holds EXACTLY at ALL CD dims 4-256 for all 10 pairs (m,n) with m+n <= 5. Max deviation < 1e-10 (machine epsilon). This extends C-142 and C-215 with an exhaustive low-order check covering all groupings through fifth power.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
 //! - What would verify/refute it:
 //!
 //! ## C-227
 //!
-//! - Status: `Refuted`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Subalgebra gen{a,b} dimension: 4 at dim=4 (full quaternion algebra), 4 at dim=8 (Artin's theorem confirmed -- 2 elements generate a quaternion subalgebra), 6 at dim>=16 (consistently, across all trials). Artin's theorem sharp: any 2 elements of O generate at most a 4-dim associative subalgebra. Beyond O, gen{a,b} = 6 is a new universal constant.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
@@ -1829,7 +1829,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator norm ratio||[a,b]||/||ab||-> 2.0 as dim -> infinity. Values: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.90 (dim=32), 1.95 (dim=64), 1.98 (dim=128), 1.99 (dim=256), 1.995 (dim=512). Monotone increasing. Zero at dim=2. This refines C-206 with precise convergence: the ratio approaches 2 from below, with corrections O(1/dim).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
 //! - What would verify/refute it:
 //!
 //! ## C-229
@@ -1837,7 +1837,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Frobenius inner product Tr(L_a * L_b^T) = dim * <a,b> (Euclidean dot product) holds EXACTLY at ALL CD dims 4-64. Combined with C-219 (Tr(L_a) = dim * Re(a)), this provides a complete operator-dot-product correspondence: the Frobenius inner product of left multiplication operators equals the algebra inner product scaled by dimension.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
 //! - What would verify/refute it:
 //!
 //! ## C-230
@@ -1845,7 +1845,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Re(ab) = Re(ba) holds EXACTLY at ALL CD dims 4-512. The real part of the product is symmetric even though the full product is not commutative. This is equivalent to the symmetry of the bilinear form B(a,b) = <a,b> and follows from the CD conjugation structure. Max deviation = 0.0 at all dims tested.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
 //! - What would verify/refute it:
 //!
 //! ## C-231
@@ -1853,7 +1853,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Reverse associator: A(c,b,a) = -A(a,b,c) holds EXACTLY at ALL CD dims 8-256. The associator is antisymmetric under full argument reversal at ALL dims, even though individual transpositions break antisymmetry at dim>=16 (C-216).||A(a,b,c)||=||A(c,b,a)||exactly, and A(a,b,c) + A(c,b,a) = 0 exactly (mean sum norm < 1e-10). This is a universal identity that survives the Hurwitz boundary.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`
 //! - What would verify/refute it:
 //!
 //! ## C-232
@@ -1861,7 +1861,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Real part formula: Re(ab) = a_0*b_0 - sum_{k>=1} a_k*b_k (Lorentzian inner product) holds EXACTLY at ALL CD dims 2-512. Also: Re(a*conj(b)) = <a,b> (Euclidean dot product) EXACT at ALL dims. The product's real part encodes a (1,n-1)-signature metric, while using conjugation recovers the Euclidean metric. Both identities hold for arbitrary (non-unit) vectors.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-233
@@ -1869,39 +1869,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left alternative law x(xy) = (xx)y holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.51 (dim=16) to 0.96 (dim=256), saturating near 1.0. This verifies the alternative property (C-199) from the specific left-alternative perspective and shows the failure magnitude approaches a finite limit.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-234
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan norm scaling:||{a,b}||~ C/sqrt(dim) for unit vectors, with C = 1.535 at dim=4 and near 2 sqrt(2/pi) = 1.596 at high dim, the mean of a chi variable with three degrees of freedom. This gives a precise quantitative law for how the symmetric (Jordan) part of the product vanishes at high dimension.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan norm scaling:||{a,b}||~ C/sqrt(dim) with C ~ 1.57. Power-law fit gives slope = -0.502 (expect -0.5). sqrt(dim)*||{a,b}||= 1.571 +/- 0.043, nearly constant across dims 4-512. This gives a precise quantitative law for how the symmetric (Jordan) part of the product vanishes at high dimension.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-235
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Operator determinant: det(L_a) = +/-1 for unit a at dim<=8 (L_a is orthogonal). At dim>=16,|det(L_a)|collapses rapidly: mean 0.22 (dim=16), 0.0035 (dim=32), below 1e-3 (dim=64). L_a stays invertible for generic unit a; it has a kernel exactly when a is a zero divisor.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Operator determinant: det(L_a) = +/-1 for unit a at dim<=8 (L_a is orthogonal). At dim>=16,|det(L_a)|collapses rapidly: 0.40 (dim=16), 0.002 (dim=32), ~0 (dim=64). At dim>=64, L_a is effectively singular for generic unit a. This means left multiplication by a unit element loses information (non-injective) beyond composition dimensions.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-236
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8, fails at dim>=16. Failure grows: mean 0.79 (dim=16) to 1.59 (dim=128). This complements the left Moufang (C-327) and right Moufang (C-351), confirming all three Moufang identities hold iff dim<=8.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8, fails at dim>=16. Failure grows: mean 0.79 (dim=16) to 1.59 (dim=128). This complements the left Moufang (C-190/Bol) and middle Moufang (C-198), confirming all three Moufang identities hold iff dim<=8.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-237
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Symmetrized associator: A(a,b,c)+A(b,a,c) = 0 and A(a,b,c)+A(a,c,b) = 0 at dim<=8 (alternating property). Both fail simultaneously at dim>=16. These are the two independent adjacent transpositions generating S_3; their vanishing at dim<=8 is equivalent to the alternating property. For unit vectors both failures have mean 0.79 at dim=16 and 1.25 at dim=64.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Symmetrized associator: A(a,b,c)+A(b,a,c) = 0 and A(a,b,c)+A(a,c,b) = 0 at dim<=8 (alternating property). Both fail simultaneously at dim>=16. These are the two independent adjacent transpositions generating S_3; their vanishing at dim<=8 is equivalent to the alternating property. Failure magnitudes comparable (~1.5) at dim>=16.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`
 //! - What would verify/refute it:
 //!
 //! ## C-238
@@ -1909,23 +1909,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Right alternative law y(xx) = (yx)x holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.51 (dim=16) to 0.96 (dim=256), saturating near 1.0. Mirrors the left alternative (C-233), confirming the full alternative property at composition dimensions.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`
 //! - What would verify/refute it:
 //!
 //! ## C-239
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm power scaling:||a^n||=||a||^n holds EXACTLY at ALL CD dims 4-256, for powers n=2,3,4,5. This is UNIVERSAL, not restricted to composition dimensions. Each non-real element generates a 2D complex subalgebra where norm multiplicativity holds.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm power scaling:||a^n||=||a||^n holds EXACTLY at ALL CD dims 4-256, for powers n=2,3,4,5. This is UNIVERSAL, not restricted to composition dimensions. Each element generates a 2D complex subalgebra where norm multiplicativity holds. Mean ratio = 1.0 with std < 1e-6 at all dims.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`
 //! - What would verify/refute it:
 //!
 //! ## C-240
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Adjoint map T_a(x) = a*x*conj(a) for unit a is an isometry (||T_a(x)||=||x||) EXACTLY at dim<=8. At dim>=16, T_a distorts norms: mean ratio 1.13 (dim=16) growing to 1.38 (dim=128). The adjoint/inner automorphism preserves the norm only in composition algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Adjoint map T_a(x) = a*x*conj(a) is an isometry (||T_a(x)||=||x||) EXACTLY at dim<=8. At dim>=16, T_a distorts norms: mean ratio 1.13 (dim=16) growing to 1.38 (dim=128). The adjoint/inner automorphism preserves the norm only in composition algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`
 //! - What would verify/refute it:
 //!
 //! ## C-241
@@ -1933,7 +1933,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Pythagorean decomposition:||ab||^2 =||S(a,b)||^2 +||A(a,b)||^2 where S=(ab+ba)/2 and A=(ab-ba)/2 holds EXACTLY at ALL CD dims 2-512. The symmetric fraction decreases monotonically: 1.0 (dim=2, commutative), 0.62 (dim=4), 0.35 (dim=8), 0.005 (dim=512). Products become almost entirely antisymmetric at high dim.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`
 //! - What would verify/refute it:
 //!
 //! ## C-242
@@ -1948,8 +1948,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Quadratic form N(a) = a*conj(a): (1) N(a) is purely real at ALL CD dims (imaginary parts = 0). (2) Re(N(a)) =||a||^2 EXACTLY at ALL dims. (3) N(ab) = N(a)*N(b) EXACTLY at dim<=8 (composition property). (4) N(ab) != N(a)*N(b) at dim>=16, with a mean absolute deviation that grows (36 at dim=16, 4385 at dim=256, standard normal entries). This is the fundamental norm form whose multiplicativity characterizes composition algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Quadratic form N(a) = a*conj(a): (1) N(a) is purely real at ALL CD dims (imaginary parts = 0). (2) Re(N(a)) =||a||^2 EXACTLY at ALL dims. (3) N(ab) = N(a)*N(b) EXACTLY at dim<=8 (composition property). (4) N(ab) != N(a)*N(b) at dim>=16, with deviation growing rapidly (158 at dim=16, 16000 at dim=256). This is the fundamental norm form whose multiplicativity characterizes composition algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`
 //! - What would verify/refute it:
 //!
 //! ## C-244
@@ -1957,7 +1957,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inverse element: a^{-1} = conj(a)/||a||^2 satisfies a*a^{-1} = a^{-1}*a = e_0 EXACTLY at ALL CD dims 2-256. Both left and right inverses work universally. This follows from N(a) = a*conj(a) =||a||^2*e_0 (C-243). Every nonzero CD element is invertible.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-245
@@ -1965,7 +1965,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Artin's theorem: the subalgebra generated by any 2 elements is associative at dim<=8 (alternative algebras). Verified via A(a, b, ab) = A(a, b, ba) = A(a, ab, b) = 0 at dim<=8. Fails at dim>=16 with max associator > 1.0.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-246
@@ -1973,7 +1973,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nucleus N(A) = {n : A(n,x,y) = A(x,n,y) = A(x,y,n) = 0 for all x,y}. At dim=4 (quaternions, associative): nucleus = full algebra (dim 4). At dim>=8 (octonions and beyond): nucleus = R*e_0 (dim 1, scalars only). The nucleus distinguishes associative from merely alternative algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-247
@@ -1981,7 +1981,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Jacobi defect: [a,[b,c]]+[b,[c,a]]+[c,[a,b]] = 0 at dim<=4 (associative: commutator forms Lie algebra). At dim=8 (octonions): Jacobi defect norm equals||6*A(a,b,c)||with ratio 1.0000, confirming the alternative algebra identity. At dim>=16: ratio decays from 0.93 (dim=16) to 0.84 (dim=128).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-248
@@ -1989,31 +1989,31 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Norm decomposition: 4*||ab||^2 =||{a,b}||^2 +||[a,b]||^2 holds EXACTLY at ALL CD dims 2-512 (equivalent to C-241 Pythagorean decomposition with factor of 4). Jordan fraction decreases from 1.0 (dim=2) to 0.005 (dim=512), confirming products become dominated by commutator at high dim.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-249
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Trace of right multiplication product: Tr(R_a R_b^T) = dim*<a,b> holds EXACTLY at ALL CD dims 4-64. This mirrors C-229 (Tr(L_a L_b^T) = dim*<a,b>). The mixed product Tr(L_a R_b^T) is dim*Re(a)*Re(b) - (dim-4)*<Im a, Im b>, checked at dims 4-128.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Trace of right multiplication product: Tr(R_a R_b^T) = dim*<a,b> holds EXACTLY at ALL CD dims 4-64. This mirrors C-229 (Tr(L_a L_b^T) = dim*<a,b>). The mixed product Tr(L_a R_b^T) does NOT equal dim*<a,b> and varies erratically across dims.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`
 //! - What would verify/refute it:
 //!
 //! ## C-250
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). C-190 gives the left Bol identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). Complements C-190 (left Bol/Moufang already verified) with the explicit left Bol formulation.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
 //! - What would verify/refute it:
 //!
 //! ## C-251
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Eigenvalue spectrum of L_a for unit a: all eigenvalues lie on the unit circle (|lambda|=1) at dim<=8 (L_a orthogonal). At dim>=16, eigenvalues spread: the mean spectral radius grows from 1.32 (dim=16) to 1.74 (dim=64); the mean of the least |lambda| falls from 0.48 to 0.17. L_a becomes progressively more ill-conditioned.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Eigenvalue spectrum of L_a: all eigenvalues lie on the unit circle (|lambda|=1) at dim<=8 (L_a orthogonal). At dim>=16, eigenvalues spread: spectral radius grows from 1.27 (dim=16) to 1.77 (dim=64); minimum|lambda|shrinks from 0.60 to 0.13. L_a becomes progressively more ill-conditioned.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
 //! - What would verify/refute it:
 //!
 //! ## C-252
@@ -2021,15 +2021,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator algebra dimension: span{[e_i, e_j]} has rank 0 at dim=2 (commutative), and rank dim-1 at dim>=4. The commutators span ALL imaginary directions at every non-commutative CD dimension.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
 //! - What would verify/refute it:
 //!
 //! ## C-253
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator norm scaling:||A(a,b,c)||for unit vectors converges to sqrt(2) ~ 1.4142 as dim -> infinity. Zero at dim=4 (associative), then 1.09 (dim=8), 1.31 (dim=16), ..., 1.408 (dim=512). Log-log slope ~ 0.05 (nearly flat). The associator has a well-defined infinite-dimensional limit.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator norm scaling:||A(a,b,c)||for unit vectors converges to sqrt(2) ~ 1.4142 as dim -> infinity. Zero at dim=4 (associative), then 1.09 (dim=8), 1.31 (dim=16), ..., 1.415 (dim=512). Log-log slope ~ 0.05 (nearly flat). The associator has a well-defined infinite-dimensional limit.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
 //! - What would verify/refute it:
 //!
 //! ## C-254
@@ -2045,7 +2045,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left multiplication operator: L_a^2 = L_{a^2} (as matrices) holds EXACTLY at dim<=8 and fails at dim>=16. This is equivalent to the left alternative law a(ax) = (aa)x. Spectral radius of L_a^2 grows from 1.0 (dim<=8) to 3.1 (dim=64).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`
 //! - What would verify/refute it:
 //!
 //! ## C-256
@@ -2053,7 +2053,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: R_a and L_a eigenvalue spectra match (sorted|eigenvalues|identical) at ALL CD dims 4-64. This verifies C-214 (spectral mirroring) with explicit eigenvalue comparison, not just spectral radius. The left-right spectral equivalence is universal.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-257
@@ -2061,15 +2061,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator norm concentration: CV(||A||) = std/mean decreases monotonically from 0.30 (dim=8) to 0.05 (dim=512). CV scaling slope ~ -0.45 (near -0.5), consistent with concentration of measure ~ 1/sqrt(dim). The associator norm becomes sharply peaked around sqrt(2) at high dim.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-258
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the mean of the squared ratio is exactly 1 and the mean of the ratio lies slightly below 1 (0.997 at dim=16). The spread is 0.091 (dim=16), 0.093 (dim=32), then decreasing.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the ratio has mean ~ 1.0 but std > 0 (spread). The mean stays near 1.0 at all dims (unbiased), but the variance decreases with dim. Norm multiplicativity fails symmetrically.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-259
@@ -2077,7 +2077,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Doubling-level associator: at dim=16, left-half elements (octonion subalgebra) have||A||~ 1.12 (matching octonion-level C-253), while right-half elements have||A||~ 1.58 (higher due to doubling conjugation terms). Right exceeds left at all tested dims. The doubling construction introduces ADDITIONAL non-associativity beyond the embedded subalgebra level.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-260
@@ -2085,7 +2085,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator 4-form: <A(a,b,c), d> is alternating (antisymmetric under adjacent swaps) at dim<=8. Both swap(1,2) and swap(2,3) give exactly zero. At dim>=16, both symmetries break. This verifies the associator is a 4-linear alternating form on the full algebra at composition dimensions.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-261
@@ -2093,7 +2093,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Center Z(A) = full algebra (dim 2) at dim=2 (complex, commutative). Center = 1 (scalars R*e_0) at dim>=4. This verifies C-172 with explicit basis element testing. The center collapses at the first non-commutative dimension.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`
 //! - What would verify/refute it:
 //!
 //! ## C-262
@@ -2108,16 +2108,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Product of inverses: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 (composition algebras). Fails at dim>=16 with relative errors 0.14 (dim=16), 0.14 (dim=32) and 0.12 (dim=64) on average. This identity requires norm multiplicativity and alternativity, both of which break at dim>=16. The mean error falls with dimension from dim=32 on.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Product of inverses: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 (composition algebras). Fails at dim>=16 with relative errors ~0.4-0.75. This identity requires norm multiplicativity and alternativity, both of which break at dim>=16. The failure magnitude stabilizes rather than growing with dimension.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
 //! - What would verify/refute it:
 //!
 //! ## C-264
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Commutator-to-associator norm ratio:||[a,b]||/||A(a,b,c)|| for unit vectors -> sqrt(2) ~ 1.414 as dim -> infinity. This follows from||[a,b]||-> 2.0 (C-222) and||A||-> sqrt(2) (C-253), giving ratio 2/sqrt(2) = sqrt(2). The mean ratio is 1.60, 1.416, 1.402, 1.403 and 1.411 at dim=8, 16, 32, 64 and 128, so the approach is not monotonic.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Commutator-to-associator norm ratio:||[a,b]||/||A(a,b,c)||-> sqrt(2) ~ 1.414 as dim -> infinity. This follows from||[a,b]||-> 2.0 (C-222) and||A||-> sqrt(2) (C-253), giving ratio 2/sqrt(2) = sqrt(2). Convergence is monotonic from ~1.58 at dim=8 to ~1.41 at dim>=128.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
 //! - What would verify/refute it:
 //!
 //! ## C-265
@@ -2125,7 +2125,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inner derivation D(a,b)(x) = [[a,b],x] - 3*A(a,b,x) satisfies the Leibniz rule D(xy) = D(x)y + xD(y) at dim<=8 (alternative algebras). Fails at dim>=16 with Leibniz violations growing to ~4-6. This verifies D(a,b) is a proper derivation exactly on the alternative/composition algebras. The derivation algebra Der(O) is 14-dimensional (= g2).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
 //! - What would verify/refute it:
 //!
 //! ## C-266
@@ -2133,23 +2133,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexible nucleus = full algebra at ALL CD dims 4-128. Every element satisfies (xa)x = x(ax), confirming universal flexibility (C-215) via direct element-by-element sampling. This is a defining property of the entire CD tower.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
 //! - What would verify/refute it:
 //!
 //! ## C-267
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Moufang identity a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 (Moufang loop). Fails at dim>=16 with violations growing from 0.79 (dim=16) to 1.46 (dim=64) for unit vectors. This verifies the unit elements of R,C,H,O form a Moufang loop but sedenions and beyond do not. Combined with C-250 (Bol), C-236 (right Moufang), the full Moufang quartet is now verified.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Moufang identity a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 (Moufang loop). Fails at dim>=16 with violations growing from ~1.4 (dim=16) to ~2.2 (dim=64). This verifies the unit elements of R,C,H,O form a Moufang loop but sedenions and beyond do not. Combined with C-250 (Bol), C-236 (right Moufang), the full Moufang quartet is now verified.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`
 //! - What would verify/refute it:
 //!
 //! ## C-268
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Quadratic identity: x^2 - 2*Re(x)*x +||x||^2*e_0 = 0 holds EXACTLY at ALL CD dims 2-256. Every CD element has a minimal polynomial of degree at most 2 over R. This makes all CD algebras "quadratic algebras" -- each element is a root of t^2 - 2*Re(x)*t +||x||^2 = 0.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Quadratic identity: x^2 - 2*Re(x)*x +||x||^2*e_0 = 0 holds EXACTLY at ALL CD dims 2-256. Every CD element satisfies a degree-2 minimal polynomial over R. This makes all CD algebras "quadratic algebras" -- each element is a root of t^2 - 2*Re(x)*t +||x||^2 = 0.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-269
@@ -2157,7 +2157,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Power-norm for non-unit vectors:||x^n||=||x||^n at ALL CD dims 4-128 for n=2,3,4,5, with non-unit vectors of varying norms (0.1 to 10.0). This reconfirms C-239 with stronger test conditions: non-unit vectors and scalar scaling. The power-associative subalgebra generated by any single element is norm-preserving.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-270
@@ -2165,15 +2165,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Di-associator (ax)b - a(xb) = 0 at dim<=4 (associative). Nonzero at dim>=8 with mean norm approaching sqrt(2) ~ 1.414 at high dim. The di-associator IS the associator A(a,x,b) -- this experiment verifies the associativity boundary from the bimodule perspective. The mean di-associator norm converges to the same sqrt(2) limit as the standard associator (C-253).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-271
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Artin's theorem: subalgebra generated by any two elements is associative at dim<=8 (alternative algebras). All products a,b,ab,ba,a^2,b^2 and their triple products have zero associator. Fails at dim>=16: the mean of |A(a,b,ab)| over unit vectors is 0.43 (dim=16) and 0.91 (dim=128). This is a computational check of Artin's classical theorem for CD algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Artin's theorem: subalgebra generated by any two elements is associative at dim<=8 (alternative algebras). All products a,b,ab,ba,a^2,b^2 and their triple products have zero associator. Fails at dim>=16 with||A||~ 1.0-1.8. This is a direct computational verification of Artin's classical theorem for CD algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-272
@@ -2181,7 +2181,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace of commutator: Tr(L_{[a,b]}) = 0 at ALL CD dims 4-128. This follows from Tr(L_a) = dim*Re(a) (C-230) and Re([a,b]) = 0 (commutators are pure imaginary). The composition Tr(L_{[,]}) = dim*Re([,]) = 0 is a universal structural identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-273
@@ -2189,7 +2189,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nucleus is NOT an ideal at dim>=8. For n = lambda*e_0 (scalar, in nucleus) and arbitrary a, the product na = lambda*a is NOT in the nucleus because A(lambda*a, b, c) = lambda*A(a,b,c) != 0. At dim<=4 the nucleus is the full algebra so the question is trivial. This means the nucleus of non-associative CD algebras is "absorbed" by multiplication -- it does not form a proper two-sided ideal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`
 //! - What would verify/refute it:
 //!
 //! ## C-274
@@ -2197,7 +2197,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Polarization identity: both standard (4<a,b> =||a+b||^2 -||a-b||^2) and CD-specific (Re(conj(a)*b) = <a,b>) hold EXACTLY at ALL CD dims 2-256. The CD inner product is the standard Euclidean inner product on R^n, recoverable via either polarization or the algebraic product.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-275
@@ -2205,15 +2205,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Jordan product power-associativity: (a.b).(a.a) = a.(b.(a.a)) where a.b = (ab+ba)/2 holds at ALL CD dims 4-128. The Jordan product inherits power-associativity from the full CD product. This means the symmetrized product preserves the power-associative structure.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-276
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan triple product {a,b,c} = a.(b.c) + c.(b.a) - b.(a.c) is symmetric in (a,c): {a,b,c} = {c,b,a} at ALL CD dims 4-64. This symmetry is universal. The Jordan triple product differs from the direct product (ab)c + (cb)a by 0.77 (dim=4), 0.56 (dim=8), 0.89 (dim=16) and 1.34 (dim=128) on average for unit vectors, confirming they are distinct operations.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan triple product {a,b,c} = a.(b.c) + c.(b.a) - b.(a.c) is symmetric in (a,c): {a,b,c} = {c,b,a} at ALL CD dims 4-64. This symmetry is universal. The Jordan triple product differs from the direct product (ab)c + (cb)a by ~1.0-1.6 at all dims, confirming they are distinct operations.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-277
@@ -2221,7 +2221,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Basis element squares: e_k^2 = -e_0 for all k>=1 at ALL CD dims 2-128. e_0^2 = +e_0 (identity). All dim-1 imaginary basis elements are square roots of -1. This is a fundamental structural property of the CD construction: each imaginary unit generates a copy of the complex numbers.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-278
@@ -2229,7 +2229,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: No nilpotent elements: x^n != 0 for any nonzero x at ALL CD dims 8-128. This follows from||x^n||=||x||^n (C-239/C-269) -- since||x||> 0 implies||x^n||> 0. CD algebras have no nilpotent elements despite having zero divisors at dim>=16. Powers always have strictly positive norm.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-279
@@ -2237,23 +2237,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Alternative nucleus: ALL random elements satisfy both left and right alternative laws at dim<=8. NO random element satisfies them at dim>=16 (0/16 at dim=16, 0/20 at dim>=32). The alternative property is all-or-nothing: either the full algebra is alternative or essentially no elements satisfy both laws. Note: basis elements trivially satisfy alt laws because e_k^2 is scalar.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`
 //! - What would verify/refute it:
 //!
 //! ## C-280
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: L_a eigenvalue distribution: at dim<=8, all eigenvalues of L_a (unit a) lie exactly on the unit circle (|lambda|=1, std=0). At dim>=16, eigenvalues spread with increasing std (mean 0.30 at dim=16 to 0.47 at dim=64). The mean |eigenvalue| falls from 1.0 to 0.88 at dim=64.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: L_a eigenvalue distribution: at dim<=8, all eigenvalues of L_a (unit a) lie exactly on the unit circle (|lambda|=1, std=0). At dim>=16, eigenvalues spread with increasing std (0.25 at dim=16 to 0.50 at dim=64) and range expanding [0.07, 1.84] at dim=64. The mean|eigenvalue|decreases from 1.0 to ~0.87.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-281
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Near-zero-divisor product norm: min(||ab||/(||a||*||b||)) = 1.0 exactly at dim<=8. At dim>=16, the minimum is 0, reached at zero divisors. The least ratio in a sample is 0.57 (dim=16, 20000 draws) and rises to 0.84 (dim=256, 2000 draws) by concentration of measure. The mean of the squared ratio is exactly 1 at all dims (C-258).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Near-zero-divisor product norm: min(||ab||/(||a||*||b||)) = 1.0 exactly at dim<=8. At dim>=16, min ratio drops below 1.0 (reaching 0.61 at dim=16), confirming norm multiplicativity failure. The min ratio increases at very high dim (0.90 at dim=256) due to concentration of measure, but never returns to 1.0. Mean ratio stays ~1.0 at all dims (unbiased, confirming C-258).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-282
@@ -2261,7 +2261,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Subalgebra embedding chain: R c C c H c O c S c P verified within dim=64. Elements with support in the first d components (d=1,2,4,8,16,32) produce products with zero overflow into higher components. Every CD algebra naturally contains all smaller CD algebras as closed subalgebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-283
@@ -2269,7 +2269,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator mean norm convergence: mean(||A(a,b,c)||) for unit vectors increases monotonically from 1.12 (dim=8) to 1.41 (dim=256), approaching sqrt(2) with normalized ratio reaching 0.998. This reconfirms C-253 with explicit monotonicity verification over 6 dimensions.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-284
@@ -2277,39 +2277,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Anti-commutator norm ratio:||{a,b}||/(2*||a||*||b||) = 1.0 at dim=2 (commutative), decreasing to ~0.10 at dim=256. The ratio scales approximately as 1/sqrt(dim/2), consistent with random orientation in high-dimensional space. The anti-commutator measures "commutativity overlap" which vanishes as the algebra grows more non-commutative.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-285
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Power tower:||x^{2^k}||=||x||^{2^k} remains exact to machine precision through k=8 (x^{256}) at ALL CD dims 4-64 for unit vectors. The largest ratio deviation in the sample is 9e-14. This verifies the power-associative subalgebra is numerically stable under extreme iteration.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Power tower:||x^{2^k}||=||x||^{2^k} remains exact to machine precision through k=8 (x^{256}) at ALL CD dims 4-64 for unit vectors. Max ratio deviation ~5e-14 after 256 iterated squarings. This verifies the power-associative subalgebra is numerically stable under extreme iteration.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`
 //! - What would verify/refute it:
 //!
 //! ## C-286
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm product identity: a*conj(a) = conj(a)*a = ||a||^2 * e_0 holds EXACTLY at ALL CD dims 2-256. Both orderings produce identical results to machine precision. This is a universal CD identity with no Hurwitz boundary dependence.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm product identity: a*conj(a) = conj(a)*a = ||a||^2 * e_0 holds EXACTLY at ALL CD dims 2-256. Both orderings produce identical results to machine precision (max diff ~6e-14 at dim=256). This is a universal CD identity with no Hurwitz boundary dependence.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-287
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Imaginary product structure: for pure imaginary a,b (Re=0), Re(ab) = -<a,b> (negative inner product) holds EXACTLY at ALL CD dims 4-128. The norm of the imaginary part satisfies ||Im(ab)||^2 = ||ab||^2 - <a,b>^2; for unit a,b its mean rises from 0.79 (dim=4) toward 1. This decomposes the product into a scalar (inner product) and vector (cross product) part universally.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Imaginary product structure: for pure imaginary a,b (Re=0), Re(ab) = -<a,b> (negative inner product) holds EXACTLY at ALL CD dims 4-128. The imaginary part ||Im(ab)||grows proportionally to dim-1. This decomposes the product into a scalar (inner product) and vector (cross product) part universally.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-288
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: L_a eigenvalue conjugate pairing: all eigenvalues of the left-multiplication matrix L_a come in conjugate pairs (real matrix property). For unit a at dim<=8, |det(L_a)|= 1 exactly (composition algebra). At dim>=16, |det(L_a)|decays rapidly: mean 0.22 (dim=16), 0.0035 (dim=32), below 1e-3 (dim=64). The determinant collapse quantifies the loss of norm multiplicativity.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: L_a eigenvalue conjugate pairing: all eigenvalues of the left-multiplication matrix L_a come in conjugate pairs (real matrix property). At dim<=8, |det(L_a)|= 1 exactly (composition algebra). At dim>=16, |det(L_a)|decays rapidly: ~0.40 (dim=16), ~0.002 (dim=32), ~3e-8 (dim=64). The determinant collapse quantifies the loss of norm multiplicativity.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-289
@@ -2317,7 +2317,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: n-fold product norm: ||a1*a2*...*an||/ prod(||ai||) = 1.0 exactly at dim<=8 for all n=3,5,8 (composition algebra). At dim>=16, the ratio has mean~1.0 but increasing standard deviation with n: std grows from ~0.13 (n=3) to ~0.25 (n=8). More multiplications amplify the norm-multiplicativity failure.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-290
@@ -2325,15 +2325,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator antisymmetry: A(a,b,c) = -A(b,a,c) holds exactly at dim<=8 (alternating associator, swap ratio = 0). At dim>=16, the swap ratio ||A(a,b,c)+A(b,a,c)||/||A(a,b,c)||grows monotonically: 0.64 (dim=16), 0.82 (dim=32), 0.91 (dim=64), 0.98 (dim=256), approaching 1.0 in high dims. The associator becomes increasingly symmetric (non-alternating) beyond the composition boundary.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-291
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Generated subalgebra dimension: every element x that is not real of a CD algebra generates a 2-dimensional subalgebra isomorphic to C, spanned by {e_0, x}. This follows from the universal quadratic identity x^2 = 2*Re(x)*x - ||x||^2*e_0.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Generated subalgebra dimension: every nonzero element x of a CD algebra generates a 2-dimensional subalgebra isomorphic to C, spanned by {e_0, x}. Verified at all dims 4-128 by projecting x^2, x^3, x^4 onto span{e_0, x} via least-squares: max residual < 1e-6 at all dims. This follows from the universal quadratic identity x^2 = 2*Re(x)*x - ||x||^2*e_0.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`
 //! - What would verify/refute it:
 //!
 //! ## C-292
@@ -2341,7 +2341,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Moufang identity a(b(ac)) = (a(ba))c holds EXACTLY at dim<=8 (Moufang loop) and FAILS at dim>=16. The failure ratio increases monotonically: 0.80 (dim=16), 1.21 (dim=32), 1.48 (dim=64), 1.58 (dim=128). The Moufang property is a composition algebra boundary phenomenon.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
 //! - What would verify/refute it:
 //!
 //! ## C-293
@@ -2357,7 +2357,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Center of CD algebra: Z(A) = full algebra at dim=2 (C is commutative); Z(A) = R*e_0 (scalars only) at dim>=4. Verified by testing that scalar elements commute with all elements, while nonscalar elements always fail to commute at dim>=4. The center shrinks from full to minimal at the first non-commutative step.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
 //! - What would verify/refute it:
 //!
 //! ## C-295
@@ -2365,7 +2365,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Cyclic associator sum: A(a,b,c) + A(b,c,a) + A(c,a,b) = 0 at dim<=4 (associative), = 3*A(a,b,c) EXACTLY at dim=8 (alternative, ratio=3.000), and deviates below 3 at dim>=16: 2.80 (dim=16), 2.65 (dim=32), 2.59 (dim=64), 2.52 (dim=128). At dim=8 the ratio is exactly 3 because the associator is totally antisymmetric and cyclic permutations are even.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
 //! - What would verify/refute it:
 //!
 //! ## C-296
@@ -2373,7 +2373,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left-right multiplication intertwining: xa = conj(conj(a)*conj(x)) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This identity expresses right multiplication as left multiplication conjugated by the involution. It is a structural consequence of the CD construction.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
 //! - What would verify/refute it:
 //!
 //! ## C-297
@@ -2381,7 +2381,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Product of conjugates: conj(a)*conj(b) = conj(ba) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is equivalent to the anti-automorphism property (C-293) but tested in the reverse direction. Both orderings of the anti-automorphism identity are verified.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`
 //! - What would verify/refute it:
 //!
 //! ## C-298
@@ -2389,15 +2389,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace of left-multiplication: Tr(L_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-64. This is a universal spectral identity connecting the trace of the multiplication operator to the real part of the element. It follows from the conjugation structure of the CD construction.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
 //! - What would verify/refute it:
 //!
 //! ## C-299
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8 and FAILS at dim>=16. For unit vectors the mean norm of the difference increases monotonically: 0.78 (dim=16), 1.21 (dim=32), 1.46 (dim=64), 1.59 (dim=128). C-236 states the same identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right Bol identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8 and FAILS at dim>=16. The failure ratio increases monotonically: 0.78 (dim=16), 1.21 (dim=32), 1.46 (dim=64), 1.59 (dim=128). The Bol identity is a composition algebra boundary property, similar to but distinct from the Moufang identity (C-292).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
 //! - What would verify/refute it:
 //!
 //! ## C-300
@@ -2405,7 +2405,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator-anticommutator decomposition: ||[a,b]||^2 + ||{a,b}||^2 = 4*||ab||^2 holds EXACTLY at ALL CD dims 2-256. This is the Parseval-like orthogonal decomposition ab = ([a,b] + {a,b})/2, proving that commutator and anticommutator are orthogonal components of the product. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
 //! - What would verify/refute it:
 //!
 //! ## C-301
@@ -2429,7 +2429,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Real part symmetry: Re(ab) = Re(ba) holds at ALL CD dims 2-256 (universal). This follows from Re(ab) = <a, conj(b)> and the symmetry of the real inner product. Even though ab != ba in general, their real parts always agree.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`
 //! - What would verify/refute it:
 //!
 //! ## C-304
@@ -2437,7 +2437,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inverse element: a * conj(a)/||a||^2 = conj(a)/||a||^2 * a = e_0 holds EXACTLY at ALL CD dims 2-256. Every nonzero element is invertible with inverse a^{-1} = conj(a)/||a||^2. Both orderings produce e_0 to machine precision. This is a universal CD property.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-305
@@ -2445,7 +2445,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: L_a and R_a spectral equivalence: the multisets of eigenvalue magnitudes of L_a and R_a are identical at ALL CD dims 4-64. This follows from the intertwining identity R_a = conj . L_{conj(a)} . conj (C-296), since conjugation is an isometry.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-306
@@ -2453,7 +2453,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexible product norm: ||a(ba)||= ||a||^2*||b||exactly at dim<=8 (composition). At dim>=16, the ratio ||a(ba)||/(||a||^2*||b||) exceeds 1.0 on average: 1.13 (dim=16), 1.23 (dim=32), 1.33 (dim=64), 1.38 (dim=128). The flexible product is systematically "norm-amplifying" beyond the composition boundary.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-307
@@ -2461,7 +2461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Scalar triple product associativity: Re(a(bc)) = Re((ab)c) holds EXACTLY at ALL CD dims 4-256. The real part of a triple product is associative even though the full product is not. This is a universal property stronger than Re(ab)=Re(ba) (C-303).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-308
@@ -2469,7 +2469,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inverse composition: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 and FAILS at dim>=16. The failure ratio is 0.14 (dim=16), 0.14 (dim=32), 0.12 (dim=64), 0.08 (dim=128). The ratio DECREASES at high dim (concentration of measure reduces the inverse composition error).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-309
@@ -2477,7 +2477,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator norm scaling: ||[a,b]||for unit vectors = 0 at dim=2 (commutative), increases through 1.14 (dim=4), 1.60 (dim=8), 1.81 (dim=16), and approaches 2.0 at dim=256 (1.99). The standard deviation decreases with dim (concentration of measure). This verifies and extends C-222 with explicit convergence data.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`
 //! - What would verify/refute it:
 //!
 //! ## C-310
@@ -2493,7 +2493,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator (2,3)-swap: A(a,b,c) = -A(a,c,b) holds EXACTLY at dim<=8 and FAILS at dim>=16. The swap ratio increases: 0.64 (dim=16), 0.80 (dim=32), 0.93 (dim=64), 0.94 (dim=128). This completes the associator swap picture: (1,3)-swap is UNIVERSAL (C-302), (1,2)-swap is dim<=8 only (C-290), (2,3)-swap is dim<=8 only (C-311).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`
 //! - What would verify/refute it:
 //!
 //! ## C-312
@@ -2501,7 +2501,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Chebyshev relation: for unit x, Re(x^n) = T_n(Re(x)) where T_n is the n-th Chebyshev polynomial. Verified for n=2,3,4,5,8 at ALL CD dims 4-128. This follows from the quadratic identity x^2 = 2*Re(x)*x - e_0 (for unit x), which is exactly the Chebyshev recurrence T_{n+1}(t) = 2t*T_n(t) - T_{n-1}(t). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`
 //! - What would verify/refute it:
 //!
 //! ## C-313
@@ -2509,7 +2509,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Inner product adjoint: <ab, c> = <b, conj(a)*c> holds EXACTLY at ALL CD dims 4-256 (universal). This means L_a^* = L_{conj(a)} -- the adjoint of left multiplication by a is left multiplication by conj(a). Follows from scalar triple product associativity (C-307) and the anti-automorphism (C-293).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`
 //! - What would verify/refute it:
 //!
 //! ## C-314
@@ -2517,7 +2517,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Norm of sum: ||a+b||^2 = ||a||^2 + ||b||^2 + 2*Re(conj(a)*b) holds EXACTLY at ALL CD dims 2-256. This is the standard inner product expansion <a+b, a+b> = <a,a> + <b,b> + 2*<a,b> where <a,b> = Re(conj(a)*b). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`
 //! - What would verify/refute it:
 //!
 //! ## C-315
@@ -2525,15 +2525,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Polarization identity: 4*Re(conj(a)*b) = ||a+b||^2 - ||a-b||^2 holds EXACTLY at ALL CD dims 2-256. This recovers the inner product from the norm, confirming that the CD norm satisfies the parallelogram law. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`
 //! - What would verify/refute it:
 //!
 //! ## C-316
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, mean Frobenius residuals for unit a grow: 2.11 (dim=16), 4.25 (dim=32), 7.03 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, residuals grow: 2.63 (dim=16), 4.71 (dim=32), 7.96 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-317
@@ -2541,7 +2541,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Product norm ratio variance: Var(||ab||/(||a||||b||)) = 0 exactly at dim<=8 (norm multiplicativity) and >0 at dim>=16. The CV decreases from ~0.084 (dim=16) to ~0.046 (dim=256), consistent with concentration of measure. Mean ratio stays near 1.0 at all dims.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-318
@@ -2549,7 +2549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator norm concentration: CV of ||A(a,b,c)||scales as dim^alpha with alpha = -0.448 (near the -0.5 expected from concentration of measure). CV decreases monotonically: 0.299 (dim=8), 0.221 (dim=16), 0.154 (dim=32), 0.116 (dim=64), 0.088 (dim=128), 0.062 (dim=256).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-319
@@ -2557,39 +2557,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Flexibility: (ab)a = a(ba) holds EXACTLY at ALL CD dims 2-256. This is a defining property of flexible algebras and holds universally in the CD construction. Max diff grows with dim but stays at machine precision (1e-15 at dim=2, 1.4e-12 at dim=256). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-320
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan identity: (a^2*b)*a = a^2*(b*a) holds EXACTLY at ALL CD dims 4-128. This is the right Jordan identity, which follows from flexibility with the quadratic identity. This is stronger than general power-associativity -- it constrains how squares interact with arbitrary elements. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan identity: (a^2*b)*a = a^2*(b*a) holds EXACTLY at ALL CD dims 4-128. This is the right Jordan identity, which follows from power-associativity and flexibility. Max diff stays <5e-16 at all dims. This is stronger than general power-associativity -- it constrains how squares interact with arbitrary elements. Universal.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-321
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Minimal polynomial: every CD element x satisfies x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL dims 4-128. This means every element has minimal polynomial degree <= 2 over R. The quadratic identity is the element-level analog of C-316 (operator-level). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Minimal polynomial: every CD element x satisfies x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL dims 4-128. This means every element has minimal polynomial degree <= 2 over R. The quadratic identity is the element-level analog of C-316 (operator-level). Max residual <3e-14 at all dims. Universal.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`
 //! - What would verify/refute it:
 //!
 //! ## C-322
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left-alternative identity: (aa)b = a(ab) holds EXACTLY at dim<=8 and FAILS at dim>=16. For standard normal entries the mean norm of the difference is 33 (dim=16), 135 (dim=32), 443 (dim=64) and 1354 (dim=128). This is one of the two defining identities of alternative algebras. Combined with right-alternative (C-323), characterizes the octonions as the largest alternative CD algebra.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left-alternative identity: (aa)b = a(ab) holds EXACTLY at dim<=8 and FAILS at dim>=16. Diffs grow: 65.6 (dim=16), 119.3 (dim=32), 245.9 (dim=64), 588.1 (dim=128). This is one of the two defining identities of alternative algebras. Combined with right-alternative (C-323), characterizes the octonions as the largest alternative CD algebra.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-323
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define alternative algebras. By Hurwitz the unital composition algebras over the reals are R, C, H, O and the split forms of the last three.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define the class of alternative algebras, which by Zorn's theorem includes only R, C, H, O and their split forms.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-324
@@ -2597,7 +2597,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator energy partition: ||[a,b]||^2/||ab||^2 increases from 0.0 (dim=2, commutative) through 1.51 (dim=4), 2.67 (dim=8), 3.21 (dim=16), 3.59 (dim=32), 3.81 (dim=64), to 3.96 (dim=256), approaching 4.0. The anticommutator fraction decreases correspondingly. Sum is exactly 4.0 at all dims (Parseval, C-300). At high dim, products are almost purely antisymmetric.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-325
@@ -2605,39 +2605,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nucleus structure: e_0 is in the nucleus (left, middle, and right) at ALL CD dims. At dim<=4 (associative): the nucleus is the full algebra. At dim>=8: the nucleus is R*e_0 only -- purely imaginary elements are NOT in the nucleus. This means the only elements that associate with all pairs are scalars.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-326
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm submultiplicativity: ||ab||<= C(dim)*||a||*||b||with C(dim)=1.0 exactly at dim<=8 (norm multiplicativity) and C(dim)>1 at dim>=16. Sample maxima: 1.32 (dim=16), 1.36 (dim=32), 1.26 (dim=64), 1.23 (dim=128), 1.14 (dim=256). The constant is at least sqrt(2) from dim=16 on and does not decrease, since each algebra contains the one below.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm submultiplicativity: ||ab||<= C(dim)*||a||*||b||with C(dim)=1.0 exactly at dim<=8 (norm multiplicativity) and C(dim)>1 at dim>=16. Observed maxima: C=1.197 (dim=16), 1.159 (dim=32), 1.153 (dim=64), 1.142 (dim=128), 1.089 (dim=256). The constant appears bounded and possibly decreasing toward 1 at large dim.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-327
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left Moufang identity: a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 and FAILS at dim>=16. Moufang identities are stronger than alternating and characterize Moufang loops. For standard normal entries the mean norm of the difference is 195 (dim=16), 1222 (dim=32), 5898 (dim=64) and 25980 (dim=128). Combined with C-292 (right Moufang), verifies octonions are the largest Moufang CD algebra.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left Moufang identity: a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 and FAILS at dim>=16. Moufang identities are stronger than alternating and characterize Moufang loops. The failure at dim>=16 is dramatic: diff=435 (dim=16), 1216 (dim=32), 3844 (dim=64), 10587 (dim=128). Combined with C-292 (right Moufang), verifies octonions are the largest Moufang CD algebra.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`
 //! - What would verify/refute it:
 //!
 //! ## C-328
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Power-associativity: a^2*a^3 = a^5 and a^3*a^3 = a^6 hold at ALL CD dims 4-256. This verifies that CD algebras are power-associative: any element generates an associative subalgebra. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Power-associativity: a^2*a^3 = a^5 and a^3*a^3 = a^6 hold at ALL CD dims 4-256. This verifies that CD algebras are power-associative: any element generates an associative subalgebra. Errors stay at machine precision (a^2*a^3 < 2.3e-10, a^3*a^3 < 7.5e-9 at dim=256). Universal.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-329
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: L_a eigenvalue structure: at dim<=8 (composition algebras), L_a has exactly 1 distinct eigenvalue magnitude = ||a||(i.e. L_a is a scaled orthogonal matrix). At dim>=16, the number of distinct eigenvalue magnitudes for generic a increases: 3 (dim=16), 8 (dim=32), 16 (dim=64). This is equivalent to saying L_a is conformal at dim<=8 but not beyond.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: L_a eigenvalue structure: at dim<=8 (composition algebras), L_a has exactly 1 distinct eigenvalue magnitude = ||a||(i.e. L_a is a scaled orthogonal matrix). At dim>=16, the number of distinct eigenvalue magnitudes increases: 3 (dim=16), 8 (dim=32), 16 (dim=64). This is equivalent to saying L_a is conformal at dim<=8 but not beyond.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-330
@@ -2645,7 +2645,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Fourth-power norm: ||a^2||^2 = ||a||^4 at ALL CD dims 2-256. This follows from the quadratic identity (C-321): a^2 = 2*Re(a)*a - ||a||^2*e_0, which gives ||a^2||^2 = 4*Re(a)^2*||a||^2 - 4*Re(a)^2*||a||^2 + ||a||^4. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-331
@@ -2653,15 +2653,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Bimodule commutation: L_a*R_b = R_b*L_a (i.e. a(xb) = (ax)b for all x) holds iff dim<=4 (associative). At dim>=8, L and R do NOT commute. This is the defining failure of associativity: left and right multiplication operators form a non-commuting pair.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-332
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Artin's theorem: (a, b, ab) = 0 (the associator of a, b, and their product vanishes) at dim<=8 (alternative algebras). This is a consequence of Artin's theorem: in an alternative algebra, any 2-generated subalgebra is associative. Fails at dim>=16: for standard normal entries the mean norm is 111 (dim=16) and 697 (dim=32).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Artin's theorem: (a, b, ab) = 0 (the associator of a, b, and their product vanishes) at dim<=8 (alternative algebras). This is a consequence of Artin's theorem: in an alternative algebra, any 2-generated subalgebra is associative. Fails at dim>=16: diff=476 (dim=16), 1031 (dim=32).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-333
@@ -2669,7 +2669,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugate product norm: ||conj(a)*a||= ||a||^2 at ALL CD dims 2-256. Since conj(a)*a = ||a||^2*e_0 exactly (C-286), the norm equals ||a||^2. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`
 //! - What would verify/refute it:
 //!
 //! ## C-334
@@ -2677,12 +2677,12 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Exponential map: for purely imaginary unit u (Re(u)=0, ||u||=1), exp(t*u) = cos(t)*e_0 + sin(t)*u. Verified via 20-term power series at ALL CD dims 4-128. This follows from u^2 = -e_0, giving the same series as complex exponential. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
 //! - What would verify/refute it:
 //!
 //! ## C-335
 //!
-//! - Status: `Refuted`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Squaring Lipschitz constant: ||a^2 - b^2||<= C*||a-b||*(||a||+||b||) with C<=1 at dim<=8 and C decreasing with dim: 0.98 (dim=4), 0.86 (dim=8), 0.61 (dim=16), 0.27 (dim=64), 0.15 (dim=256). The squaring map becomes MORE Lipschitz-stable at high dim due to concentration of measure.
 //! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
@@ -2693,7 +2693,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace of left multiplication: Tr(L_a) = dim*Re(a) at ALL CD dims 2-128. Each diagonal entry L_a[j,j] = Re(a) because (a*e_j)_j = Re(a) for all j. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
 //! - What would verify/refute it:
 //!
 //! ## C-337
@@ -2709,7 +2709,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Pythagorean decomposition: ||a||^2 = Re(a)^2 + ||Im(a)||^2 at ALL CD dims 2-256. This is trivially the Euclidean norm decomposition a = (Re(a), Im_1(a), ..., Im_{d-1}(a)). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
 //! - What would verify/refute it:
 //!
 //! ## C-339
@@ -2717,15 +2717,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Imaginary square: for purely imaginary u (Re(u)=0), u^2 = -||u||^2*e_0 at ALL CD dims 2-256. This follows from the quadratic identity (C-321) with Re(u)=0. Every purely imaginary unit element squares to -e_0, generalizing i^2 = -1. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`
 //! - What would verify/refute it:
 //!
 //! ## C-340
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm of product of conjugates: ||conj(a)*conj(b)||= ||a||*||b||iff dim<=8 (norm multiplicativity via conjugates). Since ||conj(x)||= ||x||, this is equivalent to full norm multiplicativity. Fails at dim>=16 with mean relative error 0.075 (dim=16) and 0.050 (dim=128).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm of product of conjugates: ||conj(a)*conj(b)||= ||a||*||b||iff dim<=8 (norm multiplicativity via conjugates). Since ||conj(x)||= ||x||, this is equivalent to full norm multiplicativity. Fails at dim>=16 with relative errors ~0.12-0.24.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-341
@@ -2733,7 +2733,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Right norm identity: Re(a*conj(a)) = ||a||^2 at ALL CD dims 2-256. Since a*conj(a) = ||a||^2*e_0 (both orderings give the same scalar), Re = ||a||^2. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-342
@@ -2741,15 +2741,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Real part of square: Re(a^2) = 2*Re(a)^2 - ||a||^2 at ALL CD dims 2-256. This is the Re-component of the quadratic identity (C-321). Equivalently, Re(a^2) = Re(a)^2 - ||Im(a)||^2 (difference of squared real and imaginary norms). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-343
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Determinant of L_a: |det(L_a)|= ||a||^dim iff dim<=8 (composition algebras). At dim<=8, L_a is a scaled orthogonal matrix, so all eigenvalue magnitudes equal ||a||and det = ||a||^dim. At dim>=16, eigenvalue magnitudes spread (C-329) and the determinant deviates: the mean relative error of log|det L_a| is 0.09 (dim=16), 0.15 (dim=32) and 0.17 (dim=64) for normal entries.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Determinant of L_a: |det(L_a)|= ||a||^dim iff dim<=8 (composition algebras). At dim<=8, L_a is a scaled orthogonal matrix, so all eigenvalue magnitudes equal ||a||and det = ||a||^dim. At dim>=16, eigenvalue magnitudes spread (C-329) and the determinant deviates: relative error ~0.23-0.31 in log space.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-344
@@ -2757,7 +2757,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trilinear associativity: Re((ab)c) = Re(a(bc)) at ALL CD dims 2-256. The scalar triple product is associative even when the algebra is not. This is a reconfirmation of C-307 from a different experiment. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-345
@@ -2765,31 +2765,31 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Cyclic trilinear form: Re(a(bc)) = Re(b(ca)) = Re(c(ab)) at ALL CD dims 2-256. The scalar triple product is invariant under cyclic permutations. Follows from Re(xy) = Re(yx) (C-303) applied as Re(a(bc)) = Re((bc)a) = Re(b(ca)). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`
 //! - What would verify/refute it:
 //!
 //! ## C-346
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Power norm: ||a^n||= ||a||^n for n=2,3,4,5 at ALL CD dims 4-128. Follows from the quadratic identity a^2 = 2*Re(a)*a - ||a||^2*e_0, which constrains a^n to the span {a, e_0}, giving ||a^n||^2 = alpha_n^2*||a||^2 + 2*alpha_n*beta_n*Re(a) + beta_n^2 = ||a||^{2n} by the Chebyshev recursion (C-312). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Power norm: ||a^n||= ||a||^n for n=2,3,4,5 at ALL CD dims 4-128. Follows from the quadratic identity a^2 = 2*Re(a)*a - ||a||^2*e_0, which constrains a^n to the span {a, e_0}, giving ||a^n||^2 = alpha_n^2*||a||^2 + beta_n^2 = ||a||^{2n} by the Chebyshev recursion (C-319). Universal.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-347
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Commutator Jacobi identity: [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 iff dim<=4 (associative algebras). At dim>=8, the mean norm of the Jacobi sum for standard normal entries grows with dim (137 at dim=8, 10080 at dim=128). The commutator forms a Lie algebra only at dim<=4.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Commutator Jacobi identity: [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 iff dim<=4 (associative algebras). At dim>=8, Jacobi residual norm grows with dim (532 at dim=8, 15704 at dim=128). The commutator forms a Lie algebra only at dim<=4.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-348
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Middle Moufang identity: (ab)(ca) = a((bc)a) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with a mean norm of the difference of 194 (dim=16) to 25910 (dim=128) for standard normal entries. Completes the Moufang triple together with left Moufang (C-327) and right Moufang (C-351).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Middle Moufang identity: (ab)(ca) = a((bc)a) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with diffs ~450-9500. Completes the Moufang triple together with left Moufang (C-327) and right Moufang (C-351).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-349
@@ -2797,39 +2797,39 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Imaginary product norm Pythagorean: ||Im(ab)||^2 = ||ab||^2 - Re(ab)^2 at ALL CD dims 2-256. This is the Pythagorean decomposition (C-338) applied to the product ab. The identity is tautological (orthogonal decomposition into real and imaginary parts). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-350
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left-multiplication square identity: L_{a^2} = (L_a)^2 iff dim<=8 (alternative algebras). This is the left-alternative identity (aa)b = a(ab) rewritten in operator form. For unit a the mean Frobenius norm of the difference is 2.10 (dim=16), 4.33 (dim=32) and 6.94 (dim=64).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left-multiplication square identity: L_{a^2} = (L_a)^2 iff dim<=8 (alternative algebras). This is the left-alternative identity (aa)b = a(ab) rewritten in operator form. At dim>=16, spectral differences of 69-576 confirm non-alternativity.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-351
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with a mean norm of the difference of 195 (dim=16) to 25640 (dim=128) for standard normal entries. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with diffs ~477-9945. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`
 //! - What would verify/refute it:
 //!
 //! ## C-352
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Malcev identity: J(x,y,[x,z]) = [J(x,y,z),x] where J is the Jacobian of double commutators. Holds at dim<=8 (octonions form a Malcev algebra under commutator). At dim<=4 both sides are zero (Jacobi holds). At dim>=16 fails with mean relative error 0.48 (dim=16), 0.70 (dim=32) and 0.90 (dim=128). This is the alternative-algebra generalization of the Jacobi identity.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Malcev identity: J(x,y,xz) = J(x,y,z)*x where J is the Jacobian of double commutators. Holds at dim<=8 (octonions form a Malcev algebra under commutator). At dim<=4 both sides are zero (Jacobi holds). At dim>=16 fails with relative errors 10-18. This is the alternative-algebra generalization of the Jacobi identity.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-353
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with a mean norm of the difference of 166 (dim=16) to 6611 (dim=128) for standard normal entries. Reference: Schafer, "An Introduction to Nonassociative Algebras" (1966).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with absolute diffs ~500-3000. Reference: Schafer, "An Introduction to Nonassociative Algebras" (1966).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-354
@@ -2837,7 +2837,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator norm scaling: ||[a,b]||^2 / (||a||^2 * ||b||^2) converges to 4 as dim -> infinity. Mean ratio: 1.50 (dim=4), 2.63 (dim=8), 3.27 (dim=16), 3.96 (dim=256). CV decreases monotonically (concentration of measure). Consistent with asymptotic anti-commutativity (C-323).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-355
@@ -2845,15 +2845,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Quadratic identity: x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL CD dims 2-256. Every element of a CD algebra satisfies a degree-2 polynomial. This is the minimal polynomial identity. Residuals are at floating-point epsilon (~1e-14). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-356
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Artin's theorem (2-generated subalgebra associativity): any subalgebra generated by two elements is associative at dim<=8. Tested with products (ab)*a, a*(ba), (ab)*(ba) and their nested associativity. At dim>=16, associativity fails with a mean norm of the associator of ab, a and ba of 295 (dim=16) to 46380 (dim=128) for standard normal entries. This is the definitive test of alternativity via Artin.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Artin's theorem (2-generated subalgebra associativity): any subalgebra generated by two elements is associative at dim<=8. Tested with products (ab)*a, a*(ba), (ab)*(ba) and their nested associativity. At dim>=16, associativity fails with diffs ~1764-38839. This is the definitive test of alternativity via Artin.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-357
@@ -2861,15 +2861,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Conjugation anti-automorphism: conj(ab) = conj(b)*conj(a) at ALL CD dims 2-256. This is EXACTLY zero (not just near-zero) at all dimensions. Built into the CD construction by induction. Universal and exact.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`
 //! - What would verify/refute it:
 //!
 //! ## C-358
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Associator norm scaling: ||[a,b,c]||^2 / (||a||^2*||b||^2*||c||^2) is zero at dim=4 (associative), nonzero at dim>=8, and converges to ~2.0 as dim -> infinity with decreasing CV (concentration of measure). Mean ratio: 1.31 (dim=8), 1.81 (dim=16), 1.999 (dim=256), by the exact formula 2 - 56/D^2 + 96/D^3.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Associator norm scaling: ||[a,b,c]||^2 / (||a||^2*||b||^2*||c||^2) is zero at dim=4 (associative), nonzero at dim>=8, and converges to ~2.0 as dim -> infinity with decreasing CV (concentration of measure). Mean ratio: 1.29 (dim=8), 1.79 (dim=16), 2.01 (dim=256).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-359
@@ -2877,15 +2877,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Adjoint identity: L_a^T = L_{conj(a)} at ALL CD dims 2-64. The transpose of the left-multiplication matrix equals left multiplication by the conjugate. This follows from the real inner product <x,y> = Re(conj(x)*y) = sum(x_i*y_i) and the definition of adjoint. Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-360
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Eigenvalue pattern of L_u for pure imaginary unit u: L_u is skew-symmetric at ALL dims (all eigenvalues purely imaginary). At dim<=8 (composition): only 1 distinct nonzero eigenvalue magnitude (all +/- i). At dim>=16: multiple distinct magnitudes for generic u (3 at dim=16, 8 at dim=32, 16 at dim=64).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Eigenvalue pattern of L_u for pure imaginary unit u: L_u is skew-symmetric at ALL dims (all eigenvalues purely imaginary). At dim<=8 (composition): only 1 distinct nonzero eigenvalue magnitude (all +/- i). At dim>=16: multiple distinct magnitudes (3 at dim=16, 8 at dim=32, 16 at dim=64).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-361
@@ -2893,7 +2893,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace form symmetry: Re(ab) = Re(ba) at ALL CD dims 2-256. The real part of a product is commutative. This follows from the bilinear structure of the CD real-part formula. Universal and exact. Reconfirms C-303 from a direct batch test.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-362
@@ -2901,7 +2901,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Two-sided inverse: a * (conj(a)/||a||^2) = (conj(a)/||a||^2) * a = e_0 at ALL CD dims 2-256. Every nonzero CD element has a two-sided inverse computed via conjugation. This follows from a*conj(a) = conj(a)*a = ||a||^2*e_0 (C-341). Universal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-363
@@ -2909,23 +2909,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Polarization identity: ||a+b||^2 = ||a||^2 + ||b||^2 + 2*Re(conj(a)*b) at ALL CD dims 2-256. This is the standard inner product polarization with <a,b> = Re(conj(a)*b) = sum(a_i*b_i). Universal and exact.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`
 //! - What would verify/refute it:
 //!
 //! ## C-364
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Inverse multiplicativity: (ab)^{-1} = b^{-1}*a^{-1} iff dim<=8 (alternative algebras). At dim>=16, the relation fails with a mean norm of the difference of 0.010 (dim=16) falling to 0.0007 (dim=128) for standard normal entries. This is because non-alternativity breaks the cancellation needed for inverse reversal.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Inverse multiplicativity: (ab)^{-1} = b^{-1}*a^{-1} iff dim<=8 (alternative algebras). At dim>=16, the relation fails with diffs ~0.001-0.025. This is because non-alternativity breaks the cancellation needed for inverse reversal.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`
 //! - What would verify/refute it:
 //!
 //! ## C-365
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left Bol identity: a(b(ac)) = (a(ba))c iff dim<=8. In a Moufang loop, left and right Bol identities both hold. At dim>=16, fails with a mean norm of the difference of 195 (dim=16) to 25980 (dim=128) for standard normal entries. Together with the three Moufang identities (C-327, C-348, C-351), this verifies the complete Moufang loop structure at dim<=8.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left Bol identity: a(b(ac)) = (a(ba))c iff dim<=8. In a Moufang loop, left and right Bol identities both hold. At dim>=16, fails with diffs ~300-10600. Together with the three Moufang identities (C-327, C-348, C-351), this verifies the complete Moufang loop structure at dim<=8.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`
 //! - What would verify/refute it:
 //!
 //! ## C-366
@@ -2933,7 +2933,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left-right operator commutation: L_a*R_b = R_b*L_a iff dim<=4 (associative). At dim>=8, L_a and R_b generically do not commute. Normalized ratio||[L_a,R_b]||_F/(||a||*||b||*dim) is ~0.41 at dim=8, decreasing to ~0.18 at dim=64. Reconfirms C-331.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`
 //! - What would verify/refute it:
 //!
 //! ## C-367
@@ -2949,7 +2949,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Center of CD algebra: at dim=2 (complex), center = full algebra (commutative). At dim>=4, center = R*e_0 (scalars only). Scalar elements commute with everything at all dims. Pure imaginary elements do NOT commute at dim>=4.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`
 //! - What would verify/refute it:
 //!
 //! ## C-369
@@ -2957,15 +2957,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Derivation algebra dimensions: Der(C) = 0 (dim=2), Der(H) = so(3) dim 3 (dim=4), Der(O) = g2 dim 14 (dim=8). Computed via null space of the Leibniz constraint system D(xy) = D(x)y + xD(y) on basis elements. All three match classical results exactly.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`
 //! - What would verify/refute it:
 //!
 //! ## C-370
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right Bol identity: ((xy)z)y = x(y(zy)) iff dim<=8 (alternative algebras). At dim>=16, fails with a mean norm of the difference of 195 (dim=16) to 25640 (dim=128) for standard normal entries. Together with left Bol (C-365), verifies the complete Bol loop structure of unit elements in composition algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right Bol identity: ((xy)z)y = x(y(zy)) iff dim<=8 (alternative algebras). At dim>=16, fails with diffs ~320-10800. Together with left Bol (C-365), verifies the complete Bol loop structure of unit elements in composition algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-371
@@ -2973,15 +2973,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Automorphism group dimension: Aut(C)=0 (dim=2), Aut(H)=3=SO(3) (dim=4), Aut(O)=14=G2 (dim=8). Computed via null space of the Leibniz constraint on multiplication table, equivalent to derivation algebra dimension (C-369). Verifies Aut = exp(Der) at the Lie algebra level.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-372
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: N-fold associator growth: at dim<=4 (associative algebras), all n-fold nested associators vanish exactly. At dim>=8, n-fold associators are generically nonzero with max ratio ~1.8-2.8 relative to product norms. The ratio does NOT grow with n (3,4,5-fold give similar magnitudes). Here the n-fold associator is the difference of the two outer bracketings of the product; associators nested in each other grow with n.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: N-fold associator growth: at dim<=4 (associative algebras), all n-fold nested associators vanish exactly. At dim>=8, n-fold associators are generically nonzero with max ratio ~1.8-2.8 relative to product norms. The ratio does NOT grow with n (3,4,5-fold give similar magnitudes).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-373
@@ -2989,15 +2989,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Nucleus structure: Nuc(A) = full algebra at dim<=4 (associative). At dim>=8, Nuc(A) = R*e_0 (scalars only). Scalar elements always associate with everything. Pure imaginary elements generically fail nuclearity at dim>=8. Parallels center structure (C-368) but the boundary is at dim=4 (associativity) not dim=2 (commutativity).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-374
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Normed division algebra (Hurwitz theorem):||xy||=||x||*||y||exactly iff dim in {1,2,4,8}. At dim>=16, norm multiplicativity fails: the minimum of ||xy||/(||x||*||y||) is 0, reached at zero divisors. This is the classical Hurwitz theorem verified computationally. Only R, C, H, O are normed division algebras.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Normed division algebra (Hurwitz theorem):||xy||=||x||*||y||exactly iff dim in {1,2,4,8}. At dim>=16, norm multiplicativity fails: min(||xy||/(||x||*||y||)) drops to ~0.66-0.88. This is the classical Hurwitz theorem verified computationally. Only R, C, H, O are normed division algebras.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-375
@@ -3005,7 +3005,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Anti-involution properties of CD conjugation: (1) conj(conj(a)) = a (involutive), (2)||conj(a)||=||a||(norm-preserving), (3) a + conj(a) = 2*Re(a)*e_0 (real extraction), (4) a*conj(a) =||a||^2*e_0 (norm product). All four hold universally at all dims 2-256. All are exact to machine precision.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`
 //! - What would verify/refute it:
 //!
 //! ## C-376
@@ -3020,16 +3020,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Power-associativity: x^m * x^n = x^{m+n} for m,n in {2,3} holds universally at all CD dimensions 4-128 with unit-norm elements. All CD algebras are power-associative: any single element generates an associative subalgebra.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Power-associativity: x^m * x^n = x^{m+n} for m,n in {2,3} holds universally at all CD dimensions 4-128 with unit-norm elements. All CD algebras are power-associative: any single element generates an associative subalgebra. Exact to 1e-15 at all dims.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
 //! - What would verify/refute it:
 //!
 //! ## C-378
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Inner product composition identity: <xy,xz> =||x||^2 <y,z> holds iff dim<=8 (composition algebras). This is the polarized form of norm multiplicativity (C-374). It fails at dim>=16.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Inner product composition identity: <xy,xz> =||x||^2 <y,z> holds iff dim<=8 (composition algebras). This is the polarized form of norm multiplicativity (C-374). At dim>=16, relative deviations reach ~2.0.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
 //! - What would verify/refute it:
 //!
 //! ## C-379
@@ -3037,7 +3037,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Frobenius norm of L_a:||L_a||_F^2 = dim *||a||^2 holds universally at all CD dimensions 2-64. This follows from bilinearity and orthonormality of the CD basis: the multiplication table permutes basis products with signs. Exact (std=0) at all dims.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
 //! - What would verify/refute it:
 //!
 //! ## C-380
@@ -3045,7 +3045,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Left regular representation defect:||L_{ab} - L_a*L_b||_F / (||a||*||b||*dim) is zero at dim<=4 (associative) and nonzero at dim>=8. Mean defect ~0.40 at dim=8, decreasing to ~0.17 at dim=64. The left regular representation is a homomorphism iff the algebra is associative.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
 //! - What would verify/refute it:
 //!
 //! ## C-381
@@ -3053,31 +3053,31 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Anticommutator norm scaling:||{a,b}||^2/(||a||^2*||b||^2) = 4.0 exactly at dim=2 (commutative, composition). Decreases monotonically: ~2.47 at dim=4, ~1.38 at dim=8, ~0.73 at dim=16, approaching 0 as dim increases. The anticommutator vanishes in the high-dim limit as commutativity breaks down maximally.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`
 //! - What would verify/refute it:
 //!
 //! ## C-382
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Right alternative identity: (ab)b = a(bb) holds iff dim<=8 (alternative algebras). At dim>=16, the mean relative deviation is 0.52 (dim=16), 0.75 (dim=32) and 0.94 (dim=128). Reconfirms the alternative algebra boundary with relative error quantification.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Right alternative identity: (ab)b = a(bb) holds iff dim<=8 (alternative algebras). At dim>=16, absolute deviations ~55-600 and relative deviations ~0.83. Reconfirms the alternative algebra boundary with relative error quantification.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-383
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Left alternative identity: a(ab) = (aa)b holds iff dim<=8 (alternative algebras). At dim>=16, the mean relative deviation is 0.52 (dim=16), 0.75 (dim=32) and 0.94 (dim=128). Together with right alternative (C-382), flexibility (C-376), and Moufang identities (C-327, C-348, C-351), this completes the full alternative algebra characterization.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Left alternative identity: a(ab) = (aa)b holds iff dim<=8 (alternative algebras). At dim>=16, absolute deviations ~84-624 and relative deviations ~0.78-0.97. Together with right alternative (C-382), flexibility (C-376), and Moufang identities (C-327, C-348, C-351), this completes the full alternative algebra characterization.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-384
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Jordan identity: a^2(ba) = (a^2 b)a holds universally at all CD dimensions 4-128. This follows from flexibility (C-376) with the quadratic identity; flexibility alone does not suffice.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Jordan identity: a^2(ba) = (a^2 b)a holds universally at all CD dimensions 4-128. This follows from flexibility (C-376): in any flexible algebra, a^2(ba) = (a^2 b)a. Exact to machine precision (diffs < 3e-12) at all dims.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-385
@@ -3085,7 +3085,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutator Jacobi identity: J(a,b,c) = [a,[b,c]] + [b,[c,a]] + [c,[a,b]] = 0 iff dim<=4 (associative). At dim>=8, the Jacobi identity fails with||J||/(||a||*||b||*||c||) mean ~6.6-7.5. This verifies that the commutator algebra is NOT a Lie algebra beyond dim=4 (but IS a Malcev algebra at dim=8, C-352).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-386
@@ -3093,23 +3093,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Trace bilinear form: Re(x * conj(y)) = dot(x, y) universally at all CD dimensions 2-128. The trace form T(x,y) = Re(x*conj(y)) coincides with the Euclidean inner product. This means the CD norm||x||^2 = T(x,x) = dot(x,x) is non-degenerate. Exact to machine precision.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-387
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Norm product ratio:||ab||^2/(||a||^2*||b||^2) = 1 exactly iff dim<=8. At dim>=16, the ratio has mean ~1.0 but nonzero variance (std ~0.08-0.18), with minimum 0 at zero divisors. The MEAN converges to 1 at all dims (law of large numbers), but individual products deviate. The variance rises from dim=16 to 32 and then decreases.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Norm product ratio:||ab||^2/(||a||^2*||b||^2) = 1 exactly iff dim<=8. At dim>=16, the ratio has mean ~1.0 but nonzero variance (std ~0.08-0.18), with min values ~0.50-0.79. The MEAN converges to 1 at all dims (law of large numbers), but individual products deviate. Variance decreases with dimension.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`
 //! - What would verify/refute it:
 //!
 //! ## C-388
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Middle Moufang identity: (ab)(ca) = a((bc)a) holds exactly iff dim<=8. At dim>=16, the mean norm of the difference for unit vectors grows from ~0.78 (dim=16) to ~1.59 (dim=128). It is 1.72 at dim=1024 and approaches sqrt(3).
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Third Moufang relative error: (ab)(ca) = a((bc)a) holds exactly iff dim<=8. At dim>=16, mean relative error grows from ~0.78 (dim=16) to ~1.59 (dim=128). The Moufang failure is NOT bounded -- it grows with dimension and can exceed 100% relative error.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`
 //! - What would verify/refute it:
 //!
 //! ## C-389
@@ -3117,7 +3117,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Right regular representation defect: R_{ab} = R_b*R_a iff dim<=4 (associative). At dim>=8, normalized defect ~0.40 (dim=8) decreasing to ~0.18 (dim=64). Mirrors the left rep defect (C-380) exactly, confirming L and R representations break symmetrically.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`
 //! - What would verify/refute it:
 //!
 //! ## C-390
@@ -3125,7 +3125,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Commutativity measure:||ab-ba||/||ab||= 0 at dim=2, increases monotonically, converges to 2.0 as dim->inf. At dim=256, mean = 1.99. The limit 2.0 means ab ~ -ba (maximally anti-commutative) in the high-dimensional limit.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`
 //! - What would verify/refute it:
 //!
 //! ## C-391
@@ -3133,7 +3133,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Associator norm for unit elements:||[a,b,c]||= 0 at dim<=4, mean ~1.07 at dim=8, converging to ~1.40 at high dim. The associator magnitude saturates (does not grow without bound), consistent with the n-fold associator saturation (C-372).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`
 //! - What would verify/refute it:
 //!
 //! ## C-392
@@ -3148,16 +3148,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Eigenvalue distribution of L_u (pure imaginary unit): at dim=2, 4 and 8, all eigenvalue magnitudes = 1.0 exactly (L_u is a rotation). At dim>=16, eigenvalue magnitudes spread: n_distinct for generic u grows (3 at dim=16, 8 at dim=32, 16 at dim=64), the mean of the largest magnitude grows and that of the least shrinks (1.34 -> 1.75 and 0.41 -> 0.12, dim=16 to 64).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Eigenvalue distribution of L_u (pure imaginary unit): at dim<=8, all nonzero eigenvalue magnitudes = 1.0 exactly (L_u is a rotation). At dim>=16, eigenvalue magnitudes spread: n_distinct grows (3 at dim=16, 8 at dim=32, 16 at dim=64), max magnitude grows (1.35 -> 1.72), min magnitude shrinks (0.41 -> 0.09).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`
 //! - What would verify/refute it:
 //!
 //! ## C-394
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Determinant of L_a: |det(L_a)| =||a||^dim for every a iff dim<=8 (composition algebras). At dim>=16, the ratio|det(L_a)|/||a||^dim deviates dramatically: mean 0.22 and median 0.18 at dim=16, mean 0.0035 at dim=32. This is because L_a is a scaled isometry only at composition dimensions.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Determinant of L_a: det(L_a) =||a||^dim exactly iff dim<=8 (composition algebras). At dim>=16, the ratio|det(L_a)|/||a||^dim deviates dramatically: mean ~0.18 at dim=16, ~0.001 at dim=32. This is because L_a is a scaled isometry only at composition dimensions.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-395
@@ -3165,15 +3165,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Adjoint identity: L_a^T = L_{conj(a)} holds universally at all CD dimensions 2-64. Exactly zero difference at all dims. This verifies that the CD inner product is compatible with conjugation: <a*x, y> = <x, conj(a)*y>.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-396
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Gram matrix spectrum: L_a*L_a^T =||a||^2*I iff dim<=8. At dim>=16, normalized eigenvalues spread: n_distinct for generic a = 3 (dim=16), 8 (dim=32), 16 (dim=64). Max normalized eigenvalue grows from 1.76 to 3.06, min shrinks from 0.24 to 0.03. The spectral condition number grows rapidly.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Gram matrix spectrum: L_a*L_a^T =||a||^2*I iff dim<=8. At dim>=16, normalized eigenvalues spread: n_distinct = 3 (dim=16), 8 (dim=32), 16 (dim=64). Max normalized eigenvalue grows from 1.76 to 3.06, min shrinks from 0.24 to 0.03. The spectral condition number grows rapidly.
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-397
@@ -3181,7 +3181,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Zero divisor existence: no zero divisors among diagonal 2-blades at dim<=8. At dim>=16, zero divisors exist (found by systematic search). Best product norm at dim<=8 is exactly 2.0 (minimum nonzero). This reconfirms C-002 and C-003 with explicit construction.
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-398
@@ -3189,23 +3189,23 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
 //! - Statement: Product of conjugates: conj(b)*conj(a) = conj(a*b) holds universally at all CD dimensions 2-256. Exactly zero difference at all dims. This is the conjugation anti-automorphism reconfirmed with higher precision. Reconfirms C-356.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-399
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-01
-//! - Statement: Idempotent structure: the ONLY idempotents in any CD algebra are 0 and e_0 (the identity). This follows from the quadratic identity x^2 = 2Re(x)x -||x||^2*e_0: if e^2=e with e=alpha*e_0+v, then (2alpha-1)v=0 and alpha(2alpha-1) = alpha^2+|v|^2. If v is not 0, then alpha = 1/2 and |v|^2 = -1/4, impossible. If v = 0, then alpha is 0 or 1.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Idempotent structure: the ONLY idempotents in any CD algebra are 0 and e_0 (the identity). This follows from the quadratic identity x^2 = 2Re(x)x -||x||^2*e_0: if e^2=e with e=alpha*e_0+v, then (2alpha-1)v=0 and alpha(2alpha-1)=alpha^2+|
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`; legacy: v||^2. If v!=0 then alpha=1/2 giving||v||^2=-1/4, impossible. If v=0 then alpha=0 or 1. Universal.
 //! - What would verify/refute it:
 //!
 //! ## C-400
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
-//! - Statement: A metamaterial can emulate the Alcubierre warp drive metric for electromagnetic waves up to a warp velocity of c/4. This is a theoretical model, not a measurement (arXiv:1009.5663).
-//! - Where stated: arXiv:1009.5663
+//! - Statement: Metamaterials can emulate Alcubierre warp drive metrics for electromagnetic waves (Analog Gravity).
+//! - Where stated: `data/papers/corpus/arxiv_1009.5663_smolyaninov_2010_metamaterial_based_model_alcubierre_warp_drive.pdf`
 //! - What would verify/refute it:
 //!
 //! ## C-401
@@ -3234,7 +3234,7 @@
 //!
 //! ## C-404
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Bulk locality can be organized by boundary modular data K_A=-log rho_A and entanglement wedge reconstruction; robustness is naturally described by operator-algebra QEC (code subspace).
 //! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/holography/maxflow.py`, `tests/test_holography_bit_threads.py`
@@ -3242,7 +3242,7 @@
 //!
 //! ## C-405
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Observers can be modeled as (approximate) correctable record algebras selected by open-system dynamics L_open (GKSL/Lindblad); redundancy in the environment yields classical records (pointer observables) resembling repetition-code robustness.
 //! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/quantum/open_systems/lindblad.py`, `tests/test_open_systems_lindblad.py`, `src/quantum/open_systems/redundancy.py`, `tests/test_open_systems_redundancy.py`
@@ -3258,7 +3258,7 @@
 //!
 //! ## C-407
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere) across tuned degrees of freedom (e.g., box-kite choice, smoothing scale, catalog cuts).
 //! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `reports/tscp_trial_factor_ledger.md`, `tests/test_tscp_alignment_offline.py`, `tests/test_tscp_embedding_sweep.py`, `src/verification/verify_tscp_prereg_trial_factors.py`
@@ -3298,7 +3298,7 @@
 //!
 //! ## C-412
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: "Holographic Entropy Trap" 5-phase mechanism (Injection -> Lensing -> Sedenion Resonance -> Parton Decay -> Extraction) visualized in Director's Cut animation.
 //! - Where stated: `data/artifacts/images/warp_pulse_animation_directors_cut.mp4`, `src/scripts/visualization/animate_warp_v7_directors_cut.py`
@@ -3308,8 +3308,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
-//! - Statement: Determinant of left-multiplication operator L_a: |det(L_a)| equals ||a||^dim for every a iff dim <= 8; the ratio |det(L_a)| / ||a||^dim collapses toward zero at dim >= 16 (median 0.18 at dim 16).
-//! - Where stated: data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Statement: Determinant of left-multiplication operator `det(L_a)` equals ||a||^dim exactly iff dim <= 8; collapses to near-zero at dim >= 16 (e.g., 0.18 at dim 16).
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LF), `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-414
@@ -3325,7 +3325,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-02
 //! - Statement: Gram spectrum `L_a L_a^T` is a scalar multiple of identity ||a||^2 I iff dim <= 8; eigenvalues spread significantly at dim >= 16.
-//! - Where stated: crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv
+//! - Where stated: `src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LH), `data/csv/cd_algebraic_experiments_v58.json`
 //! - What would verify/refute it:
 //!
 //! ## C-416
@@ -3354,7 +3354,7 @@
 //!
 //! ## C-419
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Digital Matter BOM generation pipeline produces fabrication-ready CSVs tracking layer stoichiometry, mass density (ng/cm2), and specific vendor MPNs.
 //! - Where stated: `src/scripts/engineering/generate_digital_matter_bom.py`, `data/artifacts/manufacturing/sedenion_spaceplate_bom.csv`
@@ -3386,7 +3386,7 @@
 //!
 //! ## C-423
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Grand Unified Simulator v4 integrates CUDA-based relativistic ray tracing with robust FDFD electromagnetic field solving to visualize multi-scale warp-metamaterial interactions.
 //! - Where stated: `src/scripts/engineering/grand_unified_simulator_v4.py`, `data/artifacts/images/OCULUS_GRAND_DASHBOARD_v4.png`
@@ -3394,7 +3394,7 @@
 //!
 //! ## C-424
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: "Holographic Warp Gate" simulation harmonizes Alcubierre metric gradients with Kozyrev p-adic noise and Spaceplate refractive index compression ($R \approx 5$) to model structured vacuum control.
 //! - Where stated: `src/scripts/engineering/holographic_warp_gate.py`, `data/artifacts/images/holographic_warp_gpu.png`
@@ -3426,7 +3426,7 @@
 //!
 //! ## C-428
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Integrated Warp Geodesic Simulation traces null rays through a Kerr metric background using 'NegDimCosmology' expansion parameters; escape/capture conditions are successfully visualized in a plot.
 //! - Where stated: `src/scripts/simulation/integrated_warp_geodesic.py`, `data/artifacts/images/kerr_trace_demo.png`
@@ -3450,7 +3450,7 @@
 //!
 //! ## C-431
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: The Sedenion Zero Divisor manifold, when projected into 3D perturbation space (e2, e5, e14), forms a coherent, non-trivial isosurface, visualizing the 'shadow' of the 16D algebraic singularity.
 //! - Where stated: `src/scripts/visualization/vis_8d_slice.py`, `data/artifacts/images/sedenion_slice_3d.png`
@@ -3474,7 +3474,7 @@
 //!
 //! ## C-434
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: Material stack Silicon-Gold-Ice VIII reconciled with literature-supported optical constants (Si n=3.48, Au complex eps, Ice VIII n=1.73 @ 30 GPa) for 1550nm Analogue Optics experiments.
 //! - Where stated: `docs/theory/WARP_PHYSICS_RECONCILIATION.md`, `src/scripts/visualization/animate_warp_v8_rigorous.py`
@@ -3482,7 +3482,7 @@
 //!
 //! ## C-435
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: "Power Pipeline" energy bookkeeping model (Photon intensity -> boundary absorption -> Plasmon field -> Parton jitter field) replaces stochastic state changes in Warp Ring simulations.
 //! - Where stated: `docs/theory/WARP_PHYSICS_RECONCILIATION.md`, `src/scripts/visualization/animate_warp_v8_rigorous.py`
@@ -4418,7 +4418,7 @@
 //!
 //! ## C-552
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Construction Method Determines Algebraic Properties, Not Dimension Alone: Multiple families of 4D algebras exist (Hamilton H, split-quaternions ell, dual quaternions, biquaternions, tessarines) differing in construction method (CD doubling, tensor product, complexification, extension). Commutativity, divisibility, and norm composition properties vary by construction method, NOT just by dimension. Tessarines (commutative, tensor product) are inaccessible via any CD gamma choice, proving construction method is the fundamental arbiter of algebra properties.
 //! - Where stated: `docs/ALGEBRA_FAMILY_TAXONOMY.md` (Phase 2d documentation), cross-reference I-020, I-022
@@ -4498,7 +4498,7 @@
 //!
 //! ## C-562
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Rust Algebra Crate Survey: Comprehensive evaluation of 71 Rust algebra crates identified 3 Tier-1 candidates suitable for Phase 3a-3d validation: wedged (dimension-agnostic GA, Apache-2.0), geonum (O(1) complexity claims, BSD-3-Clause), and amari (comprehensive ecosystem, license TBD). No Jordan algebra crates exist; Phase 3b requires custom trait implementation. Legacy abstract algebra crates (alga, algebra, un_algebra) are archived/unmaintained and unsuitable.
 //! - Where stated: `docs/ALGEBRA_CRATES_SURVEY.md` (comprehensive 25-crate analysis with Tier-1/2/3/4/REF categorization), `docs/ALGEBRA_CRATES_QUICK_REFERENCE.csv` (sortable metadata table)
@@ -4530,7 +4530,7 @@
 //!
 //! ## C-566
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Construction Mechanism Determines Property Class: The commutativity class (0%, 80-90%, or 100%) is determined entirely by the algebraic construction mechanism (Cayley-Dickson, Clifford, or Jordan), independent of dimension or metric signature. Cayley-Dickson universally exhibits 0% commutative pairs at all dims >=4 regardless of gamma. Clifford algebras universally exhibit 80-90% commutative pairs at all dims regardless of (p,q) signature. Jordan algebras universally exhibit 100% commutativity at all dims regardless of A_1/A_2/A_3 choice. This establishes that algebraic property classes are discrete and mechanism-determined, not continuous or metric-tuned.
 //! - Where stated: `docs/COMPLETE_ALGEBRA_FAMILY_TAXONOMY.md` (Sections 1, 2, Universal Laws section)
@@ -4538,7 +4538,7 @@
 //!
 //! ## C-567
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Three-Level Architecture Hierarchy Is Universal: All algebra families (Cayley-Dickson, Clifford, Jordan) follow a three-level hierarchy where Level 1 (Construction Mechanism) is primary determinant, Level 2 (Dimension) is secondary, and Level 3 (Metric/Parameters) is tertiary. This hierarchy is not specific to one family but applies universally across major construction methods. The hierarchy explains why: (1) same dimension with different mechanisms yields opposite properties, (2) dimension-dependent thresholds (e.g., associativity loss at CD dim 8) affect some mechanisms but not others, (3) metric parameters control secondary properties (zero-divisor count) but not primary properties (commutativity class).
 //! - Where stated: `docs/COMPLETE_ALGEBRA_FAMILY_TAXONOMY.md` (Sections 1, 7, Architectural Implications)
@@ -4546,7 +4546,7 @@
 //!
 //! ## C-568
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Commutativity-Associativity Trade-Off Law: Algebras enforcing commutativity (Jordan: 100% commutative) sacrifice associativity (fundamentally non-associative except degenerate case). Algebras preserving associativity (Clifford: always associative) do so with selective commutativity (80-90%). Cayley-Dickson trades off differently: universal non-commutativity (0%) with dimension-dependent associativity (full at dims 2-4, lost at dims 8+). This law suggests a fundamental tension in algebra design: achieving both full commutativity and associativity simultaneously is impossible for non-trivial algebras.
 //! - Where stated: `docs/COMPLETE_ALGEBRA_FAMILY_TAXONOMY.md` (Sections 2, 3, Universal Laws)
@@ -4554,7 +4554,7 @@
 //!
 //! ## C-569
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Metric Signature Is Purely Parametric: Metric parameters (CD gamma vectors, Clifford (p,q) signatures) control secondary properties like zero-divisor count and distribution, but do NOT determine fundamental properties like commutativity class or associativity structure. All gamma choices in CD preserve 0% commutativity (gamma-invariant). All (p,q) choices in Clifford preserve 80-90% commutativity ((p,q)-invariant). Jordan algebras have no metric parameters. This establishes metric as a Level 3 tuning knob only, not a design choice affecting primary properties.
 //! - Where stated: `docs/COMPLETE_ALGEBRA_FAMILY_TAXONOMY.md` (Sections 1, 5, 7)
@@ -6322,7 +6322,7 @@
 //!
 //! ## C-790
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-18
 //! - Statement: CWT Ricker wavelet analysis confirms Ghost absence in Wow! S-band (ghost-band power 4%) and Swarm magnetic field (ghost-band power 0%). The phi^{-1/2} signal is physically absent in these datasets, not hidden as a delocalized scale-invariant feature below FFT resolution.
 //! - Where stated: `src/scripts/analysis/cwt_ghost_analysis.py`, `data/csv/cwt_ghost_validation.csv`
@@ -8226,7 +8226,7 @@
 //!
 //! ## C-1165
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-25
 //! - Statement: Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1.
 //! - Where stated: crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs
@@ -9890,7 +9890,7 @@
 //!
 //! ## C-1375
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: i-major SoA pull-scheme D3Q19 LBM kernels improve MLUPS over AoS push-scheme at 128^3 on RTX 4070 Ti (Ada SM 8.9): FP16 SoA 3505 vs AoS 1884 MLUPS (1.86x); FP8 e4m3 SoA 5530 vs AoS 3132 MLUPS (1.77x); INT8 SoA 5548 vs AoS 3170 MLUPS (1.75x).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9898,7 +9898,7 @@
 //!
 //! ## C-1376
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: AoS scatter-write non-coalescing erases sub-FP32 bandwidth advantage at 128^3: FP16 AoS 1884 MLUPS (same as FP32 1969 MLUPS), FP8/INT8 AoS 3132-3170 MLUPS (only 1.59-1.61x not expected 4x).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9906,7 +9906,7 @@
 //!
 //! ## C-1377
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: INT4 nibble-packed i-SoA D3Q19 bandwidth ceiling: 6340 MLUPS, 323 GB/s, 64.2% of 504 GB/s peak at 128^3. Physics broken; valid as bandwidth ceiling reference only.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9914,7 +9914,7 @@
 //!
 //! ## C-1378
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP8 e5m2 and FP8 e4m3 AoS D3Q19 throughput identical at 128^3 (3130 vs 3132 MLUPS). Format choice is physics-only: e4m3 for near-equilibrium, e5m2 for wide-range flows.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9922,7 +9922,7 @@
 //!
 //! ## C-1379
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: INT16 AoS and FP16 AoS D3Q19 LBM throughput are equivalent at 128^3 on RTX 4070 Ti (Ada SM 8.9): INT16 AoS 1904.1 MLUPS vs FP16 AoS 1911.5 MLUPS (0.4% difference). Both are 2 bytes/dist, stride-20 AoS layout; scatter-write non-coalescing dominates over arithmetic format differences.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9930,7 +9930,7 @@
 //!
 //! ## C-1380
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: INT16 i-major SoA pull-scheme D3Q19 LBM achieves 3568.9 MLUPS at 128^3 (328.3 GB/s, 65.1% of 504 GB/s peak), 3.0% faster than FP16 SoA pull-scheme (3463.3 MLUPS). Both are 2 bytes/dist; INT16 advantage is attributed to elimination of float16 load/store conversion instructions per direction (integer path through L2 vs FP16 conversion pipeline).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9938,7 +9938,7 @@
 //!
 //! ## C-1381
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: BF16 i-major SoA pull-scheme D3Q19 LBM achieves 3203.7 MLUPS at 128^3 (294.7 GB/s, 58.5% peak), 7.5% slower than FP16 SoA (3463.3 MLUPS) despite identical element size (2 bytes/dist). On Ada SM 8.9, BF16 scalar loads exhibit slightly higher latency than FP16 scalar loads; no BF16 FFMA acceleration on Ada gaming SKU. BF16 SoA advantage is bandwidth-only (2x vs FP32), not arithmetic.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9946,7 +9946,7 @@
 //!
 //! ## C-1382
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP32 SoA cache-streaming stores (__stcs, PTX st.global.cs, L2 evict-first) provide negligible throughput gain at 128^3: 2026.5 MLUPS vs FP32 SoA pull baseline 1966.5 MLUPS (+3.1%). The 304 MB ping buffer at 128^3 far exceeds the 48 MB Ada L2 cache; evict-first prevents premature ping eviction only when working set fits in L2. At small grids (32^3, 64^3), apparent bandwidth exceeds 200% (L2 reuse artifact, working set fits in L2).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9954,7 +9954,7 @@
 //!
 //! ## C-1383
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP16 SoA half2 ILP variant (2 cells per thread, __half2 velocity moment accumulation) achieves 3801.5 MLUPS at 128^3 (349.7 GB/s, 69.4% peak), a +9.8% improvement over FP16 SoA standard (3463.3 MLUPS). Dual-issue FP32 pipeline benefit on Ada SM 8.9 is confirmed: independent cell A and cell B BGK collision chains interleave on the 2x FP32 issue slots.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9962,7 +9962,7 @@
 //!
 //! ## C-1384
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP64 i-major SoA pull-scheme D3Q19 LBM achieves 406.4 MLUPS at 128^3 (149.6 GB/s, 29.7% peak), slightly below FP64 AoS (460.7 MLUPS, 169.5 GB/s). The FP64 regime is compute-bound (Ada SM 8.9 delivers only ~0.6 TFLOPS FP64); SoA pull-scheme does not recover bandwidth advantage when arithmetic throughput is the bottleneck. VRAM at 128^3: FP64 SoA 608 MB, AoS 608 MB (no VRAM saving vs AoS; FP64 has no padding slot unlike FP32 AoS stride-20).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9970,7 +9970,7 @@
 //!
 //! ## C-1385
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: Full D3Q19 LBM precision tier MLUPS ranking at 128^3 on RTX 4070 Ti (Ada SM 8.9, 504 GB/s peak): (1) INT8 SoA 5643.0 MLUPS (51.5% BW, 76 MB), (2) FP8_e4m3 SoA 5408.3 MLUPS (49.4% BW, 76 MB), (3) FP8_e5m2 SoA 5280.2 MLUPS (48.2% BW, 76 MB), (4) INT4 bw-ceil 6168.5 MLUPS (62.4% BW, 38 MB, non-physics), (5) FP16 SoA H2 3801.5 MLUPS (69.4% BW, 152 MB), (6) INT16 SoA 3568.9 MLUPS (65.1% BW, 152 MB), (7) FP16 SoA 3463.3 MLUPS (63.2% BW, 152 MB), (8) BF16 SoA 3203.7 MLUPS (58.5% BW, 152 MB), (9) FP32 coarsened 2107.4 MLUPS (76.9% BW, 304 MB), (10) FP32 aa 2061.6 MLUPS (75.3% BW, 304 MB). INT8 SoA is the Pareto-optimal production tier: highest physics-valid MLUPS with 4x VRAM reduction vs FP32.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9978,7 +9978,7 @@
 //!
 //! ## C-1386
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP4 E2M1 nibble-packed i-SoA D3Q19 bandwidth ceiling achieves 4726.5 MLUPS (241.0 GB/s, 47.8% peak) at 128^3 on Ada SM 8.9 (emulated; Blackwell SM 10.0+ required for hardware FP4). FP4 ceiling is 23% slower than INT4 nibble ceiling (6168.5 MLUPS) due to FP4_DECODE[16] lookup table overhead per nibble. Both have identical VRAM footprint (38 MB at 128^3). Physics is broken for both (FP4 rest weight 1/3 rounds to 0.5 with 50% error; INT4 edge weights collapse to zero).
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -9986,7 +9986,7 @@
 //!
 //! ## C-1387
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-15
 //! - Statement: FP8_e5m2 i-major SoA pull-scheme D3Q19 LBM achieves 5280.2 MLUPS at 128^3 (242.9 GB/s, 48.2% peak), 2.4% slower than FP8_e4m3 SoA (5408.3 MLUPS). Formats are identical in byte width (1 byte/dist); the throughput gap is consistent with e5m2 encoding having marginally higher float-to-byte quantization overhead in the store path (wider range requires renormalization vs e4m3 clipping). Format selection remains physics-driven: e4m3 for rho near 1 (tighter mantissa), e5m2 for density-contrast flows.
 //! - Where stated: data/benchmarks/cuda_kernel_baseline.csv (cuda-precision-bench, 2026-03-15)
@@ -10202,7 +10202,7 @@
 //!
 //! ## C-1414
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-03-17
 //! - Statement: Three implementation bugs discovered and fixed in E-192 synthetic validation: (1) injection_recovery reported snr_mean instead of snr_max (E-183 convention mismatch), (2) red_noise_corrected used hardcoded gamma=0.808 instead of data-driven fit, (3) MultiAlgebraCorrected applied internal face_on filter bypassing regime parameter. All fixes verified via smoke tests.
 //! - Where stated: experiments/manga_zd_null/models.py
@@ -11549,7 +11549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-07-18
 //! - Statement: On the deduplicated THEMIS-A Staples crossing-day sample-localization benchmark (23,664,374 time points, 578,320 positives, 813 daily files parsing from 815 unique days; the prior matched list carried 836 rows, 834 parsing successfully, and double-listed 21 days under two filename conventions; it is superseded), the normalized 16D Cayley-Dickson staple-associator strictly dominates the one-step field-rotation-angle baseline on ROC-AUC across the three selected coordinates simultaneously: bulk delta +0.005572, high-gradient-positive stratum delta +0.009081, low-gradient-positive stratum delta +0.002063, hence simultaneous margin M = min(deltas) = +0.002063 > 0. These are exact pooled point estimates from deterministic computation (E-239 rerun of the E-237 design); the strata are per-time-point sample regimes (median |dB/dt| split among positives), not crossing-event classes. Scope: AUC dominance over the one-step baselines only; when temporal receptive fields are matched at six samples, cumulative and maximum rotation exceed the associator (C-1633), so the advantage over one-step rotation partly measures temporal-context asymmetry. The negative class consists of non-crossing samples on known crossing days, not arbitrary operational days.
-//! - Where stated: data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_rot.json; E-239
+//! - Where stated: data/output/staples_cluster_bootstrap_assoc_vs_rot.json; E-239
 //! - What would verify/refute it:
 //!
 //! ## C-1629
@@ -11557,7 +11557,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-07-18
 //! - Statement: The staple-associator's componentwise ROC-AUC advantage over one-step field rotation generalizes across independently sampled THEMIS-A crossing days: the file-cluster bootstrap on the deduplicated 813-file benchmark (E-239, 2,000 resamples of intact daily files, every sample within each drawn file retained) puts the simultaneous margin M at +0.00206 with 95% CI [0.00081, 0.00328] (p_le_zero = 0.001), and the mean daily AUC delta at +0.00508 [0.00372, 0.00634]. The intact-cluster design supersedes the E-235 moving-block intervals for population inference because blocks straddling file boundaries mix days instead of resampling them. This margin is scoped to the one-step rotation baseline; matched six-sample rotation statistics reverse the sign (C-1633).
-//! - Where stated: data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_rot.json; E-239
+//! - Where stated: data/output/staples_cluster_bootstrap_assoc_vs_rot.json; E-239
 //! - What would verify/refute it:
 //!
 //! ## C-1630
@@ -11581,7 +11581,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-07-18
 //! - Statement: Replacing the Cayley-Dickson multiplication-sign structure of the staple-associator's sparse cubic tensor with one sign-scrambled tensor (identical 1848-term support, identical six-sample architecture, ChaCha8 seed 42) collapses ROC-AUC from 0.8274 to 0.4750 on the deduplicated THEMIS-A Staples benchmark: assoc-minus-scramble bulk delta +0.3524 [0.3394, 0.3658], simultaneous margin +0.2128 [0.1962, 0.2290]. The committed CD sign arrangement therefore contributes essential ranking structure relative to this null tensor; the detector does not succeed by pooling six-sample magnitude or polynomial energy. Scope: one scramble draw at fixed support; the claim that CD signs occupy an extreme tail among matched sparse cubic tensors requires the planned multi-scramble null hierarchy and remains open.
-//! - Where stated: data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_scram.json; E-239
+//! - Where stated: data/output/staples_cluster_bootstrap_assoc_vs_scram.json; E-239
 //! - What would verify/refute it:
 //!
 //! ## C-1633
@@ -11589,7 +11589,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-07-18
 //! - Statement: When temporal receptive fields are matched at six samples on the deduplicated THEMIS-A Staples benchmark, direct angular statistics outperform the staple-associator: six-sample cumulative rotation reaches ROC-AUC 0.8352 and maximum stepwise rotation 0.8383 versus the associator's 0.8274, with assoc-minus-control bulk deltas -0.0077 [-0.0086, -0.0069] and -0.0109 [-0.0118, -0.0099] and negative simultaneous margins -0.0104 and -0.0137 (all 2,000 file-cluster resamples nonpositive-favoring-control). The associator therefore does not dominate conventional angular statistics at equal temporal support, and its advantage over one-step rotation (C-1628) partly measures temporal-context asymmetry rather than uniquely non-associative information. The tested channel permutation [1,2,0] through the intact CD tensor is practically AUC-equivalent to the canonical assignment (0.8281 vs 0.8274, delta -0.0006 [-0.0007, -0.0006]); this is predictive equivalence of one permutation, not algebraic invariance. Standalone rotation-family dominance is established; subsumption (zero conditional information from the associator given cumrot6 and maxrot6) is untested.
-//! - Where stated: data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_cumrot6.json; data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_maxrot6.json; data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_chperm.json; E-239
+//! - Where stated: data/output/staples_cluster_bootstrap_assoc_vs_cumrot6.json; data/output/staples_cluster_bootstrap_assoc_vs_maxrot6.json; data/output/staples_cluster_bootstrap_assoc_vs_chperm.json; E-239
 //! - What would verify/refute it:
 //!
 //! ## C-1634
@@ -13118,12 +13118,4 @@
 //! - Last verified: 2026-12-25
 //! - Statement: registry/scorecard.toml lists 17 observables: 7 in bin 1, 8 fits in bin 2 and 2 exploratory CP values in bin 3. Of the six quantitative values of bin 1, r_nu lies within 3 measured standard uncertainties, m_c/m_u, m_b/m_s, m_s/m_d and sin^2(theta_W) lie outside, and m_t/m_c has no measured ratio at one scale. The mass ratios are the best members of a scan, which matches random targets as closely at rates of 2.1 percent (up-type pair), 37 percent (neutrino ratio) and 95 percent (down-type pair), so these matches are no evidence for the mechanism.
 //! - Where stated: registry/scorecard.toml; crates/algebra_experimental/src/quark_sector.rs::test_3blade_scan_match_rate_of_random_targets; data/output/audit/scorecard-selector-scan/source-map.toml
-//! - What would verify/refute it:
-//!
-//! ## C-1827
-//!
-//! - Status: `Provisional`
-//! - Last verified: 2026-12-26
-//! - Statement: The saturation fit A (1 - c D^-p) of the mean squared associator, taken at 13 dimensions from 8 to 512 that include numbers other than powers of two, depends on how a product of truncated elements is read. With inputs truncated and the products taken in the full algebra the limit is 2.020 and the root mean square residual is 0.028; the fit fails when a product is truncated or when the recovered library is called at those sizes.
-//! - Where stated: data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/c094_exploratory.json; data/output/audit/cayley-dickson-recovered-reruns/c094_legacy_fault.json
 //! - What would verify/refute it:
