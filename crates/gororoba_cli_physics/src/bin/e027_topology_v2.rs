@@ -5,7 +5,8 @@
 //! viscosity, held by a force or left to decay. The control has the same mean viscosity in
 //! every cell, so a coefficient it shares with the full field comes from the force pattern.
 //! Comparison fields move the imbalance along y, change the signs of the basis elements, or
-//! replace the product signs by random ones.
+//! replace the product signs by random ones. Other fields put the same waves on other basis
+//! units, or turn the field against the force.
 
 use anyhow::{Context, Result, ensure};
 use clap::Parser;
@@ -51,6 +52,14 @@ struct Args {
     #[arg(long, default_value = "80")]
     surrogates: usize,
 
+    /// Fields with the waves on randomly permuted imaginary units; above 0 also the two turned fields
+    #[arg(long, default_value = "0")]
+    permuted: usize,
+
+    /// Compare cell by cell too, as one region per cell
+    #[arg(long)]
+    cells: bool,
+
     /// Seed of the comparison fields
     #[arg(long, default_value = "20261226")]
     seed: u64,
@@ -92,6 +101,29 @@ fn sedenion_field(n: usize) -> SedenionField {
         }
     }
     field
+}
+
+/// The field with its imaginary components on randomly permuted units.
+fn permuted_field(field: &SedenionField, rng: &mut ChaCha8Rng) -> SedenionField {
+    let mut order: [usize; DIM] = std::array::from_fn(|i| i);
+    for i in (2..DIM).rev() {
+        order.swap(i, rng.random_range(1..=i));
+    }
+    let mut permuted = field.clone();
+    for s in &mut permuted.data {
+        let source = *s;
+        *s = std::array::from_fn(|i| source[order[i]]);
+    }
+    permuted
+}
+
+/// The field with its axes turned: the value at (x, y, z) moves to (z, x, y), `turns` times.
+fn turned(n: usize, field: &[f64], turns: usize) -> Vec<f64> {
+    (0..turns).fold(field.to_vec(), |field, _| {
+        (0..field.len())
+            .map(|cell| field[(cell % n * n + cell / (n * n)) * n + cell / n % n])
+            .collect()
+    })
 }
 
 /// Signs of a multiplication table whose first row and column are those of a unit.
@@ -334,6 +366,7 @@ struct Case<'a> {
     index: usize,
     lambda: f64,
     imbalance: &'a [f64],
+    cells: bool,
 }
 
 impl Case<'_> {
@@ -389,7 +422,7 @@ impl Case<'_> {
         let control_speed = velocity_magnitude_field(&control);
         let excess_speed = difference(&speed, &control_speed);
         let excess_shear = difference(&flow.shear(&full), &flow.shear(&control));
-        for n_sub in [2, 3, 4, 5] {
+        for n_sub in [2, 3, 4, 5].into_iter().chain(self.cells.then_some(n)) {
             let regions = grid_partition_3d(n, n, n, n_sub);
             let regional = |field: &[f64]| regional_means(field, &regions, n, n);
             let source = regional(self.imbalance);
@@ -405,7 +438,7 @@ impl Case<'_> {
                 ),
             ] {
                 let values = regional(observable);
-                let p = if self.kind == "algebra" && !name.contains("viscosity") {
+                let p = if self.kind == "algebra" && n_sub < n && !name.contains("viscosity") {
                     let p = shift_p_value(n, n_sub, self.imbalance, observable, rng);
                     format!("{p:.3}")
                 } else {
@@ -479,6 +512,13 @@ fn correlation_runs(args: &Args) -> Result<()> {
             ));
             fields.push(("random", index, imbalance(&field, &random_table(&mut rng))));
         }
+        for index in 0..args.permuted {
+            let permuted = permuted_field(&field, &mut rng);
+            fields.push(("permuted", index, imbalance(&permuted, &algebra_table())));
+        }
+        for turns in (1..3).take(if args.permuted > 0 { 2 } else { 0 }) {
+            fields.push(("turned", turns, turned(n, &algebra, turns)));
+        }
         for &lambda in &args.lambdas {
             for (kind, index, imbalance) in &fields {
                 // The comparison sets run at the couplings with a visible effect.
@@ -489,6 +529,7 @@ fn correlation_runs(args: &Args) -> Result<()> {
                         index: *index,
                         lambda,
                         imbalance,
+                        cells: args.cells,
                     };
                     case.write(&mut tables, &mut rng)?;
                 }

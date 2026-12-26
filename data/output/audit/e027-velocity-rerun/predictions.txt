@@ -65,3 +65,15 @@ V5 holds for the bounds in every run that stayed finite. Five random fields at l
 V6 refuted: the decay rate lies 1.7 percent below <w nu> at lambda = 10.
 S1, S2 and S3 hold: exponents 1.97, 1.99 and 2.00; 0.2069 (lambda 0.5) to 0.2193 (lambda 10) at 128 cubed.
 X1 holds: +0.99 at 16 cubed with 2 regions, -0.10 at 128 cubed with 5. X2 holds: 0.53. X3 holds.
+
+Third block, written 2026-12-26T21:27Z, before any comparison cell by cell and any run with other fields
+C-675 speaks of an anti-correlation of velocity and imbalance. The runs above compare regions, for one field. New: one region per
+cell; the same waves on randomly permuted imaginary units (40 fields each at 16 and 32 cubed, 10 at 64); and the field turned so
+that the force meets its other two axes. All at lambda = 10.
+Y1. Cell by cell the original field gives a coefficient of speed with imbalance between -0.4 and +0.4 on all four grids.
+    Against the claim: at or above -0.5 on all. For it: at or below -0.9 on all four.
+Y2. No permuted or turned field gives -0.9 or less with 3 regions per axis or cell by cell. The sign varies with the field:
+    at least a tenth of the permuted fields lie on each side of zero with 3 regions per axis.
+Y3. Cell by cell the excess speed over the uniform control correlates positively with imbalance in the original field and in
+    at least nine of ten permuted fields, since thinner cells (F high, viscosity low) move faster at the same stress.
+Y4. The effective viscosity lies within its bounds in every run.
