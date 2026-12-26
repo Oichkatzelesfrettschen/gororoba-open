@@ -1,0 +1,14 @@
+Fourth group: the algebra claims that no earlier group covers. Written before the run. Same sampling and agreement rule as figures.txt.
+C-095  mean |A|^2 at 4..1024: exact values 2 - 56/D^2 + 96/D^3 (0 at 4); "saturation 2 at 9 dimensions" holds only as a limit.
+C-126  |[[A1,A2],A3]| / (|A1||A2||A3|) near 1.95 from 32, Jacobi sum ratio near 2.0. The conclusion "not a Lie algebra" holds.
+C-150  |A(a,b,cd)|/|A(a,b,c)| in 0.8..1.2; |A(a,b,cd) - A(a,b,c)d - cA(a,b,d)|/|A(a,b,c)| near 1.45; |A(A(a,b,c),d,e)|/|A(a,b,c)| near 1.41.
+C-165  a random rotation of the three arguments changes |A| at 8 (it keeps it only for G2) and at 16.
+C-178  rank of the span of D(a,b) = A(a,b,.) - A(b,a,.) + A(.,a,b): 0, 0, 21, 98, 383 at 2..32 as claimed, exact rank.
+C-192  the product of the claim's "standard" formula differs from the library's: mean difference 0.39 to 1.14. The two algebras are isomorphic.
+C-256  sorted |eigenvalues| of L_a and R_a agree to 1e-7 at 4..64 (follows from R_a = K L_{conj a} K).
+C-284  |ab+ba|/2: 1.0 at 2, 0.10 at 256. Exact second moment of the product scales as 1/D.
+C-343  relative deviation of log |det L_a| for a not a unit: 0.23 to 0.31. Definition uncertain.
+C-369, C-371  derivation algebra dimension 0, 3, 14 at 2, 4, 8, by exact rank; 14 also at 16 (theorem in gororoba-math).
+C-372  nested associators of 3, 4, 5 arguments: 0 at 4; ratio to the product of norms at most 2.8.
+C-397  no zero product among e_i +- e_j to 8, least nonzero squared norm; zero products from 16.
+C-335  least constant is 1 at every dimension: a and b real with a = b/3 or b = 0 give |a^2 - b^2| = |a - b|(|a| + |b|). Fails as worded.

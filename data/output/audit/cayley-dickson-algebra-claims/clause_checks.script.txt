@@ -1,0 +1,30 @@
+"""Independent checks of clauses that the second reader disputed. Exact sign table, NumPy PCG64 seed 7."""
+import numpy as np
+def signs(d):
+    s = np.ones((1, 1))
+    while s.shape[0] < d:
+        h = s.shape[0]; c = np.array([1.0] + [-1.0] * (h - 1)); s = np.block([[s, s.T], [s * c[None, :], -(c[:, None] * s).T]])
+    return s
+rng = np.random.default_rng(7); n = lambda x: np.linalg.norm(x, axis=-1)
+for d in (4, 8, 16, 32, 64, 128):
+    s = signs(d); idx = np.arange(d)[:, None] ^ np.arange(d)[None, :]
+    def L(a): return (s * 0 + s[np.arange(d)[:, None] ^ np.arange(d)[None, :], np.arange(d)[None, :]]) * a[idx]  # (L a)[k, q] = s[k^q, q] a[k^q]
+    def R(b): return s[np.arange(d)[None, :], np.arange(d)[None, :] ^ np.arange(d)[:, None]] * b[idx]  # (R b)[k, p] = s[p, p^k] b[p^k]
+    m = lambda a, b: L(a) @ b
+    A = lambda a, b, c: m(m(a, b), c) - m(a, m(b, c)); C = lambda a, b: m(a, b) - m(b, a)
+    J = lambda a, b, c: C(C(a, b), c) + C(C(b, c), a) + C(C(c, a), b)
+    acc = {k: [] for k in ('pyth', 'parallelogram', 'malcev', 'trace', 'right_alt_rel', 'conj_norm', 'triple_abs', 'aab', 'bracket_range')}
+    for _ in range(400 if d < 64 else 100):
+        a, b, c, e = (v / n(v) for v in rng.standard_normal((4, d)))
+        X, Y = A(a, b, c), A(b, a, c); acc['pyth'].append(abs(4 * X @ X - (X - Y) @ (X - Y) - (X + Y) @ (X + Y)))
+        acc['parallelogram'].append(abs(2 * X @ X + 2 * Y @ Y - (X - Y) @ (X - Y) - (X + Y) @ (X + Y)))
+        if d >= 8:
+            j = C(J(a, b, c), a); acc['malcev'].append(n(J(a, b, C(a, c)) - j) / n(j))
+            u, v = a - a[0] * np.eye(d)[0], b - b[0] * np.eye(d)[0]
+        acc['trace'].append(abs(np.trace(L(a) @ R(b).T) - (d * a[0] * b[0] - (d - 4) * (a[1:] @ b[1:]))))
+        acc['right_alt_rel'].append(n(m(m(a, b), b) - m(a, m(b, b))) / n(m(a, m(b, b)))); ca, cb = a * -1, b * -1; ca[0] *= -1; cb[0] *= -1
+        acc['conj_norm'].append(abs(n(m(ca, cb)) - 1)); acc['aab'].append(n(A(a, b, m(a, b))))
+        f = [n(x) for x in (m(m(m(a, b), c), e), m(m(a, m(b, c)), e), m(m(a, b), m(c, e)), m(a, m(m(b, c), e)), m(a, m(b, m(c, e))))]; acc['bracket_range'].append(max(f) - min(f))
+    e1, e2 = np.eye(d)[1], np.eye(d)[2]; T = np.array([A(e1, e2, x) for x in np.eye(d)]); G = np.array([A(a, b, x) for x in np.eye(d)])
+    print(d, {k: (round(float(np.mean(v)), 4), round(float(np.max(v)), 4)) for k, v in acc.items() if v}, 'rank T(e1,e2)', np.linalg.matrix_rank(T, tol=1e-9), 'generic', np.linalg.matrix_rank(G, tol=1e-9))
+    assert np.allclose(m(a, b), R(b) @ a)

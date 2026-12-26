@@ -1,0 +1,105 @@
+schema_version = 1
+purpose = "Recomputation of 273 Verified claims on Cayley-Dickson algebras whose cited scripts and data left the tree. verdicts.tsv gives one row for each claim: holds, correct (the main statement holds, a figure or a sentence does not), refuted, or not rerun."
+formal_evidence_layer = "implementation_conformance"
+claims_table = "verdicts.tsv"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.script.txt"
+sha256 = "f121839c68c3a1270306a8c795a6c4be1dab8796c70f7b5777c90d51a4ce8a6e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt"
+sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
+sha256 = "85800e3b310d763a448abe970fa06256f80ea11d08cac26304d90d9388c6c243"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv"
+sha256 = "531b7c206806e5b009fdfdecdd7ded14ab9865935d9ebef454b2377a733b0244"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures.json"
+sha256 = "1b47501b583ce89a74af48c63b19ac6f08fddd71ec6caec05e8531445d3e2779"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures.txt"
+sha256 = "a2e6fe36945378ba8e457384ae83d1a302f68df99458679527b87cb9e6a8be18"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/last_group.json"
+sha256 = "9c2f117704404609fcc0678cfd56ac7284eab4307e9afe90f96c8e645f0bbd76"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/last_group.script.txt"
+sha256 = "8e33f136dbba70784e719eba14f35ec490e15f9eb79bf45640d51a5ff300db86"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/norm_tensor.script.txt"
+sha256 = "931cdc25a4c685375820f4f4f18e7714679431e4b51b38fdf65e6b1cb7eab5d0"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt"
+sha256 = "40a4606a9c1624b873fea2945f5eb8b8f4ebaba99671b755370aa81a28f29419"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-figures.txt"
+sha256 = "482dc88ac0a74b4c4a6c764f302af3616c4ce8799ae2502281c7e5d1f5180a00"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-identities.txt"
+sha256 = "5b38c5e6703ad8a225f1f8f6767d07a943d9921a48061c23d6b1319527fc261b"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-last.txt"
+sha256 = "981e2c599a80144d2fdf955ca01b8f83d47f0c252195e805ca97ff26126d60e1"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-structures.txt"
+sha256 = "2c556b66e7f9b4aa34bd8435bf7dcd81d9bc3b919cbf726330244ed5313bc116"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/sampled_figures.script.txt"
+sha256 = "f5132faec9685aa93b256411a0569ba47fd034752d4dd2bf20c33ec57b1a512c"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/structures.json"
+sha256 = "0687ccd6c43e4588d18bcb6971d9d1b7bc04da65821264dbc2f3b061c44a6665"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+sha256 = "2d1819533549f67d1451d97a27397ae7e5c770786f5bb9e00b425027ab3d3db7"
+
+[[method]]
+name = "identity census"
+file = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs"
+basis = "About 61 identities at random residues modulo 2^61 - 1, with the largest dimension at which each holds, over 2 to 256. Operator traces, nucleus, center and spans come from the sign table."
+predicted = "2026-12-25T23:43:33Z, predictions-identities.txt. One prediction failed: two generic elements generate the whole algebra from 16 on and not a space of dimension 8. The predictions name b = -a/2 as the witness for C-335; the sign is an error, and b = a/3 or b = a/2 gives equality."
+
+[[method]]
+name = "sampled figures"
+file = "sampled_figures.script.txt"
+basis = "Independent uniform unit vectors, NumPy PCG64, seed 20261225, 200 to 20,000 draws by dimension; figures.txt lists the old figures. The product was rewritten for speed after the predictions and agrees with the first form within 1e-14."
+predicted = "2026-12-25T23:48:42Z, predictions-figures.txt. Of 191 figures, 166 agree within max(0.03, 5 percent), 5 more within the noise of 20 draws, and 20 differ."
+
+[[method]]
+name = "structure counts"
+file = "exact_structures.script.txt and norm_tensor.script.txt"
+basis = "Integer counts over all two-term elements at 16 and 32, over 200,000 pairs of them at 64, and singular values of the associator tensor."
+predicted = "2026-12-26T00:07:26Z, predictions-structures.txt."
+
+[[method]]
+name = "last group"
+file = "last_group.script.txt"
+basis = "Ranks modulo 2^31 - 1, sampled ratios, and products of two-term elements."
+predicted = "2026-12-26T00:29:45Z, predictions-last.txt."
+
+[[method]]
+name = "clause checks"
+file = "clause_checks.script.txt"
+basis = "Clauses that a second reader disputed, recomputed with separate code. Exploratory: written after that reader's figures were known."
+
+[scope]
+run = "The scripts ran under the names without .script.txt, with the suffix .py, in one folder. Python 3.14.10, NumPy 2.5.5."
+not_held = ["The old scripts, seeds and sample sizes, which are lost.", "A proof for every dimension: an identity that holds here is checked to 256. The theorems of gororoba-math that cover some of the claims are cited in the claims."]

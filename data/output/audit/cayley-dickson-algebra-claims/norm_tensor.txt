@@ -1,0 +1,11 @@
+8 {'ratio': 2.8284, 'gap': 2.8284, 'eff_entropy_sq': 4.2665, 'eff_entropy': 6.3273, 'entropy_sq': 1.4508, 'entropy': 1.8449, 'pr': 2.8, 'pr1': 5.5672, 'frob_over_top': 1.75, 'nuclear_over_top': 3.1213, 'swap': 0.0, 'swap2': 0.0, 'swap_max': 0.0, 'swap_abs': 0.0, 'cyc_abs': 0.0, 'cyc': 0.0, 'swap_frac': 0.0, 'swap_frac_nz': 0.0, 'swap_meansq': 0.0, 'swap_mean': 0.0}
+16 {'ratio': 9.6756, 'gap': 2.9173, 'eff_entropy_sq': 4.9135, 'eff_entropy': 11.545, 'entropy_sq': 1.592, 'entropy': 2.4463, 'pr': 2.5889, 'pr1': 8.6094, 'frob_over_top': 1.645, 'nuclear_over_top': 3.7633, 'swap': 0.603, 'swap2': 0.3015, 'swap_max': 2.0, 'swap_abs': 0.603, 'cyc_abs': 0.603, 'cyc': 0.603, 'swap_frac': 0.1641, 'swap_frac_nz': 0.3636, 'swap_meansq': 0.6562, 'swap_mean': 0.3281}
+32 {'ratio': 27.8075, 'gap': 3.0897, 'eff_entropy_sq': 6.0569, 'eff_entropy': 19.2386, 'entropy_sq': 1.8012, 'entropy': 2.9569, 'pr': 2.8332, 'pr1': 12.6709, 'frob_over_top': 1.72, 'nuclear_over_top': 4.6684, 'swap': 0.7947, 'swap2': 0.3974, 'swap_max': 2.0, 'swap_abs': 0.7947, 'cyc_abs': 0.7947, 'cyc': 0.7947, 'swap_frac': 0.3076, 'swap_frac_nz': 0.6316, 'swap_meansq': 1.2305, 'swap_mean': 0.6152}
+64 {'ratio': 77.2545, 'gap': 3.0771, 'eff_entropy_sq': 7.3936, 'eff_entropy': 30.2727, 'entropy_sq': 2.0006, 'entropy': 3.4102, 'pr': 3.1525, 'pr1': 17.8299, 'frob_over_top': 1.818, 'nuclear_over_top': 5.6933, 'swap': 0.8944, 'swap2': 0.4472, 'swap_max': 2.0, 'swap_abs': 0.8944, 'cyc_abs': 0.8944, 'cyc': 0.8944, 'swap_frac': 0.3973, 'swap_frac_nz': 0.8, 'swap_meansq': 1.5894, 'swap_mean': 0.7947}
+ratio slope 8..32 1.6487 8..64 1.5838
+eff_entropy_sq slope 8..32 0.2528 8..64 0.2681
+eff_entropy slope 8..32 0.8022 8..64 0.7512
+pr slope 8..32 0.0085 8..64 0.0643
+pr1 slope 8..32 0.5932 8..64 0.5595
+frob_over_top slope 8..32 -0.0125 8..64 0.0229
+nuclear_over_top slope 8..32 0.2904 8..64 0.2912

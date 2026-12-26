@@ -1,0 +1,191 @@
+agree	comm_over_ab	4	old 1.14	new 1.1271	spread 0.4680	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	8	old 1.6	new 1.5944	spread 0.2779	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	16	old 1.8	new 1.7983	spread 0.1545	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	32	old 1.9	new 1.9017	spread 0.0792	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	64	old 1.95	new 1.9507	spread 0.0408	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	128	old 1.98	new 1.9754	spread 0.0197	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	256	old 1.99	new 1.9880	spread 0.0097	C-176 C-206 C-228 C-390 C-309
+agree	comm_over_ab	512	old 1.995	new 1.9941	spread 0.0046	C-176 C-206 C-228 C-390 C-309
+agree	assoc	8	old 1.088	new 1.0909	spread 0.3368	C-197 C-223 C-253
+agree	assoc	512	old 1.415	new 1.4083	spread 0.0636	C-197 C-223 C-253
+agree	assoc	8	old 1.07	new 1.0909	spread 0.3368	C-391
+agree	assoc	8	old 1.12	new 1.0909	spread 0.3368	C-283
+agree	assoc	256	old 1.41	new 1.4077	spread 0.0903	C-283
+agree	assoc	8	old 1.114	new 1.0909	spread 0.3368	C-170
+agree	assoc	16	old 1.316	new 1.3143	spread 0.2833	C-170
+agree	assoc	32	old 1.383	new 1.3758	spread 0.2203	C-170
+agree	assoc	128	old 1.409	new 1.4066	spread 0.1230	C-170
+agree	assoc	1024	old 1.404	new 1.4146	spread 0.0408	C-170
+agree	assoc_std	8	old 0.325	new 0.3368	spread 0.0000	C-170 C-197
+agree	assoc_std	512	old 0.064	new 0.0636	spread 0.0000	C-170 C-197
+agree	assoc_std	1024	old 0.04	new 0.0408	spread 0.0000	C-170 C-197
+agree	assoc_cv	8	old 0.299	new 0.3087	spread 0.0000	C-257 C-318
+agree	assoc_cv	16	old 0.221	new 0.2156	spread 0.0000	C-257 C-318
+agree	assoc_cv	32	old 0.154	new 0.1601	spread 0.0000	C-257 C-318
+agree	assoc_cv	64	old 0.116	new 0.1226	spread 0.0000	C-257 C-318
+agree	assoc_cv	128	old 0.088	new 0.0874	spread 0.0000	C-257 C-318
+agree	assoc_cv	256	old 0.062	new 0.0642	spread 0.0000	C-257 C-318
+agree	assoc_cv	512	old 0.05	new 0.0452	spread 0.0000	C-257 C-318
+agree	left_alt	16	old 0.52	new 0.5228	spread 0.1380	C-167 C-233
+agree	left_alt	256	old 0.965	new 0.9674	spread 0.0687	C-167 C-233
+agree	right_alt	16	old 0.51	new 0.5228	spread 0.1380	C-238
+agree	right_alt	256	old 0.96	new 0.9674	spread 0.0687	C-238
+agree	moufang_mid	16	old 0.79	new 0.7900	spread 0.1836	C-160 C-190 C-198 C-236 C-250 C-299 C-388
+agree	moufang_mid	32	old 1.215	new 1.2085	spread 0.2159	C-160 C-190 C-198 C-236 C-250 C-299 C-388
+agree	moufang_mid	64	old 1.46	new 1.4580	spread 0.2053	C-160 C-190 C-198 C-236 C-250 C-299 C-388
+agree	moufang_mid	128	old 1.59	new 1.5929	spread 0.1627	C-160 C-190 C-198 C-236 C-250 C-299 C-388
+agree	moufang_mid	256	old 1.67	new 1.6650	spread 0.1295	C-160 C-190 C-198 C-236 C-250 C-299 C-388
+agree	moufang_left	16	old 0.8	new 0.7908	spread 0.1851	C-292
+agree	moufang_left	32	old 1.21	new 1.2103	spread 0.2195	C-292
+agree	moufang_left	64	old 1.48	new 1.4572	spread 0.2013	C-292
+agree	moufang_left	128	old 1.58	new 1.5950	spread 0.1640	C-292
+DIFFER	moufang_left	16	old 1.4	new 0.7908	spread 0.1851	C-267
+DIFFER	moufang_left	64	old 2.2	new 1.4572	spread 0.2013	C-267
+agree	swap12_ratio	16	old 0.61	new 0.6250	spread 0.2169	C-182
+agree	swap12_ratio	256	old 0.97	new 0.9791	spread 0.0725	C-182
+agree	swap12_ratio	16	old 0.64	new 0.6250	spread 0.2169	C-290
+agree	swap12_ratio	32	old 0.82	new 0.8100	spread 0.1763	C-290
+agree	swap12_ratio	64	old 0.91	new 0.9025	spread 0.1331	C-290
+agree	swap12_ratio	256	old 0.98	new 0.9791	spread 0.0725	C-290
+agree	swap23_ratio	16	old 0.64	new 0.6274	spread 0.2167	C-311
+agree	swap23_ratio	32	old 0.8	new 0.8105	spread 0.1748	C-311
+agree	swap23_ratio	64	old 0.93	new 0.9011	spread 0.1328	C-311
+agree	swap23_ratio	128	old 0.94	new 0.9509	spread 0.0990	C-311
+DIFFER	swap12	16	old 1.5	new 0.7829	spread 0.2000	C-237
+DIFFER	swap12	64	old 1.5	new 1.2517	spread 0.1542	C-237
+agree	ab_std	16	old 0.083	new 0.0911	spread 0.0000	C-185
+agree	ab_std	32	old 0.099	new 0.0933	spread 0.0000	C-185
+agree	ab_std	128	old 0.058	new 0.0584	spread 0.0000	C-185
+agree	ab_std	512	old 0.036	new 0.0304	spread 0.0000	C-185
+agree	ab_std	16	old 0.084	new 0.0911	spread 0.0000	C-220 C-258 C-136 C-317
+agree	ab_std	256	old 0.046	new 0.0418	spread 0.0000	C-220 C-258 C-136 C-317
+agree	ab_std	512	old 0.04	new 0.0304	spread 0.0000	C-220 C-258 C-136 C-317
+agree	ab_std	1024	old 0.023	new 0.0226	spread 0.0000	C-220 C-258 C-136 C-317
+agree	absq_std	16	old 0.18	new 0.1793	spread 0.0000	C-149 C-204
+agree	absq_std	64	old 0.15	new 0.1545	spread 0.0000	C-149 C-204
+agree	absq_std	256	old 0.09	new 0.0836	spread 0.0000	C-149 C-204
+agree	absq_std	512	old 0.06	new 0.0607	spread 0.0000	C-149 C-204
+agree	jordan	4	old 0.77	new 0.7696	spread 0.1879	C-217
+agree	jordan	8	old 0.56	new 0.5568	spread 0.1873	C-217
+agree	jordan	16	old 0.4	new 0.3978	spread 0.1499	C-217
+agree	jordan	32	old 0.28	new 0.2805	spread 0.1113	C-217
+agree	jordan	64	old 0.2	new 0.2008	spread 0.0827	C-217
+agree	jordan	128	old 0.14	new 0.1434	spread 0.0590	C-217
+agree	jordan	256	old 0.1	new 0.1004	spread 0.0416	C-217
+agree	jordan	512	old 0.065	new 0.0704	spread 0.0290	C-217
+agree	anti_sq	4	old 2.47	new 2.5107	spread 1.0358	C-381
+agree	anti_sq	8	old 1.38	new 1.3805	spread 0.8231	C-381
+agree	anti_sq	16	old 0.73	new 0.7229	spread 0.5011	C-381
+agree	comm_sq	4	old 1.5	new 1.4893	spread 1.0358	C-354
+agree	comm_sq	8	old 2.63	new 2.6195	spread 0.8231	C-354
+agree	comm_sq	16	old 3.27	new 3.2853	spread 0.8764	C-354
+agree	comm_sq	256	old 3.96	new 3.9459	spread 0.3373	C-354
+agree	comm_sq_over_absq	4	old 1.51	new 1.4893	spread 1.0358	C-324
+agree	comm_sq_over_absq	8	old 2.67	new 2.6195	spread 0.8231	C-324
+agree	comm_sq_over_absq	16	old 3.21	new 3.2576	spread 0.5261	C-324
+agree	comm_sq_over_absq	32	old 3.59	new 3.6228	spread 0.2913	C-324
+agree	comm_sq_over_absq	64	old 3.81	new 3.8070	spread 0.1564	C-324
+agree	comm_sq_over_absq	256	old 3.96	new 3.9522	spread 0.0386	C-324
+agree	sym_fraction	4	old 0.62	new 0.6277	spread 0.2589	C-241 C-248
+agree	sym_fraction	8	old 0.35	new 0.3451	spread 0.2058	C-241 C-248
+agree	sym_fraction	512	old 0.005	new 0.0058	spread 0.0046	C-241 C-248
+agree	jordan	4	old 0.7855	new 0.7696	spread 0.1879	C-234
+agree	jordan	16	old 0.3928	new 0.3978	spread 0.1499	C-234
+agree	jordan	64	old 0.1964	new 0.2008	spread 0.0827	C-234
+agree	jordan	512	old 0.0694	new 0.0704	spread 0.0290	C-234
+agree	jacobi_over_comm	8	old 2.37	new 2.3970	spread 0.4911	C-183
+agree	jacobi_over_comm	256	old 1.79	new 1.7782	spread 0.1209	C-183
+weak	jacobi	8	old 7.0	new 6.5454	spread 2.0206	C-385
+agree	jacobi	64	old 7.0	new 7.1910	spread 0.9273	C-385
+agree	jacobi_over_6a	16	old 0.93	new 0.9341	spread 0.0845	C-247
+agree	jacobi_over_6a	128	old 0.84	new 0.8398	spread 0.0517	C-247
+agree	double_comm_ratio	4	old 1.345	new 1.3314	spread 0.4730	C-183 C-191
+agree	double_comm_ratio	256	old 1.985	new 1.9864	spread 0.0974	C-183 C-191
+agree	comm_assoc_ratio	256	old 2.0	new 1.9879	spread 0.1014	C-163
+agree	alternator_ratio	8	old 2.0	new 2.0000	spread 0.0000	C-163
+agree	alternator_ratio	256	old 1.74	new 1.7478	spread 0.0699	C-163
+agree	alternator_sq_ratio	8	old 4.0	new 4.0000	spread 0.0000	C-147
+agree	alternator_sq_ratio	256	old 3.0	new 3.0596	spread 0.2455	C-147
+agree	symm_sq_ratio	256	old 1.0	new 0.9638	spread 0.1436	C-147
+agree	cyclic_ratio	16	old 2.8	new 2.8024	spread 0.2536	C-295
+agree	cyclic_ratio	32	old 2.65	new 2.6687	spread 0.2481	C-295
+agree	cyclic_ratio	64	old 2.59	new 2.5705	spread 0.2023	C-295
+agree	cyclic_ratio	128	old 2.52	new 2.5193	spread 0.1552	C-295
+weak	nested_ratio	8	old 1.3	new 1.1755	spread 0.3418	C-186 C-212
+agree	nested_ratio	64	old 1.4	new 1.4134	spread 0.1781	C-186 C-212
+agree	nested_ratio	256	old 1.4	new 1.4166	spread 0.1017	C-186 C-212
+agree	flex_norm	16	old 1.13	new 1.1261	spread 0.1683	C-306 C-240
+agree	flex_norm	32	old 1.23	new 1.2399	spread 0.1909	C-306 C-240
+agree	flex_norm	64	old 1.33	new 1.3207	spread 0.1664	C-306 C-240
+agree	flex_norm	128	old 1.38	new 1.3656	spread 0.1310	C-306 C-240
+agree	alt_sq_over_assoc_sq	512	old 0.5	new 0.4873	spread 0.0000	C-122 C-131 C-139 C-112
+DIFFER	alt_over_assoc	256	old 0.47	new 0.6894	spread 0.0592	C-100
+agree	mouf_sq_over_assoc_sq	512	old 1.5	new 1.4545	spread 0.0000	C-121 C-131 C-139
+DIFFER	mouf_sq_over_assoc_sq	512	old 1.561	new 1.4545	spread 0.0000	C-113
+agree	bracket_distance	8	old 1.11	new 1.0929	spread 0.2017	C-145 C-194
+agree	bracket_distance	16	old 1.25	new 1.2652	spread 0.1818	C-145 C-194
+agree	bracket_distance	32	old 1.35	new 1.3305	spread 0.1582	C-145 C-194
+agree	bracket_distance	128	old 1.43	new 1.3887	spread 0.0984	C-145 C-194
+agree	lr_commutator	8	old 0.405	new 0.3945	spread 0.0720	C-174 C-366
+agree	lr_commutator	64	old 0.18	new 0.1758	spread 0.0103	C-174 C-366
+agree	left_rep	8	old 0.4	new 0.3945	spread 0.0720	C-380
+agree	left_rep	64	old 0.17	new 0.1761	spread 0.0087	C-380
+agree	right_rep	8	old 0.4	new 0.3945	spread 0.0720	C-389
+agree	right_rep	64	old 0.18	new 0.1761	spread 0.0087	C-389
+agree	inner_defect	16	old 0.106	new 0.1051	spread 0.0831	C-180
+agree	inner_defect	64	old 0.092	new 0.0878	spread 0.0673	C-180
+agree	inner_defect	128	old 0.062	new 0.0658	spread 0.0511	C-180
+agree	inverse_defect	16	old 0.14	new 0.1405	spread 0.1114	C-308
+agree	inverse_defect	32	old 0.14	new 0.1465	spread 0.1131	C-308
+agree	inverse_defect	64	old 0.12	new 0.1238	spread 0.0925	C-308
+agree	inverse_defect	128	old 0.08	new 0.0925	spread 0.0710	C-308
+DIFFER	inverse_defect	16	old 0.55	new 0.1405	spread 0.1114	C-263
+DIFFER	inverse_defect	64	old 0.55	new 0.1238	spread 0.0925	C-263
+agree	comm_over_assoc	8	old 1.58	new 1.5998	spread 0.6287	C-264
+agree	comm_over_assoc	128	old 1.41	new 1.4110	spread 0.1249	C-264
+agree	comm_over_assoc	256	old 1.41	new 1.4143	spread 0.0905	C-264
+DIFFER	cos_comm_assoc	64	old 0.0	new 0.0607	spread 0.0467	C-115
+DIFFER	cos_mouf_assoc	256	old 0.0	new 0.0467	spread 0.0360	C-133
+agree	left_minus_right	2	old 0.0	new 0.0000	spread 0.0000	C-143
+agree	left_minus_right	256	old 2.0	new 1.9891	spread 0.0055	C-143
+agree	half_low	16	old 1.12	new 1.0964	spread 0.3390	C-259
+agree	half_high	16	old 1.58	new 1.5951	spread 0.2780	C-259
+agree	assoc_sq	8	old 1.29	new 1.3035	spread 0.7364	C-358
+agree	assoc_sq	16	old 1.79	new 1.8076	spread 0.7739	C-358
+agree	assoc_sq	256	old 2.01	new 1.9898	spread 0.2566	C-358
+agree	triple_lr	16	old 0.11	new 0.1178	spread 0.0932	C-207
+agree	triple_lr	512	old 0.05	new 0.0474	spread 0.0370	C-207
+agree	prod_std3	16	old 0.13	new 0.1329	spread 0.0000	C-289
+agree	prod_std8	16	old 0.25	new 0.2510	spread 0.0000	C-289
+weak	det	16	old 0.18	new 0.2201	spread 0.1763	C-171 C-394 C-413
+agree	det	32	old 0.003	new 0.0035	spread 0.0084	C-171 C-394 C-413
+DIFFER	det	16	old 0.4	new 0.2201	spread 0.1763	C-235 C-288
+agree	det	32	old 0.002	new 0.0035	spread 0.0084	C-235 C-288
+DIFFER	eig_spread	16	old 0.67	new 0.8349	spread 0.1934	C-213 C-214
+agree	eig_spread	32	old 1.27	new 1.2849	spread 0.1499	C-213 C-214
+agree	eig_spread	64	old 1.64	new 1.5619	spread 0.1173	C-213 C-214
+agree	eig_spread	128	old 1.72	new 1.7354	spread 0.1269	C-213 C-214
+agree	eig_max	16	old 1.27	new 1.3199	spread 0.0527	C-251
+agree	eig_max	64	old 1.77	new 1.7348	spread 0.0859	C-251
+DIFFER	eig_min	16	old 0.6	new 0.4849	spread 0.1415	C-251
+weak	eig_min	64	old 0.13	new 0.1729	spread 0.0763	C-251
+DIFFER	eig_std	16	old 0.25	new 0.2994	spread 0.0711	C-280
+agree	eig_std	64	old 0.5	new 0.4742	spread 0.0304	C-280
+agree	eig_count	16	old 3.0	new 3.0000	spread 0.0000	C-329 C-360 C-393 C-396
+agree	eig_count	32	old 8.0	new 8.0000	spread 0.0000	C-329 C-360 C-393 C-396
+agree	eig_count	64	old 16.0	new 16.0000	spread 0.0000	C-329 C-360 C-393 C-396
+agree	gram_max	16	old 1.76	new 1.7448	spread 0.1373	C-396
+agree	gram_max	64	old 3.06	new 3.0170	spread 0.3021	C-396
+agree	gram_min	16	old 0.24	new 0.2552	spread 0.1373	C-396
+agree	gram_min	64	old 0.03	new 0.0357	spread 0.0290	C-396
+DIFFER	quad_residual	16	old 2.63	new 2.1067	spread 0.3883	C-316
+DIFFER	quad_residual	32	old 4.71	new 4.2451	spread 0.4573	C-316
+DIFFER	quad_residual	64	old 7.96	new 7.0298	spread 0.4733	C-316
+agree	square_radius	64	old 3.1	new 3.0170	spread 0.3021	C-255
+DIFFER	effective_dimension	64	old 0.48	new 0.3521	spread 0.0596	C-140
+agree	relative_entropy	64	old 0.84	new 0.8256	spread 0.0267	C-140
+agree	c181_endo	4	old 1.7	new 1.6957	spread 0.3460	C-181
+DIFFER	c181_endo	64	old 2.6	new 1.1269	spread 0.0869	C-181
+agree	quaternion_cross	16	old 1.1	new 1.1424	spread 0.3227	C-188
+weak	quaternion_cross	64	old 1.1	new 1.1908	spread 0.2710	C-188
+DIFFER	kurtosis	8	old -0.63	new -0.5456	spread 0.0000	C-209

@@ -1,0 +1,79 @@
+import json, sys, numpy as np
+from pathlib import Path
+HERE = Path(__file__).parent
+ns = {'__file__': str(HERE / 'x.py')}; exec((HERE / 'sampled_figures.py').read_text().split('res = {}')[0], ns)
+mul, unit, n, A, C, rng, conj = (ns[k] for k in ('mul', 'unit', 'n', 'A', 'C', 'rng', 'conj'))
+P = 2147483647
+def rank(rows):
+    M = np.array(rows, dtype=np.int64) % P; r = 0
+    for c in range(M.shape[1]):
+        nz = np.flatnonzero(M[r:, c])
+        if not len(nz): continue
+        k = r + nz[0]
+        if k != r: M[[r, k]] = M[[k, r]]
+        M[r] = M[r] * pow(int(M[r, c]), -1, P) % P
+        o = np.flatnonzero(M[:, c]); o = o[o != r]
+        for i in o: M[i] = (M[i] - M[i, c] * M[r]) % P
+        r += 1
+        if r == M.shape[0]: break
+    return r
+def basis_signs(d):
+    s = np.ones((1, 1), dtype=np.int64)
+    while s.shape[0] < d:
+        h = s.shape[0]; c = np.array([1] + [-1] * (h - 1)); s = np.block([[s, s.T], [s * c[None, :], -(c[:, None] * s).T]])
+    return s
+out = {}
+for d in (2, 4, 8, 16, 32):
+    s = basis_signs(d); i = np.arange(d); a, b, c = np.meshgrid(i, i, i, indexing='ij')
+    T = s[a, b] * s[a ^ b, c] - s[b, c] * s[a, b ^ c]; r = 0
+    # D(e_a,e_b) maps e_c to a multiple of e_(a^b^c): operators with other a^b have disjoint support
+    D = T - T.transpose(1, 0, 2) + T.transpose(1, 2, 0)
+    for x in range(d): r += rank([D[p, p ^ x] for p in range(d)])
+    out['inner_span%d' % d] = r
+    if d <= 16:
+        # D(e_p e_q) = D(e_p) e_q + e_p D(e_q); unknown D[m, p]. Grading by x = m ^ p splits the system.
+        k = 0
+        for x in range(d):
+            rows = []
+            for p in range(d):
+                for q in range(d):
+                    v = np.zeros(d, dtype=np.int64); v[p ^ q] += s[p, q]; v[p] -= s[p ^ x, q]; v[q] -= s[p, q ^ x]; rows.append(v)
+            k += d - rank(rows)
+        out['derivations%d' % d] = k
+print(out, flush=True)
+def std(x, y):
+    d = x.shape[-1]
+    if d == 1: return x * y
+    h = d // 2; a, b, c, e = x[..., :h], x[..., h:], y[..., :h], y[..., h:]
+    return np.concatenate([std(a, c) - std(e, conj(b)), std(conj(a), e) + std(c, b)], -1)
+for d, m in ((2, 4000), (4, 4000), (8, 4000), (16, 4000), (32, 2000), (64, 1000), (128, 500), (256, 300)):
+    a, b, c, e, f, g, h, k, l = (unit(m, d) for _ in range(9)); o = {}
+    o['std_formula'] = n(mul(a, b) - std(a, b)); o['anti_half'] = n(mul(a, b) + mul(b, a)) / 2
+    if d >= 8:
+        X = A(a, b, c); nx = n(X); Y, Z = A(e, f, g), A(h, k, l)
+        o['A_sq'] = nx ** 2; o['A_sq_exact'] = np.full(1, 2 - 56 / d ** 2 + 96 / d ** 3)
+        pr = nx * n(Y) * n(Z); br = C(C(X, Y), Z); o['nested_bracket'] = n(br) / pr; o['bracket_jacobi'] = n(br + C(C(Y, Z), X) + C(C(Z, X), Y)) / pr
+        cd = mul(c, e); ab_cd = A(a, b, cd); o['quad'] = n(ab_cd) / nx; o['quad_mean_ratio'] = np.array([n(ab_cd).mean() / nx.mean()])
+        o['leibniz'] = n(ab_cd - mul(X, e) - mul(c, A(a, b, e))) / nx; o['nested'] = n(A(X, e, f)) / nx; o['nested_abs'] = n(A(X, e, f))
+        if d <= 64:
+            Q, _ = np.linalg.qr(rng.standard_normal((d, d))); o['rotation_change'] = np.abs(n(A(a @ Q, b @ Q, c @ Q)) - nx) / nx
+        q4 = A(X, e, f); q5 = A(q4, g, h); o['fold4'] = n(q4); o['fold4_max'] = np.array([n(q4).max()]); o['fold5'] = n(q5); o['fold5_max'] = np.array([n(q5).max()]); o['fold3_max'] = np.array([nx.max()])
+        o['fold4b'] = n(A(a, b, A(c, e, f)))
+    if d <= 64:
+        G = rng.standard_normal((40, d)); I = np.eye(d); dv = []
+        for x in G:
+            sg, ld = np.linalg.slogdet(mul(np.broadcast_to(x, (d, d)), I)); t = d * np.log(np.linalg.norm(x)); dv.append(abs(ld - t) / abs(t))
+        o['logdet_rel'] = np.array(dv)
+    out[d] = {q: (round(float(v.mean()), 4), round(float(v.std()), 4)) for q, v in o.items()}; print(d, out[d], flush=True)
+for d in (4, 8, 16, 32):
+    s = basis_signs(d); t = {}
+    B = [(i, j, z) for i in range(1, d) for j in range(i + 1, d) for z in (1, -1)]
+    if d == 32: B = B[::7]
+    for (i, j, z) in B:
+        for (p, q, w) in B:
+            v = {}
+            for x, cx in ((i, 1), (j, z)):
+                for y, cy in ((p, 1), (q, w)): v[x ^ y] = v.get(x ^ y, 0) + cx * cy * int(s[x, y])
+            u = sum(z2 * z2 for z2 in v.values()); t[u] = t.get(u, 0) + 1
+    out['blades%d' % d] = t; print('blades', d, t, flush=True)
+(HERE / 'last_group.json').write_text(json.dumps(out, indent=1, default=str) + '\n')
