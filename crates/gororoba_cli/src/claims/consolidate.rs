@@ -972,8 +972,8 @@ pub fn load_claims_from_str(
 
 /// Load insights registry from a TOML file.
 pub fn load_insights(path: &Path) -> Result<Vec<InsightEntry>, String> {
-    let content = std::fs::read_to_string(path)
-        .map_err(|e| format!("Failed to read {}: {e}", path.display()))?;
+    let content = provenance_store::read_registry_text(path)
+        .map_err(|e| format!("Failed to read {}: {e:#}", path.display()))?;
     load_insights_from_str(&content, &path.display().to_string())
 }
 

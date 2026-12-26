@@ -128,12 +128,37 @@ pub fn registry_paths(path: &Path) -> Result<Vec<PathBuf>> {
     ])
 }
 
+fn staged_path(target: &Path) -> PathBuf {
+    let mut stage = target.to_path_buf().into_os_string();
+    stage.push(".staged");
+    PathBuf::from(stage)
+}
+
+/// A write that stopped between its two renames leaves a staged file, and a row
+/// that changes files may then stand in neither registry file.
+fn refuse_stopped_write(files: &[PathBuf]) -> Result<()> {
+    if files.len() < 2 {
+        return Ok(());
+    }
+    for target in files {
+        let stage = staged_path(target);
+        ensure!(
+            !stage.exists(),
+            "{} is left from a write that stopped; rename each staged file over its registry file, \
+             or write the registry again",
+            stage.display()
+        );
+    }
+    Ok(())
+}
+
 /// Whether the registry at `path` is on disk. Half a pair is an error, because a
 /// caller that took it for an absent registry would drop the other half's rows.
 pub fn registry_present(path: &Path) -> Result<bool> {
-    let (present, missing): (Vec<PathBuf>, Vec<PathBuf>) = registry_paths(path)?
-        .into_iter()
-        .partition(|file| file.exists());
+    let files = registry_paths(path)?;
+    refuse_stopped_write(&files)?;
+    let (present, missing): (Vec<PathBuf>, Vec<PathBuf>) =
+        files.into_iter().partition(|file| file.exists());
     if let (Some(present), Some(missing)) = (present.first(), missing.first()) {
         bail!(
             "{} exists without its partner {}",
@@ -146,8 +171,13 @@ pub fn registry_present(path: &Path) -> Result<bool> {
 
 /// Reads a registry file as TOML text. A `.tsv` path or a split TOML registry
 /// reads the open file and its resolved partner as one document; any other path
-/// returns the file's own text.
+/// returns the file's own text, for a resolved TOML file after its pair passed.
 pub fn read_registry_text(path: &Path) -> Result<String> {
+    if let Some(open) = registry_toml::open_partner(path) {
+        read_registry_text(&open)?;
+        return load_text(path);
+    }
+    refuse_stopped_write(&registry_paths(path)?)?;
     if let Some(lane) = registry_toml::lane_for(path) {
         return registry_toml::read_pair(lane, path, &resolved_toml_path(path, lane));
     }
@@ -180,8 +210,8 @@ pub fn read_registry_text(path: &Path) -> Result<String> {
 /// when the path is a `.tsv` lane or a split TOML registry.
 ///
 /// Both files of a pair are written beside their targets first and renamed after
-/// that, so a full disk or a refused write leaves the old pair whole. A row that
-/// changes files would otherwise be in neither.
+/// that, so a full disk or a refused write leaves the old pair whole. A stop
+/// between the two renames leaves a staged file, which every reader refuses.
 pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
     let files = registry_files(path, toml_text)?;
     if let [(target, body)] = files.as_slice() {
@@ -189,9 +219,7 @@ pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
     }
     let mut staged = Vec::with_capacity(files.len());
     for (target, body) in &files {
-        let mut stage = target.clone().into_os_string();
-        stage.push(".staged");
-        let stage = PathBuf::from(stage);
+        let stage = staged_path(target);
         if let Err(error) = write_text(&stage, body) {
             for (stage, _) in &staged {
                 let _ = fs::remove_file(stage);

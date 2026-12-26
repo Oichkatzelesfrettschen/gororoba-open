@@ -46,7 +46,7 @@
 //! registry/
 //!   canonical/          Canonical SQLite control plane and migration ledger
 //!   claims*.tsv         SQLite-exported claims, open and resolved
-//!   insights.toml       SQLite-exported insights compatibility view
+//!   insights*.toml      SQLite-exported insights, open and resolved
 //!   experiments.toml    SQLite-exported experiments compatibility view
 //!   binaries.toml       SQLite-exported CLI inventory compatibility view
 //!   project.toml        Version, synchronized counts, sprint history

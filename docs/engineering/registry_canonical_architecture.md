@@ -99,7 +99,8 @@ in `docs/engineering/evidence_ledger_operating_contract_2026_08_01.md`.
   `gororoba_cli_provenance/src/bin/provenance.rs`). Each Layer-2 TOML starts
   with a header line that begins
   `# AUTO-GENERATED: READ-ONLY COMPATIBILITY EXPORT.` -- if you see
-  that header, do not edit by hand. The claims pair is TSV with the column
+  that header, do not edit by hand. Settled insights are in
+  `registry/insights_resolved.toml`. The claims pair is TSV with the column
   names in row one and no such header; it is generated all the same. The
   lacunae pair has the same form, and `registry-integrity` writes it from the
   claims and the research narratives.
