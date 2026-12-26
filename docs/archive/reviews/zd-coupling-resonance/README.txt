@@ -44,7 +44,12 @@ Last local reader: the Advisor on d7a1920b5 (Refuted stands).
 15. MASTER_SYNTHESIS.tex says "mean energy" where only the final energy is retained. Fixed.
 16. Text that states the result elsewhere. Fixed: registry/new_claims.toml, an intake file of 2026-03-25, still called C-1165
     verified; it now carries the status and the note of the registry. A search for the words found no other place.
-17. C-1165 stands under the solar-wind experiments E-114 and E-117. Boundary: until 2026-03-25 the id named a claim on Pioneer
-    and Voyager densities, which 07befa79b overwrote; the repair is recorded for a change of its own.
+17. C-1165 stands under the solar-wind experiments E-114 and E-117. Boundary: the id first named a claim on Pioneer and
+    Voyager densities. It was given a second time on 2026-03-25 (44432c671), and the first claim was dropped after 2026-03-29.
+    The repair is recorded for a change of its own.
 18. The compiler version, the time of the C-113 transition and the large diff of claims_evidence_edges.toml. Refuted: the pinned
     compiler is 1.97.0, the transition is of 2026-12-26, and without the running numbers the diff holds only C-1165 and C-113.
+
+Hosted reader: Codex on c87a1f2e4 (one finding).
+
+19. The new module has no SPDX header. Fixed: reference.rs carries the MIT identifier of its crate.

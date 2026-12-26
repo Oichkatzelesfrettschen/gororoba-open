@@ -69,7 +69,7 @@ sha256 = "bd222584c58a44d79c06f4ffc84ab54c354468b58348217e8d7ab39b640002cb"
 
 [[input]]
 path = "crates/gororoba_cli/src/bin/zd_resonance/reference.rs"
-sha256 = "cba35688f51cad68cd555d73d30a625447984a2e7c8d1cadb123add5bbf5b435"
+sha256 = "d7770f456cfb01f5a32c573ffb52a77111c4227b5820cf5ee4518b77a8364b7a"
 
 [[input]]
 path = "data/csv/zd_resonance_cuda_coupling_128.csv"

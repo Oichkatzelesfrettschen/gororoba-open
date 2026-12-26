@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Coupling sweep with a known oscillation in the detector window.
 //!
 //! A standing sound wave of one wavelength along x makes the kinetic energy oscillate at
