@@ -3,7 +3,7 @@
 
 \section{Experiments Portfolio}\label{sec:experiments-appendix}
 
-Total experiments: 285.\\[0.5em]
+Total experiments: 286.\\[0.5em]
 
 \subsection{E-001: Cayley-Dickson Motif Census}\label{sec:e001}
 
@@ -2880,4 +2880,14 @@ Historical identifier: \texttt{EIA-017} in \texttt{registry/experiment\_id\_alia
 \textbf{Run:} \texttt{cargo test -p gororoba\_cli\_physics --bin solar synthetic\_parker --profile validation \&\& cargo test -p lbm\_3d --lib --profile validation}
 
 \textbf{Claims:} none
+
+\subsection{E-318: Kozyrev wavelets as an exact eigenbasis of the Vladimirov operator on finite balls}\label{sec:e318}
+
+\textbf{Binary:} \texttt{cargo-test:gororoba\_algebra:test\_kozyrev\_wavelet\_eigenbasis} \quad \textbf{Status:} active \quad \textbf{Deterministic:} yes \quad \textbf{GPU:} no
+
+\textbf{Method:} Compare the operator with its kernel on every point mass, a signed function and the constant; apply it to each wavelet in exact cyclotomic integers and compare the eigenvalue with p\textasciicircum{}(alpha (1 - gamma)); check pairwise orthogonality, nonzero norms and the count p\textasciicircum{}N; reject a wrong level and a wrong support.
+
+\textbf{Run:} \texttt{cargo test -p gororoba\_algebra --test test\_kozyrev\_wavelet\_eigenbasis --profile validation}
+
+\textbf{Claims:} C-042
 

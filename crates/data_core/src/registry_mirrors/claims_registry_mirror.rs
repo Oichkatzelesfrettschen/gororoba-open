@@ -4684,8 +4684,8 @@
 //!
 //! - Status: `Closed/Negative-Result`
 //! - Last verified: 2026-02-09
-//! - Statement: Singh's delta^2 = 3/8 is NOT reproduced for arbitrary trace-free real J_3(O) elements. Observed delta^2 values range from 2.5 to 3.75. The result likely requires specific normalized idempotent constructions in the complexified algebra J_3(O_C).
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs)` (test_singh_delta_squared)
+//! - Statement: delta^2 = 3/8 is not a property of every element of the real algebra J_3(O). For X_0 = X - tr(X)/3, N = tr(X_0^2)/2 and D = det(X_0), half the distance delta between the outer eigenvalues satisfies 3N/4 <= delta^2 <= N, with delta^2 = N exactly when D = 0. The value 3/8 belongs to elements with N = 3/8 and D = 0, among them the matrices of arXiv:2205.06614, whose off-diagonal squared norms add to 3/8; they lie in the real algebra, and doubling their off-diagonal entries gives 3/2. The 21 elements of E-205 have N >= 3, so their delta^2, between 2.53 and 3.75, cannot reach 3/8.
+//! - Where stated: `crates/gororoba_algebra/src/construction/albert.rs` (Eigenvalue spread; test_singh_delta_squared_tracefree); `crates/gororoba_algebra/tests/test_albert_algebra.rs` (spread_of_the_printed_matrices_is_their_squared_norm, spread_depends_on_the_determinant, spread_reaches_its_lower_bound_where_two_eigenvalues_meet)
 //! - What would verify/refute it:
 //!
 //! ## C-586
@@ -5148,7 +5148,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
-//! - Statement: Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467].
+//! - Statement: Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]. Unit entries and the diagonal (a, -a/2, -a/2) give N = tr(X^2)/2 = 3 + 3a^2/4, and 3N/4 <= delta^2 <= N, so every element of this family has delta^2 >= 9/4: the surveys show the variation of delta^2 and could not have met 3/8.
 //! - Where stated: `crates/gororoba_algebra/tests/test_albert_algebra.rs` (test_albert_singh_delta_squared_statistics); `crates/gororoba_cli_algebra/src/bin/algebra_refutation_audit.rs` (E-205, summarize_c585)
 //! - What would verify/refute it:
 //!
