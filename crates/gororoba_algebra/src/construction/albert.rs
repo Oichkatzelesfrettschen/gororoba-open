@@ -684,7 +684,7 @@ mod tests {
                 assert!(!x.is_primitive_idempotent(1e-14));
             }
         }
-        assert!(!AlbertElement::identity().is_primitive_idempotent(1e-14));
+        assert!(!AlbertElement::diagonal(1.0, 1.0, 1.0).is_primitive_idempotent(1e-14));
         assert!(!AlbertElement::zero().is_primitive_idempotent(1e-14));
     }
 
