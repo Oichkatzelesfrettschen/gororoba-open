@@ -1784,7 +1784,7 @@ their failure against observational data:
 |-------|-------|--------|--------|
 | C-012 | Neg-dim dark energy (w=-5/6) | Lambda-CDM wins (dAIC=+11.6, dBIC=+11.6) | REFUTED |
 | C-430 | NegDim expansion history | Physics model rejected per C-012 | CLOSED/REFUTED |
-| C-441 | Bounce cosmology | Lambda-CDM simpler adequate model (dBIC=+6.37) | VERIFIED (claim that bounce IS disfavored) |
+| C-1825 | Bounce cosmology | Equal fits; dBIC=+7.39 is the penalty of one parameter | PROVISIONAL (supersedes C-441) |
 
 Evidence:
 - CTASK-0018 (claims_tasks.toml): status_token = "REFUTED" for C-012
@@ -1873,7 +1873,7 @@ Source of truth hierarchy: claims_atoms.toml > claims.tsv with claims_resolved.t
 | Does the repo implement Yukawa potentials? | **No.** |
 | Does the repo claim "no renormalization needed"? | **No.** |
 | Does the repo implement a vacuum attractor? | **Yes** -- as transport parameter (nu), not Lambda. |
-| Did the repo test dark energy models? | **Yes** -- C-012, C-430, C-441, all refuted/disfavored. |
+| Did the repo test dark energy models? | **Yes** -- C-012 and C-430 are refuted; the bounce term of C-1825 fits to zero. |
 | Is the repo epistemically disciplined? | **Yes** -- pre-registered claims, negative results preserved. |
 
 ---

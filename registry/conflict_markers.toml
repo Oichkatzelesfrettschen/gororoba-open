@@ -4,9 +4,9 @@
 [conflict_markers]
 updated = "deterministic"
 authoritative = true
-marker_count = 97
+marker_count = 96
 high_severity_count = 86
-medium_severity_count = 11
+medium_severity_count = 10
 low_severity_count = 0
 kind_count = 2
 
@@ -1545,23 +1545,6 @@ id = "CM-0091"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
-claim_refs = ["C-012", "C-430", "C-441"]
-source_registry = "registry/docs_root_narratives.toml"
-source_document = "docs/SCOPE_GUARDRAILS.md"
-section_label = "3. Dark Energy Models -- Tested and Refuted"
-line_start = 86
-line_end = 100
-positive_evidence = ["verified"]
-negative_evidence = ["refuted"]
-source_content_sha256 = "a404046e221d474181d055365b7806d3a7bf368920afba2c78cb4a2b5b88ee84"
-jaccard_overlap = 0.000000
-notes = "Section contains both positive and negative validation language."
-
-[[marker]]
-id = "CM-0092"
-marker_kind = "section_polarity_conflict"
-severity = "medium"
-status = "open"
 claim_refs = ["C-012", "C-679"]
 source_registry = "registry/docs_root_narratives.toml"
 source_document = "docs/SCOPE_GUARDRAILS.md"
@@ -1575,7 +1558,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0093"
+id = "CM-0092"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1592,7 +1575,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0094"
+id = "CM-0093"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1609,7 +1592,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0095"
+id = "CM-0094"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1626,7 +1609,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0096"
+id = "CM-0095"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1643,7 +1626,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0097"
+id = "CM-0096"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"

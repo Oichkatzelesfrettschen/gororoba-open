@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 270
+event_count = 272
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -5876,4 +5876,50 @@ transition_spec_sha256 = "cd956b83ae8b905668bcc8b03cd00b551b9aa967879eccc727febe
 [[transition.successors]]
 proposal_key = "tx2-latency-law-undetermined-exponent-varies-with-grid"
 canonical_claim_id = "C-1824"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 271
+transition_key = "c-441-verdict-from-an-expression-without-a-bounce"
+source_claim_id = "C-441"
+expected_prior_status = "Verified"
+experiment_verdict = "MethodologyInvalid"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Fit an expansion rate that has a bounce and is 1 today. A best chi-square equal to that of Lambda-CDM contradicts the clause 'disfavored by joint fit'."
+rationale = "The former code fitted E^2 = Omega_m x^3 + (1 - Omega_m) + q x^7, whose correction adds to the expansion rate, so the model has no bounce, and E differs from 1 today. With the repulsive term - q x^6, closed at x = 1, the best q is 0, both models have chi-square 759.32, and the Delta BIC of 7.39 equals ln(1622), the penalty of the extra parameter. Chi-square rises by 7.68 only for a bounce just before last scattering, so the general verdict does not follow from the data."
+unresolved_assumptions = ["The fit uses DESI DR1. The DR2 result that the status note of the claim quotes was not refitted."]
+evidence_artifact_ids = ["LOCAL-BOUNCE-FRIEDMANN-FIT"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the statement whose verdict came from an expression without a bounce, and record what the corrected fit gives."
+transition_timestamp = "2026-12-25T20:52:04Z"
+transition_spec_sha256 = "91e92a7b56606977212835ac07f7f19064c4b0b71ef0fa25eef8f0cf3f7a1106"
+
+[[transition.successors]]
+proposal_key = "bounce-term-fits-to-zero-and-costs-one-parameter"
+canonical_claim_id = "C-1825"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 272
+transition_key = "c-1499-counts-fit-inputs-as-predictions"
+source_claim_id = "C-1499"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Compare each value of bin 1 with the inputs of its fit and with the measured ratio and its uncertainty. A value that restates an input, or an error other than the stated one, falsifies the claim as worded."
+rationale = "The two lepton ratios are the inputs of the weights and no predictions. The error of m_c/m_u is 8.4 percent against the PDG averages, not 1.4 percent, and m_t/m_c has no measured ratio at one scale. The total of 17 observables in three bins stands."
+unresolved_assumptions = ["The uncertainties of the lattice averages are combined as if independent."]
+evidence_artifact_ids = ["LOCAL-SCORECARD-SELECTOR-SCAN"]
+experiment_ids = []
+actor = "research"
+reason = "Retire the counts and errors that the scorecard no longer holds, and record the match rate of random targets."
+transition_timestamp = "2026-12-25T20:52:04Z"
+transition_spec_sha256 = "7ff1e32dbe15657a450acb659e3aed64cb996ff3ce3137d9a5d7c57d20ca5b27"
+
+[[transition.successors]]
+proposal_key = "scorecard-seven-eight-two-with-measured-uncertainties"
+canonical_claim_id = "C-1826"
 relation_kind = "narrows"

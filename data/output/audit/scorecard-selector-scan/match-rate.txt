@@ -1,0 +1,5 @@
+  161 friction vectors, 5518 spectra
+  up   error 0.0214 rate 0.021
+  down error 0.2166 rate 0.948
+  nu   error 0.0100 rate 0.367
+  at other errors: quark L2 0.087 0.332, 0.213 0.943; nu 0.021 0.553; m_c/m_u alone 0.084 0.880
