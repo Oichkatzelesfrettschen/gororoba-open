@@ -27,13 +27,25 @@
 //! place that x_2 holds. The form 2*Re(x_1*x_2*x_3) belongs to the cyclic layout,
 //! which holds x_2 at (3,1).
 //!
-//! # Singh's delta^2 = 3/8 result
-//! For an element with eigenvalues (q-delta, q, q+delta),
-//! the trace-free part has Tr=0 and the eigenvalue spectrum is universal:
-//! delta^2 = 3/8 (independent of the specific octonion entries).
+//! # Eigenvalue spread
+//! Let X_0 = X - Tr(X)/3, N = Tr(X_0^2)/2 and D = det(X_0). The eigenvalues of X_0 are the
+//! roots of t^3 - N t - D = 0, all real, and half the distance delta between the largest and
+//! the least satisfies
+//!
+//!   3N/4 <= delta^2 <= N,
+//!
+//! with delta^2 = N exactly when D = 0, where the spectrum is equally spaced, and
+//! delta^2 = 3N/4 exactly when two eigenvalues meet. With a zero trace-free diagonal,
+//! N = |x_1|^2 + |x_2|^2 + |x_3|^2.
+//!
+//! The value delta^2 = 3/8 of Bhatt et al. (arXiv:2205.06614) is N of the matrices chosen
+//! there: equal diagonal entries, squared norms with sum 3/8 and a zero real triple product.
+//! Scaling the off-diagonal entries by r gives 3 r^2/8. Singh (arXiv:2508.10131, "A real
+//! Jordan spectrum and its unfixed spacing") states that the algebra leaves the spacing free.
 //!
 //! # Literature
-//! - Singh (arXiv:2508.10131): J_3(O_C) eigenvalue spectrum
+//! - Bhatt et al. (arXiv:2205.06614): Jordan matrices with squared norm 3/8
+//! - Singh (arXiv:2508.10131): equally spaced spectrum in the real algebra
 //! - Schafer (1966): Introduction to Non-Associative Algebras
 //! - Baez (2001): The Octonions (math/0105155)
 
@@ -292,7 +304,7 @@ impl AlbertElement {
     ///   lambda^3 - T*lambda^2 + S*lambda - D = 0
     ///
     /// Substituting lambda = t + T/3 gives the depressed cubic:
-    ///   t^3 + p*t + q = 0
+    ///   t^3 + p*t - q = 0
     /// where p = S - T^2/3, q = D - T*S/3 + 2*T^3/27.
     ///
     /// Returns three real eigenvalues (sorted ascending).
@@ -301,7 +313,7 @@ impl AlbertElement {
         let s2 = self.s2();
         let det = self.det();
 
-        // Depressed cubic: t^3 + p*t + q = 0
+        // Depressed cubic: t^3 + p*t - q = 0
         let p = s2 - tr * tr / 3.0;
         let q = det - tr * s2 / 3.0 + 2.0 * tr * tr * tr / 27.0;
 
@@ -312,12 +324,8 @@ impl AlbertElement {
         if discriminant >= -1e-12 {
             // Three real roots via trigonometric method
             if p.abs() < 1e-15 {
-                // p ~ 0: all roots are -q^(1/3)
-                let t = if q.abs() < 1e-15 {
-                    0.0
-                } else {
-                    -q.signum() * q.abs().cbrt()
-                };
+                // p ~ 0: the real root is q^(1/3)
+                let t = if q.abs() < 1e-15 { 0.0 } else { q.cbrt() };
                 let l = t + tr / 3.0;
                 [l, l, l]
             } else {
@@ -400,7 +408,7 @@ impl AlbertElement {
     ///   delta = (lambda_3 - lambda_1) / 2
     ///   delta^2 = ((lambda_3 - lambda_1) / 2)^2
     ///
-    /// Singh predicts delta^2 = 3/8 for the universal spectrum.
+    /// For the real algebra 3N/4 <= delta^2 <= N with N = Tr(X_0^2)/2; see the module text.
     pub fn delta_squared(&self) -> f64 {
         let eigs = self.eigenvalues();
         let delta = (eigs[2] - eigs[0]) / 2.0;
@@ -664,81 +672,24 @@ mod tests {
 
     #[test]
     fn test_singh_delta_squared_tracefree() {
-        // Singh's key result: for a trace-free element of J_3(O)
-        // with specific octonion entries, delta^2 = 3/8.
-        //
-        // A trace-free element has Tr(X) = 0, so xi_1 + xi_2 + xi_3 = 0.
-        //
-        // Take xi_1 = 1, xi_2 = 0, xi_3 = -1 (trace = 0).
-        // With unit octonion off-diagonal entries.
-
-        // First: simple trace-free diagonal
-        let x = AlbertElement::diagonal(1.0, 0.0, -1.0);
-        let eigs = x.eigenvalues_x87();
-        let d2 = x.delta_squared_x87();
-
-        eprintln!("Trace-free diagonal (1,0,-1):");
-        eprintln!("  eigenvalues: {:?}", eigs);
-        eprintln!("  delta^2 = {:.6}", d2);
-        // This gives delta^2 = 1 (eigenvalues are -1, 0, 1)
-
-        // Explore a range of configurations using high-precision x87
-        eprintln!("\nSingh delta^2 survey (x87 precision):");
-        let mut delta_sq_values = Vec::new();
-
-        // Sweep: vary diagonal and off-diagonal
-        for &a in &[1.0, 0.5, 0.3] {
-            let b = -a / 2.0;
-            let c = -a - b;
-            for oct_idx in [1, 2, 3, 4, 5, 6, 7] {
+        // Unit entries and the diagonal (a, -a/2, -a/2) give N = 3 + 3a^2/4, so every
+        // element of this survey has delta^2 >= 9/4, far above 3/8.
+        for a in [1.0, 0.5, 0.3] {
+            let n = 3.0 + 0.75 * a * a;
+            for oct_idx in 1..=7 {
                 let mut z = AlbertElement::zero();
-                z.diag = [a, b, c];
+                z.diag = [a, -a / 2.0, -a / 2.0];
                 z.off[0][oct_idx] = 1.0;
                 z.off[1][(oct_idx + 1) % 7 + 1] = 1.0;
                 z.off[2][(oct_idx + 2) % 7 + 1] = 1.0;
-
-                let eigs_z = z.eigenvalues_x87();
-                if eigs_z[0].is_nan() {
-                    continue;
+                for spread in [z.delta_squared(), z.delta_squared_x87()] {
+                    assert!(
+                        spread >= 0.75 * n - 1e-12 && spread <= n + 1e-12,
+                        "a = {a}, unit {oct_idx}: delta^2 = {spread} outside [{}, {n}]",
+                        0.75 * n
+                    );
                 }
-                let d2_z = z.delta_squared_x87();
-                let tr = z.trace();
-
-                eprintln!(
-                    "  diag=({:.2},{:.2},{:.2}), oct=[{},{},{}]: eigs=[{:.4},{:.4},{:.4}], d2={:.6}, tr={:.2e}",
-                    a,
-                    b,
-                    c,
-                    oct_idx,
-                    (oct_idx + 1) % 7 + 1,
-                    (oct_idx + 2) % 7 + 1,
-                    eigs_z[0],
-                    eigs_z[1],
-                    eigs_z[2],
-                    d2_z,
-                    tr
-                );
-
-                delta_sq_values.push(d2_z);
             }
-        }
-
-        // Report statistics
-        if !delta_sq_values.is_empty() {
-            let mean = delta_sq_values.iter().sum::<f64>() / delta_sq_values.len() as f64;
-            let min = delta_sq_values
-                .iter()
-                .copied()
-                .fold(f64::INFINITY, f64::min);
-            let max = delta_sq_values
-                .iter()
-                .copied()
-                .fold(f64::NEG_INFINITY, f64::max);
-            eprintln!(
-                "\ndelta^2 statistics (x87): mean={:.6}, min={:.6}, max={:.6}",
-                mean, min, max
-            );
-            eprintln!("  3/8 = {:.6}", 3.0 / 8.0);
         }
     }
 
@@ -777,97 +728,6 @@ mod tests {
                 lambda,
                 val
             );
-        }
-    }
-
-    #[test]
-    fn test_singh_delta_squared_complexified_tracefree() {
-        eprintln!("\nSingh delta^2 survey (x87 precision) over J_3(O_C):");
-        let mut delta_sq_values = Vec::new();
-
-        // We construct complexified trace-free elements.
-        // According to Singh, the eigenvalues should show exactly delta^2 = 3/8 (0.375)
-        for &a in &[1.0, 0.5, 0.3] {
-            let b = -a / 2.0;
-            let c = -a - b;
-            for oct_idx in [1, 2, 3, 4, 5, 6, 7] {
-                let mut z = ComplexAlbertElement::zero();
-
-                // Real part of diagonal is trace-free. Imaginary part is 0.
-                z.diag = [
-                    Complex::new(a, 0.0),
-                    Complex::new(b, 0.0),
-                    Complex::new(c, 0.0),
-                ];
-
-                // Construct complexified off-diagonal entries (e.g. 1 + i*e_k)
-                // where the imaginary component sits in the octonion space.
-                // We use unit real parts and unit imaginary parts for the octonions.
-                let mut off_0 = ComplexOctonion::zero();
-                off_0.real[oct_idx] = 1.0;
-                off_0.imag[(oct_idx + 1) % 7 + 1] = 1.0; // i * e_{k+1}
-                z.off[0] = off_0;
-
-                let mut off_1 = ComplexOctonion::zero();
-                off_1.real[(oct_idx + 1) % 7 + 1] = 1.0;
-                off_1.imag[(oct_idx + 2) % 7 + 1] = 1.0;
-                z.off[1] = off_1;
-
-                let mut off_2 = ComplexOctonion::zero();
-                off_2.real[(oct_idx + 2) % 7 + 1] = 1.0;
-                off_2.imag[(oct_idx + 3) % 7 + 1] = 1.0;
-                z.off[2] = off_2;
-
-                let eigs_z = z.eigenvalues_x87();
-                if eigs_z[0].is_nan() {
-                    continue;
-                }
-
-                // Singh's delta^2 is invariant for normalized elements (or specific projectors).
-                // Let's normalize the trace-free element by dividing by its largest eigenvalue magnitude.
-                let max_eig = eigs_z[0].abs().max(eigs_z[2].abs());
-                let normalized_eigs = [
-                    eigs_z[0] / max_eig,
-                    eigs_z[1] / max_eig,
-                    eigs_z[2] / max_eig,
-                ];
-
-                let delta = (normalized_eigs[2] - normalized_eigs[0]) / 2.0;
-                let d2_z = delta * delta;
-
-                eprintln!(
-                    "  J_3(O_C) diag=({:.2},{:.2},{:.2}), oct=[{},{},{}]: eigs=[{:.4},{:.4},{:.4}], d2={:.6}",
-                    a,
-                    b,
-                    c,
-                    oct_idx,
-                    (oct_idx + 1) % 7 + 1,
-                    (oct_idx + 2) % 7 + 1,
-                    normalized_eigs[0],
-                    normalized_eigs[1],
-                    normalized_eigs[2],
-                    d2_z
-                );
-
-                delta_sq_values.push(d2_z);
-            }
-        }
-
-        if !delta_sq_values.is_empty() {
-            let mean = delta_sq_values.iter().sum::<f64>() / delta_sq_values.len() as f64;
-            let min = delta_sq_values
-                .iter()
-                .copied()
-                .fold(f64::INFINITY, f64::min);
-            let max = delta_sq_values
-                .iter()
-                .copied()
-                .fold(f64::NEG_INFINITY, f64::max);
-            eprintln!(
-                "\ndelta^2 statistics (x87 J_3(O_C)): mean={:.6}, min={:.6}, max={:.6}",
-                mean, min, max
-            );
-            eprintln!("  Singh Expectation 3/8 = {:.6}", 3.0 / 8.0);
         }
     }
 }
