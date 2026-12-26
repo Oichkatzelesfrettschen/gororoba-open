@@ -2130,9 +2130,9 @@ status_detail = "Refuted"
 hypothesis_class = "refuted_claim"
 last_verified = "2026-01-31"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`"
-verification_rule = "Refuted on 2026-12-26; the transition record names the evidence."
+verification_rule = "Refuted by transition c-113-refuted-evidence-recheck of 2026-12-26 on the evidence in data/output/audit/cayley-dickson-algebra-claims."
 where_stated_refs = ["cd_algebraic_experiments_v11.json", "cd_algebraic_experiments_v11.py", "data/csv/cd_algebraic_experiments_v11.json", "src/scripts/analysis/cd_algebraic_experiments_v11.py"]
-verification_refs = []
+verification_refs = ["data/output/audit/cayley-dickson-algebra-claims"]
 cross_refs = []
 
 [[atom]]

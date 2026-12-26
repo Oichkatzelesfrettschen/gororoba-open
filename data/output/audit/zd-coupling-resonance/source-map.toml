@@ -4,9 +4,10 @@ purpose = "Rerun of the coupling sweep behind C-1165 with a known oscillation in
 formal_evidence_layer = "implementation_conformance"
 
 [verdict]
-control = "The control row at tau 0.55 of 2026-02-18 has a constant kinetic energy after the first step, a density variance of 0, a signal-to-noise ratio of 0.0000 in the window and a strongest power of 2.7e-50 at f = 0.41. The rows of the control sweep at tau 0.55, 0.60 and 0.65 are identical."
+control = "The control row at tau 0.55 of 2026-02-18 has a density variance of 0, a signal-to-noise ratio of 0.0000 in the window and a strongest peak of power 2.7e-50 at f = 0.41. At a final kinetic energy of 9.1e-5 that power is the rounding of a constant series; the old run kept no trace. The rows of the control sweep at tau 0.55, 0.60 and 0.65 are identical."
 resonance = "A standing sound wave in the window is detected at all eight couplings on CUDA FP32 (128 cubed) and CPU FP64 (64 cubed). The window power at coupling 1 over coupling 0 is 1.027 and 1.056."
 force_only = "With a force and no wave the window holds no local maximum at any coupling."
+detection = "A wave counts as detected when the verdict reads DETECTED and ten_peak_flag is true in the same row: check_ghost_rigorous also flags a smooth ramp without a maximum in the window."
 limit = "The wave is a sound wave of the fluid in FP32 and FP64, not a rounding cycle of BF16 or a mode at the scale of the grid. BF16 is not rerun as a test of the claim: its kernel relaxes with 1/tau at this revision (solver-measurements.txt), and at 128 cubed, tau 0.55 and k = 2 no force both registers in BF16 (at least 7.3e-4) and keeps the flow below Mach 0.1 (at most 9.3e-6)."
 
 [commands]
@@ -44,7 +45,7 @@ sha256 = "c401f6fe97b7091c9724ae0353e49d8432baa85d0532b6c2ff2741bfae09fc1e"
 
 [[input]]
 path = "data/output/audit/zd-coupling-resonance/predictions.txt"
-sha256 = "3cdb30d6d71e8ec441096e2d091253acf1f32fc759ff6b73ffb1c717ad11421d"
+sha256 = "feacd7d6631c445651041317e41523281435c3323c17294d8647964ec6ede5d9"
 
 [[input]]
 path = "data/output/audit/zd-coupling-resonance/shear_wave_viscosity.probe.txt"

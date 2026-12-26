@@ -2857,8 +2857,8 @@ theorem_label = "C-113"
 claim_id = "C-113"
 assumptions = ["Moufang ratio||M(a,b,c)||^2/||A(a,b,c)||^2 converges to M_inf = 1.561 +/- 0.017, consistent with pi/2 (0.6 sigma), inconsistent with 3/2 (3.6 sigma)."]
 obligations = ["Establish evidence-backed status for C-113."]
-derivation_steps = ["Refuted on 2026-12-26", "the transition record names the evidence"]
-decision_rule = "Refuted on 2026-12-26; the transition record names the evidence."
+derivation_steps = ["Refuted by transition c-113-refuted-evidence-recheck of 2026-12-26 on the evidence in data/output/audit/cayley-dickson-algebra-claims"]
+decision_rule = "Refuted by transition c-113-refuted-evidence-recheck of 2026-12-26 on the evidence in data/output/audit/cayley-dickson-algebra-claims."
 conclusion = "REFUTED: Refuted"
 source_uid = "C-113"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -2866,7 +2866,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-113"]
-evidence_refs = ["cd_algebraic_experiments_v11.json", "cd_algebraic_experiments_v11.py", "data/csv/cd_algebraic_experiments_v11.json", "src/scripts/analysis/cd_algebraic_experiments_v11.py"]
+evidence_refs = ["cd_algebraic_experiments_v11.json", "cd_algebraic_experiments_v11.py", "data/csv/cd_algebraic_experiments_v11.json", "data/output/audit/cayley-dickson-algebra-claims", "src/scripts/analysis/cd_algebraic_experiments_v11.py"]
 
 [[skeleton]]
 id = "PRS-00160"

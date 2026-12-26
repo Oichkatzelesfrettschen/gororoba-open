@@ -7020,12 +7020,12 @@ experiment_verdict = "Falsifies"
 proposed_claim_status = "Refuted"
 current_status = "Refuted"
 exercised_falsifier = "Read whether the retained control holds a resonance at f = 0.2, and place a known oscillation in the detector window: the claim needs a resonance in the control and its loss at every coupling of 0.1 or more."
-rationale = "The retained control at tau 0.55 holds no resonance: its kinetic energy is constant after the first step, the signal-to-noise ratio in the window is 0.0000 and the strongest power is 2.7e-50. The coupling lowers the viscosity, and a standing sound wave in the window is detected at all eight couplings on two solvers, with a power at coupling 1 of 1.027 and 1.056 times that at coupling 0."
+rationale = "The retained control at tau 0.55 holds no resonance: the strongest peak of its kinetic energy has a power of 2.7e-50, the rounding of a constant series, and the signal-to-noise ratio in the window is 0.0000. The coupling lowers the viscosity, and a standing sound wave in the window is detected at all eight couplings on two solvers, with a power at coupling 1 of 1.027 and 1.056 times that at coupling 0."
 unresolved_assumptions = ["BF16 itself is not rerun as a test of the claim: its kernel relaxes with 1/tau at this revision, and no force at these settings both registers in BF16 and keeps the flow below Mach 0.1.", "The wave is a sound wave of the fluid in FP32 and FP64. Whether a variable relaxation time breaks up a true rounding cycle of BF16 is a separate, untested question."]
 evidence_artifact_ids = ["LOCAL-ZD-COUPLING-RESONANCE-RERUN"]
 experiment_ids = []
 actor = "research"
 reason = "The coupling does not remove a resonance."
-transition_timestamp = "2026-12-26T08:12:38Z"
-transition_spec_sha256 = "51565041fc0b11788b42c8740dd184b970e9ca39a63da9233a870ccbd8b3f668"
+transition_timestamp = "2026-12-26T08:26:59Z"
+transition_spec_sha256 = "78f44404078f0bc697a55a6611ae4fa392ed726f021c6690dab190c1a98c3209"
 successors = []

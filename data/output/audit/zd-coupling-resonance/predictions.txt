@@ -73,8 +73,9 @@ that they carry rounding is wrong. (2) The CUDA traces hold step 3, 7, ... in pl
 Predicted for the rerun with the lag removed: BF16 gain 0.737 at tau 0.55, 0.496 at tau 1 and 0.000 at tau 2, against 1 - tau/2 = 0.725, 0.5, 0. CUDA window powers move by less than 1e-3 of their
 value, the ratio at coupling 1 stays 1.027 to three decimals, and every verdict stays. Against: a ratio outside 1.02 to 1.04, or a coupling without detection.
 Notes on the predictions above. exp(2 nu k^2 T) is the bound of a linear wave under a window centered at T/2; the periodic Hann window of 101 samples is centered at 0.505 T, which gives 1.215 at
-N = 128 in place of 1.213. The fitted damping at coupling 0 exceeds nu k^2 by 16 percent at 128 and 8 percent at 64, since the wave steepens at an acoustic Reynolds number of 12 and 6.
+N = 128 in place of 1.213. The damping at coupling 0 exceeds nu k^2, since the wave steepens at an acoustic Reynolds number of 12 (N = 128) and 6 (N = 64), and it is no single exponential: a
+least-squares fit of one damped cosine gives 16 and 8 percent, the logarithm of the swing between extrema 35 and 15 percent, and that rate rises along the trace from 12 to 50 and from 6 to 22 percent.
 The two peaks sit at 0.00908 and 0.00909 cycles per step, not 0.00907; 2 c_s / N is 0.00902 and a bin is 0.00041 wide at N = 128.
 
-Results of the rerun without the lag (2026-12-26T08:12:36Z). Every prediction holds: BF16 gain 0.7373, 0.4956 and 0.0000; the ratio at coupling 1 is 1.0272 (3.0915e-11 over 3.0095e-11); the window power at
+Results of the rerun without the lag (2026-12-26T08:12:36Z). Every prediction holds: BF16 gain 0.7373, 0.4956 and 0.0000; the ratio at coupling 1 is 1.0272 (3.0913e-11 over 3.0095e-11); the window power at
 coupling 0 moves by 2.2e-4 of its value; the wave is detected at all eight couplings.
