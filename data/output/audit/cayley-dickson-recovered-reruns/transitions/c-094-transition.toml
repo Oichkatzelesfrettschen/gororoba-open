@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-26T02:38:59Z"
+transition_key = "c-094-superseded-evidence-recheck"
+source_claim_id = "C-094"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CD-RECOVERED-RERUNS"]
+exercised_falsifier = "Fit the saturation curve under each natural reading of a product at a dimension that is no power of two."
+proposed_claim_status = "Superseded"
+rationale = "The fit fails in four of five readings and holds in the full algebra, so the statement needs its reading."
+unresolved_assumptions = ["The reading of the lost run is unknown."]
+actor = "research"
+reason = "Replace the statement by one that names its reading."
+expected_source_state_sha256 = "a2a1f9b6a1b00ddbec400ef4207d54cbbbf263f459e1238ef8db4f7e2e616c1f"
+expected_claim_id_max = 1826
+
+[[successor]]
+proposal_key = "associator-saturation-fit-depends-on-the-truncation"
+statement = "The saturation fit A (1 - c D^-p) of the mean squared associator, taken at 13 dimensions from 8 to 512 that include numbers other than powers of two, depends on how a product of truncated elements is read. With inputs truncated and the products taken in the full algebra the limit is 2.020 and the root mean square residual is 0.028; the fit fails when a product is truncated or when the recovered library is called at those sizes."
+initial_status = "Provisional"
+source_or_implementation_boundary = "Exact means over basis elements and one sampled run of the recovered library at 13 dimensions from 8 to 512."
+required_falsifier = "A fit in the full algebra with a root mean square residual above 0.05, or a truncated product whose fit has a residual below 0.05, falsifies the statement."
+where_stated = ["data/output/audit/cayley-dickson-recovered-reruns/result.json", "data/output/audit/cayley-dickson-recovered-reruns/c094_exploratory.json", "data/output/audit/cayley-dickson-recovered-reruns/c094_legacy_fault.json"]
+evidence_artifact_ids = ["LOCAL-CD-RECOVERED-RERUNS"]
+predecessor_relation_kind = "narrows"

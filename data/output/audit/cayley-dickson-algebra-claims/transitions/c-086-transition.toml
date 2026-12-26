@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T02:38:58Z"
+transition_key = "c-086-provisional-evidence-recheck"
+source_claim_id = "C-086"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+exercised_falsifier = "No test was run."
+proposed_claim_status = "Provisional"
+rationale = "A statement on PMNS angles; no group covers it."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "2bc90a7d65ea7580987fa674d9e34a0112e749f0f649f5915d85cd081358ed29"
+expected_claim_id_max = 1826
