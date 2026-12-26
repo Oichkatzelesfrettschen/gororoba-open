@@ -11,9 +11,9 @@ fn test_alloc() {
     let _ = unsafe { ctx.alloc_unified::<u8>(10, false) };
 }
 
-/// Builds an all-active sparse map of `nx * 8 * 8` cells, steps it once in
-/// `mode`, and checks that a device without concurrent managed access gets
-/// an error from the constructor in place of a host fault.
+/// Builds an all-active sparse map of `nx * 8 * 8` cells and steps it once in
+/// `mode`; on a device without concurrent managed access, checks that the
+/// constructor refuses the mode through the capability check.
 fn managed_mode_smoke(nx: usize, mode: SparseMemoryMode) {
     let Ok(cuda) = Context::with_default_device() else {
         return;
@@ -29,9 +29,12 @@ fn managed_mode_smoke(nx: usize, mode: SparseMemoryMode) {
         .expect("build sparse map");
     let built = SparseLbmSolver::new_with_mode(map, mode);
     if concurrent == 0 {
+        let err = built
+            .err()
+            .expect("a managed mode must be refused without concurrent managed access");
         assert!(
-            built.is_err(),
-            "{mode:?} must be refused without concurrent managed access"
+            format!("{err:#}").contains("needs concurrent managed access"),
+            "refused for another reason: {err:#}"
         );
         return;
     }

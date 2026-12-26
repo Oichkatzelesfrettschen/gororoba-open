@@ -276,21 +276,11 @@ impl SparseLbmSolver {
     /// "extra VRAM".
     ///
     /// Both managed modes return an error, before any allocation, on a device
-    /// whose `CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS` is 0 (WSL2 and
-    /// Windows report 0).
+    /// without concurrent managed access; see
+    /// [`crate::require_concurrent_managed_access`].
     pub fn new_with_mode(map: SparseBrickMap, memory_mode: SparseMemoryMode) -> Result<Self> {
         if memory_mode != SparseMemoryMode::DeviceLocal {
-            // Without concurrent managed access the host may not touch managed
-            // memory while any kernel runs (the access faults with SIGSEGV), and
-            // cuMemPrefetchAsync to a device requires the attribute.
-            let concurrent = map
-                .ctx
-                .attribute(sys::CUdevice_attribute::CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS)
-                .context("query concurrent managed access")?;
-            anyhow::ensure!(
-                concurrent != 0,
-                "{memory_mode:?} needs concurrent managed access, which this device lacks"
-            );
+            crate::require_concurrent_managed_access(&map.ctx, &format!("{memory_mode:?}"))?;
         }
         let n_active_cells = map.n_active_bricks * 512;
         let ctx = map.ctx.clone();
