@@ -4,8 +4,10 @@
 |---|---|---|
 | opencode iceman-contributor-free | the transition, before the statement was corrected | revise |
 | opencode beam-contributor | the corrected statement | accept |
+| Advisor | the corrected statement at a5eb36813, with both reports and the dispositions | accept |
+| agy | none | not run: seat vacant |
 
-The hosted round and the last reviewer's ruling stand on the pull request.
+The hosted round stands on the pull request.
 
 | Finding | Disposition |
 |---|---|
