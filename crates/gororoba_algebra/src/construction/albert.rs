@@ -681,7 +681,10 @@ mod tests {
         let x = AlbertElement::diagonal(1e8, 1e8 + 1.0, 1e8 - 1.0);
         for eigenvalues in [x.eigenvalues(), x.eigenvalues_x87()] {
             for (value, expected) in eigenvalues.into_iter().zip([1e8 - 1.0, 1e8, 1e8 + 1.0]) {
-                assert!((value - expected).abs() < 1e-7, "{value} against {expected}");
+                assert!(
+                    (value - expected).abs() < 1e-7,
+                    "{value} against {expected}"
+                );
             }
         }
     }

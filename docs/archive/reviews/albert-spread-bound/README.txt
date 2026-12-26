@@ -31,3 +31,11 @@ gemini-4-neon-high on e5b5e3af5, "fix first":
    generic element. test_albert_singh_delta_squared_statistics cannot tell the two determinants apart, since the six
    elements that differ trade places; the other tests do.
 The complexified pair eigenvalues_x87 and delta_squared_x87 had no caller left and is removed.
+
+opencode-go/iceman-contributor-free on e1501eb9e, "fix first" (the first row of the T3 order was refused, its weekly allowance spent):
+1. eigenvalues_x87 lost the spread of diag(1e8, 1e8 + 1, 1e8 - 1). Survives: it solves on the trace-free part too, with a test,
+   and the doc of x87_cubic_roots states what its guard loses.
+2. test_albert_singh_delta_squared_statistics passes with the former determinant. Survives: it asserts its first element,
+   3.396908 against 3.5625 with the former term.
+3. The header of algebra_refutation_audit.rs kept the former reading of C-585. Survives: restated. Its output keys keep their
+   names, and its output is byte for byte the retained one.
