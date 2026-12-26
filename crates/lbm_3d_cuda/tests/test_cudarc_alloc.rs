@@ -1,6 +1,7 @@
 use cudarc::driver::sys::CUdevice_attribute;
 use gororoba_gpu_cuda::Context;
 use lbm_3d_cuda::sparse::{SparseBrickMap, SparseLbmSolver, SparseMemoryMode};
+use lbm_3d_cuda::unified_runner::UnifiedInt8Runner;
 
 #[test]
 fn test_alloc() {
@@ -51,4 +52,30 @@ fn test_sparse_managed_mode_smoke() {
 #[test]
 fn test_sparse_managed_tiled_mode_smoke() {
     managed_mode_smoke(16, SparseMemoryMode::ManagedUnifiedTilePrefetch);
+}
+
+/// Builds a unified INT8 runner on an `8^3` grid; on a device without
+/// concurrent managed access, checks that the constructor refuses it through
+/// the capability check.
+#[test]
+fn test_unified_runner_capability() {
+    let Ok(cuda) = Context::with_default_device() else {
+        return;
+    };
+    let concurrent = cuda
+        .raw()
+        .attribute(CUdevice_attribute::CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS)
+        .expect("query concurrent managed access");
+    let built = UnifiedInt8Runner::new(8, 8, 8, 0.6);
+    if concurrent == 0 {
+        let err = built
+            .err()
+            .expect("the unified runner must be refused without concurrent managed access");
+        assert!(
+            format!("{err:#}").contains("needs concurrent managed access"),
+            "refused for another reason: {err:#}"
+        );
+        return;
+    }
+    built.expect("unified INT8 runner");
 }
