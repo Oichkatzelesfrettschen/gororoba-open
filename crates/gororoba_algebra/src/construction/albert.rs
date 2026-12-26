@@ -281,6 +281,16 @@ impl AlbertElement {
         (self.trace(), self.s2(), self.det())
     }
 
+    /// T/3 and the trace-free part X - T/3.
+    fn split_trace(&self) -> (f64, Self) {
+        let mean = self.trace() / 3.0;
+        let mut tracefree = self.clone();
+        for entry in &mut tracefree.diag {
+            *entry -= mean;
+        }
+        (mean, tracefree)
+    }
+
     /// Eigenvalues from the trigonometric form of the cubic of the trace-free part.
     ///
     /// With X_0 = X - T/3, N = Tr(X_0^2)/2 and D = det(X_0), the eigenvalues are T/3 + t for
@@ -293,11 +303,7 @@ impl AlbertElement {
     ///
     /// Returns three real eigenvalues (sorted ascending).
     pub fn eigenvalues(&self) -> [f64; 3] {
-        let mean = self.trace() / 3.0;
-        let mut tracefree = self.clone();
-        for entry in &mut tracefree.diag {
-            *entry -= mean;
-        }
+        let (mean, tracefree) = self.split_trace();
         let r = (tracefree.norm_sq() / 6.0).sqrt();
         let scale = 2.0 * r * r * r;
         if scale == 0.0 {
@@ -310,10 +316,13 @@ impl AlbertElement {
         vals
     }
 
-    /// Compute eigenvalues via x87 80-bit extended precision Cardano solver.
+    /// Eigenvalues via the x87 80-bit extended precision Cardano solver, applied to the
+    /// trace-free part like `eigenvalues`.
     pub fn eigenvalues_x87(&self) -> [f64; 3] {
-        let (tr, s2, det) = self.characteristic_coefficients();
-        verified_core::x87_math::x87_cubic_roots(tr, s2, det)
+        let (mean, tracefree) = self.split_trace();
+        let half_norm = tracefree.norm_sq() / 2.0;
+        verified_core::x87_math::x87_cubic_roots(0.0, -half_norm, tracefree.det())
+            .map(|root| mean + root)
     }
 
     /// High-precision check if the element is a rank-1 projector (idempotent).
@@ -664,6 +673,16 @@ mod tests {
                 (value - expected).abs() < 5e-5,
                 "{value} against {expected}"
             );
+        }
+    }
+
+    #[test]
+    fn small_spread_survives_a_large_trace() {
+        let x = AlbertElement::diagonal(1e8, 1e8 + 1.0, 1e8 - 1.0);
+        for eigenvalues in [x.eigenvalues(), x.eigenvalues_x87()] {
+            for (value, expected) in eigenvalues.into_iter().zip([1e8 - 1.0, 1e8, 1e8 + 1.0]) {
+                assert!((value - expected).abs() < 1e-7, "{value} against {expected}");
+            }
         }
     }
 

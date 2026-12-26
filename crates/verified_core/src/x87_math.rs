@@ -225,8 +225,9 @@ pub fn x87_abm8_dot_product(f: &[f64; 8], c: &[f64; 8]) -> f64 {
 /// Depressed Cubic: t^3 + p*t - q = 0
 /// where p = S - T^2/3, q = D - TS/3 + 2T^3/27
 ///
-/// Three real roots need p <= 0. Where p is zero within the rounding of S - T^2/3, the three
-/// roots agree to the accuracy that the coefficients carry, and T/3 is returned for each.
+/// Three real roots need p <= 0. Where p is zero within the rounding of S - T^2/3, T/3 is
+/// returned for each root. A spread below about 3e-8 |T| is then lost, so a caller that holds
+/// the matrix shifts it to trace zero first.
 ///
 /// Returns three real eigenvalues sorted ascending.
 #[inline(always)]

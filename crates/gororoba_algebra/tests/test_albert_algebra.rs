@@ -159,6 +159,9 @@ fn test_albert_singh_delta_squared_statistics() {
         .fold(f64::NEG_INFINITY, f64::max);
 
     assert_eq!(delta_sq_samples.len(), 21);
+    // Mean and range are the same for the determinant of the cyclic layout; the first element,
+    // with N = 15/4 and determinant 9/4 against -7/4, is not.
+    assert!((delta_sq_samples[0] - 3.396908244339).abs() < 1e-10);
     for (value, expected) in [(mean, 3.2132), (min, 2.5054), (max, 3.7467)] {
         assert!(
             (value - expected).abs() < 5e-5,
