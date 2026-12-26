@@ -270,11 +270,18 @@ impl SparseLbmSolver {
     ///
     /// `DeviceLocal` keeps the sparse state fully in VRAM and remains the
     /// primary fast path. `ManagedUnifiedPrefetch` allocates the sparse state
-    /// in CUDA managed/unified memory and prefetched it toward the active GPU
+    /// in CUDA managed/unified memory and prefetches it toward the active GPU
     /// as an overflow-safe fallback when VRAM headroom is uncertain. In NVIDIA
     /// terminology this is unified-memory oversubscription, not ReBAR-based
     /// "extra VRAM".
+    ///
+    /// Both managed modes return an error, before any allocation, on a device
+    /// without concurrent managed access; see
+    /// [`crate::require_concurrent_managed_access`].
     pub fn new_with_mode(map: SparseBrickMap, memory_mode: SparseMemoryMode) -> Result<Self> {
+        if memory_mode != SparseMemoryMode::DeviceLocal {
+            crate::require_concurrent_managed_access(&map.ctx, &format!("{memory_mode:?}"))?;
+        }
         let n_active_cells = map.n_active_bricks * 512;
         let ctx = map.ctx.clone();
         let stream = map.stream.clone();
