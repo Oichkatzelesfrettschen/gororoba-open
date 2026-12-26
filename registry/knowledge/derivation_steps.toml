@@ -9661,18 +9661,38 @@ claim_id = "C-113"
 claim_refs = ["C-113"]
 step_index = 1
 step_kind = "status_update"
-text = "verified_constraint"
-text_sha256 = "d311b79e2b297945f1e3dce76977ecf5ee5d5d646645f661bea8303a0a10d5e5"
+text = "Refuted on 2026-12-26"
+text_sha256 = "429c296b70bda36ffeeb61de867d1626bf300a2e3093ce011e2768088072e5d8"
 equation_refs = []
 symbol_refs = []
-numeric_constants = []
-key_tokens = ["verified_constraint"]
+numeric_constants = ["12", "2026", "26"]
+key_tokens = ["Refuted"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
 
 [[step]]
 id = "DS-000484"
+skeleton_id = "PRS-00159"
+skeleton_kind = "claim_decision_rule"
+source_path = "registry/canonical/control_plane.sqlite3"
+source_uid = "C-113"
+claim_id = "C-113"
+claim_refs = ["C-113"]
+step_index = 2
+step_kind = "evidence_requirement"
+text = "the transition record names the evidence"
+text_sha256 = "2d4f7c8c91a6e6ab86a8723d28e5eaef4ff62b784c443481cf7a83b06f5bac33"
+equation_refs = []
+symbol_refs = []
+numeric_constants = []
+key_tokens = ["evidence", "names", "record", "transition"]
+depends_on_step_ids = ["DS-000483"]
+line_start = 0
+line_end = 0
+
+[[step]]
+id = "DS-000485"
 skeleton_id = "PRS-00160"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9692,7 +9712,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000485"
+id = "DS-000486"
 skeleton_id = "PRS-00160"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9707,12 +9727,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1130"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000484"]
+depends_on_step_ids = ["DS-000485"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000486"
+id = "DS-000487"
 skeleton_id = "PRS-00160"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9727,12 +9747,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["SUPERSEDED", "Superseded"]
-depends_on_step_ids = ["DS-000485"]
+depends_on_step_ids = ["DS-000486"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000487"
+id = "DS-000488"
 skeleton_id = "PRS-00161"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9752,7 +9772,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000488"
+id = "DS-000489"
 skeleton_id = "PRS-00161"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9767,12 +9787,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0"]
 key_tokens = ["assumed", "factor", "g_base", "positive", "product", "proved", "scaling"]
-depends_on_step_ids = ["DS-000487"]
+depends_on_step_ids = ["DS-000488"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000489"
+id = "DS-000490"
 skeleton_id = "PRS-00161"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9787,12 +9807,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["3"]
 key_tokens = ["D_f", "Riemannian", "metric", "open", "positivity", "power", "r0", "statement"]
-depends_on_step_ids = ["DS-000488"]
+depends_on_step_ids = ["DS-000489"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000490"
+id = "DS-000491"
 skeleton_id = "PRS-00162"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9812,7 +9832,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000491"
+id = "DS-000492"
 skeleton_id = "PRS-00162"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9827,12 +9847,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1132"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000490"]
+depends_on_step_ids = ["DS-000491"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000492"
+id = "DS-000493"
 skeleton_id = "PRS-00162"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9847,12 +9867,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["SUPERSEDED", "Superseded"]
-depends_on_step_ids = ["DS-000491"]
+depends_on_step_ids = ["DS-000492"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000493"
+id = "DS-000494"
 skeleton_id = "PRS-00163"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9872,7 +9892,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000494"
+id = "DS-000495"
 skeleton_id = "PRS-00163"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9887,12 +9907,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1133"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000493"]
+depends_on_step_ids = ["DS-000494"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000495"
+id = "DS-000496"
 skeleton_id = "PRS-00163"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9907,12 +9927,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000494"]
+depends_on_step_ids = ["DS-000495"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000496"
+id = "DS-000497"
 skeleton_id = "PRS-00164"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9932,7 +9952,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000497"
+id = "DS-000498"
 skeleton_id = "PRS-00164"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9947,12 +9967,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1134"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000496"]
+depends_on_step_ids = ["DS-000497"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000498"
+id = "DS-000499"
 skeleton_id = "PRS-00164"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9967,12 +9987,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000497"]
+depends_on_step_ids = ["DS-000498"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000499"
+id = "DS-000500"
 skeleton_id = "PRS-00165"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -9992,7 +10012,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000500"
+id = "DS-000501"
 skeleton_id = "PRS-00165"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10007,12 +10027,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1135"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000499"]
+depends_on_step_ids = ["DS-000500"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000501"
+id = "DS-000502"
 skeleton_id = "PRS-00165"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10027,12 +10047,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000500"]
+depends_on_step_ids = ["DS-000501"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000502"
+id = "DS-000503"
 skeleton_id = "PRS-00166"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10052,7 +10072,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000503"
+id = "DS-000504"
 skeleton_id = "PRS-00166"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10067,12 +10087,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1136"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000502"]
+depends_on_step_ids = ["DS-000503"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000504"
+id = "DS-000505"
 skeleton_id = "PRS-00166"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10087,12 +10107,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000503"]
+depends_on_step_ids = ["DS-000504"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000505"
+id = "DS-000506"
 skeleton_id = "PRS-00167"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10112,7 +10132,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000506"
+id = "DS-000507"
 skeleton_id = "PRS-00167"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10127,12 +10147,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1137"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000505"]
+depends_on_step_ids = ["DS-000506"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000507"
+id = "DS-000508"
 skeleton_id = "PRS-00167"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10147,12 +10167,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000506"]
+depends_on_step_ids = ["DS-000507"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000508"
+id = "DS-000509"
 skeleton_id = "PRS-00168"
 skeleton_kind = "argument_section"
 source_path = "docs/research/high_dimensional_algebra_unification_2026.md"
@@ -10172,7 +10192,7 @@ line_start = 39
 line_end = 60
 
 [[step]]
-id = "DS-000509"
+id = "DS-000510"
 skeleton_id = "PRS-00168"
 skeleton_kind = "argument_section"
 source_path = "docs/research/high_dimensional_algebra_unification_2026.md"
@@ -10187,12 +10207,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1", "16", "2"]
 key_tokens = ["Defect", "algebraic", "approaches", "associative", "basis", "combinatorial", "density", "dim", "fraction", "graph", "large", "non", "not", "phase", "theoretic", "therefore", "thermodynamic", "transition", "triples"]
-depends_on_step_ids = ["DS-000508"]
+depends_on_step_ids = ["DS-000509"]
 line_start = 39
 line_end = 60
 
 [[step]]
-id = "DS-000510"
+id = "DS-000511"
 skeleton_id = "PRS-00169"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10212,7 +10232,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000511"
+id = "DS-000512"
 skeleton_id = "PRS-00170"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10232,7 +10252,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000512"
+id = "DS-000513"
 skeleton_id = "PRS-00170"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10247,12 +10267,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Verified", "claim", "confirmed", "falsification", "finding", "fleet", "status"]
-depends_on_step_ids = ["DS-000511"]
+depends_on_step_ids = ["DS-000512"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000513"
+id = "DS-000514"
 skeleton_id = "PRS-00170"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10267,12 +10287,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.05", "1.536", "10000", "16", "42"]
 key_tokens = ["CHECK", "DURABLE", "Regression", "asserting", "chsh_braid_aligned", "claim", "decide", "false", "s_value", "test", "violates_classical", "within", "would"]
-depends_on_step_ids = ["DS-000512"]
+depends_on_step_ids = ["DS-000513"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000514"
+id = "DS-000515"
 skeleton_id = "PRS-00170"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10287,12 +10307,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Locator", "Retained", "audit", "chsh_braid_aligned", "claim", "data", "falsification", "finding", "fleet", "majorana_braiding", "output", "rs", "spectral", "toml", "zd"]
-depends_on_step_ids = ["DS-000513"]
+depends_on_step_ids = ["DS-000514"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000515"
+id = "DS-000516"
 skeleton_id = "PRS-00171"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10312,7 +10332,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000516"
+id = "DS-000517"
 skeleton_id = "PRS-00171"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10327,12 +10347,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["114"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000515"]
+depends_on_step_ids = ["DS-000516"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000517"
+id = "DS-000518"
 skeleton_id = "PRS-00171"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10347,12 +10367,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000516"]
+depends_on_step_ids = ["DS-000517"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000518"
+id = "DS-000519"
 skeleton_id = "PRS-00172"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10372,7 +10392,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000519"
+id = "DS-000520"
 skeleton_id = "PRS-00172"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10387,12 +10407,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["C1140", "C1140a", "C1140b", "C1140c", "conjunction"]
-depends_on_step_ids = ["DS-000518"]
+depends_on_step_ids = ["DS-000519"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000520"
+id = "DS-000521"
 skeleton_id = "PRS-00172"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10407,12 +10427,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["8"]
 key_tokens = ["GB", "Tactic", "cbv", "lra", "peak", "proof", "ring_simplify", "whitelist"]
-depends_on_step_ids = ["DS-000519"]
+depends_on_step_ids = ["DS-000520"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000521"
+id = "DS-000522"
 skeleton_id = "PRS-00172"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10427,12 +10447,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Proof", "using"]
-depends_on_step_ids = ["DS-000520"]
+depends_on_step_ids = ["DS-000521"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000522"
+id = "DS-000523"
 skeleton_id = "PRS-00172"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10447,12 +10467,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["added", "async", "checking", "declarations"]
-depends_on_step_ids = ["DS-000521"]
+depends_on_step_ids = ["DS-000522"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000523"
+id = "DS-000524"
 skeleton_id = "PRS-00173"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10472,7 +10492,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000524"
+id = "DS-000525"
 skeleton_id = "PRS-00174"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10492,7 +10512,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000525"
+id = "DS-000526"
 skeleton_id = "PRS-00174"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10507,12 +10527,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Core", "Gather", "Proves", "Tensor", "collisions", "has", "memory", "zero"]
-depends_on_step_ids = ["DS-000524"]
+depends_on_step_ids = ["DS-000525"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000526"
+id = "DS-000527"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10532,7 +10552,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000527"
+id = "DS-000528"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10547,12 +10567,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "not_run", "status"]
-depends_on_step_ids = ["DS-000526"]
+depends_on_step_ids = ["DS-000527"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000528"
+id = "DS-000529"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10567,12 +10587,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Add", "CHECK", "DM", "DURABLE", "claim", "decide", "diagnostic", "dm", "enabled", "grid", "identical", "max", "no", "reporting", "running", "would"]
-depends_on_step_ids = ["DS-000527"]
+depends_on_step_ids = ["DS-000528"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000529"
+id = "DS-000530"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10587,12 +10607,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["rho_dm_off", "rho_dm_on"]
-depends_on_step_ids = ["DS-000528"]
+depends_on_step_ids = ["DS-000529"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000530"
+id = "DS-000531"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10607,12 +10627,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["rho_off"]
-depends_on_step_ids = ["DS-000529"]
+depends_on_step_ids = ["DS-000530"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000531"
+id = "DS-000532"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10627,12 +10647,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1e-15"]
 key_tokens = ["assert"]
-depends_on_step_ids = ["DS-000530"]
+depends_on_step_ids = ["DS-000531"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000532"
+id = "DS-000533"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10647,12 +10667,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["No", "comparison", "currently", "exists", "such"]
-depends_on_step_ids = ["DS-000531"]
+depends_on_step_ids = ["DS-000532"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000533"
+id = "DS-000534"
 skeleton_id = "PRS-00175"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10667,12 +10687,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000532"]
+depends_on_step_ids = ["DS-000533"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000534"
+id = "DS-000535"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10692,7 +10712,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000535"
+id = "DS-000536"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10707,12 +10727,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000534"]
+depends_on_step_ids = ["DS-000535"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000536"
+id = "DS-000537"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10727,12 +10747,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.1", "0.2", "0.4"]
 key_tokens = ["CHECK", "DURABLE", "Run", "claim", "decide", "eta_wake", "regress", "rho_downstream", "rho_upstream", "state", "steady", "would"]
-depends_on_step_ids = ["DS-000535"]
+depends_on_step_ids = ["DS-000536"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000537"
+id = "DS-000538"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10747,12 +10767,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.99", "2"]
 key_tokens = ["asymmetry", "exceed", "floor", "noise", "require", "unforced"]
-depends_on_step_ids = ["DS-000536"]
+depends_on_step_ids = ["DS-000537"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000538"
+id = "DS-000539"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10767,12 +10787,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Expect", "condition", "fail", "second"]
-depends_on_step_ids = ["DS-000537"]
+depends_on_step_ids = ["DS-000538"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000539"
+id = "DS-000540"
 skeleton_id = "PRS-00176"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10787,12 +10807,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000538"]
+depends_on_step_ids = ["DS-000539"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000540"
+id = "DS-000541"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10812,7 +10832,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000541"
+id = "DS-000542"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10827,12 +10847,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000540"]
+depends_on_step_ids = ["DS-000541"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000542"
+id = "DS-000543"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10847,12 +10867,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.05", "1", "128", "32", "5.0"]
 key_tokens = ["CHECK", "DURABLE", "b0", "bin", "cargo", "claim", "decide", "dm", "gororoba_cli_physics", "mhd", "nx", "ny", "nz", "release", "run", "solar", "steps", "sw", "wind", "would"]
-depends_on_step_ids = ["DS-000541"]
+depends_on_step_ids = ["DS-000542"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000543"
+id = "DS-000544"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10867,12 +10887,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["assert", "claimed", "matches", "order", "printed", "ratio"]
-depends_on_step_ids = ["DS-000542"]
+depends_on_step_ids = ["DS-000543"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000544"
+id = "DS-000545"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10887,12 +10907,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["9.589e-19"]
 key_tokens = ["Currently", "prints"]
-depends_on_step_ids = ["DS-000543"]
+depends_on_step_ids = ["DS-000544"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000545"
+id = "DS-000546"
 skeleton_id = "PRS-00177"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10907,12 +10927,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000544"]
+depends_on_step_ids = ["DS-000545"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000546"
+id = "DS-000547"
 skeleton_id = "PRS-00178"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10932,7 +10952,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000547"
+id = "DS-000548"
 skeleton_id = "PRS-00178"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10947,12 +10967,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1146"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000546"]
+depends_on_step_ids = ["DS-000547"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000548"
+id = "DS-000549"
 skeleton_id = "PRS-00178"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10967,12 +10987,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000547"]
+depends_on_step_ids = ["DS-000548"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000549"
+id = "DS-000550"
 skeleton_id = "PRS-00179"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -10992,7 +11012,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000550"
+id = "DS-000551"
 skeleton_id = "PRS-00179"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11007,12 +11027,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000549"]
+depends_on_step_ids = ["DS-000550"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000551"
+id = "DS-000552"
 skeleton_id = "PRS-00179"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11027,12 +11047,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.95", "1", "13", "14", "15", "2"]
 key_tokens = ["BGSEc_0", "CHECK", "DURABLE", "ac_h2_mfi_YYYY", "ace_mag", "against", "all", "asserting", "claim", "comparing", "cross", "csv", "dat", "data", "decide", "external", "fields", "lag", "maximising", "omni2"]
-depends_on_step_ids = ["DS-000550"]
+depends_on_step_ids = ["DS-000551"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000552"
+id = "DS-000553"
 skeleton_id = "PRS-00179"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11047,12 +11067,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["16", "5", "71"]
 key_tokens = ["ACE", "BGSM", "LAG", "OMNI2", "SCAN", "about", "ac_h0_mfi", "ac_h0_mfi_", "ac_h2_mfi", "assuming", "bx_gse", "by_gse", "bz_gse", "check", "claim", "columns", "csv", "fetched", "field", "file"]
-depends_on_step_ids = ["DS-000551"]
+depends_on_step_ids = ["DS-000552"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000553"
+id = "DS-000554"
 skeleton_id = "PRS-00179"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11067,12 +11087,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "access", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "output", "toml"]
-depends_on_step_ids = ["DS-000552"]
+depends_on_step_ids = ["DS-000553"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000554"
+id = "DS-000555"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11092,7 +11112,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000555"
+id = "DS-000556"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11107,12 +11127,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Verified", "claim", "confirmed", "falsification", "finding", "fleet", "status"]
-depends_on_step_ids = ["DS-000554"]
+depends_on_step_ids = ["DS-000555"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000556"
+id = "DS-000557"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11127,12 +11147,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["ACE", "CHECK", "DURABLE", "SWEPAM", "ac_h2_swe_YYYY", "actually", "claim", "cross", "csv", "decide", "merge_wind_swe_mfi", "new", "parse_swepam_file", "parse_wind_swe_file", "reads", "solar", "subcommand", "txt", "validate", "vs"]
-depends_on_step_ids = ["DS-000555"]
+depends_on_step_ids = ["DS-000556"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000557"
+id = "DS-000558"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11147,12 +11167,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.90", "1000"]
 key_tokens = ["assert", "density", "speed"]
-depends_on_step_ids = ["DS-000556"]
+depends_on_step_ids = ["DS-000557"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000558"
+id = "DS-000559"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11167,12 +11187,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["2016", "2024"]
 key_tokens = ["Both", "already", "are", "inputs", "repo"]
-depends_on_step_ids = ["DS-000557"]
+depends_on_step_ids = ["DS-000558"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000559"
+id = "DS-000560"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11187,12 +11207,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["AceVsWind", "Cmd", "EXISTS", "SUBCOMMAND", "UNTIL", "cited", "claim", "evidence", "existing", "must", "not"]
-depends_on_step_ids = ["DS-000558"]
+depends_on_step_ids = ["DS-000559"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000560"
+id = "DS-000561"
 skeleton_id = "PRS-00180"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11207,12 +11227,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "access", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "output", "toml"]
-depends_on_step_ids = ["DS-000559"]
+depends_on_step_ids = ["DS-000560"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000561"
+id = "DS-000562"
 skeleton_id = "PRS-00181"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11232,7 +11252,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000562"
+id = "DS-000563"
 skeleton_id = "PRS-00181"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11247,12 +11267,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000561"]
+depends_on_step_ids = ["DS-000562"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000563"
+id = "DS-000564"
 skeleton_id = "PRS-00181"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11267,12 +11287,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Assert", "CHECK", "DURABLE", "DmForceConfig", "DmForceField", "OmniRecord", "any", "bit", "claim", "decide", "dependence", "differing", "field", "force", "give", "identical", "max_force_magnitude", "must", "n_ref_cm3", "new"]
-depends_on_step_ids = ["DS-000562"]
+depends_on_step_ids = ["DS-000563"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000564"
+id = "DS-000565"
 skeleton_id = "PRS-00181"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11287,12 +11307,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000563"]
+depends_on_step_ids = ["DS-000564"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000565"
+id = "DS-000566"
 skeleton_id = "PRS-00182"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11312,7 +11332,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000566"
+id = "DS-000567"
 skeleton_id = "PRS-00182"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11327,12 +11347,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["115"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000565"]
+depends_on_step_ids = ["DS-000566"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000567"
+id = "DS-000568"
 skeleton_id = "PRS-00182"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11347,12 +11367,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["VERIFIED", "Verified"]
-depends_on_step_ids = ["DS-000566"]
+depends_on_step_ids = ["DS-000567"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000568"
+id = "DS-000569"
 skeleton_id = "PRS-00183"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11372,7 +11392,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000569"
+id = "DS-000570"
 skeleton_id = "PRS-00183"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11387,12 +11407,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000568"]
+depends_on_step_ids = ["DS-000569"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000570"
+id = "DS-000571"
 skeleton_id = "PRS-00183"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11407,12 +11427,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["3"]
 key_tokens = ["CHECK", "CME", "DURABLE", "IC", "MFI", "Run", "WIND", "all", "both", "claim", "decide", "dm", "flags", "identical", "mhd", "other", "quiet", "ramp", "ratios", "record"]
-depends_on_step_ids = ["DS-000569"]
+depends_on_step_ids = ["DS-000570"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000571"
+id = "DS-000572"
 skeleton_id = "PRS-00183"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11427,12 +11447,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["3"]
 key_tokens = ["agreement", "bound", "factor", "holds", "invariance", "mean", "null", "require", "restate", "result", "within"]
-depends_on_step_ids = ["DS-000570"]
+depends_on_step_ids = ["DS-000571"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000572"
+id = "DS-000573"
 skeleton_id = "PRS-00183"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11447,12 +11467,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000571"]
+depends_on_step_ids = ["DS-000572"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000573"
+id = "DS-000574"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11472,7 +11492,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000574"
+id = "DS-000575"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11487,12 +11507,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000573"]
+depends_on_step_ids = ["DS-000574"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000575"
+id = "DS-000576"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11507,12 +11527,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "Compare", "DURABLE", "claim", "decide", "max", "would"]
-depends_on_step_ids = ["DS-000574"]
+depends_on_step_ids = ["DS-000575"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000576"
+id = "DS-000577"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11527,12 +11547,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["F_Lorentz"]
-depends_on_step_ids = ["DS-000575"]
+depends_on_step_ids = ["DS-000576"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000577"
+id = "DS-000578"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11547,12 +11567,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["IC", "NOT", "STEREO", "Taylor", "between", "hypothesis", "ratio", "triangulated"]
-depends_on_step_ids = ["DS-000576"]
+depends_on_step_ids = ["DS-000577"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000578"
+id = "DS-000579"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11567,12 +11587,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Lorentz", "about", "alone", "claim", "field", "geometry", "must", "structure", "tested"]
-depends_on_step_ids = ["DS-000577"]
+depends_on_step_ids = ["DS-000578"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000579"
+id = "DS-000580"
 skeleton_id = "PRS-00184"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11587,12 +11607,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000578"]
+depends_on_step_ids = ["DS-000579"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000580"
+id = "DS-000581"
 skeleton_id = "PRS-00185"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11612,7 +11632,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000581"
+id = "DS-000582"
 skeleton_id = "PRS-00185"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11627,12 +11647,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000580"]
+depends_on_step_ids = ["DS-000581"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000582"
+id = "DS-000583"
 skeleton_id = "PRS-00185"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11647,12 +11667,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "DmForceField", "OmniRecord", "Regression", "actually", "asserting", "claim", "converting", "decide", "derived", "empirical", "every", "identity", "input", "into", "invariant", "max_force_magnitude", "result", "test"]
-depends_on_step_ids = ["DS-000581"]
+depends_on_step_ids = ["DS-000582"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000583"
+id = "DS-000584"
 skeleton_id = "PRS-00185"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11667,12 +11687,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000582"]
+depends_on_step_ids = ["DS-000583"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000584"
+id = "DS-000585"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11692,7 +11712,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000585"
+id = "DS-000586"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11707,12 +11727,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Closed", "Program", "Research", "claim", "falsification", "finding", "fleet", "not_run", "status"]
-depends_on_step_ids = ["DS-000584"]
+depends_on_step_ids = ["DS-000585"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000586"
+id = "DS-000587"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11727,12 +11747,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CD", "CHECK", "DURABLE", "become", "claim", "decide", "falsifiable", "forbids", "must", "number", "predicts", "state", "tower", "would"]
-depends_on_step_ids = ["DS-000585"]
+depends_on_step_ids = ["DS-000586"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000587"
+id = "DS-000588"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11747,12 +11767,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["F_DM"]
-depends_on_step_ids = ["DS-000586"]
+depends_on_step_ids = ["DS-000587"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000588"
+id = "DS-000589"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11767,12 +11787,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = []
-depends_on_step_ids = ["DS-000587"]
+depends_on_step_ids = ["DS-000588"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000589"
+id = "DS-000590"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11787,12 +11807,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["F_Lorentz"]
-depends_on_step_ids = ["DS-000588"]
+depends_on_step_ids = ["DS-000589"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000590"
+id = "DS-000591"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11807,12 +11827,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Absent", "above", "all", "check", "conditions", "heliospheric", "measured", "nothing", "refutes", "such", "there", "value"]
-depends_on_step_ids = ["DS-000589"]
+depends_on_step_ids = ["DS-000590"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000591"
+id = "DS-000592"
 skeleton_id = "PRS-00186"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11827,12 +11847,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000590"]
+depends_on_step_ids = ["DS-000591"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000592"
+id = "DS-000593"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11852,7 +11872,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000593"
+id = "DS-000594"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11867,12 +11887,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000592"]
+depends_on_step_ids = ["DS-000593"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000594"
+id = "DS-000595"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11887,12 +11907,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "Unit", "asserting", "claim", "decide", "drag_force", "output", "scales", "test", "would"]
-depends_on_step_ids = ["DS-000593"]
+depends_on_step_ids = ["DS-000594"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000595"
+id = "DS-000596"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11907,12 +11927,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["v_rel"]
-depends_on_step_ids = ["DS-000594"]
+depends_on_step_ids = ["DS-000595"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000596"
+id = "DS-000597"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11927,12 +11947,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["2"]
 key_tokens = ["DM", "QUADRUPLE", "acceleration", "double", "doubling", "drag", "fixed", "must", "not", "sigma", "speed", "wind"]
-depends_on_step_ids = ["DS-000595"]
+depends_on_step_ids = ["DS-000596"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000597"
+id = "DS-000598"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11947,12 +11967,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["code", "current", "fails"]
-depends_on_step_ids = ["DS-000596"]
+depends_on_step_ids = ["DS-000597"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000598"
+id = "DS-000599"
 skeleton_id = "PRS-00187"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11967,12 +11987,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000597"]
+depends_on_step_ids = ["DS-000598"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000599"
+id = "DS-000600"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -11992,7 +12012,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000600"
+id = "DS-000601"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12007,12 +12027,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000599"]
+depends_on_step_ids = ["DS-000600"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000601"
+id = "DS-000602"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12027,12 +12047,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "Split", "claim", "decide", "would"]
-depends_on_step_ids = ["DS-000600"]
+depends_on_step_ids = ["DS-000601"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000602"
+id = "DS-000603"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12047,12 +12067,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["arithmetic", "checkable", "directly", "half"]
-depends_on_step_ids = ["DS-000601"]
+depends_on_step_ids = ["DS-000602"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000603"
+id = "DS-000604"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12067,12 +12087,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["corrected", "drag", "dynamical", "half", "law", "must", "wait"]
-depends_on_step_ids = ["DS-000602"]
+depends_on_step_ids = ["DS-000603"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000604"
+id = "DS-000605"
 skeleton_id = "PRS-00188"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12087,12 +12107,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000603"]
+depends_on_step_ids = ["DS-000604"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000605"
+id = "DS-000606"
 skeleton_id = "PRS-00189"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12112,7 +12132,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000606"
+id = "DS-000607"
 skeleton_id = "PRS-00189"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12127,12 +12147,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000605"]
+depends_on_step_ids = ["DS-000606"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000607"
+id = "DS-000608"
 skeleton_id = "PRS-00189"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12147,12 +12167,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1.0", "157.0", "1e-6"]
 key_tokens = ["CHECK", "DURABLE", "Test", "asserting", "between", "claim", "decide", "differs", "fixed", "max_force_magnitude", "nx", "r_min_au", "relative", "would"]
-depends_on_step_ids = ["DS-000606"]
+depends_on_step_ids = ["DS-000607"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000608"
+id = "DS-000609"
 skeleton_id = "PRS-00189"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12167,12 +12187,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000607"]
+depends_on_step_ids = ["DS-000608"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000609"
+id = "DS-000610"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12192,7 +12212,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000610"
+id = "DS-000611"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12207,12 +12227,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "not_run", "status"]
-depends_on_step_ids = ["DS-000609"]
+depends_on_step_ids = ["DS-000610"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000611"
+id = "DS-000612"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12227,12 +12247,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "Compute", "DURABLE", "MEASURED", "against", "bins", "build_radial_profile", "claim", "decide", "interpolate_radial", "max", "never", "output", "report", "residual", "would"]
-depends_on_step_ids = ["DS-000610"]
+depends_on_step_ids = ["DS-000611"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000612"
+id = "DS-000613"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12247,12 +12267,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["n_fit", "n_measured"]
-depends_on_step_ids = ["DS-000611"]
+depends_on_step_ids = ["DS-000612"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000613"
+id = "DS-000614"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12267,12 +12287,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.20", "1", "100"]
 key_tokens = ["AU", "assert", "n_fit", "over"]
-depends_on_step_ids = ["DS-000612"]
+depends_on_step_ids = ["DS-000613"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000614"
+id = "DS-000615"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12287,12 +12307,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["114"]
 key_tokens = ["Requires", "executing"]
-depends_on_step_ids = ["DS-000613"]
+depends_on_step_ids = ["DS-000614"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000615"
+id = "DS-000616"
 skeleton_id = "PRS-00190"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12307,12 +12327,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000614"]
+depends_on_step_ids = ["DS-000615"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000616"
+id = "DS-000617"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12332,7 +12352,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000617"
+id = "DS-000618"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12347,12 +12367,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000616"]
+depends_on_step_ids = ["DS-000617"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000618"
+id = "DS-000619"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12367,12 +12387,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1e-10"]
 key_tokens = ["Assert", "CHECK", "DURABLE", "IC", "STEREO", "after", "claim", "decide", "max_div_b", "project_divergence_free", "triangulated", "would"]
-depends_on_step_ids = ["DS-000617"]
+depends_on_step_ids = ["DS-000618"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000619"
+id = "DS-000620"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12387,12 +12407,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1.4e-5"]
 key_tokens = ["Currently"]
-depends_on_step_ids = ["DS-000618"]
+depends_on_step_ids = ["DS-000619"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000620"
+id = "DS-000621"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12407,12 +12427,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["NO", "NOTE", "claim", "experiment", "has", "row"]
-depends_on_step_ids = ["DS-000619"]
+depends_on_step_ids = ["DS-000620"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000621"
+id = "DS-000622"
 skeleton_id = "PRS-00191"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12427,12 +12447,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000620"]
+depends_on_step_ids = ["DS-000621"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000622"
+id = "DS-000623"
 skeleton_id = "PRS-00192"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12452,7 +12472,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000623"
+id = "DS-000624"
 skeleton_id = "PRS-00192"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12467,12 +12487,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000622"]
+depends_on_step_ids = ["DS-000623"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000624"
+id = "DS-000625"
 skeleton_id = "PRS-00192"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12487,12 +12507,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "cargo", "claim", "data_core", "decide", "existing", "passing", "refutation", "standing", "test", "test_knudsen_quiet_solar_wind", "would"]
-depends_on_step_ids = ["DS-000623"]
+depends_on_step_ids = ["DS-000624"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000625"
+id = "DS-000626"
 skeleton_id = "PRS-00192"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12507,12 +12527,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["118"]
 key_tokens = ["planned"]
-depends_on_step_ids = ["DS-000624"]
+depends_on_step_ids = ["DS-000625"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000626"
+id = "DS-000627"
 skeleton_id = "PRS-00192"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12527,12 +12547,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000625"]
+depends_on_step_ids = ["DS-000626"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000627"
+id = "DS-000628"
 skeleton_id = "PRS-00193"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12552,7 +12572,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000628"
+id = "DS-000629"
 skeleton_id = "PRS-00193"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12567,12 +12587,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["116"]
 key_tokens = ["Establish", "backed", "evidence", "status"]
-depends_on_step_ids = ["DS-000627"]
+depends_on_step_ids = ["DS-000628"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000629"
+id = "DS-000630"
 skeleton_id = "PRS-00193"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12587,12 +12607,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["PROVISIONAL", "Provisional"]
-depends_on_step_ids = ["DS-000628"]
+depends_on_step_ids = ["DS-000629"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000630"
+id = "DS-000631"
 skeleton_id = "PRS-00194"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12612,7 +12632,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000631"
+id = "DS-000632"
 skeleton_id = "PRS-00194"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12627,12 +12647,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000630"]
+depends_on_step_ids = ["DS-000631"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000632"
+id = "DS-000633"
 skeleton_id = "PRS-00194"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12647,12 +12667,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1e-15"]
 key_tokens = ["Assert", "CHECK", "D3Q19", "DURABLE", "Phi_i", "claim", "decide", "over", "random", "rho", "stencil", "sum_i", "would"]
-depends_on_step_ids = ["DS-000631"]
+depends_on_step_ids = ["DS-000632"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000633"
+id = "DS-000634"
 skeleton_id = "PRS-00194"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12667,12 +12687,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["119"]
 key_tokens = ["planned"]
-depends_on_step_ids = ["DS-000632"]
+depends_on_step_ids = ["DS-000633"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000634"
+id = "DS-000635"
 skeleton_id = "PRS-00194"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12687,12 +12707,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000633"]
+depends_on_step_ids = ["DS-000634"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000635"
+id = "DS-000636"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12712,7 +12732,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000636"
+id = "DS-000637"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12727,12 +12747,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Provisional", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000635"]
+depends_on_step_ids = ["DS-000636"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000637"
+id = "DS-000638"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12747,12 +12767,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "Dimensional", "claim", "decide", "doubling", "fixed", "kappa", "leave", "must", "sigma", "test", "v_ref_kms", "would"]
-depends_on_step_ids = ["DS-000636"]
+depends_on_step_ids = ["DS-000637"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000638"
+id = "DS-000639"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12767,12 +12787,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["v_rel"]
-depends_on_step_ids = ["DS-000637"]
+depends_on_step_ids = ["DS-000638"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000639"
+id = "DS-000640"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12787,12 +12807,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["dimensionless", "if", "kappa", "lattice", "multiplier", "unchanged"]
-depends_on_step_ids = ["DS-000638"]
+depends_on_step_ids = ["DS-000639"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000640"
+id = "DS-000641"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12807,12 +12827,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["does", "not"]
-depends_on_step_ids = ["DS-000639"]
+depends_on_step_ids = ["DS-000640"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000641"
+id = "DS-000642"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12827,12 +12847,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["NO", "NOTE", "claim", "experiment", "experiments", "has", "registry", "row", "toml"]
-depends_on_step_ids = ["DS-000640"]
+depends_on_step_ids = ["DS-000641"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000642"
+id = "DS-000643"
 skeleton_id = "PRS-00195"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12847,12 +12867,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000641"]
+depends_on_step_ids = ["DS-000642"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000643"
+id = "DS-000644"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12872,7 +12892,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000644"
+id = "DS-000645"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12887,12 +12907,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "partially_confirmed", "status"]
-depends_on_step_ids = ["DS-000643"]
+depends_on_step_ids = ["DS-000644"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000645"
+id = "DS-000646"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12907,12 +12927,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["Assert", "CHECK", "DURABLE", "atan", "claim", "decide", "would"]
-depends_on_step_ids = ["DS-000644"]
+depends_on_step_ids = ["DS-000645"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000646"
+id = "DS-000647"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12927,12 +12947,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["b_phi", "b_r"]
-depends_on_step_ids = ["DS-000645"]
+depends_on_step_ids = ["DS-000646"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000647"
+id = "DS-000648"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12947,12 +12967,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["40", "50"]
 key_tokens = ["cells", "deg", "lies", "nx", "parker_spiral_b"]
-depends_on_step_ids = ["DS-000646"]
+depends_on_step_ids = ["DS-000647"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000648"
+id = "DS-000649"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12967,12 +12987,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.195"]
 key_tokens = ["currently", "deg"]
-depends_on_step_ids = ["DS-000647"]
+depends_on_step_ids = ["DS-000648"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000649"
+id = "DS-000650"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -12987,12 +13007,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.5"]
 key_tokens = ["MhdField", "Separately", "assert", "b_phi", "parker_spiral_init"]
-depends_on_step_ids = ["DS-000648"]
+depends_on_step_ids = ["DS-000649"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000650"
+id = "DS-000651"
 skeleton_id = "PRS-00196"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13007,12 +13027,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1.0"]
 key_tokens = ["currently"]
-depends_on_step_ids = ["DS-000649"]
+depends_on_step_ids = ["DS-000650"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000651"
+id = "DS-000652"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13032,7 +13052,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000652"
+id = "DS-000653"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13047,12 +13067,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000651"]
+depends_on_step_ids = ["DS-000652"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000653"
+id = "DS-000654"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13067,12 +13087,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["CHECK", "DURABLE", "assert", "claim", "decide", "latitude_modulation", "would"]
-depends_on_step_ids = ["DS-000652"]
+depends_on_step_ids = ["DS-000653"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000654"
+id = "DS-000655"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13087,12 +13107,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = []
 key_tokens = ["lat"]
-depends_on_step_ids = ["DS-000653"]
+depends_on_step_ids = ["DS-000654"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000655"
+id = "DS-000656"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13107,12 +13127,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1.5", "30.0"]
 key_tokens = ["LatitudinalProfile", "default", "speed_factor", "yields"]
-depends_on_step_ids = ["DS-000654"]
+depends_on_step_ids = ["DS-000655"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000656"
+id = "DS-000657"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13127,12 +13147,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1.4375"]
 key_tokens = ["currently"]
-depends_on_step_ids = ["DS-000655"]
+depends_on_step_ids = ["DS-000656"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000657"
+id = "DS-000658"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13147,12 +13167,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["1998"]
 key_tokens = ["McComas", "SWOOPS", "Then", "Ulysses", "fit", "hardcoding", "parameters", "rapid", "rather", "restate", "than", "transition"]
-depends_on_step_ids = ["DS-000656"]
+depends_on_step_ids = ["DS-000657"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000658"
+id = "DS-000659"
 skeleton_id = "PRS-00197"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13167,12 +13187,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000657"]
+depends_on_step_ids = ["DS-000658"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000659"
+id = "DS-000660"
 skeleton_id = "PRS-00198"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13192,7 +13212,7 @@ line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000660"
+id = "DS-000661"
 skeleton_id = "PRS-00198"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13207,12 +13227,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["ADJUDICATED", "Refuted", "claim", "falsification", "finding", "fleet", "refuted", "status"]
-depends_on_step_ids = ["DS-000659"]
+depends_on_step_ids = ["DS-000660"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000661"
+id = "DS-000662"
 skeleton_id = "PRS-00198"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13227,12 +13247,12 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["2", "2008", "2022"]
 key_tokens = ["CHECK", "DURABLE", "Jaroschek", "MHD", "Restate", "Richardson", "Treumann", "Voyager", "alone", "attribute", "bound", "boundary", "claim", "clause", "compression", "conditions", "consistent", "decide", "drop", "either"]
-depends_on_step_ids = ["DS-000660"]
+depends_on_step_ids = ["DS-000661"]
 line_start = 0
 line_end = 0
 
 [[step]]
-id = "DS-000662"
+id = "DS-000663"
 skeleton_id = "PRS-00198"
 skeleton_kind = "claim_decision_rule"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -13247,27 +13267,7 @@ equation_refs = []
 symbol_refs = []
 numeric_constants = ["06", "08", "2026"]
 key_tokens = ["Retained", "audit", "claim", "data", "dm", "falsification", "finding", "fleet", "null", "output", "toml"]
-depends_on_step_ids = ["DS-000661"]
-line_start = 0
-line_end = 0
-
-[[step]]
-id = "DS-000663"
-skeleton_id = "PRS-00199"
-skeleton_kind = "claim_decision_rule"
-source_path = "registry/canonical/control_plane.sqlite3"
-source_uid = "C-1165"
-claim_id = "C-1165"
-claim_refs = ["C-1165"]
-step_index = 1
-step_kind = "status_update"
-text = "Verified via CUDA coupling sweep at 128^3 resolution"
-text_sha256 = "f37d66bf227b085b897b806fbf4368727ef2b7ef4eab8a2cf56b28cab5d53fa1"
-equation_refs = []
-symbol_refs = []
-numeric_constants = ["128", "3"]
-key_tokens = ["CUDA", "Verified", "coupling", "resolution", "sweep", "via"]
-depends_on_step_ids = []
+depends_on_step_ids = ["DS-000662"]
 line_start = 0
 line_end = 0
 
@@ -13279,15 +13279,15 @@ source_path = "registry/canonical/control_plane.sqlite3"
 source_uid = "C-1165"
 claim_id = "C-1165"
 claim_refs = ["C-1165"]
-step_index = 2
-step_kind = "derivation_step"
-text = "Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline"
-text_sha256 = "496ad713868ed771e4c28451ee68a6a8b767027b200513a3f9844ccb8625c9b4"
+step_index = 1
+step_kind = "status_update"
+text = "Refuted by the rerun of 2026-12-26: the retained control holds no resonance, and a sound wave placed in the detector window is detected at all eight couplings on two solvers"
+text_sha256 = "58d6904d74f85361b894a74d8564c6ba7e6c79c60670d7852d2416d8143b51bf"
 equation_refs = []
 symbol_refs = []
-numeric_constants = []
-key_tokens = ["Sedenion", "artifacts", "baseline", "coherent", "control", "discrete", "establishment", "frustration", "introduces", "lattice", "observed", "phase", "prevents", "scrambling"]
-depends_on_step_ids = ["DS-000663"]
+numeric_constants = ["12", "2026", "26"]
+key_tokens = ["Refuted", "all", "control", "couplings", "detected", "detector", "eight", "holds", "no", "placed", "rerun", "resonance", "retained", "solvers", "sound", "two", "wave", "window"]
+depends_on_step_ids = []
 line_start = 0
 line_end = 0
 

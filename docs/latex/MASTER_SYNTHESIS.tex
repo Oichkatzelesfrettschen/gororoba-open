@@ -220,12 +220,14 @@ and Parker Solar Probe (near-sun) into a 3D radial-latitudinal map.
 An earlier version of this section reported that \textbf{ZD-coupling} ($\lambda
 \ge 0.1$) removes a lattice resonance at $f=0.2000$ (claim C-1165).  A rerun
 refutes the claim.  The control run of the original sweep holds no resonance:
-its kinetic energy is constant, and the reported peak is the rounding noise of
-the transform (power $2.7\times 10^{-50}$).  A standing sound wave placed in the
-same frequency window is detected at all eight coupling strengths, and at
-$\lambda = 1$ its power is $1.03$ times the uncoupled value at $128^3$ and
-$1.06$ times at $64^3$.  The coupling lowers the viscosity and so damps the wave
-slightly less.
+its kinetic energy is constant, and the peak reported at $f=0.2000$ has a
+signal-to-noise ratio of $0.0000$ and lies below the strongest rounding noise of
+the transform (power $2.7\times 10^{-50}$ at $f=0.41$).  A standing sound wave
+placed in the same frequency window is detected at all eight coupling strengths
+in FP32 on CUDA ($128^3$) and in FP64 on the CPU ($64^3$).  At $\lambda = 1$ its
+power is $1.03$ and $1.06$ times the uncoupled value, since the coupling lowers
+the viscosity.  Whether a variable relaxation time breaks up a true rounding
+cycle of BF16 storage is a separate question, which no run here tests.
 
 %% ===================================================================
 \section{Physical Models (Speculative Tier)}
