@@ -40,7 +40,13 @@ description = "Typed predecessor and successor claim relations"
 path = "registry/insights.toml"
 role = "core"
 table = "insights"
-description = "Cross-domain research insights"
+description = "Insights without a verdict; read together with registry/insights_resolved.toml"
+
+[[source]]
+path = "registry/insights_resolved.toml"
+role = "core"
+table = "insights"
+description = "Insights with status verified, superseded or cross-validation-complete"
 
 [[source]]
 path = "registry/experiments.toml"

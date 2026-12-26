@@ -1,3 +1,5 @@
+# Claim-ticket registry (TOML lane pending SQLite promotion).
+# Tracks claims audit batches and related planning tickets while this lane remains outside SQLite promotion.
 # Resolved rows of claim_tickets.toml; the two files are one registry.
 
 [[ticket]]

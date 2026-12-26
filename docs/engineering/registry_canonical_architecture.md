@@ -33,7 +33,7 @@ value", read this file first.
 +-----------------------------------------------------------+
 | Layer 2 -- compatibility-export TOML and TSV              |
 |   registry/claims.tsv, registry/claims_resolved.tsv       |
-|   registry/insights.toml                                  |
+|   registry/insights.toml, registry/insights_resolved.toml |
 |   registry/experiments.toml                               |
 |   registry/binaries.toml                                  |
 |   docs/THEOREMS.md                                        |

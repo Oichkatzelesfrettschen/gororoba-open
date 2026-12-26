@@ -184,7 +184,8 @@ PROFILE_ROOT ?= reports/validation/profiles/$(PROFILE_TIMESTAMP)
 # Layer 2 (Compatibility): registry/*.toml (legacy/export view; read-optimized for migration compatibility).
 # Layer 3 (Query):  gororoba-db CLI.
 
-REGISTRY_SOURCES := $(wildcard registry/claims.tsv registry/claims_resolved.tsv registry/insights.toml \
+REGISTRY_SOURCES := $(wildcard registry/claims.tsv registry/claims_resolved.tsv \
+    registry/insights.toml registry/insights_resolved.toml \
     registry/experiments.toml registry/binaries.toml registry/project.toml \
     registry/external_sources.toml data/external/SOURCES.toml \
     registry/bibliography.toml \

@@ -287,8 +287,9 @@ fn main() -> Result<()> {
 
     let claims: ClaimsFile = toml::from_str(&provenance_store::read_registry_text(&claims_path)?)
         .with_context(|| format!("parse {}", claims_path.display()))?;
-    let insights: InsightsFile = toml::from_str(&fs::read_to_string(&insights_path)?)
-        .with_context(|| format!("parse {}", insights_path.display()))?;
+    let insights: InsightsFile =
+        toml::from_str(&provenance_store::read_registry_text(&insights_path)?)
+            .with_context(|| format!("parse {}", insights_path.display()))?;
     let experiments: ExperimentsFile = toml::from_str(&fs::read_to_string(&experiments_path)?)
         .with_context(|| format!("parse {}", experiments_path.display()))?;
     let routing: RoutingReport = toml::from_str(&fs::read_to_string(&routing_report)?)

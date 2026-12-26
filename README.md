@@ -86,7 +86,9 @@ the codebase, and optionally a formal proof in Rocq.
 The `registry/canonical/control_plane.sqlite3` database is the
 **authoritative source of truth** for all structured metadata. TOML
 and TSV files are read-only compatibility exports. A claim with a verdict
-sits in `registry/claims_resolved.tsv`, and the count above covers both files. The database provides:
+sits in `registry/claims_resolved.tsv` and a settled insight in
+`registry/insights_resolved.toml`; the counts above cover both files of each
+pair. The database provides:
 
 - 73 tables across 14 migrations
 - FTS5 full-text search over research narratives

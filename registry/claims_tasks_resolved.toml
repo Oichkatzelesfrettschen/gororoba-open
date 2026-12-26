@@ -1,3 +1,6 @@
+# Authoritative source: `registry/claims_tasks.toml`.
+# Source input: `docs/CLAIMS_TASKS.md`.
+# Regenerate mirrors with: `make registry-export-markdown`.
 # Resolved rows of claims_tasks.toml; the two files are one registry.
 
 [[task]]
