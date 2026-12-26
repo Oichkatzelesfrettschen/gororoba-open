@@ -59,6 +59,10 @@ Findings and dispositions
     first pass). Boundary: by estimate, not measured, the density differs from 1 by at most 3 nu k U, near 6e-4, and the half force
     is at most 2 percent of the speed, so the speeds change by about 1e-5 of their value.
 31. Dense in-place kernels are periodic and have no walls (beam, second pass). Boundary: true of every dense kernel.
+32. The paper stated a rank coefficient of exactly -1 cell by cell, while a few cells have F at or below 3/8 (agy). Fixed
+    in the theorem and in every sentence that repeated it. Recomputed at lambda = 10 for the field of E-027 at 16, 32 and
+    64 cubed, with means of F equal to those of flow.csv: 3, 17 and 166 such cells, minimum F 0.3560, 0.3237 and 0.2214,
+    and 1 + r_s = 3.3e-9, 2.0e-8 and 2.4e-6.
 
 Validation. cargo test -p lbm_3d and -p lbm_3d_cuda with the ignored hardware tests pass on an NVIDIA card with the
 sparse kernels in both variants; the new tests fail on the kernels before each repair. clippy with warnings as errors

@@ -336,8 +336,8 @@ axis tracks cumulative verified claims.}
 This paper establishes two main results.  First, a framework of
 \emph{Four Theses} connecting Cayley--Dickson algebra to
 lattice--Boltzmann fluid dynamics through imbalance coupling:
-(T1)~perfect imbalance--viscosity anti-correlation ($r_s = -1.0$; note
-that this is tautological for any strictly monotone coupling---see
+(T1)~imbalance--viscosity anti-correlation ($r_s$ within $3\times 10^{-6}$
+of $-1$; note that this follows from the coupling by construction---see
 \cref{sec:t1} for independent evidence),
 (T2)~a universal 5:4 effective viscosity ratio,
 (T3)~78\% pentagon-identity violation reduction via neural correction,
@@ -1102,15 +1102,18 @@ and reports a composite verdict.
 \begin{theorem}[T1: Imbalance--Viscosity Coupling (by Construction)]
 In a D3Q19 lattice--Boltzmann simulation with imbalance-modulated
 collision operator, the Spearman rank correlation between algebraic
-imbalance $\phi$ and the viscosity $\nu(\phi)$ assigned to the cells satisfies
-$r_s = -1.0$ across all tested grid resolutions ($16^3$, $32^3$, $64^3$).
+imbalance $\phi$ and the viscosity $\nu(\phi)$ assigned to the cells is
+$r_s = -1$ if $\phi > \phi_0$ in every cell.  On the tested grids ($16^3$,
+$32^3$, $64^3$) a few cells violate this, and $r_s$ lies within
+$3\times 10^{-6}$ of $-1$.
 \end{theorem}
 
-The coupling mechanism is direct: the exponential model
-(Equation~\ref{eq:coupling-exp}) maps higher imbalance to lower viscosity.
-The Spearman rank correlation is exactly $-1.0$ for the exponential model at
-all three grid resolutions, confirming that the monotonic relationship is
-preserved under grid refinement.
+The coupling mechanism is direct: above $\phi_0 = 3/8$ the exponential model
+(Equation~\ref{eq:coupling-exp}) maps higher imbalance to lower viscosity;
+below it the order reverses.  In the field of E-027 the cells with
+$\phi \leq \phi_0$ number $3$ of $4{,}096$, $17$ of $32{,}768$ and $166$ of
+$262{,}144$, and $1 + r_s$ is $3.3\times 10^{-9}$, $2.0\times 10^{-8}$ and
+$2.4\times 10^{-6}$ ($\lambda = 10$).
 
 \paragraph{Methodology.}
 Experiment E-027 evaluates Thesis~1 on the coupled flow field.  Five
@@ -1132,8 +1135,8 @@ viscosity $\bar\nu$, within $8.1$ percent; in steady flow it grows as $N^2$
 
 \paragraph{Tautology note.}
 The exponential coupling is a strictly monotone function of
-$|\phi - \phi_0|$; any strictly monotone coupling guarantees $r_s = -1.0$
-by construction.  The falsifiable content of T1 is therefore
+$|\phi - \phi_0|$; any such coupling guarantees $r_s = -1$ by construction
+where all cells lie on one side of $\phi_0$.  The falsifiable content of T1 is therefore
 \emph{not} the correlation itself, but whether imbalance-derived viscosity
 produces distinguishable flow \emph{topology} relative to uniform
 viscosity.  Experiment~E-027 ($p = 0.605$) remains inconclusive on this
@@ -1297,8 +1300,8 @@ across all test configurations.
 \input{figures/fig_17_t1_heatmap}
 \caption{T1 Spearman correlation heatmap: coupling model (rows) vs.\
 grid size (columns).  Color intensity encodes $|r_s|$ on a
-diverging colormap.  The exponential model achieves perfect
-anti-correlation at all resolutions.  Data from
+diverging colormap.  The exponential model gives $r_s = -1$
+to five decimals at all resolutions.  Data from
 \texttt{e027\_correlation.csv}.}
 \label{fig:t1-heatmap}
 \end{figure}
@@ -1341,8 +1344,8 @@ metrics are tracked (\cref{fig:convergence}):
 \begin{enumerate}
   \item \textbf{Spearman $r_s$ stability}: the imbalance--viscosity
     anti-correlation should be independent of grid resolution.  For the
-    exponential model, $r_s = -1.0$ at all three resolutions, confirming
-    that the monotonic coupling is preserved under grid refinement.
+    exponential model, $r_s$ lies within $3\times 10^{-6}$ of $-1$ at all
+    three resolutions; the difference grows as more cells fall below $\phi_0$.
   \item \textbf{Betti number stability}: the zeroth Betti number $b_0$
     (connected components) and first Betti number $b_1$ (independent
     loops) of the Vietoris--Rips complex built on the flow field should
@@ -2543,8 +2546,8 @@ that algebraic structure in Cayley--Dickson algebras is not merely a formal
 curiosity but actively constrains measurable physical dynamics.
 
 \paragraph{Algebraic structure as physical constraint.}
-The perfect anti-correlation of Thesis~1 ($r_s = -1.0$ at all grid sizes)
-shows that the sign-imbalance index, a purely algebraic quantity derived from
+The anti-correlation of Thesis~1 ($r_s$ within $3\times 10^{-6}$ of $-1$ on the
+tested grids) shows that the sign-imbalance index, a purely algebraic quantity derived from
 the GF(2) sign function on box-kite edges, determines the spatial viscosity
 field.  The convergence toward $3/8$ with increasing dimension
 (\cref{eq:imbalance-index}) suggests a universal attractor.
@@ -2644,8 +2647,8 @@ the positive insight gained from each negative result.}
 \paragraph{Limitations.}
 Several limitations of the current framework should be noted.
 First, the exponential coupling in Thesis~1 is a monotone function of
-$|\phi - \phi_0|$, so the perfect anti-correlation $r_s = -1.0$ is
-guaranteed by construction.  The falsifiable content is whether
+$|\phi - \phi_0|$, so the anti-correlation near $r_s = -1$ follows by
+construction.  The falsifiable content is whether
 imbalance-derived viscosity produces distinguishable flow
 \emph{topology} relative to uniform viscosity; experiment E-027
 ($p = 0.605$) remains inconclusive on this point.
@@ -2689,7 +2692,7 @@ structure to lattice--Boltzmann fluid dynamics through four theses and a
 complete algebraic mechanism.
 
 \paragraph{Four theses.}
-Thesis~1 demonstrates exact anti-correlation ($r_s = -1.0$) between
+Thesis~1 finds a rank correlation within $3\times 10^{-6}$ of $-1$ between
 algebraic imbalance and viscosity at all tested grid resolutions
 (\cref{ch:theses}).  Thesis~2 identifies a universal 5:4 effective
 viscosity ratio ($R = 1.254$) between power-law-forced and
