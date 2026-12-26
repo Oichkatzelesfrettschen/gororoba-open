@@ -36,7 +36,7 @@ const FIRST_FORCE: f64 = 5e-4;
 #[command(about = "E-027 v2: velocity of a slow shear flow against the imbalance of its viscosity")]
 struct Args {
     /// Grid sizes per axis of the correlation runs
-    #[arg(long, value_delimiter = ',', default_value = "32,64")]
+    #[arg(long, value_delimiter = ',', default_value = "16,32,64")]
     grids: Vec<usize>,
 
     /// Grid sizes per axis of the speed runs
@@ -47,7 +47,7 @@ struct Args {
     #[arg(long, value_delimiter = ',', default_value = "1,10,100")]
     lambdas: Vec<f64>,
 
-    /// Re-signed and random fields, each, at the smallest grid; larger grids take a quarter
+    /// Re-signed and random fields, each, up to 32 cells per axis; larger grids take a quarter
     #[arg(long, default_value = "80")]
     surrogates: usize,
 
@@ -389,7 +389,7 @@ impl Case<'_> {
         let control_speed = velocity_magnitude_field(&control);
         let excess_speed = difference(&speed, &control_speed);
         let excess_shear = difference(&flow.shear(&full), &flow.shear(&control));
-        for n_sub in [3, 4, 5] {
+        for n_sub in [2, 3, 4, 5] {
             let regions = grid_partition_3d(n, n, n, n_sub);
             let regional = |field: &[f64]| regional_means(field, &regions, n, n);
             let source = regional(self.imbalance);
@@ -452,7 +452,6 @@ fn correlation_runs(args: &Args) -> Result<()> {
     ]))?;
 
     let mut rng = ChaCha8Rng::seed_from_u64(args.seed);
-    let smallest = args.grids.iter().copied().min().context("no grid")?;
     for &n in &args.grids {
         let flow = Flow { n, cpu: args.cpu };
         let field = sedenion_field(n);
@@ -465,13 +464,11 @@ fn correlation_runs(args: &Args) -> Result<()> {
                 .all(|(a, b)| (a - b).abs() < 1e-12),
             "the imbalance here differs from the library's"
         );
-        let count = if n == smallest {
-            args.surrogates
-        } else {
-            args.surrogates / 4
-        };
+        let count = args.surrogates / if n > 32 { 4 } else { 1 };
         let mut fields = vec![("algebra", 0, algebra.clone())];
-        for y in (0..n).step_by((n / 32).max(1)).skip(1) {
+        // Without comparison sets only the original field runs.
+        let shifts = if args.surrogates > 0 { n } else { 0 };
+        for y in (0..shifts).step_by((n / 32).max(1)).skip(1) {
             fields.push(("shifted", y, shifted(n, &algebra, [0, y, 0])));
         }
         for index in 0..count {

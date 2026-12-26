@@ -43,3 +43,11 @@ S2. In steady flow at a fixed small force the top speed grows as N^2: exponent 2
     exponent below 1.9.
 S3. At 128 cubed and the original step count the top speed falls as lambda lowers the viscosity
     in the old table and rises on the repaired solver.
+
+Second block, written 2026-12-26T19:37Z, after the runs at 32 and 64 cubed and before any correlation run at 16 or 128 cubed
+The first runs refute V1 (n_sub = 4: 0.19 against 0.01), V6 (decay 1.7 percent below <w nu> at lambda = 10)
+and the second half of V5 (at 64 cubed <w nu> misses nu_eff by more than the plain mean), and V3 at n_sub = 5.
+X1. At 16 cubed with 2 regions per axis and at 128 cubed with 5, the counts of the claim, the coefficient of
+    speed with imbalance at lambda = 10 lies above -0.5. Against: a value at or below -0.9, which would support C-675.
+X2. At 128 cubed the coefficient with 3 regions per axis lies between 0.4 and 0.6, as at 32 and 64 cubed.
+X3. nu_eff lies within its bounds at both grids.
