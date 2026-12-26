@@ -1945,24 +1945,34 @@ mod tests {
     const N: usize = 8;
     const CELLS: usize = N * N * N;
     const FORCE: f32 = 0.05;
+    /// INT8 stores populations in steps of 1/64; this force changes them by whole steps.
+    const INT8_FORCE: f32 = 0.1875;
 
-    fn x_force(component_major: bool) -> Vec<f32> {
+    fn force_for(label: &str) -> f32 {
+        if label.starts_with("INT8") {
+            INT8_FORCE
+        } else {
+            FORCE
+        }
+    }
+
+    fn x_force(force: f32, component_major: bool) -> Vec<f32> {
         (0..3 * CELLS)
             .map(|i| match component_major {
-                true if i < CELLS => FORCE,
-                false if i % 3 == 0 => FORCE,
+                true if i < CELLS => force,
+                false if i % 3 == 0 => force,
                 _ => 0.0,
             })
             .collect()
     }
 
     /// Momentum of the second step over the force: the first step reads the state at rest.
-    fn gain(velocity: &[f32], component_major: bool) -> f32 {
+    fn gain(velocity: &[f32], force: f32, component_major: bool) -> f32 {
         let sum: f32 = match component_major {
             true => velocity[..CELLS].iter().sum(),
             false => velocity.iter().step_by(3).sum(),
         };
-        sum / (CELLS as f32 * FORCE)
+        sum / (CELLS as f32 * force)
     }
 
     /// Every runner has tau 0.7, so a source scaled by 1 - 1/(2 tau) alone gives 0.286.
@@ -1983,11 +1993,12 @@ mod tests {
             ("INT16", BenchKernelRunner::new_int16, true, 0.02),
         ];
         for (label, new, component_major, tolerance) in aos {
+            let force = force_for(label);
             let mut runner = new(N, N, N)?;
-            runner.d_force = runner.stream.clone_htod(&x_force(component_major))?;
+            runner.d_force = runner.stream.clone_htod(&x_force(force, component_major))?;
             runner.step_n(2)?;
             let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
-            check(label, gain(&velocity, component_major), tolerance);
+            check(label, gain(&velocity, force, component_major), tolerance);
         }
 
         type Soa = fn(usize, usize, usize) -> Result<SoaBenchRunner>;
@@ -2028,18 +2039,19 @@ mod tests {
             ),
         ];
         for (label, new, tolerance) in soa {
+            let force = force_for(label);
             let mut runner = new(N, N, N)?;
-            runner.d_force = runner.stream.clone_htod(&x_force(true))?;
+            runner.d_force = runner.stream.clone_htod(&x_force(force, true))?;
             runner.step_n(2)?;
             let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
-            check(label, gain(&velocity, true), tolerance);
+            check(label, gain(&velocity, force, true), tolerance);
         }
 
         let mut runner = DdBenchSolver::new(N, N, N)?;
-        runner.d_force = runner.stream.clone_htod(&x_force(false))?;
+        runner.d_force = runner.stream.clone_htod(&x_force(FORCE, false))?;
         runner.step_n(2)?;
         let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
-        check("double-double", gain(&velocity, false), 1e-5);
+        check("double-double", gain(&velocity, FORCE, false), 1e-5);
         Ok(())
     }
 }

@@ -153,7 +153,7 @@ fn shear_wave_decays_at_the_set_viscosity() -> Result<()> {
                 let nu = measured_viscosity(&mut solver)?;
                 println!("{precision:?} tau {tau} field {through_field}: {nu:.5} of {expected:.5}");
                 assert!(
-                    (nu / expected - 1.0).abs() < tolerance,
+                    (nu / (expected * lattice) - 1.0).abs() < tolerance,
                     "{precision:?} tau {tau}: {nu}"
                 );
             }
