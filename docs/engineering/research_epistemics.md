@@ -29,8 +29,9 @@ claim at another.
 Implementation correctness is decisive for its own layer and carries
 no weight at the layer above. The `hypothesis_class` distribution
 makes the asymmetry measurable: count `verified_claim` against
-`falsifiable_thesis` rows in `registry/claims_atoms.toml`. Reading the first count as a scoreboard for the
-second is the error the invariant forbids.
+`falsifiable_thesis` rows in `registry/claims_atoms.toml` and
+`registry/claims_atoms_resolved.toml` together. Reading the first count as a
+scoreboard for the second is the error the invariant forbids.
 
 Belief, coherence, analogy, and cross-domain recurrence generate
 hypotheses. Recurrence becomes evidence only when the recurring

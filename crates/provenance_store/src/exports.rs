@@ -9,7 +9,7 @@ impl ProvenanceStore {
         self.backfill_control_plane_compat_from_snapshots()?;
         let outputs = self.render_control_plane_compat_outputs()?;
         write_registry_text(paths.claims, &outputs.claims)?;
-        write_text(paths.insights, &outputs.insights)?;
+        write_registry_text(paths.insights, &outputs.insights)?;
         write_text(paths.experiments, &outputs.experiments)?;
         write_text(paths.binaries, &outputs.binaries)?;
         write_text(paths.theorems, &outputs.theorems)?;
@@ -86,12 +86,15 @@ impl ProvenanceStore {
     ) -> Result<()> {
         self.backfill_control_plane_compat_from_snapshots()?;
         let outputs = self.render_control_plane_compat_outputs()?;
-        let claims = registry_tsv::registry_files(paths.claims, &outputs.claims)?;
-        let checks = claims
+        let mut pairs = registry_tsv::registry_files(paths.claims, &outputs.claims)?;
+        pairs.extend(registry_tsv::registry_files(
+            paths.insights,
+            &outputs.insights,
+        )?);
+        let checks = pairs
             .iter()
             .map(|(path, expected)| (path.as_path(), expected.as_str()))
             .chain([
-                (paths.insights, outputs.insights.as_str()),
                 (paths.experiments, outputs.experiments.as_str()),
                 (paths.binaries, outputs.binaries.as_str()),
                 (paths.theorems, outputs.theorems.as_str()),

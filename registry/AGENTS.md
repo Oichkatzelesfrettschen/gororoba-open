@@ -32,11 +32,26 @@ the status resolved; a wont_fix gap stays open. The exporter files each row by
 its status, so a row moves when its status changes; none of the four is edited
 by hand.
 Code reads a pair through `provenance_store::read_registry_text`, which returns
-both files as one TOML document. The text `registry/claims.toml` in conflict
-markers names the claims lane, not a file: the id of each conflict gap hashes it.
+both files as one TOML document. Four TOML registries are pairs of the same kind,
+`<name>.toml` with `<name>_resolved.toml`, and the reader refuses a row in the
+wrong file:
 
-`registry/source_manifest.toml` lists the lane files, each file of a pair in its
-own entry; unmigrated lanes it names stay hand-authored canonical inputs.
+- `insights` resolves verified, superseded and cross-validation-complete; an
+  insight without a status stays open. The exporter writes both files.
+- `claims_atoms` files each atom by the status of its claim. `semantic-atoms`
+  writes both files.
+- `claims_tasks` and `claim_tickets` resolve DONE and REFUTED. Both are edited by
+  hand, so a row whose status changes moves in the same commit.
+
+`zero_divisor_claim_tiers.toml` keeps the conjectural rows and its `_resolved`
+partner the proved and tested ones; no code reads that pair.
+
+The text `registry/claims.toml` in conflict markers names the claims lane, not a
+file: the id of each conflict gap hashes it.
+
+A save that stops halfway leaves a `.staged` file, and the reader refuses the
+registry until it is gone. `registry/source_manifest.toml` names lane files, each
+file of a pair it names in its own entry; unmigrated lanes it names stay hand-authored canonical inputs.
 
 ## Destructive import
 
