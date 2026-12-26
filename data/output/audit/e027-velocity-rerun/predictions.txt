@@ -51,3 +51,17 @@ X1. At 16 cubed with 2 regions per axis and at 128 cubed with 5, the counts of t
     speed with imbalance at lambda = 10 lies above -0.5. Against: a value at or below -0.9, which would support C-675.
 X2. At 128 cubed the coefficient with 3 regions per axis lies between 0.4 and 0.6, as at 32 and 64 cubed.
 X3. nu_eff lies within its bounds at both grids.
+
+Outcomes, written 2026-12-26T20:51Z after the final runs
+V1 refuted: with 4 regions per axis the full field gives 0.19 at 32 cubed where the control gives 0.01.
+V2 holds with 3, 4 and 5 regions per axis at every lambda. With 2 it fails: 8 regions give +0.99 and more, of the opposite
+   sign to the claim.
+V3 holds at lambda = 10 with 3 and 4 regions at 32 and 64 cubed (-0.70 to -0.81). It fails with 5 regions, with 3 at 16 cubed,
+   and with 3 at lambda = 100.
+V4 holds at lambda = 10 and 100: the original field lies inside the re-signed or the random set in every setting.
+V5 holds for the bounds in every run that stayed finite. Five random fields at lambda = 100 diverged, four at 32 cubed and one
+   at 64 cubed; their lowest viscosity is at most 1.2e-6. Its second half is refuted: the plain mean is nearer to nu_eff than
+   <w nu> in 5 of the 9 settings of the original field.
+V6 refuted: the decay rate lies 1.7 percent below <w nu> at lambda = 10.
+S1, S2 and S3 hold: exponents 1.97, 1.99 and 2.00; 0.2069 (lambda 0.5) to 0.2193 (lambda 10) at 128 cubed.
+X1 holds: +0.99 at 16 cubed with 2 regions, -0.10 at 128 cubed with 5. X2 holds: 0.53. X3 holds.

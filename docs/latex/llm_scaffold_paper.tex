@@ -1102,7 +1102,7 @@ and reports a composite verdict.
 \begin{theorem}[T1: Imbalance--Viscosity Coupling (by Construction)]
 In a D3Q19 lattice--Boltzmann simulation with imbalance-modulated
 collision operator, the Spearman rank correlation between algebraic
-imbalance $\phi$ and effective viscosity $\nu_{\mathrm{eff}}$ satisfies
+imbalance $\phi$ and the viscosity $\nu(\phi)$ assigned to the cells satisfies
 $r_s = -1.0$ across all tested grid resolutions ($16^3$, $32^3$, $64^3$).
 \end{theorem}
 
@@ -1116,12 +1116,17 @@ preserved under grid refinement.
 Experiment E-027 evaluates Thesis~1 via persistent-homology analysis of the
 coupled flow field.  Five coupling models (\cref{fig:coupling-curves}) are
 run at grid sizes $N = 16, 32, 64, 128$ ($4{,}096$ to $2{,}097{,}152$
-cells) for 500 LBM time steps with $\lambda = 10$.  At each resolution,
-the imbalance--viscosity Spearman correlation is measured.  GPU-accelerated
-runs (claims C-675--C-676) confirm that the correlation persists at scale:
-$r_s = -0.976$ at $N = 16$, $r_s = -1.000$ at $N = 32$, and $r_s = -0.999$
-at $N = 64$ and $128$.  The maximum velocity scales as
-$v_{\max} \sim N^{2/3}$, reaching $v_{\max} = 0.128$ at $N = 128$.
+cells) for 500 LBM time steps (100 at $N = 16$) with $\lambda = 10$.  At each resolution,
+the imbalance--viscosity Spearman correlation is measured.  On the regional
+means it is $r_s = -0.976$ at $N = 16$, $r_s = -1.000$ at $N = 32$, and
+$r_s = -0.999$ at $N = 64$ and $128$.  These values compare $\phi$ with
+$\nu(\phi)$ and contain no velocity.  The flow does not follow them: on the
+corrected solver the regional speed correlates with $\phi$ at $+0.46$ to
+$+0.53$ over the four grids (three regions per axis), where a uniform
+viscosity gives $+0.41$ to $+0.44$ (claim C-675, provisional).  The maximum
+speed follows the laminar law $A/(\nu k^2)\,(1 - e^{-\nu k^2 t})$ with
+$k = 2\pi/N$, which grows as $N^2$ in steady flow (claim C-1828, which
+replaces C-676).
 
 \paragraph{Tautology note.}
 The exponential coupling is a strictly monotone function of
