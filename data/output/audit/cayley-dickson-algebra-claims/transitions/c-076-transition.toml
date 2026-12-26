@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T03:30:52Z"
+transition_key = "c-076-provisional-evidence-recheck"
+source_claim_id = "C-076"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+exercised_falsifier = "No test was run."
+proposed_claim_status = "Provisional"
+rationale = "A statement on the Casimirs of three octonion subalgebras; no group covers it."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "9e8daffbec8682c5658ffd9fe819ea36a51655e486008cdb8d9dc2bcfce7b246"
+expected_claim_id_max = 1826

@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T03:30:52Z"
+transition_key = "c-335-refuted-evidence-recheck"
+source_claim_id = "C-335"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+proposed_claim_status = "Refuted"
+rationale = "The least constant is 1 at every dimension: a = b/3 real gives equality. The listed values are sample maxima."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+expected_source_state_sha256 = "bac05e89154d7fc7007248cf382093a6da4731af5d4ac4b912cd9d0bc4f67839"
+expected_claim_id_max = 1826
