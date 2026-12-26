@@ -1,0 +1,5 @@
+claim_id = "C-167"
+expected_statement = "Left alternative A(a,a,b) = 0 and right alternative A(a,b,b) = 0 hold exactly at dim <= 8 and fail together at dim >= 16. The left/right defect ratio is near 1.0 (0.99-1.02) at all failing dims, confirming symmetric failure. Defect grows from ~0.53 (dim=16) toward ~0.97 (dim=256)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`"
+statement = "Left alternative A(a,a,b) = 0 and right alternative A(a,b,b) = 0 hold exactly at dim <= 8 and fail together at dim >= 16. The left/right defect ratio is near 1.0 (0.99-1.02) at all failing dims, confirming symmetric failure. Defect grows from ~0.53 (dim=16) toward ~0.97 (dim=256)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

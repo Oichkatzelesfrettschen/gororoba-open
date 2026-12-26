@@ -1,0 +1,5 @@
+claim_id = "C-126"
+expected_statement = "The nested Lie bracket [[A1,A2],A3] has relative norm stabilizing at ~1.95 (range 0.054 at dim >= 32). The Jacobi identity does NOT hold (rel_Jacobi ~ 2.0), so the associator space is NOT a Lie algebra."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`"
+statement = "The nested Lie bracket [[A1,A2],A3] has relative norm stabilizing at ~1.95 (range 0.054 at dim >= 32). The Jacobi identity does NOT hold (rel_Jacobi ~ 2.0), so the associator space is NOT a Lie algebra."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

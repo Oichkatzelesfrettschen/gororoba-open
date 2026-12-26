@@ -1,0 +1,5 @@
+claim_id = "C-251"
+expected_statement = "Eigenvalue spectrum of L_a: all eigenvalues lie on the unit circle (|lambda|=1) at dim<=8 (L_a orthogonal). At dim>=16, eigenvalues spread: spectral radius grows from 1.27 (dim=16) to 1.77 (dim=64); minimum|lambda|shrinks from 0.60 to 0.13. L_a becomes progressively more ill-conditioned."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+statement = "Eigenvalue spectrum of L_a: all eigenvalues lie on the unit circle (|lambda|=1) at dim<=8 (L_a orthogonal). At dim>=16, eigenvalues spread: the mean spectral radius grows from 1.32 (dim=16) to 1.74 (dim=64); the mean of the least |lambda| falls from 0.48 to 0.17. L_a becomes progressively more ill-conditioned."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

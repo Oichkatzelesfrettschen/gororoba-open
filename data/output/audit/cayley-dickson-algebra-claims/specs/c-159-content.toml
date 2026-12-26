@@ -1,0 +1,5 @@
+claim_id = "C-159"
+expected_statement = "Trace form Tr(x) = 2*Re(x) is bilinear (additive + homogeneous), and the inner product <x,y> = Re(conj(x)*y) is symmetric, positive-definite, bilinear, and non-degenerate (Gram matrix full rank) at ALL CD dimensions through 256. Tr(xy) = Tr(yx) exactly at ALL dims. CD algebras are Frobenius algebras with respect to the trace form."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`"
+statement = "Trace form Tr(x) = 2*Re(x) is bilinear (additive + homogeneous), and the inner product <x,y> = Re(conj(x)*y) is symmetric, positive-definite, bilinear, and non-degenerate (Gram matrix full rank) at ALL CD dimensions through 256. Tr(xy) = Tr(yx) exactly at ALL dims. CD algebras are Frobenius algebras with respect to the trace form."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-145"
+expected_statement = "Four-element products have exactly 5 distinct bracketings. At dim=4 (associative), all are identical (0 distinct pairs). At dim=8+, ALL 10 pairwise distances are non-zero. Product norms all near 1.0. Pairwise distances converge to sqrt(2) at high dim (uncorrelated unit vectors)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`"
+statement = "Four-element products have exactly 5 distinct bracketings. At dim=4 (associative), all are identical (0 distinct pairs). At dim=8+, ALL 10 pairwise distances are non-zero. Product norms all near 1.0. Pairwise distances converge to sqrt(2) at high dim (uncorrelated unit vectors)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

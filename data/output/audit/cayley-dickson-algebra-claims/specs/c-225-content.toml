@@ -1,0 +1,5 @@
+claim_id = "C-225"
+expected_statement = "Moufang identity (ma)(bm) = m((ab)m): satisfied by ALL basis elements at dim<=8 (Moufang loop). At dim>=16, exactly 2 basis elements satisfy the identity (e_0 and one other, consistently across trials). The Moufang center collapses sharply at the Hurwitz boundary but retains a 2-element basis, not just the identity."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "Moufang identity (ma)(bm) = m((ab)m): satisfied by ALL basis elements at dim<=8 (Moufang loop). At dim>=16, exactly 2 basis elements satisfy the identity (e_0 and one other, consistently across trials). The Moufang center collapses sharply at the Hurwitz boundary but retains a 2-element basis, not just the identity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

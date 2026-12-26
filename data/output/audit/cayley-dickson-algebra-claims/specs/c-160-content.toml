@@ -1,0 +1,5 @@
+claim_id = "C-160"
+expected_statement = "All three Moufang identities (left, right, middle) hold exactly at dim <= 8 and fail together at dim >= 16. The defect is approximately equal for all three at each dim. Left/right defects grow from ~0.79 (dim=16) to ~1.67 (dim=256)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`"
+statement = "All three Moufang identities (left, right, middle) hold exactly at dim <= 8 and fail together at dim >= 16. The defect is approximately equal for all three at each dim. Left/right defects grow from ~0.79 (dim=16) to ~1.67 (dim=256)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

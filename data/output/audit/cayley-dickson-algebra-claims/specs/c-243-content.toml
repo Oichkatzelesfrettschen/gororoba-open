@@ -1,0 +1,5 @@
+claim_id = "C-243"
+expected_statement = "Quadratic form N(a) = a*conj(a): (1) N(a) is purely real at ALL CD dims (imaginary parts = 0). (2) Re(N(a)) =||a||^2 EXACTLY at ALL dims. (3) N(ab) = N(a)*N(b) EXACTLY at dim<=8 (composition property). (4) N(ab) != N(a)*N(b) at dim>=16, with deviation growing rapidly (158 at dim=16, 16000 at dim=256). This is the fundamental norm form whose multiplicativity characterizes composition algebras."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`"
+statement = "Quadratic form N(a) = a*conj(a): (1) N(a) is purely real at ALL CD dims (imaginary parts = 0). (2) Re(N(a)) =||a||^2 EXACTLY at ALL dims. (3) N(ab) = N(a)*N(b) EXACTLY at dim<=8 (composition property). (4) N(ab) != N(a)*N(b) at dim>=16, with deviation growing rapidly (158 at dim=16, 16000 at dim=256). This is the fundamental norm form whose multiplicativity characterizes composition algebras."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

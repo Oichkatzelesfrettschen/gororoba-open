@@ -1,0 +1,5 @@
+claim_id = "C-381"
+expected_statement = "Anticommutator norm scaling:||{a,b}||^2/(||a||^2*||b||^2) = 4.0 exactly at dim=2 (commutative, composition). Decreases monotonically: ~2.47 at dim=4, ~1.38 at dim=8, ~0.73 at dim=16, approaching 0 as dim increases. The anticommutator vanishes in the high-dim limit as commutativity breaks down maximally."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
+statement = "Anticommutator norm scaling:||{a,b}||^2/(||a||^2*||b||^2) = 4.0 exactly at dim=2 (commutative, composition). Decreases monotonically: ~2.47 at dim=4, ~1.38 at dim=8, ~0.73 at dim=16, approaching 0 as dim increases. The anticommutator vanishes in the high-dim limit as commutativity breaks down maximally."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

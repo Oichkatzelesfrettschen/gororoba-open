@@ -1,0 +1,5 @@
+claim_id = "C-237"
+expected_statement = "Symmetrized associator: A(a,b,c)+A(b,a,c) = 0 and A(a,b,c)+A(a,c,b) = 0 at dim<=8 (alternating property). Both fail simultaneously at dim>=16. These are the two independent adjacent transpositions generating S_3; their vanishing at dim<=8 is equivalent to the alternating property. Failure magnitudes comparable (~1.5) at dim>=16."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`"
+statement = "Symmetrized associator: A(a,b,c)+A(b,a,c) = 0 and A(a,b,c)+A(a,c,b) = 0 at dim<=8 (alternating property). Both fail simultaneously at dim>=16. These are the two independent adjacent transpositions generating S_3; their vanishing at dim<=8 is equivalent to the alternating property. For unit vectors both failures have mean 0.79 at dim=16 and 1.25 at dim=64."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

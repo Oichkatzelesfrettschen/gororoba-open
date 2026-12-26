@@ -1,0 +1,5 @@
+claim_id = "C-162"
+expected_statement = "ZD annihilator dimensions: at dim=16, diagonal-form ZDs have left/right annihilator dim in {0, 4}. At dim=32, values in {0, 8, 12}. Left and right annihilator dims are always equal. All nonzero annihilator dims are multiples of 4."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`"
+statement = "ZD annihilator dimensions: at dim=16, diagonal-form ZDs have left/right annihilator dim in {0, 4}. At dim=32, values in {0, 4, 8, 12}. Left and right annihilator dims are always equal. All nonzero annihilator dims are multiples of 4."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

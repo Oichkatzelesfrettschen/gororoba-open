@@ -1,0 +1,5 @@
+claim_id = "C-189"
+expected_statement = "Associator map T_{a,b}: c -> A(a,b,c) has purely imaginary eigenvalues (skew-symmetric) at dim <= 8 (alternative algebras). At dim >= 16, real eigenvalue parts appear (mean 0.12 at dim=16, 0.22 at dim=64). Rank: 0 at dim=4, 4 at dim=8, dim-2 at dim >= 16."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`"
+statement = "Associator map T_{a,b}: c -> A(a,b,c) has purely imaginary eigenvalues (skew-symmetric) at dim <= 8 (alternative algebras). At dim >= 16, real eigenvalue parts appear (mean 0.12 at dim=16, 0.22 at dim=64). Rank: 0 at dim=4, 4 at dim=8, dim-2 at dim >= 16."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-122"
+expected_statement = "Multi-seed bootstrap: Alternativity ratio converges to R_inf = 0.504 +/- 0.002, consistent with 1/2 (1.9 sigma)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`"
+statement = "Multi-seed bootstrap: Alternativity ratio converges to R_inf = 0.504 +/- 0.002, consistent with 1/2 (1.9 sigma)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

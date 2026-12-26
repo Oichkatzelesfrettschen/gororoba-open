@@ -1,0 +1,5 @@
+claim_id = "C-285"
+expected_statement = "Power tower:||x^{2^k}||=||x||^{2^k} remains exact to machine precision through k=8 (x^{256}) at ALL CD dims 4-64 for unit vectors. Max ratio deviation ~5e-14 after 256 iterated squarings. This verifies the power-associative subalgebra is numerically stable under extreme iteration."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`"
+statement = "Power tower:||x^{2^k}||=||x||^{2^k} remains exact to machine precision through k=8 (x^{256}) at ALL CD dims 4-64 for unit vectors. Max ratio deviation ~5e-14 after 256 iterated squarings. This verifies the power-associative subalgebra is numerically stable under extreme iteration."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

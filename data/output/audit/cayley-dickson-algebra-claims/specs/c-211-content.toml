@@ -1,0 +1,5 @@
+claim_id = "C-211"
+expected_statement = "Quadratic identity a(ba) = (ab)a holds EXACTLY at ALL CD dims (4-512) for arbitrary non-unit vectors. Max deviation = 0.0 at all dims tested. This extends C-166 (flexibility for unit vectors) to arbitrary elements and verifies it is an exact algebraic identity."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`"
+statement = "Quadratic identity a(ba) = (ab)a holds EXACTLY at ALL CD dims (4-512) for arbitrary non-unit vectors. Max deviation = 0.0 at all dims tested. This extends C-166 (flexibility for unit vectors) to arbitrary elements and verifies it is an exact algebraic identity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

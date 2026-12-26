@@ -1,0 +1,5 @@
+claim_id = "C-274"
+expected_statement = "Polarization identity: both standard (4<a,b> =||a+b||^2 -||a-b||^2) and CD-specific (Re(conj(a)*b) = <a,b>) hold EXACTLY at ALL CD dims 2-256. The CD inner product is the standard Euclidean inner product on R^n, recoverable via either polarization or the algebraic product."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "Polarization identity: both standard (4<a,b> =||a+b||^2 -||a-b||^2) and CD-specific (Re(conj(a)*b) = <a,b>) hold EXACTLY at ALL CD dims 2-256. The CD inner product is the standard Euclidean inner product on R^n, recoverable via either polarization or the algebraic product."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

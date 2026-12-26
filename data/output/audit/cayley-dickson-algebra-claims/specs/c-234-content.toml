@@ -1,0 +1,5 @@
+claim_id = "C-234"
+expected_statement = "Jordan norm scaling:||{a,b}||~ C/sqrt(dim) with C ~ 1.57. Power-law fit gives slope = -0.502 (expect -0.5). sqrt(dim)*||{a,b}||= 1.571 +/- 0.043, nearly constant across dims 4-512. This gives a precise quantitative law for how the symmetric (Jordan) part of the product vanishes at high dimension."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`"
+statement = "Jordan norm scaling:||{a,b}||~ C/sqrt(dim) with C ~ 1.57. Power-law fit gives slope = -0.502 (expect -0.5). sqrt(dim)*||{a,b}||= 1.571 +/- 0.043, nearly constant across dims 4-512. This gives a precise quantitative law for how the symmetric (Jordan) part of the product vanishes at high dimension."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

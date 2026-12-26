@@ -1,0 +1,5 @@
+claim_id = "C-223"
+expected_statement = "Associator trilinear ratio||A(a,b,c)||/(||a||*||b||*||c||) = 0 at dim=4 (associative). Mean -> sqrt(2) ~ 1.414 at high dim (1.415 at dim=512), confirming C-197. Max ratio bounded < 2.3 at all dims. Std decreasing as O(1/sqrt(dim)). The associator norm concentrates at sqrt(2) via CLT, same as EC (C-209)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "Associator trilinear ratio||A(a,b,c)||/(||a||*||b||*||c||) = 0 at dim=4 (associative). Mean -> sqrt(2) ~ 1.414 at high dim (1.415 at dim=512), confirming C-197. The largest ratio in 20000 draws at dim=16 is 2.56. Std decreasing as O(1/sqrt(dim)). The associator norm concentrates at sqrt(2) via CLT, same as EC (C-209)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

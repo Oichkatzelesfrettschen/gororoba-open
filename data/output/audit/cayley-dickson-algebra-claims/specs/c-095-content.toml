@@ -1,0 +1,5 @@
+claim_id = "C-095"
+expected_statement = "Associator saturation A_inf=2 is confirmed at 9 power-of-2 dims (4 through 1024) with tight error bars."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v8.py`, `data/csv/cd_algebraic_experiments_v8.json`"
+statement = "Associator saturation A_inf=2 is approached at the 8 power-of-2 dims from 8 through 1024: the mean of |A|^2 over unit vectors is 2 - 56/D^2 + 96/D^3, which is 0 at dim=4."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

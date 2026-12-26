@@ -1,0 +1,5 @@
+claim_id = "C-318"
+expected_statement = "Associator norm concentration: CV of ||A(a,b,c)||scales as dim^alpha with alpha = -0.448 (near the -0.5 expected from concentration of measure). CV decreases monotonically: 0.299 (dim=8), 0.221 (dim=16), 0.154 (dim=32), 0.116 (dim=64), 0.088 (dim=128), 0.062 (dim=256)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`"
+statement = "Associator norm concentration: CV of ||A(a,b,c)||scales as dim^alpha with alpha = -0.448 (near the -0.5 expected from concentration of measure). CV decreases monotonically: 0.299 (dim=8), 0.221 (dim=16), 0.154 (dim=32), 0.116 (dim=64), 0.088 (dim=128), 0.062 (dim=256)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

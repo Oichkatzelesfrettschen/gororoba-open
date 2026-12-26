@@ -1,0 +1,5 @@
+claim_id = "C-400"
+expected_statement = "Metamaterials can emulate Alcubierre warp drive metrics for electromagnetic waves (Analog Gravity)."
+expected_where_stated = "`data/papers/corpus/arxiv_1009.5663_smolyaninov_2010_metamaterial_based_model_alcubierre_warp_drive.pdf`"
+statement = "A metamaterial can emulate the Alcubierre warp drive metric for electromagnetic waves up to a warp velocity of c/4. This is a theoretical model, not a measurement (arXiv:1009.5663)."
+where_stated = "arXiv:1009.5663"

@@ -1,0 +1,5 @@
+claim_id = "C-305"
+expected_statement = "L_a and R_a spectral equivalence: the multisets of eigenvalue magnitudes of L_a and R_a are identical at ALL CD dims 4-64. This follows from the intertwining identity R_a = conj . L_{conj(a)} . conj (C-296), since conjugation is an isometry."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`"
+statement = "L_a and R_a spectral equivalence: the multisets of eigenvalue magnitudes of L_a and R_a are identical at ALL CD dims 4-64. This follows from the intertwining identity R_a = conj . L_{conj(a)} . conj (C-296), since conjugation is an isometry."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

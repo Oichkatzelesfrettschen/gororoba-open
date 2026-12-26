@@ -1,0 +1,5 @@
+claim_id = "C-276"
+expected_statement = "Jordan triple product {a,b,c} = a.(b.c) + c.(b.a) - b.(a.c) is symmetric in (a,c): {a,b,c} = {c,b,a} at ALL CD dims 4-64. This symmetry is universal. The Jordan triple product differs from the direct product (ab)c + (cb)a by ~1.0-1.6 at all dims, confirming they are distinct operations."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "Jordan triple product {a,b,c} = a.(b.c) + c.(b.a) - b.(a.c) is symmetric in (a,c): {a,b,c} = {c,b,a} at ALL CD dims 4-64. This symmetry is universal. The Jordan triple product differs from the direct product (ab)c + (cb)a by 0.77 (dim=4), 0.56 (dim=8), 0.89 (dim=16) and 1.34 (dim=128) on average for unit vectors, confirming they are distinct operations."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

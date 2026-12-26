@@ -20,6 +20,10 @@ path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt"
 sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
 
 [[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
+sha256 = "bc1f09ebb30ff05fc1aa81d592427df68581b77410601003452084844525b89f"
+
+[[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
 sha256 = "85800e3b310d763a448abe970fa06256f80ea11d08cac26304d90d9388c6c243"
 
@@ -34,6 +38,14 @@ sha256 = "1b47501b583ce89a74af48c63b19ac6f08fddd71ec6caec05e8531445d3e2779"
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/figures.txt"
 sha256 = "a2e6fe36945378ba8e457384ae83d1a302f68df99458679527b87cb9e6a8be18"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/further_checks.script.txt"
+sha256 = "4b03f3e54ec1158feb6a26b2397d0c4ce441ec10966b0832891a2f77901db450"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/further_checks.txt"
+sha256 = "a1066861ce8bc89f7de3bc2cbd5d13f4402a89fd15e5f37e876b0c6eccf28bcb"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/last_group.json"
@@ -76,12 +88,12 @@ path = "data/output/audit/cayley-dickson-algebra-claims/structures.json"
 sha256 = "0687ccd6c43e4588d18bcb6971d9d1b7bc04da65821264dbc2f3b061c44a6665"
 
 [[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
-sha256 = "f2afffa4a75b65ca5d13e177aca32628b230a7626e915a9e634d71f5418cbeca"
+path = "data/output/audit/cayley-dickson-algebra-claims/structures.txt"
+sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
 
 [[input]]
-path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
-sha256 = "b5dc5c6f8408e803d21c690447144b6bd556ebbe24b523f705b7c2a54f9fc213"
+path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+sha256 = "e57a9e261bbe86f7e6cf9a512a3dc0e1e2b1025a61305ac65b93fa00d30beeae"
 
 [[method]]
 name = "identity census"
@@ -116,6 +128,15 @@ basis = "Clauses that a second reader disputed, recomputed with separate code. E
 name = "alternative readings"
 file = "alternative_readings.script.txt"
 basis = "Figures whose old definition is lost, under several normalizations. Exploratory. The recovered library of the same period multiplies by the rule of the current one, so the sampled figures are comparable."
+
+[[method]]
+name = "further checks"
+file = "further_checks.script.txt"
+basis = "Figures of the corrected statements that no other file holds, and two commutative algebras that are flexible and not Jordan. Written after the second reader named them."
+
+[specs]
+folder = "specs"
+basis = "One content correction for each claim that keeps its status: 204 that hold, 58 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
 
 [review]
 first_pass = "The author marked 234 claims as holding."

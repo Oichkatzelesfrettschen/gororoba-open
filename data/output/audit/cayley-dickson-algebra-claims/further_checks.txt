@@ -1,0 +1,10 @@
+associator norm at 8, 10^6 draws: mean 1.0947 skewness -0.122 excess kurtosis -0.540
+4 range of the five mean norms 0.0000 triple product difference 0.766 max |A| 0.000
+8 range of the five mean norms 0.0000 triple product difference 0.557 max |A| 1.966
+16 range of the five mean norms 0.0034 triple product difference 0.890 max |A| 2.556
+32 range of the five mean norms 0.0032 triple product difference 1.129 max |A| 2.581
+64 range of the five mean norms 0.0043 triple product difference 1.276 max |A| 2.124
+128 range of the five mean norms 0.0052 triple product difference 1.340 max |A| 1.837
+256 range of the five mean norms 0.0051 triple product difference 1.378 max |A| 1.753
+commutative two-dimensional algebra: flexible at 625 pairs, Jordan identity fails at 480
+five-dimensional algebra, 500 integer pairs: power-associativity fails at 0 and the Jordan identity at 484

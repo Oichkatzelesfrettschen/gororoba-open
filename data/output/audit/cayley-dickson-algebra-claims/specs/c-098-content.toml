@@ -1,0 +1,5 @@
+claim_id = "C-098"
+expected_statement = "CD algebras lose algebraic properties at precise, dimension-specific thresholds: commutativity at dim=4, associativity at dim=8, alternativity at dim=16. Power-associativity and flexibility hold through dim=256."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v8.py`, `data/csv/cd_algebraic_experiments_v8.json`"
+statement = "CD algebras lose algebraic properties at precise, dimension-specific thresholds: commutativity at dim=4, associativity at dim=8, alternativity at dim=16. Power-associativity and flexibility hold through dim=256."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

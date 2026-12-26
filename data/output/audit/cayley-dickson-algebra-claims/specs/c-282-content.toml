@@ -1,0 +1,5 @@
+claim_id = "C-282"
+expected_statement = "Subalgebra embedding chain: R c C c H c O c S c P verified within dim=64. Elements with support in the first d components (d=1,2,4,8,16,32) produce products with zero overflow into higher components. Every CD algebra naturally contains all smaller CD algebras as closed subalgebras."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`"
+statement = "Subalgebra embedding chain: R c C c H c O c S c P verified within dim=64. Elements with support in the first d components (d=1,2,4,8,16,32) produce products with zero overflow into higher components. Every CD algebra naturally contains all smaller CD algebras as closed subalgebras."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

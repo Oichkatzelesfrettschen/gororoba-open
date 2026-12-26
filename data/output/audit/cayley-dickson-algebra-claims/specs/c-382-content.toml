@@ -1,0 +1,5 @@
+claim_id = "C-382"
+expected_statement = "Right alternative identity: (ab)b = a(bb) holds iff dim<=8 (alternative algebras). At dim>=16, absolute deviations ~55-600 and relative deviations ~0.83. Reconfirms the alternative algebra boundary with relative error quantification."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`"
+statement = "Right alternative identity: (ab)b = a(bb) holds iff dim<=8 (alternative algebras). At dim>=16, the mean relative deviation is 0.52 (dim=16), 0.75 (dim=32) and 0.94 (dim=128). Reconfirms the alternative algebra boundary with relative error quantification."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-279"
+expected_statement = "Alternative nucleus: ALL random elements satisfy both left and right alternative laws at dim<=8. NO random element satisfies them at dim>=16 (0/16 at dim=16, 0/20 at dim>=32). The alternative property is all-or-nothing: either the full algebra is alternative or essentially no elements satisfy both laws. Note: basis elements trivially satisfy alt laws because e_k^2 is scalar."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "Alternative nucleus: ALL random elements satisfy both left and right alternative laws at dim<=8. NO random element satisfies them at dim>=16 (0/16 at dim=16, 0/20 at dim>=32). The alternative property is all-or-nothing: either the full algebra is alternative or essentially no elements satisfy both laws. Note: basis elements trivially satisfy alt laws because e_k^2 is scalar."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

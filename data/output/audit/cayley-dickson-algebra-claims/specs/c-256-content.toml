@@ -1,0 +1,5 @@
+claim_id = "C-256"
+expected_statement = "R_a and L_a eigenvalue spectra match (sorted|eigenvalues|identical) at ALL CD dims 4-64. This verifies C-214 (spectral mirroring) with explicit eigenvalue comparison, not just spectral radius. The left-right spectral equivalence is universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`"
+statement = "R_a and L_a eigenvalue spectra match (sorted|eigenvalues|identical) at ALL CD dims 4-64. This verifies C-214 (spectral mirroring) with explicit eigenvalue comparison, not just spectral radius. The left-right spectral equivalence is universal."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

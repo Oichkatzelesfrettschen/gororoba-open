@@ -1,0 +1,5 @@
+claim_id = "C-362"
+expected_statement = "Two-sided inverse: a * (conj(a)/||a||^2) = (conj(a)/||a||^2) * a = e_0 at ALL CD dims 2-256. Every nonzero CD element has a two-sided inverse computed via conjugation. This follows from a*conj(a) = conj(a)*a = ||a||^2*e_0 (C-341). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Two-sided inverse: a * (conj(a)/||a||^2) = (conj(a)/||a||^2) * a = e_0 at ALL CD dims 2-256. Every nonzero CD element has a two-sided inverse computed via conjugation. This follows from a*conj(a) = conj(a)*a = ||a||^2*e_0 (C-341). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

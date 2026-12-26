@@ -1,0 +1,5 @@
+claim_id = "C-163"
+expected_statement = "Commutator-associator cross-structure:||[A(a,b,c), d]||/||A(a,b,c)||converges to ~2.0 at high dim. Alternator/associator ratio = 2.0 exactly at dim=8 (alternative algebras), decreasing toward ~1.74 at dim=256. All ratios > 1.5."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`"
+statement = "Commutator-associator cross-structure:||[A(a,b,c), d]||/||A(a,b,c)||converges to ~2.0 at high dim. Alternator/associator ratio = 2.0 exactly at dim=8 (alternative algebras), decreasing toward ~1.74 at dim=256. All ratios > 1.5."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

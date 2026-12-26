@@ -1,0 +1,5 @@
+claim_id = "C-139"
+expected_statement = "Violation ratios at dim=8192 with 5-seed bootstrap: alt/assoc = 0.497 +/- 0.002 (1.7 sigma from 1/2), mouf/assoc = 1.487 +/- 0.004 (3.5 sigma from 3/2), flex/assoc = 1.491 +/- 0.003 (3.1 sigma from 3/2).|mouf - flex|= 0.004. Finite-N bias at dim=8192 is ~ 1% below theoretical values."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "Violation ratios: E|A(a,a,b)|^2 / E|A(a,b,c)|^2 is (D-2)(D-4)(D-8) / (D^2 (D+2)) over 2 - 56/D^2 + 96/D^3 for unit vectors, 0.4990 at dim=8192, and tends to 1/2. The Moufang ratio of mean squares is 1.466 at dim=1024 and approaches 3/2. Flexibility holds at every dimension, so its ratio is 0."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

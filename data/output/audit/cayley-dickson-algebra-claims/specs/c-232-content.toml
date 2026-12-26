@@ -1,0 +1,5 @@
+claim_id = "C-232"
+expected_statement = "Real part formula: Re(ab) = a_0*b_0 - sum_{k>=1} a_k*b_k (Lorentzian inner product) holds EXACTLY at ALL CD dims 2-512. Also: Re(a*conj(b)) = <a,b> (Euclidean dot product) EXACT at ALL dims. The product's real part encodes a (1,n-1)-signature metric, while using conjugation recovers the Euclidean metric. Both identities hold for arbitrary (non-unit) vectors."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v31.py`, `data/csv/cd_algebraic_experiments_v31.json`"
+statement = "Real part formula: Re(ab) = a_0*b_0 - sum_{k>=1} a_k*b_k (Lorentzian inner product) holds EXACTLY at ALL CD dims 2-512. Also: Re(a*conj(b)) = <a,b> (Euclidean dot product) EXACT at ALL dims. The product's real part encodes a (1,n-1)-signature metric, while using conjugation recovers the Euclidean metric. Both identities hold for arbitrary (non-unit) vectors."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

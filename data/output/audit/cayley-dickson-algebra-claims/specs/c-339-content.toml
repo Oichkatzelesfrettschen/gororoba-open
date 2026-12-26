@@ -1,0 +1,5 @@
+claim_id = "C-339"
+expected_statement = "Imaginary square: for purely imaginary u (Re(u)=0), u^2 = -||u||^2*e_0 at ALL CD dims 2-256. This follows from the quadratic identity (C-321) with Re(u)=0. Every purely imaginary unit element squares to -e_0, generalizing i^2 = -1. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`"
+statement = "Imaginary square: for purely imaginary u (Re(u)=0), u^2 = -||u||^2*e_0 at ALL CD dims 2-256. This follows from the quadratic identity (C-321) with Re(u)=0. Every purely imaginary unit element squares to -e_0, generalizing i^2 = -1. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

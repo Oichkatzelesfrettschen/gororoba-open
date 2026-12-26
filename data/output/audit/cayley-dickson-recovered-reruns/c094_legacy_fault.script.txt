@@ -1,0 +1,19 @@
+"""Exploratory: the 13-dimension fit of C-094 with the old library called at sizes that are no power of two, and the component it drops."""
+import sys, json
+import numpy as np
+sys.path.insert(0, sys.argv[1]); sys.path.insert(0, sys.argv[2])
+from gemini_physics.algebra.optimized_algebra import cd_multiply_jit as mul
+from rerun_exact import fit
+dims = [8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+rng = np.random.default_rng(20261228); means = {}
+for n in dims:
+    t = 4000 if n <= 64 else 1000 if n <= 192 else 400
+    v = []
+    for _ in range(t):
+        a, b, c = (x / np.linalg.norm(x) for x in rng.normal(size=(3, n)))
+        d = mul(mul(a, b, n), c, n) - mul(a, mul(b, c, n), n)
+        v.append(d @ d)
+    means[n] = [float(np.mean(v)), float(np.std(v) / np.sqrt(t))]
+e = np.eye(12); one_left = [i for i in range(12) if not np.allclose(mul(e[0], e[i], 12), e[i])]
+print(json.dumps({"means": means, "fit": fit(dims, [m[0] for m in means.values()]), "basis_i_with_e0_times_ei_not_ei_at_12": one_left,
+  "same_at_16": [i for i in range(16) if not np.allclose(mul(np.eye(16)[0], np.eye(16)[i], 16), np.eye(16)[i])]}, indent=1))

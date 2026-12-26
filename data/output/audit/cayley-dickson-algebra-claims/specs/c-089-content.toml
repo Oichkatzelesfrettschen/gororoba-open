@@ -1,0 +1,5 @@
+claim_id = "C-089"
+expected_statement = "Structure constants f_{ijk} have degenerate singular values."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`"
+statement = "Structure constants f_{ijk} have degenerate singular values."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

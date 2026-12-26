@@ -1,0 +1,5 @@
+claim_id = "C-206"
+expected_statement = "Product commutativity defect||ab-ba||/||ab||= 0 at dim=2 (commutative). At dim>=4: approaches 2.0 monotonically: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.95 (dim=64), 1.99 (dim=512). Std decreases as O(1/sqrt(dim)): 0.46 (dim=4), 0.003 (dim=512). Verifies C-176 from a normalized perspective."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+statement = "Product commutativity defect||ab-ba||/||ab||= 0 at dim=2 (commutative). At dim>=4: approaches 2.0 monotonically: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.95 (dim=64), 1.99 (dim=512). Std decreases as O(1/sqrt(dim)): 0.46 (dim=4), 0.003 (dim=512). Verifies C-176 from a normalized perspective."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

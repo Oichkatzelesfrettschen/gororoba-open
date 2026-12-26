@@ -1,0 +1,5 @@
+claim_id = "C-329"
+expected_statement = "L_a eigenvalue structure: at dim<=8 (composition algebras), L_a has exactly 1 distinct eigenvalue magnitude = ||a||(i.e. L_a is a scaled orthogonal matrix). At dim>=16, the number of distinct eigenvalue magnitudes increases: 3 (dim=16), 8 (dim=32), 16 (dim=64). This is equivalent to saying L_a is conformal at dim<=8 but not beyond."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`"
+statement = "L_a eigenvalue structure: at dim<=8 (composition algebras), L_a has exactly 1 distinct eigenvalue magnitude = ||a||(i.e. L_a is a scaled orthogonal matrix). At dim>=16, the number of distinct eigenvalue magnitudes increases: 3 (dim=16), 8 (dim=32), 16 (dim=64). This is equivalent to saying L_a is conformal at dim<=8 but not beyond."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-379"
+expected_statement = "Frobenius norm of L_a:||L_a||_F^2 = dim *||a||^2 holds universally at all CD dimensions 2-64. This follows from bilinearity and orthonormality of the CD basis: the multiplication table permutes basis products with signs. Exact (std=0) at all dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
+statement = "Frobenius norm of L_a:||L_a||_F^2 = dim *||a||^2 holds universally at all CD dimensions 2-64. This follows from bilinearity and orthonormality of the CD basis: the multiplication table permutes basis products with signs. Exact (std=0) at all dims."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

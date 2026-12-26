@@ -1,0 +1,5 @@
+claim_id = "C-219"
+expected_statement = "Trace formula: Tr(L_a) = Tr(R_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-128. The traces are exactly equal (|Tr(L)-Tr(R)|= 0.0) and both equal dim * a_0 with ratio exactly 1.0. This is a universal operator-trace identity connecting the real part of an element to the traces of its left and right multiplication operators."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`"
+statement = "Trace formula: Tr(L_a) = Tr(R_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-128. The traces are exactly equal (|Tr(L)-Tr(R)|= 0.0) and both equal dim * a_0 with ratio exactly 1.0. This is a universal operator-trace identity connecting the real part of an element to the traces of its left and right multiplication operators."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-312"
+expected_statement = "Chebyshev relation: for unit x, Re(x^n) = T_n(Re(x)) where T_n is the n-th Chebyshev polynomial. Verified for n=2,3,4,5,8 at ALL CD dims 4-128. This follows from the quadratic identity x^2 = 2*Re(x)*x - e_0 (for unit x), which is exactly the Chebyshev recurrence T_{n+1}(t) = 2t*T_n(t) - T_{n-1}(t). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`"
+statement = "Chebyshev relation: for unit x, Re(x^n) = T_n(Re(x)) where T_n is the n-th Chebyshev polynomial. Verified for n=2,3,4,5,8 at ALL CD dims 4-128. This follows from the quadratic identity x^2 = 2*Re(x)*x - e_0 (for unit x), which is exactly the Chebyshev recurrence T_{n+1}(t) = 2t*T_n(t) - T_{n-1}(t). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

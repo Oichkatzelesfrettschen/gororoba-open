@@ -1,0 +1,5 @@
+claim_id = "C-134"
+expected_statement = "ZD pair products at dim=16 show rich combinatorial structure: of 18 tested pairs, 4 give u*v=0 (mutual annihilation), 7 give new ZDs (all kernel=4), 7 give non-ZDs."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v14.py`, `data/csv/cd_algebraic_experiments_v14.json`"
+statement = "Products of two-term zero divisors e_i +- e_j at dim=16: over all pairs of the 84 elements the ratio of the product norm to the product of the norms is 0, 1 or sqrt(2) (168, 3150 and 168 of 3486 pairs)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

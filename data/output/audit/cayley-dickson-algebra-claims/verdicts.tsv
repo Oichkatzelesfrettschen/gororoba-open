@@ -105,7 +105,7 @@ C-217	holds	sampled figures	-	-
 C-219	holds	identity census	-	-
 C-220	holds	identity census; sampled figures	-	-
 C-222	holds	identity census	-	-
-C-223	correct	sampled figures	no-proof-owed	the maximum exceeds 2.3: 2.41 occurs at 16 in 4,000 draws
+C-223	correct	sampled figures	no-proof-owed	the maximum exceeds 2.3: 2.56 occurs at 16 in 20,000 draws
 C-225	holds	identity census	-	-
 C-226	holds	identity census	-	-
 C-227	refuted	identity census	-	two generic elements generate the whole algebra from 16 on, not a space of dimension 6 (computed at 16 and 32; C-177 states it)
@@ -154,7 +154,7 @@ C-272	holds	identity census	-	-
 C-273	holds	identity census	-	-
 C-274	holds	identity census	-	-
 C-275	holds	identity census	-	-
-C-276	correct	identity census	-	the difference is 0.77 at 4, 0.57 at 8 and 1.34 at 128 for unit vectors, not 1.0 to 1.6. No tested reading gives the old figures (alternative_readings.txt)
+C-276	correct	identity census	-	the difference is 0.77 at 4, 0.56 at 8 and 1.34 at 128 for unit vectors, not 1.0 to 1.6. No tested reading gives the old figures (alternative_readings.txt)
 C-277	holds	identity census	-	-
 C-278	holds	identity census	owed	-
 C-279	holds	identity census	partial	-
@@ -194,7 +194,7 @@ C-316	correct	identity census; sampled figures	-	the residuals are 2.11, 4.25 an
 C-317	holds	identity census; sampled figures	-	-
 C-318	holds	sampled figures	no-proof-owed	-
 C-319	holds	identity census	-	-
-C-320	correct	identity census	-	same reason as C-384: power-associativity and flexibility do not suffice
+C-320	correct	identity census	-	power-associativity and flexibility do not suffice: a commutative algebra of dimension 5 has both on every tested element and is not Jordan (further_checks.txt)
 C-321	holds	identity census	-	-
 C-322	holds	identity census	partial	-
 C-323	correct	identity census	partial	the clause on Zorn is wrong: every associative algebra is alternative. His theorem covers simple alternative algebras that are not associative
@@ -255,7 +255,7 @@ C-380	holds	identity census; sampled figures	-	-
 C-381	holds	sampled figures	-	-
 C-382	correct	identity census	partial	the relative deviation is 0.52 at 16 and 0.94 at 128, not 0.83 throughout; the absolute figures 55 to 600 belong to normal entries at 16 to 64
 C-383	correct	identity census	partial	the relative deviation is 0.52 at 16 and 0.94 at 128, not 0.78 to 0.97; the absolute figures belong to normal entries at 16 to 64
-C-384	correct	identity census	-	the identity holds, but flexibility alone does not give it: a commutative algebra is flexible and need not be Jordan. It follows from flexibility with the quadratic identity
+C-384	correct	identity census	-	the identity holds, but flexibility alone does not give it: a commutative algebra of dimension 2 is flexible and not Jordan (further_checks.txt). It follows from flexibility with the quadratic identity
 C-385	holds	identity census; sampled figures	-	6.55 at 8 against a stated range of 6.6 to 7.5
 C-386	holds	identity census	-	-
 C-387	correct	identity census	-	the minimum is a sample minimum: 0.32 for the squared ratio at 16, and the least value is 0; the variance rises from 16 to 32

@@ -1,0 +1,5 @@
+claim_id = "C-390"
+expected_statement = "Commutativity measure:||ab-ba||/||ab||= 0 at dim=2, increases monotonically, converges to 2.0 as dim->inf. At dim=256, mean = 1.99. The limit 2.0 means ab ~ -ba (maximally anti-commutative) in the high-dimensional limit."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`"
+statement = "Commutativity measure:||ab-ba||/||ab||= 0 at dim=2, increases monotonically, converges to 2.0 as dim->inf. At dim=256, mean = 1.99. The limit 2.0 means ab ~ -ba (maximally anti-commutative) in the high-dimensional limit."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

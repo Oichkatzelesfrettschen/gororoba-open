@@ -1,0 +1,5 @@
+claim_id = "C-228"
+expected_statement = "Commutator norm ratio||[a,b]||/||ab||-> 2.0 as dim -> infinity. Values: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.90 (dim=32), 1.95 (dim=64), 1.98 (dim=128), 1.99 (dim=256), 1.995 (dim=512). Monotone increasing. Zero at dim=2. This refines C-206 with precise convergence: the ratio approaches 2 from below, with corrections O(1/dim)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`"
+statement = "Commutator norm ratio||[a,b]||/||ab||-> 2.0 as dim -> infinity. Values: 1.14 (dim=4), 1.60 (dim=8), 1.80 (dim=16), 1.90 (dim=32), 1.95 (dim=64), 1.98 (dim=128), 1.99 (dim=256), 1.995 (dim=512). Monotone increasing. Zero at dim=2. This refines C-206 with precise convergence: the ratio approaches 2 from below, with corrections O(1/dim)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-191"
+expected_statement = "Double commutator norm ratio||[a,[b,c]]||/||[b,c]||approaches 2.0 monotonically from 1.35 (dim=4) through 1.99 (dim=256). At dim >= 128, the ratio is within 0.1 of 2.0. The standard deviation decreases with dim (0.47 at dim=4, 0.11 at dim=256), indicating convergence."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`"
+statement = "Double commutator norm ratio||[a,[b,c]]||/||[b,c]||approaches 2.0 monotonically from 1.35 (dim=4) through 1.99 (dim=256). At dim >= 128, the ratio is within 0.1 of 2.0. The standard deviation decreases with dim (0.47 at dim=4, 0.11 at dim=256), indicating convergence."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

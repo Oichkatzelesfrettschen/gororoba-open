@@ -1,0 +1,5 @@
+claim_id = "C-355"
+expected_statement = "Quadratic identity: x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL CD dims 2-256. Every element of a CD algebra satisfies a degree-2 polynomial. This is the minimal polynomial identity. Residuals are at floating-point epsilon (~1e-14). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`"
+statement = "Quadratic identity: x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL CD dims 2-256. Every element of a CD algebra satisfies a degree-2 polynomial. This is the minimal polynomial identity. Residuals are at floating-point epsilon (~1e-14). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

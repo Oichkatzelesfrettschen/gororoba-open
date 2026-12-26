@@ -1,0 +1,5 @@
+claim_id = "C-207"
+expected_statement = "Triple product norms||(ab)c||and||a(bc)||are both exactly 1.0 at dim<=8 (composition). At dim>=16, left and right triple products differ (mean|L-R|= 0.11 at dim=16, 0.05 at dim=512) but both means stay near 1.0. The L-R difference decreases at high dim, consistent with product norm concentration."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+statement = "Triple product norms||(ab)c||and||a(bc)||are both exactly 1.0 at dim<=8 (composition). At dim>=16, left and right triple products differ (mean|L-R|= 0.11 at dim=16, 0.05 at dim=512) but both means stay near 1.0. The L-R difference decreases at high dim, consistent with product norm concentration."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

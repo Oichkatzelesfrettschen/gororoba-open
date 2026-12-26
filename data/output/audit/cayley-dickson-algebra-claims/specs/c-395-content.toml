@@ -1,0 +1,5 @@
+claim_id = "C-395"
+expected_statement = "Adjoint identity: L_a^T = L_{conj(a)} holds universally at all CD dimensions 2-64. Exactly zero difference at all dims. This verifies that the CD inner product is compatible with conjugation: <a*x, y> = <x, conj(a)*y>."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Adjoint identity: L_a^T = L_{conj(a)} holds universally at all CD dimensions 2-64. Exactly zero difference at all dims. This verifies that the CD inner product is compatible with conjugation: <a*x, y> = <x, conj(a)*y>."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

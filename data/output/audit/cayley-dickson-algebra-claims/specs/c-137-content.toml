@@ -1,0 +1,5 @@
+claim_id = "C-137"
+expected_statement = "ZD products at dim=32 preserve the norm trichotomy {0, 1, sqrt(2)} from dim=16, but kernel diversity increases: kernels vary over {4, 8, 12, 16} instead of a uniform kernel=4. 14 valid ZDs yield 36 pairs: 2 zero (6%), 26 ZD (72%), 8 non-ZD (22%)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "Products of two-term zero divisors e_i +- e_j at dim=32 keep the norm ratios {0, 1, sqrt(2)} of dim=16: 2520, 167538 and 2520 of all 172578 pairs of the 588 elements."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

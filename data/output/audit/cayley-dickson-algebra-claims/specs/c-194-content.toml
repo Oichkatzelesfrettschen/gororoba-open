@@ -1,0 +1,5 @@
+claim_id = "C-194"
+expected_statement = "Four-element associator: five parenthesizations of abcd all produce equal norms at dim <= 4 (associative). At dim >= 8, mean spread grows: 1.11 (dim=8), 1.25 (dim=16), 1.35 (dim=32), 1.43 (dim=128). Individual parenthesization norms remain within 10% of each other (norm_range < 0.07)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`"
+statement = "Four-element associator: five parenthesizations of abcd all produce equal norms at dim <= 4 (associative). At dim >= 8, mean spread grows: 1.11 (dim=8), 1.25 (dim=16), 1.35 (dim=32), 1.43 (dim=128). The mean norms of the five parenthesizations agree within 0.02."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

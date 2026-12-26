@@ -1,0 +1,5 @@
+claim_id = "C-140"
+expected_statement = "Associator component entropy: relative entropy ~ 0.84 (not uniform), effective dimension ~ 0.48 * dim (about half of components carry associator energy). Real component fraction ~ 0 (associator is purely imaginary)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "Associator component entropy: relative entropy ~ 0.84 (not uniform), effective dimension ~ 0.48 * dim (about half of components carry associator energy). Real component fraction ~ 0 (associator is purely imaginary)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

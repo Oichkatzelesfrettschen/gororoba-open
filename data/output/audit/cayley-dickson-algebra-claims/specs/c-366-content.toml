@@ -1,0 +1,5 @@
+claim_id = "C-366"
+expected_statement = "Left-right operator commutation: L_a*R_b = R_b*L_a iff dim<=4 (associative). At dim>=8, L_a and R_b generically do not commute. Normalized ratio||[L_a,R_b]||_F/(||a||*||b||*dim) is ~0.41 at dim=8, decreasing to ~0.18 at dim=64. Reconfirms C-331."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`"
+statement = "Left-right operator commutation: L_a*R_b = R_b*L_a iff dim<=4 (associative). At dim>=8, L_a and R_b generically do not commute. Normalized ratio||[L_a,R_b]||_F/(||a||*||b||*dim) is ~0.41 at dim=8, decreasing to ~0.18 at dim=64. Reconfirms C-331."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

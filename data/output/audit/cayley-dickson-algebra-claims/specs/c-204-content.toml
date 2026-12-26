@@ -1,0 +1,5 @@
+claim_id = "C-204"
+expected_statement = "Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but mean ratio N(xy)/(N(x)N(y)) -> 1.0 with std decreasing: 0.18 (dim=16), 0.15 (dim=64), 0.09 (dim=256), 0.06 (dim=512). This is the quadratic form version of C-195 (submultiplicativity)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+statement = "Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but mean ratio N(xy)/(N(x)N(y)) -> 1.0 with std decreasing: 0.18 (dim=16), 0.15 (dim=64), 0.09 (dim=256), 0.06 (dim=512). This is the quadratic form version of C-195 (submultiplicativity)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

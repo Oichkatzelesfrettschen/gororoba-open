@@ -1,0 +1,5 @@
+claim_id = "C-111"
+expected_statement = "Complete 13-dimension CD property table (dim=2 through 8192): flexibility and power-associativity are exactly zero at ALL dimensions; Moufang identity breaks at dim=16 simultaneously with alternativity; commutator, associator, and Moufang norms saturate by dim~64."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`"
+statement = "CD property table (dim=2 through 1024): flexibility and power-associativity are exactly zero at ALL dimensions; Moufang identity breaks at dim=16 simultaneously with alternativity; the mean commutator and associator norms are within 3 percent of their limits by dim=64, and the Moufang norm is 1.46 there and 1.72 at dim=1024."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-321"
+expected_statement = "Minimal polynomial: every CD element x satisfies x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL dims 4-128. This means every element has minimal polynomial degree <= 2 over R. The quadratic identity is the element-level analog of C-316 (operator-level). Max residual <3e-14 at all dims. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`"
+statement = "Minimal polynomial: every CD element x satisfies x^2 - 2*Re(x)*x + ||x||^2*e_0 = 0 at ALL dims 4-128. This means every element has minimal polynomial degree <= 2 over R. The quadratic identity is the element-level analog of C-316 (operator-level). Max residual <3e-14 at all dims. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

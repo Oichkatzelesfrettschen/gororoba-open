@@ -1,0 +1,5 @@
+claim_id = "C-110"
+expected_statement = "Associator tensor has multilinear rank (dim-1, dim-1, dim-1) with cubic symmetry, and CP lower bound scales as dim^1.10."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`"
+statement = "Associator tensor has multilinear rank (dim-1, dim-1, dim-1) at dim=8, 16 and 32."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

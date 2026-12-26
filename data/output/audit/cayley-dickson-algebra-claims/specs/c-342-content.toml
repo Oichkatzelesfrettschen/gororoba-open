@@ -1,0 +1,5 @@
+claim_id = "C-342"
+expected_statement = "Real part of square: Re(a^2) = 2*Re(a)^2 - ||a||^2 at ALL CD dims 2-256. This is the Re-component of the quadratic identity (C-321). Equivalently, Re(a^2) = Re(a)^2 - ||Im(a)||^2 (difference of squared real and imaginary norms). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`"
+statement = "Real part of square: Re(a^2) = 2*Re(a)^2 - ||a||^2 at ALL CD dims 2-256. This is the Re-component of the quadratic identity (C-321). Equivalently, Re(a^2) = Re(a)^2 - ||Im(a)||^2 (difference of squared real and imaginary norms). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

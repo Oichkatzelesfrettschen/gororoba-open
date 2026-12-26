@@ -1,0 +1,5 @@
+claim_id = "C-249"
+expected_statement = "Trace of right multiplication product: Tr(R_a R_b^T) = dim*<a,b> holds EXACTLY at ALL CD dims 4-64. This mirrors C-229 (Tr(L_a L_b^T) = dim*<a,b>). The mixed product Tr(L_a R_b^T) does NOT equal dim*<a,b> and varies erratically across dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`"
+statement = "Trace of right multiplication product: Tr(R_a R_b^T) = dim*<a,b> holds EXACTLY at ALL CD dims 4-64. This mirrors C-229 (Tr(L_a L_b^T) = dim*<a,b>). The mixed product Tr(L_a R_b^T) is dim*Re(a)*Re(b) - (dim-4)*<Im a, Im b>, checked at dims 4-128."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

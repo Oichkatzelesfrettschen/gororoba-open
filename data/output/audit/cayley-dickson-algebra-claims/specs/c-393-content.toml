@@ -1,0 +1,5 @@
+claim_id = "C-393"
+expected_statement = "Eigenvalue distribution of L_u (pure imaginary unit): at dim<=8, all nonzero eigenvalue magnitudes = 1.0 exactly (L_u is a rotation). At dim>=16, eigenvalue magnitudes spread: n_distinct grows (3 at dim=16, 8 at dim=32, 16 at dim=64), max magnitude grows (1.35 -> 1.72), min magnitude shrinks (0.41 -> 0.09)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v57.py`, `data/csv/cd_algebraic_experiments_v57.json`"
+statement = "Eigenvalue distribution of L_u (pure imaginary unit): at dim<=8, all nonzero eigenvalue magnitudes = 1.0 exactly (L_u is a rotation). At dim>=16, eigenvalue magnitudes spread: n_distinct grows (3 at dim=16, 8 at dim=32, 16 at dim=64), the mean of the largest magnitude grows and that of the least shrinks (1.32 -> 1.74 and 0.48 -> 0.17 for unit a, dim=16 to 64)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

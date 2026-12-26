@@ -1,0 +1,5 @@
+claim_id = "C-202"
+expected_statement = "Nucleus dimension: at dim<=4 (associative), Nuc(A) = entire algebra. At dim>=8, Nuc(A) = R*e_0 (dimension 1). Only the real unit element e_0 associates with all elements. This verifies the nucleus is minimal at all non-associative CD dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v26.py`, `data/csv/cd_algebraic_experiments_v26.json`"
+statement = "Nucleus dimension: at dim<=4 (associative), Nuc(A) = entire algebra. At dim>=8, Nuc(A) = R*e_0 (dimension 1). Only the real unit element e_0 associates with all elements. This verifies the nucleus is minimal at all non-associative CD dims."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

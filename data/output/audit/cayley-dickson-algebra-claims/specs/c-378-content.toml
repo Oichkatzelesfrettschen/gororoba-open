@@ -1,0 +1,5 @@
+claim_id = "C-378"
+expected_statement = "Inner product composition identity: <xy,xz> =||x||^2 <y,z> holds iff dim<=8 (composition algebras). This is the polarized form of norm multiplicativity (C-374). At dim>=16, relative deviations reach ~2.0."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
+statement = "Inner product composition identity: <xy,xz> =||x||^2 <y,z> holds iff dim<=8 (composition algebras). This is the polarized form of norm multiplicativity (C-374). It fails at dim>=16."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

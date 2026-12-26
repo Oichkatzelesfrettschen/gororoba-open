@@ -1,0 +1,5 @@
+claim_id = "C-360"
+expected_statement = "Eigenvalue pattern of L_u for pure imaginary unit u: L_u is skew-symmetric at ALL dims (all eigenvalues purely imaginary). At dim<=8 (composition): only 1 distinct nonzero eigenvalue magnitude (all +/- i). At dim>=16: multiple distinct magnitudes (3 at dim=16, 8 at dim=32, 16 at dim=64)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Eigenvalue pattern of L_u for pure imaginary unit u: L_u is skew-symmetric at ALL dims (all eigenvalues purely imaginary). At dim<=8 (composition): only 1 distinct nonzero eigenvalue magnitude (all +/- i). At dim>=16: multiple distinct magnitudes (3 at dim=16, 8 at dim=32, 16 at dim=64)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

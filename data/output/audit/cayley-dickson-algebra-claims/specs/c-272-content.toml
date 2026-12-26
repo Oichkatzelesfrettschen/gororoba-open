@@ -1,0 +1,5 @@
+claim_id = "C-272"
+expected_statement = "Trace of commutator: Tr(L_{[a,b]}) = 0 at ALL CD dims 4-128. This follows from Tr(L_a) = dim*Re(a) (C-230) and Re([a,b]) = 0 (commutators are pure imaginary). The composition Tr(L_{[,]}) = dim*Re([,]) = 0 is a universal structural identity."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`"
+statement = "Trace of commutator: Tr(L_{[a,b]}) = 0 at ALL CD dims 4-128. This follows from Tr(L_a) = dim*Re(a) (C-230) and Re([a,b]) = 0 (commutators are pure imaginary). The composition Tr(L_{[,]}) = dim*Re([,]) = 0 is a universal structural identity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

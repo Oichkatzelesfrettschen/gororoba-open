@@ -1,0 +1,5 @@
+claim_id = "C-133"
+expected_statement = "The Moufang defect and associator are asymptotically orthogonal (cos -> 0, perp_frac -> 1.0). This parallels the commutator-associator orthogonality (C-115)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v14.py`, `data/csv/cd_algebraic_experiments_v14.json`"
+statement = "The Moufang defect and associator are asymptotically orthogonal (cos -> 0, perp_frac -> 1.0). This parallels the commutator-associator orthogonality (C-115)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

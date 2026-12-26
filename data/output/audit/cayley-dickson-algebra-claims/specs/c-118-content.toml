@@ -1,0 +1,5 @@
+claim_id = "C-118"
+expected_statement = "The Jordan identity J(x^2, y, x) = (x^2*y)*x - x^2*(y*x) = 0 holds at ALL Cayley-Dickson dimensions from 2 through 1024, to machine precision."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`"
+statement = "The Jordan identity J(x^2, y, x) = (x^2*y)*x - x^2*(y*x) = 0 holds at ALL Cayley-Dickson dimensions from 2 through 1024, to machine precision."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
