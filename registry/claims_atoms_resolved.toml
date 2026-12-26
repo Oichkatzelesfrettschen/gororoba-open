@@ -9509,6 +9509,20 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
+id = "CLA-0835"
+claim_id = "C-1796"
+statement = "At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over an ordered commutative ring with trivial star and no zero divisors). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs."
+status_token = "VERIFIED"
+status_detail = "Verified"
+hypothesis_class = "verified_claim"
+last_verified = "2026-11-26"
+where_stated = "data/output/audit/c1342-c168-status/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.card_indexPairs_128_zero_or_64, CayleyDickson.card_indexPairs_128)"
+verification_rule = ""
+where_stated_refs = ["data/output/audit/c1342-c168-status/source-map.toml", "lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean", "source-map.toml"]
+verification_refs = []
+cross_refs = []
+
+[[atom]]
 id = "CLA-0839"
 claim_id = "C-180"
 statement = "Inner product preservation <ax,ay> =||a||^2 <x,y> holds EXACTLY at composition dimensions (dim <= 8) and FAILS at dim >= 16. For unit vectors the mean deviation decreases from dim=32 on: 0.105 (dim=16), 0.106 (dim=32), 0.088 (dim=64), 0.066 (dim=128). This is equivalent to the norm composition property."
