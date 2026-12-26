@@ -70,6 +70,7 @@ impl UnifiedInt8Runner {
     /// can exceed GPU VRAM -- the driver pages transparently.
     pub fn new(nx: usize, ny: usize, nz: usize, tau: f32) -> Result<Self> {
         let ctx = CudaContextHelper::with_default_device()?;
+        crate::require_concurrent_managed_access(ctx.raw(), "UnifiedInt8Runner")?;
         let stream = ctx.default_stream();
 
         // Compile INT8 SoA MRT kernel
