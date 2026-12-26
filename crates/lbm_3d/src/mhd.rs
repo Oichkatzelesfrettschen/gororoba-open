@@ -847,10 +847,7 @@ mod tests {
         let idx_far = GridIndex::new(14, 4, 4).linearize(16, 8);
         assert!(field.bx[idx_near] > field.bx[idx_far]);
         assert!((field.by[idx_far] / field.by[idx_near] - 2.0 / 14.0).abs() < 1e-14);
-        assert!(
-            (field.by[idx_near] / field.bx[idx_near] + field.config.omega * 2.0 / 0.1).abs()
-                < 1e-14
-        );
+        assert!((field.by[idx_near] / field.bx[idx_near] + field.config.omega * 2.0 / 0.1).abs() < 1e-14);
     }
 
     #[test]
