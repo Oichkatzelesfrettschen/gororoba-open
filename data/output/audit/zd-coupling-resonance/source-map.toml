@@ -1,0 +1,80 @@
+schema_version = 1
+claims = ["C-1165"]
+purpose = "Rerun of the coupling sweep behind C-1165 with a known oscillation in the detector window. predictions.txt gives the time of each block of predictions and results; the first block was written before any run."
+formal_evidence_layer = "implementation_conformance"
+
+[verdict]
+control = "The control row at tau 0.55 of 2026-02-18 has a density variance of 0, a signal-to-noise ratio of 0.0000 in the window and a strongest peak of power 2.7e-50 at f = 0.41. At a final kinetic energy of 9.1e-5 that power is the rounding of a constant series; the old run kept no trace. The rows of the control sweep at tau 0.55, 0.60 and 0.65 are identical."
+resonance = "A standing sound wave in the window is detected at all eight couplings on CUDA FP32 (128 cubed) and CPU FP64 (64 cubed). The window power at coupling 1 over coupling 0 is 1.027 and 1.056."
+force_only = "With a force and no wave the window holds no local maximum at any coupling."
+detection = "A wave counts as detected when the verdict reads DETECTED and ten_peak_flag is true in the same row: check_ghost_rigorous also flags a smooth ramp without a maximum in the window."
+limit = "The wave is a sound wave of the fluid in FP32 and FP64, not a rounding cycle of BF16 or a mode at the scale of the grid. BF16 is not rerun as a test of the claim: its kernel relaxes with 1/tau at this revision (solver-measurements.txt), and at 128 cubed, tau 0.55 and k = 2 no force both registers in BF16 (at least 7.3e-4) and keeps the flow below Mach 0.1 (at most 9.3e-6)."
+
+[commands]
+cuda = "zd-resonance reference --cuda --res 128 --out-dir DIR (feature gpu)"
+cpu = "zd-resonance reference --res 64 --out-dir DIR"
+first_rerun = "zd-resonance cuda coupling-sweep --res 128 --steps 2000 [--fp32], at 0d0d92c74"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/bf16_momentum.probe.txt"
+sha256 = "d352b964ce42c0f182db92786191b137e21011ff55af7d276725eb3b3c4857c5"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/cpu-fp64-64-summary.csv"
+sha256 = "1cf1e9936cc03ff0c6f0b3f9830a41aceec770f0922db099b90dcf455dd85453"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/cpu-fp64-64-traces.csv"
+sha256 = "90cb67fd6f8ee92852df219e154436db78189c8ac9ed874d56c7c986fecaa812"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/cuda-fp32-128-summary.csv"
+sha256 = "77bfca3ec232e400004351aafdecf81b068f0fc7e8fa5e8394f6512425325ff9"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/cuda-fp32-128-traces.csv"
+sha256 = "364076bdbd15c2b1c78a46fb4c560d839cc72b6f2b73ac6cddde8de3d284a3a5"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/first-rerun-bf16.csv"
+sha256 = "57f6cf15627c5bf471d9be0ee5e74530cfc283e14a40efd4eac3eb6b14c99a6f"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/first-rerun-fp32.csv"
+sha256 = "c401f6fe97b7091c9724ae0353e49d8432baa85d0532b6c2ff2741bfae09fc1e"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/predictions.txt"
+sha256 = "feacd7d6631c445651041317e41523281435c3323c17294d8647964ec6ede5d9"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/shear_wave_viscosity.probe.txt"
+sha256 = "2831a0fdbf5265b15268339302693ea145cdd10795b5d3f4bf5b977f31892afd"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/slab_probe.probe.txt"
+sha256 = "e1ca7d3fb49a2b01274392ebb102bf1bc7f9b42ecd2a6c73f3bef33431f9f9a3"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/solver-measurements.txt"
+sha256 = "17fcd3a34678d4328c2b87d492d15ee810c848d9605c72c5a6cff9285f16339c"
+
+[[input]]
+path = "data/output/audit/zd-coupling-resonance/uniform_force_momentum.probe.txt"
+sha256 = "e7fe2437fbdb3cb0bfe1be6032ce56eab0519b0fb0d3744ef81f1f87885390b2"
+
+[[input]]
+path = "crates/gororoba_cli/src/bin/zd_resonance/cuda.rs"
+sha256 = "bd222584c58a44d79c06f4ffc84ab54c354468b58348217e8d7ab39b640002cb"
+
+[[input]]
+path = "crates/gororoba_cli/src/bin/zd_resonance/reference.rs"
+sha256 = "d7770f456cfb01f5a32c573ffb52a77111c4227b5820cf5ee4518b77a8364b7a"
+
+[[input]]
+path = "data/csv/zd_resonance_cuda_coupling_128.csv"
+sha256 = "28a8798560070bcd10d12e162fab35bc1abd6b21eda5d30d110ee90045aae18c"
+
+[[input]]
+path = "data/csv/zd_resonance_cuda_control_128.csv"
+sha256 = "83d4d1e7a1285ce4b8689a90e65c553a7a7ab8d29eae1da6e212faa01b74b99c"
