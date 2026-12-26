@@ -1,0 +1,17 @@
+use lbm_3d_cuda::{LbmSolver3DCuda, Precision};
+#[test]
+fn momentum_gain_per_step() {
+    for precision in [Precision::FP32, Precision::FP64] {
+        for tau in [0.55, 1.0, 2.0] {
+            let n = 8usize; let cells = n * n * n; let f = 1.0e-5; let steps = 100;
+            let mut s = match LbmSolver3DCuda::new(n, n, n, tau, precision) { Ok(s) => s, Err(e) => { eprintln!("skip {e}"); return; } };
+            s.initialize_uniform(1.0, [0.0, 0.0, 0.0]).unwrap();
+            s.set_force_field(&vec![[f, 0.0, 0.0]; cells]).unwrap();
+            s.evolve(steps).unwrap(); s.sync_to_host().unwrap();
+            let a: f64 = s.u.iter().map(|u| f64::from(u[0])).sum::<f64>() / cells as f64;
+            s.evolve(steps).unwrap(); s.sync_to_host().unwrap();
+            let b: f64 = s.u.iter().map(|u| f64::from(u[0])).sum::<f64>() / cells as f64;
+            eprintln!("{precision:?} tau {tau}: gain per step over F = {:.5}, 1 - 1/(2 tau) = {:.5}", (b - a) / (f * steps as f64), 1.0 - 0.5 / tau);
+        }
+    }
+}

@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 329
+event_count = 330
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -6957,7 +6957,7 @@ source_claim_id = "C-1165"
 expected_prior_status = "Verified"
 experiment_verdict = "MethodologyInvalid"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Refuted"
 exercised_falsifier = "Read the control run of the retained sweep."
 rationale = "The control run at zero coupling in data/csv/zd_resonance_cuda_coupling_128.csv has a signal-to-noise ratio of 0.0000 and a dominant power of 2.7e-50, so the resonance that the claim calls suppressed is rounding noise."
 unresolved_assumptions = ["A forcing that gives a real resonance is not yet tried."]
@@ -7009,4 +7009,23 @@ actor = "research"
 reason = "The recomputation contradicts a clause that C-131 states as well."
 transition_timestamp = "2026-12-26T03:30:53Z"
 transition_spec_sha256 = "7db66fdece5a81d00d50394705f85b3c47617627d96996739cb121cf8fc02ded"
+successors = []
+
+[[transition]]
+event_id = 330
+transition_key = "c-1165-refuted-coupling-resonance-rerun"
+source_claim_id = "C-1165"
+expected_prior_status = "Provisional"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Read whether the retained control holds a resonance at f = 0.2, and place a known oscillation in the detector window: the claim needs a resonance in the control and its loss at every coupling of 0.1 or more."
+rationale = "The retained control at tau 0.55 holds no resonance: the strongest peak of its kinetic energy has a power of 2.7e-50, the rounding of a constant series, and the signal-to-noise ratio in the window is 0.0000. The coupling lowers the viscosity, and a standing sound wave in the window is detected at all eight couplings on two solvers, with a power at coupling 1 of 1.027 and 1.056 times that at coupling 0."
+unresolved_assumptions = ["BF16 itself is not rerun as a test of the claim: its kernel relaxes with 1/tau at this revision, and no force at these settings both registers in BF16 and keeps the flow below Mach 0.1.", "The wave is a sound wave of the fluid in FP32 and FP64. Whether a variable relaxation time breaks up a true rounding cycle of BF16 is a separate, untested question."]
+evidence_artifact_ids = ["LOCAL-ZD-COUPLING-RESONANCE-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "The coupling does not remove a resonance."
+transition_timestamp = "2026-12-26T08:26:59Z"
+transition_spec_sha256 = "78f44404078f0bc697a55a6611ae4fa392ed726f021c6690dab190c1a98c3209"
 successors = []
