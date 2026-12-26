@@ -279,13 +279,10 @@ cubecl-wgpu = { version = "0.10.0", default-features = false }
 # without the fallback, panics at cudarc's build.rs:168 when that command fails;
 # `lbm_3d_cuda` takes `cudarc` as a hard dependency and is a workspace member,
 # so that panic reaches every `cargo build --workspace`. With the fallback the
-# probe wins wherever nvcc exists, and elsewhere cudarc selects the newest
+# probe still wins wherever nvcc exists, and elsewhere cudarc selects the newest
 # version it supports and prints a warning. The selection only picks which API
 # surface compiles: `dynamic-loading` resolves the driver at run time, so a
 # machine with no toolkit was never going to dispatch a kernel either way.
-# cudarc reads CUDARC_CUDA_VERSION before either path, and .cargo/config.toml
-# sets it (13.4), so the probe and the fallback run only where a shell sets
-# the variable to an empty value; see the [env] section there.
 cudarc = { version = "0.19.10", default-features = false, features = ["std", "driver", "runtime", "nvrtc", "dynamic-loading", "cuda-version-from-build-system", "fallback-latest", "cublas", "cufft", "curand", "cusolver"] }
 
 # Dynamic library loading (OptiX FFI)
