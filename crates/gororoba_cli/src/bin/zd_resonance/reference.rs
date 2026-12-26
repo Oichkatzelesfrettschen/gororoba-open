@@ -19,7 +19,7 @@ pub(crate) const COUPLING_VALUES: [f64; 8] = [0.0, 0.1, 0.2, 0.3, 0.375, 0.5, 0.
 
 /// Stored kinetic energies between two samples of the analysis; one is stored every N / 32 steps.
 const SAMPLE_STRIDES: [usize; 2] = [5, 6];
-/// Stored kinetic energies per run, 100 samples at the longer stride.
+/// Stored intervals per run: 101 samples at the longer stride and 121 at the shorter.
 const TRACE_LENGTH: usize = 600;
 
 #[derive(Debug, clap::Args)]
@@ -169,10 +169,9 @@ fn run_trace_cuda(args: &Args, setup: &Setup, viscosity: &[f64]) -> Result<Vec<f
     solver.initialize_custom(&vec![1.0; n * n * n], &start_velocity(n, setup))?;
     let mut trace = Vec::with_capacity(TRACE_LENGTH + 1);
     for sample in 0..=TRACE_LENGTH {
-        if sample > 0 {
-            solver.evolve(n / 32)?;
-        }
-        solver.sync_to_host()?;
+        // A step stores the density and velocity it reads, before its collision: after k + 1
+        // steps the host fields describe step k.
+        solver.evolve(if sample == 0 { 1 } else { n / 32 })?;
         let sum: f64 = solver
             .rho
             .iter()
@@ -193,6 +192,10 @@ pub fn run(args: Args) -> Result<()> {
     ensure!(
         args.res >= 32 && args.res.is_multiple_of(32),
         "the grid resolution must be a multiple of 32"
+    );
+    ensure!(
+        args.tau.is_finite() && args.tau > 0.5,
+        "tau must be finite and greater than 0.5"
     );
     std::fs::create_dir_all(&args.out_dir).context("output directory")?;
     let n = args.res;
