@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_key = "c-106-provisional-evidence-recheck"
+source_claim_id = "C-106"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+exercised_falsifier = "No test was run."
+proposed_claim_status = "Provisional"
+rationale = "One element found by an optimizer; the element is lost."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "249f948fe44fb31d7fc2219a2348c6a9c9169ee679508ae5b09c31e9ead3337e"
+expected_claim_id_max = 1826

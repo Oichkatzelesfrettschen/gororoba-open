@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 272
+event_count = 329
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -4731,7 +4731,7 @@ source_claim_id = "C-106"
 expected_prior_status = "Verified"
 experiment_verdict = "SurvivesChallenge"
 proposed_claim_status = "Verified"
-current_status = "Verified"
+current_status = "Provisional"
 exercised_falsifier = "Recompute the nullity of L_y for the 32-dimensional Cayley-Dickson algebra on every rank stratum of C_z and compare with 28 - 2 rank C_z; a stratum of nullity other than 4, 8, 12 or 16, or a nonzero divisor of nullity 4 outside the doubly pure locus, refutes the refinement."
 rationale = "C-106 records one family of dimension-32 zero divisors with kernel dimension 4. The gororoba-quantum A5 program classifies every dimension-32 zero divisor by nullity, gives closed equations, regularity and kernel-bundle classes for each stratum, and leaves the global attachments open; the successors register those results separately from the original single-family statement."
 unresolved_assumptions = ["The doubling convention is cd_core.cd_sign of gororoba-quantum: (a, b)(c, d) = (ac - conj(d) b, da + b conj(c)).", "Strata covering and regularity rest on Singular 4.4.1 computations over Q that are retained replays outside hosted CI; none of the results is formalized in Rocq."]
@@ -5923,3 +5923,1090 @@ transition_spec_sha256 = "7ff1e32dbe15657a450acb659e3aed64cb996ff3ce3137d9a5d7c5
 proposal_key = "scorecard-seven-eight-two-with-measured-uncertainties"
 canonical_claim_id = "C-1826"
 relation_kind = "narrows"
+
+[[transition]]
+event_id = 273
+transition_key = "c-076-provisional-evidence-recheck"
+source_claim_id = "C-076"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "A statement on the Casimirs of three octonion subalgebras; no group covers it."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "5d465ff261e6c2f34a7b692052790e0cf1f3af3cdd4f1c5b99b205bddfcf21e6"
+successors = []
+
+[[transition]]
+event_id = 274
+transition_key = "c-086-provisional-evidence-recheck"
+source_claim_id = "C-086"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "A statement on PMNS angles; no group covers it."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "0465fdbbfd2f4703c48bd513d8be03d623d2a203a35edbfa072f07bc664629e2"
+successors = []
+
+[[transition]]
+event_id = 275
+transition_key = "c-104-provisional-evidence-recheck"
+source_claim_id = "C-104"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "A comparison of two fits to lost data."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "2c2a1519df9a48ff4067fe7f820d181da46e8d207d61b12d2c716ea10133f181"
+successors = []
+
+[[transition]]
+event_id = 276
+transition_key = "c-106-provisional-evidence-recheck"
+source_claim_id = "C-106"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "One element found by an optimizer; the element is lost."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "545c47f41872d4d97a1d47a5c39220502ebe0156c8a449c42676df0fa6ff1df2"
+successors = []
+
+[[transition]]
+event_id = 277
+transition_key = "c-113-refuted-evidence-recheck"
+source_claim_id = "C-113"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "The squared ratio is exactly 3(D-4)(D-8) / (2(D+2)(D+6)) at 8 to 256 (moufang_exact.txt), 1.387 at 256; the formula tends to 3/2, as C-121 states, not to pi/2."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "e25833d705ecc5188fdaffd4909449c66305e4b193ba3e5fb19aa249529f7c6c"
+successors = []
+
+[[transition]]
+event_id = 278
+transition_key = "c-116-provisional-evidence-recheck"
+source_claim_id = "C-116"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "Counts of an optimizer run that is lost; kernels of other dimensions exist at 32 and 64."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "4b2e96a542c611a7a7a8373abeffc6ac4d506b4c81e92917ffdc1274d2893b7d"
+successors = []
+
+[[transition]]
+event_id = 279
+transition_key = "c-131-refuted-evidence-recheck"
+source_claim_id = "C-131"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "Flexibility holds at every dimension, so flex/assoc is 0 and not 3/2; the other two limits hold."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "43810e6fc55a5022f65035096f762dedaa1f13da332145d19b452d324fdab462"
+successors = []
+
+[[transition]]
+event_id = 280
+transition_key = "c-151-refuted-evidence-recheck"
+source_claim_id = "C-151"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "Zero products and products of norm sqrt(2) occur at 64 as well: 1,163 and 1,132 of 200,000 sampled pairs."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "bc9d38a6fab4119cf7bca8ea63d788f669f004bbe43407e7e74c5f6a4a2a18af"
+successors = []
+
+[[transition]]
+event_id = 281
+transition_key = "c-192-provisional-evidence-recheck"
+source_claim_id = "C-192"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run."
+rationale = "The library function it describes is lost; the recovered library of the same period multiplies by the rule of the current one."
+unresolved_assumptions = ["The statement may still hold; its cited evidence is lost."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "a64cfa8d5df29fd1389e84567e08e12fdf8006d84541296af7d16a9cf253b8fd"
+successors = []
+
+[[transition]]
+event_id = 282
+transition_key = "c-227-refuted-evidence-recheck"
+source_claim_id = "C-227"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "Two generic elements generate the whole algebra from 16 on, not a space of dimension 6 (computed at 16 and 32; C-177 states it)."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "d39cc6e82ca5b990585b90914e0460576a9d950c1ef6072a432e709243ebbbba"
+successors = []
+
+[[transition]]
+event_id = 283
+transition_key = "c-335-refuted-evidence-recheck"
+source_claim_id = "C-335"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "The least constant is 1 at every dimension: a = b/3 real gives equality. The listed values are sample maxima."
+unresolved_assumptions = ["The reruns end at dimension 1024."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts the main statement."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "de0c99ba7a62b1d3cd0208597a45674f36e26c3e8e3d094f57697c3a8a37f92f"
+successors = []
+
+[[transition]]
+event_id = 284
+transition_key = "c-006-provisional-evidence-recheck"
+source_claim_id = "C-006"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The status page in history names another file, GWTC-3_GWpy_Official.csv with 35 events. The cited data path is absent; a compressed table with the name GWTC-3_confident.csv survives under data/output/audit/frb-inversion-null-sensitivity, and no retained file compares it with the GWOSC snapshot."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "9876353723d63b0a90a69a1806bb04111dc5bc890ed4035446f544193fff23ea"
+successors = []
+
+[[transition]]
+event_id = 285
+transition_key = "c-024-provisional-evidence-recheck"
+source_claim_id = "C-024"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "3d912d550ef9a8fb275afc9f9483501651570851aba532d146e335afa3cbb903"
+successors = []
+
+[[transition]]
+event_id = 286
+transition_key = "c-028-provisional-evidence-recheck"
+source_claim_id = "C-028"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "af0760af7c268f3ed40f6dd8817c3e78a597883b371baf4a7143c18808c9f7fd"
+successors = []
+
+[[transition]]
+event_id = 287
+transition_key = "c-045-provisional-evidence-recheck"
+source_claim_id = "C-045"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "5733bd3ab83e15ba12b38aef2a1d80d5ac31f1f37d7db85b528e10de2f436bc0"
+successors = []
+
+[[transition]]
+event_id = 288
+transition_key = "c-048-provisional-evidence-recheck"
+source_claim_id = "C-048"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "8e1ebfdb5f2443b36716fcfc731caae71213c749b89bbee8efb5dcb5220c2a69"
+successors = []
+
+[[transition]]
+event_id = 289
+transition_key = "c-052-provisional-evidence-recheck"
+source_claim_id = "C-052"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "048f24933753e930767d71a8b0474cade3808426376a42c334708d80b9534f1f"
+successors = []
+
+[[transition]]
+event_id = 290
+transition_key = "c-056-provisional-evidence-recheck"
+source_claim_id = "C-056"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The fetch script and both tests are in neither the tree nor the history. The bibliography in history lists sources and compares no mass."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "8e63e220174b1607e8b4cfa6fe7d970fa14e7785f5d70cb7ecca3df0e41dd559"
+successors = []
+
+[[transition]]
+event_id = 291
+transition_key = "c-065-provisional-evidence-recheck"
+source_claim_id = "C-065"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 4 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "fd0335dcfc5bb964dddfb0fe8f22476bd8ebd4e148e6aa877a12bb144827109c"
+successors = []
+
+[[transition]]
+event_id = 292
+transition_key = "c-066-provisional-evidence-recheck"
+source_claim_id = "C-066"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "242c0812144e4fd96ff5573f180151548d19bd726c6c6a49129dfa208b5b2ec6"
+successors = []
+
+[[transition]]
+event_id = 293
+transition_key = "c-404-provisional-evidence-recheck"
+source_claim_id = "C-404"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The inbox in history records that the claim was promoted as a program claim and holds no evidence for it. The other three cited files are in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "0198188321613cb705744e221589e7ffe3cf5afeedf972a6cadd8811d226f585"
+successors = []
+
+[[transition]]
+event_id = 294
+transition_key = "c-405-provisional-evidence-recheck"
+source_claim_id = "C-405"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The inbox in history records that the claim was promoted as a program claim and holds no evidence for it. The other five cited files are in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "b75040da235d19d1456952bbfc0be0f5b28c636ae57d38085874b5d63267451c"
+successors = []
+
+[[transition]]
+event_id = 295
+transition_key = "c-407-provisional-evidence-recheck"
+source_claim_id = "C-407"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The trial-factor ledger in history lists 7, 21 and 147 trials with their Bonferroni and Sidak thresholds, so the rule was applied once on paper. The preregistration, the two tests and the verifier are in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "db48e327cd6a2e7c5f823284fb7953f85d03054b9621afcee9ca614659a31489"
+successors = []
+
+[[transition]]
+event_id = 296
+transition_key = "c-412-provisional-evidence-recheck"
+source_claim_id = "C-412"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "1431e1cbb854780e0ca38101b2d799d64446b3ff4a8c5ace6089036b240d25fc"
+successors = []
+
+[[transition]]
+event_id = 297
+transition_key = "c-419-provisional-evidence-recheck"
+source_claim_id = "C-419"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The parts list in history holds a header line and no data row. The generator is in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "1d35f5b56a5fd657d66088438f232d4edd9e39cbca93f3e29851f26fbbdb27f7"
+successors = []
+
+[[transition]]
+event_id = 298
+transition_key = "c-423-provisional-evidence-recheck"
+source_claim_id = "C-423"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "8030d98c01d1124d88d082a9d4b17819a50a30da3e4a9b86dcb46c75328f694f"
+successors = []
+
+[[transition]]
+event_id = 299
+transition_key = "c-424-provisional-evidence-recheck"
+source_claim_id = "C-424"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "45e455a852aaed40734b41fb6091aaf1c4d75d487893bd9bf2ff240268886b75"
+successors = []
+
+[[transition]]
+event_id = 300
+transition_key = "c-428-provisional-evidence-recheck"
+source_claim_id = "C-428"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "b95179a1766f2f24ae433e31b55ce632f78d037a4448a58e03069b4d660d8713"
+successors = []
+
+[[transition]]
+event_id = 301
+transition_key = "c-431-provisional-evidence-recheck"
+source_claim_id = "C-431"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "001c31d70d5b3c0764c9b24ff8cdc4b692a32bc8d79ba537561eda91d3c4ab3e"
+successors = []
+
+[[transition]]
+event_id = 302
+transition_key = "c-434-provisional-evidence-recheck"
+source_claim_id = "C-434"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited note in history replaces Ice VIII by sapphire with index 1.746 and calls the Ice VIII value deprecated, so it does not give the stated index of 1.73. The animation script is in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "3427867dbe4dda23844b47c2595e81f6ef587353152d04a13b90ee9249fb99ef"
+successors = []
+
+[[transition]]
+event_id = 303
+transition_key = "c-435-provisional-evidence-recheck"
+source_claim_id = "C-435"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited note in history describes the energy model. The simulation that is said to use it is in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "6656c70c39a0d6bc8b0cf0f1495191c956e7067296d093658e638addb0ac8eeb"
+successors = []
+
+[[transition]]
+event_id = 304
+transition_key = "c-552-provisional-evidence-recheck"
+source_claim_id = "C-552"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:22Z"
+transition_spec_sha256 = "24e9efbdf08acaf12c83ae889071601193abaff8f24df9ae7d8f96e2e0ea34ec"
+successors = []
+
+[[transition]]
+event_id = 305
+transition_key = "c-562-provisional-evidence-recheck"
+source_claim_id = "C-562"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The crate table in history has 17 rows and marks four crates as tier 1: wedged, amari, geonum and num-quaternion. The claim counts 71 crates and three of tier 1. The survey text is in neither the tree nor the history."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "f1edeaabc47eef296e7e0ef66aea77ba0ba1ae48c62990c29cfefeb98c1f1097"
+successors = []
+
+[[transition]]
+event_id = 306
+transition_key = "c-566-provisional-evidence-recheck"
+source_claim_id = "C-566"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "a0c2d95366e2a1cdf55bc33e5cc8f4b457b6b5d4f2c57fb2b7b91d6f8d775b4c"
+successors = []
+
+[[transition]]
+event_id = 307
+transition_key = "c-567-provisional-evidence-recheck"
+source_claim_id = "C-567"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "c1cab68efcaacdc060a1eb4a230ddbdae7792e6e556b5a2b1753907d83abea93"
+successors = []
+
+[[transition]]
+event_id = 308
+transition_key = "c-568-provisional-evidence-recheck"
+source_claim_id = "C-568"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "6579f8a34358edf8843e1479103aed2b31b516870893f5ad86b1cdeab27cafca"
+successors = []
+
+[[transition]]
+event_id = 309
+transition_key = "c-569-provisional-evidence-recheck"
+source_claim_id = "C-569"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "9f61bb00941755f22977cc229dcba34989b6bc755af79171262eb438c9097146"
+successors = []
+
+[[transition]]
+event_id = 310
+transition_key = "c-790-provisional-evidence-recheck"
+source_claim_id = "C-790"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the 2 cited files is in the tree or the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "88be2270651575fcfea79237c726f36e4a301a66a7239049444118cf4d2d30ae"
+successors = []
+
+[[transition]]
+event_id = 311
+transition_key = "c-1375-provisional-evidence-recheck"
+source_claim_id = "C-1375"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "ca5243a7ba2149a750511fcf66337ff69e3b958daf2e2ccbd2dbeb35880621de"
+successors = []
+
+[[transition]]
+event_id = 312
+transition_key = "c-1376-provisional-evidence-recheck"
+source_claim_id = "C-1376"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "dce4e88d35b1bdc10e25415384cc4ed3d8e9011f927381a61881eaa2140683a1"
+successors = []
+
+[[transition]]
+event_id = 313
+transition_key = "c-1377-provisional-evidence-recheck"
+source_claim_id = "C-1377"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "d8abcdd2950df4dcb6c659c2fe5d2b1efee9afe65279da4b69f2536ec168d9ea"
+successors = []
+
+[[transition]]
+event_id = 314
+transition_key = "c-1378-provisional-evidence-recheck"
+source_claim_id = "C-1378"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "f8981e6f2fdaf3cfc88073d88e55f339ab49c1f2f79eaabb10b59bd3bd0baabd"
+successors = []
+
+[[transition]]
+event_id = 315
+transition_key = "c-1379-provisional-evidence-recheck"
+source_claim_id = "C-1379"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "6bc3aecdffa4d10e1a1f501765dda83e88c18e3fe4384cd82b516e9e73ec8835"
+successors = []
+
+[[transition]]
+event_id = 316
+transition_key = "c-1380-provisional-evidence-recheck"
+source_claim_id = "C-1380"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "13a5f00b54cd5f77fd086c7974493a174380a290727f6e6508f0aee3fb012a7f"
+successors = []
+
+[[transition]]
+event_id = 317
+transition_key = "c-1381-provisional-evidence-recheck"
+source_claim_id = "C-1381"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "8566616cd9269382b6a521dbc2efefaf27f83b577acb700dd9740b961f4953a8"
+successors = []
+
+[[transition]]
+event_id = 318
+transition_key = "c-1382-provisional-evidence-recheck"
+source_claim_id = "C-1382"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "fd36371ab1fe0c4bc1c9eade98bab2db5f5c63f1e4d1702a45282ac4b084e8cb"
+successors = []
+
+[[transition]]
+event_id = 319
+transition_key = "c-1383-provisional-evidence-recheck"
+source_claim_id = "C-1383"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "a17b3ac7380e0c4075638f37cc50a3b1e64108552eb10f00bbec460d46cf13ee"
+successors = []
+
+[[transition]]
+event_id = 320
+transition_key = "c-1384-provisional-evidence-recheck"
+source_claim_id = "C-1384"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "7ff132ee231cdcac0ef4dfd064d4d814b9f1fada6ff820401b019e338f618f52"
+successors = []
+
+[[transition]]
+event_id = 321
+transition_key = "c-1385-provisional-evidence-recheck"
+source_claim_id = "C-1385"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "82998885242e17619acf955760346d0b037bb3077982f7100463201d29ce1076"
+successors = []
+
+[[transition]]
+event_id = 322
+transition_key = "c-1386-provisional-evidence-recheck"
+source_claim_id = "C-1386"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "249a6b79e38e0e34fd43c78a53a8087d3383b53dfb87753600185ae6db52b3fc"
+successors = []
+
+[[transition]]
+event_id = 323
+transition_key = "c-1387-provisional-evidence-recheck"
+source_claim_id = "C-1387"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "c37676c391ccd52c6dd193562bb9cd0e70b23486a071a6eb84db40b4e205643e"
+successors = []
+
+[[transition]]
+event_id = 324
+transition_key = "c-1414-provisional-evidence-recheck"
+source_claim_id = "C-1414"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "The last version of the cited file in history holds the corrected code beside a model with the fixed prior 0.808. No retained output shows the three faults or the smoke tests."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "22aa99cd88d87d179cdda229833ea8b0ac53089b5ee790cd48df8790eb6f80cb"
+successors = []
+
+[[transition]]
+event_id = 325
+transition_key = "c-050-provisional-evidence-recheck"
+source_claim_id = "C-050"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "The recovered script was run."
+rationale = "None of the five cited files is in the tree or the history. A copy of the script from the log of an earlier working session (sha256 196577fe45b0dd53a08c6a0ffa33ce849254417516c18f79d74b802b5bd258a3, not retained here) compares an optimum with the same optimum under new variable names, so its check cannot fail and does not test the statement."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The recovered check cannot fail."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "8952ce80f380ffd3d5a13e5cba7b072ea2c1abfecb8ac6f0aa800254f4a85c57"
+successors = []
+
+[[transition]]
+event_id = 326
+transition_key = "c-067-provisional-evidence-recheck"
+source_claim_id = "C-067"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+rationale = "None of the five cited files is in the tree or the history. Copies of the fetch scripts from an earlier working session need data sets that are lost, so none could be run."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "4c31172917512429e98933c823ece1aae677f2f9fc95800934150cb8ed85c7f8"
+successors = []
+
+[[transition]]
+event_id = 327
+transition_key = "c-1165-provisional-evidence-recheck"
+source_claim_id = "C-1165"
+expected_prior_status = "Verified"
+experiment_verdict = "MethodologyInvalid"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Read the control run of the retained sweep."
+rationale = "The control run at zero coupling in data/csv/zd_resonance_cuda_coupling_128.csv has a signal-to-noise ratio of 0.0000 and a dominant power of 2.7e-50, so the resonance that the claim calls suppressed is rounding noise."
+unresolved_assumptions = ["A forcing that gives a real resonance is not yet tried."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+experiment_ids = []
+actor = "research"
+reason = "The control of the retained run shows no resonance."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "d5a0f2d9b553de9cde39a3a01c12efb728c3ec707ab9eb31b67d6e1ef9237100"
+successors = []
+
+[[transition]]
+event_id = 328
+transition_key = "c-094-superseded-evidence-recheck"
+source_claim_id = "C-094"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Fit the saturation curve under each natural reading of a product at a dimension that is no power of two."
+rationale = "The fit fails in four of five readings and holds in the full algebra, so the statement needs its reading."
+unresolved_assumptions = ["The reading of the lost run is unknown."]
+evidence_artifact_ids = ["LOCAL-CD-RECOVERED-RERUNS"]
+experiment_ids = []
+actor = "research"
+reason = "Replace the statement by one that names its reading."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "528de8d4c4b1ccdf1dca2e8fc82c47a26feb82634998f90bf83e68c7a961a3c6"
+
+[[transition.successors]]
+proposal_key = "associator-saturation-fit-depends-on-the-truncation"
+canonical_claim_id = "C-1827"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 329
+transition_key = "c-139-refuted-evidence-recheck"
+source_claim_id = "C-139"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Recompute the stated quantity or identity; a value that differs falsifies the claim."
+rationale = "The clause flex/assoc = 1.491 is false, since flexibility holds at every dimension and its ratio is 0; C-121 and C-122 state the other two ratios."
+unresolved_assumptions = ["The bootstrap at dimension 8192 is not rerun."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "research"
+reason = "The recomputation contradicts a clause that C-131 states as well."
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_spec_sha256 = "13edce422159c99c54f11b64cc98eb330f51b301b4f03b2f513d5b05da9af95c"
+successors = []

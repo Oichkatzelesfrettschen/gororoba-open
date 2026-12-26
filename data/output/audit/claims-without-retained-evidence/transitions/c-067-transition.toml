@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_key = "c-067-provisional-evidence-recheck"
+source_claim_id = "C-067"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+proposed_claim_status = "Provisional"
+rationale = "None of the five cited files is in the tree or the history. Copies of the fetch scripts from an earlier working session need data sets that are lost, so none could be run."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "e0793a2c398f683433783ea0da1986b64ebfebe963691b80d21504bad0b957d3"
+expected_claim_id_max = 1826

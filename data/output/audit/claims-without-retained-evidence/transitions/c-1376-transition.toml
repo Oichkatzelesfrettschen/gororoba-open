@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T02:58:23Z"
+transition_key = "c-1376-provisional-evidence-recheck"
+source_claim_id = "C-1376"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+proposed_claim_status = "Provisional"
+rationale = "The cited table of the run of 2026-03-15 is lost. The table of the same name in d3q19-precision-benchmarks comes from a run of 2026-03-16 and holds none of the throughput figures of the claim."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "55768b2dd03855d401fbe0a7f8246cc4fd31f8a4314ed2943f475180f47c9cec"
+expected_claim_id_max = 1826
