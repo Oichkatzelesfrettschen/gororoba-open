@@ -1,0 +1,45 @@
+Predictions for the rerun of E-027 v2 (claims C-675 and C-676)
+Written 2026-12-26T18:39Z, before any run of the program at this revision on the repaired solvers.
+
+Known before (exploratory, from the retained tables of 2026-02-13)
+- The retained coefficient correlates imbalance F with viscosity nu(F), one function of the other.
+  No velocity enters it.
+- The 31 retained top speeds equal g A/(nu k^2) (1 - exp(-nu k^2 (n - 1))) with g = 1 - 1/(2 tau),
+  k = 2 pi/N, n steps and the mean viscosity, with no fitted constant (RMS log error 0.022).
+  g is the part of the force the old kernel applied.
+
+Setting
+Force A sin(k y) along x, or none and a starting wave U sin(k y). The imbalance field and nu are
+those of the original program. The control has the same mean viscosity at every cell. The speed is
+low (U = 0.002), so advection is a small correction. Three sets of comparison fields:
+  shifted    the same field moved along y against the force
+  re-signed  the same algebra in the basis with some e_i replaced by -e_i
+  random     a table of random signs in place of the product signs
+
+Bounds for slow flow (exact; w = 2 cos^2(ky), angle brackets are the grid mean)
+  1/<w/nu>  <=  nu_eff  <=  <w nu>
+where nu_eff = A/(k^2 a) and a is the amplitude of sin(ky) in the velocity. The upper bound takes
+the uniform-viscosity velocity in the least-dissipation principle, the lower one its stress.
+
+V. Velocity and imbalance (C-675)
+V1. At uniform viscosity the regional mean speed already correlates with imbalance, since the field
+    holds cos(4 pi y) and sin(4 pi y) terms. At lambda = 10 the coefficient of the full field equals that
+    of the control within 0.05. Against: a difference above 0.1.
+V2. No coefficient of speed with imbalance reaches |r| = 0.97, the size of the retained one.
+V3. The regional excess shear (against the control) anti-correlates with viscosity: Pearson below -0.5
+    at lambda = 10 and 100.
+V4. The coefficient of excess speed with imbalance lies inside the central 95 percent of the re-signed
+    set and of the random set. Against: outside both, which would tie the flow to the product.
+V5. nu_eff lies within the two bounds, to 0.1 percent, in every run. The plain mean viscosity misses
+    nu_eff by more than <w nu> does.
+V6. Without a force the early decay rate over k^2 equals <w nu> within 0.5 percent.
+
+S. Speed and grid size (C-676)
+S1. With the original force (5e-4), steps and fields the top speed on the repaired solver is the old
+    one divided by g, within 5 percent at 16, 32 and 64 cubed. At 128 cubed it is near 0.22, a Mach
+    number of 0.37, and the tolerance is 10 percent.
+S2. In steady flow at a fixed small force the top speed grows as N^2: exponent 2.00 +- 0.03 between
+    successive grids from 32 to 128. The 2/3 of the claim is a transient, not a law. Against: an
+    exponent below 1.9.
+S3. At 128 cubed and the original step count the top speed falls as lambda lowers the viscosity
+    in the old table and rises on the repaired solver.

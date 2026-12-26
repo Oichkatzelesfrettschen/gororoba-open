@@ -531,7 +531,7 @@ description = "E-027 Phase 2: Vietoris-Rips persistent homology topology-imbalan
 [[binary]]
 name = "e027-topology-v2"
 crate = "gororoba_cli_physics"
-description = "E-027 v2: Imbalance-topology spatial correlation with VR persistent homology, multi-grid sweep, and GPU dispatch"
+description = "E-027 v2: velocity of a slow shear flow against the imbalance of its viscosity field, with uniform, shifted, re-signed and random-sign controls"
 
 [[binary]]
 name = "e8-root-decompose"
