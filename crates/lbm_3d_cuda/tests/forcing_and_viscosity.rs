@@ -98,65 +98,97 @@ fn uniform_force_adds_its_whole_momentum() -> Result<()> {
     Ok(())
 }
 
-const WAVE: usize = 32;
-
-/// Amplitude of sin(2 pi z / N) in the x velocity.
-fn wave_amplitude(solver: &mut LbmSolver3DCuda) -> Result<f64> {
-    solver.sync_to_host()?;
-    let sum: f64 = solver
-        .u
-        .iter()
-        .enumerate()
-        .map(|(i, u)| f64::from(u[0]) * (TURN * (i / (WAVE * WAVE)) as f64 / WAVE as f64).sin())
-        .sum();
-    Ok(2.0 * sum / solver.u.len() as f64)
+/// A shear wave of `cells` along z in a box of 4 by 4 cells across.
+#[derive(Clone, Copy)]
+struct Wave {
+    cells: usize,
+    amplitude: f64,
+    settle: usize,
+    steps: usize,
 }
 
-/// Viscosity from the decay of a shear wave over 20 steps after 10 steps of settling.
-fn measured_viscosity(solver: &mut LbmSolver3DCuda) -> Result<f64> {
-    let cells = WAVE * WAVE * WAVE;
-    let velocity: Vec<[f64; 3]> = (0..cells)
-        .map(|i| {
-            let phase = TURN * (i / (WAVE * WAVE)) as f64 / WAVE as f64;
-            [0.05 * phase.sin(), 0.0, 0.0]
-        })
-        .collect();
-    solver.initialize_custom(&vec![1.0; cells], &velocity)?;
-    solver.evolve(10)?;
-    let start = wave_amplitude(solver)?;
-    solver.evolve(20)?;
-    let end = wave_amplitude(solver)?;
-    let k = TURN / WAVE as f64;
-    Ok((start / end).ln() / (k * k * 20.0))
+const ACROSS: usize = 4;
+const WAVE: Wave = Wave {
+    cells: 32,
+    amplitude: 0.05,
+    settle: 10,
+    steps: 20,
+};
+
+impl Wave {
+    fn count(self) -> usize {
+        ACROSS * ACROSS * self.cells
+    }
+
+    fn profile(self, index: usize) -> f64 {
+        (TURN * (index / (ACROSS * ACROSS)) as f64 / self.cells as f64).sin()
+    }
+
+    fn solver(self, tau: f64, precision: Precision) -> Result<LbmSolver3DCuda> {
+        LbmSolver3DCuda::new(ACROSS, ACROSS, self.cells, tau, precision)
+    }
+
+    fn read_amplitude(self, solver: &mut LbmSolver3DCuda) -> Result<f64> {
+        solver.sync_to_host()?;
+        let sum: f64 = solver
+            .u
+            .iter()
+            .enumerate()
+            .map(|(i, u)| f64::from(u[0]) * self.profile(i))
+            .sum();
+        Ok(2.0 * sum / self.count() as f64)
+    }
+
+    /// Viscosity from the decay of the wave.
+    fn viscosity(self, solver: &mut LbmSolver3DCuda) -> Result<f64> {
+        let velocity: Vec<[f64; 3]> = (0..self.count())
+            .map(|i| [self.amplitude * self.profile(i), 0.0, 0.0])
+            .collect();
+        solver.initialize_custom(&vec![1.0; self.count()], &velocity)?;
+        solver.evolve(self.settle)?;
+        let start = self.read_amplitude(solver)?;
+        solver.evolve(self.steps)?;
+        let end = self.read_amplitude(solver)?;
+        let k = TURN / self.cells as f64;
+        Ok((start / end).ln() / (k * k * self.steps as f64))
+    }
 }
 
 #[test]
 #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
 fn shear_wave_decays_at_the_set_viscosity() -> Result<()> {
-    for (precision, tolerance) in [
-        (Precision::FP32, 2e-3),
-        (Precision::FP64, 2e-3),
-        // Eight significant bits round part of the decay away; the bound separates tau from 1/tau.
-        (Precision::BF16, 0.4),
+    // The linearized lattice step decays at a multiple of the viscosity (tau - 1/2)/3 that depends
+    // on tau and the wavelength: its largest transverse eigenvalue, computed apart from the kernel.
+    // BF16 holds a population until its change passes half a spacing (1.2e-4 near 1/18), so its
+    // wave is short and strong enough to decay by more than that per step.
+    let steep = |steps| Wave {
+        cells: 16,
+        amplitude: 0.1,
+        settle: 4,
+        steps,
+    };
+    for (precision, tau, wave, lattice, tolerance) in [
+        (Precision::FP32, 0.8, WAVE, 1.00206, 2e-3),
+        (Precision::FP32, 2.0, WAVE, 0.97281, 2e-3),
+        (Precision::FP64, 0.8, WAVE, 1.00206, 2e-3),
+        (Precision::FP64, 2.0, WAVE, 0.97281, 2e-3),
+        (Precision::BF16, 0.8, steep(32), 1.00833, 0.1),
+        (Precision::BF16, 2.0, steep(6), 0.87748, 0.1),
     ] {
-        // At a wavelength of 32 cells the linearized lattice step decays at 1.00206 and 0.97281 of
-        // the viscosity (tau - 1/2)/3: its largest transverse eigenvalue, computed apart from the kernel.
-        for (tau, lattice) in [(0.8, 1.00206), (2.0, 0.97281)] {
-            let expected = (tau - 0.5) / 3.0;
-            for through_field in [false, true] {
-                // The constructor carries tau in one case, the viscosity field in the other.
-                let base = if through_field { 1.0 } else { tau };
-                let mut solver = LbmSolver3DCuda::new(WAVE, WAVE, WAVE, base, precision)?;
-                if through_field {
-                    solver.set_viscosity_field(&vec![expected; WAVE * WAVE * WAVE])?;
-                }
-                let nu = measured_viscosity(&mut solver)?;
-                println!("{precision:?} tau {tau} field {through_field}: {nu:.5} of {expected:.5}");
-                assert!(
-                    (nu / (expected * lattice) - 1.0).abs() < tolerance,
-                    "{precision:?} tau {tau}: {nu}"
-                );
+        let expected = (tau - 0.5) / 3.0;
+        for through_field in [false, true] {
+            // The constructor carries tau in one case, the viscosity field in the other.
+            let base = if through_field { 1.0 } else { tau };
+            let mut solver = wave.solver(base, precision)?;
+            if through_field {
+                solver.set_viscosity_field(&vec![expected; wave.count()])?;
             }
+            let ratio = wave.viscosity(&mut solver)? / expected;
+            println!("{precision:?} tau {tau} field {through_field}: {ratio:.5} of {lattice}");
+            assert!(
+                (ratio / lattice - 1.0).abs() < tolerance,
+                "{precision:?} tau {tau}: {ratio}"
+            );
         }
     }
     Ok(())
@@ -165,13 +197,11 @@ fn shear_wave_decays_at_the_set_viscosity() -> Result<()> {
 #[test]
 #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
 fn voudon_modulation_sets_tau_and_not_its_inverse() -> Result<()> {
-    let mut solver = LbmSolver3DCuda::new(WAVE, WAVE, WAVE, 1.0, Precision::FP32)?;
-    let field = solver
-        .stream()
-        .clone_htod(&vec![1.0_f32; WAVE * WAVE * WAVE])?;
+    let mut solver = WAVE.solver(1.0, Precision::FP32)?;
+    let field = solver.stream().clone_htod(&vec![1.0_f32; WAVE.count()])?;
     // tau = 1.6 (1 + 0.25) = 2, viscosity 1/2; read as 1/tau it would relax at tau = 1/2.
     solver.update_tau_from_voudon(&field, 1.6, 0.25)?;
-    let nu = measured_viscosity(&mut solver)?;
+    let nu = WAVE.viscosity(&mut solver)?;
     println!("voudon: {nu:.5} of 0.5");
     assert!((nu / (0.5 * 0.97281) - 1.0).abs() < 2e-3, "{nu}");
     Ok(())
