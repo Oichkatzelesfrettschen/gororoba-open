@@ -3076,7 +3076,7 @@ formal_proof = "proofs/verified/C001_Test.v"
 status_note = "Mini proof"
 "#,
         )?;
-        write_checked(
+        provenance_store::write_registry_text(
             &root.join("registry/insights.toml"),
             r#"[[insight]]
 id = "I-001"

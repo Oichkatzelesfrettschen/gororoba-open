@@ -56,7 +56,7 @@
 //! - Source markdown: `docs/book/src/architecture/canonical-sources.md`
 //! - Section: `architecture`
 //! - Slug: `docs_book_src_architecture_canonical-sources`
-//! - Line count: 101
+//! - Line count: 102
 //! - Claim refs (1): C-001
 //!
 //! ### BOOK-021: Compatibility Exports

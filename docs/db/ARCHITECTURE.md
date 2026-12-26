@@ -38,9 +38,9 @@ files for rebuild and export consistency.
 
 | Category          | Files | Examples                                                    |
 | ----------------- | ----- | ----------------------------------------------------------- |
-| Core research     | 6     | claims.tsv, insights.toml, experiments.toml, binaries.toml  |
-| Evidence graph    | 6     | bibliography.toml, claims_evidence_edges.toml, lacunae.tsv  |
-| Data governance   | 7     | artifact_source_of_truth.toml, data_governance.toml         |
+| Core research     | 10    | claims.tsv, insights.toml, experiments.toml, binaries.toml  |
+| Evidence graph    | 8     | bibliography.toml, claims_evidence_edges.toml, lacunae.tsv  |
+| Data governance   | 8     | artifact_source_of_truth.toml, data_governance.toml         |
 | Narrative content | 6     | research_narratives.toml, book_docs.toml                    |
 | Project config    | 7     | roadmap.toml, terminology_standards.toml                    |
 | Infrastructure    | 2     | agents_contract.toml, mcp_server_matrix.toml                |

@@ -517,7 +517,7 @@ axis = "E_scientific_methodology"
 label = "Experimental-design and statistical-methodology rigor"
 risk = "A pipeline can produce a confident number that is a methodological artifact rather than a physical signal: sparse-bin denominator inflation, undetected multiple-comparison inflation, a sensitivity pipeline blind to injected signal, or a null result mistaken for a non-result. For arXiv-grade work this is the difference between a result and a retraction."
 current_magnitude = "Qualitative, with a worked precedent: the MaNGA Q3 SNR=3.60 (C-1408) was confirmed to be a SPARSE-BIN ARTIFACT, and a blind-injection test (E-202) proved the pipeline was blind at 6 bins. This establishes the methodology bar; the debt is making blind-injection and artifact-control standard for every signal-detection claim, not retrofit after the fact."
-magnitude_reproduce = "rg -n 'blind|injection|null|artifact|multiple comparison|look-elsewhere' registry/insights.toml registry/claims.tsv registry/claims_resolved.tsv | wc -l"
+magnitude_reproduce = "rg -n 'blind|injection|null|artifact|multiple comparison|look-elsewhere' registry/insights.toml registry/insights_resolved.toml registry/claims.tsv registry/claims_resolved.tsv | wc -l"
 confirmed_examples = [
     "MaNGA Q3 SNR artifact -> blind-injection falsification (C-1408, C-1432, E-202).",
     "E-197 miscalibrated, correctly flagged as unusable for sensitivity validation (C-1409).",

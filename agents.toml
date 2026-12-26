@@ -365,7 +365,7 @@ purpose = "scientific claims with status and evidence links; claims with a verdi
 
 [[shared.registry_table]]
 file = "registry/insights.toml"
-purpose = "insight catalog and synthesis observations"
+purpose = "insight catalog and synthesis observations; settled insights sit in registry/insights_resolved.toml"
 
 [[shared.registry_table]]
 file = "registry/experiments.toml"

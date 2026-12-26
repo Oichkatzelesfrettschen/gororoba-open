@@ -17,7 +17,7 @@
 //!
 //! Insights are authored canonically in the SQLite control plane at
 //! `registry/canonical/control_plane.sqlite3`. The compatibility file
-//! `registry/insights.toml` and rendered Markdown views are exports.
+//! `registry/insights.toml`, its resolved partner and rendered Markdown views are exports.
 //!
 //! Each insight records a significant finding or interpretation from the
 //! computational census.

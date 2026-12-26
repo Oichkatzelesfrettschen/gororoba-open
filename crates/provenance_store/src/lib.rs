@@ -617,7 +617,7 @@ impl ProvenanceStore {
         } = paths;
         let indexed_at = Utc::now().to_rfc3339();
         let claims_text = read_registry_text(claims_path)?;
-        let insights_text = load_toml_text(insights_path)?;
+        let insights_text = read_registry_text(insights_path)?;
         let experiments_text = load_toml_text(experiments_path)?;
         let binaries_text = load_toml_text(binaries_path)?;
         let roots = theorem_execution::EvidenceRoots::new(repo_root, proof_tree);
@@ -3482,6 +3482,7 @@ use proof_inventory::{
 // `compat_render` submodule. All items are pub(crate) and brought back
 // into lib.rs scope via plain use statements.
 mod compat_render;
+mod registry_toml;
 mod registry_tsv;
 use compat_render::{
     render_binaries_registry, render_claims_registry, render_experiments_registry,
@@ -4602,7 +4603,7 @@ formal_proof = "proofs/verified/C001_Test.v"
 status_note = "Mini proof"
 "#,
         )?;
-        write_text(
+        write_registry_text(
             &insights,
             r#"[[insight]]
 id = "I-001"
@@ -4654,7 +4655,7 @@ experiment = "E-001"
     /// an insight status_note (I-212 has no compatibility key at all), a claim
     /// formal_proof, and one claim transition event.
     fn seed_canonical_only_values(fixture: &TestWorkspace) -> Result<ProvenanceStore> {
-        write_text(
+        write_registry_text(
             &fixture.insights,
             r#"[[insight]]
 id = "I-212"
@@ -4773,7 +4774,7 @@ claims = ["C-001"]
         // column into a cached compat row appends the key while a mirror-sourced
         // row carries it in sorted position, so key order tracks provenance.
         let mirror = {
-            let parsed: Value = toml::from_str(&fs::read_to_string(&fixture.insights)?)?;
+            let parsed: Value = toml::from_str(&read_registry_text(&fixture.insights)?)?;
             let mut normalized = parsed;
             if let Some(rows) = normalized.get_mut("insight").and_then(Value::as_array_mut) {
                 for row in rows.iter_mut() {

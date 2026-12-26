@@ -1601,7 +1601,7 @@ fn verify_claim_ticket_mirrors(args: &CommonArgs) -> Result<()> {
     }
     for extra in existing.difference(&expected) {
         failures.push(format!(
-            "ticket markdown file not declared in registry/claim_tickets.toml: {extra}"
+            "ticket markdown file not declared in the registry/claim_tickets.toml pair: {extra}"
         ));
     }
     let index_path = tickets_dir.join("INDEX.md");
@@ -3151,6 +3151,8 @@ mod tests {
             ),
         )
         .expect("write ticket registry");
+        fs::write(root.join("registry/claim_tickets_resolved.toml"), "")
+            .expect("write resolved ticket registry");
         let init = process::Command::new("git")
             .args(["init", "--quiet"])
             .current_dir(&root)

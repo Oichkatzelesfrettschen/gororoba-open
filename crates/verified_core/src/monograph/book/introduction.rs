@@ -69,7 +69,8 @@
 //! - `registry/canonical/control_plane.sqlite3` for tracked claims, insights,
 //!   experiments, binaries, and theorem rows
 //! - `registry/claims.tsv`, `registry/insights.toml`, `registry/experiments.toml`,
-//!   and `registry/binaries.toml` as generated compatibility exports
+//!   and `registry/binaries.toml` as generated compatibility exports; the first
+//!   two hold open rows and have a `_resolved` partner
 //!
 //! ## Quick Start
 //!
