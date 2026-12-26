@@ -304,9 +304,8 @@ impl AlbertElement {
             return [mean; 3];
         }
         let theta = (tracefree.det() / scale).clamp(-1.0, 1.0).acos() / 3.0;
-        let mut vals = [0.0, 2.0, 4.0].map(|turn| {
-            mean + 2.0 * r * (theta + turn * std::f64::consts::FRAC_PI_3).cos()
-        });
+        let mut vals = [0.0, 2.0, 4.0]
+            .map(|turn| mean + 2.0 * r * (theta + turn * std::f64::consts::FRAC_PI_3).cos());
         vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
         vals
     }
@@ -661,7 +660,10 @@ mod tests {
         let min = spreads.iter().copied().fold(f64::INFINITY, f64::min);
         let max = spreads.iter().copied().fold(f64::NEG_INFINITY, f64::max);
         for (value, expected) in [(mean, 3.2792), (min, 2.5256), (max, 3.7467)] {
-            assert!((value - expected).abs() < 5e-5, "{value} against {expected}");
+            assert!(
+                (value - expected).abs() < 5e-5,
+                "{value} against {expected}"
+            );
         }
     }
 
