@@ -1,0 +1,41 @@
+grid,field,index,lambda,n_sub,observable,pearson_r,spearman_r,shift_p
+32,algebra,0,10,2,speed,0.999090,0.833333,0.225
+32,algebra,0,10,2,control speed,0.006743,0.000000,0.826
+32,algebra,0,10,2,excess speed,0.999090,0.833333,0.217
+32,algebra,0,10,2,excess shear,0.998846,0.738095,0.085
+32,algebra,0,10,2,excess shear against viscosity,-0.998821,-0.761905,
+32,algebra,0,10,3,speed,0.510718,0.570208,0.117
+32,algebra,0,10,3,control speed,0.412591,0.331957,0.323
+32,algebra,0,10,3,excess speed,0.687881,0.669719,0.190
+32,algebra,0,10,3,excess shear,0.742372,0.737485,0.078
+32,algebra,0,10,3,excess shear against viscosity,-0.749748,-0.737485,
+32,algebra,0,10,4,speed,0.187076,0.454533,0.019
+32,algebra,0,10,4,control speed,0.010074,0.027067,0.389
+32,algebra,0,10,4,excess speed,0.827048,0.831090,0.030
+32,algebra,0,10,4,excess shear,0.691681,0.727518,0.020
+32,algebra,0,10,4,excess shear against viscosity,-0.700500,-0.735440,
+32,algebra,0,10,5,speed,0.016576,0.114919,0.932
+32,algebra,0,10,5,control speed,-0.022946,-0.048093,0.912
+32,algebra,0,10,5,excess speed,0.540289,0.576805,0.057
+32,algebra,0,10,5,excess shear,0.374391,0.361456,0.013
+32,algebra,0,10,5,excess shear against viscosity,-0.364482,-0.350052,
+32,algebra,0,100,2,speed,0.998785,0.761905,0.262
+32,algebra,0,100,2,control speed,0.006743,0.000000,0.814
+32,algebra,0,100,2,excess speed,0.998785,0.761905,0.280
+32,algebra,0,100,2,excess shear,0.999453,0.904762,0.012
+32,algebra,0,100,2,excess shear against viscosity,-0.997613,-0.738095,
+32,algebra,0,100,3,speed,0.851675,0.836996,0.003
+32,algebra,0,100,3,control speed,0.412591,0.331957,0.321
+32,algebra,0,100,3,excess speed,0.915419,0.906593,0.006
+32,algebra,0,100,3,excess shear,0.302963,0.288767,0.539
+32,algebra,0,100,3,excess shear against viscosity,-0.105075,-0.136142,
+32,algebra,0,100,4,speed,0.659649,0.747573,0.023
+32,algebra,0,100,4,control speed,0.010074,0.027067,0.395
+32,algebra,0,100,4,excess speed,0.767340,0.754945,0.029
+32,algebra,0,100,4,excess shear,0.538916,0.481090,0.035
+32,algebra,0,100,4,excess shear against viscosity,-0.451342,-0.418086,
+32,algebra,0,100,5,speed,0.242328,0.220676,0.264
+32,algebra,0,100,5,control speed,-0.022946,-0.048093,0.909
+32,algebra,0,100,5,excess speed,0.449377,0.500074,0.114
+32,algebra,0,100,5,excess shear,0.225920,0.201339,0.085
+32,algebra,0,100,5,excess shear against viscosity,-0.314732,-0.283558,

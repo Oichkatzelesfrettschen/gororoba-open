@@ -1,0 +1,20 @@
+One step of the CPU solver (BGK, FP64), 32 threads, 2026-12-26, three repetitions per grid size.
+whole: collision over the grid, then streaming over the grid. slabs: the same work in blocks of the listed depth.
+Streaming is parallel in both. Before that change it ran on one thread: 465 ms of a step of 496 ms at 128 cubed.
+
+TIME l3 target 28 MB threads 32
+TIME 32 rep 0 slab 32 whole: collide 2.38 stream 2.11 step 4.49 ms, 7.3 MLUPS | slabs: collide 5.82 stream 5.57 step 11.40
+TIME 32 rep 1 slab 32 whole: collide 4.10 stream 3.33 step 7.42 ms, 4.4 MLUPS | slabs: collide 5.06 stream 4.63 step 9.69
+TIME 32 rep 2 slab 32 whole: collide 5.08 stream 4.84 step 9.92 ms, 3.3 MLUPS | slabs: collide 3.49 stream 3.67 step 7.16
+TIME 64 rep 0 slab 21 whole: collide 6.64 stream 8.15 step 14.80 ms, 17.7 MLUPS | slabs: collide 22.05 stream 8.57 step 30.62
+TIME 64 rep 1 slab 21 whole: collide 6.77 stream 8.78 step 15.55 ms, 16.9 MLUPS | slabs: collide 19.44 stream 8.13 step 27.57
+TIME 64 rep 2 slab 21 whole: collide 7.63 stream 8.33 step 15.96 ms, 16.4 MLUPS | slabs: collide 21.77 stream 8.77 step 30.54
+TIME 96 rep 0 slab 9 whole: collide 14.17 stream 22.69 step 36.86 ms, 24.0 MLUPS | slabs: collide 54.50 stream 22.99 step 77.49
+TIME 96 rep 1 slab 9 whole: collide 14.62 stream 22.86 step 37.48 ms, 23.6 MLUPS | slabs: collide 58.97 stream 22.13 step 81.09
+TIME 96 rep 2 slab 9 whole: collide 13.91 stream 22.46 step 36.37 ms, 24.3 MLUPS | slabs: collide 51.06 stream 22.54 step 73.60
+TIME 128 rep 0 slab 5 whole: collide 30.32 stream 47.01 step 77.33 ms, 27.1 MLUPS | slabs: collide 136.78 stream 48.45 step 185.23
+TIME 128 rep 1 slab 5 whole: collide 31.80 stream 48.67 step 80.47 ms, 26.1 MLUPS | slabs: collide 129.27 stream 48.53 step 177.80
+TIME 128 rep 2 slab 5 whole: collide 31.97 stream 48.34 step 80.31 ms, 26.1 MLUPS | slabs: collide 143.93 stream 48.46 step 192.39
+TIME 160 rep 0 slab 3 whole: collide 55.69 stream 90.72 step 146.41 ms, 28.0 MLUPS | slabs: collide 300.63 stream 90.78 step 391.41
+TIME 160 rep 1 slab 3 whole: collide 56.43 stream 91.24 step 147.67 ms, 27.7 MLUPS | slabs: collide 313.54 stream 92.22 step 405.77
+TIME 160 rep 2 slab 3 whole: collide 56.73 stream 93.39 step 150.12 ms, 27.3 MLUPS | slabs: collide 313.56 stream 90.30 step 403.86

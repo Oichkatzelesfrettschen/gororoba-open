@@ -574,3 +574,13 @@ fn test_sedenion_field_4d_varied_inter_slice() {
         assert!((-1.0 - 1e-10..=1.0 + 1e-10).contains(&r));
     }
 }
+
+/// At equal weights half of all index triples have a negative sign product.
+#[test]
+fn uniform_weights_give_one_half() {
+    for dim in [4, 8, 16, 32, 64] {
+        let cache = build_triangle_sign_cache(dim);
+        let density = weighted_imbalance_density(&vec![1.0; dim], &cache, f64::NAN);
+        assert_eq!(density, 0.5, "dim {dim}");
+    }
+}

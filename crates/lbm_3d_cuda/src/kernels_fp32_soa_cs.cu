@@ -122,6 +122,15 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp32_soa_cs_kernel
     u_out[n_cells + idx]     = uy;
     u_out[2 * n_cells + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[n_cells + idx]);
+    float fz = __ldg(&force[2 * n_cells + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float tau_local = __ldg(&tau[idx]);
     float inv_tau   = 1.0f / tau_local;
     float u_sq      = ux * ux + uy * uy + uz * uz;
@@ -135,9 +144,6 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp32_soa_cs_kernel
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[n_cells + idx]);
-    float fz = __ldg(&force[2 * n_cells + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {

@@ -106,17 +106,21 @@ extern "C" __global__ void lbm_step_fused_fp64_kernel(
     u_out[idx * 3 + 1] = uy;
     u_out[idx * 3 + 2] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    double fx = __ldg(&force[idx * 3 + 0]);
+    double fy = __ldg(&force[idx * 3 + 1]);
+    double fz = __ldg(&force[idx * 3 + 2]);
+    double half_inv_rho = 0.5 / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. Collision + Forcing
     double f_eq[19];
     double u_vec[3] = {ux, uy, uz};
     compute_equilibrium_d(f_eq, rho_local, u_vec);
 
-    double tau_local = __ldg(&tau[idx]);
-    double inv_tau = 1.0 / tau_local;
-
-    double fx = __ldg(&force[idx * 3 + 0]);
-    double fy = __ldg(&force[idx * 3 + 1]);
-    double fz = __ldg(&force[idx * 3 + 2]);
+    double inv_tau = __ldg(&tau[idx]);  // the buffer stores 1/tau
 
     // Occupancy culling: check if Guo forcing is needed.
     double force_mag_sq = fx * fx + fy * fy + fz * fz;

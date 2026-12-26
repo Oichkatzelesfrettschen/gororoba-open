@@ -53,134 +53,6 @@ __device__ void compute_equilibrium_f(
     }
 }
 
-// Kernel 1: Compute macroscopic quantities (float)
-extern "C" __global__ void compute_macroscopic_kernel(
-    const float* f,    
-    float* rho,        
-    float* u,          
-    int nx, int ny, int nz
-) {
-    int idx = blockIdx.x * blockDim.x + threadIdx.x;
-    int n_cells = nx * ny * nz;
-    if (idx >= n_cells) return;
-
-    // Batch-issue all 19 loads before accumulation (software pipelining).
-    // Pattern source: YSU-engine sass_re/instant_ngp/hashgrid_encode.cu
-    // The AoS layout (19 contiguous floats per cell) is not 16-byte aligned
-    // (19*4=76 bytes), so we use scalar __ldg rather than float4 to avoid
-    // alignment penalties. The batch-issue pattern still hides L2 latency.
-    const float* base = &f[idx * 19];
-    float f_local[19];
-    #pragma unroll
-    for (int i = 0; i < 19; i++) f_local[i] = __ldg(base + i);
-
-    float rho_local = 0.0f;
-    #pragma unroll
-    for (int i = 0; i < 19; i++) rho_local += f_local[i];
-
-    float ux = 0.0f, uy = 0.0f, uz = 0.0f;
-    #pragma unroll
-    for (int i = 0; i < 19; i++) {
-        ux += D3Q19_CX[i] * f_local[i];
-        uy += D3Q19_CY[i] * f_local[i];
-        uz += D3Q19_CZ[i] * f_local[i];
-    }
-
-    if (!finite_f32(rho_local) || rho_local <= 1.0e-20f) {
-        rho[idx] = 1.0f;
-        u[idx * 3 + 0] = 0.0f;
-        u[idx * 3 + 1] = 0.0f;
-        u[idx * 3 + 2] = 0.0f;
-        return;
-    }
-
-    float inv_rho = 1.0f / rho_local;
-    rho[idx] = rho_local;
-    u[idx * 3 + 0] = ux * inv_rho;
-    u[idx * 3 + 1] = uy * inv_rho;
-    u[idx * 3 + 2] = uz * inv_rho;
-}
-
-// Kernel 2: BGK collision (float)
-extern "C" __global__ void bgk_collision_kernel(
-    float* f,              
-    const float* rho,      
-    const float* u,        
-    const float* tau,      
-    int nx, int ny, int nz
-) {
-    int idx = blockIdx.x * blockDim.x + threadIdx.x;
-    int n_cells = nx * ny * nz;
-    if (idx >= n_cells) return;
-
-    float rho_local = rho[idx];
-    float u_local[3] = {u[idx*3 + 0], u[idx*3 + 1], u[idx*3 + 2]};
-    float tau_local = tau[idx];
-
-    float f_eq[19];
-    compute_equilibrium_f(f_eq, rho_local, u_local);
-
-    float inv_tau = 1.0f / tau_local;
-    #pragma unroll
-    for (int i = 0; i < 19; i++) {
-        int f_idx = idx * 19 + i;
-        f[f_idx] -= (f[f_idx] - f_eq[i]) * inv_tau;
-    }
-}
-
-// Kernel 3: Streaming (float)
-extern "C" __global__ void streaming_kernel(
-    const float* f_in,   
-    float* f_out,        
-    int nx, int ny, int nz
-) {
-    int x = blockIdx.x * blockDim.x + threadIdx.x;
-    int y = blockIdx.y * blockDim.y + threadIdx.y;
-    int z = blockIdx.z * blockDim.z + threadIdx.z;
-    if (x >= nx || y >= ny || z >= nz) return;
-
-    int idx = x + nx * (y + ny * z);
-    for (int i = 0; i < 19; i++) {
-        int x_next = (x + D3Q19_CX[i] + nx) % nx;
-        int y_next = (y + D3Q19_CY[i] + ny) % ny;
-        int z_next = (z + D3Q19_CZ[i] + nz) % nz;
-        int idx_next = x_next + nx * (y_next + ny * z_next);
-        f_out[idx_next * 19 + i] = f_in[idx * 19 + i];
-    }
-}
-
-// Kernel 4: Guo forcing (float)
-extern "C" __global__ void guo_forcing_kernel(
-    float* f,              
-    const float* u,        
-    const float* force,    
-    const float* tau,      
-    int nx, int ny, int nz
-) {
-    int idx = blockIdx.x * blockDim.x + threadIdx.x;
-    int n_cells = nx * ny * nz;
-    if (idx >= n_cells) return;
-
-    float ux = u[idx * 3 + 0]; float uy = u[idx * 3 + 1]; float uz = u[idx * 3 + 2];
-    float fx = force[idx * 3 + 0]; float fy = force[idx * 3 + 1]; float fz = force[idx * 3 + 2];
-
-    // Occupancy culling: skip cells with negligible force (sparse DM regions).
-    if (fx * fx + fy * fy + fz * fz < 1e-40f) return;
-
-    float tau_local = tau[idx];
-    float prefactor = 1.0f - 1.0f / (2.0f * tau_local);
-
-    #pragma unroll
-    for (int i = 0; i < 19; i++) {
-        float eix = (float)D3Q19_CX[i]; float eiy = (float)D3Q19_CY[i]; float eiz = (float)D3Q19_CZ[i];
-        float ei_minus_u_dot_f = (eix - ux) * fx + (eiy - uy) * fy + (eiz - uz) * fz;
-        float ei_dot_u = eix * ux + eiy * uy + eiz * uz;
-        float ei_dot_f = eix * fx + eiy * fy + eiz * fz;
-        float s_i = ei_minus_u_dot_f * 3.0f + ei_dot_u * ei_dot_f * 9.0f;
-        f[idx * 19 + i] += prefactor * D3Q19_WF[i] * s_i;
-    }
-}
-
 // Kernel 5: Initialize uniform density and velocity (float)
 extern "C" __global__ void initialize_uniform_kernel(
     float* f,           
@@ -350,7 +222,7 @@ extern "C" __global__ void lbm_step_fused_kernel(
     float* rho_out,         // Density output
     float* u_out,           // Velocity output
     const float* force,     // Force field
-    const float* tau,       // Relaxation time
+    const float* tau,       // Inverse relaxation time 1/tau
     int nx, int ny, int nz
 ) {
     int x = blockIdx.x * blockDim.x + threadIdx.x;
@@ -395,17 +267,21 @@ extern "C" __global__ void lbm_step_fused_kernel(
     u_out[idx * 3 + 1] = uy;
     u_out[idx * 3 + 2] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx * 3 + 0]);
+    float fy = __ldg(&force[idx * 3 + 1]);
+    float fz = __ldg(&force[idx * 3 + 2]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. Collision + Forcing
     float f_eq[19];
     float u_vec[3] = {ux, uy, uz};
     compute_equilibrium_f(f_eq, rho_local, u_vec);
 
-    float tau_local = __ldg(&tau[idx]);
-    float inv_tau = 1.0f / tau_local;
-
-    float fx = __ldg(&force[idx * 3 + 0]);
-    float fy = __ldg(&force[idx * 3 + 1]);
-    float fz = __ldg(&force[idx * 3 + 2]);
+    float inv_tau = __ldg(&tau[idx]);  // the buffer stores 1/tau
 
     // Occupancy culling: check if Guo forcing is needed.
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
@@ -455,6 +331,6 @@ extern "C" __global__ void update_tau_from_voudon_frustration_kernel(
     // High frustration (non-associativity) creates "stiff" temporal zones
     float tau_new = tau_base * (1.0f + alpha_voudon * f);
     
-    // Clamp to physical bounds [0.505, 5.0]
-    tau[idx] = fmaxf(0.505f, fminf(5.0f, tau_new));
+    // Clamp to physical bounds [0.505, 5.0]; the step kernels read 1/tau.
+    tau[idx] = 1.0f / fmaxf(0.505f, fminf(5.0f, tau_new));
 }

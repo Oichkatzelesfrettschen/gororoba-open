@@ -1,0 +1,21 @@
+grid,field,index,lambda,n_sub,observable,pearson_r,spearman_r,shift_p
+128,algebra,0,10,2,speed,0.999980,0.738095,0.178
+128,algebra,0,10,2,control speed,0.001419,0.000000,0.800
+128,algebra,0,10,2,excess speed,0.999980,0.738095,0.217
+128,algebra,0,10,2,excess shear,0.999984,0.904762,0.101
+128,algebra,0,10,2,excess shear against viscosity,-0.999987,-0.904762,
+128,algebra,0,10,3,speed,0.532129,0.702686,0.093
+128,algebra,0,10,3,control speed,0.436361,0.326133,0.266
+128,algebra,0,10,3,excess speed,0.679624,0.666667,0.191
+128,algebra,0,10,3,excess shear,0.854228,0.833944,0.012
+128,algebra,0,10,3,excess shear against viscosity,-0.859509,-0.838217,
+128,algebra,0,10,4,speed,0.523314,0.491621,0.047
+128,algebra,0,10,4,control speed,-0.000795,0.006767,0.747
+128,algebra,0,10,4,excess speed,0.812993,0.892582,0.044
+128,algebra,0,10,4,excess shear,0.793386,0.800275,0.050
+128,algebra,0,10,4,excess shear against viscosity,-0.806245,-0.799084,
+128,algebra,0,10,5,speed,-0.096266,0.073020,0.183
+128,algebra,0,10,5,control speed,-0.133077,-0.126344,0.055
+128,algebra,0,10,5,excess speed,0.580324,0.609641,0.020
+128,algebra,0,10,5,excess shear,0.459688,0.407226,0.017
+128,algebra,0,10,5,excess shear against viscosity,-0.447267,-0.397960,

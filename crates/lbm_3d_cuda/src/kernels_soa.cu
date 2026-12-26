@@ -4,7 +4,7 @@
 //   f[dir * N + idx] -- 32 threads in a warp read contiguous memory
 //   u[comp * N + idx] -- velocity stored SoA (read-only by callers via AoS readback)
 //   force[comp * N + idx] -- body force SoA
-//   tau[idx] -- per-cell relaxation time (scalar)
+//   tau[idx] -- per-cell inverse relaxation time 1/tau (scalar)
 //   rho[idx] -- density
 //
 // Adapted from kernels_dark_halo.cu lbm_step_soa_fused (proven pattern)
@@ -52,7 +52,7 @@ extern "C" __global__ void lbm_step_soa_fused(
     float* __restrict__ f_out,        // [19 * N] SoA output
     float* __restrict__ rho_out,      // [N] density output
     float* __restrict__ u_out,        // [3 * N] velocity output (SoA)
-    const float* __restrict__ tau,    // [N] relaxation time
+    const float* __restrict__ tau,    // [N] inverse relaxation time 1/tau
     const float* __restrict__ force,  // [3 * N] body force (SoA)
     int nx, int ny, int nz
 ) {
@@ -96,6 +96,15 @@ extern "C" __global__ void lbm_step_soa_fused(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. BGK collision with Horner FMA equilibrium
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -110,9 +119,6 @@ extern "C" __global__ void lbm_step_soa_fused(
     }
 
     // 3. Guo forcing (SoA force layout)
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -333,6 +339,15 @@ extern "C" __global__ void lbm_step_soa_batch_kernel(
     u_out[total + offset + local_idx]     = uy;
     u_out[2 * total + offset + local_idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[offset + local_idx]);
+    float fy = __ldg(&force[total + offset + local_idx]);
+    float fz = __ldg(&force[2 * total + offset + local_idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. BGK collision
     float inv_tau = __ldg(&tau[offset + local_idx]);  // stores precomputed 1/tau
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -347,9 +362,6 @@ extern "C" __global__ void lbm_step_soa_batch_kernel(
     }
 
     // 3. Guo forcing
-    float fx = __ldg(&force[offset + local_idx]);
-    float fy = __ldg(&force[total + offset + local_idx]);
-    float fz = __ldg(&force[2 * total + offset + local_idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -618,7 +630,7 @@ __device__ __forceinline__ void mrt_collision_d3q19(
 // ---------------------------------------------------------------------------
 // Identical signature and structure to lbm_step_soa_fused (BGK), but replaces
 // the BGK collision with the d'Humieres MRT operator above. Macroscopic
-// computation, Guo forcing, and push-streaming are identical.
+// computation and push-streaming are identical; the force source takes I - S/2.
 // Force density contributes its full first moment when the MRT momentum rate is zero.
 // The zero-equilibrium operator A gives (Phi+A*Phi)/2 = M^-1*(I-S/2)*M*Phi.
 __device__ __forceinline__ void mrt_collision_forced_d3q19(
@@ -779,6 +791,15 @@ __device__ __forceinline__ void process_cell_bgk(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
     float base = fmaf(-1.5f, u_sq, 1.0f);
@@ -791,9 +812,6 @@ __device__ __forceinline__ void process_cell_bgk(
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -1044,6 +1062,15 @@ lbm_step_soa_tiled(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // Phase 4: BGK collision
     float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
     float u_sq      = ux * ux + uy * uy + uz * uz;
@@ -1058,9 +1085,6 @@ lbm_step_soa_tiled(
     }
 
     // Phase 5: Guo forcing
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -1253,6 +1277,15 @@ lbm_step_soa_coarsened(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -1265,9 +1298,6 @@ lbm_step_soa_coarsened(
             f0[i] -= (f0[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {
@@ -1323,6 +1353,15 @@ lbm_step_soa_coarsened(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -1335,9 +1374,6 @@ lbm_step_soa_coarsened(
             f1[i] -= (f1[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {
@@ -1501,10 +1537,10 @@ lbm_step_soa_mrt_coarsened(
 // A-A (Alternating-Address) streaming: single-buffer, half VRAM
 // ---------------------------------------------------------------------------
 // Eliminates the ping-pong buffer (d_f_tmp) by using one f array with
-// parity-dependent direction remapping. On even steps, read direction i
-// and write to opposite direction at the neighbor. On odd steps, read
-// from opposite direction and write to direction i. After two steps,
-// data is back in canonical order.
+// parity-dependent direction remapping. An even step reads direction i and
+// writes the opposite slot of the same cell. An odd step pulls direction i
+// from the opposite slot of the upstream cell and pushes to the downstream
+// cell. Every slot is read and written by one cell per step.
 //
 // VRAM savings: 19*N*4 bytes (76 MB at 128^3, 608 MB at 256^3).
 // Performance: ~neutral (one extra LUT lookup per direction vs saved alloc).
@@ -1519,14 +1555,8 @@ __constant__ int OPP[19] = {
 
 // A-A BGK kernel: fused collision + A-A streaming in a single buffer.
 //
-// parity=0 (even step): read f[i * N + idx], write f[opp[i] * N + dst]
-// parity=1 (odd step):  read f[opp[i] * N + src], write f[i * N + idx]
-//
-// On even steps, the collision reads canonical direction slots and pushes
-// post-collision distributions into the opposite slot at the neighbor.
-// On odd steps, the collision reads from opposite slots (where the previous
-// even step deposited them) via pull from neighbors, and writes back to
-// canonical slots at self.
+// parity=0 (even step): read f[i * N + idx],      write f[opp[i] * N + idx]
+// parity=1 (odd step):  read f[opp[i] * N + src], write f[i * N + dst]
 extern "C" __global__ void lbm_step_soa_aa(
     float* __restrict__ f,            // single buffer, in-place
     float* __restrict__ rho_out,
@@ -1589,6 +1619,15 @@ extern "C" __global__ void lbm_step_soa_aa(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 3. BGK collision
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -1603,9 +1642,6 @@ extern "C" __global__ void lbm_step_soa_aa(
     }
 
     // 4. Guo forcing
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -1624,15 +1660,13 @@ extern "C" __global__ void lbm_step_soa_aa(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
-            // Even: push to neighbor's opposite slot
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            // Odd: write to canonical slot at self
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }
@@ -1705,13 +1739,13 @@ extern "C" __global__ void lbm_step_soa_mrt_aa(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }
@@ -1798,13 +1832,13 @@ extern "C" __global__ void lbm_step_soa_mrt_aa_ephemeral(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }
@@ -2087,6 +2121,15 @@ lbm_step_soa_coarsened_float4(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -2099,9 +2142,6 @@ lbm_step_soa_coarsened_float4(
             f_local[i] -= (f_local[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {

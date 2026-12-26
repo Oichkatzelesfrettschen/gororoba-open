@@ -1,0 +1,2 @@
+grid,field,index,lambda,steps,mean_imbalance,mean_viscosity,lower_bound,effective_viscosity,decay_viscosity,upper_bound
+128,algebra,0,10,13727,0.551476,0.24186799,0.23376154,0.23667507,0.23781578,0.24185419
