@@ -144,8 +144,8 @@ fn refuse_stopped_write(files: &[PathBuf]) -> Result<()> {
         let stage = staged_path(target);
         ensure!(
             !stage.exists(),
-            "{} is left from a write that stopped; rename each staged file over its registry file, \
-             or write the registry again",
+            "{} is left from a write that stopped, so a row may stand in neither file; restore the \
+             registry files from git, delete the staged files and write again",
             stage.display()
         );
     }
@@ -155,6 +155,9 @@ fn refuse_stopped_write(files: &[PathBuf]) -> Result<()> {
 /// Whether the registry at `path` is on disk. Half a pair is an error, because a
 /// caller that took it for an absent registry would drop the other half's rows.
 pub fn registry_present(path: &Path) -> Result<bool> {
+    if let Some(open) = registry_toml::open_partner(path) {
+        return registry_present(&open);
+    }
     let files = registry_paths(path)?;
     refuse_stopped_write(&files)?;
     let (present, missing): (Vec<PathBuf>, Vec<PathBuf>) =
@@ -220,13 +223,13 @@ pub fn write_registry_text(path: &Path, toml_text: &str) -> Result<()> {
     let mut staged = Vec::with_capacity(files.len());
     for (target, body) in &files {
         let stage = staged_path(target);
-        if let Err(error) = write_text(&stage, body) {
+        staged.push((stage, target));
+        if let Err(error) = write_text(&staged[staged.len() - 1].0, body) {
             for (stage, _) in &staged {
                 let _ = fs::remove_file(stage);
             }
             return Err(error);
         }
-        staged.push((stage, target));
     }
     for (stage, target) in staged {
         fs::rename(stage, target).with_context(|| format!("replace {}", target.display()))?;
