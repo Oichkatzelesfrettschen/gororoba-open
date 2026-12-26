@@ -445,7 +445,7 @@ pub struct LbmSolver3DCuda {
     /// Whether to use A-A (Alternating-Address) single-buffer streaming.
     /// Halves VRAM for f by eliminating ping-pong. Incompatible with graph capture.
     use_aa: bool,
-    /// A-A parity: toggles 0/1 each step. Even=push-to-opposite, odd=pull-from-opposite.
+    /// A-A parity: toggles 0/1 each step. Even writes the opposite slot in place, odd pulls and pushes.
     aa_parity: i32,
     lbm_block_dim: (u32, u32, u32),
     #[cfg(feature = "cufft")]

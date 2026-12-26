@@ -706,40 +706,98 @@ where
 mod tests {
     use super::*;
 
-    /// A uniform force adds its whole momentum per step on a fully active periodic grid.
-    #[test]
-    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
-    fn uniform_force_adds_its_whole_momentum() -> Result<()> {
-        const N: usize = 16;
-        const FORCE: f32 = 1e-3;
-        const STEPS: usize = 21;
+    const N: usize = 16;
+    const TAU: f64 = 0.7;
+    const CELLS: usize = N * N * N;
+
+    /// Cell of the grid that a slot of the fully active brick pool holds.
+    fn grid_cell(slot: usize) -> usize {
+        let edge = N / 8;
+        let brick = slot / CELLS_PER_BRICK;
+        let local = slot % CELLS_PER_BRICK;
+        let x = brick % edge * 8 + local % 8;
+        let y = brick / edge % edge * 8 + local / 8 % 8;
+        let z = brick / (edge * edge) * 8 + local / 64;
+        (z * N + y) * N + x
+    }
+
+    /// Velocity by pool slot of a flow from rest on a fully active periodic grid.
+    fn velocity(force: &[[f64; 3]], steps: usize) -> Result<Vec<[f64; 3]>> {
         let context = CudaContext::new(0)?;
         let stream = context.default_stream();
-        let mask = stream.clone_htod(&vec![1_u8; N * N * N])?;
+        let mask = stream.clone_htod(&vec![1_u8; CELLS])?;
         let map = SparseBrickMap::new_from_geometry(context, stream.clone(), N, N, N, &mask)?;
-        let cells = map.n_active_bricks * CELLS_PER_BRICK;
-        assert_eq!(cells, N * N * N);
+        assert_eq!(map.n_active_bricks * CELLS_PER_BRICK, CELLS);
+        let bricks = stream.clone_dtoh(&map.d_active_brick_ids)?;
+        assert!(
+            bricks
+                .iter()
+                .take(map.n_active_bricks)
+                .enumerate()
+                .all(|(i, &id)| i == id as usize)
+        );
         let mut solver = SparseLbmSolver::new(map)?;
         let weights = lbm_3d::lattice::D3Q19Lattice::new().weights;
-        let rest: Vec<f32> = (0..D3Q19_DIRS * cells)
-            .map(|i| weights[i / cells] as f32)
+        let rest: Vec<f32> = (0..D3Q19_DIRS * CELLS)
+            .map(|i| weights[i / CELLS] as f32)
             .collect();
-        let force: Vec<f32> = (0..3 * cells)
-            .map(|i| if i < cells { FORCE } else { 0.0 })
+        let by_slot: Vec<f32> = (0..3 * CELLS)
+            .map(|i| force[grid_cell(i % CELLS)][i / CELLS] as f32)
             .collect();
         solver.d_f = SparseFieldBuffer::Device(stream.clone_htod(&rest)?);
-        solver.d_tau = SparseFieldBuffer::Device(stream.clone_htod(&vec![0.7_f32; cells])?);
-        solver.d_force = SparseFieldBuffer::Device(stream.clone_htod(&force)?);
-        solver.evolve(STEPS)?;
+        solver.d_tau = SparseFieldBuffer::Device(stream.clone_htod(&vec![TAU as f32; CELLS])?);
+        solver.d_force = SparseFieldBuffer::Device(stream.clone_htod(&by_slot)?);
+        // A step stores the velocity it reads, one step behind the populations.
+        solver.evolve(steps + 1)?;
         let SparseFieldBuffer::Device(velocity) = &solver.d_u else {
             anyhow::bail!("device-local solver holds a unified buffer");
         };
         let velocity = stream.clone_dtoh(velocity)?;
-        // A step stores the velocity it reads, one step behind the populations.
-        let gain =
-            velocity[..cells].iter().sum::<f32>() / (cells as f32 * FORCE * (STEPS - 1) as f32);
-        println!("{:?}: gain {gain:.5}", solver.kernel_variant());
+        println!("{:?}", solver.kernel_variant());
+        Ok((0..CELLS)
+            .map(|slot| [0, 1, 2].map(|axis| f64::from(velocity[axis * CELLS + slot])))
+            .collect())
+    }
+
+    /// A uniform force adds its whole momentum per step.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn uniform_force_adds_its_whole_momentum() -> Result<()> {
+        let velocity = velocity(&vec![[1e-3, 0.0, 0.0]; CELLS], 20)?;
+        let gain = velocity.iter().map(|u| u[0]).sum::<f64>() / (CELLS as f64 * 1e-3 * 20.0);
+        println!("gain {gain:.5}");
         assert!((gain - 1.0).abs() < 1e-3, "{gain}");
+        Ok(())
+    }
+
+    /// A force that varies in space moves populations between cells and bricks, so a wrong
+    /// slot in the in-place streaming shows, after an even and after an odd step.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn forced_flow_matches_the_cpu_solver() -> Result<()> {
+        let phase = |c: usize| std::f64::consts::TAU * c as f64 / N as f64;
+        let force: Vec<[f64; 3]> = (0..CELLS)
+            .map(|i| {
+                let [x, y, z] = [i % N, i / N % N, i / (N * N)].map(phase);
+                [2e-3 * y.sin(), 2e-3 * z.cos(), 2e-3 * x.sin()]
+            })
+            .collect();
+        for steps in [20, 21] {
+            let mut cpu = lbm_3d::solver::LbmSolver3D::new(N, N, N, TAU);
+            cpu.initialize_uniform(1.0, [0.0; 3]);
+            cpu.set_force_field(force.clone())?;
+            cpu.evolve(steps);
+            let largest = velocity(&force, steps)?
+                .iter()
+                .enumerate()
+                .flat_map(|(slot, u)| {
+                    let reference = cpu.u[grid_cell(slot)];
+                    [0, 1, 2].map(|axis| (u[axis] - reference[axis]).abs())
+                })
+                .fold(0.0, f64::max);
+            println!("{steps} steps: largest difference {largest:.2e}");
+            assert!(largest < 2e-6, "{steps} steps: {largest}");
+        }
         Ok(())
     }
 }

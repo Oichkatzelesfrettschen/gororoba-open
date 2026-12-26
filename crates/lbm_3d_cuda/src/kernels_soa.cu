@@ -1537,10 +1537,10 @@ lbm_step_soa_mrt_coarsened(
 // A-A (Alternating-Address) streaming: single-buffer, half VRAM
 // ---------------------------------------------------------------------------
 // Eliminates the ping-pong buffer (d_f_tmp) by using one f array with
-// parity-dependent direction remapping. On even steps, read direction i
-// and write to opposite direction at the neighbor. On odd steps, read
-// from opposite direction and write to direction i. After two steps,
-// data is back in canonical order.
+// parity-dependent direction remapping. An even step reads direction i and
+// writes the opposite slot of the same cell. An odd step pulls direction i
+// from the opposite slot of the upstream cell and pushes to the downstream
+// cell. Every slot is read and written by one cell per step.
 //
 // VRAM savings: 19*N*4 bytes (76 MB at 128^3, 608 MB at 256^3).
 // Performance: ~neutral (one extra LUT lookup per direction vs saved alloc).
@@ -1555,14 +1555,8 @@ __constant__ int OPP[19] = {
 
 // A-A BGK kernel: fused collision + A-A streaming in a single buffer.
 //
-// parity=0 (even step): read f[i * N + idx], write f[opp[i] * N + dst]
-// parity=1 (odd step):  read f[opp[i] * N + src], write f[i * N + idx]
-//
-// On even steps, the collision reads canonical direction slots and pushes
-// post-collision distributions into the opposite slot at the neighbor.
-// On odd steps, the collision reads from opposite slots (where the previous
-// even step deposited them) via pull from neighbors, and writes back to
-// canonical slots at self.
+// parity=0 (even step): read f[i * N + idx],      write f[opp[i] * N + idx]
+// parity=1 (odd step):  read f[opp[i] * N + src], write f[i * N + dst]
 extern "C" __global__ void lbm_step_soa_aa(
     float* __restrict__ f,            // single buffer, in-place
     float* __restrict__ rho_out,
@@ -1666,15 +1660,13 @@ extern "C" __global__ void lbm_step_soa_aa(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
-            // Even: push to neighbor's opposite slot
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            // Odd: write to canonical slot at self
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }
@@ -1747,13 +1739,13 @@ extern "C" __global__ void lbm_step_soa_mrt_aa(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }
@@ -1840,13 +1832,13 @@ extern "C" __global__ void lbm_step_soa_mrt_aa_ephemeral(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[OPP[i] * N + idx] = f_local[i];
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[OPP[i] * N + dst] = f_local[i];
-        } else {
-            f[i * N + idx] = f_local[i];
+            f[i * N + dst] = f_local[i];
         }
     }
 }

@@ -2060,4 +2060,49 @@ mod tests {
         check("double-double", gain(&velocity, FORCE, false), 1e-5);
         Ok(())
     }
+
+    /// In-place streaming keeps one buffer and gives the bits of the two-buffer kernel.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn in_place_streaming_equals_two_buffer_streaming() -> Result<()> {
+        type New = fn(usize, usize, usize) -> Result<SoaBenchRunner>;
+        let pairs: [(&str, New, New); 2] = [
+            (
+                "FP8 e4m3",
+                SoaBenchRunner::new_fp8_soa_mrt,
+                SoaBenchRunner::new_fp8_soa_mrt_aa,
+            ),
+            (
+                "INT8",
+                SoaBenchRunner::new_int8_soa_mrt,
+                SoaBenchRunner::new_int8_soa_mrt_aa,
+            ),
+        ];
+        let force: Vec<f32> = (0..3 * CELLS)
+            .map(|i| {
+                if i < CELLS && i / N % 2 == 0 {
+                    0.2
+                } else {
+                    0.0
+                }
+            })
+            .collect();
+        for (label, two_buffers, in_place) in pairs {
+            for steps in [4, 5] {
+                let run = |new: New| -> Result<Vec<f32>> {
+                    let mut runner = new(N, N, N)?;
+                    runner.d_force = runner.stream.clone_htod(&force)?;
+                    runner.step_n(steps)?;
+                    Ok(runner.stream.clone_dtoh(&runner.d_u)?)
+                };
+                let (expected, found) = (run(two_buffers)?, run(in_place)?);
+                assert!(
+                    expected[..CELLS].iter().any(|u| *u != expected[0]),
+                    "{label}: uniform"
+                );
+                assert_eq!(found, expected, "{label}, {steps} steps");
+            }
+        }
+        Ok(())
+    }
 }

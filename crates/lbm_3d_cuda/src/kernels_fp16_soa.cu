@@ -328,8 +328,8 @@ __constant__ int OPP_F16S[19] = {
 };
 
 // FP16 i-major SoA A-A MRT kernel: single-buffer, parity-toggled streaming.
-// Even step: read f[i*N+idx], collide, write f[OPP[i]*N+dst].
-// Odd  step: read f[OPP[i]*N+src], collide, write f[i*N+idx].
+// Even step: read f[i*N+idx], collide, write f[OPP[i]*N+idx].
+// Odd  step: read f[OPP[i]*N+src], collide, write f[i*N+dst].
 extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp16_soa_mrt_aa_kernel(
     __half* __restrict__ f,
     float* __restrict__ rho_out,
@@ -425,13 +425,13 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp16_soa_mrt_aa_ke
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[(long long)OPP_F16S[i] * N + idx] = __float2half(f_local[i]);
+        } else {
             int xn = (x + CX_FS[i] + nx) % nx;
             int yn = (y + CY_FS[i] + ny) % ny;
             int zn = (z + CZ_FS[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[(long long)OPP_F16S[i] * N + dst] = __float2half(f_local[i]);
-        } else {
-            f[(long long)i * N + idx] = __float2half(f_local[i]);
+            f[(long long)i * N + dst] = __float2half(f_local[i]);
         }
     }
 }

@@ -223,16 +223,28 @@ fn forced_flow_matches_the_cpu_solver() -> Result<()> {
             [4e-3 * y.sin(), 4e-3 * z.cos(), 4e-3 * x.sin()]
         })
         .collect();
-    let mut cpu = LbmSolver3D::new(N, N, N, TAU);
-    cpu.initialize_uniform(1.0, [0.0; 3]);
-    cpu.set_force_field(force.clone())?;
-    cpu.evolve(STEPS);
-    for (precision, tolerance) in [(Precision::FP32, 2e-6), (Precision::FP64, 1e-7)] {
+    for (precision, mrt, tolerance) in [
+        (Precision::FP32, false, 2e-6),
+        (Precision::FP32, true, 2e-6),
+        (Precision::FP64, false, 1e-7),
+    ] {
+        let mut cpu = if mrt {
+            LbmSolver3D::new_mrt(N, N, N, TAU)
+        } else {
+            LbmSolver3D::new(N, N, N, TAU)
+        };
+        cpu.initialize_uniform(1.0, [0.0; 3]);
+        cpu.set_force_field(force.clone())?;
+        cpu.evolve(STEPS);
         for streaming in STREAMING {
             if precision == Precision::FP64 && !matches!(streaming, Streaming::Push) {
                 continue;
             }
-            let mut gpu = LbmSolver3DCuda::new(N, N, N, TAU, precision)?;
+            let mut gpu = if mrt {
+                LbmSolver3DCuda::new_mrt(N, N, N, TAU, precision)?
+            } else {
+                LbmSolver3DCuda::new(N, N, N, TAU, precision)?
+            };
             select(&mut gpu, streaming);
             gpu.initialize_uniform(1.0, [0.0; 3])?;
             gpu.set_force_field(&force)?;
@@ -243,10 +255,10 @@ fn forced_flow_matches_the_cpu_solver() -> Result<()> {
                 .zip(cpu.u.iter().flatten())
                 .map(|(a, b)| (f64::from(*a) - b).abs())
                 .fold(0.0, f64::max);
-            println!("{precision:?} {streaming:?}: largest difference {largest:.2e}");
+            println!("{precision:?} mrt {mrt} {streaming:?}: largest difference {largest:.2e}");
             assert!(
                 largest < tolerance,
-                "{precision:?} {streaming:?}: {largest}"
+                "{precision:?} mrt {mrt} {streaming:?}: {largest}"
             );
         }
     }

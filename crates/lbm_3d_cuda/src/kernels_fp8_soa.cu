@@ -324,8 +324,8 @@ __constant__ int OPP_F8S[19] = {
 };
 
 // FP8 e4m3 i-major SoA A-A MRT kernel: single-buffer, parity-toggled streaming.
-// Even step: read f[i*N+idx], collide, write f[OPP[i]*N+dst].
-// Odd  step: read f[OPP[i]*N+src], collide, write f[i*N+idx].
+// Even step: read f[i*N+idx], collide, write f[OPP[i]*N+idx].
+// Odd  step: read f[OPP[i]*N+src], collide, write f[i*N+dst].
 extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_soa_mrt_aa_kernel(
     __nv_fp8_storage_t* __restrict__ f,
     float* __restrict__ rho_out,
@@ -421,13 +421,13 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_soa_mrt_aa_ker
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            f[(long long)OPP_F8S[i] * N + idx] = fp8_e4m3_store(f_local[i]);
+        } else {
             int xn = (x + CX_F8S[i] + nx) % nx;
             int yn = (y + CY_F8S[i] + ny) % ny;
             int zn = (z + CZ_F8S[i] + nz) % nz;
             int dst = xn + nx * (yn + ny * zn);
-            f[(long long)OPP_F8S[i] * N + dst] = fp8_e4m3_store(f_local[i]);
-        } else {
-            f[(long long)i * N + idx] = fp8_e4m3_store(f_local[i]);
+            f[(long long)i * N + dst] = fp8_e4m3_store(f_local[i]);
         }
     }
 }
