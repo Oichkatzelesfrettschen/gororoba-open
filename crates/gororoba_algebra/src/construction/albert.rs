@@ -325,13 +325,13 @@ impl AlbertElement {
             .map(|root| mean + root)
     }
 
-    /// High-precision check if the element is a rank-1 projector (idempotent).
-    /// Eigenvalues must be exactly (1, 0, 0) within 80-bit precision.
-    pub fn is_idempotent_x87(&self) -> bool {
-        let eigs = self.eigenvalues_x87();
-        // Check for (0, 0, 1) pattern
-        let eps = 1e-16;
-        eigs[0].abs() < eps && eigs[1].abs() < eps && (eigs[2] - 1.0).abs() < eps
+    /// Whether the element is a primitive idempotent (eigenvalues 0, 0, 1) within `tolerance`.
+    ///
+    /// Decided from T = 1, S = 0 and D = 0: a computed double eigenvalue carries an error near
+    /// the square root of the rounding of D, so the eigenvalues decide it only to about 1e-8.
+    pub fn is_primitive_idempotent(&self, tolerance: f64) -> bool {
+        let (tr, s2, det) = self.characteristic_coefficients();
+        (tr - 1.0).abs() <= tolerance && s2.abs() <= tolerance && det.abs() <= tolerance
     }
 
     /// Direct algebraic check for a primitive idempotent.
@@ -674,6 +674,31 @@ mod tests {
                 "{value} against {expected}"
             );
         }
+    }
+
+    #[test]
+    fn primitive_idempotents_are_recognized() {
+        // v v* for v = (c1, -c2 e_a, c3) of unit length; its entries lie in one complex line.
+        for a in 1..=7 {
+            for k in 1..=9 {
+                let (t, u) = (0.17 * k as f64, 0.11 * (k + a) as f64);
+                let (c1, c2, c3) = (t.cos(), t.sin() * u.cos(), t.sin() * u.sin());
+                let mut x = AlbertElement::zero();
+                x.diag = [c1 * c1, c2 * c2, c3 * c3];
+                x.off[0][a] = -c2 * c3;
+                x.off[1][0] = c1 * c3;
+                x.off[2][a] = c1 * c2;
+                let square = x.jordan_product(&x);
+                for (left, right) in square.diag.iter().zip(&x.diag) {
+                    assert!((left - right).abs() < 1e-15);
+                }
+                assert!(x.is_primitive_idempotent(1e-15));
+                x.diag[0] += 1e-9;
+                assert!(!x.is_primitive_idempotent(1e-15));
+            }
+        }
+        assert!(!AlbertElement::identity().is_primitive_idempotent(1e-15));
+        assert!(!AlbertElement::zero().is_primitive_idempotent(1e-15));
     }
 
     #[test]

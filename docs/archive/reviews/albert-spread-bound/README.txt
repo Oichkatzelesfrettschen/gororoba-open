@@ -16,8 +16,8 @@ middle root m by bisection at 40 digits, delta^2 = N - 3 m^2/4). For X0 = X - tr
 What counts against it: a value off by more than 1e-12, an element outside the bound, or a test that still passes with
 the former determinant term where the list above gives two values.
 
-Result: every value above holds. With the former determinant term put back, four tests of test_albert_algebra.rs and one of
-spin_tomography_core fail.
+Result: every value above holds. With the former determinant term put back on the reviewed head, eight tests fail: six of
+test_albert_algebra.rs, test_singh_delta_squared_tracefree and one of spin_tomography_core.
 
 Tier T3 (over 300 changed lines, most of them derived registry exports).
 
@@ -28,14 +28,18 @@ gemini-4-neon-high on e5b5e3af5, "fix first":
    too. Survives: the solver works on the trace-free part, x87_cubic_roots returns T/3 for a triple root, and both have a test.
 4. I-039 still named the complexified algebra. Survives: its status note carries the correction; the summary keeps its words.
 5. Two tests held bounds that the former determinant passes. Survives: they assert the values of the survey and of the
-   generic element. test_albert_singh_delta_squared_statistics cannot tell the two determinants apart, since the six
-   elements that differ trade places; the other tests do.
+   generic element.
 The complexified pair eigenvalues_x87 and delta_squared_x87 had no caller left and is removed.
 
-opencode-go/iceman-contributor-free on e1501eb9e, "fix first" (the first row of the T3 order was refused, its weekly allowance spent):
+opencode-go/iceman-contributor-free on e1501eb9e, "fix first":
 1. eigenvalues_x87 lost the spread of diag(1e8, 1e8 + 1, 1e8 - 1). Survives: it solves on the trace-free part too, with a test,
    and the doc of x87_cubic_roots states what its guard loses.
 2. test_albert_singh_delta_squared_statistics passes with the former determinant. Survives: it asserts its first element,
    3.396908 against 3.5625 with the former term.
 3. The header of algebra_refutation_audit.rs kept the former reading of C-585. Survives: restated. Its output keys keep their
    names, and its output is byte for byte the retained one.
+
+Advisor on cdf816342, "fix first": the mutation run above, a text of the pull request that names every change, and a check of
+double roots. The last found that is_idempotent_x87 accepts 119 of 441 primitive idempotents: a computed double root is off by
+up to 6e-9, on the former path (5.3e-9) as on the new one, against its bound of 1e-16. It had no caller;
+is_primitive_idempotent(tolerance) replaces it and decides from the three coefficients, with a test.
