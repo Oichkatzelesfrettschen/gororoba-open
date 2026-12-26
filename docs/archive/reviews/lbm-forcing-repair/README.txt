@@ -56,7 +56,8 @@ Findings and dispositions
 28. The original field lies inside both comparison sets in 22 of 24 settings, not in all (Advisor). Fixed.
 29. The source map named no built program, and the locator of C-675 no new evidence (Advisor). Fixed.
 30. The kernel lbm_step_fused_kernel has no caller, and the readout of the program adds half the force at density 1 (agy,
-    first pass). Boundary: the half force is at most 5e-6 of the speed there, so the density does not enter the digits given.
+    first pass). Boundary: by estimate, not measured, the density differs from 1 by at most 3 nu k U, near 6e-4, and the half force
+    is at most 2 percent of the speed, so the speeds change by about 1e-5 of their value.
 31. Dense in-place kernels are periodic and have no walls (beam, second pass). Boundary: true of every dense kernel.
 
 Validation. cargo test -p lbm_3d and -p lbm_3d_cuda with the ignored hardware tests pass on an NVIDIA card with the
