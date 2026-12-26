@@ -1,0 +1,5 @@
+claim_id = "C-201"
+expected_statement = "Iterated product norms:||a^n||=||a||^n = 1.0 EXACTLY at ALL CD dimensions from 4 through 256, for all powers n = 2 through 10. This is a stronger statement than power-associativity (C-142): not only is a^n well-defined, but the norm is exactly preserved under iterated self-multiplication at ALL dimensions, including non-composition dims (16+)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`"
+statement = "Iterated product norms:||a^n||=||a||^n = 1.0 EXACTLY at ALL CD dimensions from 4 through 256, for all powers n = 2 through 10. This is a stronger statement than power-associativity (C-142): not only is a^n well-defined, but the norm is exactly preserved under iterated self-multiplication at ALL dimensions, including non-composition dims (16+)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

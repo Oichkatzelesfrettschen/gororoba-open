@@ -1,0 +1,5 @@
+claim_id = "C-115"
+expected_statement = "The commutator [a,b] and associator A(a,b,c) are asymptotically orthogonal in high-dimensional CD algebras. The perpendicular component of A dominates (>99.7% at dim >= 64)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`"
+statement = "The commutator [a,b] and associator A(a,b,c) are asymptotically orthogonal in high-dimensional CD algebras. The perpendicular component of A dominates (>99.7% at dim >= 64)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

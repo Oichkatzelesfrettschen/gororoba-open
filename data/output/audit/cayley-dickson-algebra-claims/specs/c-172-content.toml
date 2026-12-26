@@ -1,0 +1,5 @@
+claim_id = "C-172"
+expected_statement = "Center Z(A) = full algebra at dim=1,2 (commutative); Z(A) = R*e_0 (dim=1) at dim >= 4. The commutator map z -> [z, e_i] has rank = dim - 1 at dim >= 4, so only real multiples of the identity commute with everything."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`"
+statement = "Center Z(A) = full algebra at dim=1,2 (commutative); Z(A) = R*e_0 (dim=1) at dim >= 4. The commutator map z -> [z, e_i] has rank = dim - 1 at dim >= 4, so only real multiples of the identity commute with everything."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

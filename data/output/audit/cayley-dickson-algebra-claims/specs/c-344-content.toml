@@ -1,0 +1,5 @@
+claim_id = "C-344"
+expected_statement = "Trilinear associativity: Re((ab)c) = Re(a(bc)) at ALL CD dims 2-256. The scalar triple product is associative even when the algebra is not. This is a reconfirmation of C-307 from a different experiment. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`"
+statement = "Trilinear associativity: Re((ab)c) = Re(a(bc)) at ALL CD dims 2-256. The scalar triple product is associative even when the algebra is not. This is a reconfirmation of C-307 from a different experiment. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

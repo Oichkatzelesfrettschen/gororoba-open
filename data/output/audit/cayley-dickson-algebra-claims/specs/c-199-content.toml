@@ -1,0 +1,5 @@
+claim_id = "C-199"
+expected_statement = "Left/right alternative laws a(ab) = (aa)b and (ba)a = b(aa) hold EXACTLY at dim <= 8. Both fail symmetrically at dim >= 16 (left mean = right mean to within 1%). Left inverse property a^{-1}(ab) = b also holds exactly at dim <= 8 and fails at dim >= 16 with the same defect magnitude as the alternative laws."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v25.py`, `data/csv/cd_algebraic_experiments_v25.json`"
+statement = "Left/right alternative laws a(ab) = (aa)b and (ba)a = b(aa) hold EXACTLY at dim <= 8. Both fail symmetrically at dim >= 16 (left mean = right mean to within 1%). Left inverse property a^{-1}(ab) = b also holds exactly at dim <= 8 and fails at dim >= 16 with the same defect magnitude as the alternative laws."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-297"
+expected_statement = "Product of conjugates: conj(a)*conj(b) = conj(ba) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is equivalent to the anti-automorphism property (C-293) but tested in the reverse direction. Both orderings of the anti-automorphism identity are verified."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+statement = "Product of conjugates: conj(a)*conj(b) = conj(ba) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This is equivalent to the anti-automorphism property (C-293) but tested in the reverse direction. Both orderings of the anti-automorphism identity are verified."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

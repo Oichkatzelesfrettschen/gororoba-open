@@ -1,0 +1,5 @@
+claim_id = "C-240"
+expected_statement = "Adjoint map T_a(x) = a*x*conj(a) is an isometry (||T_a(x)||=||x||) EXACTLY at dim<=8. At dim>=16, T_a distorts norms: mean ratio 1.13 (dim=16) growing to 1.38 (dim=128). The adjoint/inner automorphism preserves the norm only in composition algebras."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`"
+statement = "Adjoint map T_a(x) = a*x*conj(a) for unit a is an isometry (||T_a(x)||=||x||) EXACTLY at dim<=8. At dim>=16, T_a distorts norms: mean ratio 1.13 (dim=16) growing to 1.37 (dim=128). The adjoint/inner automorphism preserves the norm only in composition algebras."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-397"
+expected_statement = "Zero divisor existence: no zero divisors among diagonal 2-blades at dim<=8. At dim>=16, zero divisors exist (found by systematic search). Best product norm at dim<=8 is exactly 2.0 (minimum nonzero). This reconfirms C-002 and C-003 with explicit construction."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Zero divisor existence: no zero divisors among diagonal 2-blades at dim<=8. At dim>=16, zero divisors exist (found by systematic search). Best product norm at dim<=8 is exactly 2.0 (minimum nonzero). This reconfirms C-002 and C-003 with explicit construction."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

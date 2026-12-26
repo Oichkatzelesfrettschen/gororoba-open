@@ -1,0 +1,5 @@
+claim_id = "C-268"
+expected_statement = "Quadratic identity: x^2 - 2*Re(x)*x +||x||^2*e_0 = 0 holds EXACTLY at ALL CD dims 2-256. Every CD element satisfies a degree-2 minimal polynomial over R. This makes all CD algebras \"quadratic algebras\" -- each element is a root of t^2 - 2*Re(x)*t +||x||^2 = 0."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`"
+statement = "Quadratic identity: x^2 - 2*Re(x)*x +||x||^2*e_0 = 0 holds EXACTLY at ALL CD dims 2-256. Every CD element has a minimal polynomial of degree at most 2 over R. This makes all CD algebras \"quadratic algebras\" -- each element is a root of t^2 - 2*Re(x)*t +||x||^2 = 0."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

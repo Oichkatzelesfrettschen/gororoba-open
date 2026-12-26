@@ -1,0 +1,202 @@
+   4 C-322 (aa)b-a(ab)                  1.174e-15 1.541e-14
+   4 C-327 a(b(ac))-((ab)a)c            2.832e-15 4.494e-14
+   4 C-347 Jacobi                       2.383e-15 2.935e-14
+   4 C-348 (ab)(ca)-a((bc)a)            2.825e-15 3.481e-14
+   4 C-351 ((ab)c)b-a(b(cb))            2.775e-15 3.826e-14
+   4 C-353 J-6A                         6.472e-15 4.966e-14
+   4 C-356 A(ab,a,ba)                   5.944e-15 1.705e-13
+   4 C-356 A(ab,ba,a)                   6.066e-15 1.82e-13
+   4 C-356 A(ab a, a ba, ab ba)         7.03e-13 1.169e-10
+   4 C-364 inverse                      9.637e-17 2.539e-15
+   4 C-365 a(b(ac))-(a(ba))c            2.807e-15 4.395e-14
+   4 C-370 ((ab)c)b-a(b(cb))            2.775e-15 3.826e-14
+   4 C-243 N(ab)-N(a)N(b)               3.271e-15 8.527e-14
+   4 C-157 C-385 Jacobi, unit           3.519e-16 1.748e-15
+   4 C-157 Jacobi over first bracket    3.685e-16 1.286e-14
+   4 C-146 Leibniz over |D(xy)|         3.79e-16 1.267e-14
+   4 C-190 left Bol, unit               1.926e-16 5.467e-16
+   4 C-190 right Bol, unit              1.945e-16 5.034e-16
+   4 C-270 C-170 associator, unit       1.594e-16 4.775e-16
+   4 C-179 least |uv|                   1 1
+   4 C-328 a2a3-a5                      1.149e-14 5.43e-13
+   4 C-328 a3a3-a6                      3.866e-14 2.612e-12
+   4 C-319 flexible                     1.06e-15 1.07e-14
+   4 C-321 C-355 quadratic, unit        1.181e-16 4.71e-16
+   4 C-155 (xy)x2-x(yx2), unit          1.583e-16 4.628e-16
+   4 C-231 A(c,b,a)+A(a,b,c)            1.393e-15 1.084e-14
+   4 C-286 a conj(a)-|a|2               3.448e-16 3.662e-15
+   4 C-285 |u^256|-1                    1.511e-14 7.172e-14
+   4 C-189 mean |Re eigenvalue| of T    0 0
+   8 C-322 (aa)b-a(ab)                  4.776e-15 3.117e-14
+   8 C-327 a(b(ac))-((ab)a)c            1.615e-14 1.032e-13
+   8 C-347 Jacobi                       136.8 727.5
+   8 C-348 (ab)(ca)-a((bc)a)            1.625e-14 1.235e-13
+   8 C-351 ((ab)c)b-a(b(cb))            1.613e-14 1.087e-13
+   8 C-353 J-6A                         3.079e-14 1.843e-13
+   8 C-356 A(ab,a,ba)                   5.174e-14 6.285e-13
+   8 C-356 A(ab,ba,a)                   5.207e-14 5.149e-13
+   8 C-356 A(ab a, a ba, ab ba)         1.859e-11 9.313e-10
+   8 C-364 inverse                      4.078e-17 2.43e-16
+   8 C-365 a(b(ac))-(a(ba))c            1.601e-14 1.012e-13
+   8 C-370 ((ab)c)b-a(b(cb))            1.613e-14 1.087e-13
+   8 C-243 N(ab)-N(a)N(b)               1.289e-14 2.274e-13
+   8 C-157 C-385 Jacobi, unit           6.618 11.55
+   8 C-157 Jacobi over first bracket    2.408 3
+   8 C-146 Leibniz over |D(xy)|         4.833e-16 2.358e-15
+   8 C-190 left Bol, unit               2.678e-16 6.396e-16
+   8 C-190 right Bol, unit              2.686e-16 6.608e-16
+   8 C-270 C-170 associator, unit       1.103 1.926
+   8 C-179 least |uv|                   1 1
+   8 C-328 a2a3-a5                      5.929e-14 1.596e-12
+   8 C-328 a3a3-a6                      2.425e-13 1.21e-11
+   8 C-319 flexible                     4.456e-15 2.405e-14
+   8 C-321 C-355 quadratic, unit        1.364e-16 6.668e-16
+   8 C-155 (xy)x2-x(yx2), unit          2.288e-16 5.29e-16
+   8 C-231 A(c,b,a)+A(a,b,c)            6.223e-15 2.717e-14
+   8 C-286 a conj(a)-|a|2               1.049e-15 7.216e-15
+   8 C-285 |u^256|-1                    1.568e-14 7.35e-14
+   8 C-189 mean |Re eigenvalue| of T    7.077e-17 1.588e-16
+  16 C-322 (aa)b-a(ab)                  32.7 153.3
+  16 C-327 a(b(ac))-((ab)a)c            195 843.6
+  16 C-347 Jacobi                       447.2 1522
+  16 C-348 (ab)(ca)-a((bc)a)            194.4 785.4
+  16 C-351 ((ab)c)b-a(b(cb))            194.8 908.7
+  16 C-353 J-6A                         166.4 575.9
+  16 C-356 A(ab,a,ba)                   295.1 3030
+  16 C-356 A(ab,ba,a)                   636.5 6459
+  16 C-356 A(ab a, a ba, ab ba)         6.979e+05 6.26e+07
+  16 C-364 inverse                      0.01005 0.1296
+  16 C-365 a(b(ac))-(a(ba))c            195 843.6
+  16 C-370 ((ab)c)b-a(b(cb))            194.8 908.7
+  16 C-243 N(ab)-N(a)N(b)               35.85 408.9
+  16 C-157 C-385 Jacobi, unit           7.341 13.28
+  16 C-157 Jacobi over first bracket    2.238 4.221
+  16 C-146 Leibniz over |D(xy)|         1.194 3.613
+  16 C-190 left Bol, unit               0.7876 1.486
+  16 C-190 right Bol, unit              0.7892 1.425
+  16 C-270 C-170 associator, unit       1.313 2.512
+  16 C-179 least |uv|                   0.5868 0.5868
+  16 C-328 a2a3-a5                      3.976e-13 4.831e-12
+  16 C-328 a3a3-a6                      2.222e-12 3.454e-11
+  16 C-319 flexible                     1.796e-14 8.094e-14
+  16 C-321 C-355 quadratic, unit        1.626e-16 6.707e-16
+  16 C-155 (xy)x2-x(yx2), unit          3.126e-16 6.639e-16
+  16 C-231 A(c,b,a)+A(a,b,c)            2.466e-14 7.812e-14
+  16 C-286 a conj(a)-|a|2               2.717e-15 1.465e-14
+  16 C-285 |u^256|-1                    1.698e-14 8.549e-14
+  16 C-189 mean |Re eigenvalue| of T    0.1289 0.2586
+  32 C-322 (aa)b-a(ab)                  134.8 423.3
+  32 C-327 a(b(ac))-((ab)a)c            1222 4747
+  32 C-347 Jacobi                       1292 3404
+  32 C-348 (ab)(ca)-a((bc)a)            1219 4029
+  32 C-351 ((ab)c)b-a(b(cb))            1221 3297
+  32 C-353 J-6A                         669.7 1772
+  32 C-356 A(ab,a,ba)                   1987 1.669e+04
+  32 C-356 A(ab,ba,a)                   6296 4.134e+04
+  32 C-356 A(ab a, a ba, ab ba)         3.624e+07 8.79e+08
+  32 C-364 inverse                      0.004961 0.0368
+  32 C-365 a(b(ac))-(a(ba))c            1222 4747
+  32 C-370 ((ab)c)b-a(b(cb))            1221 3297
+  32 C-243 N(ab)-N(a)N(b)               150.4 1122
+  32 C-157 C-385 Jacobi, unit           7.315 12.6
+  32 C-157 Jacobi over first bracket    2.032 4.104
+  32 C-146 Leibniz over |D(xy)|         1.52 3.604
+  32 C-190 left Bol, unit               1.214 2.191
+  32 C-190 right Bol, unit              1.213 2.116
+  32 C-270 C-170 associator, unit       1.378 2.321
+  32 C-179 least |uv|                   0.6276 0.6276
+  32 C-328 a2a3-a5                      2.107e-12 1.547e-11
+  32 C-328 a3a3-a6                      1.758e-11 1.531e-10
+  32 C-319 flexible                     5.305e-14 1.375e-13
+  32 C-321 C-355 quadratic, unit        1.616e-16 5.613e-16
+  32 C-155 (xy)x2-x(yx2), unit          3.31e-16 5.68e-16
+  32 C-231 A(c,b,a)+A(a,b,c)            7.329e-14 1.971e-13
+  32 C-286 a conj(a)-|a|2               4.544e-15 2.154e-14
+  32 C-285 |u^256|-1                    1.693e-14 6.972e-14
+  32 C-189 mean |Re eigenvalue| of T    0.1799 0.2794
+  64 C-322 (aa)b-a(ab)                  442.7 939.5
+  64 C-327 a(b(ac))-((ab)a)c            5898 1.171e+04
+  64 C-347 Jacobi                       3626 6850
+  64 C-348 (ab)(ca)-a((bc)a)            5872 1.173e+04
+  64 C-351 ((ab)c)b-a(b(cb))            5918 1.222e+04
+  64 C-353 J-6A                         2185 3737
+  64 C-356 A(ab,a,ba)                   1.02e+04 4.774e+04
+  64 C-356 A(ab,ba,a)                   4.595e+04 1.6e+05
+  64 C-356 A(ab a, a ba, ab ba)         1.289e+09 2.053e+10
+  64 C-364 inverse                      0.002003 0.008214
+  64 C-365 a(b(ac))-(a(ba))c            5898 1.171e+04
+  64 C-370 ((ab)c)b-a(b(cb))            5918 1.222e+04
+  64 C-243 N(ab)-N(a)N(b)               509.5 2207
+  64 C-157 C-385 Jacobi, unit           7.179 11.77
+  64 C-157 Jacobi over first bracket    1.905 2.835
+  64 C-146 Leibniz over |D(xy)|         1.63 2.598
+  64 C-190 left Bol, unit               1.457 2.114
+  64 C-190 right Bol, unit              1.458 2.633
+  64 C-270 C-170 associator, unit       1.397 2.099
+  64 C-179 least |uv|                   0.7794 0.7794
+  64 C-328 a2a3-a5                      1.159e-11 4.712e-11
+  64 C-328 a3a3-a6                      1.394e-10 5.47e-10
+  64 C-319 flexible                     1.512e-13 2.833e-13
+  64 C-321 C-355 quadratic, unit        1.526e-16 4.543e-16
+  64 C-155 (xy)x2-x(yx2), unit          3.453e-16 4.863e-16
+  64 C-231 A(c,b,a)+A(a,b,c)            2.091e-13 3.455e-13
+  64 C-286 a conj(a)-|a|2               8.497e-15 4.269e-14
+  64 C-285 |u^256|-1                    1.638e-14 6.539e-14
+  64 C-189 mean |Re eigenvalue| of T    0.2165 0.2859
+ 128 C-322 (aa)b-a(ab)                  1354 2328
+ 128 C-327 a(b(ac))-((ab)a)c            2.598e+04 4.605e+04
+ 128 C-347 Jacobi                       1.008e+04 1.555e+04
+ 128 C-348 (ab)(ca)-a((bc)a)            2.591e+04 4.323e+04
+ 128 C-351 ((ab)c)b-a(b(cb))            2.564e+04 4.41e+04
+ 128 C-353 J-6A                         6611 1.087e+04
+ 128 C-356 A(ab,a,ba)                   4.638e+04 2.078e+05
+ 128 C-356 A(ab,ba,a)                   2.984e+05 7.065e+05
+ 128 C-356 A(ab a, a ba, ab ba)         3.637e+10 3.354e+11
+ 128 C-364 inverse                      0.0007163 0.002569
+ 128 C-365 a(b(ac))-(a(ba))c            2.598e+04 4.605e+04
+ 128 C-370 ((ab)c)b-a(b(cb))            2.564e+04 4.41e+04
+ 128 C-243 N(ab)-N(a)N(b)               1492 6205
+ 128 C-157 C-385 Jacobi, unit           7.041 9.49
+ 128 C-157 Jacobi over first bracket    1.814 2.466
+ 128 C-146 Leibniz over |D(xy)|         1.689 2.421
+ 128 C-190 left Bol, unit               1.597 2.336
+ 128 C-190 right Bol, unit              1.586 2.146
+ 128 C-270 C-170 associator, unit       1.404 2.089
+ 128 C-179 least |uv|                   0.8594 0.8594
+ 128 C-328 a2a3-a5                      6.442e-11 1.423e-10
+ 128 C-328 a3a3-a6                      1.136e-09 3.146e-09
+ 128 C-319 flexible                     4.289e-13 7.08e-13
+ 128 C-321 C-355 quadratic, unit        1.443e-16 4.52e-16
+ 128 C-155 (xy)x2-x(yx2), unit          3.527e-16 4.425e-16
+ 128 C-231 A(c,b,a)+A(a,b,c)            5.919e-13 8.548e-13
+ 128 C-286 a conj(a)-|a|2               1.599e-14 5.707e-14
+ 128 C-285 |u^256|-1                    1.575e-14 7.661e-14
+ 256 C-322 (aa)b-a(ab)                  3977 5889
+ 256 C-327 a(b(ac))-((ab)a)c            1.086e+05 1.431e+05
+ 256 C-347 Jacobi                       2.865e+04 3.756e+04
+ 256 C-348 (ab)(ca)-a((bc)a)            1.092e+05 1.514e+05
+ 256 C-351 ((ab)c)b-a(b(cb))            1.078e+05 1.519e+05
+ 256 C-353 J-6A                         1.941e+04 2.533e+04
+ 256 C-356 A(ab,a,ba)                   1.902e+05 5.24e+05
+ 256 C-356 A(ab,ba,a)                   1.831e+06 3.357e+06
+ 256 C-356 A(ab a, a ba, ab ba)         9.516e+11 6.275e+12
+ 256 C-364 inverse                      0.0002604 0.001375
+ 256 C-365 a(b(ac))-(a(ba))c            1.086e+05 1.431e+05
+ 256 C-370 ((ab)c)b-a(b(cb))            1.078e+05 1.519e+05
+ 256 C-243 N(ab)-N(a)N(b)               4385 1.644e+04
+ 256 C-157 C-385 Jacobi, unit           7.034 8.435
+ 256 C-157 Jacobi over first bracket    1.771 2.116
+ 256 C-146 Leibniz over |D(xy)|         1.709 2.061
+ 256 C-190 left Bol, unit               1.659 1.996
+ 256 C-190 right Bol, unit              1.661 2.335
+ 256 C-270 C-170 associator, unit       1.419 1.686
+ 256 C-179 least |uv|                   0.8497 0.8497
+ 256 C-328 a2a3-a5                      3.787e-10 6.533e-10
+ 256 C-328 a3a3-a6                      9.404e-09 1.956e-08
+ 256 C-319 flexible                     1.249e-12 1.638e-12
+ 256 C-321 C-355 quadratic, unit        1.465e-16 4.495e-16
+ 256 C-155 (xy)x2-x(yx2), unit          3.632e-16 4.268e-16
+ 256 C-231 A(c,b,a)+A(a,b,c)            1.701e-12 2.199e-12
+ 256 C-286 a conj(a)-|a|2               3.128e-14 1.706e-13
+ 256 C-285 |u^256|-1                    1.734e-14 7.061e-14
+C-158 residual |x2-x| of e0/2 and (e0+e1)/2: 0.25 0.5

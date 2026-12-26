@@ -1,0 +1,5 @@
+claim_id = "C-154"
+expected_statement = "Artin's theorem: any 2-generated subalgebra is associative at dim=4 and dim=8 (alternative algebras). Fails at dim >= 16 with max associator norm > 1.0. Mean associator norm grows with dim beyond the Hurwitz boundary."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`"
+statement = "Artin's theorem: any 2-generated subalgebra is associative at dim=4 and dim=8 (alternative algebras). Fails at dim >= 16 with max associator norm > 1.0. Mean associator norm grows with dim beyond the Hurwitz boundary."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

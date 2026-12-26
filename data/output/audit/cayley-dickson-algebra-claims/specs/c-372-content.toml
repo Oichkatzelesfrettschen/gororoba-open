@@ -1,0 +1,5 @@
+claim_id = "C-372"
+expected_statement = "N-fold associator growth: at dim<=4 (associative algebras), all n-fold nested associators vanish exactly. At dim>=8, n-fold associators are generically nonzero with max ratio ~1.8-2.8 relative to product norms. The ratio does NOT grow with n (3,4,5-fold give similar magnitudes)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`"
+statement = "N-fold associator growth: at dim<=4 (associative algebras), all n-fold nested associators vanish exactly. At dim>=8, n-fold associators are generically nonzero with max ratio ~1.8-2.8 relative to product norms. The ratio does NOT grow with n (3,4,5-fold give similar magnitudes). Here the n-fold associator is the difference of the two outer bracketings of the product; associators nested in each other grow with n."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

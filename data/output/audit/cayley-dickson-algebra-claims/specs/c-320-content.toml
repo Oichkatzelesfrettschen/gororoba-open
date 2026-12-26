@@ -1,0 +1,5 @@
+claim_id = "C-320"
+expected_statement = "Jordan identity: (a^2*b)*a = a^2*(b*a) holds EXACTLY at ALL CD dims 4-128. This is the right Jordan identity, which follows from power-associativity and flexibility. Max diff stays <5e-16 at all dims. This is stronger than general power-associativity -- it constrains how squares interact with arbitrary elements. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`"
+statement = "Jordan identity: (a^2*b)*a = a^2*(b*a) holds EXACTLY at ALL CD dims 4-128. This is the right Jordan identity, which follows from flexibility with the quadratic identity. This is stronger than general power-associativity -- it constrains how squares interact with arbitrary elements. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

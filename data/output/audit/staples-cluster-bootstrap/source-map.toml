@@ -1,0 +1,29 @@
+schema_version = 1
+claims = ["C-1628", "C-1629", "C-1632", "C-1633"]
+purpose = "Five result files of experiment E-239 (2026-07-18) that stood in the ignored part of data/output, kept so the claims that cite them can be read against them."
+formal_evidence_layer = "implementation_conformance"
+
+[[input]]
+path = "data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_chperm.json"
+sha256 = "818b56db07a3a56797ef89c52f5d86dd169e3abc1361b8dcee7701a29d765dcf"
+
+[[input]]
+path = "data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_cumrot6.json"
+sha256 = "2ac2524e4c1dbdc32c530241018d3ffa81d5906326ef8eb215bbd06c1b19c811"
+
+[[input]]
+path = "data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_maxrot6.json"
+sha256 = "8f32abfe7309f18c7aabe04dc56cbc3579eb546804f88a03486b765728e74ffc"
+
+[[input]]
+path = "data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_rot.json"
+sha256 = "6466df229a26540dd87af7246e1f8908d7a0cad78f3047dba5a19b2395e5bb15"
+
+[[input]]
+path = "data/output/audit/staples-cluster-bootstrap/staples_cluster_bootstrap_assoc_vs_scram.json"
+sha256 = "02a1d4bce20f64e7cd295499c69f619dc4b2887a0bb4cc0ae472bee68a98fb73"
+
+[scope]
+agreement = "Every bootstrap figure in the four statements equals the retained value at the printed precision: sample, positive and file counts, pooled ROC-AUC, bulk and stratum differences, simultaneous margins and their intervals."
+not_held = ["The score table behind the files (5.1 GB) is not in the repository.", "C-1628: the counts of the superseded match list (836 rows, 834 parsed, 21 days listed twice) are in none of the five files.", "C-1628: the count of 815 unique days; the files record 813 days with a parsed row.", "C-1632: the generator and seed of the scramble and its count of 1848 terms.", "C-1633: the channel permutation [1,2,0]."]
+rerun = "None. The files are the recorded output of the run."

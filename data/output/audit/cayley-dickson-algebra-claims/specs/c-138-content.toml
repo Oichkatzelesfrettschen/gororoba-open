@@ -1,0 +1,5 @@
+claim_id = "C-138"
+expected_statement = "3-generated subalgebras become non-associative at dim=8 (octonions), while 2-generated subalgebras (Artin's theorem) fail at dim=16. A(x,y,xz)/A(x,y,z) ratio ~ 1.0, indicating mixed 3-gen associators are comparable to pure 3-gen."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "3-generated subalgebras become non-associative at dim=8 (octonions), while 2-generated subalgebras (Artin's theorem) fail at dim=16. A(x,y,xz)/A(x,y,z) ratio ~ 1.0, indicating mixed 3-gen associators are comparable to pure 3-gen."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

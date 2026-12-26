@@ -1,0 +1,102 @@
+Pilot group of the 273 algebra claims: exact identities, dimension thresholds and structure counts.
+Written before any code of the census ran.
+
+Method. Each identity is a polynomial identity in the coordinates of its elements. It is evaluated at random residues modulo the prime
+2^61 - 1, with the sign rule cd_basis_mul_sign_iter. An identity of degree at most 40 that fails over the integers survives one trial
+with probability at most 40 / 2^61, so a pass at a dimension settles that dimension; a nonzero value is a certain failure. Dimensions 2 to
+256, some rows to 64. A failure at 16 passes to every larger dimension, since each algebra stands in the next as a subalgebra.
+
+Rows, with the largest dimension at which each is predicted to hold (0: every tested dimension), and the claims that rest on it:
+  commutative	2	C-098
+  associative	4	C-098 C-138 C-270 C-331 C-366
+  left_alternative	8	C-098 C-167 C-199 C-233 C-255 C-279 C-322 C-350 C-383
+  right_alternative	8	C-167 C-199 C-238 C-279 C-323 C-382
+  flexible	0	C-098 C-100 C-107 C-111 C-125 C-166 C-208 C-211 C-266 C-319
+  quadratic	0	C-268 C-291 C-321 C-355
+  conjugate_reversal	0	C-193 C-297 C-357 C-398
+  conjugate_involution	0	C-375
+  norm_form	0	C-243 C-244 C-286 C-304 C-333 C-341 C-362 C-375
+  composition	8	C-136 C-141 C-149 C-164 C-185 C-195 C-204 C-207 C-220 C-243 C-258 C-281 C-289 C-317 C-326 C-340 C-374 C-387
+  composition_polar	8	C-180 C-378 C-415 C-396
+  adjoint_left	0	C-313 C-359 C-395
+  real_part_commutes	0	C-159 C-230 C-303 C-361
+  real_part_associates	0	C-307 C-344
+  real_part_cyclic	0	C-345
+  real_part_form	0	C-232 C-287 C-386
+  associator_reversal	0	C-153 C-231
+  associator_conjugate	0	C-153
+  associator_imaginary	0	C-140
+  associator_swap_12	8	C-147 C-182 C-237 C-290
+  associator_swap_23	8	C-182 C-237 C-311
+  associator_form_alternates	8	C-260
+  moufang_left	8	C-111 C-160 C-267 C-327
+  moufang_middle	8	C-160 C-198 C-236 C-299 C-348 C-388
+  moufang_right	8	C-160 C-351 C-370
+  bol_left	8	C-190 C-292 C-365
+  bol_c250	8	C-250
+  jordan_identity	0	C-118 C-320 C-384
+  jordan_identity_right	0	C-155
+  jordan_product_identity	0	C-127 C-210 C-275
+  jordan_product_associates	2	C-210
+  jordan_triple_symmetric	0	C-276
+  power_associative	0	C-098 C-111 C-114 C-142 C-215 C-226 C-328 C-377
+  power_norm	0	C-173 C-179 C-201 C-239 C-269 C-278 C-285 C-330 C-346
+  power_real_part_recurrence	0	C-312
+  imaginary_square	0	C-334 C-339
+  real_part_of_square	0	C-342
+  jacobi	4	C-157 C-183 C-247 C-347 C-385
+  jacobi_six_associators	8	C-247 C-353
+  associator_cyclic_sum	8	C-295
+  derivation_c265	8	C-265
+  derivation_c146	8	C-146
+  artin_ab	8	C-154 C-196 C-245 C-271 C-332 C-356
+  artin_ba	8	C-196 C-245
+  artin_mid	8	C-196 C-245
+  artin_left	8	C-196
+  malcev_c352	8	C-352
+  malcev_c184	8	C-184
+  inverse_reversal	8	C-263 C-308 C-364
+  left_inverse	8	C-199
+  left_operator_quadratic	8	C-316
+  left_representation	4	C-380
+  right_representation	4	C-389
+  left_right_commute	4	C-174 C-331 C-366
+  intertwining	0	C-296 C-305
+  adjoint_map_norm	8	C-240
+  flexible_product_norm	8	C-306
+  commutator_split	0	C-241 C-248 C-300
+  associator_parts_split	0	C-147
+  polarization	0	C-274 C-314 C-315 C-363
+  real_imaginary_split	0	C-338 C-349
+  trace_left	0	C-219 C-298 C-336
+  trace_right	0	C-214 C-219
+  trace_commutator	0	C-272
+  frobenius_left	0	C-229 C-379 C-093
+  frobenius_right	0	C-249
+  basis_squares	0	C-277
+  subalgebra_closed	0	C-282
+  quaternion_subalgebra	0	C-188
+  quadratic_representation_endomorphism	1	C-181
+  fundamental_formula	1	C-181
+  idempotent_only_trivial	0	C-158 C-399
+
+Structure counts:
+  nucleus: the whole algebra to 4, the scalars from 8.   center: the whole algebra at 2, the scalars from 4.
+  span of commutators and of associators: the imaginary part.   commutant of a generic element: dimension 2.
+  kernel of c -> A(a,b,c), a and b generic: 4 at 8 and 2 from 16.   basis elements m with (ma)(bm) = m((ab)m) for generic a, b: all to 8, 2 from 16.
+  subalgebra of two generic elements: 4 at 4 and 8; at 16 and 32 either C-177 (all of the algebra) or C-227 (6) or neither can be right.
+  Prediction: neither 16 nor 6 but 8 at every dimension from 16, since the two elements and the newest unit are not all in it.
+
+Against: any row that fails at a dimension where it is predicted to hold, or holds beyond it.
+
+Claims expected to fail as worded although their identity holds:
+  C-195, C-326: the constant k with |ab| <= k|a||b| is not 1.2 falling to 1. The product (e_i + e_j)(e_k + e_l) of a sedenion pair reaches sqrt 2, and
+    the largest value cannot fall with the dimension, since each algebra stands in the next. The figures are sample maxima.
+  C-335: |a^2 - b^2| = |a - b|(|a| + |b|) for b = -a/2 at every dimension, so the least constant is 1 and does not fall.
+  C-235: left multiplication by a generic unit is invertible at 64; a small determinant is no singularity.
+  C-143: L_a is not always of full rank for unit a from 16 on; zero divisors are the counterexample.
+  C-164: products of unit vectors are not kept in [0.5, 2.0] from 16 on; zero divisors give 0. True of the sample alone.
+  C-153: at dimension 4 both forms hold, since every associator is 0; the sentence that the direct form fails there is wrong.
+  C-177, C-227: at least one is false, since they contradict each other.
+  C-112 and C-122 give one limit two values; C-113 and C-121 give one limit two values, pi/2 and 3/2.
+Sampled figures in these claims are outside this group and stay open.

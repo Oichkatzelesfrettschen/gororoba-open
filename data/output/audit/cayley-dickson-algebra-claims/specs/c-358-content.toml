@@ -1,0 +1,5 @@
+claim_id = "C-358"
+expected_statement = "Associator norm scaling: ||[a,b,c]||^2 / (||a||^2*||b||^2*||c||^2) is zero at dim=4 (associative), nonzero at dim>=8, and converges to ~2.0 as dim -> infinity with decreasing CV (concentration of measure). Mean ratio: 1.29 (dim=8), 1.79 (dim=16), 2.01 (dim=256)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Associator norm scaling: ||[a,b,c]||^2 / (||a||^2*||b||^2*||c||^2) is zero at dim=4 (associative), nonzero at dim>=8, and converges to ~2.0 as dim -> infinity with decreasing CV (concentration of measure). Mean ratio: 1.31 (dim=8), 1.80 (dim=16), 1.999 (dim=256), by the exact formula 2 - 56/D^2 + 96/D^3."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

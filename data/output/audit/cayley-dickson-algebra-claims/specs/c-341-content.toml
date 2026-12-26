@@ -1,0 +1,5 @@
+claim_id = "C-341"
+expected_statement = "Right norm identity: Re(a*conj(a)) = ||a||^2 at ALL CD dims 2-256. Since a*conj(a) = ||a||^2*e_0 (both orderings give the same scalar), Re = ||a||^2. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`"
+statement = "Right norm identity: Re(a*conj(a)) = ||a||^2 at ALL CD dims 2-256. Since a*conj(a) = ||a||^2*e_0 (both orderings give the same scalar), Re = ||a||^2. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-343"
+expected_statement = "Determinant of L_a: |det(L_a)|= ||a||^dim iff dim<=8 (composition algebras). At dim<=8, L_a is a scaled orthogonal matrix, so all eigenvalue magnitudes equal ||a||and det = ||a||^dim. At dim>=16, eigenvalue magnitudes spread (C-329) and the determinant deviates: relative error ~0.23-0.31 in log space."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`"
+statement = "Determinant of L_a: |det(L_a)|= ||a||^dim iff dim<=8 (composition algebras). At dim<=8, L_a is a scaled orthogonal matrix, so all eigenvalue magnitudes equal ||a||and det = ||a||^dim. At dim>=16, eigenvalue magnitudes spread (C-329) and the determinant deviates: the mean relative error of log|det L_a| is 0.09 (dim=16), 0.15 (dim=32) and 0.17 (dim=64) for normal entries."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

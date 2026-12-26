@@ -1,0 +1,5 @@
+claim_id = "C-226"
+expected_statement = "Power-associativity a^m * a^n = a^(m+n) holds EXACTLY at ALL CD dims 4-256 for all 10 pairs (m,n) with m+n <= 5. Max deviation < 1e-10 (machine epsilon). This extends C-142 and C-215 with an exhaustive low-order check covering all groupings through fifth power."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`"
+statement = "Power-associativity a^m * a^n = a^(m+n) holds EXACTLY at ALL CD dims 4-256 for all 10 pairs (m,n) with m+n <= 5. Max deviation < 1e-10 (machine epsilon). This extends C-142 and C-215 with an exhaustive low-order check covering all groupings through fifth power."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

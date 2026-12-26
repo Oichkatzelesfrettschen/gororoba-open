@@ -1,0 +1,5 @@
+claim_id = "C-252"
+expected_statement = "Commutator algebra dimension: span{[e_i, e_j]} has rank 0 at dim=2 (commutative), and rank dim-1 at dim>=4. The commutators span ALL imaginary directions at every non-commutative CD dimension."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+statement = "Commutator algebra dimension: span{[e_i, e_j]} has rank 0 at dim=2 (commutative), and rank dim-1 at dim>=4. The commutators span ALL imaginary directions at every non-commutative CD dimension."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

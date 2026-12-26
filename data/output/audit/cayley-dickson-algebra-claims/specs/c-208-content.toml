@@ -1,0 +1,5 @@
+claim_id = "C-208"
+expected_statement = "Flexible nucleus is FULL at ALL CD dimensions (4-64 tested): every basis element e_i satisfies (x*e_i)*x = x*(e_i*x) for all x. This is a stronger restatement of universal flexibility (C-166) from the basis-element perspective. The flexible nucleus equals the entire algebra at all dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`"
+statement = "Flexible nucleus is FULL at ALL CD dimensions (4-64 tested): every basis element e_i satisfies (x*e_i)*x = x*(e_i*x) for all x. This is a stronger restatement of universal flexibility (C-166) from the basis-element perspective. The flexible nucleus equals the entire algebra at all dims."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

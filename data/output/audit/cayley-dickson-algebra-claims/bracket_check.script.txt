@@ -1,0 +1,12 @@
+"""C-126: [[A1,A2],A3] and its Jacobi sum for three associators of nine independent unit vectors. PCG64 seed 37. An earlier version in
+reader_checks reused two vectors; its figures, 1.99 to 2.08, are withdrawn."""
+import numpy as np
+from pathlib import Path
+here = Path(__file__); src = next(p for p in (here.with_name('sampled_figures.py'), here.with_name('sampled_figures.script.txt')) if p.exists())
+ns={'__file__':str(here)}; exec(src.read_text().split('res = {}')[0],ns); m,n=ns['mul'],ns['n']; rng=np.random.default_rng(37)
+A=lambda x,y,z:m(m(x,y),z)-m(x,m(y,z)); C=lambda x,y:m(x,y)-m(y,x)
+def unit(k,d):
+    x=rng.standard_normal((k,d)); return x/n(x)[:,None]
+for d in (8,16,32,64,128,256):
+    k=4000 if d<=32 else 800 if d<=128 else 400; b1,b2,b3=(A(*(unit(k,d) for _ in range(3))) for _ in range(3)); w=C(C(b1,b2),b3); J=w+C(C(b2,b3),b1)+C(C(b3,b1),b2)
+    r=n(w)/(n(C(b1,b2))*n(b3)); print(d,'nine vectors: bracket ratio %.4f se %.4f | |J|/|w| of means %.4f | |J|/(|b1||b2||b3|) %.4f'%(r.mean(),r.std()/k**.5,n(J).mean()/n(w).mean(),(n(J)/(n(b1)*n(b2)*n(b3))).mean()))

@@ -1,0 +1,5 @@
+claim_id = "C-373"
+expected_statement = "Nucleus structure: Nuc(A) = full algebra at dim<=4 (associative). At dim>=8, Nuc(A) = R*e_0 (scalars only). Scalar elements always associate with everything. Pure imaginary elements generically fail nuclearity at dim>=8. Parallels center structure (C-368) but the boundary is at dim=4 (associativity) not dim=2 (commutativity)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`"
+statement = "Nucleus structure: Nuc(A) = full algebra at dim<=4 (associative). At dim>=8, Nuc(A) = R*e_0 (scalars only). Scalar elements always associate with everything. Pure imaginary elements generically fail nuclearity at dim>=8. Parallels center structure (C-368) but the boundary is at dim=4 (associativity) not dim=2 (commutativity)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

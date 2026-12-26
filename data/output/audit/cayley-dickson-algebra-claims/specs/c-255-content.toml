@@ -1,0 +1,5 @@
+claim_id = "C-255"
+expected_statement = "Left multiplication operator: L_a^2 = L_{a^2} (as matrices) holds EXACTLY at dim<=8 and fails at dim>=16. This is equivalent to the left alternative law a(ax) = (aa)x. Spectral radius of L_a^2 grows from 1.0 (dim<=8) to 3.1 (dim=64)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+statement = "Left multiplication operator: L_a^2 = L_{a^2} (as matrices) holds EXACTLY at dim<=8 and fails at dim>=16. This is equivalent to the left alternative law a(ax) = (aa)x. Spectral radius of L_a^2 grows from 1.0 (dim<=8) to 3.0 (dim=64)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

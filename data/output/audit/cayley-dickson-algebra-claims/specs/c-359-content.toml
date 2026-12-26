@@ -1,0 +1,5 @@
+claim_id = "C-359"
+expected_statement = "Adjoint identity: L_a^T = L_{conj(a)} at ALL CD dims 2-64. The transpose of the left-multiplication matrix equals left multiplication by the conjugate. This follows from the real inner product <x,y> = Re(conj(x)*y) = sum(x_i*y_i) and the definition of adjoint. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Adjoint identity: L_a^T = L_{conj(a)} at ALL CD dims 2-64. The transpose of the left-multiplication matrix equals left multiplication by the conjugate. This follows from the real inner product <x,y> = Re(conj(x)*y) = sum(x_i*y_i) and the definition of adjoint. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-277"
+expected_statement = "Basis element squares: e_k^2 = -e_0 for all k>=1 at ALL CD dims 2-128. e_0^2 = +e_0 (identity). All dim-1 imaginary basis elements are square roots of -1. This is a fundamental structural property of the CD construction: each imaginary unit generates a copy of the complex numbers."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "Basis element squares: e_k^2 = -e_0 for all k>=1 at ALL CD dims 2-128. e_0^2 = +e_0 (identity). All dim-1 imaginary basis elements are square roots of -1. This is a fundamental structural property of the CD construction: each imaginary unit generates a copy of the complex numbers."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

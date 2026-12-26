@@ -1,0 +1,5 @@
+claim_id = "C-149"
+expected_statement = "Composition defect delta =||xy||^2 -||x||^2*||y||^2 is identically zero at dim <= 8 (Hurwitz theorem). At dim >= 16, delta is zero-mean (|E[delta]|< 0.02) with std decreasing monotonically from 0.18 (dim=16) to 0.06 (dim=512). Skewness and kurtosis remain small."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`"
+statement = "Composition defect delta =||xy||^2 -||x||^2*||y||^2 is identically zero at dim <= 8 (Hurwitz theorem). At dim >= 16, delta for independent uniform unit vectors is zero-mean (|E[delta]|< 0.02) with std 0.179 (dim=16), 0.185 (dim=32) and 0.155 (dim=64), then decreasing to 0.06 (dim=512)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

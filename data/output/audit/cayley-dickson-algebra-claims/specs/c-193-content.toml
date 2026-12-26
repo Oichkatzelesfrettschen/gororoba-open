@@ -1,0 +1,5 @@
+claim_id = "C-193"
+expected_statement = "Conjugate reversal conj(ab) = conj(b)*conj(a) holds EXACTLY (max_diff = 0.0) at ALL CD dimensions from 2 through 512. This is an exact algebraic identity, not an approximation. The anti-homomorphism property of conjugation is universal across all CD algebras regardless of associativity."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`"
+statement = "Conjugate reversal conj(ab) = conj(b)*conj(a) holds EXACTLY (max_diff = 0.0) at ALL CD dimensions from 2 through 512. This is an exact algebraic identity, not an approximation. The anti-homomorphism property of conjugation is universal across all CD algebras regardless of associativity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

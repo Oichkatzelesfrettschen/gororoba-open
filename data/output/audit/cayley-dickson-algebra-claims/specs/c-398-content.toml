@@ -1,0 +1,5 @@
+claim_id = "C-398"
+expected_statement = "Product of conjugates: conj(b)*conj(a) = conj(a*b) holds universally at all CD dimensions 2-256. Exactly zero difference at all dims. This is the conjugation anti-automorphism reconfirmed with higher precision. Reconfirms C-356."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Product of conjugates: conj(b)*conj(a) = conj(a*b) holds universally at all CD dimensions 2-256. Exactly zero difference at all dims. This is the conjugation anti-automorphism reconfirmed with higher precision. Reconfirms C-356."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-273"
+expected_statement = "Nucleus is NOT an ideal at dim>=8. For n = lambda*e_0 (scalar, in nucleus) and arbitrary a, the product na = lambda*a is NOT in the nucleus because A(lambda*a, b, c) = lambda*A(a,b,c) != 0. At dim<=4 the nucleus is the full algebra so the question is trivial. This means the nucleus of non-associative CD algebras is \"absorbed\" by multiplication -- it does not form a proper two-sided ideal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`"
+statement = "Nucleus is NOT an ideal at dim>=8. For n = lambda*e_0 (scalar, in nucleus) and arbitrary a, the product na = lambda*a is NOT in the nucleus because A(lambda*a, b, c) = lambda*A(a,b,c) != 0. At dim<=4 the nucleus is the full algebra so the question is trivial. This means the nucleus of non-associative CD algebras is \"absorbed\" by multiplication -- it does not form a proper two-sided ideal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

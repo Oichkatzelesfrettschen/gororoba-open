@@ -1,0 +1,45 @@
+"""Exact mean of |a(b(ac)) - ((ab)a)c|^2 over independent unit vectors, by the fourth moment of a unit vector.
+With M_ij the sign difference on basis inputs (both sides lie on index i^b^j^c), E = sum_{b,c} [ (sum_i M_ii)^2 + sum M_ij^2 + sum M_ij M_ji ] / (D^3 (D+2)).
+Prediction: the integer sum is a polynomial of degree 4 in D; five levels fix it and the sixth tests it. Against: a sixth value off the polynomial."""
+import json
+from fractions import Fraction as F
+import numpy as np
+from pathlib import Path
+here = Path(__file__); src = next(p for p in (here.with_name('sampled_figures.py'), here.with_name('sampled_figures.script.txt')) if p.exists())
+ns = {'__file__': str(here)}; exec(src.read_text().split('res = {}')[0], ns)
+def signs(d):
+    I = np.eye(d); s = np.empty((d, d), np.int8)
+    for i in range(d):
+        p = ns['mul'](np.repeat(I[i:i + 1], d, 0), I); k = np.arange(d) ^ i
+        assert np.abs(p).sum() == d; s[i] = p[np.arange(d), k]
+    return s
+def total(d):
+    s = signs(d); r = np.arange(d); i, j = np.meshgrid(r, r, indexing='ij'); t = 0; sq = 0
+    for b in range(d):
+        for c in range(d):
+            jc = r ^ c; x = s[r, c] * s[b, jc]                      # e_b (e_j e_c)
+            left = s[i, (b ^ j) ^ c] * x[None, :]                    # e_i (e_b (e_j e_c))
+            y = s[:, b][:, None] * s[i ^ b, j]                       # (e_i e_b) e_j
+            m = (left - y * s[(i ^ b) ^ j, c]).astype(np.int64); dg = np.trace(m); t += int(dg * dg + (m * m).sum() + (m * m.T).sum())
+    return t
+T = {d: total(d) for d in (8, 16, 32, 64, 128)}; ds = list(T)
+def lagrange(x, pts):
+    r = F(0)
+    for p in pts:
+        w = F(T[p])
+        for o in pts:
+            if o != p: w *= F(x - o, p - o)
+        r += w
+    return r
+def coeffs(pts):
+    n = len(pts); A = [[F(p) ** k for k in range(n)] + [F(T[p])] for p in pts]
+    for a in range(n):
+        A[a] = [v / A[a][a] for v in A[a]]
+        for b in range(n):
+            if b != a: A[b] = [v - A[b][a] * u for v, u in zip(A[b], A[a])]
+    return [row[-1] for row in A]
+print('integer sums', T); co = coeffs(ds); print('polynomial, constant term first:', [str(c) for c in co])
+T256 = total(256); print('at 256: counted', T256, 'polynomial', lagrange(256, ds), 'agree', T256 == lagrange(256, ds))
+for d in (16, 32, 64, 128, 256, 512, 1024, 8192):
+    e = sum(c * F(d) ** k for k, c in enumerate(co)) / (F(d) ** 3 * (d + 2)); a = 2 - F(56, d * d) + F(96, d ** 3); print(d, 'E|M|^2 = %.6f' % float(e), 'ratio to E|A|^2 = %.6f' % float(e / a))
+print('limit of the ratio', co[4] / 2)

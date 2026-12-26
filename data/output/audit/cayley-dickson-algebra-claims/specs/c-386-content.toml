@@ -1,0 +1,5 @@
+claim_id = "C-386"
+expected_statement = "Trace bilinear form: Re(x * conj(y)) = dot(x, y) universally at all CD dimensions 2-128. The trace form T(x,y) = Re(x*conj(y)) coincides with the Euclidean inner product. This means the CD norm||x||^2 = T(x,x) = dot(x,x) is non-degenerate. Exact to machine precision."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`"
+statement = "Trace bilinear form: Re(x * conj(y)) = dot(x, y) universally at all CD dimensions 2-128. The trace form T(x,y) = Re(x*conj(y)) coincides with the Euclidean inner product. This means the CD norm||x||^2 = T(x,x) = dot(x,x) is non-degenerate. Exact to machine precision."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

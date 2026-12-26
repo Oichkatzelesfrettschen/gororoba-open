@@ -1,0 +1,36 @@
+"""check_figures.py REPO: two checks of the figures in the corrected registry statements.
+1. Keyed: for each row of figures-compared.tsv whose old value a statement still quotes, compare old and new at the same quantity and
+   dimension; report a gap above both the rounding and four standard errors of the new value.
+2. Loose: list each figure of a statement that no cited file holds at the stated rounding; figures-compared.tsv and verdicts.tsv, which
+   repeat old values, do not count as holders."""
+import glob, json, re, sys, tomllib
+R = sys.argv[1] + '/'; B = R + 'data/output/audit/cayley-dickson-algebra-claims/'
+S = {}
+for f in sorted(glob.glob(B + 'specs/*.toml')): d = tomllib.load(open(f, 'rb')); S[d['claim_id']] = d
+draws = {2: 4000, 4: 20000, 8: 20000, 16: 20000, 32: 10000, 64: 6000, 128: 3000, 256: 2000, 512: 600, 1024: 200}
+fig = json.load(open(B + 'figures.json')); ops = ('eig', 'gram', 'det', 'log_det', 'left_rep', 'right_rep', 'lr_comm', 'spectra', 'quad_res', 'inner', 'skew')
+print('keyed check'); k = 0
+for l in open(B + 'figures-compared.tsv').read().split('\n')[1:]:
+    c = l.split('\t')
+    if len(c) < 7: continue
+    q, d = c[1], int(c[2]); old = c[3].split()[1]; new, sp = fig[str(d)][q][:2]; m = draws[d]
+    if q.startswith(ops): m = 200 if d <= 64 else 40
+    se = sp / m ** .5 if sp else abs(new) / (2 * m) ** .5; dec = len(old.split('.')[1]) if '.' in old else 0
+    for i in c[6].split():
+        if i not in S: continue
+        t = S[i]['statement']
+        if not re.search(r'(?<![\d.])' + re.escape(old) + r'(?!\d)', t): continue
+        k += 1
+        if abs(float(old) - new) > max(.51 * 10 ** -dec, 4 * se): print(f'  {i} {q} at {d}: states {old}, retained {new:.4f} se {se:.4f}')
+print(k, 'keyed figures')
+NUM = re.compile(r'(?<![\w.{,])-?\d+(?:\.\d+)?(?:e-?\d+)?'); cache = {}; n = 0
+def nums(p): return [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?(?:e[+-]?\d+)?', open(R + p, encoding='utf-8').read())]
+print('loose check')
+for i, d in S.items():
+    ps = [p for p in re.findall(r'(?:data|crates)/[\w./-]+', d['where_stated']) if not p.endswith(('verdicts.tsv', 'figures-compared.tsv'))]; vals = [v for p in ps for v in cache.setdefault(p, nums(p))]; miss = []
+    for x in NUM.findall(d['statement']):
+        if '.' not in x and 'e' not in x and abs(float(x)) < 2000: continue
+        n += 1; dec = len(x.split('.')[1].split('e')[0]) if '.' in x else 0; v = abs(float(x)); tol = .51 * 10 ** -dec if 'e' not in x else v * .06
+        if not any(abs(abs(y) - v) <= tol for y in vals): miss.append(x)
+    if miss: print('  ' + i, miss, [p.split('/')[-1] for p in ps])
+print(n, 'figures')

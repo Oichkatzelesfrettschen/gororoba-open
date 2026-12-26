@@ -1,0 +1,5 @@
+claim_id = "C-093"
+expected_statement = "Algebraic Gram matrix Tr(L_i^T L_j) is proportional to identity."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v6.py`, `data/csv/cd_algebraic_experiments_v6.json`"
+statement = "Algebraic Gram matrix Tr(L_i^T L_j) is proportional to identity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

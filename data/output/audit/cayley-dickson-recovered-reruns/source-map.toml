@@ -1,0 +1,83 @@
+schema_version = 1
+claims = ["C-075", "C-082", "C-094", "C-096", "C-099"]
+purpose = "Reruns of five claims whose scripts left the tree. Predictions were written on 2026-12-25 at 18:53:56Z, before any result."
+formal_evidence_layer = "implementation_conformance"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_summary.csv"
+sha256 = "24dc0b1144459384545d2f50b44eb0ce83e0e047ee74286eca552f37755242f0"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_unique_positive_eigenvalues.csv"
+sha256 = "d21238f6f6baaeb4fe4d448998d373694560a86a315a58f2e5cbaf7b7911940d"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_zd_interaction_spectrum.txt"
+sha256 = "45a3f8ab7d40a0d739a46cc22c1fe3a3b13f54e6af57e91b32fec6961ae4049e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c094_exploratory.json"
+sha256 = "a179ad6c1e837465ae7f0ba9958e7d36d84ba3781046a63a426be0c3616f0169"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c094_exploratory.script.txt"
+sha256 = "7dbd7c098b07a0d3b4eb8e765a025b5c9a4df39e033fe7a3d08eb36d00380bfc"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c094_legacy_fault.json"
+sha256 = "97b1d9c8f096a96c0a1f1c58687a5298bced45a2d175e69813f4e43defd66773"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/c094_legacy_fault.script.txt"
+sha256 = "8acc5a90144578390d0c101ccbc572264f22d41ca654f315b8e34c0244c2a031"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/de_marrais_boxkites.txt"
+sha256 = "f3b39e45b8723f196eca36504bba7733ae243e75791586fef9a2ec66390d55e4"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/optimized_algebra.txt"
+sha256 = "3728e9c598d1f6f026f1b0128cfe2a1edfb167f4adf0980922a038685b2cb32f"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/predictions.txt"
+sha256 = "7eedaef83ec2985740bbaff9aa39e36dc1bfed51619b16b485d816936c42297c"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/rerun_exact.script.txt"
+sha256 = "f6e2fac6ebb46ed9b3e4156160f95398d21234a256389802275a30b3986eb792"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-recovered-reruns/result.json"
+sha256 = "fdec000a116b00e8874646081adcc1ce41b3de97796baada3696b65813cc8935"
+
+[[finding]]
+claim = "C-075"
+result = "256 vectors, seed 42: 33 distinct positive eigenvalues at 6 decimals, from 0.128484 to 252.590436, a span of 3.2935678538 decades."
+basis = "The first version of the script, recovered from a session log, ran unchanged with the two library files of the first commit, which were placed at the package paths the script imports (gemini_physics.algebra.optimized_algebra and gemini_physics.cd.de_marrais_boxkites). Python 3.14.10, NumPy 2.5.5, Numba 0.68.1."
+
+[[finding]]
+claim = "C-082"
+result = "The mean of |[x, y, z]|^2 over independent uniform unit vectors is 2 - 56/D^2 + 96/D^3, checked by counting at D = 4 to 256 in the test."
+basis = "Exact count. The old Monte Carlo run is lost; the note of this claim in the first version of registry/claims.toml gives its fit, a limit of 2.002381 and an exponent of 1.83228. A least-squares fit of the same one-power model, A (1 - c D^-p), to the closed form at the eight powers of two from 8 to 1024 gives 2.0010 and 1.823, so the exponent belongs to the model and not to the exact mean."
+tests = ["mean_associator_norm_saturates_at_two"]
+
+[[finding]]
+claim = "C-096"
+result = "0, 168 and 1848 nonzero basis associators at D = 4, 8 and 16. Exchange of the first two arguments changes the sign for every triple at 8 and fails for 672 triples at 16."
+basis = "Exact count. The old diagnostics swap_err 0.1237 and sv_ratio 2.8284 and 9.6756 are not reproduced, since their definitions are lost."
+tests = ["closed_forms_equal_enumeration", "basis_associator_swap_antisymmetry_ends_at_sixteen"]
+
+[[finding]]
+claim = "C-094"
+result = "The saturation fit at 13 dimensions, powers of two or not, holds when the inputs are truncated and the products are taken in the full algebra (limit 2.020, residual 0.028), and fails in three readings that truncate a product (residuals 0.189 to 0.361) and with the recovered library called at those sizes (0.534), where e_0 is no left unit."
+basis = "Exact means. The reading of the lost run is unknown, so the claim is replaced by one that names its reading. c094_exploratory and c094_legacy_fault were written after the prediction failed."
+
+[[finding]]
+claim = "C-099"
+result = "For each of three seeds, all 494 random zero divisors have a left kernel of dimension 4. The 14 nonzero components, the PCA dimensions 13 and 14 and the angle of 77.3 degrees also appear for random unit vectors of R^14 without the condition."
+basis = "rerun_exact.script.txt with three seeds; the control is in result.json."
+
+[scope]
+not_held = ["C-075: the full eigenvalue list that the summary file names.", "C-096: the run behind swap_err and sv_ratio, whose figures stand in the note of the claim in the first version of registry/claims.toml."]
+other_claims = "predictions.txt also covers C-050 and C-067, whose reruns this folder does not hold."

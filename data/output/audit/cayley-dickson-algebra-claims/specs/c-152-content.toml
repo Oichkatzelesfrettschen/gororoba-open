@@ -1,0 +1,5 @@
+claim_id = "C-152"
+expected_statement = "Bracket polynomial: at dim=4 (associative), all bracketings of n-ary products are identical (1 distinct). At dim >= 8, 3-ary products have 2 distinct bracketings (= C_2), 4-ary have 5 distinct (= C_3), and 5-ary have 6 distinct (of 8 sampled; < C_4 = 14). These counts are stable across all dims >= 8."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`"
+statement = "Bracket polynomial: at dim=4 (associative), all bracketings of n-ary products are identical (1 distinct). For generic elements at dim >= 8, 3-ary products have 2 distinct bracketings (= C_2), 4-ary have 5 distinct (= C_3), and 5-ary have 14 distinct (= C_4). These counts are the same at dim=8, 16 and 32."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

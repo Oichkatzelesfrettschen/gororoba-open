@@ -1,0 +1,5 @@
+claim_id = "C-349"
+expected_statement = "Imaginary product norm Pythagorean: ||Im(ab)||^2 = ||ab||^2 - Re(ab)^2 at ALL CD dims 2-256. This is the Pythagorean decomposition (C-338) applied to the product ab. The identity is tautological (orthogonal decomposition into real and imaginary parts). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`"
+statement = "Imaginary product norm Pythagorean: ||Im(ab)||^2 = ||ab||^2 - Re(ab)^2 at ALL CD dims 2-256. This is the Pythagorean decomposition (C-338) applied to the product ab. The identity is tautological (orthogonal decomposition into real and imaginary parts). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,21 @@
+import numpy as np
+def signs(d):
+    s = np.ones((1, 1), dtype=np.int64)
+    while s.shape[0] < d:
+        h = s.shape[0]; c = np.array([1] + [-1] * (h - 1)); t = np.zeros((2 * h, 2 * h), dtype=np.int64)
+        t[:h, :h] = s; t[:h, h:] = s.T; t[h:, :h] = s * c[None, :]; t[h:, h:] = (-(c[:, None] * s)).T
+        s = t
+    return s
+r = {}
+for d in (8, 16, 32, 64):
+    s = signs(d); i = np.arange(d); a, b, c = np.meshgrid(i, i, i, indexing='ij')
+    A = s[a, b] * s[a ^ b, c] - s[b, c] * s[a, b ^ c]; N = np.abs(A).astype(float)
+    v = np.linalg.svd(N.reshape(d, -1), compute_uv=False); v = v[v > 1e-9]; p = v ** 2 / (v ** 2).sum(); q = v / v.sum()
+    rel = lambda X, Y: np.linalg.norm(X - Y) / np.linalg.norm(X)
+    r[d] = dict(ratio=v[0] / v[-1], gap=v[0] / v[1], eff_entropy_sq=np.exp(-(p * np.log(p)).sum()), eff_entropy=np.exp(-(q * np.log(q)).sum()), entropy_sq=-(p * np.log(p)).sum(), entropy=-(q * np.log(q)).sum(), pr=1 / (p ** 2).sum(), pr1=1 / (q ** 2).sum(), frob_over_top=(v ** 2).sum() / v[0] ** 2, nuclear_over_top=v.sum() / v[0])
+    # signed: A(i,j,k) and A(j,i,k) share the output index, so coefficients compare directly
+    r[d].update(swap=np.linalg.norm(A + A.transpose(1, 0, 2)) / np.linalg.norm(A), swap2=np.linalg.norm(A + A.transpose(1, 0, 2)) / (2 * np.linalg.norm(A)), swap_max=np.abs(A + A.transpose(1, 0, 2)).max(), swap_abs=rel(N, N.transpose(1, 0, 2)), cyc_abs=rel(N, N.transpose(1, 2, 0)), cyc=rel(A, A.transpose(1, 2, 0)), swap_frac=(A + A.transpose(1, 0, 2) != 0).mean(), swap_frac_nz=(A + A.transpose(1, 0, 2) != 0).sum() / (A != 0).sum(), swap_meansq=((A + A.transpose(1, 0, 2)) ** 2).mean(), swap_mean=np.abs(A + A.transpose(1, 0, 2)).mean())
+    print(d, {k: round(float(x), 4) for k, x in r[d].items()})
+ds = np.log([8, 16, 32]); d4 = np.log([8, 16, 32, 64])
+for k in ('ratio', 'eff_entropy_sq', 'eff_entropy', 'pr', 'pr1', 'frob_over_top', 'nuclear_over_top'):
+    print(k, 'slope 8..32', round(np.polyfit(ds, np.log([r[d][k] for d in (8, 16, 32)]), 1)[0], 4), '8..64', round(np.polyfit(d4, np.log([r[d][k] for d in (8, 16, 32, 64)]), 1)[0], 4))

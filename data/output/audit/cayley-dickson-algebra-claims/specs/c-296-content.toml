@@ -1,0 +1,5 @@
+claim_id = "C-296"
+expected_statement = "Left-right multiplication intertwining: xa = conj(conj(a)*conj(x)) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This identity expresses right multiplication as left multiplication conjugated by the involution. It is a structural consequence of the CD construction."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+statement = "Left-right multiplication intertwining: xa = conj(conj(a)*conj(x)) holds at ALL CD dims 2-256 with EXACT zero error (bitwise identical). This identity expresses right multiplication as left multiplication conjugated by the involution. It is a structural consequence of the CD construction."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

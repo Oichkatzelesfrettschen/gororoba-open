@@ -1,0 +1,204 @@
+"""Exact and sampled reruns of C-082, C-094, C-096 and C-099 of gororoba-open; predictions.txt beside this file states what each run tests.
+
+Basis products follow the convention of the first commit of the repository: (a,b)(c,d) = (ac - d*b, da + bc*).
+Counts are exact integers. Fits, singular values and samples are floats; the sampled part uses the seeds named in it.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+import numpy as np
+from scipy.optimize import curve_fit
+
+SEEDS = (20261225, 20261226, 20261227)
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit(f"FAILED: {message}")
+
+
+def sign_table(d: int) -> np.ndarray:
+    """s[i, j] with e_i e_j = s[i, j] e_(i xor j)."""
+    s = np.ones((1, 1), dtype=np.int8)
+    while s.shape[0] < d:
+        n = s.shape[0]
+        conj = -np.ones(n, dtype=np.int8)
+        conj[0] = 1
+        t = np.empty((2 * n, 2 * n), dtype=np.int8)
+        t[:n, :n] = s
+        t[:n, n:] = s.T
+        t[n:, :n] = s * conj[None, :]
+        t[n:, n:] = -(s.T * conj[None, :])
+        s = t
+    return s
+
+
+def multiply(a: np.ndarray, b: np.ndarray, s: np.ndarray) -> np.ndarray:
+    d = len(a)
+    out = np.zeros(d)
+    idx = np.arange(d)
+    for i in range(d):
+        out[i ^ idx] += a[i] * s[i] * b
+    return out
+
+
+def associator_counts(n: int, s: np.ndarray, truncate: bool) -> int:
+    """Sum of |A(e_i,e_j,e_k)|^2 over i,j,k < n; truncate drops each product component with index >= n."""
+    total = 0
+    idx = np.arange(n)
+    jk = idx[:, None] ^ idx[None, :]
+    sjk = s[:n, :n].astype(np.int8)
+    for i in range(n):
+        ij = i ^ idx
+        left = s[i, :n][:, None] * s[ij][:, :n]
+        right = sjk * s[i][jk]
+        if truncate:
+            keep = (i ^ jk) < n
+            left = np.where((ij < n)[:, None] & keep, left, 0)
+            right = np.where((jk < n) & keep, right, 0)
+        diff = left.astype(np.int64) - right
+        total += int((diff * diff).sum())
+    return total
+
+
+def model(d: np.ndarray, a: float, c: float, alpha: float) -> np.ndarray:
+    return a * (1.0 - c * d ** (-alpha))
+
+
+def fit(dims: list[int], means: list[float]) -> dict:
+    x, y = np.array(dims, float), np.array(means)
+    p, cov = curve_fit(model, x, y, p0=(2.0, 10.0, 1.5), maxfev=200000)
+    r = y - model(x, *p)
+    return {"a_inf": float(p[0]), "c": float(p[1]), "alpha": float(p[2]), "a_inf_err": float(np.sqrt(cov[0, 0])), "rms": float(np.sqrt(np.mean(r * r)))}
+
+
+def c082() -> dict:
+    dims = [4, 8, 16, 32, 64, 128, 256, 512, 1024]
+    s = sign_table(1024)
+    counts = {d: associator_counts(d, s, False) // 4 for d in dims}
+    means = {d: 4 * counts[d] / d**3 for d in dims}
+    full = fit(dims[1:], [means[d] for d in dims[1:]])
+    short = fit(dims[1:7], [means[d] for d in dims[1:7]])
+    ahead = {d: float(model(np.array(float(d)), short["a_inf"], short["c"], short["alpha"]) - means[d]) for d in (512, 1024)}
+    return {"nonzero_basis_associators": counts, "mean_norm_sq": means, "fit_8_1024": full, "fit_8_256": short, "short_fit_minus_exact": ahead}
+
+
+def c094() -> dict:
+    dims = [8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+    s = sign_table(512)
+    out = {}
+    for name, truncate in (("inputs_only", False), ("products_too", True)):
+        means = {n: associator_counts(n, s, truncate) / n**3 for n in dims}
+        out[name] = {"mean_norm_sq": means, "fit": fit(dims, [means[n] for n in dims])}
+    pow2 = [n for n in dims if n & (n - 1) == 0]
+    out["control_powers_of_two"] = fit(pow2, [out["inputs_only"]["mean_norm_sq"][n] for n in pow2])
+    return out
+
+
+def c096() -> dict:
+    out = {}
+    for d in (4, 8, 16):
+        s = sign_table(16)
+        a = np.zeros((d, d, d, d), dtype=np.int64)
+        for i in range(d):
+            for j in range(d):
+                for k in range(d):
+                    a[i, j, k, i ^ j ^ k] = int(s[i, j]) * int(s[i ^ j, k]) - int(s[j, k]) * int(s[i, j ^ k])
+        nz = np.any(a != 0, axis=3)
+        swap12 = a + a.transpose(1, 0, 2, 3)
+        swap23 = a + a.transpose(0, 2, 1, 3)
+        cyc = a - a.transpose(1, 2, 0, 3)
+        norm = float(np.sqrt((a * a).sum())) or 1.0
+        repeated = sum(int(a[i, i, k].any()) + int(a[k, i, i].any()) for i in range(d) for k in range(d))
+        sv = {}
+        for axis in (0, 1, 2, 3):
+            v = np.linalg.svd(np.moveaxis(a, axis, 0).reshape(d, -1).astype(float), compute_uv=False)
+            v = v[v > 1e-9]
+            sv[axis] = float(v[0] / v[-1]) if len(v) else None
+        flat = np.linalg.svd(a.reshape(d * d, -1).astype(float), compute_uv=False)
+        flat = flat[flat > 1e-9]
+        out[d] = {
+            "nonzero_triples": int(nz.sum()),
+            "swap12_violations": int(np.any(swap12 != 0, axis=3).sum()),
+            "swap23_violations": int(np.any(swap23 != 0, axis=3).sum()),
+            "cyclic_violations": int(np.any(cyc != 0, axis=3).sum()),
+            "repeated_index_violations": repeated,
+            "swap12_rel": float(np.sqrt((swap12**2).sum())) / norm,
+            "cyclic_rel": float(np.sqrt((cyc**2).sum())) / norm,
+            "swap12_mean_abs": float(np.abs(swap12).mean()),
+            "swap12_mean_norm": float(np.sqrt((swap12**2).sum(axis=3)).mean()),
+            "cyclic_mean_norm": float(np.sqrt((cyc**2).sum(axis=3)).mean()),
+            "sv_ratio_by_axis": sv,
+            "sv_ratio_pairs": float(flat[0] / flat[-1]) if len(flat) else None,
+        }
+    return out
+
+
+def folded_angle(v: np.ndarray) -> float:
+    g = np.abs(v @ v.T)[np.triu_indices(len(v), 1)]
+    return float(np.degrees(np.arccos(np.clip(g, 0, 1))).mean())
+
+
+def pca(v: np.ndarray) -> list[int]:
+    w = np.linalg.svd(v - v.mean(axis=0), compute_uv=False) ** 2
+    c = np.cumsum(w) / w.sum()
+    return [int(np.searchsorted(c, q) + 1) for q in (0.90, 0.95)]
+
+
+def c099() -> dict:
+    s = sign_table(16)
+    runs = []
+    for seed in SEEDS:
+        rng = np.random.default_rng(seed)
+        zs = []
+        for _ in range(494):
+            a = rng.normal(size=7)
+            b = rng.normal(size=7)
+            b -= a * (a @ b) / (a @ a)
+            z = np.zeros(16)
+            z[1:8] = a / np.linalg.norm(a)
+            z[9:16] = b / np.linalg.norm(b)
+            zs.append(z / np.sqrt(2))
+        v = np.array(zs)
+        kernels = []
+        for z in v:
+            left = np.stack([multiply(z, e, s) for e in np.eye(16)], axis=1)
+            kernels.append(int((np.linalg.svd(left, compute_uv=False) < 1e-9).sum()))
+        control = rng.normal(size=(494, 14))
+        control /= np.linalg.norm(control, axis=1, keepdims=True)
+        generic = rng.normal(size=16)
+        generic /= np.linalg.norm(generic)
+        gl = np.stack([multiply(generic, e, s) for e in np.eye(16)], axis=1)
+        runs.append({
+            "seed": seed,
+            "kernel_dims": sorted(set(kernels)),
+            "nonzero_components": sorted({int((np.abs(z) > 1e-9).sum()) for z in v}),
+            "pca_90_95": pca(v),
+            "mean_line_angle": folded_angle(v),
+            "control_r14_angle": folded_angle(control),
+            "control_r14_pca": pca(control),
+            "control_generic_kernel": int((np.linalg.svd(gl, compute_uv=False) < 1e-9).sum()),
+        })
+    return {"runs": runs}
+
+
+def selfcheck() -> None:
+    sys.path.insert(0, sys.argv[1])
+    from gemini_physics.algebra.optimized_algebra import cd_multiply_jit
+
+    rng = np.random.default_rng(7)
+    for d in (8, 16, 32):
+        s = sign_table(d)
+        a, b = rng.normal(size=d), rng.normal(size=d)
+        require(np.allclose(multiply(a, b, s), cd_multiply_jit(a, b, d), atol=1e-12), f"sign table differs from the library at {d}")
+    bad = sign_table(8).copy()
+    bad[1, 2] *= -1
+    require(associator_counts(8, bad, False) != associator_counts(8, sign_table(8), False), "a flipped sign goes unseen")
+
+
+if __name__ == "__main__":
+    selfcheck()
+    print(json.dumps({"C-082": c082(), "C-094": c094(), "C-096": c096(), "C-099": c099()}, indent=1, sort_keys=True))

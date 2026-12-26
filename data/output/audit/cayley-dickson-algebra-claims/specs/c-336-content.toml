@@ -1,0 +1,5 @@
+claim_id = "C-336"
+expected_statement = "Trace of left multiplication: Tr(L_a) = dim*Re(a) at ALL CD dims 2-128. Each diagonal entry L_a[j,j] = Re(a) because (a*e_j)_j = Re(a) for all j. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`"
+statement = "Trace of left multiplication: Tr(L_a) = dim*Re(a) at ALL CD dims 2-128. Each diagonal entry L_a[j,j] = Re(a) because (a*e_j)_j = Re(a) for all j. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

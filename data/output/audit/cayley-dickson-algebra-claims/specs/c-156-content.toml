@@ -1,0 +1,5 @@
+claim_id = "C-156"
+expected_statement = "ZD interaction graph (edge iff product = 0): dim=16 has 84 ZDs, 168 edges, 7 components, 4-regular (uniform degree 4). dim=32 has 588 ZDs, 2520 edges, 22 components, degrees in {4,8,12}. dim=64 has 3036 ZDs, 26040 edges, 53 components, degrees in {4,8,12,16,20,24,28}. All degrees are multiples of 4. Diameter = 3 at all dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`"
+statement = "ZD interaction graph (edge iff product = 0): dim=16 has 84 ZDs, 168 edges, 7 components, 4-regular (uniform degree 4). dim=32 has 588 ZDs, 2520 edges, 22 components, degrees in {4,8,12}. dim=64 has 3036 ZDs, 26040 edges, 53 components, degrees in {4,8,12,16,20,24,28}. All degrees are multiples of 4. Diameter = 3 at all dims."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-222"
+expected_statement = "Commutant dimension dim(C(a)) = {x : xa = ax} is EXACTLY 2 at ALL CD dims 4-64 for generic unit a. The commutant is span{e_0, a} -- the real line plus the element itself. This is a universal result: regardless of dimension or non-associativity, the commutant of a generic element is always 2-dimensional."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "Commutant dimension dim(C(a)) = {x : xa = ax} is EXACTLY 2 at ALL CD dims 4-64 for generic unit a. The commutant is span{e_0, a} -- the real line plus the element itself. This is a universal result: regardless of dimension or non-associativity, the commutant of a generic element is always 2-dimensional."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

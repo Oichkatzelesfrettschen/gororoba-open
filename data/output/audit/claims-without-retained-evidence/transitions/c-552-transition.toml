@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T03:30:53Z"
+transition_key = "c-552-provisional-evidence-recheck"
+source_claim_id = "C-552"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-RETAINED-EVIDENCE"]
+exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
+proposed_claim_status = "Provisional"
+rationale = "The one cited file is in neither the tree nor the history of the repository."
+unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
+actor = "research"
+reason = "The claim has no evidence that can be read or repeated."
+expected_source_state_sha256 = "7db5a925b4e27b4dab47c50fc1616fe0f2ee5802811f889e3a3beaca5d71d0f7"
+expected_claim_id_max = 1826

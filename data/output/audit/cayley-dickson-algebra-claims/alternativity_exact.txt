@@ -1,0 +1,6 @@
+8 E|A(a,a,b)|^2 = 0 E|A(a,b,c)|^2 = 21/16 ratio 0 formulas agree True
+16 E|A(a,a,b)|^2 = 7/24 E|A(a,b,c)|^2 = 231/128 ratio 16/99 formulas agree True
+32 E|A(a,a,b)|^2 = 315/544 E|A(a,b,c)|^2 = 1995/1024 ratio 96/323 formulas agree True
+64 E|A(a,a,b)|^2 = 1085/1408 E|A(a,b,c)|^2 = 16275/8192 ratio 64/165 formulas agree True
+128 E|A(a,a,b)|^2 = 5859/6656 E|A(a,b,c)|^2 = 130851/65536 ratio 384/871 formulas agree True
+256 E|A(a,a,b)|^2 = 82677/88064 E|A(a,b,c)|^2 = 1048131/524288 ratio 7936/16899 formulas agree True

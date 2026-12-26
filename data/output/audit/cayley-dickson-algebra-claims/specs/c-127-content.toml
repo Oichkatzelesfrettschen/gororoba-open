@@ -1,0 +1,5 @@
+claim_id = "C-127"
+expected_statement = "The full Jordan product x o y = (xy+yx)/2 satisfies the Jordan identity (x o y) o (x o x) = x o (y o (x o x)) at ALL CD dimensions through 512, to machine precision. Commutativity is exact by construction."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v13.py`, `data/csv/cd_algebraic_experiments_v13.json`"
+statement = "The full Jordan product x o y = (xy+yx)/2 satisfies the Jordan identity (x o y) o (x o x) = x o (y o (x o x)) at ALL CD dimensions through 512, to machine precision. Commutativity is exact by construction."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

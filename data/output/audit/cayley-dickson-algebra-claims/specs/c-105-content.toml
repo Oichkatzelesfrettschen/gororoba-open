@@ -1,0 +1,5 @@
+claim_id = "C-105"
+expected_statement = "Associator tensor SV ratio grows as dim^1.65, extending from dim=8 through dim=32."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v9.py`"
+statement = "Associator tensor SV ratio grows as dim^1.65, extending from dim=8 through dim=32."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

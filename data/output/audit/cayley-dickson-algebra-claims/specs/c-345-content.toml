@@ -1,0 +1,5 @@
+claim_id = "C-345"
+expected_statement = "Cyclic trilinear form: Re(a(bc)) = Re(b(ca)) = Re(c(ab)) at ALL CD dims 2-256. The scalar triple product is invariant under cyclic permutations. Follows from Re(xy) = Re(yx) (C-303) applied as Re(a(bc)) = Re((bc)a) = Re(b(ca)). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v49.py`, `data/csv/cd_algebraic_experiments_v49.json`"
+statement = "Cyclic trilinear form: Re(a(bc)) = Re(b(ca)) = Re(c(ab)) at ALL CD dims 2-256. The scalar triple product is invariant under cyclic permutations. Follows from Re(xy) = Re(yx) (C-303) applied as Re(a(bc)) = Re((bc)a) = Re(b(ca)). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

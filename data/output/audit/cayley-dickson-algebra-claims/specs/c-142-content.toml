@@ -1,0 +1,5 @@
+claim_id = "C-142"
+expected_statement = "Power-associativity x^m * x^n = x^(m+n) holds exactly (machine epsilon) at ALL CD dimensions through 512, for all tested pairs (m,n) with m+n <= 8. x^1 * x^1 = x^2 has identically zero residual."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`"
+statement = "Power-associativity x^m * x^n = x^(m+n) holds exactly (machine epsilon) at ALL CD dimensions through 512, for all tested pairs (m,n) with m+n <= 8. x^1 * x^1 = x^2 has identically zero residual."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

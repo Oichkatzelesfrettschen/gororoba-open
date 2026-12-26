@@ -1,0 +1,5 @@
+claim_id = "C-315"
+expected_statement = "Polarization identity: 4*Re(conj(a)*b) = ||a+b||^2 - ||a-b||^2 holds EXACTLY at ALL CD dims 2-256. This recovers the inner product from the norm, confirming that the CD norm satisfies the parallelogram law. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`"
+statement = "Polarization identity: 4*Re(conj(a)*b) = ||a+b||^2 - ||a-b||^2 holds EXACTLY at ALL CD dims 2-256. This recovers the inner product from the norm, confirming that the CD norm satisfies the parallelogram law. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

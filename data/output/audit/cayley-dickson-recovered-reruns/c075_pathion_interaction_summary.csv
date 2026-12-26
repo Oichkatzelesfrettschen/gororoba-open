@@ -1,0 +1,2 @@
+computed_at_utc,dim,seed,n_vectors,n_embedded_16d,n_native_32d,symmetry_max_abs,positive_threshold,rounding_decimals,distinct_positive_eigenvalues_count,min_positive_eigenvalue_rounded,max_positive_eigenvalue_rounded,eval_log_span_decades,eigenvalues_csv,unique_positive_csv
+2026-12-25T18:54:11.166087+00:00,32,42,256,84,172,0.0,1e-10,6,33,0.128484,252.590436,3.2935678538262967,data/csv/c075_pathion_interaction_eigenvalues.csv,data/csv/c075_pathion_interaction_unique_positive_eigenvalues.csv

@@ -1,0 +1,5 @@
+claim_id = "C-270"
+expected_statement = "Di-associator (ax)b - a(xb) = 0 at dim<=4 (associative). Nonzero at dim>=8 with mean norm approaching sqrt(2) ~ 1.414 at high dim. The di-associator IS the associator A(a,x,b) -- this experiment verifies the associativity boundary from the bimodule perspective. The mean di-associator norm converges to the same sqrt(2) limit as the standard associator (C-253)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v37.py`, `data/csv/cd_algebraic_experiments_v37.json`"
+statement = "Di-associator (ax)b - a(xb) = 0 at dim<=4 (associative). Nonzero at dim>=8 with mean norm approaching sqrt(2) ~ 1.414 at high dim. The di-associator IS the associator A(a,x,b) -- this experiment verifies the associativity boundary from the bimodule perspective. The mean di-associator norm converges to the same sqrt(2) limit as the standard associator (C-253)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

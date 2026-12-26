@@ -1,0 +1,5 @@
+claim_id = "C-394"
+expected_statement = "Determinant of L_a: det(L_a) =||a||^dim exactly iff dim<=8 (composition algebras). At dim>=16, the ratio|det(L_a)|/||a||^dim deviates dramatically: mean ~0.18 at dim=16, ~0.001 at dim=32. This is because L_a is a scaled isometry only at composition dimensions."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Determinant of L_a: |det(L_a)| =||a||^dim for every a iff dim<=8 (composition algebras). At dim>=16, the ratio|det(L_a)|/||a||^dim deviates dramatically: mean 0.22 and median 0.18 at dim=16, mean 0.0035 at dim=32. This is because L_a is a scaled isometry only at composition dimensions."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

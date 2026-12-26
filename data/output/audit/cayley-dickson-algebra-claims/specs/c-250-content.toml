@@ -1,0 +1,5 @@
+claim_id = "C-250"
+expected_statement = "Left Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). Complements C-190 (left Bol/Moufang already verified) with the explicit left Bol formulation."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v34.py`, `data/csv/cd_algebraic_experiments_v34.json`"
+statement = "Right Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). C-190 gives the left Bol identity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

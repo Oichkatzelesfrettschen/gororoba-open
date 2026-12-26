@@ -1,0 +1,5 @@
+claim_id = "C-229"
+expected_statement = "Frobenius inner product Tr(L_a * L_b^T) = dim * <a,b> (Euclidean dot product) holds EXACTLY at ALL CD dims 4-64. Combined with C-219 (Tr(L_a) = dim * Re(a)), this provides a complete operator-dot-product correspondence: the Frobenius inner product of left multiplication operators equals the algebra inner product scaled by dimension."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`"
+statement = "Frobenius inner product Tr(L_a * L_b^T) = dim * <a,b> (Euclidean dot product) holds EXACTLY at ALL CD dims 4-64. Combined with C-219 (Tr(L_a) = dim * Re(a)), this provides a complete operator-dot-product correspondence: the Frobenius inner product of left multiplication operators equals the algebra inner product scaled by dimension."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

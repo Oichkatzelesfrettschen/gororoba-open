@@ -1,0 +1,5 @@
+claim_id = "C-377"
+expected_statement = "Power-associativity: x^m * x^n = x^{m+n} for m,n in {2,3} holds universally at all CD dimensions 4-128 with unit-norm elements. All CD algebras are power-associative: any single element generates an associative subalgebra. Exact to 1e-15 at all dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v55.py`, `data/csv/cd_algebraic_experiments_v55.json`"
+statement = "Power-associativity: x^m * x^n = x^{m+n} for m,n in {2,3} holds universally at all CD dimensions 4-128 with unit-norm elements. All CD algebras are power-associative: any single element generates an associative subalgebra."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

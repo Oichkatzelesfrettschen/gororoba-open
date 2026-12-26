@@ -1,0 +1,5 @@
+claim_id = "C-399"
+expected_statement = "Idempotent structure: the ONLY idempotents in any CD algebra are 0 and e_0 (the identity). This follows from the quadratic identity x^2 = 2Re(x)x -||x||^2*e_0: if e^2=e with e=alpha*e_0+v, then (2alpha-1)v=0 and alpha(2alpha-1)=alpha^2+|"
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`; legacy: v||^2. If v!=0 then alpha=1/2 giving||v||^2=-1/4, impossible. If v=0 then alpha=0 or 1. Universal."
+statement = "Idempotent structure: the ONLY idempotents in any CD algebra are 0 and e_0 (the identity). This follows from the quadratic identity x^2 = 2Re(x)x -||x||^2*e_0: if e^2=e with e=alpha*e_0+v, then (2alpha-1)v=0 and alpha(2alpha-1) = alpha^2+|v|^2. If v is not 0, then alpha = 1/2 and |v|^2 = -1/4, impossible. If v = 0, then alpha is 0 or 1."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-319"
+expected_statement = "Flexibility: (ab)a = a(ba) holds EXACTLY at ALL CD dims 2-256. This is a defining property of flexible algebras and holds universally in the CD construction. Max diff grows with dim but stays at machine precision (1e-15 at dim=2, 1.4e-12 at dim=256). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`"
+statement = "Flexibility: (ab)a = a(ba) holds EXACTLY at ALL CD dims 2-256. This is a defining property of flexible algebras and holds universally in the CD construction. Max diff grows with dim but stays at machine precision (1e-15 at dim=2, 1.4e-12 at dim=256). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

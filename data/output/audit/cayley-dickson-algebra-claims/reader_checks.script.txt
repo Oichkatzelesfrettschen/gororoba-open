@@ -1,0 +1,35 @@
+"""Quantities that a reader disputed or found without a retained file. PCG64 seed 31; mean over the sample unless stated."""
+import numpy as np
+from pathlib import Path
+here = Path(__file__); src = next(p for p in (here.with_name('sampled_figures.py'), here.with_name('sampled_figures.script.txt')) if p.exists())
+ns = {'__file__': str(here)}; exec(src.read_text().split('res = {}')[0], ns)
+m, n = ns['mul'], ns['n']; rng = np.random.default_rng(31)
+A = lambda x, y, z: m(m(x, y), z) - m(x, m(y, z)); C = lambda x, y: m(x, y) - m(y, x); J = lambda x, y, z: C(C(x, y), z) + C(C(y, z), x) + C(C(z, x), y)
+def conj(x): y = -x; y[:, 0] = x[:, 0]; return y
+def unit(k, d):
+    x = rng.standard_normal((k, d)); return x / n(x)[:, None]
+def L(a, d): return np.stack([m(a[None], np.eye(d)[j:j + 1])[0] for j in range(d)], 1)
+U = lambda a, x: 2 * m(a, m(a, x)) - m(m(a, a), x)
+D3 = lambda a, b, x: C(C(a, b), x) - 3 * A(a, b, x)
+def p(d, tag, *v): print(f'{d:4d} {tag:52s}', *(f'{x:.4g}' for x in v))
+for d in (4, 8, 16, 32, 64, 128, 256):
+    k = 4000 if d <= 32 else 800 if d <= 128 else 300; a, b, c, e, f, g, h = (unit(k, d) for _ in range(7)); N = lambda x: n(x).mean()
+    p(d, 'C-181 |U(bc)-U(b)U(c)|/|U(bc)|, |UaUb-U(Uab)|/|UaUb|', (n(U(a, m(b, c)) - m(U(a, b), U(a, c))) / n(U(a, m(b, c)))).mean(), (n(U(a, U(b, c)) - U(U(a, b), c)) / n(U(a, U(b, c)))).mean())
+    l, r = m(m(a, b), m(c, a)), m(a, m(m(b, c), a)); p(d, 'C-388 |lhs-rhs|, |lhs-rhs|/|rhs|', N(l - r), (n(l - r) / n(r)).mean())
+    p(d, 'C-287 |Im(uv)|, unit imaginary u, v', *(lambda u, v: [n(m(u, v)[:, 1:]).mean()])(*[(lambda x: x / n(x)[:, None])(np.where(np.arange(d) == 0, 0, y)) for y in (a, b)]))
+    al, ar = m(a, m(a, b)) - m(m(a, a), b), m(m(b, a), a) - m(b, m(a, a)); p(d, 'C-199 left, right alternative, left inverse', N(al), N(ar), N(m(conj(a), m(a, b)) - b))
+    ll = D3(a, b, m(c, e)) - m(D3(a, b, c), e) - m(c, D3(a, b, e)); p(d, 'C-265 Leibniz defect of [[a,b],x]-3A, absolute', N(ll))
+    if d >= 8:
+        a1 = A(a, b, c); a2 = A(a1, e, f); a3 = A(a2, g, h); p(d, 'C-212 C-186 |A1|, |A2|, |A3|, |A2|/|A1|, |A3|/|A2|', N(a1), N(a2), N(a3), N(a2) / N(a1), N(a3) / N(a2))
+
+        p(d, 'C-138 |A(x,y,xz)|/|A(x,y,z)|', N(A(a, b, m(a, c))) / N(A(a, b, c)))
+        im = A(a, b, c); im = im / n(im)[:, None]; p(d, 'C-175 |Re(xw)|, |Re(wx)| for w imaginary unit', np.abs(m(e, im)[:, 0]).mean(), np.abs(m(im, e)[:, 0]).mean())
+    x, y = (rng.standard_normal((k, d)) for _ in range(2)); p(d, 'C-332 |A(a,b,ab)|, standard normal entries', N(A(x, y, m(x, y))))
+    if d <= 64:
+        q = [L(x[i], d) for i in range(20)]; p(d, 'C-350 |L(aa)-L(a)^2|_F, unit a', np.mean([np.linalg.norm(L(m(a[i:i + 1], a[i:i + 1])[0], d) - np.linalg.matrix_power(L(a[i], d), 2)) for i in range(40)]))
+        lo, hi = [], []
+        for i in range(400 if d <= 32 else 150):
+            u = b[i].copy(); u[0] = 0; u /= np.linalg.norm(u); v = np.abs(np.linalg.eigvals(L(u, d))); lo.append(v.min()); hi.append(v.max())
+        p(d, 'C-393 largest, least |eigenvalue| of L_u, u imaginary', np.mean(hi), np.mean(lo))
+    if d == 4:
+        s = [N((lambda s, t: (m(s, t) + m(t, s)) / 2)(unit(200000, 4), unit(200000, 4))) for _ in range(5)]; p(d, 'C-234 sqrt(D) |{a,b}|, 10^6 draws, error', 2 * np.mean(s), 2 * np.std(s) / 5 ** .5)

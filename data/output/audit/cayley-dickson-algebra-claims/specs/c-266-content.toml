@@ -1,0 +1,5 @@
+claim_id = "C-266"
+expected_statement = "Flexible nucleus = full algebra at ALL CD dims 4-128. Every element satisfies (xa)x = x(ax), confirming universal flexibility (C-215) via direct element-by-element sampling. This is a defining property of the entire CD tower."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v36.py`, `data/csv/cd_algebraic_experiments_v36.json`"
+statement = "Flexible nucleus = full algebra at ALL CD dims 4-128. Every element satisfies (xa)x = x(ax), confirming universal flexibility (C-215) via direct element-by-element sampling. This is a defining property of the entire CD tower."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

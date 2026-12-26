@@ -1,0 +1,5 @@
+claim_id = "C-334"
+expected_statement = "Exponential map: for purely imaginary unit u (Re(u)=0, ||u||=1), exp(t*u) = cos(t)*e_0 + sin(t)*u. Verified via 20-term power series at ALL CD dims 4-128. This follows from u^2 = -e_0, giving the same series as complex exponential. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v48.py`, `data/csv/cd_algebraic_experiments_v48.json`"
+statement = "Exponential map: for purely imaginary unit u (Re(u)=0, ||u||=1), exp(t*u) = cos(t)*e_0 + sin(t)*u. Verified via 20-term power series at ALL CD dims 4-128. This follows from u^2 = -e_0, giving the same series as complex exponential. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-261"
+expected_statement = "Center Z(A) = full algebra (dim 2) at dim=2 (complex, commutative). Center = 1 (scalars R*e_0) at dim>=4. This verifies C-172 with explicit basis element testing. The center collapses at the first non-commutative dimension."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`"
+statement = "Center Z(A) = full algebra (dim 2) at dim=2 (complex, commutative). Center = 1 (scalars R*e_0) at dim>=4. This verifies C-172 with explicit basis element testing. The center collapses at the first non-commutative dimension."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

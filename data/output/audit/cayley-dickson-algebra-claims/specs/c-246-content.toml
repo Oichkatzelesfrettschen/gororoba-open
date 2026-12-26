@@ -1,0 +1,5 @@
+claim_id = "C-246"
+expected_statement = "Nucleus N(A) = {n : A(n,x,y) = A(x,n,y) = A(x,y,n) = 0 for all x,y}. At dim=4 (quaternions, associative): nucleus = full algebra (dim 4). At dim>=8 (octonions and beyond): nucleus = R*e_0 (dim 1, scalars only). The nucleus distinguishes associative from merely alternative algebras."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`"
+statement = "Nucleus N(A) = {n : A(n,x,y) = A(x,n,y) = A(x,y,n) = 0 for all x,y}. At dim=4 (quaternions, associative): nucleus = full algebra (dim 4). At dim>=8 (octonions and beyond): nucleus = R*e_0 (dim 1, scalars only). The nucleus distinguishes associative from merely alternative algebras."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

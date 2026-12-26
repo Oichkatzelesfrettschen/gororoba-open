@@ -1,0 +1,5 @@
+claim_id = "C-351"
+expected_statement = "Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with diffs ~477-9945. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`"
+statement = "Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with a mean norm of the difference of 195 (dim=16) to 25640 (dim=128) for standard normal entries. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

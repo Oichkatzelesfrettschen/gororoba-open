@@ -1,0 +1,5 @@
+claim_id = "C-291"
+expected_statement = "Generated subalgebra dimension: every nonzero element x of a CD algebra generates a 2-dimensional subalgebra isomorphic to C, spanned by {e_0, x}. Verified at all dims 4-128 by projecting x^2, x^3, x^4 onto span{e_0, x} via least-squares: max residual < 1e-6 at all dims. This follows from the universal quadratic identity x^2 = 2*Re(x)*x - ||x||^2*e_0."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`"
+statement = "Generated subalgebra dimension: every element x that is not real of a CD algebra generates a 2-dimensional subalgebra isomorphic to C, spanned by {e_0, x}. This follows from the universal quadratic identity x^2 = 2*Re(x)*x - ||x||^2*e_0."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

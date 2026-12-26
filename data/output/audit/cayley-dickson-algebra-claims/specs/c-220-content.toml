@@ -1,0 +1,5 @@
+claim_id = "C-220"
+expected_statement = "Norm product ratio||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition algebras). At dim>=16, the ratio has mean ~1.0 but nonzero spread (std ~0.08 at dim=16, decreasing to ~0.04 at dim=512). The mean stays near 1.0 but the std decreases as O(1/sqrt(dim)), showing concentration of measure."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v29.py`, `data/csv/cd_algebraic_experiments_v29.json`"
+statement = "Norm product ratio||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition algebras). At dim>=16, the ratio has mean ~1.0 but nonzero spread (std ~0.09 at dim=16, decreasing to ~0.03 at dim=512). The mean stays near 1.0 but the std decreases as O(1/sqrt(dim)), showing concentration of measure."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

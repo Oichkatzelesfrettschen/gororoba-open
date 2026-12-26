@@ -1,0 +1,5 @@
+claim_id = "C-088"
+expected_statement = "Non-diagonal ZDs exist abundantly in 16D sedenion algebra."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`"
+statement = "Non-diagonal ZDs exist abundantly in 16D sedenion algebra."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

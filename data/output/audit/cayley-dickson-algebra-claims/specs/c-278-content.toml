@@ -1,0 +1,5 @@
+claim_id = "C-278"
+expected_statement = "No nilpotent elements: x^n != 0 for any nonzero x at ALL CD dims 8-128. This follows from||x^n||=||x||^n (C-239/C-269) -- since||x||> 0 implies||x^n||> 0. CD algebras have no nilpotent elements despite having zero divisors at dim>=16. Powers always have strictly positive norm."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "No nilpotent elements: x^n != 0 for any nonzero x at ALL CD dims 8-128. This follows from||x^n||=||x||^n (C-239/C-269) -- since||x||> 0 implies||x^n||> 0. CD algebras have no nilpotent elements despite having zero divisors at dim>=16. Powers always have strictly positive norm."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

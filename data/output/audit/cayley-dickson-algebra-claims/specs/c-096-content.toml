@@ -1,0 +1,5 @@
+claim_id = "C-096"
+expected_statement = "Associator tensor A(e_i,e_j,e_k) exhibits phase transitions in algebraic identities across the CD tower."
+expected_where_stated = "`src/scripts/analysis/c096_associator_tensor_transitions_audit.py`, `data/csv/c096_associator_tensor_summary.csv`, `data/csv/c096_associator_tensor_by_dim.csv`, `tests/test_c096_associator_tensor_transitions_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v8.json` (results.T)"
+statement = "Associator tensor A(e_i,e_j,e_k) exhibits phase transitions in algebraic identities across the CD tower."
+where_stated = "crates/cd_kernel/src/cayley_dickson/twisted_tower.rs (closed_forms_equal_enumeration, basis_associator_swap_antisymmetry_ends_at_sixteen); data/output/audit/cayley-dickson-recovered-reruns/source-map.toml"

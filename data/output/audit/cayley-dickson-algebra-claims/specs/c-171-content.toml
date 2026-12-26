@@ -1,0 +1,5 @@
+claim_id = "C-171"
+expected_statement = "Left multiplication operator determinant:|det(L_a)|= 1 exactly for unit a at composition dimensions (dim <= 8). At dim=16,|det(L_a)|~ 0.19; at dim=32, ~0.005. The determinant collapses rapidly with dimension, reflecting the increasing \"information loss\" in CD multiplication."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`"
+statement = "Left multiplication operator determinant:|det(L_a)|= 1 exactly for unit a at composition dimensions (dim <= 8). At dim=16,|det(L_a)|~ 0.19; at dim=32, ~0.005. The determinant collapses rapidly with dimension, reflecting the increasing \"information loss\" in CD multiplication."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

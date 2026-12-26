@@ -1,0 +1,5 @@
+claim_id = "C-260"
+expected_statement = "Associator 4-form: <A(a,b,c), d> is alternating (antisymmetric under adjacent swaps) at dim<=8. Both swap(1,2) and swap(2,3) give exactly zero. At dim>=16, both symmetries break. This verifies the associator is a 4-linear alternating form on the full algebra at composition dimensions."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`"
+statement = "Associator 4-form: <A(a,b,c), d> is alternating (antisymmetric under adjacent swaps) at dim<=8. Both swap(1,2) and swap(2,3) give exactly zero. At dim>=16, both symmetries break. This verifies the associator is a 4-linear alternating form on the full algebra at composition dimensions."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

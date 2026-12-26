@@ -1,0 +1,5 @@
+claim_id = "C-363"
+expected_statement = "Polarization identity: ||a+b||^2 = ||a||^2 + ||b||^2 + 2*Re(conj(a)*b) at ALL CD dims 2-256. This is the standard inner product polarization with <a,b> = Re(conj(a)*b) = sum(a_i*b_i). Universal and exact."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Polarization identity: ||a+b||^2 = ||a||^2 + ||b||^2 + 2*Re(conj(a)*b) at ALL CD dims 2-256. This is the standard inner product polarization with <a,b> = Re(conj(a)*b) = sum(a_i*b_i). Universal and exact."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

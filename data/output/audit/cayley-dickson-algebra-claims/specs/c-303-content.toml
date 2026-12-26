@@ -1,0 +1,5 @@
+claim_id = "C-303"
+expected_statement = "Real part symmetry: Re(ab) = Re(ba) holds at ALL CD dims 2-256 (universal). This follows from Re(ab) = <a, conj(b)> and the symmetry of the real inner product. Even though ab != ba in general, their real parts always agree."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`"
+statement = "Real part symmetry: Re(ab) = Re(ba) holds at ALL CD dims 2-256 (universal). This follows from Re(ab) = <a, conj(b)> and the symmetry of the real inner product. Even though ab != ba in general, their real parts always agree."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

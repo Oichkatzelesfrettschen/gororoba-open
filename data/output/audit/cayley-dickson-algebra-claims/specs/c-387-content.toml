@@ -1,0 +1,5 @@
+claim_id = "C-387"
+expected_statement = "Norm product ratio:||ab||^2/(||a||^2*||b||^2) = 1 exactly iff dim<=8. At dim>=16, the ratio has mean ~1.0 but nonzero variance (std ~0.08-0.18), with min values ~0.50-0.79. The MEAN converges to 1 at all dims (law of large numbers), but individual products deviate. Variance decreases with dimension."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`"
+statement = "Norm product ratio:||ab||^2/(||a||^2*||b||^2) = 1 exactly iff dim<=8. At dim>=16, the ratio has mean ~1.0 but nonzero variance (std ~0.08-0.18), with minimum 0 at zero divisors. The MEAN converges to 1 at all dims (law of large numbers), but individual products deviate. The variance rises from dim=16 to 32 and then decreases."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

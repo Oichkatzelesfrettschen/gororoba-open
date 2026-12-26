@@ -1,0 +1,97 @@
+import sys, json, numpy as np
+from pathlib import Path
+HERE = Path(__file__).parent
+rng = np.random.default_rng(20261225)
+def conj(x):
+    y = -x; y[..., 0] = x[..., 0]; return y
+def table(d):
+    s = np.ones((1, 1))
+    while s.shape[0] < d:
+        h = s.shape[0]; c = np.array([1.0] + [-1.0] * (h - 1)); s = np.block([[s, s.T], [s * c[None, :], -(c[:, None] * s).T]])
+    m = np.zeros((d, d * d))
+    for p in range(d):
+        for q in range(d): m[p ^ q, p * d + q] = s[p, q]
+    return m
+TABLE = {d: table(d) for d in (1, 2, 4, 8, 16)}
+def mul(x, y):
+    d = x.shape[-1]
+    if d <= 16: return (x[..., :, None] * y[..., None, :]).reshape(*np.broadcast_shapes(x.shape, y.shape)[:-1], d * d) @ TABLE[d].T
+    h = d // 2; a, b, c, e = x[..., :h], x[..., h:], y[..., :h], y[..., h:]
+    return np.concatenate([mul(a, c) - mul(conj(e), b), mul(e, a) + mul(b, conj(c))], axis=-1)
+n = lambda x: np.sqrt((x * x).sum(-1)); dot = lambda x, y: (x * y).sum(-1)
+def unit(m, d):
+    x = rng.standard_normal((m, d)); return x / n(x)[:, None]
+A = lambda x, y, z: mul(mul(x, y), z) - mul(x, mul(y, z)); C = lambda x, y: mul(x, y) - mul(y, x)
+def jac(a, b, c): return C(C(a, b), c) + C(C(b, c), a) + C(C(c, a), b)
+def inv(x): return conj(x) / dot(x, x)[:, None]
+def sampled(d, m):
+    a, b, c, e, f = (unit(m, d) for _ in range(5)); q = {}
+    ab, ba = mul(a, b), mul(b, a); com, anti = ab - ba, ab + ba; asc = A(a, b, c); na = n(asc)
+    q['comm_over_ab'] = n(com) / n(ab); q['comm_sq'] = n(com) ** 2; q['anti_sq'] = n(anti) ** 2; q['jordan'] = n(anti) / 2
+    q['comm_sq_over_absq'] = n(com) ** 2 / n(ab) ** 2; q['sym_fraction'] = n(anti) ** 2 / (4 * n(ab) ** 2)
+    q['ab'] = n(ab); q['absq'] = n(ab) ** 2; q['assoc'] = na; q['assoc_sq'] = na ** 2
+    la = A(a, a, b); q['left_alt'] = n(la); q['right_alt'] = n(A(b, a, a))
+    mm = mul(ab, mul(c, a)) - mul(a, mul(mul(b, c), a)); q['moufang_mid'] = n(mm)
+    ml = mul(a, mul(b, mul(a, c))) - mul(mul(a, mul(b, a)), c); q['moufang_left'] = n(ml)
+    q['inner_defect'] = np.abs(dot(ab, mul(a, c)) - dot(b, c)); q['inverse_defect'] = n(inv(ab) - mul(inv(b), inv(a))) / n(inv(ab))
+    q['flex_norm'] = n(mul(a, ba)); q['triple_lr'] = np.abs(n(mul(ab, c)) - n(mul(a, mul(b, c))))
+    q['double_comm_ratio'] = n(C(com, c)) / n(com) if d > 2 else np.zeros(m)
+    p = a
+    for k in range(2, 9):
+        p = mul(p, unit(m, d))
+        if k in (3, 8): q['prod%d' % k] = n(p)
+    four = [mul(mul(ab, c), e), mul(mul(a, mul(b, c)), e), mul(ab, mul(c, e)), mul(a, mul(mul(b, c), e)), mul(a, mul(b, mul(c, e)))]
+    dist = [n(four[i] - four[j]) for i in range(5) for j in range(i)]; q['bracket_distance'] = np.mean(dist, 0); q['bracket_min_distance'] = np.min(dist, 0)
+    if d >= 8:
+        s12, s23 = asc + A(b, a, c), asc + A(a, c, b); alt = asc - A(b, a, c); J = jac(a, b, c)
+        q['swap12'] = n(s12); q['swap12_ratio'] = n(s12) / na; q['swap23_ratio'] = n(s23) / na; q['alternator_ratio'] = n(alt) / na
+        q['alternator_sq_ratio'] = n(alt) ** 2 / na ** 2; q['symm_sq_ratio'] = n(s12) ** 2 / na ** 2
+        q['jacobi'] = n(J); q['jacobi_over_6a'] = n(J) / (6 * na); q['jacobi_over_comm'] = n(J) / n(C(com, c))
+        q['cyclic_ratio'] = n(asc + A(b, c, a) + A(c, a, b)) / na; q['nested_ratio'] = n(A(asc, e, f)) / na
+        q['comm_assoc_ratio'] = n(C(asc, e)) / na; q['alt_over_assoc'] = n(la) / na; q['comm_over_assoc'] = n(com) / na
+        q['cos_comm_assoc'] = np.abs(dot(com, asc)) / (n(com) * na)
+        w = asc ** 2 / (na ** 2)[:, None]; h = -(w * np.log(np.where(w > 0, w, 1))).sum(-1)
+        q['relative_entropy'] = h / np.log(d); q['effective_dimension'] = 1 / (w * w).sum(-1) / d; q['entropy_dimension'] = np.exp(h) / d
+        if d >= 16: q['cos_mouf_assoc'] = np.abs(dot(mm, asc)) / (n(mm) * na)
+        h2 = d // 2
+        lo = [np.concatenate([unit(m, h2), np.zeros((m, h2))], 1) for _ in range(3)]; hi = [np.concatenate([np.zeros((m, h2)), unit(m, h2)], 1) for _ in range(3)]
+        q['half_low'] = n(A(*lo)); q['half_high'] = n(A(*hi)); z = np.zeros((m, d)); z[:, :4] = unit(m, 4); q['quaternion_cross'] = n(A(z, b, c))
+    U = lambda u, x: 2 * mul(u, mul(u, x)) - mul(mul(u, u), x)
+    q['c181_endo'] = n(U(a, mul(b, c)) - mul(U(a, b), U(a, c))) / n(mul(U(a, b), U(a, c)))
+    out = {k: (float(v.mean()), float(v.std())) for k, v in q.items()}
+    r = lambda k, s: out.__setitem__(k, (s, 0.0))
+    r('ab_std', out['ab'][1]); r('absq_std', out['absq'][1]); r('prod_std3', out['prod3'][1]); r('prod_std8', out['prod8'][1])
+    if d >= 8:
+        r('assoc_std', out['assoc'][1]); r('assoc_cv', out['assoc'][1] / out['assoc'][0]); x = q['assoc'] - na.mean(); r('kurtosis', float((x ** 4).mean() / (x * x).mean() ** 2 - 3)); r('skew', float((x ** 3).mean() / (x * x).mean() ** 1.5))
+        r('alt_sq_over_assoc_sq', float((n(la) ** 2).mean() / (na ** 2).mean())); r('mouf_sq_over_assoc_sq', float((n(mm) ** 2).mean() / (na ** 2).mean()))
+    out['ab_max'] = (float(q['ab'].max()), 0.0); out['ab_min'] = (float(q['ab'].min()), 0.0)
+    return out
+def operators(d, m):
+    I = np.eye(d); q = {}
+    def L(a): return mul(np.broadcast_to(a, (d, d)), I).T
+    def R(a): return mul(I, np.broadcast_to(a, (d, d))).T
+    rows = []
+    for _ in range(m):
+        a, b = unit(2, d); la, ra, lb, rb = L(a), R(a), L(b), R(b); ev = np.abs(np.linalg.eigvals(la)); g = np.linalg.eigvalsh(la @ la.T)
+        cnt = lambda v: int(1 + (np.diff(np.sort(v)) > 1e-7).sum())
+        u = a.copy(); u[0] = 0; u /= np.linalg.norm(u)
+        rows.append(dict(det=abs(np.linalg.det(la)), eig_max=ev.max(), eig_min=ev.min(), eig_spread=ev.max() - ev.min(), eig_std=ev.std(), eig_mean=ev.mean(), eig_count=cnt(ev), eig_count_imaginary=cnt(np.abs(np.linalg.eigvals(L(u)))), gram_count=cnt(g),
+            gram_max=g.max(), gram_min=g.min(), quad_residual=np.linalg.norm(la @ la - 2 * a[0] * la + I), square_radius=ev.max() ** 2, left_minus_right=np.linalg.norm(la - ra) / np.linalg.norm(la),
+            lr_commutator=np.linalg.norm(la @ rb - rb @ la) / d, left_rep=np.linalg.norm(L(mul(a, b)) - la @ lb) / d, right_rep=np.linalg.norm(R(mul(a, b)) - rb @ ra) / d,
+            spectra_gap=np.abs(np.sort(ev) - np.sort(np.abs(np.linalg.eigvals(ra)))).max(), log_det=np.log(abs(np.linalg.det(la)) + 1e-300)))
+    return {k: (float(np.mean([r[k] for r in rows])), float(np.std([r[k] for r in rows]))) for k in rows[0]} | {'det_median': (float(np.median([r['det'] for r in rows])), 0.0)}
+res = {}
+for d, m in ((2, 4000), (4, 20000), (8, 20000), (16, 20000), (32, 10000), (64, 6000), (128, 3000), (256, 2000), (512, 600), (1024, 200)):
+    res[d] = sampled(d, m)
+    if d <= 256: res[d].update(operators(d, 200 if d <= 64 else 40))
+    print('done', d, flush=True)
+lines = []; tally = {}
+for l in (HERE / 'figures.txt').read_text().split('\n'):
+    if not l: continue
+    k, ids, vals = l.split('|')
+    for v in vals.split():
+        d, old = v.split(':'); d = int(d); old = float(old); new, s = res[d][k]; dev = abs(new - old)
+        verdict = 'agree' if dev <= max(0.03, 0.05 * abs(old)) else 'weak' if dev <= 3 * s / 20 ** 0.5 else 'DIFFER'
+        lines.append(f'{verdict}\t{k}\t{d}\told {old}\tnew {new:.4f}\tspread {s:.4f}\t{ids}'); tally[verdict] = tally.get(verdict, 0) + 1
+(HERE / 'figures-compared.tsv').write_text('\n'.join(lines) + '\n'); (HERE / 'figures.json').write_text(json.dumps(res, indent=1, sort_keys=True) + '\n')
+print(tally); print('\n'.join(l for l in lines if not l.startswith('agree')))

@@ -1,0 +1,5 @@
+claim_id = "C-213"
+expected_statement = "Left multiplication operator L_a (x -> ax) is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras). At dim>=16, eigenvalue spread is nonzero and grows with dim: 0.67 (dim=16), 1.27 (dim=32), 1.64 (dim=64), 1.72 (dim=128). Min eigenvalue magnitude decreases toward 0 at high dim."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`"
+statement = "Left multiplication operator L_a (x -> ax) for unit a is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras). At dim>=16, eigenvalue spread is nonzero for generic unit a and grows with dim: means 0.83 (dim=16), 1.28 (dim=32), 1.56 (dim=64), 1.73 (dim=128). Min eigenvalue magnitude decreases toward 0 at high dim."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

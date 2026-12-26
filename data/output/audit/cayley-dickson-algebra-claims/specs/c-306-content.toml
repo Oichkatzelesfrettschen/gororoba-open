@@ -1,0 +1,5 @@
+claim_id = "C-306"
+expected_statement = "Flexible product norm: ||a(ba)||= ||a||^2*||b||exactly at dim<=8 (composition). At dim>=16, the ratio ||a(ba)||/(||a||^2*||b||) exceeds 1.0 on average: 1.13 (dim=16), 1.23 (dim=32), 1.33 (dim=64), 1.38 (dim=128). The flexible product is systematically \"norm-amplifying\" beyond the composition boundary."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`"
+statement = "Flexible product norm: ||a(ba)||= ||a||^2*||b||exactly at dim<=8 (composition). At dim>=16, the ratio ||a(ba)||/(||a||^2*||b||) exceeds 1.0 on average: 1.13 (dim=16), 1.24 (dim=32), 1.32 (dim=64), 1.37 (dim=128). The flexible product is systematically \"norm-amplifying\" beyond the composition boundary."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

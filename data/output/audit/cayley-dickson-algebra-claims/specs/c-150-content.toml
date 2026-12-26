@@ -1,0 +1,5 @@
+claim_id = "C-150"
+expected_statement = "Quadruple associator A(a,b,c,d) has||A(a,b,cd)||~||A(a,b,c)||(ratio 0.8-1.2) at all dims. The derivation-like fraction converges to ~1.45 and the nested/simple ratio converges to ~1.41 (near sqrt(2)). Both ratios lie in (1.0, 2.0)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`"
+statement = "Quadruple associator A(a,b,c,d) has||A(a,b,cd)||~||A(a,b,c)||(ratio 0.8-1.2) at all dims. The derivation-like fraction converges to sqrt(2) and the nested/simple ratio converges to sqrt(2) as well. Both ratios lie in (1.0, 2.0). The derivation-like fraction is |A(a,b,cd) - A(a,b,c)d| / |A(a,b,c)|, 1.51 at dim=8 and 1.42 at dim=256."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

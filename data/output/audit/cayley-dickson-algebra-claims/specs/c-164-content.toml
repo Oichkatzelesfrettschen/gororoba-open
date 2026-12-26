@@ -1,0 +1,5 @@
+claim_id = "C-164"
+expected_statement = "n-fold product norms: at composition dimensions (dim <= 8),||a1*a2*...*an||= 1.0 exactly for ALL n up to 20. At dim >= 16, norms fluctuate but stay in [0.5, 2.0], with std growing slowly with n. No norm explosion or collapse."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`"
+statement = "n-fold product norms of unit factors: at composition dimensions (dim <= 8),||a1*a2*...*an||= 1.0 exactly for ALL n up to 20. At dim >= 16, norms fluctuate with std growing slowly with n, and a product can vanish through zero divisors."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-354"
+expected_statement = "Commutator norm scaling: ||[a,b]||^2 / (||a||^2 * ||b||^2) converges to 4 as dim -> infinity. Mean ratio: 1.50 (dim=4), 2.63 (dim=8), 3.27 (dim=16), 3.96 (dim=256). CV decreases monotonically (concentration of measure). Consistent with asymptotic anti-commutativity (C-323)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`"
+statement = "Commutator norm scaling: ||[a,b]||^2 / (||a||^2 * ||b||^2) converges to 4 as dim -> infinity. Mean ratio: 1.49 (dim=4), 2.62 (dim=8), 3.29 (dim=16), 3.95 (dim=256). CV decreases monotonically (concentration of measure). Consistent with asymptotic anti-commutativity (C-381)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

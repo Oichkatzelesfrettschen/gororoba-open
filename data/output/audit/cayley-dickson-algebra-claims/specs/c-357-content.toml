@@ -1,0 +1,5 @@
+claim_id = "C-357"
+expected_statement = "Conjugation anti-automorphism: conj(ab) = conj(b)*conj(a) at ALL CD dims 2-256. This is EXACTLY zero (not just near-zero) at all dimensions. Built into the CD construction by induction. Universal and exact."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`"
+statement = "Conjugation anti-automorphism: conj(ab) = conj(b)*conj(a) at ALL CD dims 2-256. This is EXACTLY zero (not just near-zero) at all dimensions. Built into the CD construction by induction. Universal and exact."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

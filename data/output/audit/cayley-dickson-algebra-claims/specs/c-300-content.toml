@@ -1,0 +1,5 @@
+claim_id = "C-300"
+expected_statement = "Commutator-anticommutator decomposition: ||[a,b]||^2 + ||{a,b}||^2 = 4*||ab||^2 holds EXACTLY at ALL CD dims 2-256. This is the Parseval-like orthogonal decomposition ab = ([a,b] + {a,b})/2, proving that commutator and anticommutator are orthogonal components of the product. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`"
+statement = "Commutator-anticommutator decomposition: ||[a,b]||^2 + ||{a,b}||^2 = 4*||ab||^2 holds EXACTLY at ALL CD dims 2-256. This is the Parseval-like orthogonal decomposition ab = ([a,b] + {a,b})/2, proving that commutator and anticommutator are orthogonal components of the product. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

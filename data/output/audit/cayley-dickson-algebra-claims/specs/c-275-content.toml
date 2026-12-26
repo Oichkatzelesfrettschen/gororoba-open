@@ -1,0 +1,5 @@
+claim_id = "C-275"
+expected_statement = "Jordan product power-associativity: (a.b).(a.a) = a.(b.(a.a)) where a.b = (ab+ba)/2 holds at ALL CD dims 4-128. The Jordan product inherits power-associativity from the full CD product. This means the symmetrized product preserves the power-associative structure."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v38.py`, `data/csv/cd_algebraic_experiments_v38.json`"
+statement = "Jordan product power-associativity: (a.b).(a.a) = a.(b.(a.a)) where a.b = (ab+ba)/2 holds at ALL CD dims 4-128. The Jordan product inherits power-associativity from the full CD product. This means the symmetrized product preserves the power-associative structure."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -32,23 +32,6 @@ id = "CM-0002"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
-claim_refs = ["C-094"]
-source_registry = "registry/claims.toml"
-source_document = "C-094"
-section_label = "statement"
-line_start = 0
-line_end = 0
-positive_evidence = ["VERIFIED"]
-negative_evidence = ["Associator saturation fit fails for non-power-of-2 dimensions."]
-source_content_sha256 = "e6a8aa391c4b410d9211bf58edaffd3242a02da5a89351b1b96896c584b1eff5"
-jaccard_overlap = 0.000000
-notes = "Verified status conflicts with negative language in statement."
-
-[[marker]]
-id = "CM-0003"
-marker_kind = "claim_status_statement_tension"
-severity = "high"
-status = "open"
 claim_refs = ["C-109"]
 source_registry = "registry/claims.toml"
 source_document = "C-109"
@@ -62,7 +45,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0004"
+id = "CM-0003"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -79,7 +62,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0005"
+id = "CM-0004"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -96,7 +79,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0006"
+id = "CM-0005"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -113,7 +96,7 @@ jaccard_overlap = 0.000000
 notes = "Refuted/negative status conflicts with positive language in statement."
 
 [[marker]]
-id = "CM-0007"
+id = "CM-0006"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -130,7 +113,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0008"
+id = "CM-0007"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -147,7 +130,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0009"
+id = "CM-0008"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -164,7 +147,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0010"
+id = "CM-0009"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -181,7 +164,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0011"
+id = "CM-0010"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -198,7 +181,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0012"
+id = "CM-0011"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -215,7 +198,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0013"
+id = "CM-0012"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -232,7 +215,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0014"
+id = "CM-0013"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -249,7 +232,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0015"
+id = "CM-0014"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -266,7 +249,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0016"
+id = "CM-0015"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -283,7 +266,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0017"
+id = "CM-0016"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -300,7 +283,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0018"
+id = "CM-0017"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -317,7 +300,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0019"
+id = "CM-0018"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -334,7 +317,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0020"
+id = "CM-0019"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -345,13 +328,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Jacobi identity [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 holds exactly at dim=2 (commutative, all commutators zero) and dim=4 (quaternion Lie algebra). Fails at dim >= 8 with relative Jacobi defect ~ 3.5-4.1, converging toward ~3.5 at high dim. The commutator does NOT form a Lie algebra at dim >= 8."]
-source_content_sha256 = "0c7fc1782d8c10f8dd96c8727daba163c3eaf4b030963fd3c713a1911b5151bc"
+negative_evidence = ["Jacobi identity [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 holds exactly at dim=2 (commutative, all commutators zero) and dim=4 (quaternion Lie algebra). Fails at dim >= 8 with a Jacobi defect of 4.1 (dim=8) falling to 3.5 (dim=256) relative to ||[a,b]|| ||c||. The commutator does NOT form a Lie algebra at dim >= 8."]
+source_content_sha256 = "befa1fc7b2cc2852be7582f7a6d2d5089ebc23335d74527314fe67e104682c09"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0021"
+id = "CM-0020"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -368,7 +351,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0022"
+id = "CM-0021"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -385,7 +368,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0023"
+id = "CM-0022"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -402,7 +385,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0024"
+id = "CM-0023"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -419,7 +402,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0025"
+id = "CM-0024"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -436,7 +419,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0026"
+id = "CM-0025"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -447,13 +430,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Inner product preservation <ax,ay> =||a||^2 <x,y> holds EXACTLY at composition dimensions (dim <= 8) and FAILS at dim >= 16. Mean deviation decreases with dim: 0.106 (dim=16), 0.092 (dim=64), 0.062 (dim=128). This is equivalent to the norm composition property."]
-source_content_sha256 = "c27fa8cba8a8c19e11c54e4e1f0854d39559548b0e993596de74ff1647729cf2"
+negative_evidence = ["Inner product preservation <ax,ay> =||a||^2 <x,y> holds EXACTLY at composition dimensions (dim <= 8) and FAILS at dim >= 16. For unit vectors the mean deviation decreases from dim=32 on: 0.105 (dim=16), 0.106 (dim=32), 0.088 (dim=64), 0.066 (dim=128). This is equivalent to the norm composition property."]
+source_content_sha256 = "ea6d56a4cfa36f7ea2e3d3826582883307884157c61c8ddc037c065454590f0b"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0027"
+id = "CM-0026"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -464,13 +447,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at any CD dimension. Relative deviation 1.7 (dim=4) to 2.6 (dim=64). The fundamental identity U_a(U_b(x)) = U_{U_a(b)}(x) also fails everywhere (deviation 1.7-3.0). CD algebras are Jordan-admissible but not Jordan algebras."]
-source_content_sha256 = "475d1f367f42c93d87a5f9148f795c97cf5102a850547f97bf867f7b84ab4b96"
+negative_evidence = ["Quadratic representation U_a(x) = 2a(ax) - (a^2)x is NOT an algebra endomorphism at dim >= 4. For unit vectors the mean deviation relative to |U_a(bc)| is 1.7 (dim=4) to 2.6 (dim=64). The equation U_a(U_b(x)) = U_{U_a(b)}(x) also fails at dim >= 4 (mean relative deviation 1.7 to 2.9); it is not the fundamental identity U_{U_a(b)} = U_a U_b U_a. The operator uses the CD product, not the Jordan product. CD algebras are Jordan-admissible, and from dim=4 on they are not Jordan algebras."]
+source_content_sha256 = "f9a94514d9c9c9c5aff1a7a4c98c7ac0f31ff0526244468713230cab285a3ff7"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0028"
+id = "CM-0027"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -481,13 +464,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.61 (dim=16) toward 0.97 (dim=256)."]
-source_content_sha256 = "d050865ccf8946f884cb9898a4a0f7334bf0acf1c7c1076a481c390ae37aabab"
+negative_evidence = ["Associator alternation: A(a,b,c) + A(b,a,c) = 0 (skew-symmetry in first two slots) holds EXACTLY at dim <= 8 (alternative algebras) and FAILS at dim >= 16. Similarly for swap(2,3). Both swap defects are approximately equal. Relative defect grows from 0.63 (dim=16) toward 0.98 (dim=256)."]
+source_content_sha256 = "4231c4d90f04cd7b06b1b5c7e50db830a0c665faa3badb5ef0f997c974ee344c"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0029"
+id = "CM-0028"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -498,13 +481,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Iterated commutator:||[[a,b],c]||/||[a,b]||-> 2.0 as dim increases (1.34 at dim=4, 1.98 at dim=256). Jacobi identity holds EXACTLY at dim=4 (associative -> commutator is Lie bracket with Jacobi=0). Jacobi fails at dim >= 8 (relative defect 2.37 at dim=8, decreasing to 1.79 at dim=256)."]
-source_content_sha256 = "df9be278d23f4f5287905682e61c54d2c147d2ce11f192893385b582de94c1a2"
+negative_evidence = ["Iterated commutator:||[[a,b],c]||/||[a,b]||-> 2.0 as dim increases (1.33 at dim=4, 1.99 at dim=256). Jacobi identity holds EXACTLY at dim=4 (associative -> commutator is Lie bracket with Jacobi=0). Jacobi fails at dim >= 8 (relative defect 2.40 at dim=8, decreasing to 1.78 at dim=256)."]
+source_content_sha256 = "b6a10cafc188a09df29b800e9d037eed5f44b054ed7b5f36dab5aac830785696"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0030"
+id = "CM-0029"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -515,13 +498,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Malcev identity [J(a,b,c), a] + J(a, b, [c,a]) = 0 holds EXACTLY at dim=8 (with opposite sign convention: LHS = -RHS). Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The sign flip means the octonion commutator forms a Malcev algebra under the convention J + [J,a] = 0."]
-source_content_sha256 = "a22363cb387c130ed03d341598a4ee45aba34793b0ec2eea261d5a8ff8a4f612"
+negative_evidence = ["Malcev identity [J(a,b,c), a] = J(a, b, [a,c]) holds EXACTLY at dim=8. Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The octonions form a Malcev algebra under the commutator."]
+source_content_sha256 = "c66d5a4826c27850f5baa8e1f6b6eefaca2a63946ae40b484c10e9e2e5d8d582"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0031"
+id = "CM-0030"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -532,13 +515,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Bol identity a(b(ac)) = (a(ba))c holds EXACTLY at dim <= 8 (alternative algebras). Fails at dim >= 16 with increasing defect: left/right Bol defects are approximately equal (ratio 0.9-1.1), confirming symmetric failure. Left and right Bol mean defects grow from ~0.8 (dim=16) to ~1.57 (dim=128)."]
-source_content_sha256 = "dbc3f7398536d1451c6f8f4b585d903632d8799d13ae1f58bae401903aa21c0d"
+negative_evidence = ["Bol identity a(b(ac)) = (a(ba))c holds EXACTLY at dim <= 8 (alternative algebras). Fails at dim >= 16 with increasing defect: left/right Bol defects are approximately equal (ratio 0.9-1.1), confirming symmetric failure. Left and right Bol mean defects grow from ~0.8 (dim=16) to ~1.59 (dim=128)."]
+source_content_sha256 = "63fd359622da1f26ed71caaf692ea0504908af4df7d5e0361341ce48d4fadaa3"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0032"
+id = "CM-0031"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -555,7 +538,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0033"
+id = "CM-0032"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -566,13 +549,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim <= 8 (alternative/Moufang). Fails at dim >= 16 with growing defect: mean 0.79 (dim=16), 1.22 (dim=32), 1.59 (dim=128). Combined with left/right Bol (C-190), this verifies all three Moufang identities hold iff dim <= 8."]
-source_content_sha256 = "cdd51c172806906824007b92c54170858f62f2f7c36b6f0800ef6cc7f1a1839e"
+negative_evidence = ["Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim <= 8 (alternative/Moufang). Fails at dim >= 16 with growing defect: mean 0.79 (dim=16), 1.21 (dim=32), 1.59 (dim=128). Combined with left/right Bol (C-190), this verifies all three Moufang identities hold iff dim <= 8."]
+source_content_sha256 = "a4b776378ada1dc585a2a32374a87db6da060d2f3a1ddffe81a983fc66a2a975"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0034"
+id = "CM-0033"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -589,7 +572,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0035"
+id = "CM-0034"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -600,13 +583,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but mean ratio N(xy)/(N(x)N(y)) -> 1.0 with std decreasing: 0.18 (dim=16), 0.15 (dim=64), 0.09 (dim=256), 0.06 (dim=512). This is the quadratic form version of C-195 (submultiplicativity)."]
-source_content_sha256 = "8cde11069d516dad3675a69d37b2181b8904cd7e47e7e654ccd233c8ce113c7b"
+negative_evidence = ["Composition algebra test N(xy) = N(x)N(y): exact at dim<=8 (Hurwitz theorem). Fails at dim>=16 but mean ratio N(xy)/(N(x)N(y)) -> 1.0 with std decreasing: 0.18 (dim=16), 0.15 (dim=64), 0.08 (dim=256), 0.06 (dim=512). This is the quadratic form version of C-195 (submultiplicativity)."]
+source_content_sha256 = "8aaf28460389d4ecac5fd8c7b96dbee7bac1c902a2936cc88995939fa91c353b"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0036"
+id = "CM-0035"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -617,10 +600,27 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Jordan product {a,b} = (ab+ba)/2: the Jordan identity {a, {b, a^2}} = {{a,b}, a^2} holds EXACTLY at ALL CD dims (4-128 tested). However, general Jordan associativity {a, {b, c}} = {{a,b}, c} fails even at dim=4 (quaternions). The Jordan identity is universal (follows from flexibility), but Jordan associativity requires commutativity."]
-source_content_sha256 = "ab1f74a483629380f2d81b55ebce751597894c9ea07b05fedcb3c0c72823cf3c"
+negative_evidence = ["Jordan product {a,b} = (ab+ba)/2: the Jordan identity {a, {b, a^2}} = {{a,b}, a^2} holds EXACTLY at ALL CD dims (4-128 tested). However, general Jordan associativity {a, {b, c}} = {{a,b}, c} fails even at dim=4 (quaternions). The Jordan identity is universal (follows from the quadratic identity), but Jordan associativity requires commutativity."]
+source_content_sha256 = "fac1efca99f9ad53b84d13ad4c12c4b68a537c7f28f312d3a56acb2a21259b5d"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
+
+[[marker]]
+id = "CM-0036"
+marker_kind = "claim_status_statement_tension"
+severity = "high"
+status = "open"
+claim_refs = ["C-227"]
+source_registry = "registry/claims.toml"
+source_document = "C-227"
+section_label = "statement"
+line_start = 0
+line_end = 0
+positive_evidence = ["Subalgebra gen{a,b} dimension: 4 at dim=4 (full quaternion algebra), 4 at dim=8 (Artin's theorem confirmed -- 2 elements generate a quaternion subalgebra), 6 at dim>=16 (consistently, across all trials). Artin's theorem sharp: any 2 elements of O generate at most a 4-dim associative subalgebra. Beyond O, gen{a,b} = 6 is a new universal constant."]
+negative_evidence = ["REFUTED"]
+source_content_sha256 = "810c5f994f055e2639bf456d96355581ce895d3692ecc6df4145c968195e3074"
+jaccard_overlap = 0.000000
+notes = "Refuted/negative status conflicts with positive language in statement."
 
 [[marker]]
 id = "CM-0037"
@@ -634,8 +634,8 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left alternative law x(xy) = (xx)y holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.51 (dim=16) to 0.96 (dim=256), saturating near 1.0. This verifies the alternative property (C-199) from the specific left-alternative perspective and shows the failure magnitude approaches a finite limit."]
-source_content_sha256 = "54ef7d74f9c265d6103306474123e9078f39d88b2170038cb5d64bb8684e91d3"
+negative_evidence = ["Left alternative law x(xy) = (xx)y holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.52 (dim=16) to 0.97 (dim=256), saturating near 1.0. This verifies the alternative property (C-199) from the specific left-alternative perspective and shows the failure magnitude approaches a finite limit."]
+source_content_sha256 = "fbe262ec21c96aa65bf804ee6e288b6a605d4de6d866b98abff4505a9b8bdd8c"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -651,8 +651,8 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8, fails at dim>=16. Failure grows: mean 0.79 (dim=16) to 1.59 (dim=128). This complements the left Moufang (C-190/Bol) and middle Moufang (C-198), confirming all three Moufang identities hold iff dim<=8."]
-source_content_sha256 = "38f92e43f5200126e2437f2dbb74d2766faa4967f11ccb760fb58865c3434d48"
+negative_evidence = ["Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8, fails at dim>=16. Failure grows: mean 0.79 (dim=16) to 1.59 (dim=128). This complements the left Moufang (C-327) and right Moufang (C-351), confirming all three Moufang identities hold iff dim<=8."]
+source_content_sha256 = "5af204a74e3ec395e5b29ebe923af3231fed072e0edf6d04751bfe96de228853"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -668,8 +668,8 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right alternative law y(xx) = (yx)x holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.51 (dim=16) to 0.96 (dim=256), saturating near 1.0. Mirrors the left alternative (C-233), confirming the full alternative property at composition dimensions."]
-source_content_sha256 = "fa1c915e296986e78d08d63e14ab69c448b0d015137ad5d3983570ae70b4a92c"
+negative_evidence = ["Right alternative law y(xx) = (yx)x holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.52 (dim=16) to 0.97 (dim=256), saturating near 1.0. Mirrors the left alternative (C-233), confirming the full alternative property at composition dimensions."]
+source_content_sha256 = "17d7c36e1b42a030f67a1a99ef1e873a5e1c41d78aa6cfb300768dc8af05dab4"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -702,8 +702,8 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). Complements C-190 (left Bol/Moufang already verified) with the explicit left Bol formulation."]
-source_content_sha256 = "9d2a55f4ec8e68da10b51cae3744f9e79aea3b4da4638ec4dd721f2d1435b3a4"
+negative_evidence = ["Right Bol identity ((ab)c)b = a((bc)b) holds EXACTLY at dim<=8, fails at dim>=16. Mean failure grows from 0.79 (dim=16) to 1.59 (dim=128). C-190 gives the left Bol identity."]
+source_content_sha256 = "f5ee7d663ac154c79c37aab731bf9a7eb882b1b5d929f2f066d99a0302eef91b"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -719,30 +719,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left multiplication operator: L_a^2 = L_{a^2} (as matrices) holds EXACTLY at dim<=8 and fails at dim>=16. This is equivalent to the left alternative law a(ax) = (aa)x. Spectral radius of L_a^2 grows from 1.0 (dim<=8) to 3.1 (dim=64)."]
-source_content_sha256 = "d4ce7ede66e780d5ba6f5d0ddcb956fdad2d2972925df7a6db5c072ad5bb93cf"
+negative_evidence = ["Left multiplication operator: L_a^2 = L_{a^2} (as matrices) holds EXACTLY at dim<=8 and fails at dim>=16. This is equivalent to the left alternative law a(ax) = (aa)x. Spectral radius of L_a^2 grows from 1.0 (dim<=8) to 3.0 (dim=64)."]
+source_content_sha256 = "8a92abb768270fd2ec828958a69283da6bdda358e13bb1b586ebe0d956b8671f"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
 id = "CM-0043"
-marker_kind = "claim_status_statement_tension"
-severity = "high"
-status = "open"
-claim_refs = ["C-258"]
-source_registry = "registry/claims.toml"
-source_document = "C-258"
-section_label = "statement"
-line_start = 0
-line_end = 0
-positive_evidence = ["VERIFIED"]
-negative_evidence = ["Product norm ratio:||ab||/(||a||*||b||) = 1.0 EXACTLY at dim<=8 (composition property). At dim>=16, the ratio has mean ~ 1.0 but std > 0 (spread). The mean stays near 1.0 at all dims (unbiased), but the variance decreases with dim. Norm multiplicativity fails symmetrically."]
-source_content_sha256 = "532dd54f7705b07620a30ea5468ca1b0ef928c160e46b36d36bd2ffb93af13e7"
-jaccard_overlap = 0.000000
-notes = "Verified status conflicts with negative language in statement."
-
-[[marker]]
-id = "CM-0044"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -753,13 +736,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Product of inverses: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 (composition algebras). Fails at dim>=16 with relative errors ~0.4-0.75. This identity requires norm multiplicativity and alternativity, both of which break at dim>=16. The failure magnitude stabilizes rather than growing with dimension."]
-source_content_sha256 = "d23277982a43d3f8be212f6c9022dc48be7552f4f26125dd76b62bf921d851b5"
+negative_evidence = ["Product of inverses: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 (composition algebras). Fails at dim>=16 with relative errors 0.14 (dim=16), 0.15 (dim=32) and 0.12 (dim=64) on average. This identity requires norm multiplicativity and alternativity, both of which break at dim>=16. The mean error falls with dimension from dim=32 on."]
+source_content_sha256 = "450d271597695257afaa2612d4eaca816911bc6548c94f551eb7fcad06a493e9"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0045"
+id = "CM-0044"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -776,7 +759,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0046"
+id = "CM-0045"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -787,13 +770,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Moufang identity a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 (Moufang loop). Fails at dim>=16 with violations growing from ~1.4 (dim=16) to ~2.2 (dim=64). This verifies the unit elements of R,C,H,O form a Moufang loop but sedenions and beyond do not. Combined with C-250 (Bol), C-236 (right Moufang), the full Moufang quartet is now verified."]
-source_content_sha256 = "6587b9d3d56d719c10962063aefded9d263c4cd3402d15fb0928ef2be9b40f27"
+negative_evidence = ["Moufang identity a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 (Moufang loop). Fails at dim>=16 with violations growing from 0.79 (dim=16) to 1.46 (dim=64) for unit vectors. This verifies the unit elements of R,C,H,O form a Moufang loop but sedenions and beyond do not. Combined with C-250 (Bol), C-236 (right Moufang), the full Moufang quartet is now verified."]
+source_content_sha256 = "85dac821cb901d0ccfa6850eb3e7baa6b0833b11a646fd0708c30fa6edba9668"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0047"
+id = "CM-0046"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -804,13 +787,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Artin's theorem: subalgebra generated by any two elements is associative at dim<=8 (alternative algebras). All products a,b,ab,ba,a^2,b^2 and their triple products have zero associator. Fails at dim>=16 with||A||~ 1.0-1.8. This is a direct computational verification of Artin's classical theorem for CD algebras."]
-source_content_sha256 = "6cb9d23c16a248e68eea627ab1e4a1c78e354264906936591cf8696d24c3ecb0"
+negative_evidence = ["Artin's theorem: subalgebra generated by any two elements is associative at dim<=8 (alternative algebras). All products a,b,ab,ba,a^2,b^2 and their triple products have zero associator. Fails at dim>=16: the mean of |A(a,b,ab)| over unit vectors is 0.43 (dim=16) and 0.91 (dim=128). This is a computational check of Artin's classical theorem for CD algebras."]
+source_content_sha256 = "7acbd14a82a716fa78b2a17e32b459e54d365f05bb25052d71ed5fdbd33bd47b"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0048"
+id = "CM-0047"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -821,13 +804,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Moufang identity a(b(ac)) = (a(ba))c holds EXACTLY at dim<=8 (Moufang loop) and FAILS at dim>=16. The failure ratio increases monotonically: 0.80 (dim=16), 1.21 (dim=32), 1.48 (dim=64), 1.58 (dim=128). The Moufang property is a composition algebra boundary phenomenon."]
-source_content_sha256 = "546a8a836fd9c8157abd79704788491a685c80f77dacfd8aa9f6f84bacc256fd"
+negative_evidence = ["Moufang identity a(b(ac)) = (a(ba))c holds EXACTLY at dim<=8 (Moufang loop) and FAILS at dim>=16. The failure ratio increases monotonically: 0.79 (dim=16), 1.21 (dim=32), 1.46 (dim=64), 1.59 (dim=128). The Moufang property is a composition algebra boundary phenomenon."]
+source_content_sha256 = "6e1a17b433979519f366926c42ff61e927ac929aa7aef88a10f483f8e140239e"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0049"
+id = "CM-0048"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -838,13 +821,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right Bol identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8 and FAILS at dim>=16. The failure ratio increases monotonically: 0.78 (dim=16), 1.21 (dim=32), 1.46 (dim=64), 1.59 (dim=128). The Bol identity is a composition algebra boundary property, similar to but distinct from the Moufang identity (C-292)."]
-source_content_sha256 = "fdcceb70e14cbc2b9aaf7dea302598280f918345dde72f218bcc3370e79e5158"
+negative_evidence = ["Middle Moufang identity (ab)(ca) = a((bc)a) holds EXACTLY at dim<=8 and FAILS at dim>=16. For unit vectors the mean norm of the difference increases monotonically: 0.79 (dim=16), 1.21 (dim=32), 1.46 (dim=64), 1.59 (dim=128). C-236 states the same identity."]
+source_content_sha256 = "d1df87f579988ae1133c54eb6ad634abd721c83c631928b77f1c36305d63537f"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0050"
+id = "CM-0049"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -855,13 +838,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Inverse composition: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 and FAILS at dim>=16. The failure ratio is 0.14 (dim=16), 0.14 (dim=32), 0.12 (dim=64), 0.08 (dim=128). The ratio DECREASES at high dim (concentration of measure reduces the inverse composition error)."]
-source_content_sha256 = "91182bff52325e7c8a639aff93aabb92de1b84300a485ac5292755d2ed60a904"
+negative_evidence = ["Inverse composition: (ab)^{-1} = b^{-1}*a^{-1} holds EXACTLY at dim<=8 and FAILS at dim>=16. The failure ratio is 0.14 (dim=16), 0.15 (dim=32), 0.12 (dim=64), 0.09 (dim=128). The ratio DECREASES at high dim (concentration of measure reduces the inverse composition error)."]
+source_content_sha256 = "a9aa3c5a5eb0604648d3c0f55bd1c04ed53fd0db5010829c1b6e3d96ea37443d"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0051"
+id = "CM-0050"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -872,13 +855,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Associator (2,3)-swap: A(a,b,c) = -A(a,c,b) holds EXACTLY at dim<=8 and FAILS at dim>=16. The swap ratio increases: 0.64 (dim=16), 0.80 (dim=32), 0.93 (dim=64), 0.94 (dim=128). This completes the associator swap picture: (1,3)-swap is UNIVERSAL (C-302), (1,2)-swap is dim<=8 only (C-290), (2,3)-swap is dim<=8 only (C-311)."]
-source_content_sha256 = "6ec9d402097e646c808d6e388084a503da4e9eb43d8f0503e47c42124cabfdba"
+negative_evidence = ["Associator (2,3)-swap: A(a,b,c) = -A(a,c,b) holds EXACTLY at dim<=8 and FAILS at dim>=16. The swap ratio increases: 0.63 (dim=16), 0.81 (dim=32), 0.90 (dim=64), 0.95 (dim=128). This completes the associator swap picture: (1,3)-swap is UNIVERSAL (C-302), (1,2)-swap is dim<=8 only (C-290), (2,3)-swap is dim<=8 only (C-311)."]
+source_content_sha256 = "2d31c9aa5473c484adaf72aeb7ab16687cc5908478bd7c518af612377f1ae6d5"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0052"
+id = "CM-0051"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -889,13 +872,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, residuals grow: 2.63 (dim=16), 4.71 (dim=32), 7.96 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2."]
-source_content_sha256 = "4c06720bf83853a095a3a7a321d0d565dc339553e9efb680e8f42393b0f81f75"
+negative_evidence = ["L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, mean Frobenius residuals for unit a grow: 2.11 (dim=16), 4.25 (dim=32), 7.03 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2."]
+source_content_sha256 = "142400687d7374ccd1a4edd06cbeeb32e732a9086db3531a1d4d9791193a6ac3"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0053"
+id = "CM-0052"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -906,13 +889,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left-alternative identity: (aa)b = a(ab) holds EXACTLY at dim<=8 and FAILS at dim>=16. Diffs grow: 65.6 (dim=16), 119.3 (dim=32), 245.9 (dim=64), 588.1 (dim=128). This is one of the two defining identities of alternative algebras. Combined with right-alternative (C-323), characterizes the octonions as the largest alternative CD algebra."]
-source_content_sha256 = "fb2222e73d07c8ebac50e3f5ca154815fc72a11b7d0c51263c33403f09b11c11"
+negative_evidence = ["Left-alternative identity: (aa)b = a(ab) holds EXACTLY at dim<=8 and FAILS at dim>=16. For standard normal entries the mean norm of the difference is 33 (dim=16), 135 (dim=32), 443 (dim=64) and 1354 (dim=128). This is one of the two defining identities of alternative algebras. Combined with right-alternative (C-323), characterizes the octonions as the largest alternative CD algebra."]
+source_content_sha256 = "7bc6f00252c0d1cc73b3729b0b927a74acfd0339201d0c1ef1a2ef9785ea25ba"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0054"
+id = "CM-0053"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -923,13 +906,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define the class of alternative algebras, which by Zorn's theorem includes only R, C, H, O and their split forms."]
-source_content_sha256 = "8c2db959a487f81391d08abd2135d0ee3356a7a728262e4a024067c64cc5c2e9"
+negative_evidence = ["Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define alternative algebras. By Hurwitz the unital composition algebras over the reals are R, C, H, O and the split forms of the last three."]
+source_content_sha256 = "bd8d485a1b903784cda44620cc63d221e6ca673329b5be3773a89bdbbda656ad"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0055"
+id = "CM-0054"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -940,13 +923,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left Moufang identity: a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 and FAILS at dim>=16. Moufang identities are stronger than alternating and characterize Moufang loops. The failure at dim>=16 is dramatic: diff=435 (dim=16), 1216 (dim=32), 3844 (dim=64), 10587 (dim=128). Combined with C-292 (right Moufang), verifies octonions are the largest Moufang CD algebra."]
-source_content_sha256 = "69125bba4f8cd60cab2e109801fcfcb4b208b85433e0ca3bde354e86dd1e75a5"
+negative_evidence = ["Left Moufang identity: a(b(ac)) = ((ab)a)c holds EXACTLY at dim<=8 and FAILS at dim>=16. Moufang identities are stronger than alternating and characterize Moufang loops. For standard normal entries the mean norm of the difference is 195 (dim=16), 1222 (dim=32), 5898 (dim=64) and 25980 (dim=128). Combined with C-292 (right Moufang), verifies octonions are the largest Moufang CD algebra."]
+source_content_sha256 = "4c5d734a47b8347cb5156d0ef812fea1f63218ccae79fa59800d622cbeb2c57b"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0056"
+id = "CM-0055"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -957,13 +940,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Artin's theorem: (a, b, ab) = 0 (the associator of a, b, and their product vanishes) at dim<=8 (alternative algebras). This is a consequence of Artin's theorem: in an alternative algebra, any 2-generated subalgebra is associative. Fails at dim>=16: diff=476 (dim=16), 1031 (dim=32)."]
-source_content_sha256 = "978da995c52c20cdb42afe5e959e8ce8fc7c72b0d4a5acbd732479cf99520df0"
+negative_evidence = ["Artin's theorem: (a, b, ab) = 0 (the associator of a, b, and their product vanishes) at dim<=8 (alternative algebras). This is a consequence of Artin's theorem: in an alternative algebra, any 2-generated subalgebra is associative. Fails at dim>=16: for standard normal entries the mean norm is 111 (dim=16) and 697 (dim=32)."]
+source_content_sha256 = "d0cac1cb4f819c6cadf7a27b5417b93c0aa2fe06a624265c0a4b42143c871b98"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0057"
+id = "CM-0056"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -974,13 +957,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Norm of product of conjugates: ||conj(a)*conj(b)||= ||a||*||b||iff dim<=8 (norm multiplicativity via conjugates). Since ||conj(x)||= ||x||, this is equivalent to full norm multiplicativity. Fails at dim>=16 with relative errors ~0.12-0.24."]
-source_content_sha256 = "c847803ea1974ff2dc377338fb65c02539e4172a904147381eb31ff4731c4408"
+negative_evidence = ["Norm of product of conjugates: ||conj(a)*conj(b)||= ||a||*||b||iff dim<=8 (norm multiplicativity via conjugates). Since ||conj(x)||= ||x||, this is equivalent to full norm multiplicativity. Fails at dim>=16 with mean relative error 0.075 (dim=16) and 0.050 (dim=128)."]
+source_content_sha256 = "39b3aae222bc46f35464d0c077795a797b566b1dd4e0d7da4959d1db5b311ffb"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0058"
+id = "CM-0057"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -991,13 +974,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Middle Moufang identity: (ab)(ca) = a((bc)a) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with diffs ~450-9500. Completes the Moufang triple together with left Moufang (C-327) and right Moufang (C-351)."]
-source_content_sha256 = "6f2a753355102a9f5071d8b876ab3db678da8606b99176e3858057a95e640046"
+negative_evidence = ["Middle Moufang identity: (ab)(ca) = a((bc)a) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with a mean norm of the difference of 194 (dim=16) to 25910 (dim=128) for standard normal entries. Completes the Moufang triple together with left Moufang (C-327) and right Moufang (C-351)."]
+source_content_sha256 = "4605fac380a8d70799ff4ff4ecd27a2d1efce5f7d0d08091b0b8736403981063"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0059"
+id = "CM-0058"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1008,13 +991,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with diffs ~477-9945. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8)."]
-source_content_sha256 = "d672424e077ee5d35c4706ec26373452a7b78a9c2d63cb235231d1c76caee1e2"
+negative_evidence = ["Right Moufang identity: ((ab)c)b = a(b(cb)) at ALL CD dims<=8 (alternative algebras). Fails at dim>=16 with a mean norm of the difference of 195 (dim=16) to 25640 (dim=128) for standard normal entries. Together with left (C-327) and middle (C-348), all three Moufang identities are now verified as equivalent characterizations of alternativity (dim<=8)."]
+source_content_sha256 = "3cd28279b6ad642150011e925d50f4a6d67c733ffbc199936fa679be8cf7adab"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0060"
+id = "CM-0059"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1025,13 +1008,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Malcev identity: J(x,y,xz) = J(x,y,z)*x where J is the Jacobian of double commutators. Holds at dim<=8 (octonions form a Malcev algebra under commutator). At dim<=4 both sides are zero (Jacobi holds). At dim>=16 fails with relative errors 10-18. This is the alternative-algebra generalization of the Jacobi identity."]
-source_content_sha256 = "73b28f25be10d83ba64d7f850d8f768908b995316256d9dfd4d32bb6b69fce99"
+negative_evidence = ["Malcev identity: J(x,y,[x,z]) = [J(x,y,z),x] where J is the Jacobian of double commutators. Holds at dim<=8 (octonions form a Malcev algebra under commutator). At dim<=4 both sides are zero (Jacobi holds). At dim>=16 fails with mean relative error 0.48 (dim=16), 0.70 (dim=32) and 0.90 (dim=128). This is the alternative-algebra generalization of the Jacobi identity."]
+source_content_sha256 = "95e148753f48ddb1e3f535eabb734c7faa876e1a1ae769f0bd03ced37d84aaf5"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0061"
+id = "CM-0060"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1042,13 +1025,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with absolute diffs ~500-3000. Reference: Schafer, \"An Introduction to Nonassociative Algebras\" (1966)."]
-source_content_sha256 = "e882b1b0c6fc882565cc52639e52057adea15b2ed39bafa81b6192a55ff57da3"
+negative_evidence = ["Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with a mean norm of the difference of 166 (dim=16) to 6611 (dim=128) for standard normal entries. Reference: Schafer, \"An Introduction to Nonassociative Algebras\" (1966)."]
+source_content_sha256 = "fb01816a3a2f8787ea4b8346b29d08428d053bd8054e7e6d93b272e25d6f9e87"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0062"
+id = "CM-0061"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1059,13 +1042,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Artin's theorem (2-generated subalgebra associativity): any subalgebra generated by two elements is associative at dim<=8. Tested with products (ab)*a, a*(ba), (ab)*(ba) and their nested associativity. At dim>=16, associativity fails with diffs ~1764-38839. This is the definitive test of alternativity via Artin."]
-source_content_sha256 = "3a96c5d43b99ec3ca75bd8dd0f95d5fdbc41eb555ba123e43a454348d63c8d3c"
+negative_evidence = ["Artin's theorem (2-generated subalgebra associativity): any subalgebra generated by two elements is associative at dim<=8. Tested with products (ab)*a, a*(ba), (ab)*(ba) and their nested associativity. At dim>=16, associativity fails with a mean norm of the associator of ab, a and ba of 295 (dim=16) to 46380 (dim=128) for standard normal entries. This is the definitive test of alternativity via Artin."]
+source_content_sha256 = "6500c02f501dcc161bcdff666c47c61dfd5cf34c9e0cf2a3272a877499cd8f9f"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0063"
+id = "CM-0062"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1076,13 +1059,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Inverse multiplicativity: (ab)^{-1} = b^{-1}*a^{-1} iff dim<=8 (alternative algebras). At dim>=16, the relation fails with diffs ~0.001-0.025. This is because non-alternativity breaks the cancellation needed for inverse reversal."]
-source_content_sha256 = "bcbb48ccdd37bb648bbb40208052308d7e0cc29671bfdca89df8896d264ef03f"
+negative_evidence = ["Inverse multiplicativity: (ab)^{-1} = b^{-1}*a^{-1} iff dim<=8 (alternative algebras). At dim>=16, the relation fails with a mean norm of the difference of 0.010 (dim=16) falling to 0.0007 (dim=128) for standard normal entries. This is because non-alternativity breaks the cancellation needed for inverse reversal."]
+source_content_sha256 = "ce96696a39335638e888992b39b54c339480a9491fa76b358abd0d4074d36cc1"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0064"
+id = "CM-0063"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1093,13 +1076,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Left Bol identity: a(b(ac)) = (a(ba))c iff dim<=8. In a Moufang loop, left and right Bol identities both hold. At dim>=16, fails with diffs ~300-10600. Together with the three Moufang identities (C-327, C-348, C-351), this verifies the complete Moufang loop structure at dim<=8."]
-source_content_sha256 = "c7b1d8f7ece2de0782ec18143a6ef8ba40232ea272db9cf2dc3d5984f65149c5"
+negative_evidence = ["Left Bol identity: a(b(ac)) = (a(ba))c iff dim<=8. In a Moufang loop, left and right Bol identities both hold. At dim>=16, fails with a mean norm of the difference of 195 (dim=16) to 25980 (dim=128) for standard normal entries. Together with the three Moufang identities (C-327, C-348, C-351), this verifies the complete Moufang loop structure at dim<=8."]
+source_content_sha256 = "725bc6d2eb0727486d01f359f94159a2b490e5c2476fa90afd118304d1dbd2fd"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0065"
+id = "CM-0064"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1110,13 +1093,13 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Right Bol identity: ((xy)z)y = x(y(zy)) iff dim<=8 (alternative algebras). At dim>=16, fails with diffs ~320-10800. Together with left Bol (C-365), verifies the complete Bol loop structure of unit elements in composition algebras."]
-source_content_sha256 = "09d7ab6cf7ea095a2bf8b776d8c91336be002ea8a0560c1f21e1f1c7471a6ce0"
+negative_evidence = ["Right Bol identity: ((xy)z)y = x(y(zy)) iff dim<=8 (alternative algebras). At dim>=16, fails with a mean norm of the difference of 195 (dim=16) to 25640 (dim=128) for standard normal entries. Together with left Bol (C-365), verifies the complete Bol loop structure of unit elements in composition algebras."]
+source_content_sha256 = "cf0003ff043dc61dce09d714be64731a0bce2be126e8607c82f6b98e861a7bb3"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0066"
+id = "CM-0065"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1127,8 +1110,25 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Normed division algebra (Hurwitz theorem):||xy||=||x||*||y||exactly iff dim in {1,2,4,8}. At dim>=16, norm multiplicativity fails: min(||xy||/(||x||*||y||)) drops to ~0.66-0.88. This is the classical Hurwitz theorem verified computationally. Only R, C, H, O are normed division algebras."]
-source_content_sha256 = "be0d645ea66031529075461e39b9cb8c7b88d5f153c6f6e65dcf63cd7459c1b2"
+negative_evidence = ["Normed division algebra (Hurwitz theorem):||xy||=||x||*||y||exactly iff dim in {1,2,4,8}. At dim>=16, norm multiplicativity fails: the minimum of ||xy||/(||x||*||y||) is 0, reached at zero divisors. This is the classical Hurwitz theorem verified computationally. Only R, C, H, O are normed division algebras."]
+source_content_sha256 = "5c988e49a5fa8bf443e373879efe1daabeec01e9de4794bc87e10f21814bef92"
+jaccard_overlap = 0.000000
+notes = "Verified status conflicts with negative language in statement."
+
+[[marker]]
+id = "CM-0066"
+marker_kind = "claim_status_statement_tension"
+severity = "high"
+status = "open"
+claim_refs = ["C-378"]
+source_registry = "registry/claims.toml"
+source_document = "C-378"
+section_label = "statement"
+line_start = 0
+line_end = 0
+positive_evidence = ["VERIFIED"]
+negative_evidence = ["Inner product composition identity: <xy,xz> =||x||^2 <y,z> holds iff dim<=8 (composition algebras). This is the polarized form of norm multiplicativity (C-374). It fails at dim>=16."]
+source_content_sha256 = "c8f0fbf38e250bab6ef9d59928eb6c0d377322be582a201fc9e5d3edf633757e"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -1144,8 +1144,8 @@ section_label = "statement"
 line_start = 0
 line_end = 0
 positive_evidence = ["VERIFIED"]
-negative_evidence = ["Commutator Jacobi identity: J(a,b,c) = [a,[b,c]] + [b,[c,a]] + [c,[a,b]] = 0 iff dim<=4 (associative). At dim>=8, the Jacobi identity fails with||J||/(||a||*||b||*||c||) mean ~6.6-7.5. This verifies that the commutator algebra is NOT a Lie algebra beyond dim=4 (but IS a Malcev algebra at dim=8, C-352)."]
-source_content_sha256 = "73115f8b082ef52c7e8fdff7f744329a535ddc0d3abcc6a9100213d328553a50"
+negative_evidence = ["Commutator Jacobi identity: J(a,b,c) = [a,[b,c]] + [b,[c,a]] + [c,[a,b]] = 0 iff dim<=4 (associative). At dim>=8, the Jacobi identity fails with||J||/(||a||*||b||*||c||) mean ~6.5-7.4. This verifies that the commutator algebra is NOT a Lie algebra beyond dim=4 (but IS a Malcev algebra at dim=8, C-352)."]
+source_content_sha256 = "df359c5533603b44471f0d3991995a786931184dd04185af9921e54ae86c29e7"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 

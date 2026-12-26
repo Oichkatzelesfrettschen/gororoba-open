@@ -1,0 +1,5 @@
+claim_id = "C-099"
+expected_statement = "Non-diagonal sedenion ZDs have consistent geometry: 14 nonzero components (mode), PCA dimension 13-14, kernel dimension exactly 4, pairwise angles clustered around 77 degrees."
+expected_where_stated = "`src/scripts/analysis/c099_nondiag_zd_geometry_audit.py`, `data/csv/c099_nondiag_zd_geometry_summary.csv`, `tests/test_c099_nondiag_zd_geometry_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v8.json` (results.W)"
+statement = "Non-diagonal sedenion zero divisors (a, b) with a and b orthogonal imaginary octonions of equal norm have a left kernel of dimension exactly 4, checked on random samples of them. Their 14 nonzero components, PCA dimension 13-14 and mean angle of 77 degrees equal those of random unit vectors of R^14 and say nothing on zero divisors."
+where_stated = "data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/rerun_exact.script.txt"

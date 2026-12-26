@@ -1,0 +1,5 @@
+claim_id = "C-257"
+expected_statement = "Associator norm concentration: CV(||A||) = std/mean decreases monotonically from 0.30 (dim=8) to 0.05 (dim=512). CV scaling slope ~ -0.45 (near -0.5), consistent with concentration of measure ~ 1/sqrt(dim). The associator norm becomes sharply peaked around sqrt(2) at high dim."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v35.py`, `data/csv/cd_algebraic_experiments_v35.json`"
+statement = "Associator norm concentration: CV(||A||) = std/mean decreases monotonically from 0.31 (dim=8) to 0.05 (dim=512). CV scaling slope ~ -0.45 (near -0.5), consistent with concentration of measure ~ 1/sqrt(dim). The associator norm becomes sharply peaked around sqrt(2) at high dim."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

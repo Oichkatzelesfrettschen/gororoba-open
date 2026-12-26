@@ -1,0 +1,5 @@
+claim_id = "C-361"
+expected_statement = "Trace form symmetry: Re(ab) = Re(ba) at ALL CD dims 2-256. The real part of a product is commutative. This follows from the bilinear structure of the CD real-part formula. Universal and exact. Reconfirms C-303 from a direct batch test."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v52.py`, `data/csv/cd_algebraic_experiments_v52.json`"
+statement = "Trace form symmetry: Re(ab) = Re(ba) at ALL CD dims 2-256. The real part of a product is commutative. This follows from the bilinear structure of the CD real-part formula. Universal and exact. Reconfirms C-303 from a direct batch test."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

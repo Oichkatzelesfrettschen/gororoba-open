@@ -1,0 +1,5 @@
+claim_id = "C-195"
+expected_statement = "Norm submultiplicativity:||ab||<= k*||a||*||b||with k = 1.0 exactly at composition dims (<=8). Beyond, k decreases with dim: 1.24 (dim=16), 1.26 (dim=32), 1.22 (dim=64), 1.15 (dim=128), 1.12 (dim=256), 1.09 (dim=512). The submultiplicativity constant converges toward 1.0 at high dim, consistent with product norm concentration (C-185)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v24.py`, `data/csv/cd_algebraic_experiments_v24.json`"
+statement = "Norm submultiplicativity:||ab||<= k*||a||*||b||with k = 1.0 exactly at composition dims (<=8). Beyond, k is at least sqrt(2) and does not decrease with dim, since each algebra contains the one below. Sample maxima: 1.32 (dim=16), 1.36 (dim=32), 1.26 (dim=64), 1.23 (dim=128), 1.14 (dim=256), 1.09 (dim=512). The sample maxima fall through concentration of the product norm (C-185)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

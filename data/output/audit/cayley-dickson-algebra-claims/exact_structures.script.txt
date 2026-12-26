@@ -1,0 +1,86 @@
+import numpy as np, itertools, collections, json, sys
+from pathlib import Path
+P = (1 << 61) - 1
+def signs(d):
+    s = np.ones((1, 1), dtype=int)
+    while s.shape[0] < d:
+        h = s.shape[0]; t = np.zeros((2 * h, 2 * h), dtype=int); c = np.array([1] + [-1] * (h - 1))
+        t[:h, :h] = s; t[:h, h:] = s.T; t[h:, :h] = s * c[None, :]; t[h:, h:] = -(c[:, None] * s).T
+        s = t
+    return s
+out = {}
+for d in (16, 32, 64):
+    s = signs(d); assert (s[0] == 1).all() and all(s[i, i] == -1 for i in range(1, d))
+    # (e_i + a e_j) x = 0 pairs x coordinate p with q where i^p = j^q
+    el = []; null = collections.Counter(); ann = {}
+    for i in range(1, d):
+        for j in range(i + 1, d):
+            for a in (1, -1):
+                k = 0; rows = set()
+                for p in range(d):
+                    q = i ^ j ^ p
+                    if p < q:
+                        # coordinate i^p: s[i,p] x_p + a s[j,q] x_q ; coordinate i^q: s[i,q] x_q + a s[j,p] x_p
+                        r1 = a * s[j, q] * s[i, p]; r2 = s[i, q] * a * s[j, p]
+                        if r1 == r2: k += 1; rows.add((p, q, -r1))
+                null[k] += 1
+                if k: el.append((i, j, a)); ann[(i, j, a)] = rows
+    idx = {e: n for n, e in enumerate(el)}; adj = [[] for _ in el]; lone = 0
+    for e in el:
+        for (p, q, b) in ann[e]:
+            f = (p, q, b)
+            if p == 0: lone += 1; continue
+            adj[idx[e]].append(idx[f])
+    deg = collections.Counter(len(x) for x in adj); seen = set(); comps = []
+    for n in range(len(el)):
+        if n in seen: continue
+        q = [n]; seen.add(n)
+        for u in q:
+            for v in adj[u]:
+                if v not in seen: seen.add(v); q.append(v)
+        comps.append(q)
+    def ecc(n):
+        dist = {n: 0}; q = [n]
+        for u in q:
+            for v in adj[u]:
+                if v not in dist: dist[v] = dist[u] + 1; q.append(v)
+        return max(dist.values())
+    diam = max(ecc(c[0]) if len(c) > 400 else max(ecc(n) for n in c) for c in comps)
+    norms = collections.Counter(); rng = np.random.default_rng(1)
+    pairs = itertools.combinations(range(len(el)), 2) if d < 64 else (tuple(x) for x in rng.integers(0, len(el), (200000, 2)))
+    for u, v in pairs:
+        (i, j, a), (p, q, b) = el[u], el[v]; acc = collections.Counter()
+        for x, cx in ((i, 1), (j, a)):
+            for y, cy in ((p, 1), (q, b)): acc[x ^ y] += cx * cy * s[x, y]
+        norms[sum(c * c for c in acc.values())] += 1
+    out[d] = dict(elements=len(el), edges=sum(map(len, adj)) // 2, components=len(comps), component_sizes=dict(collections.Counter(map(len, comps))), degrees=dict(deg), diameter_seen=diam, nullities=dict(null), product_norm_squared_over_4={k / 4: v for k, v in norms.items()}, symmetric=all(u in adj[v] for u in range(len(el)) for v in adj[u]))
+    print(d, out[d], flush=True)
+def bracketings(xs, mul):
+    if len(xs) == 1: return [xs[0]]
+    return [mul(l, r) for k in range(1, len(xs)) for l in bracketings(xs[:k], mul) for r in bracketings(xs[k:], mul)]
+import random; random.seed(3)
+for d in (4, 8, 16, 32):
+    s = signs(d)
+    def mul(x, y):
+        z = [0] * d
+        for p in range(d):
+            for q in range(d): z[p ^ q] += int(s[p, q]) * x[p] * y[q]
+        return tuple(v % P for v in z)
+    xs = [tuple(random.randrange(P) for _ in range(d)) for _ in range(5)]
+    c = [len(set(bracketings(xs[:n], mul))) for n in (3, 4, 5)]; out['bracketings%d' % d] = c; print('bracketings', d, c, flush=True)
+for d in (8, 16, 32):
+    s = signs(d); T = np.zeros((d, d, d, d)); r = range(d)
+    for a in r:
+        for b in r:
+            for c in r: T[a, b, c, a ^ b ^ c] = s[a, b] * s[a ^ b, c] - s[b, c] * s[a, b ^ c]
+    f = np.zeros((d, d, d))
+    for a in r:
+        for b in r: f[a, b, a ^ b] = s[a, b]
+    print('structure constants unfolding', d, np.unique(np.round(np.linalg.svd(f.reshape(d, -1), compute_uv=False), 6)))
+    for name, perm, split in (('a|bcm', (0, 1, 2, 3), 1), ('b|acm', (1, 0, 2, 3), 1), ('c|abm', (2, 0, 1, 3), 1), ('m|abc', (3, 0, 1, 2), 1), ('ab|cm', (0, 1, 2, 3), 2), ('ac|bm', (0, 2, 1, 3), 2), ('am|bc', (0, 3, 1, 2), 2)):
+        v = np.linalg.svd(T.transpose(perm).reshape(d ** split, -1), compute_uv=False); nz = v[v > 1e-9]
+        print(' ', d, name, 'rank', len(nz), 'max/min', round(nz[0] / nz[-1], 4), 'distinct', np.unique(np.round(nz, 4))[:8])
+    N = np.abs(T).sum(3); S = T.sum(3)
+    for nm, X in (('norm', N), ('sum', S)):
+        v = np.linalg.svd(X.reshape(d, -1), compute_uv=False); nz = v[v > 1e-9]; print('  3-tensor', nm, d, len(nz), round(nz[0] / nz[-1], 4))
+Path(__file__).with_name('structures.json').write_text(json.dumps(out, indent=1, default=str) + '\n')

@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""
+C-075 check: Pathion (32D) ZD interaction spectrum (legacy v3 exp3 reproduction).
+
+This script reproduces the legacy construction used in `cd_algebraic_experiments_v3.py`
+experiment `exp3v3_pathion_spectrum`:
+
+- Embed the 84 standard (16D) diagonal ZDs into the first 16 coordinates of 32D.
+- Add 32D-native candidates via:
+  - cross-embedding the same 84 diagonals into the second 16 coordinates, and
+  - a deterministic RNG search for mixed (first-half, second-half) 2-blades that
+    admit a near-zero product partner (as in the legacy script).
+- Build the interaction matrix M_ij = ||v_i * v_j|| and compute its eigenvalues.
+
+The claim C-075 concerns only:
+- the number of distinct positive eigenvalues (after rounding), and
+- the log-span (in decades) of those unique eigenvalues.
+
+Any particle-mass interpretation must be tracked as a separate claim.
+"""
+
+# SCRIPT_CONTRACT: {"inferred":true,"inputs":[],"network":"forbidden","network_env":"","outputs":["data/csv/c075_pathion_interaction_eigenvalues.csv","data/csv/c075_pathion_interaction_unique_positive_eigenvalues.csv","data/csv/c075_pathion_interaction_summary.csv"],"version":1}
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from gemini_physics.algebra.optimized_algebra import cd_multiply_jit
+from gemini_physics.cd.de_marrais_boxkites import primitive_assessors
+
+
+@dataclass(frozen=True)
+class SpectrumConfig:
+    seed: int
+    rounding_decimals: int
+    positive_threshold: float
+
+
+def _build_vectors(cfg: SpectrumConfig) -> tuple[list[np.ndarray], int, int]:
+    dim = 32
+    rng = np.random.default_rng(cfg.seed)
+    assessors = primitive_assessors()
+
+    # 84 embedded 16D diagonals.
+    vectors_16d: list[np.ndarray] = []
+    for i, j in assessors:
+        scale = 1.0 / np.sqrt(2.0)
+        v_pos = np.zeros(dim, dtype=np.float64)
+        v_neg = np.zeros(dim, dtype=np.float64)
+        v_pos[i] = scale
+        v_pos[j] = scale
+        v_neg[i] = scale
+        v_neg[j] = -scale
+        vectors_16d.append(v_pos)
+        vectors_16d.append(v_neg)
+
+    # 32D-native candidates (legacy):
+    vectors_32d: list[np.ndarray] = []
+
+    # Cross-embed diagonals into the second half.
+    for i, j in assessors:
+        scale = 1.0 / np.sqrt(2.0)
+        v_pos = np.zeros(dim, dtype=np.float64)
+        v_neg = np.zeros(dim, dtype=np.float64)
+        v_pos[i + 16] = scale
+        v_pos[j + 16] = scale
+        v_neg[i + 16] = scale
+        v_neg[j + 16] = -scale
+        vectors_32d.append(v_pos)
+        vectors_32d.append(v_neg)
+
+    # Mixed ZDs: deterministic RNG search for near-zero products (legacy heuristic).
+    for _ in range(200):
+        i = int(rng.integers(1, 16))
+        j = int(rng.integers(16, 32))
+        v = np.zeros(dim, dtype=np.float64)
+        v[i] = 1.0 / np.sqrt(2.0)
+        v[j] = 1.0 / np.sqrt(2.0)
+
+        partner_found = False
+        for _ in range(50):
+            k = int(rng.integers(1, 16))
+            m = int(rng.integers(16, 32))
+            w = np.zeros(dim, dtype=np.float64)
+            w[k] = 1.0 / np.sqrt(2.0)
+            w[m] = float(rng.choice([-1.0, 1.0])) / np.sqrt(2.0)
+            prod = cd_multiply_jit(v, w, dim)
+            if float(np.linalg.norm(prod)) < 1e-10:
+                vectors_32d.append(v)
+                partner_found = True
+                break
+
+        if not partner_found:
+            # Legacy behavior: do not include v if no partner is found quickly.
+            continue
+
+    return vectors_16d + vectors_32d, len(vectors_16d), len(vectors_32d)
+
+
+def _interaction_matrix(vectors: list[np.ndarray], dim: int) -> tuple[np.ndarray, float]:
+    n = len(vectors)
+    m = np.zeros((n, n), dtype=np.float64)
+    for i in range(n):
+        for j in range(i, n):
+            prod = cd_multiply_jit(vectors[i], vectors[j], dim)
+            val = float(np.linalg.norm(prod))
+            m[i, j] = val
+            m[j, i] = val
+    sym_err = float(np.max(np.abs(m - m.T)))
+    return m, sym_err
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=42, help="RNG seed (legacy default).")
+    parser.add_argument(
+        "--rounding-decimals",
+        type=int,
+        default=6,
+        help="Rounding used to count distinct positive eigenvalues (legacy: 6).",
+    )
+    parser.add_argument(
+        "--positive-threshold",
+        type=float,
+        default=1e-10,
+        help="Positive eigenvalue threshold (legacy: 1e-10).",
+    )
+    parser.add_argument(
+        "--out-eigenvalues",
+        type=Path,
+        default=Path("data/csv/c075_pathion_interaction_eigenvalues.csv"),
+        help="Output CSV path for all eigenvalues (sorted).",
+    )
+    parser.add_argument(
+        "--out-unique-positive",
+        type=Path,
+        default=Path("data/csv/c075_pathion_interaction_unique_positive_eigenvalues.csv"),
+        help="Output CSV path for unique positive eigenvalues (rounded).",
+    )
+    parser.add_argument(
+        "--out-summary",
+        type=Path,
+        default=Path("data/csv/c075_pathion_interaction_summary.csv"),
+        help="Output CSV path for summary statistics.",
+    )
+    parser.add_argument(
+        "--write-provenance",
+        action="store_true",
+        help="Write JSON provenance sidecars next to outputs.",
+    )
+    args = parser.parse_args()
+
+    cfg = SpectrumConfig(
+        seed=int(args.seed),
+        rounding_decimals=int(args.rounding_decimals),
+        positive_threshold=float(args.positive_threshold),
+    )
+    if cfg.rounding_decimals < 0:
+        raise ValueError("rounding_decimals must be non-negative")
+    if cfg.positive_threshold <= 0.0:
+        raise ValueError("positive_threshold must be positive")
+
+    dim = 32
+    vectors, n_embedded, n_native = _build_vectors(cfg)
+    matrix, sym_err = _interaction_matrix(vectors, dim)
+    evals = np.sort(np.linalg.eigvalsh(matrix))
+
+    pos_evals = evals[evals > cfg.positive_threshold]
+    rounded = np.round(pos_evals, cfg.rounding_decimals)
+    unique_pos = np.array(sorted(set(float(x) for x in rounded)), dtype=np.float64)
+
+    if len(unique_pos) == 0:
+        log_span = float("nan")
+        min_pos = float("nan")
+        max_pos = float("nan")
+    else:
+        min_pos = float(unique_pos.min())
+        max_pos = float(unique_pos.max())
+        log_span = float(np.log10(max_pos / min_pos))
+
+    eig_df = pd.DataFrame(
+        {
+            "eigen_index": np.arange(len(evals), dtype=int),
+            "eigenvalue": evals.astype(float),
+        }
+    )
+    uniq_df = pd.DataFrame(
+        {
+            "unique_index": np.arange(len(unique_pos), dtype=int),
+            "eigenvalue_rounded": unique_pos.astype(float),
+        }
+    )
+    summary_df = pd.DataFrame(
+        [
+            {
+                "computed_at_utc": datetime.now(tz=timezone.utc).isoformat(),
+                "dim": dim,
+                "seed": cfg.seed,
+                "n_vectors": int(len(vectors)),
+                "n_embedded_16d": int(n_embedded),
+                "n_native_32d": int(n_native),
+                "symmetry_max_abs": float(sym_err),
+                "positive_threshold": float(cfg.positive_threshold),
+                "rounding_decimals": int(cfg.rounding_decimals),
+                "distinct_positive_eigenvalues_count": int(len(unique_pos)),
+                "min_positive_eigenvalue_rounded": float(min_pos),
+                "max_positive_eigenvalue_rounded": float(max_pos),
+                "eval_log_span_decades": float(log_span),
+                "eigenvalues_csv": str(args.out_eigenvalues),
+                "unique_positive_csv": str(args.out_unique_positive),
+            }
+        ]
+    )
+
+    for p in (args.out_eigenvalues, args.out_unique_positive, args.out_summary):
+        p.parent.mkdir(parents=True, exist_ok=True)
+
+    args.out_eigenvalues.write_text(eig_df.to_csv(index=False), encoding="utf-8")
+    args.out_unique_positive.write_text(uniq_df.to_csv(index=False), encoding="utf-8")
+    args.out_summary.write_text(summary_df.to_csv(index=False), encoding="utf-8")
+    print(f"Wrote: {args.out_eigenvalues}")
+    print(f"Wrote: {args.out_unique_positive}")
+    print(f"Wrote: {args.out_summary}")
+
+    if args.write_provenance:
+        prov = {
+            "timestamp": datetime.now(tz=timezone.utc).isoformat(),
+            "script": Path(__file__).name,
+            "version": "1.0",
+            "description": "C-075 reproduction: 32D interaction-matrix eigenvalue distinct-count and span",
+            "parameters": {
+                "seed": cfg.seed,
+                "rounding_decimals": cfg.rounding_decimals,
+                "positive_threshold": cfg.positive_threshold,
+                "vector_construction": "legacy v3 exp3: 84 embedded + cross-embed + mixed-partner search",
+            },
+        }
+        for out_path in (args.out_eigenvalues, args.out_unique_positive, args.out_summary):
+            prov_path = out_path.parent / f"{out_path.stem}.PROVENANCE.json"
+            prov_path.write_text(json.dumps(prov, indent=2), encoding="utf-8")
+            print(f"Wrote: {prov_path}")
+
+    print(f"distinct positive eigenvalues: {len(unique_pos)}")
+    print(f"log-span (decades): {log_span:.6g}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

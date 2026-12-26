@@ -1,0 +1,5 @@
+claim_id = "C-114"
+expected_statement = "Full power-associativity x^a * x^b = x^{a+b} holds for all (a,b) with a+b <= 8 at all CD dimensions through 256, to machine precision."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`"
+statement = "Full power-associativity x^a * x^b = x^{a+b} holds for all (a,b) with a+b <= 8 at all CD dimensions through 256, to machine precision."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

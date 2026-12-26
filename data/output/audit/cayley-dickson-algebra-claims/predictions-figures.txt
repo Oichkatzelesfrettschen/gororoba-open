@@ -1,0 +1,9 @@
+Second group: sampled figures of the algebra claims. Written before any of these runs.
+
+Elements are independent uniform unit vectors (normalized Gaussians), NumPy PCG64, seed 20261225. The sample is at least 2,000 to dimension 256 and
+at least 200 above, and 200 matrices for the spectra. The old seeds and sample sizes are lost.
+Prediction: each figure of figures.txt (quantity|claims|dimension:figure) agrees with the new sample mean.
+Agreement is |new - old| <= max(0.03, 0.05 |old|), or, where the new spread of one draw is s, <= 3 s / sqrt(20), since the old runs may have used 20 draws.
+The second bound is loose; a figure that needs it is marked "weak". Against: a figure outside both bounds.
+The same quantity with two figures that both cannot agree: C-267 and C-292, C-263 and C-308, C-113 and C-121, C-171 and C-235. Expected to lose: C-267, C-263, C-113, C-235.
+Exact values known beforehand: E|A|^2 = 2 - 56/D^2 + 96/D^3; E|a(ab) - (aa)b|^2 = (D-2)(D-4)(D-8) / (D^2 (D+2)).
