@@ -2311,6 +2311,7 @@ fn cmd_archive_legacy(repo_root: &Path) -> Result<()> {
         "registry/claims_resolved.tsv",
         "registry/experiments.toml",
         "registry/insights.toml",
+        "registry/insights_resolved.toml",
         "registry/external_sources.toml",
     ];
 
@@ -2618,14 +2619,16 @@ fn cmd_build(
         "registry/binaries.toml",
     ]
     .map(|relative| repo_root.join(relative));
-    let [claims_source, other_sources @ ..] = &control_plane_sources;
     // Half a pair, or a pair that does not parse, stops the build here, while the
     // existing database is intact.
-    let claims_present = provenance_store::registry_present(claims_source)?;
-    if claims_present {
-        provenance_store::read_registry_text(claims_source)?;
+    let mut control_plane_present = true;
+    for source in &control_plane_sources {
+        if provenance_store::registry_present(source)? {
+            provenance_store::read_registry_text(source)?;
+        } else {
+            control_plane_present = false;
+        }
     }
-    let control_plane_present = claims_present && other_sources.iter().all(|path| path.exists());
     let control_plane_proof_tree = if control_plane_present {
         Some(proof_tree.context(
             "the control-plane import reads the proof tree: set GOROROBA_MATH to a gororoba-math \
@@ -3128,9 +3131,9 @@ mod tests {
             ("experiments.toml", "experiment"),
             ("binaries.toml", "binary"),
         ] {
-            fs::write(
-                repository_root.join("registry").join(filename),
-                format!("{row_name} = []\n"),
+            provenance_store::write_registry_text(
+                &repository_root.join("registry").join(filename),
+                &format!("{row_name} = []\n"),
             )?;
         }
         fs::write(

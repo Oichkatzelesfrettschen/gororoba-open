@@ -37,6 +37,13 @@ const LANES: &[TomlLane] = &[
         is_resolved: work_is_finished,
     },
     TomlLane {
+        file_stem: "insights",
+        array_key: "insight",
+        id_key: "id",
+        status_key: "status",
+        is_resolved: insight_is_settled,
+    },
+    TomlLane {
         file_stem: "claim_tickets",
         array_key: "ticket",
         id_key: "id",
@@ -48,6 +55,14 @@ const LANES: &[TomlLane] = &[
 /// Any other token, the empty one included, keeps its row in the open file.
 fn work_is_finished(status: &str) -> bool {
     matches!(status, "DONE" | "REFUTED")
+}
+
+/// An insight without a status stays open beside the open and partial ones.
+fn insight_is_settled(status: &str) -> bool {
+    matches!(
+        status,
+        "verified" | "superseded" | "cross-validation-complete"
+    )
 }
 
 pub(super) fn lane_for(path: &Path) -> Option<&'static TomlLane> {
@@ -101,10 +116,16 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
         blocks.last_mut().unwrap_or(&mut header).push_str(line);
     }
     let mut open = vec![header.trim_end()];
-    let resolved_header = format!(
+    // The leading comments say how the registry is generated or edited, which
+    // holds for both files.
+    let mut resolved_header: String = header
+        .split_inclusive('\n')
+        .take_while(|line| line.starts_with('#'))
+        .collect();
+    resolved_header.push_str(&format!(
         "# Resolved rows of {}.toml; the two files are one registry.",
         lane.file_stem
-    );
+    ));
     let mut resolved = vec![resolved_header.as_str()];
     for block in &blocks {
         let mut parsed: Table =
@@ -206,6 +227,7 @@ mod tests {
         assert!(open_text.starts_with("# Header.\n[claims_tasks]\n"));
         assert!(open_text.ends_with("[[task]]\nid = \"T-2\"\nstatus_token = \"TODO\"\n"));
         assert!(!open_text.contains("T-1") && !open_text.contains("T-3"));
+        assert!(resolved_text.starts_with("# Header.\n# Resolved rows of claims_tasks.toml;"));
         assert!(resolved_text.contains("task = '''\nText.\n'''\n\n[[task]]\nid = \"T-3\""));
         let read: Value = toml::from_str(&read_registry_text(&open).unwrap()).unwrap();
         assert_eq!(read, toml::from_str(TASKS).unwrap());
@@ -242,6 +264,16 @@ mod tests {
         let lane = lane_for(Path::new("claims_tasks.toml")).unwrap();
         let error = split(lane, &format!("{TASKS}\n[[section]]\nid = \"X\"\n")).unwrap_err();
         assert!(format!("{error:#}").contains("section follows the first task row"));
+    }
+
+    #[test]
+    fn an_insight_without_a_verdict_stays_open() {
+        for status in ["verified", "superseded", "cross-validation-complete"] {
+            assert!(insight_is_settled(status), "{status}");
+        }
+        for status in ["open", "partial", ""] {
+            assert!(!insight_is_settled(status), "{status}");
+        }
     }
 
     #[test]

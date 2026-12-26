@@ -1241,8 +1241,8 @@ fn main() {
                 None
             }
         }
-    } else if insights_path.exists() {
-        match std::fs::read_to_string(&insights_path) {
+    } else if provenance_store::registry_present(&insights_path).unwrap_or(true) {
+        match provenance_store::read_registry_text(&insights_path) {
             Ok(content) => match toml::from_str(&content) {
                 Ok(registry) => Some(registry),
                 Err(err) => {
@@ -1252,7 +1252,7 @@ fn main() {
                 }
             },
             Err(err) => {
-                eprintln!("ERROR: read {}: {err}", insights_path.display());
+                eprintln!("ERROR: read {}: {err:#}", insights_path.display());
                 errors += 1;
                 None
             }
