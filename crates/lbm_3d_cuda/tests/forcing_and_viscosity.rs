@@ -134,12 +134,14 @@ fn measured_viscosity(solver: &mut LbmSolver3DCuda) -> Result<f64> {
 #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
 fn shear_wave_decays_at_the_set_viscosity() -> Result<()> {
     for (precision, tolerance) in [
-        (Precision::FP32, 0.02),
-        (Precision::FP64, 0.02),
+        (Precision::FP32, 2e-3),
+        (Precision::FP64, 2e-3),
         // Eight significant bits round part of the decay away; the bound separates tau from 1/tau.
         (Precision::BF16, 0.4),
     ] {
-        for tau in [0.8, 2.0] {
+        // At a wavelength of 32 cells the linearized lattice step decays at 1.00206 and 0.97281 of
+        // the viscosity (tau - 1/2)/3: its largest transverse eigenvalue, computed apart from the kernel.
+        for (tau, lattice) in [(0.8, 1.00206), (2.0, 0.97281)] {
             let expected = (tau - 0.5) / 3.0;
             for through_field in [false, true] {
                 // The constructor carries tau in one case, the viscosity field in the other.
@@ -171,6 +173,6 @@ fn voudon_modulation_sets_tau_and_not_its_inverse() -> Result<()> {
     solver.update_tau_from_voudon(&field, 1.6, 0.25)?;
     let nu = measured_viscosity(&mut solver)?;
     println!("voudon: {nu:.5} of 0.5");
-    assert!((nu / 0.5 - 1.0).abs() < 0.02, "{nu}");
+    assert!((nu / (0.5 * 0.97281) - 1.0).abs() < 2e-3, "{nu}");
     Ok(())
 }

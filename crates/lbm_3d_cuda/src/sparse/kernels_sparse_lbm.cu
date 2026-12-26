@@ -419,17 +419,20 @@ lbm_step_sparse_aa_tiled(
             } else {
                 f[OPP[i] * n_active_cells_total + tid] = f_local[i];
             }
-        } else if ((local_idx & 3) == 0) {
-            unsigned int lane = (unsigned int)(threadIdx.x & 31);
-            unsigned int leader = lane & ~3u;
+        } else {
+            // A shuffle returns undefined data from a lane that does not call it,
+            // so all 32 lanes exchange and the leader of each four stores.
+            unsigned int leader = (unsigned int)(threadIdx.x & 31) & ~3u;
             float lane_value = f_local[i];
             float4 packed = {
-                lane_value,
+                __shfl_sync(0xffffffffu, lane_value, leader),
                 __shfl_sync(0xffffffffu, lane_value, leader + 1),
                 __shfl_sync(0xffffffffu, lane_value, leader + 2),
                 __shfl_sync(0xffffffffu, lane_value, leader + 3),
             };
-            *reinterpret_cast<float4*>(&f[i * n_active_cells_total + tid]) = packed;
+            if ((local_idx & 3) == 0) {
+                *reinterpret_cast<float4*>(&f[i * n_active_cells_total + tid]) = packed;
+            }
         }
     }
 }
