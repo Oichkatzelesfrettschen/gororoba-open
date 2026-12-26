@@ -78,13 +78,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "7bccc4b2cc6e3dfac3ba4b4a7c755b218fce429cea8d192d5017a5f141077cb6"
-size_bytes = 13230
-line_count = 248
+sha256 = "235e78e9cbe0c3510d8f163a5005e30112a426a1014c492bdac21a5a12abf453"
+size_bytes = 13298
+line_count = 250
 claim_ref_count = 2
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 125
+link_count = 126
 link_sample = [".cache/", ".cache/lit-cache/", ".claude/", ".codex", ".githooks/", ".github/", ".github/workflows/ci.yml", ".github/workflows/pr.yml"]
 
 [[document]]
@@ -1055,7 +1055,7 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "29ec31dd2dd0ba797e9b535f3aa0b2d5ff314245456fafe48bbdfca38f9a0263"
+sha256 = "c37a429109700bc16c08328c2a84547e770348902548827e1cd3be6eebb70a84"
 size_bytes = 37987
 line_count = 680
 claim_ref_count = 4
@@ -1131,13 +1131,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "dd51ff9afc707dc2a6a9671c81f7b5cbbc78debbafc9256cc159bce958af754e"
-size_bytes = 9409
-line_count = 167
+sha256 = "66e7ff376e0805bb291b89fa500688718a257d6b4738c1db2840fee7e65a7028"
+size_bytes = 9460
+line_count = 168
 claim_ref_count = 20
 insight_ref_count = 1
 experiment_ref_count = 0
-link_count = 25
+link_count = 26
 link_sample = ["Closed/Analogy", "Closed/Methodology-Insufficient", "Closed/Negative-Result", "Closed/Obstructed", "Qed.", "assessor_fraction=0.5", "docs/engineering/claim-theorem-identity-frontier-2026_08_04.md", "registry/AGENTS.md"]
 
 [[document]]
@@ -2683,14 +2683,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "e51db21c5871b3cbdcfdc1b88d816545d559d24cdc4b96658d1bea716a660a7f"
-size_bytes = 2915
-line_count = 56
+sha256 = "af1b458e168c0051778e243b29e1faf0c29844ef0bee3bd607da512180f807c4"
+size_bytes = 3591
+line_count = 70
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 32
-link_sample = ["AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md", "registry/canonical/control_plane.sqlite3", "registry/claims.toml"]
+link_count = 41
+link_sample = ["<name>.toml", "<name>_resolved.toml", "AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md", "docs/engineering/repo_audit_metric_taxonomy.md"]
 
 [[document]]
 id = "DOC-0145"
