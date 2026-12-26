@@ -11,13 +11,16 @@ limit = "One viscosity law and one set of six wave amplitudes."
 
 [builds]
 first = "sha256 729b3a71d41301b0e3863a76d78a3a19daeb83984345cf024073e452b52363b2 of the program built before the in-place streaming repair; it wrote the tables of this directory, 128/ and cpu/. It uses the two-buffer FP64 kernel, which that repair leaves as it was."
-second = "sha256 1aa9bfa5494c7c05464360e254dac08f858256f2141ea5cadaa803bbe69cb288 of the program with the sources below; it wrote other-fields/ and gives the tables of 128/ again."
+second = "sha256 1aa9bfa5494c7c05464360e254dac08f858256f2141ea5cadaa803bbe69cb288 of the program before it refused rank coefficients of diverged flows; it wrote other-fields/ and gives the tables of 128/ again."
 
 [commands]
 main = "e027-topology-v2 --out-dir DIR (feature gpu)"
 grid_128 = "e027-topology-v2 --grids 128 --lambdas 10 --surrogates 0 --speed-grids 16 --out-dir DIR"
 other_fields = "e027-topology-v2 --cells --permuted 40 --surrogates 0 --lambdas 10 --grids 16,32 --speed-grids 16 --out-dir DIR; --permuted 10 --grids 64; no --permuted, --grids 128"
 cpu = "e027-topology-v2 --cpu --grids 32 --speed-grids 16,32 --surrogates 0 --lambdas 10,100 --out-dir DIR"
+
+[adjusted]
+correlation = "80 entries of spearman_r in correlation.csv, those with pearson_r NaN, were set to NaN after the run; the program with the sources below writes them so."
 
 [[input]]
 path = "data/output/audit/e027-velocity-rerun/128/correlation.csv"
@@ -33,11 +36,11 @@ sha256 = "c7bf8a52403d5c7eb6a1a7e9719cdff21c6d59187c010df8b026cfe648fc238d"
 
 [[input]]
 path = "data/output/audit/e027-velocity-rerun/README.md"
-sha256 = "5e5612b5f88320fc4fde5a7966953346aae5d4b0a8f71cc2ae2e9ab87e73a0b6"
+sha256 = "8b0bd61a856fd6f6f498246269b1c454eba23226e85f7a5ccf6a5577ac934d87"
 
 [[input]]
 path = "data/output/audit/e027-velocity-rerun/correlation.csv"
-sha256 = "58958a398356962a659d30f94167bf727fdf825959620b4d8fa8cc1a33359988"
+sha256 = "78d64175f8e4fa8c7508f4be110ac474fdd5c99159c686069a0b596ded98a0fa"
 
 [[input]]
 path = "data/output/audit/e027-velocity-rerun/cpu/correlation.csv"
@@ -77,7 +80,7 @@ sha256 = "9ae473138ae2a4ca6b2d163c9c9acedf0cac1683608b5efcd520f6fd65c4e95b"
 
 [[input]]
 path = "crates/gororoba_cli_physics/src/bin/e027_topology_v2.rs"
-sha256 = "b3c324c28e2c8947129e7628dfa34250b7529c505a9feb734559705ed80c4b3c"
+sha256 = "c48e07d01915a85380db8d644a9e566e0d75da5d8e7431455237e8afe53a0a68"
 
 [[input]]
 path = "crates/lbm_3d/src/solver.rs"

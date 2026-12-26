@@ -7045,8 +7045,8 @@ evidence_artifact_ids = ["LOCAL-E027-VELOCITY-RERUN"]
 experiment_ids = []
 actor = "research"
 reason = "The velocity measurement does not show the stated anti-correlation; the owner keeps the claim open."
-transition_timestamp = "2026-12-26T21:37:46Z"
-transition_spec_sha256 = "a1426080caeb371c17fd38dcc050359febdbaaf27d19f4235c72d98def4e1e57"
+transition_timestamp = "2026-12-26T22:05:10Z"
+transition_spec_sha256 = "43532e5f82ed8861d9a77a2483333a4349d30429658c8146e4bc632a2f884b05"
 successors = []
 
 [[transition]]
@@ -7064,8 +7064,8 @@ evidence_artifact_ids = ["LOCAL-E027-VELOCITY-RERUN"]
 experiment_ids = []
 actor = "research"
 reason = "The speed follows the laminar law, not a power 2/3 of the grid size."
-transition_timestamp = "2026-12-26T21:37:46Z"
-transition_spec_sha256 = "b2abb930fecb7c8a7c5e541ac0b61a9a789d5dd6cff1b2b343bca4c9e2a55602"
+transition_timestamp = "2026-12-26T22:05:10Z"
+transition_spec_sha256 = "da0f09c172cfae6426d1ca8922b8c23304d9fcc96291f919f5b07cfde5148bf3"
 
 [[transition.successors]]
 proposal_key = "laminar-start-up-law-of-the-sine-forced-flow"

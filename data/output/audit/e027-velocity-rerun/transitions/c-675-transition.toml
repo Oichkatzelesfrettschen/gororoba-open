@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2026-12-26T21:37:46Z"
+transition_timestamp = "2026-12-26T22:05:10Z"
 source_claim_id = "C-675"
 expected_prior_status = "Verified"
 evidence_artifact_ids = ["LOCAL-E027-VELOCITY-RERUN"]
