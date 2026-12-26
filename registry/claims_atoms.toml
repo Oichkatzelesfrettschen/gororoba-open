@@ -2178,20 +2178,6 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-0835"
-claim_id = "C-1796"
-statement = "At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over an ordered commutative ring with trivial star and no zero divisors). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "research_claim"
-last_verified = "2026-11-26"
-where_stated = "data/output/audit/c1342-c168-status/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.card_indexPairs_128_zero_or_64, CayleyDickson.card_indexPairs_128)"
-verification_rule = ""
-where_stated_refs = ["data/output/audit/c1342-c168-status/source-map.toml", "lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean", "source-map.toml"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
 id = "CLA-0836"
 claim_id = "C-1797"
 statement = "In runs that use the E-281 preparation path and its seed-42 fold-0 assignment on THEMIS-A, without the sealed-protocol and sample-order admission of E-281, in the three RMS arms (daily-file, training-file, preceding-256-increment), the logged staple-associator magnitude adds 0.00181648 / 0.00221255 / 0.00326218 ROC-AUC to the six-feature ridge-logistic baseline, the 24 bispectrum columns add 0.01950418 / 0.02119910 / 0.02374578 (7.3 to 10.7 times as much), and the associator adds 0.00084948 / 0.00126844 / 0.00095724 beside the bispectrum columns. Beside the bispectrum columns and a cubic control with free signs on the associator support it adds 0.00060392 / 0.00096389 / 0.00061593 on the mean over 19 control seeds at the point stage; over 100 paired bootstrap draws, on the mean over three control seeds in each draw, the minimum over arms has mean 0.00061038 and 2.5 and 97.5 percentiles 0.00024028 and 0.00108856. Each point gain is below 0.001, the threshold of the preregistered prediction P2, whose verdict is mixed: inconclusive for H0 and H1. At the point stage without an interval, across 19 control seeds (18 distinct profiles of the 192 distinct score functions that relabeling generates), a sedenion associator under another assignment of lags and channels adds 59 to 70 percent of the canonical increment on the family mean (62 to 73 percent over distinct profiles), four of nineteen add more in every arm, and the canonical assignment ranks fifth of twenty. Every second-order control of these runs keeps the Cayley-Dickson sign table and every control that breaks it is of lower order, so the runs attribute the increment neither to the sign pattern nor away from it. Each feature row reads samples k to k+5 for a label at k+4, and the daily-file arm scales by the RMS of the complete held-out file. The result holds at one fold with one linear head; the three arms share the fold and form one correlated result."
