@@ -1,0 +1,5 @@
+claim_id = "C-239"
+expected_statement = "Norm power scaling:||a^n||=||a||^n holds EXACTLY at ALL CD dims 4-256, for powers n=2,3,4,5. This is UNIVERSAL, not restricted to composition dimensions. Each element generates a 2D complex subalgebra where norm multiplicativity holds. Mean ratio = 1.0 with std < 1e-6 at all dims."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v32.py`, `data/csv/cd_algebraic_experiments_v32.json`"
+statement = "Norm power scaling:||a^n||=||a||^n holds EXACTLY at ALL CD dims 4-256, for powers n=2,3,4,5. This is UNIVERSAL, not restricted to composition dimensions. Each non-real element generates a 2D complex subalgebra where norm multiplicativity holds."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

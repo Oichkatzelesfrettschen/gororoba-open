@@ -1,0 +1,5 @@
+claim_id = "C-298"
+expected_statement = "Trace of left-multiplication: Tr(L_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-64. This is a universal spectral identity connecting the trace of the multiplication operator to the real part of the element. It follows from the conjugation structure of the CD construction."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v42.py`, `data/csv/cd_algebraic_experiments_v42.json`"
+statement = "Trace of left-multiplication: Tr(L_a) = dim * Re(a) holds EXACTLY at ALL CD dims 4-64. This is a universal spectral identity connecting the trace of the multiplication operator to the real part of the element. It follows from the conjugation structure of the CD construction."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

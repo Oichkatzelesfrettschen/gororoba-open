@@ -1,0 +1,5 @@
+claim_id = "C-107"
+expected_statement = "Flexibility identity A(x,y,x)=0 holds to machine precision through dim=2048, with max deviations scaling as O(epsilon_mach * sqrt(dim))."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v10.py`, `data/csv/cd_algebraic_experiments_v10.json`"
+statement = "Flexibility identity A(x,y,x)=0 holds at every CD dimension."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

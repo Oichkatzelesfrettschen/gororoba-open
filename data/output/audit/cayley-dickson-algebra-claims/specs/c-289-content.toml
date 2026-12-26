@@ -1,0 +1,5 @@
+claim_id = "C-289"
+expected_statement = "n-fold product norm: ||a1*a2*...*an||/ prod(||ai||) = 1.0 exactly at dim<=8 for all n=3,5,8 (composition algebra). At dim>=16, the ratio has mean~1.0 but increasing standard deviation with n: std grows from ~0.13 (n=3) to ~0.25 (n=8). More multiplications amplify the norm-multiplicativity failure."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`"
+statement = "n-fold product norm: ||a1*a2*...*an||/ prod(||ai||) = 1.0 exactly at dim<=8 for all n=3,5,8 (composition algebra). At dim>=16, the ratio has mean~1.0 but increasing standard deviation with n: std grows from ~0.13 (n=3) to ~0.25 (n=8). More multiplications amplify the norm-multiplicativity failure."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-369"
+expected_statement = "Derivation algebra dimensions: Der(C) = 0 (dim=2), Der(H) = so(3) dim 3 (dim=4), Der(O) = g2 dim 14 (dim=8). Computed via null space of the Leibniz constraint system D(xy) = D(x)y + xD(y) on basis elements. All three match classical results exactly."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`"
+statement = "Derivation algebra dimensions: Der(C) = 0 (dim=2), Der(H) = so(3) dim 3 (dim=4), Der(O) = g2 dim 14 (dim=8). Computed via null space of the Leibniz constraint system D(xy) = D(x)y + xD(y) on basis elements. All three match classical results exactly."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

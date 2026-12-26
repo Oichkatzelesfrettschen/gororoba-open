@@ -1,0 +1,5 @@
+claim_id = "C-153"
+expected_statement = "Conjugate associator identity: A(conj(a),conj(b),conj(c)) = conj(A(a,b,c)) = -conj(A(c,b,a)) holds EXACTLY (machine epsilon) at ALL CD dimensions >= 8. At dim=4 the associator is zero so the identity is trivially satisfied for the reversed form but not the direct form. A(conj(c),conj(b),conj(a)) != conj(A(a,b,c)); the relative distance is exactly 2.0."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`"
+statement = "Conjugate associator identity: A(conj(a),conj(b),conj(c)) = conj(A(a,b,c)) = -conj(A(c,b,a)) holds EXACTLY (machine epsilon) at ALL CD dimensions >= 8. At dim=4 the associator is zero, so every form holds trivially. A(conj(c),conj(b),conj(a)) != conj(A(a,b,c)); the relative distance is exactly 2.0 where the associator is not 0."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

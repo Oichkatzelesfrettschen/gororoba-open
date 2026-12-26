@@ -1,0 +1,5 @@
+claim_id = "C-325"
+expected_statement = "Nucleus structure: e_0 is in the nucleus (left, middle, and right) at ALL CD dims. At dim<=4 (associative): the nucleus is the full algebra. At dim>=8: the nucleus is R*e_0 only -- purely imaginary elements are NOT in the nucleus. This means the only elements that associate with all pairs are scalars."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`"
+statement = "Nucleus structure: e_0 is in the nucleus (left, middle, and right) at ALL CD dims. At dim<=4 (associative): the nucleus is the full algebra. At dim>=8: the nucleus is R*e_0 only -- purely imaginary elements are NOT in the nucleus. This means the only elements that associate with all pairs are scalars."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

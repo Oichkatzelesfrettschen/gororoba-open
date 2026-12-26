@@ -1,0 +1,5 @@
+claim_id = "C-165"
+expected_statement = "Generic SO(dim) rotations do NOT preserve associator norms. Relative difference||A_orig|"
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v19.py`, `data/csv/cd_algebraic_experiments_v19.json`; legacy: vs||A_rot||is 13-29% at all tested dims (8-64). CD automorphisms (G2 for dim=8) form a much smaller subgroup of SO(dim)."
+statement = "Generic SO(dim) rotations do NOT preserve associator norms. The mean relative difference | |A_orig| - |A_rot| | / |A_orig| is 0.33, 0.24, 0.19 and 0.14 at dim=8, 16, 32 and 64."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

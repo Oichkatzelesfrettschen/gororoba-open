@@ -1,0 +1,5 @@
+claim_id = "C-316"
+expected_statement = "L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, residuals grow: 2.63 (dim=16), 4.71 (dim=32), 7.96 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v45.py`, `data/csv/cd_algebraic_experiments_v45.json`"
+statement = "L_a quadratic identity: L_a^2 - 2*Re(a)*L_a + ||a||^2*I = 0 holds at dim<=8 (composition algebras) and FAILS at dim>=16. At dim=4 and dim=8, the residual is <1e-15 (exact). At dim>=16, mean Frobenius residuals for unit a grow: 2.11 (dim=16), 4.25 (dim=32), 7.03 (dim=64). This characterizes composition algebras: L_a is a root of the quadratic x^2 - 2*Re(a)*x + ||a||^2."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

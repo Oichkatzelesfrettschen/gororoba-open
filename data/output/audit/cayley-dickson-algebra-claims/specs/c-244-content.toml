@@ -1,0 +1,5 @@
+claim_id = "C-244"
+expected_statement = "Inverse element: a^{-1} = conj(a)/||a||^2 satisfies a*a^{-1} = a^{-1}*a = e_0 EXACTLY at ALL CD dims 2-256. Both left and right inverses work universally. This follows from N(a) = a*conj(a) =||a||^2*e_0 (C-243). Every nonzero CD element is invertible."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v33.py`, `data/csv/cd_algebraic_experiments_v33.json`"
+statement = "Inverse element: a^{-1} = conj(a)/||a||^2 satisfies a*a^{-1} = a^{-1}*a = e_0 EXACTLY at ALL CD dims 2-256. Both left and right inverses work universally. This follows from N(a) = a*conj(a) =||a||^2*e_0 (C-243). Every nonzero CD element is invertible."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,23 @@
+Rerun of the seven recovered claims of gororoba-open, written before any result was read.
+Arithmetic: exact integers on the basis sign table wherever a claim allows it; floats only for eigenvalues, fits, samples.
+Derived before the run: a basis associator of a Cayley-Dickson algebra is 0 or +-2e_m, and the associator is trilinear, so for
+independent uniform unit vectors E|A|^2 = 4 N / d^3 with N the count of nonzero basis associators.
+
+C-050  Baseline: recovered script. Prediction: both objectives equal, max|x-lambda| = 0. Against: any difference. Caution known
+       before the run: both functions call one solver with the same arguments, so equality is guaranteed by construction.
+C-067  Prediction: not rerunnable; the three data sets (AFLOW 1000, NOMAD 200, absorber spectra) are in no index searched.
+       Against: any of the data files found.
+C-075  Baseline: recovered script and test with the library of the first commit, seed 42. Prediction: 256 vectors, 33 distinct
+       positive eigenvalues, span 3.2935678538 decades within 1e-6. Against: another count or span.
+C-082  Prediction, exact means at d = 8..1024: fit A_inf (1 - c d^-alpha) has |A_inf - 2| < 0.01 and RMS < 0.01, and the fit on
+       8..256 predicts d = 512 and 1024 within 0.01. Old figures: A_inf 2.002381, alpha 1.83228, mean at 1024 2.008988.
+       Against: any of the three bounds broken.
+C-094  Prediction, exact means at the 13 dims of the note: |A_inf - 2| > 0.1 and RMS > 0.1, and one natural truncation gives
+       0.6419 at n = 12 within 0.02. Against: the fit is as good as for the tower. Control: the 7 powers of two alone fit well.
+C-096  Prediction: d = 4: N = 0; d = 8: N = 168 and A(i,j,k) = -A(j,i,k) for all triples; d = 16: N = 1848 and that
+       antisymmetry fails for some triple. Against: another count, or no failure at 16. Exploratory: the definitions behind
+       swap_err 0.1237, cyc_dist 0.6030 and sv_ratio 2.8284 / 9.6756.
+C-099  Input: 494 random zero divisors (a,b), a and b orthogonal imaginary octonions of equal norm. Prediction: left kernel
+       dimension 4 for all, 14 nonzero components, PCA 90 and 95 percent dimensions 13 and 14, mean angle between lines within
+       1 degree of 77.29. Against: any kernel of another dimension, or an angle outside. Control: random unit vectors of
+       R^14 without the zero-divisor condition; if they give the same angle, the angle says nothing about zero divisors.

@@ -1,0 +1,5 @@
+claim_id = "C-323"
+expected_statement = "Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define the class of alternative algebras, which by Zorn's theorem includes only R, C, H, O and their split forms."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`"
+statement = "Right-alternative identity: (ba)a = b(aa) holds EXACTLY at dim<=8 and FAILS at dim>=16. This mirrors the left-alternative (C-322). Together they define alternative algebras. By Hurwitz the unital composition algebras over the reals are R, C, H, O and the split forms of the last three."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

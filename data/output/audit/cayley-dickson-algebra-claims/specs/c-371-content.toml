@@ -1,0 +1,5 @@
+claim_id = "C-371"
+expected_statement = "Automorphism group dimension: Aut(C)=0 (dim=2), Aut(H)=3=SO(3) (dim=4), Aut(O)=14=G2 (dim=8). Computed via null space of the Leibniz constraint on multiplication table, equivalent to derivation algebra dimension (C-369). Verifies Aut = exp(Der) at the Lie algebra level."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`"
+statement = "Automorphism group dimension: Aut(C)=0 (dim=2), Aut(H)=3=SO(3) (dim=4), Aut(O)=14=G2 (dim=8). Computed via null space of the Leibniz constraint on multiplication table, equivalent to derivation algebra dimension (C-369). Verifies Aut = exp(Der) at the Lie algebra level."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/last_group.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

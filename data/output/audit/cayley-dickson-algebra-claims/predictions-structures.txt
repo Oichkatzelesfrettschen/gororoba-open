@@ -1,0 +1,11 @@
+Third group: exact structure counts of the algebra claims. Written before the runs.
+C-156  two-term elements e_i + s e_j (i < j, s = +-1) that annihilate something; edge iff the product is 0.
+       Prediction as claimed: 84, 168, 7, degree 4; 588, 2520, 22, degrees 4 8 12; 3036, 26040, 53, degrees 4..28 by 4; diameter 3.
+C-162  annihilator dimensions of two-term elements: {0, 4} at 16 and {0, 8, 12} at 32 as claimed. Expected to fail at 32, where 4 also occurs
+       (theorem card_finrank_ker_level_five counts 168 ordered pairs with nullity 4).
+C-134, C-137, C-151  products of such elements. Prediction: norms of (e_i + s e_j)(e_k + t e_l) over the product of norms lie in {0, 1, sqrt 2} at 16, 32 and 64.
+       C-151 (only 1 at 64) is expected to fail over all pairs.
+C-152  distinct values of all bracketings of generic elements: 1, 1, 1 at 4; 2, 5, 14 from 8. Expected against the claim's 6 of 8 sampled.
+C-088, C-106, C-116  kernels of generic zero divisors: 4 at 16. At 32 and 64 the claim says exactly 4 for the optimizer's finds; other values exist there.
+C-089, C-110  each unfolding of the structure constants has one singular value sqrt D; the three input unfoldings of the associator have rank D - 1.
+C-096, C-105, C-117  exploratory: search for an unfolding whose singular value ratio is 2.8284 at 8 and 9.6756 at 16.

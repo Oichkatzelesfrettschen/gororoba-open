@@ -1,0 +1,5 @@
+claim_id = "C-230"
+expected_statement = "Re(ab) = Re(ba) holds EXACTLY at ALL CD dims 4-512. The real part of the product is symmetric even though the full product is not commutative. This is equivalent to the symmetry of the bilinear form B(a,b) = <a,b> and follows from the CD conjugation structure. Max deviation = 0.0 at all dims tested."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`"
+statement = "Re(ab) = Re(ba) holds EXACTLY at ALL CD dims 4-512. The real part of the product is symmetric even though the full product is not commutative. This is equivalent to the symmetry of the bilinear form B(a,b) = <a,b> and follows from the CD conjugation structure. Max deviation = 0.0 at all dims tested."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

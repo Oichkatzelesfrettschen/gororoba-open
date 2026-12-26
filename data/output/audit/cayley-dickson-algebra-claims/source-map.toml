@@ -1,0 +1,238 @@
+schema_version = 1
+purpose = "Recomputation of 273 Verified claims on Cayley-Dickson algebras whose cited scripts and data left the tree. verdicts.tsv gives one row for each claim: holds, correct (the main statement holds, a figure or a sentence does not), refuted, or not rerun."
+formal_evidence_layer = "implementation_conformance"
+claims_table = "verdicts.tsv"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternative_readings.script.txt"
+sha256 = "11eeef983f43baa6e32d6f26a91a21bb2d50fa98d26867d2df66d0cd944c9b5a"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt"
+sha256 = "567817af1fc68bde5a64a58b316ab5cc051ffb269f9c2e6d1ccf67f06b421f6e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.script.txt"
+sha256 = "1ef0e34313042139a70c6e8f37f3ae70ed2c28094ee7b2ebf7f4f85bb70bbee2"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt"
+sha256 = "756e7828f05a2a62754f6386dc3840db1393342b299c5465c15cc6dac349d87e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/bracket_check.script.txt"
+sha256 = "93575fc4d2da5519004791d49a38d9737bd9d87529b44669b89abacc22597e59"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/bracket_check.txt"
+sha256 = "04a2fb610df978fde5002bf53de66a7a0e45ba3835482bb9467ef07c654f0833"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/check_by_dimension.script.txt"
+sha256 = "4994dc8cd20c5f00998035cad69d37e1679c74d40b2725b4cb3ed273740bd1d5"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/check_figures.script.txt"
+sha256 = "ed006a99262fc3d1a53616544ea0b5a4e54714eb928ce976d119068019bef9af"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.script.txt"
+sha256 = "f121839c68c3a1270306a8c795a6c4be1dab8796c70f7b5777c90d51a4ce8a6e"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt"
+sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
+sha256 = "c1997744c1e7a96db3cec1ed71a9ce9d98dc712f87a9634f8f0caacfa43091d8"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
+sha256 = "85800e3b310d763a448abe970fa06256f80ea11d08cac26304d90d9388c6c243"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv"
+sha256 = "bec2c15428ec3d6a99a7a43cce58f77117f8d8a1c6e7e7f99a189da049e385bd"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures.json"
+sha256 = "1b47501b583ce89a74af48c63b19ac6f08fddd71ec6caec05e8531445d3e2779"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/figures.txt"
+sha256 = "a2e6fe36945378ba8e457384ae83d1a302f68df99458679527b87cb9e6a8be18"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/further_checks.script.txt"
+sha256 = "4b03f3e54ec1158feb6a26b2397d0c4ce441ec10966b0832891a2f77901db450"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/further_checks.txt"
+sha256 = "a1066861ce8bc89f7de3bc2cbd5d13f4402a89fd15e5f37e876b0c6eccf28bcb"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/last_group.json"
+sha256 = "9c2f117704404609fcc0678cfd56ac7284eab4307e9afe90f96c8e645f0bbd76"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/last_group.script.txt"
+sha256 = "8e33f136dbba70784e719eba14f35ec490e15f9eb79bf45640d51a5ff300db86"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/moufang_exact.script.txt"
+sha256 = "2d2c5518d6f4eba11c32bebd59c32f54ca07804bac7c8986da9b5f7467bf9cac"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/moufang_exact.txt"
+sha256 = "70d71f0e9714a3eca316df300ffed5a78a8be7ddb2d012bcbf28010dd845fcd4"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/norm_tensor.script.txt"
+sha256 = "931cdc25a4c685375820f4f4f18e7714679431e4b51b38fdf65e6b1cb7eab5d0"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt"
+sha256 = "40a4606a9c1624b873fea2945f5eb8b8f4ebaba99671b755370aa81a28f29419"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-figures.txt"
+sha256 = "482dc88ac0a74b4c4a6c764f302af3616c4ce8799ae2502281c7e5d1f5180a00"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-identities.txt"
+sha256 = "5b38c5e6703ad8a225f1f8f6767d07a943d9921a48061c23d6b1319527fc261b"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-last.txt"
+sha256 = "981e2c599a80144d2fdf955ca01b8f83d47f0c252195e805ca97ff26126d60e1"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/predictions-structures.txt"
+sha256 = "2c556b66e7f9b4aa34bd8435bf7dcd81d9bc3b919cbf726330244ed5313bc116"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.script.txt"
+sha256 = "e5eec6d83d3c8ad7ab1ccc01084267e2c64a258fa240dd2616ced445b12b2b87"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/reader_checks.txt"
+sha256 = "602cabdc45a69d2c65a67970c2f681540fd916697bafe707b02052d87395a468"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/sampled_figures.script.txt"
+sha256 = "f5132faec9685aa93b256411a0569ba47fd034752d4dd2bf20c33ec57b1a512c"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/structures.json"
+sha256 = "0687ccd6c43e4588d18bcb6971d9d1b7bc04da65821264dbc2f3b061c44a6665"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/structures.txt"
+sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+sha256 = "f572e7748d94938a895f550ec03b569b3265db0a6ed6091f9471adb9890c5aeb"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.script.txt"
+sha256 = "26ce95d9f757261829ed4abdbf9ee2e55eb397f1663984900b6e1b4d383d35c8"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt"
+sha256 = "bf7e75c7659b70447343bc50a7c40d9ebc0858da9b402b2ed0fe4b24259b9f1e"
+
+[[method]]
+name = "identity census"
+file = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs"
+basis = "About 61 identities at random residues modulo 2^61 - 1, with the largest dimension at which each holds, over 2 to 256. Operator traces, nucleus, center and spans come from the sign table."
+predicted = "2026-12-25T23:43:33Z, predictions-identities.txt. One prediction failed: two generic elements generate the whole algebra from 16 on and not a space of dimension 8. The predictions name b = -a/2 as the witness for C-335; the sign is an error, and b = a/3 or b = a/2 gives equality."
+
+[[method]]
+name = "sampled figures"
+file = "sampled_figures.script.txt"
+basis = "Independent uniform unit vectors, NumPy PCG64, seed 20261225, 200 to 20,000 draws by dimension; figures.txt lists the old figures. The product was rewritten for speed after the predictions and agrees with the first form within 1e-14."
+predicted = "2026-12-25T23:48:42Z, predictions-figures.txt. Of 191 figures, 166 agree within max(0.03, 5 percent), 5 more within the noise of 20 draws, and 20 differ."
+
+[[method]]
+name = "structure counts"
+file = "exact_structures.script.txt and norm_tensor.script.txt"
+basis = "Integer counts over all two-term elements at 16 and 32, over 200,000 pairs of them at 64, and singular values of the associator tensor."
+predicted = "2026-12-26T00:07:26Z, predictions-structures.txt."
+
+[[method]]
+name = "last group"
+file = "last_group.script.txt"
+basis = "Ranks modulo 2^31 - 1, sampled ratios, and products of two-term elements."
+predicted = "2026-12-26T00:29:45Z, predictions-last.txt."
+
+[[method]]
+name = "clause checks"
+file = "clause_checks.script.txt"
+basis = "Clauses that a second reader disputed, recomputed with separate code. Exploratory: written after that reader's figures were known."
+
+[[method]]
+name = "alternative readings"
+file = "alternative_readings.script.txt"
+basis = "Figures whose old definition is lost, under several normalizations. Exploratory. The recovered library of the same period multiplies by the rule of the current one, so the sampled figures are comparable."
+
+[[method]]
+name = "further checks"
+file = "further_checks.script.txt"
+basis = "Figures of the corrected statements that no other file holds, and two commutative algebras that are flexible and not Jordan. Written after the second reader named them."
+
+[[method]]
+name = "violation sizes"
+file = "violation_sizes.script.txt"
+basis = "Sizes of identity violations for standard normal entries and unit vectors, for claims that quote such sizes. The prediction, means within a factor of 2 of the old figures, failed for the absolute sizes; those statements carry the new figures and their definition."
+
+[[method]]
+name = "exact Moufang mean"
+file = "moufang_exact.script.txt"
+basis = "Integer count over basis elements at 8, 16, 32, 64 and 128; the polynomial of degree 4 through these five values gives the count at 256. For larger dimensions the formula is an extrapolation and not a proof."
+
+[[method]]
+name = "reader checks"
+file = "reader_checks.script.txt"
+basis = "Figures that the third reader disputed or found without a retained file, computed with separate code."
+
+[[method]]
+name = "bracket check and exact alternativity mean"
+file = "bracket_check.script.txt, alternativity_exact.script.txt"
+basis = "The bracket ratios of C-126 with nine independent vectors, and the exact mean squares behind C-122 at 8 to 256."
+
+[[method]]
+name = "figure checks"
+file = "check_figures.script.txt, check_by_dimension.script.txt"
+basis = "Each quoted figure is compared with the retained value of the same quantity and dimension, within the rounding and four standard errors. The figures that failed came from small samples of lost runs and are replaced by the retained values."
+
+[[proof]]
+repository = "gororoba-math"
+path = "lean/GororobaMath/CayleyDickson/AssociatorCensus.lean"
+theorem = "CayleyDickson.Tower.card_assocPhase_true"
+sha256 = "b45d1bcd47362b3e6be742f80fe95bb800f55f1a5d3eb96a027c1aaeefa15bdc"
+commit = "7e28fe008e2ef90e9da10d02871afaa6f7035024"
+states = "The count (D - 2)(D - 4)(D + 6) / 2 of basis triples that do not associate, for every level. The commit is later than ci/gororoba_math.pin."
+
+[[proof]]
+repository = "gororoba-math"
+path = "lean/GororobaMath/CayleyDickson/DefectSphereAverage.lean"
+theorem = "integral_sphere_alternativityDefect"
+sha256 = "bca4b0ee064c1070c3eb8bd2d494e48309fb04dd0b0a78e787c129aa58e0def7"
+commit = "7e28fe008e2ef90e9da10d02871afaa6f7035024"
+states = "The mean of |A(a,a,b)|^2 over independent unit vectors, for every level. The commit is later than ci/gororoba_math.pin."
+
+[specs]
+folder = "specs"
+basis = "One content correction for each claim that keeps its status: 118 that hold, 143 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
+transitions = "The files of the status changes are written after this map; the registry holds the digest of each (claim_transition_events, transition_spec_sha256)."
+
+[review]
+first_pass = "The author marked 234 claims as holding."
+second_reader = "A second reader read all 234 and disputed a clause in 28; 27 were taken over. Two more duplicates and two cut-off statements followed from them. The first pass therefore missed about one in eight."
+later_readers = "A third reader retested 45 of the claims then marked as holding and disputed about half of them. The figure checks then replaced figures in 40 statements marked as holding. The 118 that remain passed an identity test or a comparison with a larger sample, and not all of them were retested by a second person or model."
+
+[scope]
+run = "The scripts ran under the names without .script.txt, with the suffix .py, in one folder. Python 3.14.10, NumPy 2.5.5."
+not_held = ["Dimensions above 1024, which C-107, C-111, C-112, C-139 and others name; the reruns end at 1024.", "The old scripts, seeds and sample sizes, which are lost.", "A proof for every dimension: an identity that holds here is checked to 256. The theorems of gororoba-math that cover some of the claims are cited in the claims."]

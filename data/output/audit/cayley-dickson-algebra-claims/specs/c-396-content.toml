@@ -1,0 +1,5 @@
+claim_id = "C-396"
+expected_statement = "Gram matrix spectrum: L_a*L_a^T =||a||^2*I iff dim<=8. At dim>=16, normalized eigenvalues spread: n_distinct = 3 (dim=16), 8 (dim=32), 16 (dim=64). Max normalized eigenvalue grows from 1.76 to 3.06, min shrinks from 0.24 to 0.03. The spectral condition number grows rapidly."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py`, `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Gram matrix spectrum: L_a*L_a^T =||a||^2*I iff dim<=8. At dim>=16, normalized eigenvalues spread: n_distinct for generic a = 3 (dim=16), 8 (dim=32), 16 (dim=64). Max normalized eigenvalue grows from 1.74 to 3.02 on average (dim=16 to 64), min shrinks from 0.26 to 0.04. The spectral condition number grows rapidly."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

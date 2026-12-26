@@ -1,0 +1,5 @@
+claim_id = "C-075"
+expected_statement = "**Pathion 32D ZD interaction matrix has 33 distinct eigenvalues spanning 3.3 decades.**"
+expected_where_stated = "`src/scripts/analysis/c075_pathion_zd_interaction_spectrum.py`, `data/csv/c075_pathion_interaction_summary.csv`, `data/csv/c075_pathion_interaction_unique_positive_eigenvalues.csv`, `tests/test_c075_pathion_zd_interaction_spectrum.py`"
+statement = "**Pathion 32D ZD interaction matrix has 33 distinct eigenvalues spanning 3.3 decades.**"
+where_stated = "data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_zd_interaction_spectrum.txt; data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_summary.csv; data/output/audit/cayley-dickson-recovered-reruns/c075_pathion_interaction_unique_positive_eigenvalues.csv; data/output/audit/cayley-dickson-recovered-reruns/source-map.toml"

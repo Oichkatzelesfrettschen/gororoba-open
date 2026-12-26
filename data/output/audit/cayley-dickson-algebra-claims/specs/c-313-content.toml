@@ -1,0 +1,5 @@
+claim_id = "C-313"
+expected_statement = "Inner product adjoint: <ab, c> = <b, conj(a)*c> holds EXACTLY at ALL CD dims 4-256 (universal). This means L_a^* = L_{conj(a)} -- the adjoint of left multiplication by a is left multiplication by conj(a). Follows from scalar triple product associativity (C-307) and the anti-automorphism (C-293)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v44.py`, `data/csv/cd_algebraic_experiments_v44.json`"
+statement = "Inner product adjoint: <ab, c> = <b, conj(a)*c> holds EXACTLY at ALL CD dims 4-256 (universal). This means L_a^* = L_{conj(a)} -- the adjoint of left multiplication by a is left multiplication by conj(a). Follows from scalar triple product associativity (C-307) and the anti-automorphism (C-293)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

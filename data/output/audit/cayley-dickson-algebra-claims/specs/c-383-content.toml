@@ -1,0 +1,5 @@
+claim_id = "C-383"
+expected_statement = "Left alternative identity: a(ab) = (aa)b holds iff dim<=8 (alternative algebras). At dim>=16, absolute deviations ~84-624 and relative deviations ~0.78-0.97. Together with right alternative (C-382), flexibility (C-376), and Moufang identities (C-327, C-348, C-351), this completes the full alternative algebra characterization."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`"
+statement = "Left alternative identity: a(ab) = (aa)b holds iff dim<=8 (alternative algebras). At dim>=16, the mean relative deviation is 0.52 (dim=16), 0.75 (dim=32) and 0.94 (dim=128). Together with right alternative (C-382), flexibility (C-376), and Moufang identities (C-327, C-348, C-351), this completes the full alternative algebra characterization."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/clause_checks.txt; data/output/audit/cayley-dickson-algebra-claims/alternative_readings.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

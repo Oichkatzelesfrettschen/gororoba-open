@@ -1,0 +1,5 @@
+claim_id = "C-082"
+expected_statement = "Associator saturation extends to dim 1024 with same parameters."
+expected_where_stated = "`src/scripts/analysis/c082_associator_saturation_extended_audit.py`, `data/csv/c082_associator_saturation_summary.csv`, `data/csv/c082_associator_saturation_by_dim.csv`, `tests/test_c082_associator_saturation_extended_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v4.json` (exp_e_associator_extended)"
+statement = "Associator saturation extends to dim 1024 with same parameters."
+where_stated = "crates/cd_kernel/src/cayley_dickson/twisted_tower.rs (mean_associator_norm_saturates_at_two); data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/source-map.toml"

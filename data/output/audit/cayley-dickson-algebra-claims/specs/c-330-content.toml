@@ -1,0 +1,5 @@
+claim_id = "C-330"
+expected_statement = "Fourth-power norm: ||a^2||^2 = ||a||^4 at ALL CD dims 2-256. This follows from the quadratic identity (C-321): a^2 = 2*Re(a)*a - ||a||^2*e_0, which gives ||a^2||^2 = 4*Re(a)^2*||a||^2 - 4*Re(a)^2*||a||^2 + ||a||^4. Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`"
+statement = "Fourth-power norm: ||a^2||^2 = ||a||^4 at ALL CD dims 2-256. This follows from the quadratic identity (C-321): a^2 = 2*Re(a)*a - ||a||^2*e_0, which gives ||a^2||^2 = 4*Re(a)^2*||a||^2 - 4*Re(a)^2*||a||^2 + ||a||^4. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

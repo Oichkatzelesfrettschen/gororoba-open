@@ -1,0 +1,5 @@
+claim_id = "C-331"
+expected_statement = "Bimodule commutation: L_a*R_b = R_b*L_a (i.e. a(xb) = (ax)b for all x) holds iff dim<=4 (associative). At dim>=8, L and R do NOT commute. This is the defining failure of associativity: left and right multiplication operators form a non-commuting pair."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`"
+statement = "Bimodule commutation: L_a*R_b = R_b*L_a (i.e. a(xb) = (ax)b for all x) holds iff dim<=4 (associative). At dim>=8, L and R do NOT commute. This is the defining failure of associativity: left and right multiplication operators form a non-commuting pair."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

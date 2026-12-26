@@ -1,0 +1,5 @@
+claim_id = "C-209"
+expected_statement = "Associator norm distribution: at dim=8, slightly platykurtic (kurt=-0.63, negatively skewed). At high dim, excess kurtosis oscillates but trends toward 0. Mean -> sqrt(2). Std decreases as O(1/sqrt(dim)). The distribution becomes approximately Gaussian at high dim via CLT."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v27.py`, `data/csv/cd_algebraic_experiments_v27.json`"
+statement = "Associator norm distribution: at dim=8, slightly platykurtic (excess kurtosis -0.54, skewness -0.12). At high dim, excess kurtosis oscillates but trends toward 0. Mean -> sqrt(2). Std decreases as O(1/sqrt(dim))."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

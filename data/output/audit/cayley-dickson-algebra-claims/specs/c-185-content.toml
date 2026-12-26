@@ -1,0 +1,5 @@
+claim_id = "C-185"
+expected_statement = "Product norm distribution:||ab||= 1.0 exactly at composition dims (<=8). Beyond,||ab||~ 1.0 +/- sigma where sigma decreases with dim: 0.083 (dim=16), 0.099 (dim=32), 0.058 (dim=128), 0.036 (dim=512). Min norm stays above 0.70. The distribution narrows toward 1.0 at high dim (CLT effect)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`"
+statement = "Product norm distribution for unit vectors:||ab||= 1.0 exactly at composition dims (<=8). Beyond,||ab||~ 1.0 +/- sigma where sigma falls from dim=32 on: 0.091 (dim=16), 0.093 (dim=32), 0.058 (dim=128), 0.030 (dim=512). The least norm at dim >= 16 is 0, at zero divisors. The distribution narrows toward 1.0 at high dim (CLT effect)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

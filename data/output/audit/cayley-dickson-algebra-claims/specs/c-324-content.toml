@@ -1,0 +1,5 @@
+claim_id = "C-324"
+expected_statement = "Commutator energy partition: ||[a,b]||^2/||ab||^2 increases from 0.0 (dim=2, commutative) through 1.51 (dim=4), 2.67 (dim=8), 3.21 (dim=16), 3.59 (dim=32), 3.81 (dim=64), to 3.96 (dim=256), approaching 4.0. The anticommutator fraction decreases correspondingly. Sum is exactly 4.0 at all dims (Parseval, C-300). At high dim, products are almost purely antisymmetric."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v46.py`, `data/csv/cd_algebraic_experiments_v46.json`"
+statement = "Commutator energy partition: ||[a,b]||^2/||ab||^2 increases from 0.0 (dim=2, commutative) through 1.49 (dim=4), 2.62 (dim=8), 3.26 (dim=16), 3.62 (dim=32), 3.81 (dim=64), to 3.95 (dim=256), approaching 4.0. The anticommutator fraction decreases correspondingly. Sum is exactly 4.0 at all dims (Parseval, C-300). At high dim, products are almost purely antisymmetric."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

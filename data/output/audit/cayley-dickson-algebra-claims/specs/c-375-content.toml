@@ -1,0 +1,5 @@
+claim_id = "C-375"
+expected_statement = "Anti-involution properties of CD conjugation: (1) conj(conj(a)) = a (involutive), (2)||conj(a)||=||a||(norm-preserving), (3) a + conj(a) = 2*Re(a)*e_0 (real extraction), (4) a*conj(a) =||a||^2*e_0 (norm product). All four hold universally at all dims 2-256. All are exact to machine precision."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v54.py`, `data/csv/cd_algebraic_experiments_v54.json`"
+statement = "Anti-involution properties of CD conjugation: (1) conj(conj(a)) = a (involutive), (2)||conj(a)||=||a||(norm-preserving), (3) a + conj(a) = 2*Re(a)*e_0 (real extraction), (4) a*conj(a) =||a||^2*e_0 (norm product). All four hold universally at all dims 2-256. All are exact to machine precision."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

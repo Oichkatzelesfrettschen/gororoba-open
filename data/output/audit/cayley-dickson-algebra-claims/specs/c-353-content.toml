@@ -1,0 +1,5 @@
+claim_id = "C-353"
+expected_statement = "Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with absolute diffs ~500-3000. Reference: Schafer, \"An Introduction to Nonassociative Algebras\" (1966)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v51.py`, `data/csv/cd_algebraic_experiments_v51.json`"
+statement = "Schafer identity: J(a,b,c) = 6*[a,b,c] in alternative algebras (dim<=8). The Jacobian of double commutators equals 6 times the associator. At dim<=4 both sides are zero. At dim>=16, the relation fails with a mean norm of the difference of 166 (dim=16) to 6611 (dim=128) for standard normal entries. Reference: Schafer, \"An Introduction to Nonassociative Algebras\" (1966)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

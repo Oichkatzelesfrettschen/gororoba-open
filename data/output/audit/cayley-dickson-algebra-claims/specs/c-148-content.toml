@@ -1,0 +1,5 @@
+claim_id = "C-148"
+expected_statement = "The nucleus N(A) of a CD algebra equals the full algebra at dim=4 (quaternions are associative) and equals only the scalar subspace {e_0} at dim >= 8. Identity e_0 is always in the nucleus. No random unit vector lies in the nucleus at dim >= 8."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v17.py`, `data/csv/cd_algebraic_experiments_v17.json`"
+statement = "The nucleus N(A) of a CD algebra equals the full algebra at dim=4 (quaternions are associative) and equals only the scalar subspace {e_0} at dim >= 8. Identity e_0 is always in the nucleus. No random unit vector lies in the nucleus at dim >= 8."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

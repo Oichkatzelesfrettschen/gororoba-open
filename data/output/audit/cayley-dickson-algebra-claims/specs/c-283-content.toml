@@ -1,0 +1,5 @@
+claim_id = "C-283"
+expected_statement = "Associator mean norm convergence: mean(||A(a,b,c)||) for unit vectors increases monotonically from 1.12 (dim=8) to 1.41 (dim=256), approaching sqrt(2) with normalized ratio reaching 0.998. This reconfirms C-253 with explicit monotonicity verification over 6 dimensions."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v39.py`, `data/csv/cd_algebraic_experiments_v39.json`"
+statement = "Associator mean norm convergence: mean(||A(a,b,c)||) for unit vectors increases monotonically from 1.09 (dim=8) to 1.41 (dim=256), approaching sqrt(2) with normalized ratio reaching 0.995. This reconfirms C-253 with explicit monotonicity verification over 6 dimensions."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

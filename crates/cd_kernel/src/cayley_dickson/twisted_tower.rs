@@ -24,8 +24,10 @@
 //!   +-2 e_{a ^ b ^ c} when omega(a, b, c) = -1 (checked on every basis triple through D = 32 by
 //!   the tests below).
 //! - The number of non-associating ordered triples of distinct imaginary units equals
-//!   N(D) = (D - 2)(D - 4)(D + 6) / 2; the tests enumerate it through D = 64. No proof for
-//!   general D is recorded here.
+//!   N(D) = (D - 2)(D - 4)(D + 6) / 2; the tests enumerate it through D = 64, and through
+//!   D = 256 as the count of all nonzero basis associators. The theorem card_assocPhase_true
+//!   of gororoba-math proves it for every level (file, digest and commit in
+//!   data/output/audit/cayley-dickson-algebra-claims/source-map.toml).
 //! - A two-blade product (e_i + t e_j)(e_k + s e_l) with disjoint nonzero supports vanishes iff
 //!   i ^ j = k ^ l and the cross-ratio chi(i, j; k, l) = +1, with t s = -sigma(i, k) sigma(j, l).
 //!   The four terms land pairwise on e_{i ^ k} = e_{j ^ l} and e_{i ^ l} = e_{j ^ k}; chi = +1 is
@@ -717,6 +719,57 @@ mod tests {
             TwistedTowerLevel::Chingon.non_associating_triple_count(),
             130_200
         );
+    }
+
+    /// Mean of |[x, y, z]|^2 over independent uniform unit vectors. The associator is trilinear,
+    /// E[x_i x_j] = delta_ij / D, and each nonzero basis associator has squared norm 4.
+    fn mean_associator_norm_sq(dim: usize) -> f64 {
+        let sign: Vec<i8> = (0..dim * dim)
+            .map(|k| cd_basis_mul_sign_iter(dim, k / dim, k % dim) as i8)
+            .collect();
+        let s = |p: usize, q: usize| sign[p * dim + q];
+        let mut nonzero = 0u64;
+        for a in 0..dim {
+            for b in 0..dim {
+                for c in 0..dim {
+                    nonzero += u64::from(s(a, b) * s(a ^ b, c) != s(b, c) * s(a, b ^ c));
+                }
+            }
+        }
+        4.0 * nonzero as f64 / (dim as f64).powi(3)
+    }
+
+    #[test]
+    fn mean_associator_norm_saturates_at_two() {
+        // 4 N(D) / D^3 = 2 - 56 / D^2 + 96 / D^3; the terms are dyadic rationals that f64 holds exactly at these D.
+        for dim in [4usize, 8, 16, 32, 64, 128, 256] {
+            let d = dim as f64;
+            let closed = 2.0 - 56.0 / (d * d) + 96.0 / (d * d * d);
+            assert_eq!(mean_associator_norm_sq(dim), closed, "mean at {dim}");
+        }
+        assert_eq!(mean_associator_norm_sq(8), 1.3125);
+        assert_eq!(mean_associator_norm_sq(16), 1.8046875);
+    }
+
+    #[test]
+    fn basis_associator_swap_antisymmetry_ends_at_sixteen() {
+        // [e_a, e_b, e_c] = -[e_b, e_a, e_c] for all basis triples: true at 8, false at 16.
+        let coefficient = |dim: usize, a: usize, b: usize, c: usize| {
+            let s = |p, q| cd_basis_mul_sign_iter(dim, p, q);
+            s(a, b) * s(a ^ b, c) - s(b, c) * s(a, b ^ c)
+        };
+        for (dim, failures) in [(4usize, 0usize), (8, 0), (16, 672)] {
+            let mut count = 0;
+            for a in 0..dim {
+                for b in 0..dim {
+                    for c in 0..dim {
+                        count +=
+                            usize::from(coefficient(dim, a, b, c) + coefficient(dim, b, a, c) != 0);
+                    }
+                }
+            }
+            assert_eq!(count, failures, "swap failures at {dim}");
+        }
     }
 
     #[test]

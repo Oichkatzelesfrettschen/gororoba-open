@@ -1,0 +1,5 @@
+claim_id = "C-231"
+expected_statement = "Reverse associator: A(c,b,a) = -A(a,b,c) holds EXACTLY at ALL CD dims 8-256. The associator is antisymmetric under full argument reversal at ALL dims, even though individual transpositions break antisymmetry at dim>=16 (C-216).||A(a,b,c)||=||A(c,b,a)||exactly, and A(a,b,c) + A(c,b,a) = 0 exactly (mean sum norm < 1e-10). This is a universal identity that survives the Hurwitz boundary."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v30.py`, `data/csv/cd_algebraic_experiments_v30.json`"
+statement = "Reverse associator: A(c,b,a) = -A(a,b,c) holds EXACTLY at ALL CD dims 8-256. The associator is antisymmetric under full argument reversal at ALL dims, even though individual transpositions break antisymmetry at dim>=16 (C-216).||A(a,b,c)||=||A(c,b,a)||exactly, and A(a,b,c) + A(c,b,a) = 0 exactly (mean sum norm < 1e-10). This is a universal identity that survives the Hurwitz boundary."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

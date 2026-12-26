@@ -1,0 +1,5 @@
+claim_id = "C-214"
+expected_statement = "Right multiplication operator R_a (x -> xa) is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras), non-isometric at dim>=16. Eigenvalue spread matches L_a (C-213) exactly: 0.67 (dim=16), 1.27 (dim=32), 1.64 (dim=64), 1.72 (dim=128). Tr(R_a) = dim * Re(a) at all dims. R_a and L_a have identical spectral properties."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`"
+statement = "Right multiplication operator R_a (x -> xa) for unit a is isometric (all eigenvalue magnitudes = 1.0) at dim<=8 (composition algebras), non-isometric for generic a at dim>=16. Eigenvalue spread matches L_a (C-213) exactly: means 0.83 (dim=16), 1.28 (dim=32), 1.56 (dim=64), 1.73 (dim=128). Tr(R_a) = dim * Re(a) at all dims. R_a and L_a have identical spectral properties."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

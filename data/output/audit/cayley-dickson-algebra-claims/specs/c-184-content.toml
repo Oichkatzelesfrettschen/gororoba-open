@@ -1,0 +1,5 @@
+claim_id = "C-184"
+expected_statement = "Malcev identity [J(a,b,c), a] + J(a, b, [c,a]) = 0 holds EXACTLY at dim=8 (with opposite sign convention: LHS = -RHS). Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The sign flip means the octonion commutator forms a Malcev algebra under the convention J + [J,a] = 0."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v23.py`, `data/csv/cd_algebraic_experiments_v23.json`"
+statement = "Malcev identity [J(a,b,c), a] = J(a, b, [a,c]) holds EXACTLY at dim=8. Trivially true at dim=4 (J=0). Fails at dim >= 16 with increasing defect. The octonions form a Malcev algebra under the commutator."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

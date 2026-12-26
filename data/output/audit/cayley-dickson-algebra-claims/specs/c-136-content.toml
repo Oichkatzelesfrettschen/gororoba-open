@@ -1,0 +1,5 @@
+claim_id = "C-136"
+expected_statement = "Norm multiplicativity||xy||=||x||*||y||holds exactly through dim=8 (composition algebras) and is lost at dim=16; mean ratio stays 1.0 but std ~ 0.09 at dim=16, concentrating as dim grows (std ~ 0.023 at dim=1024)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "Norm multiplicativity||xy||=||x||*||y||holds exactly through dim=8 (composition algebras) and is lost at dim=16; mean ratio stays 1.0 but std ~ 0.09 at dim=16, concentrating as dim grows (std ~ 0.023 at dim=1024)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

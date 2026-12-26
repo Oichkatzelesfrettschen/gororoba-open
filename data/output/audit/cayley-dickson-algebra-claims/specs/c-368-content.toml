@@ -1,0 +1,5 @@
+claim_id = "C-368"
+expected_statement = "Center of CD algebra: at dim=2 (complex), center = full algebra (commutative). At dim>=4, center = R*e_0 (scalars only). Scalar elements commute with everything at all dims. Pure imaginary elements do NOT commute at dim>=4."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v53.py`, `data/csv/cd_algebraic_experiments_v53.json`"
+statement = "Center of CD algebra: at dim=2 (complex), center = full algebra (commutative). At dim>=4, center = R*e_0 (scalars only). Scalar elements commute with everything at all dims. Pure imaginary elements do NOT commute at dim>=4."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

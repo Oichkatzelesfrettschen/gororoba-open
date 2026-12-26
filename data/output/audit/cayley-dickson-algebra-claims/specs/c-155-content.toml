@@ -1,0 +1,5 @@
+claim_id = "C-155"
+expected_statement = "Jordan identity (xy)x^2 = x(yx^2) holds EXACTLY (machine epsilon) at ALL CD dimensions through 256. This is a universal identity for CD algebras, like power-associativity. All residuals < 4e-16."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v18.py`, `data/csv/cd_algebraic_experiments_v18.json`"
+statement = "Jordan identity (xy)x^2 = x(yx^2) holds EXACTLY (machine epsilon) at ALL CD dimensions through 256. This is a universal identity for CD algebras, like power-associativity."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

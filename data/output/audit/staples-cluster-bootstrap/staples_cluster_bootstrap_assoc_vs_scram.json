@@ -1,0 +1,19 @@
+{
+  "design": "file_cluster_bootstrap",
+  "detector_a": "assoc",
+  "detector_b": "scram",
+  "n_samples": 23664374,
+  "n_positives": 578320,
+  "n_files": 813,
+  "n_two_class_files": 813,
+  "stratum_split_dbdt": 1.192734e0,
+  "resamples": 2000,
+  "seed": 42,
+  "pooled_auc_a": {"point": 0.827449, "ci95": [0.820525, 0.834788], "p_le_zero": "< 0.000500"},
+  "pooled_auc_b": {"point": 0.475043, "ci95": [0.466113, 0.484022], "p_le_zero": "< 0.000500"},
+  "delta_bulk": {"point": 0.352406, "ci95": [0.339384, 0.365754], "p_le_zero": "< 0.000500"},
+  "delta_low_gradient_positive": {"point": 0.212819, "ci95": [0.196182, 0.229040], "p_le_zero": "< 0.000500"},
+  "delta_high_gradient_positive": {"point": 0.491994, "ci95": [0.480504, 0.503243], "p_le_zero": "< 0.000500"},
+  "simultaneous_margin_m": {"point": 0.212819, "ci95": [0.196182, 0.229040], "p_le_zero": "< 0.000500"},
+  "mean_daily_auc": {"a": 0.821914, "b": 0.485350, "delta": {"point": 0.336563, "ci95": [0.322200, 0.350838], "p_le_zero": "< 0.000500"}}
+}

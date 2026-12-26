@@ -1,0 +1,5 @@
+claim_id = "C-294"
+expected_statement = "Center of CD algebra: Z(A) = full algebra at dim=2 (C is commutative); Z(A) = R*e_0 (scalars only) at dim>=4. Verified by testing that scalar elements commute with all elements, while nonscalar elements always fail to commute at dim>=4. The center shrinks from full to minimal at the first non-commutative step."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+statement = "Center of CD algebra: Z(A) = full algebra at dim=2 (C is commutative); Z(A) = R*e_0 (scalars only) at dim>=4. Verified by testing that scalar elements commute with all elements, while nonscalar elements always fail to commute at dim>=4. The center shrinks from full to minimal at the first non-commutative step."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

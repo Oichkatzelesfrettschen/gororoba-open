@@ -1,0 +1,5 @@
+claim_id = "C-141"
+expected_statement = "Mixed product norms:||(ab)c||and||a(bc)||both concentrate near 1.0 for unit inputs. The ratio||(ab)c||/||a(bc)||-> 1 as dim -> inf. Norm composition||xy||= 1 exact through dim=8, lost at dim=16 (consistent with BH)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v15.py`, `data/csv/cd_algebraic_experiments_v15.json`"
+statement = "Mixed product norms:||(ab)c||and||a(bc)||both concentrate near 1.0 for unit inputs. The ratio||(ab)c||/||a(bc)||-> 1 as dim -> inf. Norm composition||xy||= 1 exact through dim=8, lost at dim=16 (consistent with BH)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

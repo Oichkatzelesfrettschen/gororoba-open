@@ -1,0 +1,5 @@
+claim_id = "C-346"
+expected_statement = "Power norm: ||a^n||= ||a||^n for n=2,3,4,5 at ALL CD dims 4-128. Follows from the quadratic identity a^2 = 2*Re(a)*a - ||a||^2*e_0, which constrains a^n to the span {a, e_0}, giving ||a^n||^2 = alpha_n^2*||a||^2 + beta_n^2 = ||a||^{2n} by the Chebyshev recursion (C-319). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`"
+statement = "Power norm: ||a^n||= ||a||^n for n=2,3,4,5 at ALL CD dims 4-128. Follows from the quadratic identity a^2 = 2*Re(a)*a - ||a||^2*e_0, which constrains a^n to the span {a, e_0}, giving ||a^n||^2 = alpha_n^2*||a||^2 + 2*alpha_n*beta_n*Re(a) + beta_n^2 = ||a||^{2n} by the Chebyshev recursion (C-312). Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

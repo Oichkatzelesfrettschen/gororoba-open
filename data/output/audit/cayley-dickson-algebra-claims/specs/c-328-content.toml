@@ -1,0 +1,5 @@
+claim_id = "C-328"
+expected_statement = "Power-associativity: a^2*a^3 = a^5 and a^3*a^3 = a^6 hold at ALL CD dims 4-256. This verifies that CD algebras are power-associative: any element generates an associative subalgebra. Errors stay at machine precision (a^2*a^3 < 2.3e-10, a^3*a^3 < 7.5e-9 at dim=256). Universal."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v47.py`, `data/csv/cd_algebraic_experiments_v47.json`"
+statement = "Power-associativity: a^2*a^3 = a^5 and a^3*a^3 = a^6 hold at ALL CD dims 4-256. This verifies that CD algebras are power-associative: any element generates an associative subalgebra. Universal."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

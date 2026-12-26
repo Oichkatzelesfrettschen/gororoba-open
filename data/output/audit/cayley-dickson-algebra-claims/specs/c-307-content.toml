@@ -1,0 +1,5 @@
+claim_id = "C-307"
+expected_statement = "Scalar triple product associativity: Re(a(bc)) = Re((ab)c) holds EXACTLY at ALL CD dims 4-256. The real part of a triple product is associative even though the full product is not. This is a universal property stronger than Re(ab)=Re(ba) (C-303)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v43.py`, `data/csv/cd_algebraic_experiments_v43.json`"
+statement = "Scalar triple product associativity: Re(a(bc)) = Re((ab)c) holds EXACTLY at ALL CD dims 4-256. The real part of a triple product is associative even though the full product is not. This is a universal property stronger than Re(ab)=Re(ba) (C-303)."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

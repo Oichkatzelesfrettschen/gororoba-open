@@ -1,0 +1,5 @@
+claim_id = "C-295"
+expected_statement = "Cyclic associator sum: A(a,b,c) + A(b,c,a) + A(c,a,b) = 0 at dim<=4 (associative), = 3*A(a,b,c) EXACTLY at dim=8 (alternative, ratio=3.000), and deviates below 3 at dim>=16: 2.80 (dim=16), 2.65 (dim=32), 2.59 (dim=64), 2.52 (dim=128). At dim=8 the ratio is exactly 3 because the associator is totally antisymmetric and cyclic permutations are even."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v41.py`, `data/csv/cd_algebraic_experiments_v41.json`"
+statement = "Cyclic associator sum: A(a,b,c) + A(b,c,a) + A(c,a,b) = 0 at dim<=4 (associative), = 3*A(a,b,c) EXACTLY at dim=8 (alternative, ratio=3.000), and deviates below 3 at dim>=16: 2.80 (dim=16), 2.67 (dim=32), 2.57 (dim=64), 2.52 (dim=128). At dim=8 the ratio is exactly 3 because the associator is totally antisymmetric and cyclic permutations are even."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

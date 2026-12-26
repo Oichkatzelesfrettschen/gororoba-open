@@ -1,0 +1,5 @@
+claim_id = "C-117"
+expected_statement = "Associator tensor spectral gap is nearly constant (~3.0) while effective rank grows as dim^0.80. Entropy grows logarithmically."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`"
+statement = "Associator tensor spectral gap is nearly constant (~3.0) while effective rank grows as dim^0.80. Entropy grows logarithmically."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/structures.txt; data/output/audit/cayley-dickson-algebra-claims/norm_tensor.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

@@ -1,0 +1,5 @@
+claim_id = "C-177"
+expected_statement = "Two-generated subalgebra dimension: at dim=4 (quaternions), <a,b> = full algebra (dim=4). At dim=8, median sub_dim = 4 (some pairs generate proper subalgebras). At dim >= 16, <a,b> = full algebra for ALL tested random pairs. The algebra is \"2-generated\" at dim >= 16."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v21.py`, `data/csv/cd_algebraic_experiments_v21.json`"
+statement = "Two-generated subalgebra dimension: at dim=4 (quaternions), <a,b> = full algebra (dim=4). At dim=8, median sub_dim = 4 (some pairs generate proper subalgebras). At dim >= 16, <a,b> = full algebra for ALL tested random pairs. The algebra is \"2-generated\" at dim >= 16."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

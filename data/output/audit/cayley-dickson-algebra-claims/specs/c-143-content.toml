@@ -1,0 +1,5 @@
+claim_id = "C-143"
+expected_statement = "Left and right multiplication operators L_a, R_a have identical singular value spectra (SV overlap = 1.0) and are always full-rank for unit a, despite L != R for dim >= 4.||L-R||/||L||grows from 0 (dim=2) toward 2.0 (approaching complete operator independence)."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v16.py`, `data/csv/cd_algebraic_experiments_v16.json`"
+statement = "For nonzero a the multiplication operators L_a, R_a have identical singular value spectra (SV overlap = 1.0) and are of full rank unless a is a zero divisor, which first occurs at dim=16, despite L != R for dim >= 4.In the Frobenius norm ||L-R||/||L|| grows from 0 (dim=2) toward 2.0 (approaching complete operator independence)."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

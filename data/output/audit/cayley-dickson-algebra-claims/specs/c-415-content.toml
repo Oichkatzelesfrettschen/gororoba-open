@@ -1,0 +1,5 @@
+claim_id = "C-415"
+expected_statement = "Gram spectrum `L_a L_a^T` is a scalar multiple of identity ||a||^2 I iff dim <= 8; eigenvalues spread significantly at dim >= 16."
+expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v58.py` (Exp LH), `data/csv/cd_algebraic_experiments_v58.json`"
+statement = "Gram spectrum `L_a L_a^T` is a scalar multiple of identity ||a||^2 I iff dim <= 8; eigenvalues spread significantly at dim >= 16."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
