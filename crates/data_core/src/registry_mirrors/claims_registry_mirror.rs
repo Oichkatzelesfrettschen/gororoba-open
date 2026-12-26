@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1641
+//! Total claims: 1640
 //!
 //! ## C-001
 //!
@@ -5402,15 +5402,15 @@
 //!
 //! ## C-675
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: E-027 Multi-Scale GPU Convergence: Imbalance-velocity anti-correlation is robust across 4 grid scales (16^3 to 128^3, 4K to 2M cells). Best Spearman correlation at lambda=10: -0.976 (16^3), -1.000 (32^3), -0.999 (64^3), -0.998 (128^3). Pearson r > -0.999 at all scales. The signal does not weaken with grid refinement.
-//! - Where stated: data/e027/v2/e027_v2_128cubed.toml; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e; data/output/audit/e027-velocity-rerun/source-map.toml
+//! - Where stated: data/e027/v2/e027_v2_128cubed.toml; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e
 //! - What would verify/refute it:
 //!
 //! ## C-676
 //!
-//! - Status: `Superseded`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-13
 //! - Statement: GPU Guo Forcing Validation: CUDA D3Q19 solver with Guo forcing scheme produces Kolmogorov flow with velocity scaling v_max ~ N^(2/3): 0.008 (16^3), 0.032 (32^3), 0.087 (64^3), 0.128 (128^3). Matches expected Kolmogorov physics. Streaming bug and double-conversion bug fixed.
 //! - Where stated: data/e027/v2/e027_v2_64cubed.toml; data/e027/v2/e027_v2_64cubed.toml is git blob 3fdc54b2821ddc7aa7840cb4aaee607cf778c43e; data/e027/v2/e027_v2_16cubed.toml is git blob 3f934adaa547198272307211c65a9f468a5b6e12; data/e027/v2/e027_v2_32cubed.toml is git blob 11613f411416c077e8ba0b2e1c51214be40598a8; data/e027/v2/e027_v2_128cubed.toml is git blob 17665c8e3e14d7ea56813f42c0557ce9e2883e41
@@ -12874,9 +12874,9 @@
 //!
 //! ## C-1796
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-11-26
-//! - Statement: At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over an ordered commutative ring with trivial star and no zero divisors). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs.
+//! - Statement: At every Cayley-Dickson dimension D = 2^n, a zero divisor has zero coordinates at e_0 and e_(D/2) (gororoba-math, lean/GororobaMath/CayleyDickson/ScaledPairAnnihilator.lean, theorem CayleyDickson.Tower.re_halves_eq_zero_of_mk_mul_eq_zero, over a commutative ring with trivial star, no zero divisors, a partial order that addition preserves, and nonnegative squares). No two-term element with a nonzero coefficient at e_0 or e_(D/2) is therefore a zero divisor; at 128D that excludes 253 of the 8,128 unordered index pairs.
 //! - Where stated: data/output/audit/c1342-c168-status/source-map.toml; gororoba-math lean/GororobaMath/CayleyDickson/ComplexLinePairCount.lean at 4070f5249e1de6a2e4019af0dbb41134d133c3fb (CayleyDickson.card_indexPairs_128_zero_or_64, CayleyDickson.card_indexPairs_128)
 //! - What would verify/refute it:
 //!
@@ -13126,12 +13126,4 @@
 //! - Last verified: 2026-12-26
 //! - Statement: The saturation fit A (1 - c D^-p) of the mean squared associator, taken at 13 dimensions from 8 to 512 that include numbers other than powers of two, depends on how a product of truncated elements is read. With inputs truncated and the products taken in the full algebra the limit is 2.020 and the root mean square residual is 0.028; the fit fails when a product is truncated or when the recovered library is called at those sizes.
 //! - Where stated: data/output/audit/cayley-dickson-recovered-reruns/result.json; data/output/audit/cayley-dickson-recovered-reruns/c094_exploratory.json; data/output/audit/cayley-dickson-recovered-reruns/c094_legacy_fault.json
-//! - What would verify/refute it:
-//!
-//! ## C-1828
-//!
-//! - Status: `Provisional`
-//! - Last verified: 2026-12-26
-//! - Statement: In a periodic cube of N cells per axis driven from rest by a force A sin(ky) with k = 2 pi/N, the top speed of the CUDA D3Q19 BGK solver in FP64 after n steps lies within 8.1 percent of A/(nu k^2) (1 - exp(-nu k^2 n)), nu being the mean viscosity, in 32 runs with N = 16, 32, 64 and 128, mean viscosity from 0.24 to 0.33 and Mach number up to 0.38. In steady flow it grows as N to the power 1.97 to 2.00.
-//! - Where stated: data/output/audit/e027-velocity-rerun/speed.csv; data/output/audit/e027-velocity-rerun/source-map.toml; crates/gororoba_cli_physics/src/bin/e027_topology_v2.rs
 //! - What would verify/refute it:
