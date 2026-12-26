@@ -203,6 +203,28 @@ pub fn probe_cuda_managed_memory_available() -> bool {
         .unwrap_or(false)
 }
 
+/// Return an error naming `what` when the device of `ctx` lacks
+/// `CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS` (WSL2 and Windows report 0).
+///
+/// Without that attribute the host may not touch managed memory while any
+/// kernel runs on the device, and the access faults with SIGSEGV;
+/// `cuMemPrefetchAsync` to the device is refused as well.
+pub fn require_concurrent_managed_access(
+    ctx: &cudarc::driver::CudaContext,
+    what: &str,
+) -> Result<()> {
+    let concurrent = ctx
+        .attribute(
+            cudarc::driver::sys::CUdevice_attribute::CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS,
+        )
+        .context("query concurrent managed access")?;
+    ensure!(
+        concurrent != 0,
+        "{what} needs concurrent managed access, which this device lacks"
+    );
+    Ok(())
+}
+
 /// Managed-memory fallback policy for overflow cases.
 ///
 /// This is intentionally conservative:
