@@ -118,7 +118,14 @@ path = "registry/claim_tickets.toml"
 role = "evidence"
 # TODO: registry/canonical/control_plane.sqlite3 holds no table of this name; the lane is unmigrated.
 table = "claim_tickets"
-description = "Claim verification tickets"
+description = "Claim tickets with work left; read together with registry/claim_tickets_resolved.toml"
+
+[[source]]
+path = "registry/claim_tickets_resolved.toml"
+role = "evidence"
+# TODO: registry/canonical/control_plane.sqlite3 holds no table of this name; the lane is unmigrated.
+table = "claim_tickets"
+description = "Finished claim tickets"
 
 # ── Data governance and provenance ───────────────────────────────────
 
