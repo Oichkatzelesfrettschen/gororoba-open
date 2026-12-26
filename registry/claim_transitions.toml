@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 330
+event_count = 332
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7029,3 +7029,45 @@ reason = "The coupling does not remove a resonance."
 transition_timestamp = "2026-12-26T08:26:59Z"
 transition_spec_sha256 = "78f44404078f0bc697a55a6611ae4fa392ed726f021c6690dab190c1a98c3209"
 successors = []
+
+[[transition]]
+event_id = 331
+transition_key = "c-675-provisional-velocity-measured"
+source_claim_id = "C-675"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Correlate the regional mean speed of the flow with imbalance on the four grids of the claim, next to a run with uniform viscosity."
+rationale = "The retained coefficients near -1 compare imbalance with the viscosity computed from it and contain no velocity. The measured speed correlates with imbalance at +0.46, +0.51, +0.51 and +0.53 (Pearson; Spearman +0.53, +0.57, +0.58 and +0.70) (lambda = 10, 3 regions per axis, 16 to 128 cubed), where a uniform viscosity gives +0.41 to +0.44. Cell by cell it is -0.09 to -0.10 (Pearson; Spearman +0.01 to +0.05) on the four grids, the same as with a uniform viscosity."
+unresolved_assumptions = ["One viscosity law and one set of wave amplitudes were run. With the waves on permuted units single fields reach -0.85 over 27 regions, as they do with a uniform viscosity."]
+evidence_artifact_ids = ["LOCAL-E027-VELOCITY-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "The velocity measurement does not show the stated anti-correlation; the owner keeps the claim open."
+transition_timestamp = "2026-12-26T21:37:46Z"
+transition_spec_sha256 = "a1426080caeb371c17fd38dcc050359febdbaaf27d19f4235c72d98def4e1e57"
+successors = []
+
+[[transition]]
+event_id = 332
+transition_key = "c-676-laminar-law"
+source_claim_id = "C-676"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Measure the exponent of the top speed with grid size in steady flow and at a fixed number of steps."
+rationale = "In steady flow the exponent is 1.97, 1.99 and 2.00 between successive grids from 16 to 128. After 100 steps at 16 cubed and 500 on the others it is 2.00, 1.43 and 0.53. The value 2/3 is one point of the start-up of a laminar flow, and the old speeds also carry the missing part 1/(2 tau) of the force."
+unresolved_assumptions = ["The law uses the mean viscosity; for a varying viscosity it is an approximation, with a difference of at most 8.1 percent in the runs made."]
+evidence_artifact_ids = ["LOCAL-E027-VELOCITY-RERUN"]
+experiment_ids = []
+actor = "research"
+reason = "The speed follows the laminar law, not a power 2/3 of the grid size."
+transition_timestamp = "2026-12-26T21:37:46Z"
+transition_spec_sha256 = "b2abb930fecb7c8a7c5e541ac0b61a9a789d5dd6cff1b2b343bca4c9e2a55602"
+
+[[transition.successors]]
+proposal_key = "laminar-start-up-law-of-the-sine-forced-flow"
+canonical_claim_id = "C-1828"
+relation_kind = "refines"
