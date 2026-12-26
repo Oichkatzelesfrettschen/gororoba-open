@@ -64,7 +64,8 @@ Findings and dispositions
     64 cubed, with means of F equal to those of flow.csv: 3, 17 and 166 such cells, minimum F 0.3560, 0.3237 and 0.2214,
     and 1 + r_s = 3.3e-9, 2.0e-8 and 2.4e-6.
 33. The sparse tests made their CUDA context without the shared helper (Codex). Fixed.
-34. The evidence README had no entry in the Markdown owner map (Codex). Fixed.
+34. The evidence README had no entry in the Markdown owner map (Codex). Fixed: it is README.txt now. markdown-registry
+    refuses an owner entry for a file under an audit directory, so a Markdown file there cannot meet the rule.
 35. Diverged flows got finite rank coefficients (Codex). Fixed in the program with a test, and in the 80 entries of the
     table. No figure in the text uses them.
 36. The policy job found the Casimir input manifest stale after Cargo.lock changed (CI). Fixed with its refresh target.
