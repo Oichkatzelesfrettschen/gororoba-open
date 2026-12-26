@@ -536,9 +536,9 @@ where_stated = "docs"
         std::fs::create_dir(&blocked).unwrap();
         let moved = CLAIMS_TOML.replace("Provisional", "Refuted");
         assert!(write_registry_text(&open, &moved).is_err());
-        assert_eq!(read_registry_text(&open).unwrap(), before);
         assert!(!directory.path().join("claims.tsv.staged").exists());
         std::fs::remove_dir(&blocked).unwrap();
+        assert_eq!(read_registry_text(&open).unwrap(), before);
         write_registry_text(&open, &moved).unwrap();
         assert!(ids(&open).is_empty());
     }
