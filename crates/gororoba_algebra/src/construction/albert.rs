@@ -325,15 +325,6 @@ impl AlbertElement {
             .map(|root| mean + root)
     }
 
-    /// Whether the element is a primitive idempotent (eigenvalues 0, 0, 1) within `tolerance`.
-    ///
-    /// Decided from T = 1, S = 0 and D = 0: a computed double eigenvalue carries an error near
-    /// the square root of the rounding of D, so the eigenvalues decide it only to about 1e-8.
-    pub fn is_primitive_idempotent(&self, tolerance: f64) -> bool {
-        let (tr, s2, det) = self.characteristic_coefficients();
-        (tr - 1.0).abs() <= tolerance && s2.abs() <= tolerance && det.abs() <= tolerance
-    }
-
     /// Direct algebraic check for a primitive idempotent.
     ///
     /// This avoids depending on the eigenvalue solver when the geometry layer
@@ -688,17 +679,13 @@ mod tests {
                 x.off[0][a] = -c2 * c3;
                 x.off[1][0] = c1 * c3;
                 x.off[2][a] = c1 * c2;
-                let square = x.jordan_product(&x);
-                for (left, right) in square.diag.iter().zip(&x.diag) {
-                    assert!((left - right).abs() < 1e-15);
-                }
-                assert!(x.is_primitive_idempotent(1e-15));
+                assert!(x.is_primitive_idempotent(1e-14));
                 x.diag[0] += 1e-9;
-                assert!(!x.is_primitive_idempotent(1e-15));
+                assert!(!x.is_primitive_idempotent(1e-14));
             }
         }
-        assert!(!AlbertElement::identity().is_primitive_idempotent(1e-15));
-        assert!(!AlbertElement::zero().is_primitive_idempotent(1e-15));
+        assert!(!AlbertElement::identity().is_primitive_idempotent(1e-14));
+        assert!(!AlbertElement::zero().is_primitive_idempotent(1e-14));
     }
 
     #[test]

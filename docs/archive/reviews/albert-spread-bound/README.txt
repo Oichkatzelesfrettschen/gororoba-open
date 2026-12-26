@@ -41,5 +41,5 @@ opencode-go/iceman-contributor-free on e1501eb9e, "fix first":
 
 Advisor on cdf816342, "fix first": the mutation run above, a text of the pull request that names every change, and a check of
 double roots. The last found that is_idempotent_x87 accepts 119 of 441 primitive idempotents: a computed double root is off by
-up to 6e-9, on the former path (5.3e-9) as on the new one, against its bound of 1e-16. It had no caller;
-is_primitive_idempotent(tolerance) replaces it and decides from the three coefficients, with a test.
+up to 6e-9, on the former path (5.3e-9) as on the new one, against its bound of 1e-16. It had no caller and is removed;
+is_primitive_idempotent(tol), which tests the Jordan square, stays and gains a test on 63 of them.
