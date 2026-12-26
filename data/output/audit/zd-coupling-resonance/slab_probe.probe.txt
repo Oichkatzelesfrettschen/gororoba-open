@@ -1,0 +1,7 @@
+use lbm_3d::solver::LbmSolver3D;
+fn start(n: usize) -> LbmSolver3D { let turn = 2.0 * std::f64::consts::PI / n as f64; let mut s = LbmSolver3D::new(n, n, n, 0.55);
+    for (i, (r, u)) in s.rho.iter_mut().zip(&mut s.u).enumerate() { *r = 1.0; *u = [0.01 * (turn * (i % n) as f64).sin(), 0.0, 0.0]; } s.reinitialize_from_macroscopic(); s }
+fn spread(s: &LbmSolver3D, n: usize) -> (f64, usize) { let mut w = (0.0f64, 0); for z in 0..n { for x in 0..n { let d = (s.u[z * n * n + x][0] - s.u[x][0]).abs(); if d > w.0 { w = (d, z); } } } w }
+#[test] fn slab_probe() { for n in [32usize, 64] { let (mut a, mut b) = (start(n), start(n));
+    for t in 1..=60 { a.evolve(1); b.phase1_collision().unwrap(); b.phase2_streaming().unwrap(); if [1, 2, 10, 60].contains(&t) {
+        let d = a.u.iter().zip(&b.u).map(|(p, q)| (p[0] - q[0]).abs()).fold(0.0, f64::max); eprintln!("n {n} step {t}: z spread evolve {:?} whole {:?}; max difference {d:.3e}", spread(&a, n), spread(&b, n)); } } } }

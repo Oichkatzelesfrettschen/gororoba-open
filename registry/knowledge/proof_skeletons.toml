@@ -3579,14 +3579,14 @@ assumptions = ["Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simul
 obligations = ["Establish evidence-backed status for C-1165."]
 derivation_steps = ["Verified via CUDA coupling sweep at 128^3 resolution", "Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline"]
 decision_rule = "Verified via CUDA coupling sweep at 128^3 resolution. Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline."
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "REFUTED: Refuted"
 source_uid = "C-1165"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1165"]
-evidence_refs = ["crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs", "zd_resonance_cuda.rs"]
+evidence_refs = ["crates/gororoba_cli/src/bin/zd_resonance/cuda.rs", "cuda.rs", "data/csv/zd_resonance_cuda_coupling_128.csv", "data/output/audit/zd-coupling-resonance/source-map.toml", "source-map.toml", "zd_resonance_cuda_coupling_128.csv"]
 
 [[skeleton]]
 id = "PRS-00200"

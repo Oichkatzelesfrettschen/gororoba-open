@@ -215,15 +215,17 @@ where the magnetic field enters a ``low-associator regime'' (quench point).
 This mapping is latitude-aware, integrating tranches from Ulysses (high latitude)
 and Parker Solar Probe (near-sun) into a 3D radial-latitudinal map.
 
-\subsection{Sedenion Stabilizer (Ghost Suppression)}
+\subsection{Sedenion Coupling and Lattice Resonances}
 
-In CUDA-accelerated LBM simulations at $128^3$ resolution (BF16), non-physical
-lattice resonances (ghosts) appear at $f=0.2000$.  We demonstrate that
-\textbf{ZD-coupling} ($\lambda \ge 0.1$) acts as a dynamical stabilizer
-(claim C-1165).  The non-associative frustration introduced by the sedenion
-associator scrambles the phase coherence of these rounding artifacts,
-effectively filtering non-physical lattice modes without affecting bulk
-fluid dynamics.
+An earlier version of this section reported that \textbf{ZD-coupling} ($\lambda
+\ge 0.1$) removes a lattice resonance at $f=0.2000$ (claim C-1165).  A rerun
+refutes the claim.  The control run of the original sweep holds no resonance:
+its kinetic energy is constant, and the reported peak is the rounding noise of
+the transform (power $2.7\times 10^{-50}$).  A standing sound wave placed in the
+same frequency window is detected at all eight coupling strengths, and at
+$\lambda = 1$ its power is $1.03$ times the uncoupled value at $128^3$ and
+$1.06$ times at $64^3$.  The coupling lowers the viscosity and so damps the wave
+slightly less.
 
 %% ===================================================================
 \section{Physical Models (Speculative Tier)}

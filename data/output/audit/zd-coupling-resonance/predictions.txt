@@ -1,0 +1,68 @@
+# C-1165 predictions
+
+Written 2026-12-26T04:07:22Z, before any run. Stage 0 diagnoses the old run with the program unchanged (crates/gororoba_cli/src/bin/zd_resonance/cuda.rs at 0d0d92c74).
+
+Setting: 128^3, tau 0.55, force 0.001 sin(2 pi 2 z / 128) along x, start velocity 0.01, 2000 steps, a sample every 20 steps.
+A flow that feels this force reaches a velocity of order 1 in 2000 steps, above the lattice speed of sound 0.577. The old final kinetic energy is 9.118e-5
+in every row, near the start value 1e-4, with density variance 0.
+
+- P0a. BF16: the kinetic energy stays constant to the storage precision, at every coupling, as in the old table. Falsifier: a final kinetic energy off 1e-4 by more than 20 percent.
+- P0b. FP32: the force acts, so the kinetic energy grows by more than a factor of 10 over the start value or the run diverges. Falsifier: it stays within 20 percent of 1e-4.
+- If both hold, the old run carries no information on the claim, and the resonance flag is the rounding noise of a constant series.
+
+Added 2026-12-26T04:07:51Z, before any run. Source reading: LbmSolver3DCuda stores 1/tau in d_tau at every precision since commit 937bc9f62 (2026-04-12). The step kernels
+lbm_step_fused_bf16_kernel and lbm_step_fused_fp64_kernel invert the stored value again, so they would relax with 1/tau in place of tau. The run behind
+C-1165 is of 2026-02-18 and predates this.
+
+- P0c. The viscosity from the decay of a shear wave at tau 2 (nu 1/2; the inverted reading gives tau 1/2, nu 0) on 32^3: FP32 gives 1/2 within 2 percent;
+  FP64 and BF16 show almost no decay. At tau 0.8 (nu 0.1; inverted tau 1.25, nu 0.25): FP32 0.1, FP64 0.25. Falsifier: FP64 gives the value of FP32.
+- Consequence for P0a: at the current commit BF16 runs at tau 1.818. The flow stays frozen for the rounding reason alone, so P0a stands.
+
+Results of stage 0 (2026-12-26T04:15:27Z). P0a falsified: at the current commit the BF16 flow moves (final kinetic energy 4.7e-4 to 7.8e-4), and the flag is set at coupling 0.375 and 0.5 and
+not at 0. P0b holds: FP32 ends at 1.2e-2, 120 times the start, without a kinetic-energy flag at any coupling. P0c holds for FP64 (0.24898 at tau 0.8); BF16 shows no decay at tau 0.8.
+
+Unexplained: the FP32 velocity amplitude is about 0.155, a tenth of what the force gives.
+- P1. The kernels scale the force by 1 - 1/(2 tau) (Guo) and leave out the half-force shift of the velocity, so a uniform force F adds (1 - 1/(2 tau)) F per step to the momentum
+  in place of F: ratio 0.0909 at tau 0.55, 0.5 at tau 1, 0.75 at tau 2. Falsifier: a ratio of 1 at tau 1. Same test on the CPU solver of lbm_3d.
+
+P1 holds (2026-12-26T04:19:31Z): the GPU step kernels add 0.0914, 0.4998 and 0.7499 of F per step at tau 0.55, 1 and 2 in FP32. FP64 adds 0.725, 0.5 and 0 of F, which is the same rule at 1/tau.
+
+Stage 1, written 2026-12-26T04:19:31Z before the program ran. No CUDA precision at the current commit simulates the system of the claim, so the test runs on the FP64 CPU solver
+(crates/lbm_3d), which adds the half-force shift. 128^3, tau 0.55, the viscosity fields of the claim's coupling sweep, eight couplings.
+
+- Feasibility of the claim's setting. BF16 has 8 significant bits, so a population near 1/18 has a half ulp of 1.2e-4 and the increment F/6 needs F >= 7.3e-4. The steady velocity
+  F / (nu k^2) = 6,225 F stays below Mach 0.1 for F <= 9.3e-6. No force meets both. The relaxation time is 6,225 steps, so 2,000 steps are a ramp.
+- Detector of the claim. It asks whether one of the ten largest local maxima of 51 bins lies within 0.02 of 0.2138, and ignores the signal-to-noise ratio. The stated criterion here is
+  check_ghost_rigorous (target 0.2138, tolerance 0.02, alpha 0.05).
+- P2a, force F = 9e-6 and start velocity 0.01, no wave: the rigorous test reads no detection at any coupling, zero included. Falsifier: a detection at coupling 0.
+- P2b, a standing sound wave of velocity amplitude 0.01, one wavelength along x, no force. The kinetic energy oscillates at 2 c_s / 128 = 0.009021 cycles per step: 0.2165 per sample at a sample every
+  24 steps (inside the window), 0.1804 at every 20. Detected at every coupling, and the power at 0.2165 relative to coupling 0 lies in 1.00 to 1.22, since the coupling lowers the
+  viscosity and so the damping (rate nu k^2). Falsifier of the refutation: at some coupling >= 0.1 the detection is lost or the power falls below half.
+- P2c, wave and force together: as P2b.
+- P2d, the line keeps its cycles per step when the sample interval changes from 24 to 20.
+- P3, the fall of the FP32 kinetic energy with the coupling in stage 0 (ratio 0.786 at coupling 1) follows from the force factor 1 - 1/(2 tau(x)), which the coupling lowers: the squared ratio of
+  its means agrees within 10 percent. Falsifier: a larger difference.
+- P4, a BF16 momentum test with F = 0.02 at tau 1 gives 0.5 for either reading; at tau 2 it gives about 0 (inverted) and not 0.75.
+
+P4 (2026-12-26T04:21:02Z): BF16 at tau 2 gains 0.0000 of F per step, the inverted reading; 0.39 at tau 1 and 0.59 at tau 0.55 carry rounding. BF16 relaxes with 1/tau.
+
+Amended criterion, written 2026-12-26T04:21:02Z after an exploratory run at 32^3 with 480 steps and before the run at 128^3. check_ghost_rigorous calls a smooth ramp DETECTED (power 4.5e-18, no local
+maximum in the window), since it compares one bin with a median floor and does not ask for a peak. A detection therefore needs both the verdict DETECTED and a local maximum among the ten
+largest inside the window (the claim's own flag). P2a to P2d are read with this criterion; the earlier text of P2a stands above, and the verdict column is reported as it is.
+
+Stage 1 at 128^3 stopped (2026-12-26T05:16:02Z): "wave diverged" at coupling 0 after the force run at coupling 0 had finished (no detection). Its figures are discarded. Source reading: LbmSolver3D::evolve_one_step
+splits a grid larger than the L3 target into slabs along z and collides and streams each slab in turn, so the last slice of a slab pulls populations of the next slab before their collision.
+- P5. On 64^3 a wave along x stays uniform along z when phase1_collision and phase2_streaming are called for the whole grid, and loses that uniformity under evolve. Falsifier: evolve keeps it
+  to 1e-12, or the two paths agree.
+
+Revised stage 1, same couplings, same criterion, scaled with N (sample intervals 3N/16 and 5N/32 steps, 75 N/4 steps, so 0.2165 and 0.1804 cycles per sample at every N):
+- CPU FP64 at 64^3 with the two phases called for the whole grid; setups force (3.6e-5, the same steady velocity), wave and wave-force.
+- CUDA FP32 at 128^3 for the setup wave alone: without a force the FP32 kernel has the right viscosity (0.1002 at 0.1).
+- Predicted window power of the wave relative to coupling 0: 1.00 to exp(2 nu k^2 T), which is 1.21 at 128 and 1.47 at 64. Detection at every coupling. P2a, P2c and P2d as before. The falsifier of
+  the refutation is unchanged: at some coupling >= 0.1 the detection is lost or the power falls below half.
+
+Results of the revised stage 1 (2026-12-26T05:37:57Z). P5 holds: evolve breaks the uniformity along z by 1.4e-4 in 60 steps at 64^3, and the whole-grid phases keep it to 0. P2a holds: no local maximum in the
+window at any coupling (the verdict column reads MARGINAL at the longer interval from the ramp). P2b and P2c hold on both solvers: detected at every coupling; window power at coupling 1 over
+coupling 0 is 1.027 (CUDA FP32, 128^3), 1.056 (CPU FP64, 64^3) and 1.056 with the force. P2d holds: 0.2178 per sample at 3N/16 steps and 0.1818 at 5N/32 steps, both 0.00907 cycles per step within the
+bin width at N = 128. P3 holds: squared ratio of the mean force factors 0.748 against 0.786 in the kinetic energy. ghost_aliases(20) is 0.277, outside the window that the claim's program uses.
+Verdict: C-1165 is refuted. The control holds no resonance, and a resonance placed in the window is not removed by the coupling.

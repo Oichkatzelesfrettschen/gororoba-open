@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-26T07:44:24Z"
+transition_key = "c-1165-refuted-coupling-resonance-rerun"
+source_claim_id = "C-1165"
+expected_prior_status = "Provisional"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-ZD-COUPLING-RESONANCE-RERUN"]
+exercised_falsifier = "Place a known oscillation in the detector window; the claim needs its detection to be lost at every coupling of 0.1 or more."
+proposed_claim_status = "Refuted"
+rationale = "The control of the retained sweep holds no resonance, only rounding noise of a constant kinetic energy. A standing sound wave in the window is detected at all eight couplings on two solvers, and its power at coupling 1 is 1.027 and 1.056 times that at coupling 0."
+unresolved_assumptions = ["BF16 itself is not rerun as a test of the claim, since its kernel relaxes with 1/tau at this revision."]
+actor = "research"
+reason = "The coupling does not remove a resonance."
+expected_source_state_sha256 = "0d787bc5c8e7e61e4c7fb6c20518bb68247086d3e04b3e33a4626c8a37414d56"
+expected_claim_id_max = 1827
