@@ -96,6 +96,15 @@ extern "C" __global__ void lbm_step_soa_fused(
     u_out[N + idx]     = uy;   // uy block
     u_out[2 * N + idx] = uz;   // uz block
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = force == NULL ? 0.0f : __ldg(&force[idx]);
+    float fy = force == NULL ? 0.0f : __ldg(&force[N + idx]);
+    float fz = force == NULL ? 0.0f : __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // Phase 2: BGK collision
     float inv_tau = tau[idx];  // tau array stores precomputed 1/tau
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -116,9 +125,6 @@ extern "C" __global__ void lbm_step_soa_fused(
     // Occupancy culling: skip Guo source term for cells with negligible
     // force (sparse DM regions at outer heliosphere radii).
     if (force != NULL) {
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
         if (force_mag_sq < 1e-40f) goto streaming;  // skip to streaming
         float prefactor = 1.0f - 0.5f * inv_tau;

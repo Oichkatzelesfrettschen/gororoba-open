@@ -701,3 +701,45 @@ where
     .context("prefetch managed sparse tile range to device")?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A uniform force adds its whole momentum per step on a fully active periodic grid.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn uniform_force_adds_its_whole_momentum() -> Result<()> {
+        const N: usize = 16;
+        const FORCE: f32 = 1e-3;
+        const STEPS: usize = 21;
+        let context = CudaContext::new(0)?;
+        let stream = context.default_stream();
+        let mask = stream.clone_htod(&vec![1_u8; N * N * N])?;
+        let map = SparseBrickMap::new_from_geometry(context, stream.clone(), N, N, N, &mask)?;
+        let cells = map.n_active_bricks * CELLS_PER_BRICK;
+        assert_eq!(cells, N * N * N);
+        let mut solver = SparseLbmSolver::new(map)?;
+        let weights = lbm_3d::lattice::D3Q19Lattice::new().weights;
+        let rest: Vec<f32> = (0..D3Q19_DIRS * cells)
+            .map(|i| weights[i / cells] as f32)
+            .collect();
+        let force: Vec<f32> = (0..3 * cells)
+            .map(|i| if i < cells { FORCE } else { 0.0 })
+            .collect();
+        solver.d_f = SparseFieldBuffer::Device(stream.clone_htod(&rest)?);
+        solver.d_tau = SparseFieldBuffer::Device(stream.clone_htod(&vec![0.7_f32; cells])?);
+        solver.d_force = SparseFieldBuffer::Device(stream.clone_htod(&force)?);
+        solver.evolve(STEPS)?;
+        let SparseFieldBuffer::Device(velocity) = &solver.d_u else {
+            anyhow::bail!("device-local solver holds a unified buffer");
+        };
+        let velocity = stream.clone_dtoh(velocity)?;
+        // A step stores the velocity it reads, one step behind the populations.
+        let gain =
+            velocity[..cells].iter().sum::<f32>() / (cells as f32 * FORCE * (STEPS - 1) as f32);
+        println!("{:?}: gain {gain:.5}", solver.kernel_variant());
+        assert!((gain - 1.0).abs() < 1e-3, "{gain}");
+        Ok(())
+    }
+}

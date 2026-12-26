@@ -96,6 +96,15 @@ extern "C" __global__ void lbm_step_soa_fused(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. BGK collision with Horner FMA equilibrium
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -110,9 +119,6 @@ extern "C" __global__ void lbm_step_soa_fused(
     }
 
     // 3. Guo forcing (SoA force layout)
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -333,6 +339,15 @@ extern "C" __global__ void lbm_step_soa_batch_kernel(
     u_out[total + offset + local_idx]     = uy;
     u_out[2 * total + offset + local_idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[offset + local_idx]);
+    float fy = __ldg(&force[total + offset + local_idx]);
+    float fz = __ldg(&force[2 * total + offset + local_idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. BGK collision
     float inv_tau = __ldg(&tau[offset + local_idx]);  // stores precomputed 1/tau
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -347,9 +362,6 @@ extern "C" __global__ void lbm_step_soa_batch_kernel(
     }
 
     // 3. Guo forcing
-    float fx = __ldg(&force[offset + local_idx]);
-    float fy = __ldg(&force[total + offset + local_idx]);
-    float fz = __ldg(&force[2 * total + offset + local_idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -779,6 +791,15 @@ __device__ __forceinline__ void process_cell_bgk(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
     float base = fmaf(-1.5f, u_sq, 1.0f);
@@ -791,9 +812,6 @@ __device__ __forceinline__ void process_cell_bgk(
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -1044,6 +1062,15 @@ lbm_step_soa_tiled(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // Phase 4: BGK collision
     float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
     float u_sq      = ux * ux + uy * uy + uz * uz;
@@ -1058,9 +1085,6 @@ lbm_step_soa_tiled(
     }
 
     // Phase 5: Guo forcing
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -1253,6 +1277,15 @@ lbm_step_soa_coarsened(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -1265,9 +1298,6 @@ lbm_step_soa_coarsened(
             f0[i] -= (f0[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {
@@ -1323,6 +1353,15 @@ lbm_step_soa_coarsened(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -1335,9 +1374,6 @@ lbm_step_soa_coarsened(
             f1[i] -= (f1[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {
@@ -1589,6 +1625,15 @@ extern "C" __global__ void lbm_step_soa_aa(
     u_out[N + idx]     = uy;
     u_out[2 * N + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[N + idx]);
+    float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 3. BGK collision
     float inv_tau = __ldg(&tau[idx]);  // tau array stores precomputed 1/tau (host fills with inv_tau)
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -1603,9 +1648,6 @@ extern "C" __global__ void lbm_step_soa_aa(
     }
 
     // 4. Guo forcing
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[N + idx]);
-    float fz = __ldg(&force[2 * N + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -2087,6 +2129,15 @@ lbm_step_soa_coarsened_float4(
         u_out[N + idx]     = uy;
         u_out[2 * N + idx] = uz;
 
+        // Guo forcing: collision and source use the velocity shifted by half the force.
+        float fx = __ldg(&force[idx]);
+        float fy = __ldg(&force[N + idx]);
+        float fz = __ldg(&force[2 * N + idx]);
+        float half_inv_rho = 0.5f / rho_local;
+        ux += fx * half_inv_rho;
+        uy += fy * half_inv_rho;
+        uz += fz * half_inv_rho;
+
         float inv_tau = __ldg(&tau[idx]);  // stores precomputed 1/tau
         float u_sq = ux * ux + uy * uy + uz * uz;
         float base_eq = fmaf(-1.5f, u_sq, 1.0f);
@@ -2099,9 +2150,6 @@ lbm_step_soa_coarsened_float4(
             f_local[i] -= (f_local[i] - f_eq) * inv_tau;
         }
 
-        float fx = __ldg(&force[idx]);
-        float fy = __ldg(&force[N + idx]);
-        float fz = __ldg(&force[2 * N + idx]);
         float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
         if (force_mag_sq >= 1e-40f) {

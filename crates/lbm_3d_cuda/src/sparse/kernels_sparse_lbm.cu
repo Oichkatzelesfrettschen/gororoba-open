@@ -140,6 +140,15 @@ lbm_step_sparse_aa(
     u_out[n_active_cells_total + tid]       = uy;
     u_out[2 * n_active_cells_total + tid]   = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[tid]);
+    float fy = __ldg(&force[n_active_cells_total + tid]);
+    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 3. BGK collision
     float tau_local = __ldg(&tau[tid]);
     float inv_tau = 1.0f / tau_local;
@@ -155,9 +164,6 @@ lbm_step_sparse_aa(
     }
 
     // 4. Guo forcing
-    float fx = __ldg(&force[tid]);
-    float fy = __ldg(&force[n_active_cells_total + tid]);
-    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -358,6 +364,15 @@ lbm_step_sparse_aa_tiled(
     u_out[n_active_cells_total + tid] = uy;
     u_out[2 * n_active_cells_total + tid] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[tid]);
+    float fy = __ldg(&force[n_active_cells_total + tid]);
+    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float tau_local = __ldg(&tau[tid]);
     float inv_tau = 1.0f / tau_local;
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -371,9 +386,6 @@ lbm_step_sparse_aa_tiled(
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[tid]);
-    float fy = __ldg(&force[n_active_cells_total + tid]);
-    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
     if (force_mag_sq >= 1e-40f) {
         float prefactor = 1.0f - 0.5f * inv_tau;

@@ -101,6 +101,15 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_e5m2_soa_kerne
     u_out[n_cells + idx]     = uy;
     u_out[2 * n_cells + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[n_cells + idx]);
+    float fz = __ldg(&force[2 * n_cells + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float tau_local = __ldg(&tau[idx]);
     float inv_tau   = 1.0f / tau_local;
     float u_sq      = ux * ux + uy * uy + uz * uz;
@@ -114,9 +123,6 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_e5m2_soa_kerne
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[n_cells + idx]);
-    float fz = __ldg(&force[2 * n_cells + idx]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -267,26 +273,39 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_e5m2_soa_mrt_k
     u_out[n_cells + idx]     = uy;
     u_out[2 * n_cells + idx] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[idx]);
+    float fy = __ldg(&force[n_cells + idx]);
+    float fz = __ldg(&force[2 * n_cells + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // MRT collision (replaces BGK)
     float tau_local = __ldg(&tau[idx]);
     mrt_collision_d3q19_fp8e5(f_local, rho_local, ux, uy, uz, tau_local);
 
-    // Guo forcing (identical to BGK path)
-    float fx = __ldg(&force[idx]);
-    float fy = __ldg(&force[n_cells + idx]);
-    float fz = __ldg(&force[2 * n_cells + idx]);
+    // Guo forcing
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
-        float inv_tau = 1.0f / tau_local;
-        float prefactor = 1.0f - 0.5f * inv_tau;
+        // (Phi + A Phi) / 2 with the zero-equilibrium operator A applies I - S/2,
+        // so conserved momentum takes the whole force.
+        float source[19], relaxed[19];
         #pragma unroll
         for (int i = 0; i < 19; i++) {
             float eix = (float)CX_F8E5S[i], eiy = (float)CY_F8E5S[i], eiz = (float)CZ_F8E5S[i];
             float em_u_dot_f = (eix - ux) * fx + (eiy - uy) * fy + (eiz - uz) * fz;
             float ei_dot_u   = eix * ux + eiy * uy + eiz * uz;
             float ei_dot_f   = eix * fx + eiy * fy + eiz * fz;
-            f_local[i] += prefactor * W_F8E5S[i] * (em_u_dot_f * 3.0f + ei_dot_u * ei_dot_f * 9.0f);
+            source[i] = W_F8E5S[i] * (em_u_dot_f * 3.0f + ei_dot_u * ei_dot_f * 9.0f);
+            relaxed[i] = source[i];
+        }
+        mrt_collision_d3q19_fp8e5(relaxed, 0.0f, 0.0f, 0.0f, 0.0f, tau_local);
+        #pragma unroll
+        for (int i = 0; i < 19; i++) {
+            f_local[i] += 0.5f * (source[i] + relaxed[i]);
         }
     }
 
@@ -363,24 +382,37 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fp8_e5m2_soa_mrt_a
     u_out[N + idx]       = uy;
     u_out[2 * N + idx]   = uz;
 
-    float tau_local = __ldg(&tau[idx]);
-    mrt_collision_d3q19_fp8e5(f_local, rho_local, ux, uy, uz, tau_local);
-
+    // Guo forcing: collision and source use the velocity shifted by half the force.
     float fx = __ldg(&force[idx]);
     float fy = __ldg(&force[N + idx]);
     float fz = __ldg(&force[2 * N + idx]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
+    float tau_local = __ldg(&tau[idx]);
+    mrt_collision_d3q19_fp8e5(f_local, rho_local, ux, uy, uz, tau_local);
+
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
-        float inv_tau = 1.0f / tau_local;
-        float prefactor = 1.0f - 0.5f * inv_tau;
+        // (Phi + A Phi) / 2 with the zero-equilibrium operator A applies I - S/2,
+        // so conserved momentum takes the whole force.
+        float source[19], relaxed[19];
         #pragma unroll
         for (int i = 0; i < 19; i++) {
             float eix = (float)CX_F8E5S[i], eiy = (float)CY_F8E5S[i], eiz = (float)CZ_F8E5S[i];
             float em_u_dot_f = (eix - ux) * fx + (eiy - uy) * fy + (eiz - uz) * fz;
             float ei_dot_u   = eix * ux + eiy * uy + eiz * uz;
             float ei_dot_f   = eix * fx + eiy * fy + eiz * fz;
-            f_local[i] += prefactor * W_F8E5S[i] * (em_u_dot_f * 3.0f + ei_dot_u * ei_dot_f * 9.0f);
+            source[i] = W_F8E5S[i] * (em_u_dot_f * 3.0f + ei_dot_u * ei_dot_f * 9.0f);
+            relaxed[i] = source[i];
+        }
+        mrt_collision_d3q19_fp8e5(relaxed, 0.0f, 0.0f, 0.0f, 0.0f, tau_local);
+        #pragma unroll
+        for (int i = 0; i < 19; i++) {
+            f_local[i] += 0.5f * (source[i] + relaxed[i]);
         }
     }
 

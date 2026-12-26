@@ -100,18 +100,22 @@ extern "C" __global__ void lbm_step_fused_bf16_kernel(
     u_out[idx * 3 + 1] = __float2bfloat16(uy);
     u_out[idx * 3 + 2] = __float2bfloat16(uz);
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __bfloat162float(force[idx * 3 + 0]);
+    float fy = __bfloat162float(force[idx * 3 + 1]);
+    float fz = __bfloat162float(force[idx * 3 + 2]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. Collision (math in FP32)
     float f_eq[19];
     float u_vec[3] = {ux, uy, uz};
     compute_equilibrium_bf16(f_eq, rho_local, u_vec);
 
-    float tau_local = __bfloat162float(tau[idx]);
-    float inv_tau = 1.0f / tau_local;
+    float inv_tau = __bfloat162float(tau[idx]);  // the buffer stores 1/tau
     float prefactor = 1.0f - 0.5f * inv_tau;
-
-    float fx = __bfloat162float(force[idx * 3 + 0]);
-    float fy = __bfloat162float(force[idx * 3 + 1]);
-    float fz = __bfloat162float(force[idx * 3 + 2]);
 
     for (int i = 0; i < 19; i++) {
         // BGK + Forcing
@@ -194,18 +198,22 @@ extern "C" __global__ void lbm_step_fused_bf16_4d_batch_kernel(
     u_out[idx_4d * 3 + 1] = __float2bfloat16(uy);
     u_out[idx_4d * 3 + 2] = __float2bfloat16(uz);
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __bfloat162float(force[idx_4d * 3 + 0]);
+    float fy = __bfloat162float(force[idx_4d * 3 + 1]);
+    float fz = __bfloat162float(force[idx_4d * 3 + 2]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 2. Collision
     float f_eq[19];
     float u_vec[3] = {ux, uy, uz};
     compute_equilibrium_bf16(f_eq, rho_local, u_vec);
 
-    float tau_local = __bfloat162float(tau[idx_4d]);
-    float inv_tau = 1.0f / tau_local;
+    float inv_tau = __bfloat162float(tau[idx_4d]);  // the buffer stores 1/tau
     float prefactor = 1.0f - 0.5f * inv_tau;
-
-    float fx = __bfloat162float(force[idx_4d * 3 + 0]);
-    float fy = __bfloat162float(force[idx_4d * 3 + 1]);
-    float fz = __bfloat162float(force[idx_4d * 3 + 2]);
 
     for (int i = 0; i < 19; i++) {
         float fi = f_local[i] - (f_local[i] - f_eq[i]) * inv_tau;

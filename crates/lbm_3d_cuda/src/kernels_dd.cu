@@ -252,6 +252,14 @@ extern "C" __global__ void lbm_step_fused_dd_kernel(
     u_out[idx * 3 + 1] = (float)uy_hi;
     u_out[idx * 3 + 2] = (float)uz_hi;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    double fx = (double)force[idx * 3 + 0];
+    double fy = (double)force[idx * 3 + 1];
+    double fz = (double)force[idx * 3 + 2];
+    dd_add(ux_hi, ux_lo, 0.5 * fx / rho_hi, 0.0, &ux_hi, &ux_lo);
+    dd_add(uy_hi, uy_lo, 0.5 * fy / rho_hi, 0.0, &uy_hi, &uy_lo);
+    dd_add(uz_hi, uz_lo, 0.5 * fz / rho_hi, 0.0, &uz_hi, &uz_lo);
+
     // DD equilibrium
     double f_eq_hi[19], f_eq_lo[19];
     compute_equilibrium_dd(f_eq_hi, f_eq_lo,
@@ -263,10 +271,6 @@ extern "C" __global__ void lbm_step_fused_dd_kernel(
     double tau_hi = (double)tau_f32[idx];
     double inv_tau_hi = 1.0 / tau_hi;
     double prefactor_hi = 1.0 - 0.5 * inv_tau_hi;
-
-    double fx = (double)force[idx * 3 + 0];
-    double fy = (double)force[idx * 3 + 1];
-    double fz = (double)force[idx * 3 + 2];
 
     #pragma unroll
     for (int i = 0; i < 19; i++) {

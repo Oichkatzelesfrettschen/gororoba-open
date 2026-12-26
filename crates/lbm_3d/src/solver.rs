@@ -400,12 +400,13 @@ impl LbmSolver3D {
         let start_cell = z_range.start * nx * ny;
         let end_cell = z_range.end * nx * ny;
 
-        // Ensure chunks align properly. We process in AOSOA_CHUNK sizes.
-        // Assuming the total grid size is a multiple of AOSOA_CHUNK.
-        let start_chunk = start_cell / AOSOA_CHUNK;
-        let end_chunk = end_cell / AOSOA_CHUNK;
-        let tail_start = end_chunk * AOSOA_CHUNK;
-        let n_cells = end_cell;
+        // SIMD chunks that lie wholly inside the range; the cells before the
+        // first and after the last of them take the scalar path, so ranges that
+        // share a chunk collide each of its cells once.
+        let start_chunk = start_cell.div_ceil(AOSOA_CHUNK);
+        let end_chunk = (end_cell / AOSOA_CHUNK).max(start_chunk);
+        let head = start_cell..end_cell.min(start_chunk * AOSOA_CHUNK);
+        let tail = head.end.max(end_chunk * AOSOA_CHUNK)..end_cell;
 
         // SAFETY: each chunk maps to non-overlapping AoSoA locations.
         let f_ptr = UnsafeAoSoAPtr(self.f.as_mut_ptr());
@@ -580,8 +581,8 @@ impl LbmSolver3D {
                 }
             });
 
-        // --- Scalar tail: handle remaining cells if n_cells % 4 != 0 ---
-        for idx in tail_start..n_cells {
+        // --- Scalar path: cells outside the whole chunks ---
+        for idx in head.chain(tail) {
             let tau = if idx < tau_field.len() {
                 tau_field[idx]
             } else {
@@ -659,7 +660,12 @@ impl LbmSolver3D {
         // so downstream consumers (MHD, diagnostics, drag force) use
         // the physical velocity, not the bare streaming velocity.
         if let Some(ref ff) = self.force_field {
-            for ((u, &rho), f) in self.u.iter_mut().zip(&self.rho).zip(ff) {
+            let cells = start_cell..end_cell;
+            for ((u, &rho), f) in self.u[cells.clone()]
+                .iter_mut()
+                .zip(&self.rho[cells.clone()])
+                .zip(&ff[cells])
+            {
                 let inv_2rho = 0.5 / rho.max(1e-30);
                 u[0] += f[0] * inv_2rho;
                 u[1] += f[1] * inv_2rho;
@@ -754,11 +760,8 @@ impl LbmSolver3D {
 
     /// Perform one complete LBM timestep.
     ///
-    /// Uses Z-axis V-Cache Tiling for large grids to keep the active working set
-    /// within the CPU's L3 cache. Defaults to a heuristic 16MB if undetected, but
-    /// explicitly scales up to Ryzen 5600X3D's 96MB V-Cache if detected.
-    /// If the grid fits entirely in cache or is too small, falls back to standard
-    /// two-phase coordination.
+    /// A grid above the L3 target advances in Z slabs that fit it. Streaming pulls
+    /// from the neighboring slabs, so every slab collides before any slab streams.
     pub fn evolve_one_step(&mut self) {
         // Calculate grid memory footprint.
         // 19 f64s per cell for f, plus scratch, rho, and u.
@@ -791,15 +794,16 @@ impl LbmSolver3D {
             );
         }
 
-        let mut z = 0;
-        while z < self.nz {
-            let z_end = std::cmp::min(self.nz, z + z_chunk_size);
-            let z_range = z..z_end;
+        self.evolve_one_step_in_slabs(z_chunk_size);
+    }
 
-            let _ = self.phase1_collision_range(z_range.clone());
-            let _ = self.phase2_streaming_range(z_range);
-
-            z += z_chunk_size;
+    /// One timestep in Z slabs of `z_chunk_size` slices, equal to the whole-grid step.
+    fn evolve_one_step_in_slabs(&mut self, z_chunk_size: usize) {
+        for z in (0..self.nz).step_by(z_chunk_size) {
+            let _ = self.phase1_collision_range(z..self.nz.min(z + z_chunk_size));
+        }
+        for z in (0..self.nz).step_by(z_chunk_size) {
+            let _ = self.phase2_streaming_range(z..self.nz.min(z + z_chunk_size));
         }
 
         std::mem::swap(&mut self.f, &mut self.f_scratch);
@@ -1507,6 +1511,45 @@ mod tests {
 
         // Mass should be conserved
         assert!((mass_after - mass_before).abs() < 1e-10);
+    }
+
+    /// A step in slabs equals the whole-grid step bit for bit. The slice of 15 cells puts slab
+    /// edges inside a SIMD chunk, and slabs of 1, 2, 5 and 7 slices leave an uneven last slab.
+    #[test]
+    fn slab_step_equals_whole_grid_step() {
+        let (nx, ny, nz) = (5, 3, 12);
+        let start = |mode| {
+            let mut solver = LbmSolver3D::new(nx, ny, nz, 0.7);
+            solver.collision_mode = mode;
+            for idx in 0..nx * ny * nz {
+                let phase = std::f64::consts::TAU * (idx / (nx * ny)) as f64 / nz as f64;
+                let across = std::f64::consts::TAU * (idx % nx) as f64 / nx as f64;
+                solver.rho[idx] = 1.0 + 0.02 * phase.cos();
+                solver.u[idx] = [0.03 * phase.sin(), 0.01 * across.cos(), 0.02 * across.sin()];
+            }
+            solver.reinitialize_from_macroscopic();
+            let force = (0..nx * ny * nz)
+                .map(|idx| [1e-4, 2e-5 * (idx % 7) as f64, -5e-5])
+                .collect();
+            solver.set_force_field(force).expect("force field");
+            solver
+        };
+        for mode in [CollisionMode::Bgk, CollisionMode::Mrt] {
+            let mut whole = start(mode);
+            for _ in 0..6 {
+                whole.phase1_collision().expect("collision");
+                whole.phase2_streaming().expect("streaming");
+            }
+            for z_chunk_size in [1, 2, 5, 7] {
+                let mut slabs = start(mode);
+                for _ in 0..6 {
+                    slabs.evolve_one_step_in_slabs(z_chunk_size);
+                }
+                assert_eq!(slabs.timestep, whole.timestep);
+                assert_eq!(slabs.f, whole.f, "{mode:?}, slabs of {z_chunk_size}");
+                assert_eq!(slabs.u, whole.u, "{mode:?}, slabs of {z_chunk_size}");
+            }
+        }
     }
 
     #[test]
