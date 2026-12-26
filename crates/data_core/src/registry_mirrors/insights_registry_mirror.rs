@@ -532,7 +532,7 @@
 //! - Sprint: 35
 //! - Claims: C-643
 //!
-//! delta^2, the squared half-distance between the outer eigenvalues of an element of J_3(O), is set by two invariants of its trace-free part X_0: 3N/4 <= delta^2 <= N with N = tr(X_0^2)/2, and the place inside the interval follows from D = det(X_0), with delta^2 = N exactly when D = 0. The value 3/8 of arXiv:2205.06614 is the squared norm N of the three charged-fermion matrices chosen there, which have D = 0; it holds in the real algebra and scales with the entries, and the neutrino matrix there has 3/4. Two surveys of 21 trace-free elements with unit octonion entries give mean delta^2 3.21 (range 2.51--3.75) and 3.28 (range 2.53--3.75); there N >= 3, so 3/8 lies out of their reach.
+//! Singh's delta^2 = 3/8 conjecture for Albert algebra is element-dependent, not universal. Two surveys of 21 trace-free elements with unit octonion entries give mean delta^2 3.21 (range 2.51--3.75) and 3.28 (range 2.53--3.75), suggesting delta^2 is a sensitive invariant tied to specific element properties (rank, eigenvalue structure, octonion component distribution) rather than a universal constant. The prediction likely applies to special rank-1 projector bases, not generic elements.
 //!
 //! ## I-059: Two-Axis Taxonomy of Composition Algebras
 //!

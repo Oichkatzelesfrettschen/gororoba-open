@@ -1,0 +1,89 @@
+Predictions for the rerun of E-027 v2 (claims C-675 and C-676)
+Written 2026-12-26T18:39Z, before any run of the program at this revision on the repaired solvers.
+
+Known before (exploratory, from the retained tables of 2026-02-13)
+- The retained coefficient correlates imbalance F with viscosity nu(F), one function of the other.
+  No velocity enters it.
+- The 31 retained top speeds equal g A/(nu k^2) (1 - exp(-nu k^2 (n - 1))) with g = 1 - 1/(2 tau),
+  k = 2 pi/N, n steps and the mean viscosity, with no fitted constant (RMS log error 0.022).
+  g is the part of the force the old kernel applied.
+
+Setting
+Force A sin(k y) along x, or none and a starting wave U sin(k y). The imbalance field and nu are
+those of the original program. The control has the same mean viscosity at every cell. The speed is
+low (U = 0.002), so advection is a small correction. Three sets of comparison fields:
+  shifted    the same field moved along y against the force
+  re-signed  the same algebra in the basis with some e_i replaced by -e_i
+  random     a table of random signs in place of the product signs
+
+Bounds for slow flow (exact; w = 2 cos^2(ky), angle brackets are the grid mean)
+  1/<w/nu>  <=  nu_eff  <=  <w nu>
+where nu_eff = A/(k^2 a) and a is the amplitude of sin(ky) in the velocity. The upper bound takes
+the uniform-viscosity velocity in the least-dissipation principle, the lower one its stress.
+
+V. Velocity and imbalance (C-675)
+V1. At uniform viscosity the regional mean speed already correlates with imbalance, since the field
+    holds cos(4 pi y) and sin(4 pi y) terms. At lambda = 10 the coefficient of the full field equals that
+    of the control within 0.05. Against: a difference above 0.1.
+V2. No coefficient of speed with imbalance reaches |r| = 0.97, the size of the retained one.
+V3. The regional excess shear (against the control) anti-correlates with viscosity: Pearson below -0.5
+    at lambda = 10 and 100.
+V4. The coefficient of excess speed with imbalance lies inside the central 95 percent of the re-signed
+    set and of the random set. Against: outside both, which would tie the flow to the product.
+V5. nu_eff lies within the two bounds, to 0.1 percent, in every run. The plain mean viscosity misses
+    nu_eff by more than <w nu> does.
+V6. Without a force the early decay rate over k^2 equals <w nu> within 0.5 percent.
+
+S. Speed and grid size (C-676)
+S1. With the original force (5e-4), steps and fields the top speed on the repaired solver is the old
+    one divided by g, within 5 percent at 16, 32 and 64 cubed. At 128 cubed it is near 0.22, a Mach
+    number of 0.37, and the tolerance is 10 percent.
+S2. In steady flow at a fixed small force the top speed grows as N^2: exponent 2.00 +- 0.03 between
+    successive grids from 32 to 128. The 2/3 of the claim is a transient, not a law. Against: an
+    exponent below 1.9.
+S3. At 128 cubed and the original step count the top speed falls as lambda lowers the viscosity
+    in the old table and rises on the repaired solver.
+
+Second block, written 2026-12-26T19:37Z, after the runs at 32 and 64 cubed and before any correlation run at 16 or 128 cubed
+The first runs refute V1 (n_sub = 4: 0.19 against 0.01), V6 (decay 1.7 percent below <w nu> at lambda = 10)
+and the second half of V5 (at 64 cubed <w nu> misses nu_eff by more than the plain mean), and V3 at n_sub = 5.
+X1. At 16 cubed with 2 regions per axis and at 128 cubed with 5, the counts of the claim, the coefficient of
+    speed with imbalance at lambda = 10 lies above -0.5. Against: a value at or below -0.9, which would support C-675.
+X2. At 128 cubed the coefficient with 3 regions per axis lies between 0.4 and 0.6, as at 32 and 64 cubed.
+X3. nu_eff lies within its bounds at both grids.
+
+Outcomes, written 2026-12-26T20:51Z after the final runs
+V1 refuted: with 4 regions per axis the full field gives 0.19 at 32 cubed where the control gives 0.01.
+V2 holds with 3, 4 and 5 regions per axis at every lambda. With 2 it fails: 8 regions give +0.99 and more, of the opposite
+   sign to the claim.
+V3 holds at lambda = 10 with 3 and 4 regions at 32 and 64 cubed (-0.70 to -0.81). It fails with 5 regions, with 3 at 16 cubed,
+   and with 3 at lambda = 100.
+V4 holds at lambda = 10 and 100: in no setting does the original field lie outside both sets. It lies inside both in 22 of 24;
+   at 64 cubed it is outside the random set with 5 regions at lambda = 10 and with 3 at lambda = 100.
+V5 holds for the bounds in every run that stayed finite. Five random fields at lambda = 100 diverged, four at 32 cubed and one
+   at 64 cubed; their lowest viscosity is at most 1.2e-6. Its second half is refuted: the plain mean is nearer to nu_eff than
+   <w nu> in 5 of the 9 settings of the original field.
+V6 refuted: the decay rate lies 1.7 percent below <w nu> at lambda = 10.
+S1, S2 and S3 hold: exponents 1.97, 1.99 and 2.00; 0.2069 (lambda 0.5) to 0.2193 (lambda 10) at 128 cubed.
+X1 holds: +0.99 at 16 cubed with 2 regions, -0.10 at 128 cubed with 5. X2 holds: 0.53. X3 holds.
+
+Third block, written 2026-12-26T21:27Z, before any comparison cell by cell and any run with other fields
+C-675 speaks of an anti-correlation of velocity and imbalance. The runs above compare regions, for one field. New: one region per
+cell; the same waves on randomly permuted imaginary units (40 fields each at 16 and 32 cubed, 10 at 64); and the field turned so
+that the force meets its other two axes. All at lambda = 10.
+Y1. Cell by cell the original field gives a coefficient of speed with imbalance between -0.4 and +0.4 on all four grids.
+    Against the claim: at or above -0.5 on all. For it: at or below -0.9 on all four.
+Y2. No permuted or turned field gives -0.9 or less with 3 regions per axis or cell by cell. The sign varies with the field:
+    at least a tenth of the permuted fields lie on each side of zero with 3 regions per axis.
+Y3. Cell by cell the excess speed over the uniform control correlates positively with imbalance in the original field and in
+    at least nine of ten permuted fields, since thinner cells (F high, viscosity low) move faster at the same stress.
+Y4. The effective viscosity lies within its bounds in every run.
+
+Outcomes of the third block, written 2026-12-26T21:34Z
+Without the new arguments the program gives the tables of 128/ and the coefficients at 32 cubed again, digit for digit.
+Y1 holds: -0.100, -0.099, -0.092 and -0.093 on 16, 32, 64 and 128 cubed. The uniform control gives -0.094 to -0.101.
+Y2 holds: the lowest value is -0.85 (32 cubed, 3 regions), and that field gives -0.84 with a uniform viscosity. With 3 regions the
+   permuted fields lie on both sides of zero, cell by cell all 90 lie between -0.17 and +0.15.
+Y3 refuted: the excess speed cell by cell has either sign, in the original field (-0.09 at 16 cubed, +0.05 to +0.07 above) and in
+   the permuted ones. A thin cell does not simply move faster: its neighbors and the pressure carry it.
+Y4 holds in all 100 runs.

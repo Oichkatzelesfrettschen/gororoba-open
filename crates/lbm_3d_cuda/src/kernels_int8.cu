@@ -171,6 +171,15 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fused_int8_kernel(
     u_out[idx * 3 + 1] = uy;
     u_out[idx * 3 + 2] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = force[idx * 3 + 0];
+    float fy = force[idx * 3 + 1];
+    float fz = force[idx * 3 + 2];
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // Collision + Guo forcing (FP32)
     float f_eq[19];
     float u_vec[3] = {ux, uy, uz};
@@ -179,9 +188,6 @@ extern "C" __launch_bounds__(128, 4) __global__ void lbm_step_fused_int8_kernel(
     float tau_local = tau[idx];
     float inv_tau = 1.0f / tau_local;
     float prefactor = 1.0f - 0.5f * inv_tau;
-    float fx = force[idx * 3 + 0];
-    float fy = force[idx * 3 + 1];
-    float fz = force[idx * 3 + 2];
 
     #pragma unroll
     for (int i = 0; i < 19; i++) {

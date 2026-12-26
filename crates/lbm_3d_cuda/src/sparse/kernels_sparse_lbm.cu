@@ -140,6 +140,15 @@ lbm_step_sparse_aa(
     u_out[n_active_cells_total + tid]       = uy;
     u_out[2 * n_active_cells_total + tid]   = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[tid]);
+    float fy = __ldg(&force[n_active_cells_total + tid]);
+    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     // 3. BGK collision
     float tau_local = __ldg(&tau[tid]);
     float inv_tau = 1.0f / tau_local;
@@ -155,9 +164,6 @@ lbm_step_sparse_aa(
     }
 
     // 4. Guo forcing
-    float fx = __ldg(&force[tid]);
-    float fy = __ldg(&force[n_active_cells_total + tid]);
-    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
 
     if (force_mag_sq >= 1e-40f) {
@@ -176,7 +182,11 @@ lbm_step_sparse_aa(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
-            // Even step: push to neighbor's opposite slot
+            // Even step: write the opposite slot at self
+            f[OPP[i] * n_active_cells_total + tid] = f_local[i];
+        } else {
+            // Odd step: push to the neighbor's canonical slot; a wall returns the
+            // population to the opposite slot at self
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
@@ -192,10 +202,8 @@ lbm_step_sparse_aa(
             int is_fluid = (n_pool_idx != -1);
             int dst_local = lxn + 8 * (lyn + 8 * lzn);
             int write_tid = is_fluid ? (n_pool_idx * 512 + dst_local) : tid;
-            f[OPP[i] * n_active_cells_total + write_tid] = f_local[i];
-        } else {
-            // Odd step: write to canonical slot at self
-            f[i * n_active_cells_total + tid] = f_local[i];
+            int write_dir = is_fluid ? i : OPP[i];
+            f[write_dir * n_active_cells_total + write_tid] = f_local[i];
         }
     }
 }
@@ -358,6 +366,15 @@ lbm_step_sparse_aa_tiled(
     u_out[n_active_cells_total + tid] = uy;
     u_out[2 * n_active_cells_total + tid] = uz;
 
+    // Guo forcing: collision and source use the velocity shifted by half the force.
+    float fx = __ldg(&force[tid]);
+    float fy = __ldg(&force[n_active_cells_total + tid]);
+    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
+    float half_inv_rho = 0.5f / rho_local;
+    ux += fx * half_inv_rho;
+    uy += fy * half_inv_rho;
+    uz += fz * half_inv_rho;
+
     float tau_local = __ldg(&tau[tid]);
     float inv_tau = 1.0f / tau_local;
     float u_sq = ux * ux + uy * uy + uz * uz;
@@ -371,9 +388,6 @@ lbm_step_sparse_aa_tiled(
         f_local[i] -= (f_local[i] - f_eq) * inv_tau;
     }
 
-    float fx = __ldg(&force[tid]);
-    float fy = __ldg(&force[n_active_cells_total + tid]);
-    float fz = __ldg(&force[2 * n_active_cells_total + tid]);
     float force_mag_sq = fx * fx + fy * fy + fz * fz;
     if (force_mag_sq >= 1e-40f) {
         float prefactor = 1.0f - 0.5f * inv_tau;
@@ -390,6 +404,20 @@ lbm_step_sparse_aa_tiled(
     #pragma unroll
     for (int i = 0; i < 19; i++) {
         if (parity == 0) {
+            // A shuffle returns undefined data from a lane that does not call it,
+            // so all 32 lanes exchange and the leader of each four stores.
+            unsigned int leader = (unsigned int)(threadIdx.x & 31) & ~3u;
+            float lane_value = f_local[i];
+            float4 packed = {
+                __shfl_sync(0xffffffffu, lane_value, leader),
+                __shfl_sync(0xffffffffu, lane_value, leader + 1),
+                __shfl_sync(0xffffffffu, lane_value, leader + 2),
+                __shfl_sync(0xffffffffu, lane_value, leader + 3),
+            };
+            if ((local_idx & 3) == 0) {
+                *reinterpret_cast<float4*>(&f[OPP[i] * n_active_cells_total + tid]) = packed;
+            }
+        } else {
             int xn = (x + CX[i] + nx) % nx;
             int yn = (y + CY[i] + ny) % ny;
             int zn = (z + CZ[i] + nz) % nz;
@@ -403,21 +431,10 @@ lbm_step_sparse_aa_tiled(
 
             if (n_pool_idx != -1) {
                 int dst_tid = n_pool_idx * SPARSE_BRICK_CELLS + lxn + SPARSE_BRICK_EDGE * (lyn + SPARSE_BRICK_EDGE * lzn);
-                f[OPP[i] * n_active_cells_total + dst_tid] = f_local[i];
+                f[i * n_active_cells_total + dst_tid] = f_local[i];
             } else {
                 f[OPP[i] * n_active_cells_total + tid] = f_local[i];
             }
-        } else if ((local_idx & 3) == 0) {
-            unsigned int lane = (unsigned int)(threadIdx.x & 31);
-            unsigned int leader = lane & ~3u;
-            float lane_value = f_local[i];
-            float4 packed = {
-                lane_value,
-                __shfl_sync(0xffffffffu, lane_value, leader + 1),
-                __shfl_sync(0xffffffffu, lane_value, leader + 2),
-                __shfl_sync(0xffffffffu, lane_value, leader + 3),
-            };
-            *reinterpret_cast<float4*>(&f[i * n_active_cells_total + tid]) = packed;
         }
     }
 }

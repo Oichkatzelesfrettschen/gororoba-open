@@ -701,3 +701,139 @@ where
     .context("prefetch managed sparse tile range to device")?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const N: usize = 16;
+    const CELLS: usize = N * N * N;
+
+    /// Cell and velocity of every pool slot, from rest, with the cells outside `active` as walls.
+    fn velocity(
+        active: impl Fn([usize; 3]) -> bool,
+        tau: f64,
+        force: impl Fn([usize; 3]) -> [f64; 3],
+        steps: usize,
+    ) -> Result<Vec<([usize; 3], [f64; 3])>> {
+        let context = gororoba_gpu_cuda::Context::with_default_device()?.raw().clone();
+        let stream = context.default_stream();
+        let mask: Vec<u8> = (0..CELLS)
+            .map(|i| u8::from(active([i % N, i / N % N, i / (N * N)])))
+            .collect();
+        let mask = stream.clone_htod(&mask)?;
+        let map = SparseBrickMap::new_from_geometry(context, stream.clone(), N, N, N, &mask)?;
+        let slots = map.n_active_bricks * CELLS_PER_BRICK;
+        let bricks = stream.clone_dtoh(&map.d_active_brick_ids)?;
+        let edge = N / 8;
+        let cells: Vec<[usize; 3]> = (0..slots)
+            .map(|slot| {
+                let brick = bricks[slot / CELLS_PER_BRICK] as usize;
+                let local = slot % CELLS_PER_BRICK;
+                [
+                    brick % edge * 8 + local % 8,
+                    brick / edge % edge * 8 + local / 8 % 8,
+                    brick / (edge * edge) * 8 + local / 64,
+                ]
+            })
+            .collect();
+        let mut solver = SparseLbmSolver::new(map)?;
+        let weights = lbm_3d::lattice::D3Q19Lattice::new().weights;
+        let rest: Vec<f32> = (0..D3Q19_DIRS * slots)
+            .map(|i| weights[i / slots] as f32)
+            .collect();
+        let by_slot: Vec<f32> = (0..3 * slots)
+            .map(|i| force(cells[i % slots])[i / slots] as f32)
+            .collect();
+        solver.d_f = SparseFieldBuffer::Device(stream.clone_htod(&rest)?);
+        solver.d_tau = SparseFieldBuffer::Device(stream.clone_htod(&vec![tau as f32; slots])?);
+        solver.d_force = SparseFieldBuffer::Device(stream.clone_htod(&by_slot)?);
+        // A step stores the velocity it reads, one step behind the populations.
+        solver.evolve(steps + 1)?;
+        let SparseFieldBuffer::Device(velocity) = &solver.d_u else {
+            anyhow::bail!("device-local solver holds a unified buffer");
+        };
+        let velocity = stream.clone_dtoh(velocity)?;
+        println!("{:?}", solver.kernel_variant());
+        Ok((0..slots)
+            .map(|slot| {
+                let u = [0, 1, 2].map(|axis| f64::from(velocity[axis * slots + slot]));
+                (cells[slot], u)
+            })
+            .collect())
+    }
+
+    /// A uniform force adds its whole momentum per step.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn uniform_force_adds_its_whole_momentum() -> Result<()> {
+        let flow = velocity(|_| true, 0.7, |_| [1e-3, 0.0, 0.0], 20)?;
+        assert_eq!(flow.len(), CELLS);
+        let gain = flow.iter().map(|(_, u)| u[0]).sum::<f64>() / (CELLS as f64 * 1e-3 * 20.0);
+        println!("gain {gain:.5}");
+        assert!((gain - 1.0).abs() < 1e-3, "{gain}");
+        Ok(())
+    }
+
+    /// A force that varies in space moves populations between cells and bricks, so a wrong
+    /// slot in the in-place streaming shows, after an even and after an odd step.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn forced_flow_matches_the_cpu_solver() -> Result<()> {
+        const TAU: f64 = 0.7;
+        let force = |cell: [usize; 3]| {
+            let [x, y, z] = cell.map(|c| std::f64::consts::TAU * c as f64 / N as f64);
+            [2e-3 * y.sin(), 2e-3 * z.cos(), 2e-3 * x.sin()]
+        };
+        for steps in [20, 21] {
+            let mut cpu = lbm_3d::solver::LbmSolver3D::new(N, N, N, TAU);
+            cpu.initialize_uniform(1.0, [0.0; 3]);
+            cpu.set_force_field(
+                (0..CELLS)
+                    .map(|i| force([i % N, i / N % N, i / (N * N)]))
+                    .collect(),
+            )?;
+            cpu.evolve(steps);
+            let flow = velocity(|_| true, TAU, force, steps)?;
+            assert_eq!(flow.len(), CELLS);
+            let largest = flow
+                .iter()
+                .flat_map(|([x, y, z], u)| {
+                    let reference = cpu.u[(z * N + y) * N + x];
+                    [0, 1, 2].map(|axis| (u[axis] - reference[axis]).abs())
+                })
+                .fold(0.0, f64::max);
+            println!("{steps} steps: largest difference {largest:.2e}");
+            assert!(largest < 2e-6, "{steps} steps: {largest}");
+        }
+        Ok(())
+    }
+
+    /// Inactive bricks are walls half a cell outside the fluid. At (tau - 1/2)^2 = 3/16 the
+    /// steady channel flow is the parabola F y (H - y)/(2 nu) at every cell center.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn channel_between_inactive_bricks_holds_the_exact_parabola() -> Result<()> {
+        const FORCE: f64 = 1e-4;
+        const HEIGHT: f64 = 8.0;
+        let tau = 0.5 + (3.0_f64 / 16.0).sqrt();
+        let viscosity = (tau - 0.5) / 3.0;
+        for steps in [4000, 4001] {
+            let flow = velocity(|[_, y, _]| y < 8, tau, |_| [FORCE, 0.0, 0.0], steps)?;
+            assert_eq!(flow.len(), CELLS / 2);
+            let largest = flow
+                .iter()
+                .map(|([_, y, _], u)| {
+                    let y = *y as f64 + 0.5;
+                    let exact = FORCE * y * (HEIGHT - y) / (2.0 * viscosity);
+                    // The stored velocity lacks the half of the force that the collision adds.
+                    let error = u[0] + 0.5 * FORCE - exact;
+                    error.abs().max(u[1].abs()).max(u[2].abs())
+                })
+                .fold(0.0, f64::max);
+            println!("{steps} steps: largest channel error {largest:.2e}");
+            assert!(largest < 2e-5, "{steps} steps: {largest}");
+        }
+        Ok(())
+    }
+}

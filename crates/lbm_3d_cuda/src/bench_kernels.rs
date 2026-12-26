@@ -651,7 +651,11 @@ impl SoaBenchRunner {
         let mut d_u = stream.alloc_zeros::<f32>(n_cells * 3)?;
         // force is SoA: [3 * n_cells], all zeros for benchmark.
         let d_force = stream.alloc_zeros::<f32>(n_cells * 3)?;
-        let tau_value = if tau_is_inverse { 1.0_f32 / 0.7_f32 } else { 0.7_f32 };
+        let tau_value = if tau_is_inverse {
+            1.0_f32 / 0.7_f32
+        } else {
+            0.7_f32
+        };
         let mut d_tau = stream.clone_htod(&vec![tau_value; n_cells])?;
 
         let (nx_i, ny_i, nz_i) = (nx as i32, ny as i32, nz as i32);
@@ -1931,5 +1935,174 @@ impl TensorCoreProbe {
 
     pub fn has_bf16(&self) -> bool {
         self.bf16_kernel.is_some()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const N: usize = 8;
+    const CELLS: usize = N * N * N;
+    const FORCE: f32 = 0.05;
+    /// INT8 stores populations in steps of 1/64; this force changes them by whole steps.
+    const INT8_FORCE: f32 = 0.1875;
+
+    fn force_for(label: &str) -> f32 {
+        if label.starts_with("INT8") {
+            INT8_FORCE
+        } else {
+            FORCE
+        }
+    }
+
+    fn x_force(force: f32, component_major: bool) -> Vec<f32> {
+        (0..3 * CELLS)
+            .map(|i| match component_major {
+                true if i < CELLS => force,
+                false if i % 3 == 0 => force,
+                _ => 0.0,
+            })
+            .collect()
+    }
+
+    /// Momentum of the second step over the force: the first step reads the state at rest.
+    fn gain(velocity: &[f32], force: f32, component_major: bool) -> f32 {
+        let sum: f32 = match component_major {
+            true => velocity[..CELLS].iter().sum(),
+            false => velocity.iter().step_by(3).sum(),
+        };
+        sum / (CELLS as f32 * force)
+    }
+
+    /// Every runner has tau 0.7, so a source scaled by 1 - 1/(2 tau) alone gives 0.286.
+    /// INT8 rounds each population to a step of 1/64 and gains 1.6 of the force, so its band is wide.
+    fn check(label: &str, gain: f32, tolerance: f32) {
+        println!("{label}: gain {gain:.5}");
+        let accepted = if label.starts_with("INT8") {
+            (0.65..1.75).contains(&gain)
+        } else {
+            (gain - 1.0).abs() < tolerance
+        };
+        assert!(accepted, "{label}: {gain}");
+    }
+
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn uniform_force_adds_its_whole_momentum_in_every_tier() -> Result<()> {
+        type Aos = fn(usize, usize, usize) -> Result<BenchKernelRunner>;
+        let aos: [(&str, Aos, bool, f32); 5] = [
+            ("FP16", BenchKernelRunner::new_fp16, false, 0.02),
+            ("FP8 e4m3", BenchKernelRunner::new_fp8, false, 0.1),
+            ("INT8", BenchKernelRunner::new_int8, false, 0.1),
+            ("FP8 e5m2", BenchKernelRunner::new_fp8_e5m2, false, 0.1),
+            ("INT16", BenchKernelRunner::new_int16, true, 0.02),
+        ];
+        for (label, new, component_major, tolerance) in aos {
+            let force = force_for(label);
+            let mut runner = new(N, N, N)?;
+            runner.d_force = runner.stream.clone_htod(&x_force(force, component_major))?;
+            runner.step_n(2)?;
+            let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
+            check(label, gain(&velocity, force, component_major), tolerance);
+        }
+
+        type Soa = fn(usize, usize, usize) -> Result<SoaBenchRunner>;
+        let soa: [(&str, Soa, f32); 18] = [
+            ("FP16 SoA", SoaBenchRunner::new_fp16_soa, 0.02),
+            ("FP8 e4m3 SoA", SoaBenchRunner::new_fp8_soa, 0.1),
+            ("INT8 SoA", SoaBenchRunner::new_int8_soa, 0.1),
+            ("INT16 SoA", SoaBenchRunner::new_int16_soa, 0.02),
+            ("BF16 SoA", SoaBenchRunner::new_bf16_soa, 0.05),
+            ("FP8 e5m2 SoA", SoaBenchRunner::new_fp8_e5m2_soa, 0.1),
+            ("FP64 SoA", SoaBenchRunner::new_fp64_soa, 1e-5),
+            ("FP32 CS", SoaBenchRunner::new_fp32_cs, 1e-4),
+            ("BF16 SoA MRT", SoaBenchRunner::new_bf16_soa_mrt, 0.05),
+            ("FP16 SoA MRT", SoaBenchRunner::new_fp16_soa_mrt, 0.02),
+            ("FP8 e4m3 SoA MRT", SoaBenchRunner::new_fp8_soa_mrt, 0.1),
+            (
+                "FP8 e5m2 SoA MRT",
+                SoaBenchRunner::new_fp8_e5m2_soa_mrt,
+                0.1,
+            ),
+            ("INT8 SoA MRT", SoaBenchRunner::new_int8_soa_mrt, 0.1),
+            ("INT16 SoA MRT", SoaBenchRunner::new_int16_soa_mrt, 0.02),
+            ("FP64 SoA MRT", SoaBenchRunner::new_fp64_soa_mrt, 1e-5),
+            (
+                "INT8 SoA MRT in place",
+                SoaBenchRunner::new_int8_soa_mrt_aa,
+                0.1,
+            ),
+            (
+                "FP8 SoA MRT in place",
+                SoaBenchRunner::new_fp8_soa_mrt_aa,
+                0.1,
+            ),
+            (
+                "FP32 SoA MRT in place",
+                SoaBenchRunner::new_fp32_soa_mrt_aa,
+                1e-4,
+            ),
+        ];
+        for (label, new, tolerance) in soa {
+            let force = force_for(label);
+            let mut runner = new(N, N, N)?;
+            runner.d_force = runner.stream.clone_htod(&x_force(force, true))?;
+            runner.step_n(2)?;
+            let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
+            check(label, gain(&velocity, force, true), tolerance);
+        }
+
+        let mut runner = DdBenchSolver::new(N, N, N)?;
+        runner.d_force = runner.stream.clone_htod(&x_force(FORCE, false))?;
+        runner.step_n(2)?;
+        let velocity = runner.stream.clone_dtoh(&runner.d_u)?;
+        check("double-double", gain(&velocity, FORCE, false), 1e-5);
+        Ok(())
+    }
+
+    /// In-place streaming keeps one buffer and gives the bits of the two-buffer kernel.
+    #[test]
+    #[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+    fn in_place_streaming_equals_two_buffer_streaming() -> Result<()> {
+        type New = fn(usize, usize, usize) -> Result<SoaBenchRunner>;
+        let pairs: [(&str, New, New); 2] = [
+            (
+                "FP8 e4m3",
+                SoaBenchRunner::new_fp8_soa_mrt,
+                SoaBenchRunner::new_fp8_soa_mrt_aa,
+            ),
+            (
+                "INT8",
+                SoaBenchRunner::new_int8_soa_mrt,
+                SoaBenchRunner::new_int8_soa_mrt_aa,
+            ),
+        ];
+        let force: Vec<f32> = (0..3 * CELLS)
+            .map(|i| {
+                if i < CELLS && (i / N).is_multiple_of(2) {
+                    0.2
+                } else {
+                    0.0
+                }
+            })
+            .collect();
+        for (label, two_buffers, in_place) in pairs {
+            for steps in [4, 5] {
+                let run = |new: New| -> Result<Vec<f32>> {
+                    let mut runner = new(N, N, N)?;
+                    runner.d_force = runner.stream.clone_htod(&force)?;
+                    runner.step_n(steps)?;
+                    Ok(runner.stream.clone_dtoh(&runner.d_u)?)
+                };
+                let (expected, found) = (run(two_buffers)?, run(in_place)?);
+                assert!(
+                    expected[..CELLS].iter().any(|u| *u != expected[0]),
+                    "{label}: uniform"
+                );
+                assert_eq!(found, expected, "{label}, {steps} steps");
+            }
+        }
+        Ok(())
     }
 }
