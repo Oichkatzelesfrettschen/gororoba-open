@@ -256,9 +256,13 @@ extern "C" __global__ void lbm_step_fused_dd_kernel(
     double fx = (double)force[idx * 3 + 0];
     double fy = (double)force[idx * 3 + 1];
     double fz = (double)force[idx * 3 + 2];
-    dd_add(ux_hi, ux_lo, 0.5 * fx / rho_hi, 0.0, &ux_hi, &ux_lo);
-    dd_add(uy_hi, uy_lo, 0.5 * fy / rho_hi, 0.0, &uy_hi, &uy_lo);
-    dd_add(uz_hi, uz_lo, 0.5 * fz / rho_hi, 0.0, &uz_hi, &uz_lo);
+    double du_hi, du_lo;
+    dd_div(0.5 * fx, 0.0, rho_hi, rho_lo, &du_hi, &du_lo);
+    dd_add(ux_hi, ux_lo, du_hi, du_lo, &ux_hi, &ux_lo);
+    dd_div(0.5 * fy, 0.0, rho_hi, rho_lo, &du_hi, &du_lo);
+    dd_add(uy_hi, uy_lo, du_hi, du_lo, &uy_hi, &uy_lo);
+    dd_div(0.5 * fz, 0.0, rho_hi, rho_lo, &du_hi, &du_lo);
+    dd_add(uz_hi, uz_lo, du_hi, du_lo, &uz_hi, &uz_lo);
 
     // DD equilibrium
     double f_eq_hi[19], f_eq_lo[19];

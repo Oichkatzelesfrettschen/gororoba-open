@@ -8,9 +8,9 @@
 //!
 //! One chunk footprint is 19 * 4 * 8 = 608 bytes -- ~2% of a 32 KB L1D
 //! line, which avoids the 8-way associativity thrashing that pure SoA
-//! causes on x86. The pull-streaming and MRT collision passes both read
-//! and write through `UnsafeAoSoAPtr`, which carries a SAFETY contract
-//! that the parallel index math is disjoint across rayon threads.
+//! causes on x86. The collision pass reads and writes through
+//! `UnsafeAoSoAPtr`, which carries a SAFETY contract that the parallel
+//! index math is disjoint across rayon threads.
 
 use wide::f64x4;
 
@@ -43,8 +43,8 @@ pub(super) fn aosoa_pad(n: usize) -> usize {
 /// two rayon threads will ever read-write or write-write the same address
 /// simultaneously. This holds because `aosoa_idx(a, d) != aosoa_idx(b, d)`
 /// for `a != b`, and the collision step only accesses indices belonging to
-/// its own cell. Pull streaming (phase 2) is serial and uses a separate
-/// scratch buffer, so no aliasing occurs there either.
+/// its own cell. Streaming writes disjoint chunks of a scratch buffer through
+/// safe slices.
 #[derive(Copy, Clone)]
 pub struct UnsafeAoSoAPtr<T>(pub *mut T);
 

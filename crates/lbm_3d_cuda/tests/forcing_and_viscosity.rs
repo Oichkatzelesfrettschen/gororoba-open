@@ -7,6 +7,7 @@
 //! inverts the stored 1/tau again relaxes with 1/tau in place of tau.
 
 use anyhow::Result;
+use lbm_3d::solver::LbmSolver3D;
 use lbm_3d_cuda::{LbmSolver3DCuda, Precision};
 use std::f64::consts::TAU as TURN;
 
@@ -204,5 +205,50 @@ fn voudon_modulation_sets_tau_and_not_its_inverse() -> Result<()> {
     let nu = WAVE.viscosity(&mut solver)?;
     println!("voudon: {nu:.5} of 0.5");
     assert!((nu / (0.5 * 0.97281) - 1.0).abs() < 2e-3, "{nu}");
+    Ok(())
+}
+
+/// The momentum tests hold for any velocity in the source, whose first moment is F regardless.
+/// A flow with a force that varies in space also reads the second moment, u F + F u.
+#[test]
+#[ignore = "requires admitted CUDA hardware; run explicitly with --ignored"]
+fn forced_flow_matches_the_cpu_solver() -> Result<()> {
+    const N: usize = 8;
+    const STEPS: usize = 20;
+    const TAU: f64 = 0.7;
+    let phase = |c: usize| TURN * c as f64 / N as f64;
+    let force: Vec<[f64; 3]> = (0..N * N * N)
+        .map(|i| {
+            let [x, y, z] = [i % N, i / N % N, i / (N * N)].map(phase);
+            [4e-3 * y.sin(), 4e-3 * z.cos(), 4e-3 * x.sin()]
+        })
+        .collect();
+    let mut cpu = LbmSolver3D::new(N, N, N, TAU);
+    cpu.initialize_uniform(1.0, [0.0; 3]);
+    cpu.set_force_field(force.clone())?;
+    cpu.evolve(STEPS);
+    for (precision, tolerance) in [(Precision::FP32, 2e-6), (Precision::FP64, 1e-7)] {
+        for streaming in STREAMING {
+            if precision == Precision::FP64 && !matches!(streaming, Streaming::Push) {
+                continue;
+            }
+            let mut gpu = LbmSolver3DCuda::new(N, N, N, TAU, precision)?;
+            select(&mut gpu, streaming);
+            gpu.initialize_uniform(1.0, [0.0; 3])?;
+            gpu.set_force_field(&force)?;
+            // The last step stores the velocity it reads, which is the state after STEPS.
+            gpu.evolve(STEPS + 1)?;
+            gpu.sync_to_host()?;
+            let largest = (gpu.u.iter().flatten())
+                .zip(cpu.u.iter().flatten())
+                .map(|(a, b)| (f64::from(*a) - b).abs())
+                .fold(0.0, f64::max);
+            println!("{precision:?} {streaming:?}: largest difference {largest:.2e}");
+            assert!(
+                largest < tolerance,
+                "{precision:?} {streaming:?}: {largest}"
+            );
+        }
+    }
     Ok(())
 }

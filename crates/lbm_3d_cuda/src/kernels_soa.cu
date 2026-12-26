@@ -4,7 +4,7 @@
 //   f[dir * N + idx] -- 32 threads in a warp read contiguous memory
 //   u[comp * N + idx] -- velocity stored SoA (read-only by callers via AoS readback)
 //   force[comp * N + idx] -- body force SoA
-//   tau[idx] -- per-cell relaxation time (scalar)
+//   tau[idx] -- per-cell inverse relaxation time 1/tau (scalar)
 //   rho[idx] -- density
 //
 // Adapted from kernels_dark_halo.cu lbm_step_soa_fused (proven pattern)
@@ -52,7 +52,7 @@ extern "C" __global__ void lbm_step_soa_fused(
     float* __restrict__ f_out,        // [19 * N] SoA output
     float* __restrict__ rho_out,      // [N] density output
     float* __restrict__ u_out,        // [3 * N] velocity output (SoA)
-    const float* __restrict__ tau,    // [N] relaxation time
+    const float* __restrict__ tau,    // [N] inverse relaxation time 1/tau
     const float* __restrict__ force,  // [3 * N] body force (SoA)
     int nx, int ny, int nz
 ) {
@@ -630,7 +630,7 @@ __device__ __forceinline__ void mrt_collision_d3q19(
 // ---------------------------------------------------------------------------
 // Identical signature and structure to lbm_step_soa_fused (BGK), but replaces
 // the BGK collision with the d'Humieres MRT operator above. Macroscopic
-// computation, Guo forcing, and push-streaming are identical.
+// computation and push-streaming are identical; the force source takes I - S/2.
 // Force density contributes its full first moment when the MRT momentum rate is zero.
 // The zero-equilibrium operator A gives (Phi+A*Phi)/2 = M^-1*(I-S/2)*M*Phi.
 __device__ __forceinline__ void mrt_collision_forced_d3q19(

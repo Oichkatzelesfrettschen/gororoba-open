@@ -1976,11 +1976,11 @@ mod tests {
     }
 
     /// Every runner has tau 0.7, so a source scaled by 1 - 1/(2 tau) alone gives 0.286.
-    /// INT8 rounds the added momentum to whole steps, so its test only rejects the scaled source.
+    /// INT8 rounds each population to a step of 1/64 and gains 1.6 of the force, so its band is wide.
     fn check(label: &str, gain: f32, tolerance: f32) {
         println!("{label}: gain {gain:.5}");
         let accepted = if label.starts_with("INT8") {
-            gain > 0.65
+            (0.65..1.75).contains(&gain)
         } else {
             (gain - 1.0).abs() < tolerance
         };
@@ -1993,9 +1993,9 @@ mod tests {
         type Aos = fn(usize, usize, usize) -> Result<BenchKernelRunner>;
         let aos: [(&str, Aos, bool, f32); 5] = [
             ("FP16", BenchKernelRunner::new_fp16, false, 0.02),
-            ("FP8 e4m3", BenchKernelRunner::new_fp8, false, 0.35),
-            ("INT8", BenchKernelRunner::new_int8, false, 0.35),
-            ("FP8 e5m2", BenchKernelRunner::new_fp8_e5m2, false, 0.35),
+            ("FP8 e4m3", BenchKernelRunner::new_fp8, false, 0.1),
+            ("INT8", BenchKernelRunner::new_int8, false, 0.1),
+            ("FP8 e5m2", BenchKernelRunner::new_fp8_e5m2, false, 0.1),
             ("INT16", BenchKernelRunner::new_int16, true, 0.02),
         ];
         for (label, new, component_major, tolerance) in aos {
@@ -2010,33 +2010,33 @@ mod tests {
         type Soa = fn(usize, usize, usize) -> Result<SoaBenchRunner>;
         let soa: [(&str, Soa, f32); 18] = [
             ("FP16 SoA", SoaBenchRunner::new_fp16_soa, 0.02),
-            ("FP8 e4m3 SoA", SoaBenchRunner::new_fp8_soa, 0.35),
-            ("INT8 SoA", SoaBenchRunner::new_int8_soa, 0.35),
+            ("FP8 e4m3 SoA", SoaBenchRunner::new_fp8_soa, 0.1),
+            ("INT8 SoA", SoaBenchRunner::new_int8_soa, 0.1),
             ("INT16 SoA", SoaBenchRunner::new_int16_soa, 0.02),
             ("BF16 SoA", SoaBenchRunner::new_bf16_soa, 0.05),
-            ("FP8 e5m2 SoA", SoaBenchRunner::new_fp8_e5m2_soa, 0.35),
+            ("FP8 e5m2 SoA", SoaBenchRunner::new_fp8_e5m2_soa, 0.1),
             ("FP64 SoA", SoaBenchRunner::new_fp64_soa, 1e-5),
             ("FP32 CS", SoaBenchRunner::new_fp32_cs, 1e-4),
             ("BF16 SoA MRT", SoaBenchRunner::new_bf16_soa_mrt, 0.05),
             ("FP16 SoA MRT", SoaBenchRunner::new_fp16_soa_mrt, 0.02),
-            ("FP8 e4m3 SoA MRT", SoaBenchRunner::new_fp8_soa_mrt, 0.35),
+            ("FP8 e4m3 SoA MRT", SoaBenchRunner::new_fp8_soa_mrt, 0.1),
             (
                 "FP8 e5m2 SoA MRT",
                 SoaBenchRunner::new_fp8_e5m2_soa_mrt,
-                0.35,
+                0.1,
             ),
-            ("INT8 SoA MRT", SoaBenchRunner::new_int8_soa_mrt, 0.35),
+            ("INT8 SoA MRT", SoaBenchRunner::new_int8_soa_mrt, 0.1),
             ("INT16 SoA MRT", SoaBenchRunner::new_int16_soa_mrt, 0.02),
             ("FP64 SoA MRT", SoaBenchRunner::new_fp64_soa_mrt, 1e-5),
             (
                 "INT8 SoA MRT in place",
                 SoaBenchRunner::new_int8_soa_mrt_aa,
-                0.35,
+                0.1,
             ),
             (
                 "FP8 SoA MRT in place",
                 SoaBenchRunner::new_fp8_soa_mrt_aa,
-                0.35,
+                0.1,
             ),
             (
                 "FP32 SoA MRT in place",

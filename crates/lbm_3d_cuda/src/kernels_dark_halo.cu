@@ -51,7 +51,7 @@ extern "C" __global__ void lbm_step_soa_fused(
     float* __restrict__ f_out,        // [19 * N] SoA output
     float* __restrict__ rho_out,      // [N] density output
     float* __restrict__ u_out,        // [3 * N] velocity output (SoA: ux[N], uy[N], uz[N])
-    const float* __restrict__ tau,    // [N] relaxation time
+    const float* __restrict__ tau,    // [N] inverse relaxation time 1/tau
     const float* __restrict__ force,  // [3 * N] body force (SoA, may be NULL)
     int nx, int ny, int nz
 ) {

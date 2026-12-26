@@ -222,7 +222,7 @@ extern "C" __global__ void lbm_step_fused_kernel(
     float* rho_out,         // Density output
     float* u_out,           // Velocity output
     const float* force,     // Force field
-    const float* tau,       // Relaxation time
+    const float* tau,       // Inverse relaxation time 1/tau
     int nx, int ny, int nz
 ) {
     int x = blockIdx.x * blockDim.x + threadIdx.x;

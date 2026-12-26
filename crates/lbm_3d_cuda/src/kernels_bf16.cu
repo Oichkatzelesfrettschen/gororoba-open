@@ -56,7 +56,7 @@ extern "C" __global__ void lbm_step_fused_bf16_kernel(
     __nv_bfloat16* rho_out,         // Density output
     __nv_bfloat16* u_out,           // Velocity output
     const __nv_bfloat16* force,     // Force field
-    const __nv_bfloat16* tau,       // Relaxation time
+    const __nv_bfloat16* tau,       // Inverse relaxation time 1/tau
     int nx, int ny, int nz
 ) {
     int x = blockIdx.x * blockDim.x + threadIdx.x;
@@ -146,7 +146,7 @@ extern "C" __global__ void lbm_step_fused_bf16_4d_batch_kernel(
     __nv_bfloat16* rho_out,         // Density output
     __nv_bfloat16* u_out,           // Velocity output
     const __nv_bfloat16* force,     // Force field
-    const __nv_bfloat16* tau,       // Relaxation time
+    const __nv_bfloat16* tau,       // Inverse relaxation time 1/tau
     int nx, int ny, int nz, int nw
 ) {
     // 4D grid mapping strategy:

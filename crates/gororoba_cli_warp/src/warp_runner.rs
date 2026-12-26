@@ -350,10 +350,10 @@ fn evaluate_kolmogorov_mode(
     let power_injection_density = 0.5 * body_force_density_amplitude * u_target;
     let bf16_relative_precision = 2.0f64.powi(-7);
     let d3q19_axis_weight = 1.0 / 18.0;
-    let guo_prefactor = (1.0 - 1.0 / (2.0 * tau)).abs();
     let bf16_distribution_ulp = (rho0 * d3q19_axis_weight).abs() * bf16_relative_precision;
-    let bf16_delta_f_estimate =
-        guo_prefactor * 3.0 * d3q19_axis_weight * acceleration_amplitude.abs();
+    // A step from rest adds 3 w F to an axis population: 1/(2 tau) of it through the shifted
+    // equilibrium and the rest through the source.
+    let bf16_delta_f_estimate = 3.0 * d3q19_axis_weight * acceleration_amplitude.abs();
     let bf16_delta_to_ulp_ratio = if bf16_distribution_ulp > 0.0 {
         bf16_delta_f_estimate / bf16_distribution_ulp
     } else {
