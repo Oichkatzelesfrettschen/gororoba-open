@@ -117,7 +117,8 @@ impl SedenionField {
     ///
     /// where `w_i = |sedenion[i]|` and frustrated(T) = 1 iff psi(i,j)*psi(j,k)*psi(i,k) = -1.
     ///
-    /// At uniform weights, this reduces to the global CD imbalance (~3/8).
+    /// At uniform weights this is exactly 1/2 (checked for dim 4 to 64). The value depends on the
+    /// basis: replacing some e_i by -e_i keeps the algebra and changes F at unequal weights.
     /// Spatially varying Sedenion fields produce spatially varying imbalance
     /// because different components dominate at different grid points,
     /// weighting different triangles.
@@ -314,10 +315,10 @@ impl ImbalanceViscosityBridge {
     }
 }
 
-/// Imbalance attractor index for sedenions (~3/8 = 0.375).
+/// Imbalance attractor 3/8 = 0.375.
 ///
-/// This is the equilibrium imbalance for uniform-weight sedenion fields.
-/// All coupling models are centered on this value.
+/// The reference value on which all coupling models are centered. Uniform
+/// weights give 1/2, not this value.
 pub const IMBALANCE_ATTRACTOR: f64 = 3.0 / 8.0;
 
 /// Coupling model for converting imbalance density to kinematic viscosity.
