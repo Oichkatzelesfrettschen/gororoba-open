@@ -114,17 +114,17 @@ pub(super) fn read_pair(lane: &TomlLane, open: &Path, resolved: &Path) -> Result
     toml::to_string(&document).with_context(|| format!("render {} as TOML", open.display()))
 }
 
-/// Where the comment lines that end `block` start. They introduce the next row.
+/// Where the comment lines directly above the next row start in `block`. A blank
+/// line below a comment leaves it with the row before.
 fn trailing_comment(block: &str) -> usize {
     let mut start = block.len();
     let mut offset = block.len();
     for line in block.split_inclusive('\n').rev() {
         offset -= line.len();
-        if line.starts_with('#') {
-            start = offset;
-        } else if !line.trim().is_empty() {
+        if !line.trim_start().starts_with('#') {
             break;
         }
+        start = offset;
     }
     start
 }
@@ -138,7 +138,11 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
         if line.trim_end() == marker {
             let comment = match blocks.last_mut() {
                 Some(previous) => previous.split_off(trailing_comment(previous)),
-                None => String::new(),
+                // Comments that open the file describe the registry, not its first row.
+                None => match trailing_comment(&header) {
+                    0 => String::new(),
+                    start => header.split_off(start),
+                },
             };
             blocks.push(comment);
         }
@@ -169,6 +173,7 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
         lane.file_stem
     ));
     let mut resolved = vec![resolved_header.as_str()];
+    let mut seen = BTreeSet::new();
     for block in &blocks {
         let mut parsed: Table =
             toml::from_str(block).with_context(|| format!("parse one {} block", lane.array_key))?;
@@ -179,11 +184,27 @@ pub(super) fn split(lane: &TomlLane, registry: &str) -> Result<(String, String)>
         if let Some(key) = parsed.keys().next() {
             bail!("{key} follows the first {} row", lane.array_key);
         }
+        let id = row
+            .get(lane.id_key)
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        ensure!(
+            !id.is_empty(),
+            "a {} row has no {}",
+            lane.array_key,
+            lane.id_key
+        );
         if (lane.is_resolved)(status_of(lane, &row)?) {
             resolved.push(block.trim_end());
         } else {
             open.push(block.trim_end());
         }
+        ensure!(
+            seen.insert(id.clone()),
+            "{} row {id} appears twice",
+            lane.array_key
+        );
     }
     Ok((
         format!("{}\n", open.join("\n\n")),
@@ -333,6 +354,7 @@ mod tests {
             read_registry_text(&open).unwrap_err(),
             read_registry_text(&resolved).unwrap_err(),
             registry_present(&open).unwrap_err(),
+            registry_present(&resolved).unwrap_err(),
         ] {
             assert!(format!("{refusal:#}").contains("left from a write that stopped"));
         }
@@ -362,6 +384,15 @@ mod tests {
         let (open, resolved) = split(lane, &commented).unwrap();
         assert!(open.contains("\n\n# T-2 waits.\n[[task]]\nid = \"T-2\""));
         assert!(!resolved.contains("waits"));
+
+        let first = TASKS.replacen("[[task]]", "  # T-1 is done.\n[[task]]", 1);
+        let (open, resolved) = split(lane, &first).unwrap();
+        assert!(resolved.contains("  # T-1 is done.\n[[task]]\nid = \"T-1\""));
+        assert!(!open.contains("is done"));
+
+        let after = TASKS.replacen("Text.\n'''\n", "Text.\n'''\n# T-1 closed.\n", 1);
+        let (open, resolved) = split(lane, &after).unwrap();
+        assert!(resolved.contains("closed") && !open.contains("closed"));
     }
 
     #[test]
@@ -373,6 +404,8 @@ mod tests {
         assert!(refusal(TASKS.replace("\"TODO\"", "true")).contains("holds a boolean"));
         assert!(refusal(TASKS.replace("\"DONE\"", "\" DONE\"")).contains("blank space"));
         assert!(refusal(TASKS.replace("Text.", "[[task]]")).contains("parse one task block"));
+        assert!(refusal(TASKS.replace("T-3", "T-1")).contains("T-1 appears twice"));
+        assert!(refusal(TASKS.replace("id = \"T-3\"\n", "")).contains("has no id"));
     }
 
     #[test]
