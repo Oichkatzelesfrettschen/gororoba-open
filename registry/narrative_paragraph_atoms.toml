@@ -10956,13 +10956,13 @@ paragraph_index = 29
 line_start = 91
 line_end = 95
 paragraph_kind = "table_block"
-text = "| Claim | Model | Result | Status | |-------|-------|--------|--------| | C-012 | Neg-dim dark energy (w=-5/6) | Lambda-CDM wins (dAIC=+11.6, dBIC=+11.6) | REFUTED | | C-430 | NegDim expansion history | Physics model rejected per C-012 | CLOSED/REFUTED | | C-441 | Bounce cosmology | Lambda-CDM simpler adequate model (dBIC=+6.37) | VERIFIED (claim that bounce IS disfavored) |"
-text_sha256 = "aa26270b34236e3ee528372916aeec475daae792018824d469f53dd214a1e720"
-claim_refs = ["C-012", "C-084", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
+text = "| Claim | Model | Result | Status | |-------|-------|--------|--------| | C-012 | Neg-dim dark energy (w=-5/6) | Lambda-CDM wins (dAIC=+11.6, dBIC=+11.6) | REFUTED | | C-430 | NegDim expansion history | Physics model rejected per C-012 | CLOSED/REFUTED | | C-1825 | Bounce cosmology | Equal fits; dBIC=+7.39 is the penalty of one parameter | PROVISIONAL (supersedes C-441) |"
+text_sha256 = "3d730abe7469ca19f8aefc3b539ab91446630aeea675ac19c494def4454e77df"
+claim_refs = ["C-012", "C-084", "C-1825", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["012", "11.6", "430", "441", "5", "6", "6.37"]
-key_tokens = ["Bounce", "CDM", "CLOSED", "Claim", "Lambda", "Model", "Neg", "NegDim", "Physics", "REFUTED", "Result", "Status", "VERIFIED", "adequate", "bounce", "claim", "cosmology", "dAIC", "dBIC", "dark", "dim", "disfavored", "energy", "expansion"]
+numeric_constants = ["012", "11.6", "1825", "430", "441", "5", "6", "7.39"]
+key_tokens = ["Bounce", "CDM", "CLOSED", "Claim", "Equal", "Lambda", "Model", "Neg", "NegDim", "PROVISIONAL", "Physics", "REFUTED", "Result", "Status", "cosmology", "dAIC", "dBIC", "dark", "dim", "energy", "expansion", "fits", "history", "model"]
 
 [[paragraph]]
 id = "NPA-000645"
@@ -11415,13 +11415,13 @@ paragraph_index = 56
 line_start = 177
 line_end = 185
 paragraph_kind = "table_block"
-text = "| Question | Answer | |----------|--------| | Does the repo resolve the cosmological constant problem? | **No.** | | Does the repo CLAIM to resolve it? | **No.** | | Does the repo implement Yukawa potentials? | **No.** | | Does the repo claim \"no renormalization needed\"? | **No.** | | Does the repo implement a vacuum attractor? | **Yes** -- as transport parameter (nu), not Lambda. | | Did the repo test dark energy models? | **Yes** -- C-012, C-430, C-441, all refuted/disfavored. | | Is the repo epistemically disciplined? | **Yes** -- pre-registered claims, negative results preserved. |"
-text_sha256 = "43da62cfee03e05fb40c04efba327a62c60b1394c23312b5a81c965a42109108"
-claim_refs = ["C-012", "C-084", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
+text = "| Question | Answer | |----------|--------| | Does the repo resolve the cosmological constant problem? | **No.** | | Does the repo CLAIM to resolve it? | **No.** | | Does the repo implement Yukawa potentials? | **No.** | | Does the repo claim \"no renormalization needed\"? | **No.** | | Does the repo implement a vacuum attractor? | **Yes** -- as transport parameter (nu), not Lambda. | | Did the repo test dark energy models? | **Yes** -- C-012 and C-430 are refuted; the bounce term of C-1825 fits to zero. | | Is the repo epistemically disciplined? | **Yes** -- pre-registered claims, negative results preserved. |"
+text_sha256 = "05b2255036fa85882d7804ae770a2ba3c90e209dde97fd93b58047774183fac4"
+claim_refs = ["C-012", "C-084", "C-1825", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["012", "430", "441"]
-key_tokens = ["Answer", "CLAIM", "Did", "Does", "Lambda", "No", "Question", "Yes", "Yukawa", "all", "attractor", "claim", "claims", "constant", "cosmological", "dark", "disciplined", "disfavored", "energy", "epistemically", "implement", "models", "needed", "negative"]
+numeric_constants = ["012", "1825", "430"]
+key_tokens = ["Answer", "CLAIM", "Did", "Does", "Lambda", "No", "Question", "Yes", "Yukawa", "are", "attractor", "bounce", "claim", "claims", "constant", "cosmological", "dark", "disciplined", "energy", "epistemically", "fits", "implement", "models", "needed"]
 
 [[paragraph]]
 id = "NPA-000672"

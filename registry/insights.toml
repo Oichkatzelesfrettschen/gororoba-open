@@ -1856,6 +1856,7 @@ date = "2026-02-06"
 id = "I-004"
 sprint = 6
 status = "verified"
+status_note = "The Delta BIC of +7.37 came from an expression without a bounce. The fit of a model that has one gives equal chi-square and +7.39, the penalty of one parameter: C-1825."
 summary = "Kodama returns Dendrogram with Step{cluster1, cluster2, dissimilarity, size}; cophenetic distance c(i,j) = dissimilarity at first merge, enabling cophenetic correlation. Also: first real-data joint fit of Lambda-CDM vs bounce cosmology using 1578 Pantheon+ SNe + 7 DESI DR1 BAO bins. Delta BIC = +7.37 favoring Lambda-CDM. Critical data quality fix: BGS/QSO bins are isotropic-only (not anisotropic)."
 title = "Kodama Dendrogram and Real Observational Cosmology Infrastructure"
 
@@ -2900,6 +2901,7 @@ date = "2026-02-17"
 id = "I-087"
 related_claims = ["C-012", "C-084", "C-430", "C-441", "C-678", "C-679", "C-680", "C-681"]
 sprint = 46
+status_note = "C-441 is superseded by C-1825: the bounce term fits to zero with the chi-square of Lambda-CDM, and the Delta BIC is the penalty of one parameter."
 title = "Sensor-fusion audit: cosmological constant claims vs codebase reality"
 
 [[insight]]

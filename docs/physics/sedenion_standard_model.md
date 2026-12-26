@@ -14,24 +14,50 @@ successful lift from the algebra rather than discover it numerically.
 
 Results are organized into three epistemic bins (see registry/scorecard.toml):
 
-**Bin 1 -- Framework-backed predictions (zero free parameters):**
+**Bin 1 -- Framework-backed values without a parameter fitted to them:**
 
-| Observable     | Prediction | PDG 2024 | Error   | Strength    |
-| -------------- | ---------- | -------- | ------- | ----------- |
-| m_mu/m_e       | 207.0      | 206.768  | 0.1%    | strong      |
-| m_tau/m_e      | 3477       | 3477.2   | 0.0%    | strong      |
-| m_c/m_u        | 542        | 550      | 1.4%    | strong      |
-| m_t/m_c        | 128        | 130      | 1.6%    | strong      |
-| r = dm21/dm31  | 0.0304     | 0.0307   | 1.0%    | strong      |
-| m_b/m_s        | 52.3       | 51.5     | 1.5%    | strong      |
-| m_s/m_d        | 15.7       | ~20      | 22%     | weak        |
-| sin^2(theta_W) | 0.250      | 0.231    | 8.1%    | heuristic   |
-| Mass ordering  | Normal     | Normal   | Correct | categorical |
+| Observable     | Value  | Measured (PDG 2024) | Difference | In units of the uncertainty | Strength              |
+| -------------- | ------ | ------------------- | ---------- | --------------------------- | --------------------- |
+| m_c/m_u        | 542.4  | 500(12)             | +8.4%      | +3.4                        | weak                  |
+| m_t/m_c        | 127.9  | none at one scale   | -          | -                           | not comparable        |
+| r = dm21/dm31  | 0.0304 | 0.02976(76)         | +2.2%      | +0.8                        | consistent, selected  |
+| m_b/m_s        | 52.3   | 53.95(21)           | -3.1%      | -7.7                        | approximate, selected |
+| m_s/m_d        | 15.7   | 20.11(24)           | -22%       | -18                         | weak                  |
+| sin^2(theta_W) | 0.250  | 0.23129(4)          | +8.1%      | +468                        | heuristic             |
+| Mass ordering  | Normal | Normal preferred    | -          | -                           | categorical           |
+
+A percent difference alone says little: a value a few percent off is excluded
+where the measurement is good to a part in a thousand. The distances use the
+measured uncertainty alone, since no value here states a theory uncertainty.
+The quark ratios are products of lattice averages from the PDG quark-mass
+review, with uncertainties added as if independent; `registry/scorecard.toml`
+gives each product and its source. The PDG states no m_t/m_c at one scale.
+
+"Selected" marks the best of 207,025 ordered pairs of selector triples, scored
+against the measured ratios of its own sector. The up-type pair gives
+m_s/m_d = 263 and m_b/m_s = 1117, so the down-type ratios use another pair.
+A scan of this size often matches random targets as closely. At the error each
+scan reached against its own hard-coded targets, that happens for 2.1% of
+random up-type targets, 37% of neutrino targets and 95% of down-type targets
+(quark targets log-uniform on [10, 1000], the neutrino ratio on [0.001, 0.5];
+`test_3blade_scan_match_rate_of_random_targets`). None is below 1% over three
+sectors, so these matches are no evidence for the mechanism.
 
 Note: sin^2(theta_W) = 0.250 is a tree-level structural estimate from
 the G2 stabilizer/coset structure constant ratio, NOT a precision
 electroweak prediction. Down-type m_s/m_d is clearly weaker than other
 mass ratios and requires a different triple structure.
+
+**Bin 2 -- Lepton mass ratios (2 weights fitted to 2 ratios):**
+
+| Observable | Value | Measured (CODATA 2022) | In units of the uncertainty | Strength  |
+| ---------- | ----- | ---------------------- | --------------------------- | --------- |
+| m_mu/m_e   | 207.0 | 206.7682827(46)        | +5.0e4                      | fit input |
+| m_tau/m_e  | 3477  | 3477.23(23)            | -1.0                        | fit input |
+
+The weights w1 and w2 solve the two equations whose right-hand sides are
+ln(207) and ln(3477), so both rows restate their inputs. The first distance
+is that of the rounded target 207, not of a prediction.
 
 **Bin 2 -- Optimized angle-sector fits (4-parameter model):**
 
@@ -198,13 +224,14 @@ from unsigned norm alone. Signed friction unlocks the remaining splits.
 Selectors: Sel(e_1, e_4) and Sel(e_2, e_4). Assignment: e=O_2, mu=O_3, tau=O_1.
 
     F_g = w_1 * Sel_1(g) + w_2 * Sel_2(g)
-    m_mu / m_e = exp(F_mu - F_e) = 207.0  (PDG: 206.8, exact to 5e-16)
-    m_tau / m_e = exp(F_tau - F_e) = 3477.0  (PDG: 3477.2, exact to 3e-16)
+    m_mu / m_e = exp(F_mu - F_e) = 207.0   (fitted target 207, solved to 5e-16)
+    m_tau / m_e = exp(F_tau - F_e) = 3477.0  (fitted target 3477, solved to 3e-16)
 
 Progression: single-pair exp(|f|) gave 1:17:4843 (tau overshoot 39%).
 Composite operator (e_1,e_4)+(e_9,e_12) gave ratio 5/3 = 1.667 (target
 1.529, 2300x improvement over single-pair 255000% error). Final weighted
-fit (w_1=-0.9488, w_2=-0.9609) nails mu and tau to machine precision.
+fit (w_1=-0.6569, w_2=-0.7420) has two weights for these two ratios, so it
+solves them exactly and predicts neither.
 
 ### 3-Blade Zero-Divisor Hierarchy (C-1459)
 
@@ -230,13 +257,15 @@ Best pair: up = (e_11, e_12), down = (e_10, e_11).
 3-blade friction scan (207,025 triple pairs) with the SAME weights (w1, w2)
 fitted to the lepton sector:
 
-| Ratio   | Prediction | PDG 2024 | Error    |
-| ------- | ---------- | -------- | -------- |
-| m_c/m_u | 542.4      | 550      | **1.4%** |
-| m_t/m_c | 127.9      | 130      | **1.6%** |
-| m_t/m_u | 69,363     | 71,500   | **3.0%** |
+| Ratio   | Value  | Comparison value in the scan | Difference |
+| ------- | ------ | ---------------------------- | ---------- |
+| m_c/m_u | 542.4  | 550                          | 1.4%       |
+| m_t/m_c | 127.9  | 130                          | 1.6%       |
+| m_t/m_u | 69,363 | 71,500                       | 3.0%       |
 
-Best: up = (5,6,7), down = (1,2,12). Zero free parameters. The quark
+Best: up = (5,6,7), down = (1,2,12), the closest of the 207,025 pairs to the
+comparison values, which name no source. The measured values and distances are
+in the table of the abstract. The weights are not refitted. The quark
 mass hierarchy (m_t/m_u ~ 69,000) is 20x steeper than the lepton
 hierarchy (m_tau/m_e ~ 3,500), both produced naturally by the same
 3-blade mechanism.
@@ -434,7 +463,7 @@ separate source argument.
 
 ### Sedenion Membership in Imaginary-Component Coordinates
 
-Koebisu's *Determinant Factorization for Left Multiplication in the Sedenions*,
+Koebisu's _Determinant Factorization for Left Multiplication in the Sedenions_,
 [arXiv:2512.13002v2](https://arxiv.org/abs/2512.13002v2), writes a real
 sedenion as v=(x_1+u,x_2+w), with imaginary octonions u,w. Define
 
@@ -451,10 +480,10 @@ gives |u|=|w|=1/sqrt(2); the normalization must accompany any metric claim.
 C-1461's full-octonion V_2(R^8) interpretation is refuted. The scalar
 constraints are essential, and the two permanent invalid-domain fixtures are:
 
-| Element | D_2 | det(L_v) | Operator witness |
-| ------- | --- | -------- | ---------------- |
-| e_0+e_9 | 4 | 256 | L_v^2 has a nonzero off-diagonal entry |
-| e_1+e_9 | 4 | 256 | L_v^2=-2I |
+| Element | D_2 | det(L_v) | Operator witness                       |
+| ------- | --- | -------- | -------------------------------------- |
+| e_0+e_9 | 4   | 256      | L_v^2 has a nonzero off-diagonal entry |
+| e_1+e_9 | 4   | 256      | L_v^2=-2I                              |
 
 The first fixture has a nonzero scalar component. The second has equal
 half norms and parallel imaginary halves. Standard-factor tests alone miss
@@ -982,7 +1011,7 @@ Given algebraic ratio r and one input m1 (lightest mass):
 
 **Open**:
 
-1. [x] Mass ratio: 3-blade friction gives r = 0.0304 (PDG 0.0307, 1.0% error)
+1. [x] Mass ratio: 3-blade scan selects r = 0.0304 (PDG 2024: 0.02976(76), +2.2%)
 2. [x] Rocq SU(3): COMPLETE Jacobi in Z[sqrt(3)] -- all 56 triples verified
 3. [x] Delta_CP + J_CP: joint 3D scan gives |J_CP|=3.33e-2 = J_max (C-1497 AMENDED).
        Framework predicts maximal CP (delta~93), PDG measures non-maximal (delta=195, |J|=8.6e-3).
@@ -1187,7 +1216,7 @@ DekaVoudon (1024D). Speedups over recursive scalar:
 | Original (7x cargo run) | N/A        | N/A         | ~30s    |
 | Batch + build-once      | N/A        | N/A         | 7.8s    |
 | Unified release         | 2.5 min    | 2-9 min     | 3.3s    |
-| validation profile    | 5 min      | 10s         | 3.2s    |
+| validation profile      | 5 min      | 10s         | 3.2s    |
 
 The validation profile uses thin LTO, six codegen-units, and line-tables debug info.
 Fat LTO was the root cause of 2-9 minute recompile times (confirmed via
@@ -1462,8 +1491,8 @@ values (one per generation). A 3-blade selector (e_i, e_j, e_k) sums
 3 pairwise frictions, producing quantized values in 2*sqrt(2) steps.
 
 **Verification**: C-1459 (3-blade quantization). 3-blade mass ratio
-scan: 207,025 triple pairs, r = 0.0304 (1% PDG). 3-blade quark scan:
-m_c/m_u = 542 (1.4% PDG), m_t/m_c = 128 (1.6% PDG).
+scan: 207,025 triple pairs, r = 0.0304 (+0.8 uncertainties from PDG). 3-blade
+quark scan: m_c/m_u = 542 (+3.4), m_t/m_c = 128 (no ratio at one scale).
 
 ### Step 7: Mass Matrices
 
@@ -1518,8 +1547,9 @@ Each observable traces back through this chain:
 
 The only fitted parameters are w1, w2 (lepton mass fit), alpha_ch,
 alpha_nu (psi coupling, GN-optimized), and t_solar, t_atmo (V_6
-corrections). The 3-blade mass ratios and sin^2(theta_W) are
-zero-parameter predictions.
+corrections). The 3-blade quark and neutrino ratios refit none of them and are
+the best members of a scan scored against the measured ratios; sin^2(theta_W)
+uses none.
 
 ### Methodological unification: structure replaces search
 
@@ -1586,13 +1616,13 @@ rather than unstated weaknesses discovered in peer review.
 
 ### Quantitative Tensions Table (2026-03-22)
 
-| #  | Observable                 | Framework | PDG              | Pull            | Type        |
-| -- | -------------------------- | --------- | ---------------- | --------------- | ----------- |
-| T1 | delta_CP                   | ~93 deg   | 195 +/- 25 deg   | **FALSIFIED**   | Structural  |
-| T2 |                            | J_CP      |                  | 3.33e-2 (J_max) | 8.6e-3      |
-| T3 | r = dm21/dm31 (at NM opt.) | 0.0353    | 0.0307 +/- 0.001 | +4.6 sigma      | Parametric  |
-| T4 | sin^2(theta_W)             | 0.250     | 0.231            | ~8%             | Tree-level  |
-| T5 | m_s/m_d                    | 15.7      | 20.2             | ~22%            | Weak sector |
+| #  | Observable                 | Framework | PDG            | Pull            | Type        |
+| -- | -------------------------- | --------- | -------------- | --------------- | ----------- |
+| T1 | delta_CP                   | ~93 deg   | 195 +/- 25 deg | **FALSIFIED**   | Structural  |
+| T2 |                            | J_CP      |                | 3.33e-2 (J_max) | 8.6e-3      |
+| T3 | r = dm21/dm31 (at NM opt.) | 0.0353    | 0.02976(76)    | +7.2 sigma      | Parametric  |
+| T4 | sin^2(theta_W)             | 0.250     | 0.23129(4)     | ~8%, +468 sigma | Tree-level  |
+| T5 | m_s/m_d                    | 15.7      | 20.11(24)      | ~22%, -18 sigma | Weak sector |
 
 **Structural** = cannot be resolved by parameter tuning within the framework.
 **Parametric** = depends on the optimizer trade-off (Pareto frontier).
@@ -1650,8 +1680,8 @@ No point has angles < 2% AND r < 3 sigma. (Complementarity theorem)
    from PDG 0.231 is plausibly the size of omitted radiative corrections.
 
 9. **Down-type quark mass ratios are asymmetrically weaker**: m_b/m_s =
-   52.3 (1.5% PDG) is strong, but m_s/m_d = 15.7 (22% PDG) needs a
-   different triple structure.
+   52.3 is 3.1% off (-7.7 uncertainties), and m_s/m_d = 15.7 is 22% off
+   (-18) and needs a different triple structure.
 
 ## References and Bibliography
 
@@ -1962,7 +1992,7 @@ their meaning as finite polynomial diagnostics.
 3. Prove or independently certify the T3/associator comparison on its
    declared 210-input corpus before extending its interpretation.
 4. [x] Rocq: finite 42+168 XOR count (HomotopyTransferAssociator.v), separate
-   from a proof about the retraction polynomial
+       from a proof about the retraction polynomial
 5. [x] 5-element subsets: ALL 21 have exactly 2 Fano sub-triples (uniform)
 6. Fano incidence sequence across n-set sizes:
    n=3: {7 with 1, 28 with 0}, n=4: {28 with 1, 7 with 0},
@@ -1974,7 +2004,7 @@ their meaning as finite polynomial diagnostics.
 10. [x] Friction is field-independent: associator coefficients are integers (C-1523)
 11. [x] Implied class ratios: lepton 1.529, quark 1.771 (sector-dependent, C-1524)
 12. [x] Real scalar-equation implication alpha^2=beta^2
-    (ArchimedeanStratification.v); the theorem leaves the surreal extension open
+        (ArchimedeanStratification.v); the theorem leaves the surreal extension open
 13. [x] Sign-profile clustering: 21 doublets, not 3 generations (C-1525)
 14. [x] Subalgebra classification: 42 = 6 intra + 24 cross + 12 shared (C-1528)
 15. [x] Cross-class coupling penalty: 10% coupling -> 1% mass shift (C-1526)
@@ -2862,8 +2892,8 @@ claims we should trust and which search lanes are worth burning time on.
 
 ### Corrections applied
 
-- arXiv:2512.13002v2 belongs to Shoot Koebisu's *Determinant Factorization
-  for Left Multiplication in the Sedenions* (2026). The identifier does
+- arXiv:2512.13002v2 belongs to Shoot Koebisu's _Determinant Factorization
+  for Left Multiplication in the Sedenions_ (2026). The identifier does
   not support the former Reggiani attribution or V_2(R^8) interpretation.
 - Gresnigt 2025 [2601.07857] -> Corrected to 2026 (January 2026 preprint).
 

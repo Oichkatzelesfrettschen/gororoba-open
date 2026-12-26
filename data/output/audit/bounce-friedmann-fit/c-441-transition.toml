@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T20:52:04Z"
+transition_key = "c-441-verdict-from-an-expression-without-a-bounce"
+source_claim_id = "C-441"
+expected_prior_status = "Verified"
+experiment_verdict = "MethodologyInvalid"
+evidence_artifact_ids = ["LOCAL-BOUNCE-FRIEDMANN-FIT"]
+exercised_falsifier = "Fit an expansion rate that has a bounce and is 1 today. A best chi-square equal to that of Lambda-CDM contradicts the clause 'disfavored by joint fit'."
+proposed_claim_status = "Superseded"
+rationale = "The former code fitted E^2 = Omega_m x^3 + (1 - Omega_m) + q x^7, whose correction adds to the expansion rate, so the model has no bounce, and E differs from 1 today. With the repulsive term - q x^6, closed at x = 1, the best q is 0, both models have chi-square 759.32, and the Delta BIC of 7.39 equals ln(1622), the penalty of the extra parameter. Chi-square rises by 7.68 only for a bounce just before last scattering, so the general verdict does not follow from the data."
+unresolved_assumptions = ["The fit uses DESI DR1. The DR2 result that the status note of the claim quotes was not refitted."]
+actor = "research"
+reason = "Retire the statement whose verdict came from an expression without a bounce, and record what the corrected fit gives."
+expected_source_state_sha256 = "6f9dda94a2cf04a0fa287635999b02b1d7332a53b03803430da6945150d0a45a"
+expected_claim_id_max = 1824
+
+[[successor]]
+proposal_key = "bounce-term-fits-to-zero-and-costs-one-parameter"
+statement = "The bounce model E^2 = Omega_m x^3 + (1 - Omega_m + q) - q x^6 with x = 1 + z was fitted to 1578 Pantheon+ supernovae, 12 DESI DR1 distances, 31 cosmic chronometers and the CMB shift parameter. The best q is 0, and the model has the chi-square of Lambda-CDM, 759.32. The Delta BIC of 7.39 is ln(1622), the penalty of one parameter, so the fit gives no support to the term. With q held at half of the bound that last scattering sets, chi-square rises by 1.54, and at 99 percent of the bound by 7.68, so the data resist only a bounce close to last scattering."
+initial_status = "Provisional"
+source_or_implementation_boundary = "One optimizer run of real-cosmo-fit on the named data file; the DESI covariance holds the published pair correlations alone."
+required_falsifier = "A fit of the same model and data with a chi-square below 759.32 by more than 0.1 at some q above 0, or a rise at the two held values that differs by more than 0.1, falsifies the statement."
+where_stated = ["crates/cosmology_core/src/observational.rs", "crates/gororoba_cli_physics/src/bin/real_cosmo_fit.rs", "data/output/audit/bounce-friedmann-fit/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-BOUNCE-FRIEDMANN-FIT"]
+predecessor_relation_kind = "narrows"

@@ -2194,4 +2194,111 @@ mod tests {
             ((best.2 - pdg_mtau_me) / pdg_mtau_me * 100.0).abs()
         );
     }
+
+    /// How often a triple-pair scan matches random targets as well as it
+    /// matches the measured ones.
+    ///
+    /// Targets lie on a log-uniform grid: [10, 1000]^2 for two quark ratios,
+    /// [1e-3, 0.5] for the neutrino ratio. A match counts as evidence for the
+    /// mechanism below a rate of 0.01 after the factor 3 for three sectors.
+    #[test]
+    fn test_3blade_scan_match_rate_of_random_targets() {
+        use crate::{
+            bell_inequality::SignTableCache, lepton_mass_hierarchy::cd_braid_signed_friction,
+            majorana_braiding::MajoranaMode, three_fermion_generations::get_sedenion_subalgebras,
+        };
+        use rayon::prelude::*;
+
+        let (o1, o2, o3) = get_sedenion_subalgebras();
+        let subs = [o1, o2, o3];
+        let sign_table = SignTableCache::new(16);
+        let mode = |i: usize| MajoranaMode {
+            gamma_index: i - 1,
+            cd_basis_index: i,
+            cd_dim: 16,
+        };
+        let mut frictions: Vec<[f64; 3]> = Vec::new();
+        for i in 1..16 {
+            for j in (i + 1)..16 {
+                for k in (j + 1)..16 {
+                    let pair = |a, b, g: usize| {
+                        cd_braid_signed_friction(&mode(a), &mode(b), &subs[g], &sign_table)
+                    };
+                    frictions
+                        .push([0, 1, 2].map(|g| pair(i, j, g) + pair(i, k, g) + pair(j, k, g)));
+                }
+            }
+        }
+        assert_eq!(frictions.len(), 455);
+        let sort = |v: &mut Vec<[f64; 3]>| {
+            v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            v.dedup_by(|a, b| a.iter().zip(b.iter()).all(|(x, y)| (x - y).abs() < 1e-9));
+        };
+        sort(&mut frictions);
+
+        let (w1, w2) = (-0.656850_f64, -0.741999_f64);
+        let mut spectra: Vec<[f64; 3]> = Vec::new();
+        for p in &frictions {
+            for q in &frictions {
+                let mut m = [0, 1, 2].map(|g| (w1 * p[g] + w2 * q[g]).exp());
+                m.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                let r = (m[1] * m[1] - m[0] * m[0]) / (m[2] * m[2] - m[0] * m[0]).max(1e-30);
+                spectra.push([m[1] / m[0], m[2] / m[1], r]);
+            }
+        }
+        sort(&mut spectra);
+
+        let two = |t: [f64; 2]| {
+            spectra
+                .iter()
+                .map(|s| (s[0] / t[0] - 1.0).hypot(s[1] / t[1] - 1.0))
+                .fold(f64::MAX, f64::min)
+        };
+        let one = |t: f64, k: usize| {
+            spectra
+                .iter()
+                .map(|s| (s[k] / t - 1.0).abs())
+                .fold(f64::MAX, f64::min)
+        };
+        const N: usize = 150;
+        let log = |lo: f64, hi: f64, i: usize| lo * (hi / lo).powf((i as f64 + 0.5) / N as f64);
+        let quark: Vec<f64> = (0..N * N)
+            .into_par_iter()
+            .map(|n| two([log(10.0, 1000.0, n / N), log(10.0, 1000.0, n % N)]))
+            .collect();
+        let neutrino: Vec<f64> = (0..N).map(|i| one(log(1e-3, 0.5, i), 2)).collect();
+        let first: Vec<f64> = (0..N).map(|i| one(log(10.0, 1000.0, i), 0)).collect();
+        let rate =
+            |v: &[f64], e: f64| v.iter().filter(|x| **x <= e).count() as f64 / v.len() as f64;
+
+        // The error of each scan against its own hard-coded targets.
+        let up = two([550.0, 130.0]);
+        let down = two([20.0, 51.5]);
+        let nu = one(0.0307, 2);
+        println!(
+            "  {} friction vectors, {} spectra",
+            frictions.len(),
+            spectra.len()
+        );
+        println!("  up   error {up:.4} rate {:.3}", rate(&quark, up));
+        println!("  down error {down:.4} rate {:.3}", rate(&quark, down));
+        println!("  nu   error {nu:.4} rate {:.3}", rate(&neutrino, nu));
+        println!(
+            "  at other errors: quark L2 0.087 {:.3}, 0.213 {:.3}; nu 0.021 {:.3}; m_c/m_u alone 0.084 {:.3}",
+            rate(&quark, 0.087),
+            rate(&quark, 0.213),
+            rate(&neutrino, 0.021),
+            rate(&first, 0.084)
+        );
+        for (name, r) in [
+            ("up", rate(&quark, up)),
+            ("down", rate(&quark, down)),
+            ("nu", rate(&neutrino, nu)),
+        ] {
+            assert!(
+                3.0 * r > 0.01,
+                "{name}: a rate of {r} is evidence for the scan"
+            );
+        }
+    }
 }

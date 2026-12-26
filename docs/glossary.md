@@ -79,7 +79,8 @@ Dark Energy Spectroscopic Instrument BAO measurements:
 - DR1: arXiv:2404.03002 -- 7 BAO bins. Superseded for parameter inference.
 - DR2: arXiv:2503.14738, PRD 112, 083515 (2025). 14M galaxies; provides
   3.1-4.2 sigma evidence for dynamical dark energy depending on SN compilation.
-  Strengthens C-441 (bounce cosmology disfavored).
+  It bears on dark energy and leaves the bounce comparison of C-441 as it is:
+  that fit measures the penalty of one extra parameter, not a preference.
 
 ### Associator frustration
 

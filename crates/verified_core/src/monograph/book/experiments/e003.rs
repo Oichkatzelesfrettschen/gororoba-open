@@ -37,9 +37,10 @@
 //!
 //! ## Key result
 //!
-//! Delta BIC = +7.37 favoring Lambda-CDM over the bounce cosmology model (I-004).
-//! The quantum correction parameter converges to zero, indicating no evidence for
-//! bouncing cosmology in current data.
+//! The bounce model and Lambda-CDM fit equally well, with chi-square 759.32, and the
+//! quantum correction parameter converges to zero. Delta BIC = +7.39 is ln(1622), the
+//! penalty of that parameter (C-1825). The data give no evidence for a bounce, and they
+//! resist only one close to last scattering.
 //!
 //! Critical data quality fix: BGS/QSO bins are isotropic-only (not anisotropic).
 //!

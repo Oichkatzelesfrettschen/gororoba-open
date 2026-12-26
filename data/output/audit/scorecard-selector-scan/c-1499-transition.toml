@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-25T20:52:04Z"
+transition_key = "c-1499-counts-fit-inputs-as-predictions"
+source_claim_id = "C-1499"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-SCORECARD-SELECTOR-SCAN"]
+exercised_falsifier = "Compare each value of bin 1 with the inputs of its fit and with the measured ratio and its uncertainty. A value that restates an input, or an error other than the stated one, falsifies the claim as worded."
+proposed_claim_status = "Superseded"
+rationale = "The two lepton ratios are the inputs of the weights and no predictions. The error of m_c/m_u is 8.4 percent against the PDG averages, not 1.4 percent, and m_t/m_c has no measured ratio at one scale. The total of 17 observables in three bins stands."
+unresolved_assumptions = ["The uncertainties of the lattice averages are combined as if independent."]
+actor = "research"
+reason = "Retire the counts and errors that the scorecard no longer holds, and record the match rate of random targets."
+expected_source_state_sha256 = "5f041afe062c9f200f8d79cff624090bd9bfc6fed2e3d2a74218cdd375750ff5"
+expected_claim_id_max = 1825
+
+[[successor]]
+proposal_key = "scorecard-seven-eight-two-with-measured-uncertainties"
+statement = "registry/scorecard.toml lists 17 observables: 7 in bin 1, 8 fits in bin 2 and 2 exploratory CP values in bin 3. Of the six quantitative values of bin 1, r_nu lies within 3 measured standard uncertainties, m_c/m_u, m_b/m_s, m_s/m_d and sin^2(theta_W) lie outside, and m_t/m_c has no measured ratio at one scale. The mass ratios are the best members of a scan, which matches random targets as closely at rates of 2.1 percent (up-type pair), 37 percent (neutrino ratio) and 95 percent (down-type pair), so these matches are no evidence for the mechanism."
+initial_status = "Provisional"
+source_or_implementation_boundary = "The scorecard and one deterministic test, both named by sha256 in the source map."
+required_falsifier = "A count of the scorecard that differs, or a rerun of the test with a rate below 1 percent in one sector, falsifies the statement."
+where_stated = ["registry/scorecard.toml", "crates/algebra_experimental/src/quark_sector.rs::test_3blade_scan_match_rate_of_random_targets", "data/output/audit/scorecard-selector-scan/source-map.toml"]
+evidence_artifact_ids = ["LOCAL-SCORECARD-SELECTOR-SCAN"]
+predecessor_relation_kind = "narrows"

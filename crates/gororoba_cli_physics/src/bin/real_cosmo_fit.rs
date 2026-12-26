@@ -247,16 +247,24 @@ fn print_report(c: &cosmology_core::ModelComparison, n_sne: usize, n_bao: usize)
     );
     println!("  AIC           = {:.2}", c.bounce.aic);
     println!("  BIC           = {:.2}", c.bounce.bic);
-    println!("  n_s (bounce)  = {:.4}", c.n_s_bounce);
     println!();
     println!("================================================================");
     println!("  MODEL COMPARISON");
     println!("================================================================");
+    let delta_chi2 = c.bounce.chi2_total - c.lcdm.chi2_total;
+    println!("  Delta chi2 = {:.2} (bounce - LCDM)", delta_chi2);
     println!("  Delta AIC  = {:.2} (bounce - LCDM)", c.delta_aic);
     println!("  Delta BIC  = {:.2} (bounce - LCDM)", c.delta_bic);
+    println!(
+        "  BIC penalty of the extra parameter = ln({}) = {:.2}",
+        c.lcdm.n_data,
+        (c.lcdm.n_data as f64).ln()
+    );
     println!();
 
-    if c.delta_bic > 10.0 {
+    if delta_chi2.abs() < 1.0 {
+        println!("  Verdict: Equal fits; Delta BIC is the penalty of q_corr alone.");
+    } else if c.delta_bic > 10.0 {
         println!("  Verdict: Very strong evidence for Lambda-CDM over bounce.");
     } else if c.delta_bic > 6.0 {
         println!("  Verdict: Strong evidence for Lambda-CDM over bounce.");
@@ -301,8 +309,7 @@ fn print_json(c: &cosmology_core::ModelComparison, n_sne: usize, n_bao: usize) {
     println!("    \"chi2_cmb\": {:.4},", c.bounce.chi2_cmb);
     println!("    \"chi2_cc\": {:.4},", c.bounce.chi2_cc);
     println!("    \"aic\": {:.4},", c.bounce.aic);
-    println!("    \"bic\": {:.4},", c.bounce.bic);
-    println!("    \"n_s\": {:.6}", c.n_s_bounce);
+    println!("    \"bic\": {:.4}", c.bounce.bic);
     println!("  }},");
     println!("  \"comparison\": {{");
     println!("    \"delta_aic\": {:.4},", c.delta_aic);

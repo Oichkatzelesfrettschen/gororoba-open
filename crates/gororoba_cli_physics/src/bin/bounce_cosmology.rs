@@ -1,12 +1,12 @@
 //! bounce-cosmology: Quantum bounce cosmology simulation and fitting.
 //!
 //! Usage: bounce-cosmology simulate --q-corr 0.001 --output bounce.csv
-//!        bounce-cosmology fit --omega-m 0.315 --h0 67.4
+//!        bounce-cosmology observables --omega-m 0.315 --h0 67.4
 
 use clap::{Parser, Subcommand};
 use cosmology_core::{
     BounceParams, Z_STAR, bao_sound_horizon, cmb_shift_parameter, distance_modulus,
-    hubble_e_bounce, hubble_e_lcdm, luminosity_distance, simulate_bounce, spectral_index_bounce,
+    hubble_e_bounce, hubble_e_lcdm, luminosity_distance, simulate_bounce,
 };
 
 #[derive(Parser)]
@@ -25,11 +25,8 @@ enum Commands {
         #[arg(long, default_value = "0.3")]
         omega_m: f64,
 
-        /// Cosmological constant density parameter
-        #[arg(long, default_value = "0.7")]
-        omega_l: f64,
-
-        /// Quantum correction strength
+        /// Quantum correction strength; the bounce lies at a = (q_corr / omega_m)^(1/3)
+        /// for small values
         #[arg(long, default_value = "0.001")]
         q_corr: f64,
 
@@ -40,10 +37,6 @@ enum Commands {
         /// Number of time steps
         #[arg(long, default_value = "1000")]
         steps: usize,
-
-        /// Initial scale factor
-        #[arg(long, default_value = "0.5")]
-        a0: f64,
 
         /// Output CSV file
         #[arg(short, long)]
@@ -107,21 +100,17 @@ fn main() {
     match args.command {
         Commands::Simulate {
             omega_m,
-            omega_l,
             q_corr,
             t_end,
             steps,
-            a0,
             output,
             json,
         } => {
             run_simulate(SimulateRun {
                 omega_m,
-                omega_l,
                 q_corr,
                 t_end,
                 steps,
-                a0,
                 output,
                 json,
             });
@@ -147,16 +136,14 @@ fn main() {
     }
 }
 
-/// Bounce-cosmology simulation control: physical params (BounceParams
-/// triple), integration window (t_end + steps + a0 initial scale factor),
-/// and report target (output path + json flag).
+/// Bounce-cosmology simulation control: physical params (BounceParams),
+/// integration window (t_end + steps, from the bounce), and report target
+/// (output path + json flag).
 struct SimulateRun {
     omega_m: f64,
-    omega_l: f64,
     q_corr: f64,
     t_end: f64,
     steps: usize,
-    a0: f64,
     output: Option<String>,
     json: bool,
 }
@@ -164,25 +151,24 @@ struct SimulateRun {
 fn run_simulate(run: SimulateRun) {
     let SimulateRun {
         omega_m,
-        omega_l,
         q_corr,
         t_end,
         steps,
-        a0,
         output,
         json,
     } = run;
+    if q_corr.is_nan() || q_corr <= 0.0 {
+        eprintln!("ERROR: --q-corr must be positive; without the quantum term no bounce exists");
+        std::process::exit(2);
+    }
+    let params = BounceParams { omega_m, q_corr };
+    let omega_l = params.omega_lambda();
     eprintln!(
         "Bounce cosmology: omega_m={}, omega_l={}, q_corr={}",
         omega_m, omega_l, q_corr
     );
 
-    let params = BounceParams {
-        omega_m,
-        omega_l,
-        q_corr,
-    };
-    let result = simulate_bounce(&params, t_end, steps, a0);
+    let result = simulate_bounce(&params, t_end, steps);
 
     let a_min: f64 = result.a.iter().cloned().fold(f64::INFINITY, f64::min);
     let a_max: f64 = result.a.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
@@ -195,7 +181,7 @@ fn run_simulate(run: SimulateRun) {
         println!("  \"omega_m\": {},", omega_m);
         println!("  \"omega_l\": {},", omega_l);
         println!("  \"q_corr\": {},", q_corr);
-        println!("  \"a0\": {},", a0);
+        println!("  \"a0\": {},", result.a[0]);
         println!("  \"a_min\": {},", a_min);
         println!("  \"a_max\": {},", a_max);
         println!("  \"h_max\": {},", h_max);
@@ -240,7 +226,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
     // Compute observables
     let r_d = bao_sound_horizon(omega_m, h0);
     let r_shift = cmb_shift_parameter(omega_m, q_corr, Z_STAR);
-    let n_s = spectral_index_bounce(q_corr, omega_m);
 
     if json {
         println!("{{");
@@ -249,7 +234,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
         println!("  \"q_corr\": {},", q_corr);
         println!("  \"bao_sound_horizon_mpc\": {},", r_d);
         println!("  \"cmb_shift_parameter\": {},", r_shift);
-        println!("  \"spectral_index_ns\": {},", n_s);
         println!("  \"distances\": [");
         for (i, &z) in z_values.iter().enumerate() {
             let d_l = luminosity_distance(z, omega_m, h0, q_corr);
@@ -265,7 +249,6 @@ fn run_observables(omega_m: f64, h0: f64, q_corr: f64, redshifts: &str, json: bo
     } else {
         println!("BAO sound horizon: {:.2} Mpc", r_d);
         println!("CMB shift parameter R: {:.4}", r_shift);
-        println!("Spectral index n_s: {:.4}", n_s);
         println!();
         println!("z,d_L[Mpc],mu[mag]");
         for &z in &z_values {
