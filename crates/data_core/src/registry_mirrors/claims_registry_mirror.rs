@@ -8226,10 +8226,10 @@
 //!
 //! ## C-1165
 //!
-//! - Status: `Provisional`
+//! - Status: `Refuted`
 //! - Last verified: 2026-03-25
 //! - Statement: Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1.
-//! - Where stated: crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs
+//! - Where stated: data/csv/zd_resonance_cuda_coupling_128.csv; crates/gororoba_cli/src/bin/zd_resonance/cuda.rs; data/output/audit/zd-coupling-resonance/source-map.toml
 //! - What would verify/refute it:
 //!
 //! ## C-1166

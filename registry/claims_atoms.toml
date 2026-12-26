@@ -358,20 +358,6 @@ verification_refs = ["claim-falsification-fleet-c-dm-null.toml", "data/output/au
 cross_refs = []
 
 [[atom]]
-id = "CLA-0191"
-claim_id = "C-1165"
-statement = "Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "research_claim"
-last_verified = "2026-03-25"
-where_stated = "crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs"
-verification_rule = "Verified via CUDA coupling sweep at 128^3 resolution. Sedenion frustration introduces discrete phase-scrambling that prevents the establishment of coherent lattice artifacts observed in the control baseline."
-where_stated_refs = ["crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs", "zd_resonance_cuda.rs"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
 id = "CLA-0194"
 claim_id = "C-1168"
 statement = "LBM mass conservation < 10^-10 at extended radial domain [1, 100] AU with NFW gravitational forcing. The Phi_i source term preserves mass analytically; gravitational and drag forces are momentum-only (no mass source)."

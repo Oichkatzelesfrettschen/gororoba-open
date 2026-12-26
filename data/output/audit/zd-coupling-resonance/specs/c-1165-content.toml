@@ -1,0 +1,5 @@
+claim_id = "C-1165"
+expected_statement = "Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1."
+expected_where_stated = "crates/gororoba_cli_physics/src/bin/zd_resonance_cuda.rs"
+statement = "Sedenion zero-divisor (ZD) coupling in 128^3 CUDA BF16 LBM simulations acts as a dynamical stabilizer that suppresses non-physical lattice ghost resonances. In the coupling-strength sweep (tau=0.55), the f=0.2 ghost resonance present in the control (lambda=0.0) is eliminated for all coupling strengths lambda >= 0.1."
+where_stated = "data/csv/zd_resonance_cuda_coupling_128.csv; crates/gororoba_cli/src/bin/zd_resonance/cuda.rs; data/output/audit/zd-coupling-resonance/source-map.toml"

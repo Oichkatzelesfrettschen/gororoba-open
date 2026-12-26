@@ -1,0 +1,88 @@
+//! The decay of a shear wave measures the viscosity (tau - 1/2) / 3 that a step kernel applies.
+//! The host stores 1/tau in the relaxation buffer; a kernel that inverts it again relaxes with
+//! 1/tau in place of tau, which leaves density and momentum intact and only this rate wrong.
+
+use lbm_3d_cuda::{LbmSolver3DCuda, Precision};
+
+const N: usize = 32;
+const AMPLITUDE: f64 = 0.05;
+const WARMUP: usize = 10;
+const STEPS: usize = 20;
+
+fn wave(z: usize) -> f64 {
+    (2.0 * std::f64::consts::PI * z as f64 / N as f64).sin()
+}
+
+/// Amplitude of sin(2 pi z / N) in the x velocity.
+fn amplitude(solver: &mut LbmSolver3DCuda) -> f64 {
+    solver.sync_to_host().expect("host sync");
+    let sum: f64 = solver
+        .u
+        .iter()
+        .enumerate()
+        .map(|(i, u)| f64::from(u[0]) * wave(i / (N * N)))
+        .sum();
+    2.0 * sum / (N * N * N) as f64
+}
+
+/// Measured viscosity, or None without a CUDA device.
+fn measured_viscosity(precision: Precision, tau: f64, through_field: bool) -> Option<f64> {
+    let mut solver = match LbmSolver3DCuda::new(N, N, N, tau, precision) {
+        Ok(solver) => solver,
+        Err(err) => {
+            eprintln!("Skipping GPU integration test: {err}");
+            return None;
+        }
+    };
+    let cells = N * N * N;
+    if through_field {
+        solver
+            .set_viscosity_field(&vec![(tau - 0.5) / 3.0; cells])
+            .expect("viscosity upload");
+    }
+    let velocity: Vec<[f64; 3]> = (0..cells)
+        .map(|i| [AMPLITUDE * wave(i / (N * N)), 0.0, 0.0])
+        .collect();
+    solver
+        .initialize_custom(&vec![1.0; cells], &velocity)
+        .expect("initial state");
+    solver.evolve(WARMUP).expect("warm-up steps");
+    let start = amplitude(&mut solver);
+    solver.evolve(STEPS).expect("measured steps");
+    let end = amplitude(&mut solver);
+    let k = 2.0 * std::f64::consts::PI / N as f64;
+    let nu = (start / end).ln() / (k * k * STEPS as f64);
+    eprintln!("{precision:?} tau {tau} field {through_field}: {start:.6} -> {end:.6}, nu {nu:.5}");
+    Some(nu)
+}
+
+fn check(precision: Precision, tolerance: f64) {
+    for tau in [0.8, 2.0] {
+        for through_field in [false, true] {
+            let Some(nu) = measured_viscosity(precision, tau, through_field) else {
+                return;
+            };
+            let expected = (tau - 0.5) / 3.0;
+            assert!(
+                (nu / expected - 1.0).abs() < tolerance,
+                "{precision:?} at tau {tau}: viscosity {nu}, expected {expected}"
+            );
+        }
+    }
+}
+
+#[test]
+fn shear_wave_viscosity_fp32() {
+    check(Precision::FP32, 0.05);
+}
+
+#[test]
+fn shear_wave_viscosity_fp64() {
+    check(Precision::FP64, 0.05);
+}
+
+/// Eight significant bits round part of the decay away, so the tolerance only separates tau from 1/tau.
+#[test]
+fn shear_wave_viscosity_bf16() {
+    check(Precision::BF16, 0.4);
+}

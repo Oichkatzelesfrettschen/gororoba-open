@@ -1,0 +1,9 @@
+tau,ke_ghost_detected,ke_ghost_freq,ke_ghost_snr,ke_ghost_fwhm,ke_dominant_freq,ke_dominant_power,var_ghost_detected,var_ghost_freq,var_ghost_snr,spatial_ghost_detected,spatial_ghost_freq,spatial_ghost_snr,final_ke,final_var,label
+0.000,false,NaN,0.0000,NaN,0.010000,6.225846e-7,true,0.210000,0.5200,true,0.203125,0.9420,1.196209e-2,4.224621e-12,lambda=0.000
+0.100,false,NaN,0.0000,NaN,0.010000,5.930047e-7,true,0.200000,0.0018,false,NaN,0.0000,1.168204e-2,3.689331e-10,lambda=0.100
+0.200,false,NaN,0.0000,NaN,0.010000,5.647304e-7,true,0.200000,0.0004,false,NaN,0.0000,1.140754e-2,1.348896e-9,lambda=0.200
+0.300,false,NaN,0.0000,NaN,0.010000,5.377082e-7,true,0.220000,0.0004,true,0.210938,0.0005,1.113850e-2,2.776160e-9,lambda=0.300
+0.375,false,NaN,0.0000,NaN,0.010000,5.182342e-7,true,0.220000,0.0004,true,0.210938,0.0005,1.094026e-2,4.057686e-9,lambda=0.375
+0.500,false,NaN,0.0000,NaN,0.010000,4.872281e-7,true,0.220000,0.0004,true,0.210938,0.0005,1.061654e-2,6.467135e-9,lambda=0.500
+0.750,false,NaN,0.0000,NaN,0.010000,4.303354e-7,true,0.210000,0.0005,true,0.210938,0.0006,9.993666e-3,1.172987e-8,lambda=0.750
+1.000,false,NaN,0.0000,NaN,0.010000,3.797082e-7,true,0.210000,0.0006,true,0.210938,0.0006,9.402702e-3,1.692742e-8,lambda=1.000
