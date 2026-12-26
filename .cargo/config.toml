@@ -66,7 +66,8 @@ git-fetch-with-cli = true
 # the newest API surface it supports, 13.4, on every host; with dynamic
 # loading the driver is still resolved at run time. A value set in the
 # shell takes precedence over this one, so a host that needs its own
-# version sets it there.
+# version sets it there. cudarc reads it before the nvcc probe and the
+# fallback-latest path that the cudarc entry of Cargo.toml describes.
 CUDARC_CUDA_VERSION = "13040"
 
 [registries.crates-io]
