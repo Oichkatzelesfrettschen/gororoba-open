@@ -318,6 +318,16 @@ fn difference(a: &[f64], b: &[f64]) -> Vec<f64> {
     a.iter().zip(b).map(|(a, b)| a - b).collect()
 }
 
+/// Pearson and Spearman coefficients; both are NaN when a value is not finite, since a rank
+/// exists for any order a diverged flow leaves.
+fn coefficients(a: &[f64], b: &[f64]) -> [f64; 2] {
+    if a.iter().chain(b).all(|value| value.is_finite()) {
+        [pearson_correlation(a, b), spearman_correlation(a, b)]
+    } else {
+        [f64::NAN; 2]
+    }
+}
+
 /// Share of the grid shifts of the imbalance whose |r| with the observable reaches the measured one.
 fn shift_p_value(
     n: usize,
@@ -438,6 +448,7 @@ impl Case<'_> {
                 ),
             ] {
                 let values = regional(observable);
+                let [pearson, spearman] = coefficients(against, &values);
                 let p = if self.kind == "algebra" && n_sub < n && !name.contains("viscosity") {
                     let p = shift_p_value(n, n_sub, self.imbalance, observable, rng);
                     format!("{p:.3}")
@@ -449,8 +460,8 @@ impl Case<'_> {
                     .write_record(head.iter().cloned().chain([
                         n_sub.to_string(),
                         name.to_string(),
-                        format!("{:.6}", pearson_correlation(against, &values)),
-                        format!("{:.6}", spearman_correlation(against, &values)),
+                        format!("{pearson:.6}"),
+                        format!("{spearman:.6}"),
                         p,
                     ]))?;
             }
@@ -607,4 +618,17 @@ fn main() -> Result<()> {
     prepare(&args.out_dir)?;
     speed_runs(&args)?;
     correlation_runs(&args)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_diverged_flow_has_no_rank_coefficient() {
+        let source = [0.1, 0.2, 0.3, 0.4];
+        assert_eq!(coefficients(&source, &[1.0, 2.0, 3.0, 4.0]), [1.0, 1.0]);
+        let diverged = coefficients(&source, &[1.0, f64::NAN, 3.0, 4.0]);
+        assert!(diverged.iter().all(|value| value.is_nan()));
+    }
 }

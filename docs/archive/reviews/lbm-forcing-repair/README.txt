@@ -63,8 +63,13 @@ Findings and dispositions
     in the theorem and in every sentence that repeated it. Recomputed at lambda = 10 for the field of E-027 at 16, 32 and
     64 cubed, with means of F equal to those of flow.csv: 3, 17 and 166 such cells, minimum F 0.3560, 0.3237 and 0.2214,
     and 1 + r_s = 3.3e-9, 2.0e-8 and 2.4e-6.
+33. The sparse tests made their CUDA context without the shared helper (Codex). Fixed.
+34. The evidence README had no entry in the Markdown owner map (Codex). Fixed.
+35. Diverged flows got finite rank coefficients (Codex). Fixed in the program with a test, and in the 80 entries of the
+    table. No figure in the text uses them.
+36. The policy job found the Casimir input manifest stale after Cargo.lock changed (CI). Fixed with its refresh target.
 
 Validation. cargo test -p lbm_3d and -p lbm_3d_cuda with the ignored hardware tests pass on an NVIDIA card with the
 sparse kernels in both variants; the new tests fail on the kernels before each repair. clippy with warnings as errors
 passes for the touched crates. gororoba-db theorem identity validate verifies 926 proof-source checks at the pin and skips
-none; claims-verify, registry-check and test-inventory pass. The hosted round is listed here once it has run.
+none; claims-verify, registry-check and test-inventory pass. One hosted Codex round ran on the head before items 33 to 36.

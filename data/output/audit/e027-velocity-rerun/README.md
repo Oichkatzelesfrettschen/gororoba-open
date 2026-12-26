@@ -58,7 +58,8 @@ and positive viscosity. Every run that stayed finite lies between them. Two cons
 
 Five of the 100 random fields at lambda = 100 on 32 and 64 cubed diverged. Their lowest viscosity is at most 1.2e-6,
 where the BGK collision has almost no stability margin. Six fields with a harmonic mean as low stayed finite, so this is a
-condition for the divergence and not its whole cause.
+condition for the divergence and not its whole cause. The program of the run still gave rank coefficients for the
+diverged flows. Those 80 entries of `correlation.csv` were set to NaN afterwards, as the program now writes them.
 
 Refuted predictions, with the values in `predictions.txt`: V1 (the regional coefficient equals that of the control), V3 in
 part, the second half of V5, V6 (the early decay follows <w nu>) and Y3 (thin cells move faster).

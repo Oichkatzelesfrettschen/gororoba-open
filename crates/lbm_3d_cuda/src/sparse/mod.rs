@@ -716,7 +716,7 @@ mod tests {
         force: impl Fn([usize; 3]) -> [f64; 3],
         steps: usize,
     ) -> Result<Vec<([usize; 3], [f64; 3])>> {
-        let context = CudaContext::new(0)?;
+        let context = gororoba_gpu_cuda::Context::with_default_device()?.raw().clone();
         let stream = context.default_stream();
         let mask: Vec<u8> = (0..CELLS)
             .map(|i| u8::from(active([i % N, i / N % N, i / (N * N)])))
