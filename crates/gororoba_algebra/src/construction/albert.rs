@@ -38,13 +38,14 @@
 //! delta^2 = 3N/4 exactly when two eigenvalues meet. With a zero trace-free diagonal,
 //! N = |x_1|^2 + |x_2|^2 + |x_3|^2.
 //!
-//! The value delta^2 = 3/8 of Bhatt et al. (arXiv:2205.06614) is N of the matrices chosen
-//! there: equal diagonal entries, squared norms with sum 3/8 and a zero real triple product.
-//! Scaling the off-diagonal entries by r gives 3 r^2/8. Singh (arXiv:2508.10131, "A real
+//! The value delta^2 = 3/8 of Singh (arXiv:2205.06614) is N of the three charged-fermion
+//! matrices chosen there: equal diagonal entries, squared norms with sum 3/8 and a zero real
+//! triple product. The neutrino matrix has N = 3/4. Scaling the off-diagonal entries by r
+//! multiplies both by r^2. Singh (arXiv:2508.10131, "A real
 //! Jordan spectrum and its unfixed spacing") states that the algebra leaves the spacing free.
 //!
 //! # Literature
-//! - Bhatt et al. (arXiv:2205.06614): Jordan matrices with squared norm 3/8
+//! - Singh (arXiv:2205.06614): Jordan matrices with squared norms 3/8 and 3/4
 //! - Singh (arXiv:2508.10131): equally spaced spectrum in the real algebra
 //! - Schafer (1966): Introduction to Non-Associative Algebras
 //! - Baez (2001): The Octonions (math/0105155)
@@ -122,24 +123,6 @@ impl ComplexAlbertElement {
     /// lambda^3 - a*lambda^2 + b*lambda - c = 0.
     pub fn characteristic_coefficients(&self) -> (Complex<f64>, Complex<f64>, Complex<f64>) {
         (self.trace(), self.s2(), self.det())
-    }
-
-    /// Roots of the cubic with the real parts of the characteristic coefficients, via the
-    /// x87 80-bit extended precision Cardano solver.
-    ///
-    /// These are the eigenvalues of X where the coefficients are real, as for an element of
-    /// the real form J_3(O). The coefficients of a general element are complex, and the
-    /// roots then belong to another cubic.
-    pub fn eigenvalues_x87(&self) -> [f64; 3] {
-        let (tr, s2, det) = self.characteristic_coefficients();
-        verified_core::x87_math::x87_cubic_roots(tr.re, s2.re, det.re)
-    }
-
-    /// Compute delta^2 using x87 high precision.
-    pub fn delta_squared_x87(&self) -> f64 {
-        let eigs = self.eigenvalues_x87();
-        let delta = (eigs[2] - eigs[0]) / 2.0;
-        delta * delta
     }
 }
 
@@ -298,54 +281,34 @@ impl AlbertElement {
         (self.trace(), self.s2(), self.det())
     }
 
-    /// Eigenvalues via Cardano's formula for the depressed cubic.
+    /// Eigenvalues from the trigonometric form of the cubic of the trace-free part.
     ///
-    /// The characteristic equation is:
-    ///   lambda^3 - T*lambda^2 + S*lambda - D = 0
+    /// With X_0 = X - T/3, N = Tr(X_0^2)/2 and D = det(X_0), the eigenvalues are T/3 + t for
+    /// the roots of
+    ///   t^3 - N*t - D = 0.
     ///
-    /// Substituting lambda = t + T/3 gives the depressed cubic:
-    ///   t^3 + p*t - q = 0
-    /// where p = S - T^2/3, q = D - T*S/3 + 2*T^3/27.
+    /// N and D come from the shifted diagonal, so a multiple of the identity loses no digits
+    /// to the cancellation S - T^2/3. Hermitian elements have 27 D^2 <= 4 N^3, and the
+    /// clamp removes the rounding excess at two equal eigenvalues.
     ///
     /// Returns three real eigenvalues (sorted ascending).
     pub fn eigenvalues(&self) -> [f64; 3] {
-        let tr = self.trace();
-        let s2 = self.s2();
-        let det = self.det();
-
-        // Depressed cubic: t^3 + p*t - q = 0
-        let p = s2 - tr * tr / 3.0;
-        let q = det - tr * s2 / 3.0 + 2.0 * tr * tr * tr / 27.0;
-
-        // Discriminant: Delta = -4p^3 - 27q^2
-        // For 3 real roots: Delta >= 0, which means 4p^3 + 27q^2 <= 0
-        let discriminant = -4.0 * p * p * p - 27.0 * q * q;
-
-        if discriminant >= -1e-12 {
-            // Three real roots via trigonometric method
-            if p.abs() < 1e-15 {
-                // p ~ 0: the real root is q^(1/3)
-                let t = if q.abs() < 1e-15 { 0.0 } else { q.cbrt() };
-                let l = t + tr / 3.0;
-                [l, l, l]
-            } else {
-                let r = (-p / 3.0).sqrt();
-                // cos(3*theta) = q / (2 * r^3)  [note: p < 0 for real roots]
-                let cos_arg = (q / (2.0 * r * r * r)).clamp(-1.0, 1.0);
-                let theta = cos_arg.acos() / 3.0;
-
-                let t0 = 2.0 * r * theta.cos();
-                let t1 = 2.0 * r * (theta + 2.0 * std::f64::consts::FRAC_PI_3 * 2.0).cos();
-                let t2 = 2.0 * r * (theta + 4.0 * std::f64::consts::FRAC_PI_3 * 2.0).cos();
-
-                let mut vals = [t0 + tr / 3.0, t1 + tr / 3.0, t2 + tr / 3.0];
-                vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
-                vals
-            }
-        } else {
-            // Complex roots (shouldn't happen for Hermitian matrices)
-            [f64::NAN, f64::NAN, f64::NAN]
+        let mean = self.trace() / 3.0;
+        let mut tracefree = self.clone();
+        for entry in &mut tracefree.diag {
+            *entry -= mean;
         }
+        let r = (tracefree.norm_sq() / 6.0).sqrt();
+        let scale = 2.0 * r * r * r;
+        if scale == 0.0 {
+            return [mean; 3];
+        }
+        let theta = (tracefree.det() / scale).clamp(-1.0, 1.0).acos() / 3.0;
+        let mut vals = [0.0, 2.0, 4.0].map(|turn| {
+            mean + 2.0 * r * (theta + turn * std::f64::consts::FRAC_PI_3).cos()
+        });
+        vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        vals
     }
 
     /// Compute eigenvalues via x87 80-bit extended precision Cardano solver.
@@ -673,7 +636,9 @@ mod tests {
     #[test]
     fn test_singh_delta_squared_tracefree() {
         // Unit entries and the diagonal (a, -a/2, -a/2) give N = 3 + 3a^2/4, so every
-        // element of this survey has delta^2 >= 9/4, far above 3/8.
+        // element of this survey has delta^2 >= 9/4, far above 3/8. The mean and the least
+        // value depend on the determinant.
+        let mut spreads = Vec::new();
         for a in [1.0, 0.5, 0.3] {
             let n = 3.0 + 0.75 * a * a;
             for oct_idx in 1..=7 {
@@ -682,13 +647,33 @@ mod tests {
                 z.off[0][oct_idx] = 1.0;
                 z.off[1][(oct_idx + 1) % 7 + 1] = 1.0;
                 z.off[2][(oct_idx + 2) % 7 + 1] = 1.0;
-                for spread in [z.delta_squared(), z.delta_squared_x87()] {
-                    assert!(
-                        spread >= 0.75 * n - 1e-12 && spread <= n + 1e-12,
-                        "a = {a}, unit {oct_idx}: delta^2 = {spread} outside [{}, {n}]",
-                        0.75 * n
-                    );
-                }
+                let spread = z.delta_squared();
+                assert!((spread - z.delta_squared_x87()).abs() < 1e-12);
+                assert!(
+                    spread >= 0.75 * n - 1e-12 && spread <= n + 1e-12,
+                    "a = {a}, unit {oct_idx}: delta^2 = {spread} outside [{}, {n}]",
+                    0.75 * n
+                );
+                spreads.push(spread);
+            }
+        }
+        let mean = spreads.iter().sum::<f64>() / spreads.len() as f64;
+        let min = spreads.iter().copied().fold(f64::INFINITY, f64::min);
+        let max = spreads.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        for (value, expected) in [(mean, 3.2792), (min, 2.5256), (max, 3.7467)] {
+            assert!((value - expected).abs() < 5e-5, "{value} against {expected}");
+        }
+    }
+
+    #[test]
+    fn eigenvalues_of_a_multiple_of_the_identity_are_equal() {
+        for value in [0.0, 1.0, 2.2, 2.8, -1.0 / 3.0, 1e8] {
+            let x = AlbertElement::diagonal(value, value, value);
+            for eigenvalue in x.eigenvalues().into_iter().chain(x.eigenvalues_x87()) {
+                assert!(
+                    (eigenvalue - value).abs() <= 1e-15 * value.abs(),
+                    "{eigenvalue} against {value}"
+                );
             }
         }
     }

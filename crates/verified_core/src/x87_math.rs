@@ -222,12 +222,18 @@ pub fn x87_abm8_dot_product(f: &[f64; 8], c: &[f64; 8]) -> f64 {
 /// using x87 80-bit extended precision.
 ///
 /// Characteristic Eq: lambda^3 - T*lambda^2 + S*lambda - D = 0
-/// Depressed Cubic: t^3 + p*t + q = 0
+/// Depressed Cubic: t^3 + p*t - q = 0
 /// where p = S - T^2/3, q = D - TS/3 + 2T^3/27
+///
+/// Three real roots need p <= 0. Where p is zero within the rounding of S - T^2/3, the three
+/// roots agree to the accuracy that the coefficients carry, and T/3 is returned for each.
 ///
 /// Returns three real eigenvalues sorted ascending.
 #[inline(always)]
 pub fn x87_cubic_roots(tr: f64, s2: f64, det: f64) -> [f64; 3] {
+    if s2 - tr * tr / 3.0 >= -4.0 * f64::EPSILON * tr * tr {
+        return [tr / 3.0; 3];
+    }
     #[cfg(target_arch = "x86_64")]
     {
         let mut roots = [0.0_f64; 3];
@@ -259,7 +265,7 @@ pub fn x87_cubic_roots(tr: f64, s2: f64, det: f64) -> [f64; 3] {
                 "fld qword ptr [{det}]",
                 "fsubrp st(1), st(0)",      // st(0) = q, st(1) = p
 
-                // --- Part 3: Solve t^3 + pt + q = 0 ---
+                // --- Part 3: Solve t^3 + pt - q = 0 ---
                 // We assume 3 real roots, so p <= 0. However, numerical noise might make p slightly positive.
                 // r = sqrt(max(0, -p/3))
                 "fld st(1)",                // st(0) = p, st(1) = q, st(2) = p
@@ -370,15 +376,6 @@ pub fn x87_cubic_roots(tr: f64, s2: f64, det: f64) -> [f64; 3] {
         // Fallback to standard f64 Cardano solver (trig method)
         let p = s2 - tr * tr / 3.0;
         let q = det - tr * s2 / 3.0 + 2.0 * tr * tr * tr / 27.0;
-        if p.abs() < 1e-15 {
-            let t = if q.abs() < 1e-15 {
-                0.0
-            } else {
-                -q.signum() * q.abs().cbrt()
-            };
-            let l = t + tr / 3.0;
-            return [l, l, l];
-        }
         let r = (-p / 3.0).sqrt();
         let cos_arg = (q / (2.0 * r * r * r)).clamp(-1.0, 1.0);
         let theta = cos_arg.acos() / 3.0;
@@ -405,6 +402,16 @@ mod tests {
         assert!((roots[0] - 1.0).abs() < 1e-15);
         assert!((roots[1] - 2.0).abs() < 1e-15);
         assert!((roots[2] - 3.0).abs() < 1e-15);
+    }
+
+    #[test]
+    fn x87_cubic_roots_of_a_triple_root_are_equal() {
+        for root in [0.0, 1.0, 2.2, 2.8] {
+            let roots = x87_cubic_roots(3.0 * root, 3.0 * root * root, root * root * root);
+            for value in roots {
+                assert!((value - root).abs() < 1e-14, "{value} against {root}");
+            }
+        }
     }
 
     #[test]

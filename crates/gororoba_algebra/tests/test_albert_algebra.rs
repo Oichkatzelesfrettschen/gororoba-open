@@ -415,7 +415,7 @@ fn assert_spread(x: &AlbertElement, expected: f64) {
     }
 }
 
-/// The matrices of Bhatt et al. (arXiv:2205.06614): the diagonal is (q, q, q), and the entries
+/// The matrices of Singh (arXiv:2205.06614): the diagonal is (q, q, q), and the entries
 /// at (1,2), (3,1) and (2,3) are v, w v and w (w v) with w = exp(2 pi e_1 / 3). The quaternion
 /// frame e_1, e_2, e_3 stands for the frame each printed matrix uses.
 fn rotation_orbit_matrix(q: f64, v: [f64; 8]) -> AlbertElement {
@@ -481,4 +481,6 @@ fn spread_of_generic_element_lies_inside_the_bound() {
     let n = half_tracefree_norm(&x);
     let spread = x.delta_squared();
     assert!(0.75 * n < spread && spread < n, "{spread} against N = {n}");
+    // The determinant of the cyclic layout, -160, gives 82.024220.
+    assert!((spread - 82.291604900779).abs() < 1e-10, "{spread}");
 }
