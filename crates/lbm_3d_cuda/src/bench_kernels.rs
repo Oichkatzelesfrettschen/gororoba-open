@@ -2080,7 +2080,7 @@ mod tests {
         ];
         let force: Vec<f32> = (0..3 * CELLS)
             .map(|i| {
-                if i < CELLS && i / N % 2 == 0 {
+                if i < CELLS && (i / N).is_multiple_of(2) {
                     0.2
                 } else {
                     0.0
