@@ -79,6 +79,10 @@ sha256 = "0687ccd6c43e4588d18bcb6971d9d1b7bc04da65821264dbc2f3b061c44a6665"
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
 sha256 = "f2afffa4a75b65ca5d13e177aca32628b230a7626e915a9e634d71f5418cbeca"
 
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
+sha256 = "b5dc5c6f8408e803d21c690447144b6bd556ebbe24b523f705b7c2a54f9fc213"
+
 [[method]]
 name = "identity census"
 file = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs"
