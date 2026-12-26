@@ -59,5 +59,16 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 [net]
 git-fetch-with-cli = true
 
+[env]
+# cudarc 0.19.10 reads the toolkit version from `nvcc --version` and panics
+# on a version it does not know, such as CUDA 13.5 on the build workstation
+# ("Unsupported cuda toolkit version: 13.5"). CUDARC_CUDA_VERSION selects
+# the newest API surface it supports, 13.4, on every host; with dynamic
+# loading the driver is still resolved at run time. A value set in the
+# shell takes precedence over this one, so a host that needs its own
+# version sets it there. cudarc reads it before the nvcc probe and the
+# fallback-latest path that the cudarc entry of Cargo.toml describes.
+CUDARC_CUDA_VERSION = "13040"
+
 [registries.crates-io]
 protocol = "sparse"
