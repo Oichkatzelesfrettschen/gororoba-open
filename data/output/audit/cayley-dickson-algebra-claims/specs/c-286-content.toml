@@ -1,5 +1,5 @@
 claim_id = "C-286"
 expected_statement = "Norm product identity: a*conj(a) = conj(a)*a = ||a||^2 * e_0 holds EXACTLY at ALL CD dims 2-256. Both orderings produce identical results to machine precision (max diff ~6e-14 at dim=256). This is a universal CD identity with no Hurwitz boundary dependence."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v40.py`, `data/csv/cd_algebraic_experiments_v40.json`"
-statement = "Norm product identity: a*conj(a) = conj(a)*a = ||a||^2 * e_0 holds EXACTLY at ALL CD dims 2-256. Both orderings produce identical results to machine precision (max diff ~6e-14 at dim=256). This is a universal CD identity with no Hurwitz boundary dependence."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "Norm product identity: a*conj(a) = conj(a)*a = ||a||^2 * e_0 holds EXACTLY at ALL CD dims 2-256. Both orderings produce identical results to machine precision. This is a universal CD identity with no Hurwitz boundary dependence."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

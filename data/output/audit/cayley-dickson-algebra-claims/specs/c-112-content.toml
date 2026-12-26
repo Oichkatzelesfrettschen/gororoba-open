@@ -1,5 +1,5 @@
 claim_id = "C-112"
 expected_statement = "Alternativity ratio converges to R_inf = 0.507 +/- 0.003 with left/right symmetry, tested through dim=16384. The limit is consistent with 1/2 at 2.0 sigma."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v11.py`, `data/csv/cd_algebraic_experiments_v11.json`"
-statement = "Alternativity ratio converges to R_inf = 0.507 +/- 0.003 with left/right symmetry, tested through dim=16384. The limit is consistent with 1/2 at 2.0 sigma."
-where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "The left and right alternativity ratios agree and tend to 1/2: the ratio of the mean squares is 0.473 (dim=256), 0.487 (dim=512) and 0.491 (dim=1024) in the samples."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

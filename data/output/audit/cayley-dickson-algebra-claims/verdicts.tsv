@@ -10,18 +10,18 @@ C-100	correct	identity census; sampled figures	partial	0.47 is the ratio of the 
 C-104	not rerun	-	-	a comparison of two fits to lost data
 C-105	holds	structure counts	no-proof-owed	-
 C-106	not rerun	-	owed	one element found by an optimizer; the element is lost
-C-107	holds	identity census	-	-
+C-107	correct	identity census	-	the identity holds at every level (Schafer 1954); the scaling of the rounding error belongs to a lost run
 C-110	correct	structure counts	no-proof-owed	the ranks D - 1 hold at 8, 16 and 32; the bound dim^1.10 on the CP rank is not reproduced
 C-111	correct	identity census	partial	the Moufang norm is 1.46 at 64 and 1.72 at 1024, so it does not saturate by 64; the other two norms are within 3 percent there
-C-112	holds	sampled figures	no-proof-owed	-
-C-113	refuted	sampled figures	-	the squared ratio is 1.388, 1.440 and 1.466 at 256, 512 and 1024 and tends to 3/2, as C-121 states, not to pi/2
+C-112	correct	sampled figures	no-proof-owed	the bootstrap of the lost run is replaced by the retained samples; the limit 1/2 is exact (C-122)
+C-113	refuted	sampled figures	-	the squared ratio is exactly 3(D-4)(D-8) / (2(D+2)(D+6)) at 8 to 256 (moufang_exact.txt), 1.387 at 256; the formula tends to 3/2, as C-121 states, not to pi/2
 C-114	holds	identity census	-	-
 C-115	holds	sampled figures	no-proof-owed	the old figure is the limit 0; the mean cosine is 0.061 at 64, so the perpendicular part is 0.997 as claimed
 C-116	not rerun	-	-	counts of an optimizer run that is lost; kernels of other dimensions exist at 32 and 64
 C-117	holds	structure counts	no-proof-owed	-
 C-118	holds	identity census	partial	-
-C-121	holds	sampled figures	-	-
-C-122	holds	sampled figures	no-proof-owed	-
+C-121	correct	sampled figures	-	the bootstrap of the lost run is replaced by the exact count of moufang_exact.txt
+C-122	correct	sampled figures	no-proof-owed	the bootstrap of the lost run is replaced by the exact ratio of the two mean squares
 C-125	holds	identity census	-	-
 C-126	holds	last group	no-proof-owed	-
 C-127	holds	identity census	-	-
@@ -31,7 +31,7 @@ C-134	correct	structure counts	-	over all pairs the norms are 0, 1 and sqrt(2); 
 C-136	holds	identity census; sampled figures	-	-
 C-137	correct	structure counts	-	over all pairs the norms are 0, 1 and sqrt(2); the counts belong to 36 lost pairs, and the kernels of the products are not recomputed
 C-138	holds	identity census	owed	-
-C-139	correct	sampled figures	-	the clause flex/assoc = 1.491 contradicts flexibility; the alternativity and Moufang ratios agree with 1/2 and 3/2. Dimension 8192 is not rerun
+C-139	correct	sampled figures	-	the clause flex/assoc = 1.491 contradicts flexibility; the alternativity and Moufang ratios are exact and tend to 1/2 and 3/2
 C-140	holds	identity census; sampled figures	no-proof-owed	0.48 is the exponential of the entropy over D: 0.487 at 64
 C-141	holds	identity census	-	-
 C-142	holds	identity census	-	-
@@ -46,9 +46,9 @@ C-151	refuted	structure counts	-	zero products and products of norm sqrt(2) occu
 C-152	correct	structure counts	-	the number of distinct bracketings of five generic factors is 14 from dimension 8 on, not 6
 C-153	correct	identity census	partial	the sentence on dimension 4 fails: every form is 0 there, so each holds
 C-154	holds	identity census	partial	-
-C-155	holds	identity census	-	-
+C-155	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-156	holds	structure counts	-	-
-C-157	holds	identity census	-	-
+C-157	holds	identity census	-	the relative defect is taken over |[a,b]| |c|: 6.62/1.59 = 4.2 at 8 and 7.03/1.99 = 3.5 at 256 (violation_sizes.txt, figures.json)
 C-158	holds	identity census	-	-
 C-159	holds	identity census	-	-
 C-160	holds	identity census; sampled figures	-	-
@@ -56,7 +56,7 @@ C-162	correct	structure counts	-	at 32 the annihilator dimensions are 0, 4, 8 an
 C-163	holds	sampled figures	no-proof-owed	-
 C-164	correct	identity census	-	from 16 on a product can vanish, so [0.5, 2.0] is a range of the sample and no bound
 C-165	correct	last group	no-proof-owed	the registry statement is cut off. The rest reads: vs |A_rot| is 13 to 29 percent at 8 to 64. The rerun gives 33, 24, 19 and 14 percent at 8, 16, 32 and 64
-C-166	holds	identity census	-	-
+C-166	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-167	holds	identity census; sampled figures	partial	-
 C-170	holds	sampled figures	no-proof-owed	-
 C-171	holds	sampled figures	-	0.19 at 16 lies between the median 0.18 and the mean 0.22
@@ -100,7 +100,7 @@ C-211	holds	identity census	-	-
 C-212	holds	sampled figures	no-proof-owed	1.18 at 8 against a stated range of 1.2 to 1.4
 C-213	correct	sampled figures	-	the spreads are single draws: the mean at 16 is 0.83 with spread 0.19; the other dimensions agree
 C-214	correct	identity census; sampled figures	-	same figures as C-213
-C-215	holds	identity census	-	-
+C-215	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-217	holds	sampled figures	-	-
 C-219	holds	identity census	-	-
 C-220	holds	identity census; sampled figures	-	-
@@ -115,7 +115,7 @@ C-230	holds	identity census	-	-
 C-231	holds	identity census	partial	-
 C-232	holds	identity census	-	-
 C-233	holds	identity census; sampled figures	partial	-
-C-234	holds	sampled figures	-	-
+C-234	correct	sampled figures	-	the retained means give 1.54 to 1.62; the fit of the lost run is left out. For large dim the two real parts and the inner product are independent normal variables of variance 1/dim
 C-235	correct	sampled figures	-	a small determinant is no singularity: L_a of a generic unit a is injective at every computed dimension. 0.40 at 16 is within one spread of the mean 0.22
 C-236	holds	identity census; sampled figures	-	-
 C-237	correct	identity census; sampled figures	owed	both failures are 0.78 at 16 and 1.25 at 64 for unit vectors, not 1.5. No tested reading gives the old figures (alternative_readings.txt)
@@ -123,7 +123,7 @@ C-238	holds	identity census; sampled figures	partial	-
 C-239	correct	identity census	-	same exception as C-291: a real element generates a space of dimension 1
 C-240	holds	identity census; sampled figures	-	-
 C-241	holds	identity census; sampled figures	-	-
-C-243	holds	identity census	-	-
+C-243	correct	identity census	-	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-244	holds	identity census	-	-
 C-245	holds	identity census	partial	-
 C-246	holds	identity census	partial	-
@@ -163,8 +163,8 @@ C-281	correct	identity census	owed	the minima are sample minima: 0.569 at 16 in 
 C-282	holds	identity census	-	-
 C-283	holds	sampled figures	no-proof-owed	-
 C-284	holds	last group	-	the constant is 1.57 / sqrt(D) (C-234), 9 to 14 percent above 1 / sqrt(D/2)
-C-285	holds	identity census	-	-
-C-286	holds	identity census	-	-
+C-285	correct	identity census	-	the largest deviation is 8.5e-14 in 4000 draws (violation_sizes.txt)
+C-286	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-287	holds	identity census	-	-
 C-288	correct	sampled figures	-	0.40 at 16 is within one spread of the mean 0.22
 C-289	holds	identity census; sampled figures	-	-
@@ -195,14 +195,14 @@ C-317	holds	identity census; sampled figures	-	-
 C-318	holds	sampled figures	no-proof-owed	-
 C-319	holds	identity census	-	-
 C-320	correct	identity census	-	power-associativity and flexibility do not suffice: a commutative algebra of dimension 5 has both on every tested element and is not Jordan (further_checks.txt)
-C-321	holds	identity census	-	-
-C-322	holds	identity census	partial	-
+C-321	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
+C-322	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-323	correct	identity census	partial	the clause on Zorn is wrong: every associative algebra is alternative. His theorem covers simple alternative algebras that are not associative
 C-324	holds	sampled figures	-	-
 C-325	holds	identity census	-	-
 C-326	correct	identity census	-	same as C-195: the listed maxima are sample maxima, and the constant does not decrease
-C-327	holds	identity census	partial	-
-C-328	holds	identity census	-	-
+C-327	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
+C-328	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-329	holds	sampled figures	-	-
 C-330	holds	identity census	-	-
 C-331	holds	identity census	-	-
@@ -220,16 +220,16 @@ C-343	correct	last group	-	the relative deviation of log |det L_a| is 0.09 to 0.
 C-344	holds	identity census	-	-
 C-345	holds	identity census	-	-
 C-346	holds	identity census	-	-
-C-347	holds	identity census	-	-
-C-348	holds	identity census	partial	-
+C-347	correct	identity census	-	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
+C-348	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-349	holds	identity census	-	-
 C-350	holds	identity census	partial	-
-C-351	holds	identity census	partial	-
+C-351	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-352	correct	identity census	owed	the relative error is 0.48 at 16 and 0.92 at 128. The old range 10 to 18 is near the absolute error for unit vectors, 6.9 at 16 to 15.4 at 256
-C-353	holds	identity census	partial	-
+C-353	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-354	holds	sampled figures	-	-
 C-355	holds	identity census	-	-
-C-356	holds	identity census	owed	-
+C-356	correct	identity census	owed	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-357	holds	identity census	-	-
 C-358	holds	sampled figures	no-proof-owed	-
 C-359	holds	identity census	-	-
@@ -237,18 +237,18 @@ C-360	holds	sampled figures	-	-
 C-361	holds	identity census	-	-
 C-362	holds	identity census	-	-
 C-363	holds	identity census	-	-
-C-364	holds	identity census	partial	-
-C-365	holds	identity census	-	-
+C-364	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
+C-365	correct	identity census	-	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-366	holds	identity census; sampled figures	-	-
 C-368	holds	identity census	-	-
 C-369	holds	last group	-	-
-C-370	holds	identity census	partial	-
+C-370	correct	identity census	partial	the sizes of the lost run do not reproduce; the new ones are for standard normal entries (violation_sizes.txt)
 C-371	holds	last group	-	-
 C-372	holds	last group	no-proof-owed	name the definition: the n-fold associator is the difference of the two outer bracketings, with means 1.09 to 1.42 and maxima 1.8 to 2.9 for 3, 4 and 5 factors. Associators nested in each other do grow: 1.4, 2.0, 2.9
 C-373	holds	identity census	-	-
 C-374	correct	identity census	-	the minimum is a sample minimum: 0.569 at 16, and the least value is 0
 C-375	holds	identity census	-	-
-C-377	holds	identity census	-	-
+C-377	correct	identity census	-	the rounding error of the lost run is left out; the identity is exact
 C-378	correct	identity census	-	the figure 2.0 has no stated ratio: over |<y,z>| it is unbounded
 C-379	holds	identity census	-	-
 C-380	holds	identity census; sampled figures	-	-

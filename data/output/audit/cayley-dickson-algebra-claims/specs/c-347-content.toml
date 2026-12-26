@@ -1,5 +1,5 @@
 claim_id = "C-347"
 expected_statement = "Commutator Jacobi identity: [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 iff dim<=4 (associative algebras). At dim>=8, Jacobi residual norm grows with dim (532 at dim=8, 15704 at dim=128). The commutator forms a Lie algebra only at dim<=4."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v50.py`, `data/csv/cd_algebraic_experiments_v50.json`"
-statement = "Commutator Jacobi identity: [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 iff dim<=4 (associative algebras). At dim>=8, Jacobi residual norm grows with dim (532 at dim=8, 15704 at dim=128). The commutator forms a Lie algebra only at dim<=4."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "Commutator Jacobi identity: [[a,b],c] + [[b,c],a] + [[c,a],b] = 0 iff dim<=4 (associative algebras). At dim>=8, the mean norm of the Jacobi sum for standard normal entries grows with dim (137 at dim=8, 10080 at dim=128). The commutator forms a Lie algebra only at dim<=4."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

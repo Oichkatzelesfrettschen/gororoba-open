@@ -1,5 +1,5 @@
 claim_id = "C-215"
 expected_statement = "Third and fourth power associativity: (a^2)*a = a*(a^2) and (a^2)^2 = a*(a^3) hold EXACTLY at ALL CD dims 4-512. Max deviations < 1e-15 (machine epsilon). This provides an explicit low-order check of power-associativity (C-142), confirming the specific groupings (a^2)a and a(a^2) are indistinguishable."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v28.py`, `data/csv/cd_algebraic_experiments_v28.json`"
-statement = "Third and fourth power associativity: (a^2)*a = a*(a^2) and (a^2)^2 = a*(a^3) hold EXACTLY at ALL CD dims 4-512. Max deviations < 1e-15 (machine epsilon). This provides an explicit low-order check of power-associativity (C-142), confirming the specific groupings (a^2)a and a(a^2) are indistinguishable."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "Third and fourth power associativity: (a^2)*a = a*(a^2) and (a^2)^2 = a*(a^3) hold EXACTLY at ALL CD dims 4-512. This provides an explicit low-order check of power-associativity (C-142), confirming the specific groupings (a^2)a and a(a^2) are indistinguishable."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

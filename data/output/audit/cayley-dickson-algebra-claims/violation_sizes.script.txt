@@ -1,0 +1,34 @@
+"""Sizes of identity violations as the claims state them: standard normal entries (absolute) and unit vectors (relative). PCG64 seed 29.
+Each row: mean norm, maximum norm of the difference of the two sides. Predicted before the run: the means lie within a factor 2 of the old figures."""
+import numpy as np
+from pathlib import Path
+here = Path(__file__); src = next(p for p in (here.with_name('sampled_figures.py'), here.with_name('sampled_figures.script.txt')) if p.exists())
+ns = {'__file__': str(here)}; exec(src.read_text().split('res = {}')[0], ns)
+m, n = ns['mul'], ns['n']; rng = np.random.default_rng(29)
+A = lambda x, y, z: m(m(x, y), z) - m(x, m(y, z)); C = lambda x, y: m(x, y) - m(y, x); J = lambda x, y, z: C(C(x, y), z) + C(C(y, z), x) + C(C(z, x), y)
+def conj(x): y = -x; y[:, 0] = x[:, 0]; return y
+def show(d, tag, x): x = n(x) if x.ndim > 1 else np.abs(x); print(f'{d:4d} {tag:34s} {x.mean():.4g} {x.max():.4g}')
+def der(a, b, x): return C(C(a, b), x) + C(C(a, x), b) + C(C(x, b), a)
+for d in (4, 8, 16, 32, 64, 128, 256):
+    k = 4000 if d <= 32 else 600 if d <= 128 else 200; a, b, c = (rng.standard_normal((k, d)) for _ in range(3)); u, v, w = (x / n(x)[:, None] for x in (a, b, c))
+    aa = m(a, a); ab = m(a, b); ba = m(b, a); inv = lambda x: conj(x) / (n(x) ** 2)[:, None]
+    show(d, 'C-322 (aa)b-a(ab)', m(aa, b) - m(a, ab)); show(d, 'C-327 a(b(ac))-((ab)a)c', m(a, m(b, m(a, c))) - m(m(ab, a), c)); show(d, 'C-347 Jacobi', J(a, b, c))
+    show(d, 'C-348 (ab)(ca)-a((bc)a)', m(ab, m(c, a)) - m(a, m(m(b, c), a))); show(d, 'C-351 ((ab)c)b-a(b(cb))', m(m(ab, c), b) - m(a, m(b, m(c, b)))); show(d, 'C-353 J-6A', J(a, b, c) - 6 * A(a, b, c))
+    for t, x in (('(ab,a,ba)', A(ab, a, ba)), ('(ab,ba,a)', A(ab, ba, a)), ('(ab a, a ba, ab ba)', A(m(ab, a), m(a, ba), m(ab, ba)))): show(d, 'C-356 A' + t, x)
+    show(d, 'C-364 inverse', inv(ab) - m(inv(b), inv(a))); show(d, 'C-365 a(b(ac))-(a(ba))c', m(a, m(b, m(a, c))) - m(m(a, ba), c)); show(d, 'C-370 ((ab)c)b-a(b(cb))', m(m(ab, c), b) - m(a, m(b, m(c, b))))
+    show(d, 'C-243 N(ab)-N(a)N(b)', n(ab) ** 2 - n(a) ** 2 * n(b) ** 2); show(d, 'C-157 C-385 Jacobi, unit', J(u, v, w)); jn = n(C(C(u, v), w))
+    show(d, 'C-157 Jacobi over first bracket', n(J(u, v, w)) / np.maximum(jn, 1e-300)) if d > 2 else None
+    dl = der(u, v, m(w, u)); show(d, 'C-146 Leibniz over |D(xy)|', n(dl - m(der(u, v, w), u) - m(w, der(u, v, u))) / np.maximum(n(dl), 1e-300))
+    show(d, 'C-190 left Bol, unit', m(u, m(v, m(u, w))) - m(m(u, m(v, u)), w)); show(d, 'C-190 right Bol, unit', m(m(m(u, v), w), v) - m(u, m(v, m(w, v)))); show(d, 'C-270 C-170 associator, unit', A(u, v, w))
+    show(d, 'C-179 least |uv|', np.array([n(m(u, v)).min()]))
+    a3 = m(aa, a); show(d, 'C-328 a2a3-a5', m(aa, a3) - m(m(a3, a), a)); show(d, 'C-328 a3a3-a6', m(a3, a3) - m(m(m(a3, a), a), a)); show(d, 'C-319 flexible', m(ab, a) - m(a, ba)); show(d, 'C-321 C-355 quadratic, unit', m(u, u) - 2 * u[:, :1] * u + np.eye(d)[0])
+    show(d, 'C-155 (xy)x2-x(yx2), unit', m(m(u, v), m(u, u)) - m(u, m(v, m(u, u)))); show(d, 'C-231 A(c,b,a)+A(a,b,c)', A(c, b, a) + A(a, b, c)); show(d, 'C-286 a conj(a)-|a|2', m(a, conj(a)) - (n(a) ** 2)[:, None] * np.eye(d)[0])
+    x = u.copy()
+    for _ in range(8): x = m(x, x)
+    show(d, 'C-285 |u^256|-1', n(x) - 1)
+    if d <= 64:
+        I = np.eye(d); re = []
+        for i in range(30):
+            T = np.stack([A(u[i:i + 1], v[i:i + 1], I[j:j + 1])[0] for j in range(d)], 1); re.append(np.abs(np.linalg.eigvals(T).real).mean())
+        show(d, 'C-189 mean |Re eigenvalue| of T', np.array(re))
+h = np.eye(8)[:2]; e = (h[:1] + h[1:]) / 2; print('C-158 residual |x2-x| of e0/2 and (e0+e1)/2:', n(m(h[:1] / 2, h[:1] / 2) - h[:1] / 2)[0], n(m(e, e) - e)[0])

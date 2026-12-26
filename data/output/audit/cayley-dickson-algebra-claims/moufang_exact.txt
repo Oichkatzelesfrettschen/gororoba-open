@@ -1,0 +1,12 @@
+integer sums {8: 0, 16: 48384, 32: 1693440, 64: 37497600, 128: 697455360}
+polynomial, constant term first: ['768', '-864', '336', '-54', '3']
+at 256: counted 12000731904 polynomial 12000731904 agree True
+16 E|M|^2 = 0.656250 ratio to E|A|^2 = 0.363636
+32 E|M|^2 = 1.519991 ratio to E|A|^2 = 0.780186
+64 E|M|^2 = 2.167303 ratio to E|A|^2 = 1.090909
+128 E|M|^2 = 2.558251 ratio to E|A|^2 = 1.281286
+256 E|M|^2 = 2.772478 ratio to E|A|^2 = 1.386828
+512 E|M|^2 = 2.884539 ratio to E|A|^2 = 1.442423
+1024 E|M|^2 = 2.941839 ratio to E|A|^2 = 1.470959
+8192 E|M|^2 = 2.992683 ratio to E|A|^2 = 1.496342
+limit of the ratio 3/2

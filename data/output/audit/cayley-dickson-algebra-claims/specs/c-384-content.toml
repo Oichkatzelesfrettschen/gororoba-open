@@ -1,5 +1,5 @@
 claim_id = "C-384"
 expected_statement = "Jordan identity: a^2(ba) = (a^2 b)a holds universally at all CD dimensions 4-128. This follows from flexibility (C-376): in any flexible algebra, a^2(ba) = (a^2 b)a. Exact to machine precision (diffs < 3e-12) at all dims."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v56.py`, `data/csv/cd_algebraic_experiments_v56.json`"
-statement = "Jordan identity: a^2(ba) = (a^2 b)a holds universally at all CD dimensions 4-128. This follows from flexibility (C-376) with the quadratic identity; flexibility alone does not suffice. Exact to machine precision (diffs < 3e-12) at all dims."
+statement = "Jordan identity: a^2(ba) = (a^2 b)a holds universally at all CD dimensions 4-128. This follows from flexibility (C-376) with the quadratic identity; flexibility alone does not suffice."
 where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/further_checks.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

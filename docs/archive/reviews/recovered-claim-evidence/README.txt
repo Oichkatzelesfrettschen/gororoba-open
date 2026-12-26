@@ -24,6 +24,21 @@ clause in 28. Taken over: 27, of which nine were recomputed with separate code (
 from the retained figures or in further_checks.script.txt. Boundary: C-284, whose 1/sqrt(D/2) is stated as an approximation
 and lies 9 to 14 percent low.
 
+Second reader in the review order: opencode/flint-v1.1-free on db89afa93 (fix first); the paid row and big-pickle had no
+allowance left.
+
+6. 62 corrected statements are wrong. Refuted: the reader took the notes of verdicts.tsv, which describe the old statement,
+   as faults of the new one; for C-205 it calls "for generic pairs" wrong because the note reads "for generic pairs only".
+   A check of every figure of the 271 statements against the files they cite followed from it. It found figures of lost
+   runs that no file holds: seven more statements lose or replace them (C-194, C-195, C-239, C-291, C-320, C-326, C-384),
+   C-271, C-352, C-382 and C-383 cite the file that holds theirs, and 24 claims move from "holds" to "correct". The sizes
+   of violations are recomputed with their definition (violation_sizes), and the Moufang ratio is counted exactly
+   (moufang_exact), which replaces an unretained 1.466 at 1024 by 1.4710.
+7. Nine corrections have no row in verdicts.tsv. Boundary: they belong to cayley-dickson-recovered-reruns, to
+   staples-cluster-bootstrap and to C-400, as source-map.toml states.
+8. Six claims are not rerun and five are refuted. Boundary: this is the result; they change status in the registry.
+9. 542 paths of the old locators are absent. Boundary: their absence is the reason for the corrections.
+
 The Advisor on 7a73e671f set four points on the verdicts. Fixed in bed362de8: figures without a stated definition were tried
 under several readings, so C-150 and C-372 hold with their definition named and C-192 is not rerun; each figure that differs
 carries the disposition of its claim; the rate at which the second reader overturned the first pass is stated.

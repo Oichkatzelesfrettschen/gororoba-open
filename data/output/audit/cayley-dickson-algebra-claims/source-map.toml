@@ -21,7 +21,7 @@ sha256 = "b449d42e9f6bd0db31c29b007f63911285f029923f59a6f9f107c97e8718b1c8"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/corrected-statements.tsv"
-sha256 = "bc1f09ebb30ff05fc1aa81d592427df68581b77410601003452084844525b89f"
+sha256 = "29fe05151280f7f77b8cf00b4a8b26347ddf736a525bbf7e8765ea1e2dce4bac"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/exact_structures.script.txt"
@@ -54,6 +54,14 @@ sha256 = "9c2f117704404609fcc0678cfd56ac7284eab4307e9afe90f96c8e645f0bbd76"
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/last_group.script.txt"
 sha256 = "8e33f136dbba70784e719eba14f35ec490e15f9eb79bf45640d51a5ff300db86"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/moufang_exact.script.txt"
+sha256 = "2d2c5518d6f4eba11c32bebd59c32f54ca07804bac7c8986da9b5f7467bf9cac"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/moufang_exact.txt"
+sha256 = "70d71f0e9714a3eca316df300ffed5a78a8be7ddb2d012bcbf28010dd845fcd4"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/norm_tensor.script.txt"
@@ -93,7 +101,15 @@ sha256 = "1a956a3ea0afd30546fa702bfdbebc26fa5719549333955e23c6671ed28925bc"
 
 [[input]]
 path = "data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
-sha256 = "e57a9e261bbe86f7e6cf9a512a3dc0e1e2b1025a61305ac65b93fa00d30beeae"
+sha256 = "cd38837dc42655475587c927946ff748e8723bb5cd2af338922d514844de031f"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.script.txt"
+sha256 = "26ce95d9f757261829ed4abdbf9ee2e55eb397f1663984900b6e1b4d383d35c8"
+
+[[input]]
+path = "data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt"
+sha256 = "bf7e75c7659b70447343bc50a7c40d9ebc0858da9b402b2ed0fe4b24259b9f1e"
 
 [[method]]
 name = "identity census"
@@ -134,9 +150,19 @@ name = "further checks"
 file = "further_checks.script.txt"
 basis = "Figures of the corrected statements that no other file holds, and two commutative algebras that are flexible and not Jordan. Written after the second reader named them."
 
+[[method]]
+name = "violation sizes"
+file = "violation_sizes.script.txt"
+basis = "Sizes of identity violations for standard normal entries and unit vectors, for claims that quote such sizes. The prediction, means within a factor of 2 of the old figures, failed for the absolute sizes; those statements carry the new figures and their definition."
+
+[[method]]
+name = "exact Moufang mean"
+file = "moufang_exact.script.txt"
+basis = "Integer count over basis elements at 8, 16, 32, 64 and 128; the polynomial of degree 4 through these five values gives the count at 256. For larger dimensions the formula is an extrapolation and not a proof."
+
 [specs]
 folder = "specs"
-basis = "One content correction for each claim that keeps its status: 204 that hold, 58 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
+basis = "One content correction for each claim that keeps its status: 180 that hold, 82 with a corrected statement, C-075, C-082, C-096 and C-099 of cayley-dickson-recovered-reruns, C-400, and the four claims of staples-cluster-bootstrap. A claim whose main statement holds is corrected in place, since the correction keeps the old text in the revision log; a refuted claim changes status."
 
 [review]
 first_pass = "The author marked 234 claims as holding."

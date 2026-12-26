@@ -1,5 +1,5 @@
 claim_id = "C-121"
 expected_statement = "Multi-seed bootstrap: Moufang ratio converges to M_inf = 1.519 +/- 0.013, consistent with 3/2 (1.5 sigma), INCONSISTENT with pi/2 (4.1 sigma). Corrects C-113."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v12.py`, `data/csv/cd_algebraic_experiments_v12.json`"
-statement = "Multi-seed bootstrap: Moufang ratio converges to M_inf = 1.519 +/- 0.013, consistent with 3/2 (1.5 sigma), INCONSISTENT with pi/2 (4.1 sigma). Corrects C-113."
-where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "The Moufang ratio E|a(b(ac)) - ((ab)a)c|^2 / E|A(a,b,c)|^2 for unit vectors is exactly 3(D-4)(D-8) / (2(D+2)(D+6)) at D = 8, 16, 32, 64, 128 and 256. The formula gives 1.4710 at 1024 and tends to 3/2, not to pi/2. Corrects C-113."
+where_stated = "data/output/audit/cayley-dickson-algebra-claims/figures.json; data/output/audit/cayley-dickson-algebra-claims/figures-compared.tsv; data/output/audit/cayley-dickson-algebra-claims/moufang_exact.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"

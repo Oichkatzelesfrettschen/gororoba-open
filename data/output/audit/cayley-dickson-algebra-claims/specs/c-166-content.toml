@@ -1,5 +1,5 @@
 claim_id = "C-166"
 expected_statement = "The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through 512. This is universal: CD algebras are flexible. Max residual < 5e-16 everywhere."
 expected_where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v20.py`, `data/csv/cd_algebraic_experiments_v20.json`"
-statement = "The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through 512. This is universal: CD algebras are flexible. Max residual < 5e-16 everywhere."
-where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
+statement = "The flexible identity (ab)a = a(ba) holds EXACTLY (machine epsilon) at ALL CD dimensions through 512. This is universal: CD algebras are flexible."
+where_stated = "crates/cd_kernel/tests/cayley_dickson_identity_census.rs; data/output/audit/cayley-dickson-algebra-claims/violation_sizes.txt; data/output/audit/cayley-dickson-algebra-claims/verdicts.tsv"
