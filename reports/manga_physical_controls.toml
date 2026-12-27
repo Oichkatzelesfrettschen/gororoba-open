@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "MaNGA halo predictions and correlated velocity controls"
+baseline = "57eef5744a43fb28da0e7bc5e5ca122f747ac67c"
+scope = "Prospective controls on previously inspected survey data. The split tests transfer between targets within the same archive."
+commands = [
+  "cargo test --locked -p manga_experiments --example physical_controls",
+  "cargo run --locked -p manga_experiments --example physical_controls",
+]
+
+[inputs]
+curves = "data/external/manga/rotcurves/manga_rotcurves_all.csv"
+curves_sha256 = "c5e842c4e8f28e8b55e03c8bea27c33567307ad3fa8b14036a9d9bf451387310"
+selection = "data/external/manga/dapall_selection.csv"
+selection_sha256 = "53d10bde89d6dd38e64c1c06c37378dc2881ef466699a4463311876d1fb5dbf1"
+inventory = """
+The exploratory identifier join finds 7025 plate-IFU keys and 6918 MaNGA IDs in the master.
+The b, c, d, e and e2 files contain 1362, 1345, 1365, 854 and 63 plate-IFU keys respectively.
+Every key already occurs in the master. These files supply zero new targets.
+"""
+
+[design]
+selection = """
+Use the first eligible plate-IFU in lexical order per MaNGA ID. Require at least eight
+distinct positive radii with finite velocities and positive measured errors. Sort by radius.
+Use the z=0 Moster grid for log stellar mass at least 7 and require the log stellar to halo
+mass ratio in [-4.1,-1.3]. Assign IDs with 64-bit FNV-1a modulo five equal to zero to
+testing. Keep the remaining IDs for training. The target is the sampling unit throughout.
+"""
+models = """
+Hold M200, r200, the radius of density slope -2 and all measured radii fixed across NFW
+and DC14. Normalize each enclosed mass to M200 at r200. Use the same inverse variance
+weights from velocity errors in km/s. The training mean of target-specific weighted
+velocity offsets supplies one fixed additive correction per profile. Predict test velocities
+without fitting to them. Compare per-target weighted RMS errors in km/s and take a paired
+999-draw target bootstrap percentile interval for the mean DC14 minus NFW difference.
+"""
+phase = """
+For a separate residual diagnostic, refit one weighted velocity offset per target and
+profile on all observed radii in every real and simulated curve. Hold the mass prior fixed.
+Project residual velocities with the same weights on seven complex harmonics at
+2 pi j r / (7 r_s,NFW), j=1 through 7. Average unit phases over test IDs. Use the maximum
+resultant length over all seven modes per profile. Recompute the maximum in each draw.
+"""
+noise = """
+Add independent Gaussian measurement noise with the observed errors plus a stationary
+Gaussian process with exponential covariance at the observed radii. Use lengths 1, 3
+and 10 kpc. Set its marginal scale to the training median of per-target unweighted RMS
+residuals pooled across profiles after fitting the local offset. This is a stress test.
+It can absorb model error and double count measurement scatter. The fixed additive
+offset projection cancels each generating profile exactly in the synthetic residual.
+Use 199 simulated maxima per length and rank by (1 + count at least observed) / 200.
+Use 40 further independent noise draws per length, each paired with a cosine injection
+of three times that scale at mode seven before the offset refit. Use ChaCha20 seed 434.
+"""
+
+[predictions]
+transfer = "The mean paired test error difference is negative. A nonnegative mean refutes the direction. An interval containing zero leaves the preference unresolved."
+phase = "The NFW maximum exceeds the simulated 95th percentile at all three lengths. Any tail rank above 0.05 refutes this prediction. DC14 is a sensitivity check."
+controls = "At each length, at most 6 of 40 zero controls and at least 32 of 40 injected controls have tail rank at most 0.05. Failure suspends the phase interpretation."
+checks = "Both enclosed masses agree with M200 within relative tolerance 1e-8. A shared ID, unequal support, undefined phase or failed mass check invalidates the comparison."
+limits = """
+The three intervening maps are the stellar mass prior, the profile to speed conversion
+and the harmonic projection after the offset fit. The comparison omits disk and gas masses,
+beam and inclination uncertainties and correlations between targets. A small rank challenges
+the specified noise family. It cannot identify a physical cause or an algebra. New targets
+and independently measured covariance are required for external validation.
+"""
