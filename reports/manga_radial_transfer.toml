@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "Which radial harmonics survive a fitted velocity offset?"
+design = "Prospective geometry and transfer diagnostics on the internal MaNGA test targets defined in manga_physical_controls.toml."
+commands = [
+  "cargo test --locked -p manga_experiments --example radial_transfer",
+  "cargo run --locked -p manga_experiments --example radial_transfer > data/results/e202/radial_transfer.csv",
+]
+
+[inputs]
+curves = "data/external/manga/rotcurves/manga_rotcurves_all.csv"
+curves_sha256 = "c5e842c4e8f28e8b55e03c8bea27c33567307ad3fa8b14036a9d9bf451387310"
+selection = "data/external/manga/dapall_selection.csv"
+selection_sha256 = "53d10bde89d6dd38e64c1c06c37378dc2881ef466699a4463311876d1fb5dbf1"
+
+[predictions]
+rank = "The median effective rank of the 14 columns is below seven at a relative singular value cutoff of 0.001. A median of seven or more refutes this."
+offset = "The median surviving energy fraction of mode one is smaller than that of mode seven. Equality or reversal refutes the ordering."
+confusion = "For mode one, the median fraction of residual energy reproducible by the best competing single mode exceeds 0.90. A value at or below 0.90 refutes this."
+decoder = "The direct weighted Fourier maximum recovers the wrong mode for more than half of the mode-one injections. A wrong-mode fraction at or below one half refutes this."
+controls = "A uniformly sampled full period with equal errors recovers all 14 directions and every injected mode. A duplicate pair has indistinguishable projections and loses two directions."
+
+[method]
+weights = """
+Use one curve per held-out ID and preserve each measured radius and reported velocity error.
+Normalize inverse velocity variances to sum to one per ID. At each of the seven wavenumbers
+2 pi j / 7 on r / r_s,NFW, inject unit sine and cosine separately before refitting the offset.
+The response paired with an uninjected curve is exactly the template minus its weighted mean.
+Multiply each row by the square root of its normalized weight. The sum of squares for each
+column pair before projection is one. Its remaining sum measures the energy fraction averaged
+over phase relative to the input average. Its smaller squared singular value measures the
+least residual energy across unit-amplitude phases.
+"""
+rank = """
+Use one-sided Jacobi singular values per target. Count values above 1e-8 and 0.001 times
+the largest and report the ratio of largest to smallest retained at each cutoff. The rank
+is at most min(14, radii minus one). For each mode measure the fraction of its remaining
+energy outside the span of all other modes retained at the global 1e-8 cutoff.
+"""
+transfer = """
+Fit each competing sine and cosine pair by orthogonal projection using the same 1e-8
+cutoff. Divide captured energy summed over the two injections by their total residual
+energy. Report the median for each ordered pair and the median of each target's largest
+off-diagonal fraction. Separately select the largest raw weighted Fourier magnitude for
+each injected quadrature. Count ties within 1e-10 of the maximum relative to that maximum
+as ambiguous. Count a unique off-diagonal winner as wrong. Give targets equal weight.
+"""
+limit = """
+The maps are the stellar-to-halo radius prior, the sampling and offset projection, and
+the Fourier readout. Singular directions can mix several modes. A nearly copied waveform
+or a biased readout need not imply an exactly absent mode. These paired responses cancel
+the measured velocities. They isolate sampling and fitting effects and give neither
+physical amplitudes nor recovery rates under fresh noise.
+"""
