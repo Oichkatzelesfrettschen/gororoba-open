@@ -10,7 +10,7 @@ use std::f64::consts::PI;
 // ---------------------------------------------------------------------------
 
 /// Gravitational constant in kpc (km/s)^2 / M_sun.
-pub const G_KPC_KMS2: f64 = 4.301e-3;
+pub const G_KPC_KMS2: f64 = 4.302e-6;
 
 /// Planck 2018 matter fraction.
 pub const OMEGA_M: f64 = 0.315;
@@ -132,6 +132,19 @@ pub fn generate_synthetic_galaxy(
     noise_frac: f64,
     seed: u64,
 ) -> SyntheticGalaxy {
+    galaxy_with_fit_errors(log_m200, z, n_points, noise_frac, noise_frac, seed)
+}
+
+/// The velocity perturbation and the fit uncertainty have separate scales.
+/// Holding the latter fixed preserves the radial weights when noise is removed.
+pub(crate) fn galaxy_with_fit_errors(
+    log_m200: f64,
+    z: f64,
+    n_points: usize,
+    noise_frac: f64,
+    fit_error_frac: f64,
+    seed: u64,
+) -> SyntheticGalaxy {
     let m200 = 10.0_f64.powf(log_m200);
     let params = cosmology_core::nfw_utils::nfw_params_from_mass(m200, z);
     let r_s = params.r_s_kpc;
@@ -150,7 +163,7 @@ pub fn generate_synthetic_galaxy(
         let v_model = nfw_v_circ(r, m200, z);
         let noise = noise_frac * v_model * normal.sample(&mut rng);
         let v_obs = (v_model + noise).max(1.0);
-        let v_err = (noise_frac * v_model).max(1.0);
+        let v_err = (fit_error_frac * v_model).max(1.0);
         curve.push(RotationPoint {
             r_kpc: r,
             v_obs,
@@ -287,4 +300,11 @@ mod tests {
         let v = vec![1.0, -1.0, 1.0, -1.0];
         assert!((rms(&v) - 1.0).abs() < 1e-12);
     }
+}
+
+#[test]
+fn solar_mass_and_kiloparsec_velocity_scale() {
+    let halo = cosmology_core::nfw_utils::nfw_params_from_mass(1e12, 0.0);
+    let speed = nfw_v_circ(halo.r200_kpc, 1e12, 0.0);
+    assert!((100.0..220.0).contains(&speed), "{speed} km/s");
 }

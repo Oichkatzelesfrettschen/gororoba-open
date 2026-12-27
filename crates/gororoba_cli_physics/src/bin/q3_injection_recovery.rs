@@ -1,24 +1,11 @@
-//! F2: Q3 mass-quartile injection recovery validation.
-//!
-//! The Q3 mass quartile (log M200 = 11.54--12.07, N=1749) shows anomalous
-//! SNR=3.60 with only 6 valid x-bins at x=0.50--0.74.  This binary tests
-//! whether the stacking-Fourier pipeline can actually *detect* an injected
-//! signal with so few bins, or whether the Q3 "detection" is a sparse-bin
-//! artifact.
-//!
-//! Method:
-//! 1. Sort galaxies by log(M200), extract Q3 (50th--75th percentile)
-//! 2. Stack Q3 baseline and compute SNR (should reproduce 3.60)
-//! 3. Inject signal at alpha_zd = {0.001, 0.004, 0.01} into Q3
-//! 4. Measure delta_SNR = SNR(injected) - SNR(baseline)
-//! 5. Bootstrap 200x to get 95% CI on delta_SNR
-//! 6. Compare with Q1 control (19 valid bins) and synthetic-6-bin Q1
-//!
-//! Detection (genuine sensitivity): delta_SNR > 2.0 at alpha_zd=0.004
-//! Failure (artifact): delta_SNR < 0.5 (pipeline blind at 6 bins)
-//!
-//! Reference: E-202
+//! E-202 measures the response of stacked velocity residuals to an injection.
+//! Each quartile uses adaptive support and the same two fixed sets of six
+//! and sixteen Q3 coordinates. A bootstrap draw repeats whole targets.
+//! Multiplicity weights the stack while distinct targets determine support.
+//! Fixed intervals condition on draws that cover every requested bin.
+//! The physical origin of the Q3 peak remains open.
 
+use anyhow::{Context, ensure};
 use clap::Parser;
 use cosmology_core::{
     harmonic_stacking::{
@@ -30,7 +17,10 @@ use cosmology_core::{
 use data_core::catalogs::manga::{parse_manga_dapall_csv, parse_manga_rotcurves};
 use rand::prelude::*;
 use rand_chacha::ChaCha8Rng;
-use std::{f64::consts::PI, path::PathBuf};
+use std::{
+    collections::{HashMap, HashSet},
+    path::PathBuf,
+};
 
 const G_KPC_KMS2: f64 = 4.302e-6;
 
@@ -67,90 +57,325 @@ struct Cli {
     #[arg(long, default_value_t = 42)]
     seed: u64,
 
-    #[arg(long, default_value = "data/results/e202/q3_injection_recovery.csv")]
+    #[arg(
+        long,
+        default_value = "data/results/e202/q3_injection_recovery_distinct.csv"
+    )]
     out_csv: PathBuf,
 }
 
 struct GalaxyWithMass {
+    plateifu: String,
     log_m200: f64,
     residuals: NormalizedResiduals,
 }
 
-/// Compute SNR from a stacking result: sqrt(max_power) / rms.
-fn compute_snr(
-    residuals: &[NormalizedResiduals],
-    config: &StackingConfig,
-    wavenumbers: &[f64],
-) -> (f64, f64, usize) {
-    let result = stack_residuals(residuals, config);
-    let (power, _) = fourier_at_wavenumbers(
-        &result.x_grid,
-        &result.delta_stack,
-        &result.n_contributing,
-        config.min_galaxies_per_bin,
-        wavenumbers,
-    );
-    let max_power = power.iter().copied().fold(0.0_f64, f64::max);
-    let snr = if result.rms_residual > 0.0 {
-        max_power.sqrt() / result.rms_residual
-    } else {
-        0.0
-    };
-    let n_valid = result
-        .n_contributing
-        .iter()
-        .filter(|&&n| n >= config.min_galaxies_per_bin)
-        .count();
-    (snr, result.rms_residual, n_valid)
+#[derive(Debug)]
+struct Measurement {
+    support: Vec<(usize, f64)>,
+    modes: Vec<f64>,
+    snr: f64,
 }
 
-/// Compute per-mode SNR from stacking result.
-fn compute_per_mode_snr(
-    residuals: &[NormalizedResiduals],
+/// Count each target once per bin. Discard a draw if the stack accepts fewer
+/// visits than the closed radial intervals predict for any bin.
+fn distinct_counts(
+    curves: &[NormalizedResiduals],
+    grid: &[f64],
+    observations: &[usize],
+) -> Option<Vec<usize>> {
+    let mut bins = vec![(HashSet::new(), 0_usize); grid.len()];
+    for curve in curves {
+        let first = curve.points.first()?;
+        let last = curve.points.last()?;
+        let start = grid.partition_point(|&x| x < first.x);
+        let end = grid.partition_point(|&x| x <= last.x);
+        for (ids, visits) in bins.get_mut(start..end)? {
+            ids.insert(curve.name.as_str());
+            *visits += 1;
+        }
+    }
+    if !bins.iter().map(|(_, visits)| visits).eq(observations) {
+        return None;
+    }
+    Some(bins.iter().map(|(ids, _)| ids.len()).collect())
+}
+
+/// Fourier amplitudes and centered RMS use the same measured bins.
+/// The fixed mask checks the index and coordinate together so a new grid
+/// with the same bin count cannot substitute for matched support.
+fn measure(
+    curves: &[NormalizedResiduals],
     config: &StackingConfig,
-    wavenumbers: &[f64],
-) -> Vec<f64> {
-    let result = stack_residuals(residuals, config);
-    let (power, _) = fourier_at_wavenumbers(
-        &result.x_grid,
-        &result.delta_stack,
-        &result.n_contributing,
-        config.min_galaxies_per_bin,
-        wavenumbers,
-    );
-    power
-        .iter()
-        .map(|&p| {
-            if result.rms_residual > 0.0 {
-                p.sqrt() / result.rms_residual
-            } else {
-                0.0
+    fixed: Option<&[(usize, f64)]>,
+) -> Option<Measurement> {
+    let stack = stack_residuals(curves, config);
+    if stack.n_galaxies != curves.len() {
+        return None;
+    }
+    let minimum = config.min_galaxies_per_bin;
+    let distinct = distinct_counts(curves, &stack.x_grid, &stack.n_contributing)?;
+    let support: Vec<_> = match fixed {
+        Some(mask) => {
+            if !matches!(mask.len(), 6 | 16) {
+                return None;
             }
-        })
-        .collect()
+            for (index, &(i, x)) in mask.iter().enumerate() {
+                if i != index || stack.x_grid.get(i) != Some(&x) || distinct[i] < minimum {
+                    return None;
+                }
+            }
+            mask.to_vec()
+        }
+        None => stack
+            .x_grid
+            .iter()
+            .copied()
+            .enumerate()
+            .filter(|&(i, _)| distinct[i] >= minimum)
+            .collect(),
+    };
+    if support.len() < 3 {
+        return None;
+    }
+    let mut counts = vec![0; config.n_grid];
+    for &(i, _) in &support {
+        counts[i] = distinct[i];
+    }
+    let values: Vec<_> = support.iter().map(|&(i, _)| stack.delta_stack[i]).collect();
+    let n = values.len() as f64;
+    let mean = values.iter().sum::<f64>() / n;
+    let rms = (values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / n).sqrt();
+    if !rms.is_finite() || rms < 1e-10 {
+        return None;
+    }
+    let (power, _) = fourier_at_wavenumbers(
+        &stack.x_grid,
+        &stack.delta_stack,
+        &counts,
+        minimum,
+        &config.cd_params.predicted_wavenumbers(),
+    );
+    let modes: Vec<_> = power.into_iter().map(|p| p.sqrt() / rms).collect();
+    if modes.iter().any(|v| !v.is_finite()) {
+        return None;
+    }
+    let snr = modes.iter().copied().reduce(f64::max)?;
+    Some(Measurement {
+        support,
+        modes,
+        snr,
+    })
 }
 
-/// Bootstrap resample: draw n galaxies with replacement.
-fn bootstrap_sample(
-    galaxies: &[NormalizedResiduals],
-    rng: &mut ChaCha8Rng,
-) -> Vec<NormalizedResiduals> {
-    let n = galaxies.len();
-    (0..n)
-        .map(|_| {
-            let idx = rng.random_range(0..n);
-            galaxies[idx].clone()
-        })
-        .collect()
+fn pair(
+    curves: &[NormalizedResiduals],
+    config: &StackingConfig,
+    fixed: Option<&[(usize, f64)]>,
+    alpha: f64,
+) -> Option<(Measurement, Measurement)> {
+    let base = measure(curves, config, fixed)?;
+    let injected = inject_zd_signal(curves, alpha, config.cd_params.cd_dim);
+    let after = measure(&injected, config, fixed)?;
+    (base.support == after.support).then_some((base, after))
+}
+
+/// Each MaNGA object can have several observations. Preserve first-observation
+/// order so a catalog with unique objects replays the historical random draws.
+fn clusters<'a>(names: impl Iterator<Item = &'a str>) -> Vec<Vec<usize>> {
+    let mut ids = HashMap::new();
+    let mut groups: Vec<Vec<usize>> = Vec::new();
+    for (i, name) in names.enumerate() {
+        let group = ids.entry(name).or_insert_with(|| {
+            groups.push(Vec::new());
+            groups.len() - 1
+        });
+        groups[*group].push(i);
+    }
+    groups
+}
+
+/// Keep the observation-rank boundaries. A target takes the quartile of its
+/// first visit in mass and Plate-IFU order, including visits across a boundary.
+fn quartile_indices(galaxies: &mut [GalaxyWithMass]) -> anyhow::Result<[Vec<usize>; 2]> {
+    let size = galaxies.len() / 4;
+    ensure!(size >= 3, "insufficient observations for quartile stacks");
+    galaxies.sort_by(|a, b| {
+        a.log_m200
+            .total_cmp(&b.log_m200)
+            .then_with(|| a.plateifu.cmp(&b.plateifu))
+    });
+    let mut rank = 0;
+    let mut selected = [Vec::new(), Vec::new()];
+    for group in clusters(galaxies.iter().map(|g| g.residuals.name.as_str())) {
+        let first = &galaxies[group[0]];
+        ensure!(
+            group
+                .iter()
+                .all(|&i| galaxies[i].log_m200 == first.log_m200),
+            "conflicting halo masses for target {}",
+            first.residuals.name
+        );
+        let quartile = rank / size;
+        rank += group.len();
+        if matches!(quartile, 0 | 2) {
+            selected[quartile / 2].extend(group);
+        }
+    }
+    ensure!(
+        selected.iter().all(|q| q.len() >= 3),
+        "empty or undersized quartile"
+    );
+    Ok(selected)
+}
+
+#[derive(Default)]
+struct Bootstrap {
+    deltas: Vec<f64>,
+    same_support: usize,
+}
+
+impl Bootstrap {
+    fn interval(&mut self) -> Option<[f64; 3]> {
+        let n = self.deltas.len();
+        if n < 10 {
+            return None;
+        }
+        self.deltas.sort_by(f64::total_cmp);
+        // Hyndman-Fan type 7 interpolates between adjacent order statistics.
+        Some([0.5, 0.025, 0.975].map(|q| {
+            let h = (n - 1) as f64 * q;
+            let a = self.deltas[h.floor() as usize];
+            let b = self.deltas[h.ceil() as usize];
+            a + h.fract() * (b - a)
+        }))
+    }
+}
+
+struct Arm<'a> {
+    quartile: &'static str,
+    curves: &'a [NormalizedResiduals],
+    fixed: Option<&'a [(usize, f64)]>,
+    seed: u64,
+}
+
+impl Arm<'_> {
+    fn record(
+        &self,
+        config: &StackingConfig,
+        alpha: f64,
+        requested: usize,
+    ) -> anyhow::Result<Vec<String>> {
+        let label = match self.fixed {
+            Some(mask) if mask.len() == 16 => "matched_q3_16bin",
+            Some(_) => "matched_q3",
+            None => "standard",
+        };
+        let (base, after) = pair(self.curves, config, self.fixed, alpha)
+            .with_context(|| format!("{} {label} lacks usable paired support", self.quartile))?;
+        let groups = clusters(self.curves.iter().map(|curve| curve.name.as_str()));
+        let contributors = groups
+            .iter()
+            .filter(|group| {
+                group.iter().any(|&i| {
+                    let points = &self.curves[i].points;
+                    base.support
+                        .iter()
+                        .any(|&(_, x)| points[0].x <= x && x <= points[points.len() - 1].x)
+                })
+            })
+            .count();
+        ensure!(
+            contributors >= config.min_galaxies_per_bin,
+            "insufficient distinct contributing galaxies"
+        );
+        let mut rng = ChaCha8Rng::seed_from_u64(self.seed);
+        let mut boot = Bootstrap::default();
+        for _ in 0..requested {
+            let mut sample = Vec::with_capacity(self.curves.len());
+            for _ in 0..groups.len() {
+                let selected = &groups[rng.random_range(0..groups.len())];
+                sample.extend(selected.iter().map(|&i| self.curves[i].clone()));
+            }
+            if let Some((before, injected)) = pair(&sample, config, self.fixed, alpha) {
+                boot.same_support += usize::from(before.support == base.support);
+                boot.deltas.push(injected.snr - before.snr);
+            }
+        }
+        let delta = after.snr - base.snr;
+        let interval = boot.interval();
+        let response = match interval {
+            Some([_, lo, _]) if lo > 0.0 && delta > 0.0 => "increase",
+            Some([_, _, hi]) if hi < 0.0 && delta < 0.0 => "decrease",
+            Some(_) => "unresolved",
+            None => "inconclusive",
+        };
+        eprintln!(
+            "{} {label} alpha={alpha:.3} bins={} delta_SNR={delta:.6} bootstrap={}/{requested} response={response}",
+            self.quartile,
+            base.support.len(),
+            boot.deltas.len()
+        );
+        let mut record = vec![
+            self.quartile.to_string(),
+            label.to_string(),
+            format!("{alpha:.6}"),
+            base.snr.to_string(),
+            after.snr.to_string(),
+            delta.to_string(),
+            base.support.len().to_string(),
+        ];
+        record.extend(match interval {
+            Some(values) => values.map(|v| v.to_string()),
+            None => std::array::from_fn(|_| "NA".to_string()),
+        });
+        record.extend(base.modes.iter().chain(&after.modes).map(f64::to_string));
+        record.extend([
+            groups.len().to_string(),
+            base.support
+                .iter()
+                .map(|(i, _)| i.to_string())
+                .collect::<Vec<_>>()
+                .join("|"),
+            base.support
+                .iter()
+                .map(|(_, x)| x.to_string())
+                .collect::<Vec<_>>()
+                .join("|"),
+            requested.to_string(),
+            boot.deltas.len().to_string(),
+            response.to_string(),
+            contributors.to_string(),
+            self.curves.len().to_string(),
+            boot.same_support.to_string(),
+        ]);
+        Ok(record)
+    }
+}
+
+fn validate(cli: &Cli) -> anyhow::Result<()> {
+    gororoba_cli_physics::check_distinct_paths(&cli.out_csv, &cli.rotcurves)?;
+    gororoba_cli_physics::check_distinct_paths(&cli.out_csv, &cli.dapall)?;
+    ensure!(cli.min_points > 0, "a rotation curve needs measured points");
+    ensure!(
+        cli.x_min >= 0.0 && cli.x_max.is_finite() && cli.x_max > cli.x_min,
+        "the radial grid needs finite, nonnegative, increasing limits"
+    );
+    ensure!(
+        cli.cd_dim == 16,
+        "the registered D16 controls require cd_dim=16"
+    );
+    Ok(())
 }
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
+    validate(&cli)?;
 
     eprintln!("Loading MaNGA rotation curves...");
     let rotcurves = parse_manga_rotcurves(&cli.rotcurves).map_err(|e| anyhow::anyhow!(e))?;
     let dapall = parse_manga_dapall_csv(&cli.dapall).map_err(|e| anyhow::anyhow!(e))?;
-    let dapall_map: std::collections::HashMap<String, _> = dapall
+    let dapall_map: HashMap<String, _> = dapall
         .into_iter()
         .map(|e| (e.plateifu.clone(), e))
         .collect();
@@ -204,10 +429,17 @@ fn main() -> anyhow::Result<()> {
             .collect();
 
         if points.len() >= cli.min_points {
+            ensure!(!meta.mangaid.is_empty(), "missing MaNGA object identifier");
+            ensure!(
+                points.iter().all(|p| p.x.is_finite())
+                    && points.windows(2).all(|w| w[0].x < w[1].x),
+                "rotation curve radii must be finite and strictly increasing"
+            );
             galaxies.push(GalaxyWithMass {
+                plateifu: galaxy.plateifu.clone(),
                 log_m200,
                 residuals: NormalizedResiduals {
-                    name: galaxy.plateifu.clone(),
+                    name: meta.mangaid.clone(),
                     r_s_kpc: r_s,
                     points,
                 },
@@ -217,24 +449,19 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
-    let n_total = galaxies.len();
-    eprintln!("Normalized {} galaxies ({} skipped)", n_total, skipped);
+    eprintln!(
+        "Normalized {} observations ({} skipped)",
+        galaxies.len(),
+        skipped
+    );
+    let [q1, q3] = quartile_indices(&mut galaxies)?;
+    let q1_galaxies: Vec<NormalizedResiduals> =
+        q1.iter().map(|&i| galaxies[i].residuals.clone()).collect();
+    let q3_galaxies: Vec<NormalizedResiduals> =
+        q3.iter().map(|&i| galaxies[i].residuals.clone()).collect();
 
-    // Sort by log(M200) and extract quartiles
-    galaxies.sort_by(|a, b| a.log_m200.partial_cmp(&b.log_m200).unwrap());
-    let q_size = n_total / 4;
-
-    let q1_galaxies: Vec<NormalizedResiduals> = galaxies[..q_size]
-        .iter()
-        .map(|g| g.residuals.clone())
-        .collect();
-    let q3_galaxies: Vec<NormalizedResiduals> = galaxies[2 * q_size..3 * q_size]
-        .iter()
-        .map(|g| g.residuals.clone())
-        .collect();
-
-    let q3_log_m200_min = galaxies[2 * q_size].log_m200;
-    let q3_log_m200_max = galaxies[3 * q_size - 1].log_m200;
+    let q3_log_m200_min = galaxies[q3[0]].log_m200;
+    let q3_log_m200_max = galaxies[q3[q3.len() - 1]].log_m200;
     eprintln!(
         "Q3: N={}, log(M200)=[{:.2}, {:.2}]",
         q3_galaxies.len(),
@@ -244,245 +471,47 @@ fn main() -> anyhow::Result<()> {
     eprintln!("Q1 control: N={}", q1_galaxies.len());
 
     let cd_params = CdDimensionParams::new(cli.cd_dim);
-    let n_modes = cd_params.n_modes;
-    let wavenumbers: Vec<f64> = (1..=n_modes)
-        .map(|n| 2.0 * PI * n as f64 / n_modes as f64)
-        .collect();
-
     let config = StackingConfig {
         x_min: cli.x_min,
         x_max: cli.x_max,
         n_grid: 200,
         min_galaxies_per_bin: 3,
         inverse_variance_weighting: true,
-        cd_params: cd_params.clone(),
+        cd_params,
         exclude_psf_flagged: false,
     };
-
-    // Restricted config for synthetic-6-bin ablation: x_max=0.74
-    let config_6bin = StackingConfig {
-        x_max: 0.74,
-        ..config.clone()
-    };
-
-    // ---- Q3 baseline ----
-    let (q3_baseline_snr, q3_rms, q3_valid_bins) = compute_snr(&q3_galaxies, &config, &wavenumbers);
-    eprintln!(
-        "\nQ3 baseline: SNR={:.4}, RMS={:.6}, valid_bins={}",
-        q3_baseline_snr, q3_rms, q3_valid_bins
+    let q3 = measure(&q3_galaxies, &config, None).context("Q3 lacks usable radial support")?;
+    ensure!(
+        q3.support.len() >= 16
+            && q3
+                .support
+                .iter()
+                .take(16)
+                .enumerate()
+                .all(|(i, p)| i == p.0),
+        "Q3 has {} valid bins, the matched comparison requires bins 0 through 15",
+        q3.support.len()
     );
-
-    // ---- Q1 baseline ----
-    let (q1_baseline_snr, q1_rms, q1_valid_bins) = compute_snr(&q1_galaxies, &config, &wavenumbers);
-    eprintln!(
-        "Q1 baseline: SNR={:.4}, RMS={:.6}, valid_bins={}",
-        q1_baseline_snr, q1_rms, q1_valid_bins
-    );
-
-    // ---- Injection sweep ----
-    let alpha_zd_levels = [0.001, 0.004, 0.01];
-
-    struct InjectionResult {
-        alpha_zd: f64,
-        quartile: &'static str,
-        config_label: &'static str,
-        baseline_snr: f64,
-        injected_snr: f64,
-        delta_snr: f64,
-        n_valid_bins: usize,
-        per_mode_snr_baseline: Vec<f64>,
-        per_mode_snr_injected: Vec<f64>,
-        bootstrap_delta_snr_median: f64,
-        bootstrap_delta_snr_lo: f64,
-        bootstrap_delta_snr_hi: f64,
-    }
-
-    let mut results: Vec<InjectionResult> = Vec::new();
-
-    for &alpha_zd in &alpha_zd_levels {
-        // Q3 injection
-        let q3_injected = inject_zd_signal(&q3_galaxies, alpha_zd, cli.cd_dim);
-        let (q3_inj_snr, _, q3_inj_bins) = compute_snr(&q3_injected, &config, &wavenumbers);
-        let q3_delta = q3_inj_snr - q3_baseline_snr;
-
-        let q3_mode_base = compute_per_mode_snr(&q3_galaxies, &config, &wavenumbers);
-        let q3_mode_inj = compute_per_mode_snr(&q3_injected, &config, &wavenumbers);
-
-        eprintln!(
-            "\nQ3 alpha_zd={:.3}: SNR={:.4}, delta_SNR={:.4}, bins={}",
-            alpha_zd, q3_inj_snr, q3_delta, q3_inj_bins
-        );
-
-        // Bootstrap Q3
-        let mut rng = ChaCha8Rng::seed_from_u64(cli.seed);
-        let mut boot_deltas: Vec<f64> = Vec::with_capacity(cli.n_bootstrap);
-        let mut boot_success = 0usize;
-
-        for _ in 0..cli.n_bootstrap {
-            let sample = bootstrap_sample(&q3_galaxies, &mut rng);
-            let (base_snr, base_rms, base_bins) = compute_snr(&sample, &config, &wavenumbers);
-            if base_rms < 1e-10 || base_bins < 3 {
-                continue;
+    let q1_seed = cli.seed.wrapping_add(1000);
+    let mut records = Vec::new();
+    for alpha in [0.001, 0.004, 0.01] {
+        for (quartile, curves, seed) in [
+            ("Q3", &q3_galaxies, cli.seed),
+            ("Q1", &q1_galaxies, q1_seed),
+        ] {
+            for fixed in [None, Some(&q3.support[..6]), Some(&q3.support[..16])] {
+                let arm = Arm {
+                    quartile,
+                    curves,
+                    fixed,
+                    seed,
+                };
+                records.push(arm.record(&config, alpha, cli.n_bootstrap)?);
             }
-            let injected = inject_zd_signal(&sample, alpha_zd, cli.cd_dim);
-            let (inj_snr, _, _) = compute_snr(&injected, &config, &wavenumbers);
-            boot_deltas.push(inj_snr - base_snr);
-            boot_success += 1;
-        }
-
-        boot_deltas.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        let (median, lo, hi) = if boot_deltas.len() >= 10 {
-            let lo_idx = (boot_deltas.len() as f64 * 0.025) as usize;
-            let hi_idx =
-                (boot_deltas.len() as f64 * 0.975).min(boot_deltas.len() as f64 - 1.0) as usize;
-            let med_idx = boot_deltas.len() / 2;
-            (
-                boot_deltas[med_idx],
-                boot_deltas[lo_idx],
-                boot_deltas[hi_idx],
-            )
-        } else {
-            (q3_delta, q3_delta, q3_delta)
-        };
-
-        eprintln!(
-            "  Bootstrap ({}/{}): median={:.4}, 95% CI=[{:.4}, {:.4}]",
-            boot_success, cli.n_bootstrap, median, lo, hi
-        );
-
-        results.push(InjectionResult {
-            alpha_zd,
-            quartile: "Q3",
-            config_label: "standard",
-            baseline_snr: q3_baseline_snr,
-            injected_snr: q3_inj_snr,
-            delta_snr: q3_delta,
-            n_valid_bins: q3_inj_bins,
-            per_mode_snr_baseline: q3_mode_base.clone(),
-            per_mode_snr_injected: q3_mode_inj,
-            bootstrap_delta_snr_median: median,
-            bootstrap_delta_snr_lo: lo,
-            bootstrap_delta_snr_hi: hi,
-        });
-
-        // Q1 control injection
-        let q1_injected = inject_zd_signal(&q1_galaxies, alpha_zd, cli.cd_dim);
-        let (q1_inj_snr, _, q1_inj_bins) = compute_snr(&q1_injected, &config, &wavenumbers);
-        let q1_delta = q1_inj_snr - q1_baseline_snr;
-
-        let q1_mode_base = compute_per_mode_snr(&q1_galaxies, &config, &wavenumbers);
-        let q1_mode_inj = compute_per_mode_snr(&q1_injected, &config, &wavenumbers);
-
-        eprintln!(
-            "Q1 alpha_zd={:.3}: SNR={:.4}, delta_SNR={:.4}, bins={}",
-            alpha_zd, q1_inj_snr, q1_delta, q1_inj_bins
-        );
-
-        // Bootstrap Q1
-        let mut rng_q1 = ChaCha8Rng::seed_from_u64(cli.seed + 1000);
-        let mut boot_deltas_q1: Vec<f64> = Vec::with_capacity(cli.n_bootstrap);
-
-        for _ in 0..cli.n_bootstrap {
-            let sample = bootstrap_sample(&q1_galaxies, &mut rng_q1);
-            let (base_snr, base_rms, base_bins) = compute_snr(&sample, &config, &wavenumbers);
-            if base_rms < 1e-10 || base_bins < 3 {
-                continue;
-            }
-            let injected = inject_zd_signal(&sample, alpha_zd, cli.cd_dim);
-            let (inj_snr, _, _) = compute_snr(&injected, &config, &wavenumbers);
-            boot_deltas_q1.push(inj_snr - base_snr);
-        }
-
-        boot_deltas_q1.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        let (med_q1, lo_q1, hi_q1) = if boot_deltas_q1.len() >= 10 {
-            let lo_idx = (boot_deltas_q1.len() as f64 * 0.025) as usize;
-            let hi_idx = (boot_deltas_q1.len() as f64 * 0.975)
-                .min(boot_deltas_q1.len() as f64 - 1.0) as usize;
-            let med_idx = boot_deltas_q1.len() / 2;
-            (
-                boot_deltas_q1[med_idx],
-                boot_deltas_q1[lo_idx],
-                boot_deltas_q1[hi_idx],
-            )
-        } else {
-            (q1_delta, q1_delta, q1_delta)
-        };
-
-        results.push(InjectionResult {
-            alpha_zd,
-            quartile: "Q1",
-            config_label: "standard",
-            baseline_snr: q1_baseline_snr,
-            injected_snr: q1_inj_snr,
-            delta_snr: q1_delta,
-            n_valid_bins: q1_inj_bins,
-            per_mode_snr_baseline: q1_mode_base,
-            per_mode_snr_injected: q1_mode_inj,
-            bootstrap_delta_snr_median: med_q1,
-            bootstrap_delta_snr_lo: lo_q1,
-            bootstrap_delta_snr_hi: hi_q1,
-        });
-
-        // Synthetic-6-bin ablation: Q1 galaxies with x_max=0.74
-        let (q1_6bin_baseline_snr, _, q1_6bin_valid) =
-            compute_snr(&q1_galaxies, &config_6bin, &wavenumbers);
-        let q1_6bin_injected = inject_zd_signal(&q1_galaxies, alpha_zd, cli.cd_dim);
-        let (q1_6bin_inj_snr, _, _) = compute_snr(&q1_6bin_injected, &config_6bin, &wavenumbers);
-        let q1_6bin_delta = q1_6bin_inj_snr - q1_6bin_baseline_snr;
-
-        let q1_6bin_mode_base = compute_per_mode_snr(&q1_galaxies, &config_6bin, &wavenumbers);
-        let q1_6bin_mode_inj = compute_per_mode_snr(&q1_6bin_injected, &config_6bin, &wavenumbers);
-
-        eprintln!(
-            "Q1-6bin alpha_zd={:.3}: SNR={:.4}, delta_SNR={:.4}, bins={}",
-            alpha_zd, q1_6bin_inj_snr, q1_6bin_delta, q1_6bin_valid
-        );
-
-        results.push(InjectionResult {
-            alpha_zd,
-            quartile: "Q1",
-            config_label: "synthetic_6bin",
-            baseline_snr: q1_6bin_baseline_snr,
-            injected_snr: q1_6bin_inj_snr,
-            delta_snr: q1_6bin_delta,
-            n_valid_bins: q1_6bin_valid,
-            per_mode_snr_baseline: q1_6bin_mode_base,
-            per_mode_snr_injected: q1_6bin_mode_inj,
-            bootstrap_delta_snr_median: q1_6bin_delta,
-            bootstrap_delta_snr_lo: q1_6bin_delta,
-            bootstrap_delta_snr_hi: q1_6bin_delta,
-        });
-    }
-
-    // ---- Verdict ----
-    eprintln!("\n--- F2 Verdict ---");
-    let q3_004 = results
-        .iter()
-        .find(|r| r.quartile == "Q3" && (r.alpha_zd - 0.004).abs() < 1e-6);
-    if let Some(r) = q3_004 {
-        if r.delta_snr > 2.0 {
-            eprintln!(
-                "DETECTION: Q3 injection at 0.004 produces delta_SNR={:.4} > 2.0",
-                r.delta_snr
-            );
-            eprintln!("  Pipeline CAN detect signals at 6 bins; Q3 SNR=3.60 may be genuine");
-        } else if r.delta_snr < 0.5 {
-            eprintln!(
-                "ARTIFACT: Q3 injection at 0.004 produces delta_SNR={:.4} < 0.5",
-                r.delta_snr
-            );
-            eprintln!("  Pipeline is BLIND at 6 bins; Q3 SNR=3.60 is a sparse-bin artifact");
-        } else {
-            eprintln!(
-                "INCONCLUSIVE: Q3 injection at 0.004 produces delta_SNR={:.4} (0.5--2.0)",
-                r.delta_snr
-            );
         }
     }
 
-    // ---- Write CSV ----
-    let mut wtr = csv::Writer::from_path(&cli.out_csv)?;
-    wtr.write_record([
+    let mut headers = [
         "quartile",
         "config",
         "alpha_zd",
@@ -493,52 +522,208 @@ fn main() -> anyhow::Result<()> {
         "boot_median",
         "boot_lo_95",
         "boot_hi_95",
-        "mode1_base",
-        "mode2_base",
-        "mode3_base",
-        "mode4_base",
-        "mode5_base",
-        "mode6_base",
-        "mode7_base",
-        "mode1_inj",
-        "mode2_inj",
-        "mode3_inj",
-        "mode4_inj",
-        "mode5_inj",
-        "mode6_inj",
-        "mode7_inj",
-    ])?;
+    ]
+    .map(String::from)
+    .to_vec();
+    for suffix in ["base", "inj"] {
+        headers.extend((1..=config.cd_params.n_modes).map(|n| format!("mode{n}_{suffix}")));
+    }
+    headers.extend(
+        [
+            "n_galaxies",
+            "support_indices",
+            "support_x",
+            "n_bootstrap_requested",
+            "n_bootstrap_success",
+            "response",
+            "n_contributing_galaxies",
+            "n_observations",
+            "n_bootstrap_same_support",
+        ]
+        .map(String::from),
+    );
 
-    for r in &results {
-        let mut record: Vec<String> = vec![
-            r.quartile.to_string(),
-            r.config_label.to_string(),
-            format!("{:.6}", r.alpha_zd),
-            format!("{:.6}", r.baseline_snr),
-            format!("{:.6}", r.injected_snr),
-            format!("{:.6}", r.delta_snr),
-            format!("{}", r.n_valid_bins),
-            format!("{:.6}", r.bootstrap_delta_snr_median),
-            format!("{:.6}", r.bootstrap_delta_snr_lo),
-            format!("{:.6}", r.bootstrap_delta_snr_hi),
-        ];
-        for i in 0..7 {
-            record.push(format!(
-                "{:.6e}",
-                r.per_mode_snr_baseline.get(i).copied().unwrap_or(0.0)
-            ));
-        }
-        for i in 0..7 {
-            record.push(format!(
-                "{:.6e}",
-                r.per_mode_snr_injected.get(i).copied().unwrap_or(0.0)
-            ));
-        }
-        wtr.write_record(&record)?;
+    let mut wtr = csv::Writer::from_path(&cli.out_csv)?;
+    wtr.write_record(headers)?;
+    for record in records {
+        wtr.write_record(record)?;
+    }
+    wtr.flush()?;
+    eprintln!(
+        "Responses measure the change in SNR under injection. The physical origin remains open."
+    );
+    eprintln!("Results written to {:?}", cli.out_csv);
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fixture() -> (StackingConfig, Vec<NormalizedResiduals>) {
+        let config = StackingConfig {
+            x_min: 0.5,
+            x_max: 10.0,
+            n_grid: 200,
+            min_galaxies_per_bin: 3,
+            ..StackingConfig::default()
+        };
+        let curves = (0..8)
+            .map(|i| NormalizedResiduals {
+                name: format!("object-{i}"),
+                r_s_kpc: 1.0,
+                points: vec![
+                    NormalizedPoint {
+                        x: 0.5,
+                        delta_v: 0.01 * i as f64,
+                        delta_v_err: 0.1,
+                    },
+                    NormalizedPoint {
+                        x: 10.0,
+                        delta_v: 1.0,
+                        delta_v_err: 0.1,
+                    },
+                ],
+            })
+            .collect();
+        (config, curves)
     }
 
-    wtr.flush()?;
-    eprintln!("\nResults written to {:?}", cli.out_csv);
+    #[test]
+    fn matched_mask_uses_exact_coordinates_and_rejects_missing_support() {
+        let (config, mut curves) = fixture();
+        let full = measure(&curves, &config, None).unwrap();
+        let mask = &full.support[..6];
+        assert_eq!(full.support.len(), 200);
+        let matched = measure(&curves, &config, Some(mask)).unwrap();
+        assert_eq!(matched.support, mask);
+        assert_ne!(matched.snr.to_bits(), full.snr.to_bits());
+        assert!(measure(&curves, &config, Some(&mask[..5])).is_none());
+        let short = StackingConfig {
+            x_max: 0.74,
+            ..config.clone()
+        };
+        assert!(measure(&curves, &short, Some(mask)).is_none());
+        for curve in &mut curves {
+            curve.points[1].x = mask[4].1;
+        }
+        assert!(measure(&curves, &config, Some(mask)).is_none());
+        assert!(measure(&[], &config, None).is_none());
+    }
 
-    Ok(())
+    #[test]
+    fn matched_bootstrap_resamples_objects_and_reports_missing_intervals() {
+        let (config, mut curves) = fixture();
+        curves.push(curves[0].clone());
+        assert_eq!(
+            clusters(curves.iter().map(|g| g.name.as_str()))[0],
+            vec![0, 8]
+        );
+        let full = measure(&curves, &config, None).unwrap();
+        let arm = Arm {
+            quartile: "Q1",
+            curves: &curves,
+            fixed: Some(&full.support[..6]),
+            seed: 42,
+        };
+        let missing = arm.record(&config, 0.004, 0).unwrap();
+        assert_eq!(&missing[7..10], &["NA", "NA", "NA"]);
+        assert_eq!(missing[29], "inconclusive");
+        let record = arm.record(&config, 0.004, 40).unwrap();
+        assert_eq!(record[6], "6");
+        assert_ne!(record[8], record[9]);
+        assert_eq!(record[24], "8");
+        assert_eq!(record[25], "0|1|2|3|4|5");
+        assert_eq!(record[27], "40");
+        assert!((10..=40).contains(&record[28].parse::<usize>().unwrap()));
+        assert_eq!(record[31], "9");
+        assert_eq!(record[32], record[28]);
+    }
+
+    #[test]
+    fn repeated_targets_cannot_supply_missing_outer_bins() {
+        let (config, mut curves) = fixture();
+        let full = measure(&curves, &config, None).unwrap();
+        let mask = &full.support[..16];
+        for curve in &mut curves[2..] {
+            curve.points[1].x = mask[5].1;
+        }
+        curves.push(curves[0].clone());
+        assert_eq!(measure(&curves, &config, None).unwrap().support, &mask[..6]);
+        assert!(pair(&curves, &config, Some(mask), 0.004).is_none());
+        curves[2].points[1].x = mask[15].1;
+        let (before, after) = pair(&curves, &config, Some(mask), 0.004).unwrap();
+        assert_eq!(before.support, mask);
+        assert_eq!(after.support, mask);
+        let mut shifted = mask.to_vec();
+        shifted[15].1 += 1e-6;
+        assert!(measure(&curves, &config, Some(&shifted)).is_none());
+        let arm = Arm {
+            quartile: "Q3",
+            curves: &curves,
+            fixed: Some(mask),
+            seed: 42,
+        };
+        let record = arm.record(&config, 0.004, 200).unwrap();
+        assert_eq!(record[1], "matched_q3_16bin");
+        assert_eq!(record[6], "16");
+        assert_eq!(record[27], "200");
+        assert!((1..200).contains(&record[28].parse::<usize>().unwrap()));
+        assert_eq!(record[32], record[28]);
+    }
+
+    #[test]
+    fn tied_masses_keep_whole_targets_in_deterministic_quartiles() {
+        let (_, curves) = fixture();
+        let mut galaxies: Vec<_> = (0..12)
+            .map(|i| {
+                let mut residuals = curves[0].clone();
+                residuals.name = format!("id-{}", if i == 10 { 2 } else { i });
+                GalaxyWithMass {
+                    plateifu: format!("plate-{i:02}"),
+                    log_m200: 12.0,
+                    residuals,
+                }
+            })
+            .collect();
+        let expected = [vec![0, 1, 2, 10], vec![5, 6, 7]];
+        assert_eq!(quartile_indices(&mut galaxies).unwrap(), expected);
+        galaxies.reverse();
+        assert_eq!(quartile_indices(&mut galaxies).unwrap(), expected);
+        galaxies[10].log_m200 = 13.0;
+        assert!(quartile_indices(&mut galaxies).is_err());
+    }
+
+    #[test]
+    fn bootstrap_percentiles_interpolate_between_order_statistics() {
+        let mut boot = Bootstrap {
+            deltas: (0..10).rev().map(f64::from).collect(),
+            ..Bootstrap::default()
+        };
+        let [median, lo, hi] = boot.interval().unwrap();
+        assert!((median - 4.5).abs() < 1e-14);
+        assert!((lo - 0.225).abs() < 1e-14);
+        assert!((hi - 8.775).abs() < 1e-14);
+    }
+
+    #[test]
+    fn cli_rejects_output_aliases_and_invalid_grids() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut cli = Cli::parse_from(["q3-injection-recovery"]);
+        assert_eq!(cli.seed, 42);
+        assert!(cli.out_csv.ends_with("q3_injection_recovery_distinct.csv"));
+        cli.rotcurves = dir.path().join("curves.csv");
+        cli.dapall = dir.path().join("dapall.csv");
+        cli.out_csv = cli.dapall.clone();
+        assert!(validate(&cli).is_err());
+        cli.out_csv = cli.rotcurves.clone();
+        assert!(validate(&cli).is_err());
+        cli.out_csv = dir.path().join("output.csv");
+        assert!(validate(&cli).is_ok());
+        cli.x_max = cli.x_min;
+        assert!(validate(&cli).is_err());
+        cli.x_max = 10.0;
+        cli.min_points = 0;
+        assert!(validate(&cli).is_err());
+    }
 }
