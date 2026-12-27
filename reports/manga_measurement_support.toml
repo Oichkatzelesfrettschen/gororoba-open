@@ -118,3 +118,45 @@ rule = "Freeze the searched domain, controls, threshold and test set before scor
 pipeline = "https://github.com/sdss/mangadap"
 comparison = "https://arxiv.org/abs/1802.00465"
 limit = "The MaNGA Data Analysis Pipeline and external rotation-curve literature provide context. Neither validates the local halo normalization or the choice of template."
+
+[profile_comparison]
+model_source = "https://arxiv.org/abs/1404.5959"
+tables = ["ordered_dc14.csv", "ordered_dc14.spectral.csv", "ordered_dc14.summary.csv", "ordered_manga_stack.csv"]
+finding = """
+The first radial bin goes from 2488 to 2884 observations in the D16 stack. On 6994 normalized
+input curves the DC14 to NFW first-mode power ratio falls from 60.913525 to 3.773445.
+NFW power rises from 0.0007804 to 0.010386 while DC14 falls from 0.047537 to 0.039192.
+The denominator drives most of the change. The ordered fractional residual RMS remains
+smaller for DC14 (0.085416 versus 0.125424). The harmonic scores are 2.317697 and 0.812546.
+DC14 relates the density profile to stellar-to-halo mass ratio in simulations. The local
+comparison fixes NFW scale density and scale radius, changes the fractional error weights
+and lacks independently fitted disk masses. Power is not a variance for a chi-square test.
+These data do not identify baryonic feedback. Fit equal enclosed masses, compare on identical
+velocity errors in km/s and predict independent galaxies before attributing the difference.
+"""
+
+[phase_replay]
+tables = ["ordered_phase.csv", "ordered_phase_clusters.csv"]
+finding = """
+The ordered replay agrees with the historical phase file to its six printed decimals.
+All seven modes have 7024 positive-power curves from 6917 MaNGA IDs. The seventh nominal
+Rayleigh probability is 2.667e-61 under independent uniform phases. For each target g,
+average the unit phase vectors of its visits to obtain u_g. Under independent fair signs
+on targets the cross terms cancel and the RMS of their mean is sqrt(sum |u_g|^2) / G.
+Giving each ID equal weight moves the seventh resultant length from 0.140915 to 0.139797.
+Its conditional sign-flip RMS is 0.012013. Repeated visits alone cannot explain the
+concentration. A common radial window, selection or a biased velocity model could break
+sign symmetry. Test a correlated velocity null at the same radii before using a probability.
+"""
+scope = "The synthesis combines historical dimension and red-noise tables with explicitly selected new phase and injection tables. Its dimension equality refers to the historical stacks only."
+
+[reproduction]
+working_directory = "Repository root, with both input digests verified. Preserve the older data/results/e183 and e202 tables."
+commands = [
+ "cargo run --locked -p manga_experiments --example prefit_response > data/results/e202/prefit_response.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- stacking-manga --csv data/results/e202/ordered_manga_stack.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- galaxy-phase --rayleigh-csv data/results/e202/ordered_phase.csv --cluster-csv data/results/e202/ordered_phase_clusters.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/ordered_dc14.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin q3-injection-recovery",
+ "cargo run --locked -p gororoba_cli_physics --bin manga-null-synthesis -- --e194-csv data/results/e202/ordered_phase.csv --e202-csv data/results/e202/q3_injection_recovery_matched.csv",
+]
