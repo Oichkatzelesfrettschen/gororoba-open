@@ -1,8 +1,7 @@
 //! Variance quantization test on per-galaxy Fourier power distributions.
 //!
-//! Tests whether the distribution of per-galaxy Fourier power at CD-ZD
-//! wavenumbers is multimodal (Hartigan dip test), indicating heteroscedastic
-//! ZD forcing, versus unimodal at control wavenumbers.
+//! Tests the marginal shape of per-record power for CD-ZD and its controls.
+//! The marginal dip test does not identify the source of variation.
 //!
 //! Uses the existing per-galaxy DFT CSV (cross_algebra_correlation.galaxies.csv)
 //! which provides a single complex coefficient per algebra per galaxy.
@@ -28,7 +27,7 @@ struct Cli {
     #[arg(long)]
     galaxies_csv: PathBuf,
 
-    /// Number of permutations for dip test.
+    /// Number of uniform Monte Carlo draws for the dip test.
     #[arg(long, default_value_t = 5000)]
     n_perm: usize,
 
@@ -112,7 +111,7 @@ fn main() -> anyhow::Result<()> {
 
     let n_gal = algebras[0].powers.len();
     eprintln!("Loaded {} galaxies with 4 algebra powers", n_gal);
-    eprintln!("Dip test: {} permutations, seed {}", cli.n_perm, cli.seed);
+    eprintln!("Dip test: {} uniform draws, seed {}", cli.n_perm, cli.seed);
     eprintln!();
 
     // Run dip test on each algebra.
@@ -120,8 +119,11 @@ fn main() -> anyhow::Result<()> {
 
     let mut rng = ChaCha8Rng::seed_from_u64(cli.seed);
 
-    for alg in &algebras {
-        let dip_result = hartigan_dip_test(&alg.powers, cli.n_perm, &mut rng);
+    let dip_results: Vec<_> = algebras
+        .iter()
+        .map(|algebra| hartigan_dip_test(&algebra.powers, cli.n_perm, &mut rng))
+        .collect();
+    for (alg, dip_result) in algebras.iter().zip(&dip_results) {
         let cv = coefficient_of_variation(&alg.powers);
         let kurt = excess_kurtosis(&alg.powers);
 
@@ -163,36 +165,22 @@ fn main() -> anyhow::Result<()> {
     eprintln!();
     eprintln!("=== Verdict ===");
 
-    // Check dip test results for CD-ZD.
-    let cd_dip = hartigan_dip_test(&algebras[0].powers, cli.n_perm, &mut rng);
-    if cd_dip.p_value > 0.10 {
-        eprintln!(
-            "  CD-ZD dip p = {:.4} > 0.10: no multimodality detected.",
-            cd_dip.p_value
-        );
-        eprintln!("  FALSIFICATION: unimodal power distribution -> REJECT variance quantization.");
-    } else if cd_dip.p_value < 0.05 {
-        eprintln!(
-            "  CD-ZD dip p = {:.4} < 0.05: multimodality detected!",
-            cd_dip.p_value
-        );
-        eprintln!("  Check if other algebras also show multimodality (shared baryonic origin)");
-        eprintln!("  or if CD-ZD is uniquely multimodal (possible ZD structure).");
+    let cd_p_value = dip_results[0].p_value;
+    let decision = if cd_p_value < 0.05 {
+        "reject unimodality under the uniform-reference calibration"
     } else {
-        eprintln!(
-            "  CD-ZD dip p = {:.4}: borderline, inconclusive.",
-            cd_dip.p_value
-        );
-    }
+        "fail to reject unimodality under the uniform-reference calibration"
+    };
+    eprintln!("  CD-ZD dip p = {cd_p_value:.4}: {decision}.");
 
     if cv_ratio > 1.5 {
         eprintln!(
-            "  CV ratio = {:.4} > 1.5: CD-ZD has excess variance (consistent with ZD).",
+            "  CV ratio = {:.4} > 1.5: CD-ZD CV exceeds the comparison threshold.",
             cv_ratio
         );
     } else {
         eprintln!(
-            "  CV ratio = {:.4} <= 1.5: no excess CD-ZD variance.",
+            "  CV ratio = {:.4} <= 1.5: CD-ZD CV stays within the comparison threshold.",
             cv_ratio
         );
     }

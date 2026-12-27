@@ -1,16 +1,14 @@
 //! GWTC-3 mass clumping analysis via Hartigan dip test.
 //!
-//! Tests whether the BBH primary mass distribution (mass_1_source) exhibits
-//! multimodality, as predicted by pair-instability supernova theory (the
-//! "lower mass gap" around 5-15 Msun) and hierarchical merger channels
-//! (peak near 35 Msun).
+//! Tests unimodality of the catalog point estimates. Population inference
+//! requires event posterior samples and a selection model.
 //!
 //! # Method
 //!
 //! 1. Load GWTC events from CSV (combined or GWTC-3 confident).
-//! 2. Extract mass_1_source for events with valid (> 0) mass values.
-//! 3. Run Hartigan dip test (Hartigan & Hartigan, 1985) with permutation p-value.
-//! 4. Optionally repeat for mass_2_source and chirp_mass_source.
+//! 2. Extract positive finite primary, secondary and chirp mass estimates.
+//! 3. Run the Hartigan dip test against the simulated uniform null.
+//! 4. Report the pointwise test decision for each mass column.
 //! 5. Output results to CSV.
 //!
 //! # Pre-registered protocol
@@ -45,7 +43,7 @@ struct Cli {
     #[arg(long)]
     input: Option<PathBuf>,
 
-    /// Number of permutations for p-value estimation.
+    /// Number of uniform Monte Carlo draws for p-value estimation.
     #[arg(long, default_value = "10000")]
     n_permutations: usize,
 
@@ -71,6 +69,14 @@ fn extract_mass_column(
         .collect();
     eprintln!("  {}: {} valid values", name, values.len());
     values
+}
+
+fn dip_verdict(p_value: f64) -> &'static str {
+    if p_value < 0.05 {
+        "REJECT_UNIMODALITY"
+    } else {
+        "FAIL_TO_REJECT_UNIMODALITY"
+    }
 }
 
 fn main() {
@@ -147,11 +153,7 @@ fn main() {
 
         let result = hartigan_dip_test(values, cli.n_permutations, &mut rng);
 
-        let verdict = if result.p_value < 0.05 {
-            "MULTIMODAL"
-        } else {
-            "UNIMODAL"
-        };
+        let verdict = dip_verdict(result.p_value);
 
         eprintln!(
             "    D_n = {:.6}, p = {:.6} -> {}",
@@ -168,8 +170,15 @@ fn main() {
     }
 
     // 4. Write output CSV
-    if let Some(parent) = cli.output.parent() {
-        std::fs::create_dir_all(parent).ok();
+    if let Some(parent) = cli
+        .output
+        .parent()
+        .filter(|path| !path.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent).unwrap_or_else(|error| {
+            eprintln!("Failed to create output directory: {error}");
+            std::process::exit(1);
+        });
     }
 
     let mut wtr = csv::Writer::from_path(&cli.output).unwrap_or_else(|e| {
@@ -188,7 +197,7 @@ fn main() {
     .expect("Failed to write CSV header");
 
     for (name, n, dip, p, n_perm) in &results {
-        let verdict = if *p < 0.05 { "MULTIMODAL" } else { "UNIMODAL" };
+        let verdict = dip_verdict(*p);
         wtr.write_record([
             name.as_str(),
             &n.to_string(),
