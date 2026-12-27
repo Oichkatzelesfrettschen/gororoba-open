@@ -31,11 +31,16 @@ def reject_constant(value: str) -> None:
     raise SystemExit(f"nonstandard JSON number: {value}")
 
 
-def equal(csv_value: str, json_value: object) -> bool:
+TEXT_FIELDS = frozenset(("commonName", "catalog.shortName", "reference", "jsonurl"))
+
+
+def equal(field: str, csv_value: str, json_value: object) -> bool:
+    if field in TEXT_FIELDS:
+        return isinstance(json_value, str) and csv_value == json_value
+    if field == "version":
+        return type(json_value) is int and csv_value == str(json_value)
     if json_value is None:
         return csv_value == ""
-    if isinstance(json_value, str):
-        return csv_value == json_value
     if type(json_value) is int or isinstance(json_value, Decimal):
         try:
             return Decimal(csv_value) == json_value
@@ -91,7 +96,7 @@ def main() -> None:
     fields = 0
     for key, *values in records:
         for field, value in zip(header[1:], values, strict=True):
-            if field not in events[key] or not equal(value, events[key][field]):
+            if field not in events[key] or not equal(field, value, events[key][field]):
                 raise SystemExit(f"{key}: {field} differs")
             fields += 1
     print(f"CSV sha256 {csv_digest}")
