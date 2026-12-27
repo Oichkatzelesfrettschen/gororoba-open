@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 338
+event_count = 340
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7193,3 +7193,41 @@ transition_spec_sha256 = "51257d5f9a6a7b459b0990ae9f0f98c8b6decffcad59d62bb7f377
 proposal_key = "gwtc3-dated-catalog-parity"
 canonical_claim_id = "C-1830"
 relation_kind = "supersedes"
+
+[[transition]]
+event_id = 339
+transition_key = "c-1421-bind-superseding-dip-result"
+source_claim_id = "C-1421"
+expected_prior_status = "Superseded"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Reproduce the old universal rejection with corrected AS 217 on the pinned 6,995 input rows."
+rationale = "The corrected dip supersedes the former rejection and keeps the descriptive moments."
+unresolved_assumptions = []
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Bind the full replacement relation and preserve prior descriptive narrowing."
+transition_timestamp = "2026-12-27T21:55:23.962739+00:00"
+transition_spec_sha256 = "b6cd1471f0d2f6264cbbc469ec7c22a60cd38732ffbe2140d99ae21a539ac920"
+successors = []
+
+[[transition]]
+event_id = 340
+transition_key = "c-1438-bind-superseding-dip-result"
+source_claim_id = "C-1438"
+expected_prior_status = "Superseded"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Reproduce the old universal rejection with corrected AS 217 on the pinned 6,995 input rows."
+rationale = "The corrected dip supersedes the former rejection and keeps the descriptive moments."
+unresolved_assumptions = []
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Bind the full replacement relation and preserve prior descriptive narrowing."
+transition_timestamp = "2026-12-27T21:55:24.034974+00:00"
+transition_spec_sha256 = "28428bb319076877b88e708b133bc81264a60044cb53fdc469344004b40bc83d"
+successors = []

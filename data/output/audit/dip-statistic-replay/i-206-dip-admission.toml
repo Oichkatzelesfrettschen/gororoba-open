@@ -1,0 +1,114 @@
+admission_id = "i-206-reference-dip-adjudication"
+insight_id = "I-206"
+disposition = "Revise the obsolete dip clause and preserve the distinct historical findings."
+falsifier = "Recover a uniform-reference rejection on the pinned replay inputs."
+successor = "C-1829"
+residual = "Population cause and all other methods retain separate criteria."
+
+[expected]
+title = "E-201/E-202 decisive experiment: inclination-dependent spectral slope, Q3 artifact falsified, algebra-universal null"
+status = "unknown"
+summary = "E-201/E-202 decisive experiment yields five actionable conclusions for the GHOST paper: (1) H1 face-on reanalysis confirms null (all modes within 1.58 sigma of envelope, C-1430). (2) The red-noise slope gamma=0.808 is an INCLINATION ARTIFACT -- face-on galaxies have gamma=-0.01 (flat spectrum, C-1431). This is the most significant new finding: the baryonic spectral floor shape depends on sample inclination distribution, not intrinsic galaxy physics. (3) H2 Q3 injection recovery DECISIVELY falsifies the Q3 SNR=3.60 'detection' as a sparse-bin artifact: pipeline is blind at 6 bins, delta_SNR=0 at all injection levels (C-1432). (4) Whitened matched filter after red-noise correction gives p=0.42, confirming no periodic structure survives spectral detrending (C-1433). (5) All spectral diagnostics (bispectral Fano ratio=1.0, persistence N=1, dip D=0.46 algebra-universal, MI NMI=0.0) confirm algebra-universal null across all statistical orders (C-1436-C-1439)."
+claim_refs = ["C-1430", "C-1431", "C-1432", "C-1433", "C-1434", "C-1435", "C-1436", "C-1437", "C-1438", "C-1439"]
+
+[revised]
+title = "Face-on and injection controls with corrected MaNGA dip evidence"
+status = "partial"
+summary = "The retained conclusions report a face-on envelope agreement within 1.58 sigma, a change of spectral slope with inclination, Q3 injection insensitivity in six bins, and a whitened matched-filter p-value of 0.42. The quoted bispectral Fano ratio is 1.0, persistence has N=1 and mutual information has NMI=0.0. The corrected four-column dip replay gives nonrejections and replaces the former universal-modality claim."
+claim_refs = ["C-1430", "C-1431", "C-1432", "C-1433", "C-1434", "C-1435", "C-1436", "C-1437", "C-1438", "C-1439", "C-1829"]
+status_note = "The pinned AS 217 replay revises the modality clause. Other historical claims retain their individual evidence boundaries."
+
+[[evidence_files]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+sha256 = "5f4c73f5062e16056bc6d0a3ffcac62d59ae6cc758c1c1fca0002a4bb6c0d480"
+
+[[predicates]]
+id = "dip"
+proposition = "The corrected reference dip tests give four nonrejections."
+kind = "asserted_proposition"
+evidence_layer = "implementation_conformance"
+outcome = "revised"
+execution_status = "replayed"
+boundary = "Linear powers and the four retained MaNGA templates."
+evidence_anchors = ["data/output/audit/dip-statistic-replay/result.json"]
+
+[[predicates.evidence_bindings]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+json_pointer = "/manga"
+
+[[references]]
+claim_id = "C-1430"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1431"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1432"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1433"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1434"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1435"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1436"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1437"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1438"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1439"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1829"
+predicate_id = "dip"
+role = "supports"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."

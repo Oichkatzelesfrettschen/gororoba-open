@@ -1,0 +1,19 @@
+[transition]
+transition_key = "c-1421-bind-superseding-dip-result"
+source_claim_id = "C-1421"
+expected_prior_status = "Superseded"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+exercised_falsifier = "Reproduce the old universal rejection with corrected AS 217 on the pinned 6,995 input rows."
+proposed_claim_status = "Superseded"
+rationale = "The corrected dip supersedes the former rejection and keeps the descriptive moments."
+actor = "registry-review"
+reason = "Bind the full replacement relation and preserve prior descriptive narrowing."
+transition_timestamp = "2026-12-27T21:55:23.962739+00:00"
+expected_source_state_sha256 = "f214b0488ac2e187318cf3b79c3ab9a6984ee866a93f8ef33442f11193f5eb66"
+expected_claim_id_max = 1830
+
+[[existing_successor]]
+claim_id = "C-1829"
+expected_status = "Verified"
+predecessor_relation_kind = "supersedes"

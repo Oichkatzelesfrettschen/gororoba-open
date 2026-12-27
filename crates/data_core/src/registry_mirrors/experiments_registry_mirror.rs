@@ -129,22 +129,22 @@
 //! cargo run --release --bin tensor-network -- scaling --n-min 2 --n-max 12 --output data/csv/entropy_scaling.csv
 //! ```
 //!
-//! ## E-008: GWTC-3 Mass Clumping (Dip Test)
+//! ## E-008: Combined catalog mass summaries under the uniform-reference dip test
 //!
 //! - Binary: `mass-clumping`
-//! - Input: data/external/gwosc_all_events.csv
-//! - Output: data/csv/gwtc3_mass_clumping_dip.csv
+//! - Input: registry/data/external_csv_holding/EH-0070_gwosc_all_events.toml
+//! - Output: data/output/audit/dip-statistic-replay/result.json
 //! - Deterministic: `false`
-//! - Seed: `42`
+//! - Seed: `7281`
 //! - GPU: `false`
-//! - Claims: C-007
+//! - Claims: (none)
 //!
 //! Method:
-//! Hartigan dip test for multimodality of BBH mass distribution. Permutation-based p-value.
+//! Corrected AS 217 as implemented by diptest 0.10.0 on 176 of 219 catalog summaries. Compare 10,000 uniform draws on linear and log mass.
 //!
 //! Run command:
 //! ```bash
-//! cargo run --release --bin mass-clumping -- --n-permutations 10000 --seed 42
+//! python3 data/output/audit/dip-statistic-replay/replay.py.txt .
 //! ```
 //!
 //! ## E-009: Negative-Dimension Eigenvalue Convergence

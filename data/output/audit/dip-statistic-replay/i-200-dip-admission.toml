@@ -1,0 +1,51 @@
+admission_id = "i-200-reference-dip-adjudication"
+insight_id = "I-200"
+disposition = "Revise the obsolete dip clause and preserve the distinct historical findings."
+falsifier = "Recover a uniform-reference rejection on the pinned replay inputs."
+successor = "C-1829"
+residual = "Population cause and all other methods retain separate criteria."
+
+[expected]
+title = "Extreme non-Gaussianity in per-galaxy Fourier power: kurtosis ~284, bimodal population effect"
+status = "unknown"
+summary = "The per-galaxy Fourier power distribution has extreme non-Gaussianity: excess kurtosis = 280-295 across all four algebraic frameworks (6995 galaxies). This is ~100x higher than a Gaussian distribution (kurtosis=3). The Hartigan dip statistic D=0.46 (p<0.001) confirms strong multimodality. This non-Gaussianity is entirely driven by the galaxy population: high-mass spirals (v_circ > 200 km/s) and low-mass dwarfs (v_circ < 100 km/s) produce fundamentally different rotation curve shapes, creating a bimodal Fourier power distribution. The extreme kurtosis must be accounted for in any future sensitivity analysis: Gaussian noise assumptions underestimate the variance by >100x. Standard SNR thresholds derived from Gaussian theory (e.g., alpha_zd < 0.002392) may be overly optimistic."
+claim_refs = ["C-1421"]
+
+[revised]
+title = "Heavy-tailed MaNGA Fourier powers under four templates"
+status = "partial"
+summary = "Population excess kurtoses of 283.7, 288.1, 294.7 and 280.4 reproduce on the 6,995 observations. The corrected dip gives four nonrejections. Excess kurtosis describes the standardized fourth moment. A variance inflation or galaxy-population cause requires separate evidence."
+claim_refs = ["C-1421", "C-1829"]
+status_note = "The pinned AS 217 replay revises the modality clause. Other historical claims retain their individual evidence boundaries."
+
+[[evidence_files]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+sha256 = "5f4c73f5062e16056bc6d0a3ffcac62d59ae6cc758c1c1fca0002a4bb6c0d480"
+
+[[predicates]]
+id = "dip"
+proposition = "The corrected reference dip tests give four nonrejections."
+kind = "asserted_proposition"
+evidence_layer = "implementation_conformance"
+outcome = "revised"
+execution_status = "replayed"
+boundary = "Linear powers and the four retained MaNGA templates."
+evidence_anchors = ["data/output/audit/dip-statistic-replay/result.json"]
+
+[[predicates.evidence_bindings]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+json_pointer = "/manga"
+
+[[references]]
+claim_id = "C-1421"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1829"
+predicate_id = "dip"
+role = "supports"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."

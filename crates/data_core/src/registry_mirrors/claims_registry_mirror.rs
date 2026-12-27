@@ -60,8 +60,8 @@
 //!
 //! - Status: `Provisional`
 //! - Last verified: 2026-02-06
-//! - Statement: GWTC-3 BH mass distribution is suggestive of multimodality (Phase 2D mixture modeling); any link to \"negative dimension eigenmodes\" remains a speculative interpretation.
-//! - Where stated: `docs/archive/RESEARCH_STATUS.md`, `crates/gororoba_cli_physics/src/bin/mass_clumping.rs`, `registry/bibliography.toml` (BIB-0001), `crates/stats_core/src/claims_gates.rs`, `src/scripts/analysis/gwtc3_mass_clumping_null_models.py`, `src/scripts/analysis/gwtc3_mass_clumping_bootstrap.py`, `src/scripts/analysis/gwtc3_mass_clumping_decision_rule_summary.py`, `src/scripts/analysis/gwtc3_selection_weight_sweep.py`, `crates/stats_core/src/claims_gates.rs`, `src/scripts/data/convert_gwtc3_injections_hdf.py`, `src/scripts/analysis/gwtc3_selection_function_from_injections.py`, `src/scripts/analysis/gwtc3_modality_preregistered.py`, `src/scripts/analysis/gwtc3_bayesian_mixture.py`, `data/external/gwtc3_injection_summary.csv`, `data/external/gwtc3_injection_summary_7890398.csv`, `data/csv/gwtc3_selection_function_binned.csv`, `data/csv/gwtc3_selection_function_binned_7890398.csv`, `data/csv/gwtc3_selection_function_binned_combined.csv`, `data/csv/gwtc3_selection_function_binned_combined_altbins.csv`, `data/csv/gwtc3_mass_clumping_metrics.csv`, `data/csv/gwtc3_mass_clumping_null_models.csv`, `data/csv/gwtc3_mass_clumping_bootstrap_counts.csv`, `data/csv/gwtc3_mass_clumping_bootstrap_summary.csv`, `data/csv/gwtc3_mass_clumping_decision_rule_summary.csv`, `data/csv/gwtc3_selection_bias_control_metrics.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o123.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o3a_altbins.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o123_altbins.csv`, `data/csv/gwtc3_selection_weight_sweep.csv`, `data/csv/gwtc3_selection_weight_sweep_o123.csv`, `data/csv/gwtc3_selection_weight_sweep_o3a_altbins.csv`, `data/csv/gwtc3_selection_weight_sweep_o123_altbins.csv`, `data/csv/gwtc3_bayesian_mixture_results.csv`, `docs/preregistered/GWTC3_MODALITY_TEST.md`, `docs/preregistered/GWTC3_BAYESIAN_MIXTURE.md`
+//! - Statement: The historical Phase 2D report records that two Gaussian components improve the reported BIC for 35 GWTC-3 events. This is exploratory evidence about a mixture fit. Density modes and their astrophysical interpretation remain unresolved.
+//! - Where stated: data/output/audit/dip-statistic-replay/README.txt
 //! - What would verify/refute it:
 //!
 //! ## C-008
@@ -13140,8 +13140,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-12-27
-//! - Statement: The 6,995 retained MaNGA power records give a coefficient-of-variation ratio of 0.9912 for CD versus the mean of the three controls. The excess kurtoses are 283.7, 288.1, 294.7 and 280.4. Reference AS 217 dips are 0.001950, 0.001922, 0.001781 and 0.002364 and give no uniform-reference rejection for any of the four columns.
-//! - Where stated: data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/result.json
+//! - Statement: For 6,995 MaNGA observations, linear powers in CD, G2, J3O and sl2 order have population excess kurtoses 283.7, 288.1, 294.7 and 280.4. The ratio of CD coefficient of variation to the mean for the three controls is 0.9912. Reference AS 217 dip statistics are 0.001950, 0.001922, 0.001781 and 0.002364, with four uniform-reference p-values of 1.0.
+//! - Where stated: data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/replay.py.txt; data/output/audit/dip-statistic-replay/result.json; data/results/e183/cross_algebra_correlation.galaxies.csv
 //! - What would verify/refute it:
 //!
 //! ## C-1830
