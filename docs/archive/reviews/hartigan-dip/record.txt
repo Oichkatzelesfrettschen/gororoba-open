@@ -1,0 +1,31 @@
+Hartigan dip review
+
+The source computes distances at empirical CDF jumps using AS 217
+envelopes. The review exercises small samples, ties, extreme mixed
+scales, and both CLI inputs and calibrated verdict boundaries.
+
+Gemini Neon high on db0712779 identifies loss of near-underflow
+separations under sample-wide scaling. Commit d47821f00 fixes this
+by scaling only overflowing comparisons and ratios. The seven-value
+outlier regression and the opposed-extreme tied masses pass.
+
+The first review also suggests a zero dip for every three-point
+sample. The pinned diptest 0.10.0 gives 1/6 for [0, 0.1, 1] and zero
+for [0, 0.5, 1]. Commit fe6924c59 binds those exact fixtures and
+retains the reference convention. This refutes a blanket small-sample
+zero rule for the cited implementation.
+
+The first review's zero-draw, malformed input and missing header
+findings are fixed in d47821f00. Two CLIs reject zero draws. The
+MaNGA binary validates named columns, finite powers and its minimum
+sample before reporting. The squared-midpoint regression asserts 1/16.
+
+Iceman Contributor on d47821f00 confirms the scoped scaling fix,
+CLI checks and finite regressions. Its remaining overflow rounding
+caveat forms the boundary of the floating-point algorithm. Nine
+focused tests, 1,939 comparisons to the pinned independent reference,
+warnings-as-errors stats_core Clippy and cargo check for both
+physics binaries pass on the resolved source.
+
+The historical CSV retains the retired result. Its registry and
+MaNGA claim corrections have their own append-only evidence change.
