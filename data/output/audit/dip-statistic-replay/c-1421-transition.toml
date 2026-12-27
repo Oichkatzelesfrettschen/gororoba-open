@@ -1,0 +1,25 @@
+[transition]
+transition_key = "c-1421-dip-statistic-replay"
+source_claim_id = "C-1421"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+exercised_falsifier = "Reproduce the four reported dip values near 0.46 with an independent AS 217 implementation on the same 6,995 records."
+proposed_claim_status = "Superseded"
+rationale = "The corrected statistics are between 0.0017806980 and 0.0023637158. All four uniform-reference p-values are 1.0. The coefficient-of-variation ratio and excess kurtoses reproduce."
+unresolved_assumptions = ["The replay measures retained Fourier powers. The cause of common amplitude and galaxy-level population modality require separate controls."]
+actor = "registry-review"
+reason = "Retire the incorrect statistic and preserve the reproducible descriptive results."
+transition_timestamp = "2026-12-27T21:10:36Z"
+expected_source_state_sha256 = "9c8a4361b15b03f08e13842cf610122b4d4a6f246c612cf84240d877439fdffb"
+expected_claim_id_max = 1828
+
+[[successor]]
+proposal_key = "manga-power-dip-and-moments"
+statement = "The 6,995 retained MaNGA power records give a coefficient-of-variation ratio of 0.9912 for CD versus the mean of the three controls. The excess kurtoses are 283.7, 288.1, 294.7 and 280.4. Reference AS 217 dips are 0.001950, 0.001922, 0.001781 and 0.002364 and give no uniform-reference rejection for any of the four columns."
+initial_status = "Verified"
+source_or_implementation_boundary = "Finite replay of the archived MaNGA projections with a fixed uniform-reference simulation."
+required_falsifier = "A mismatch of the input digest or reported precision, or a rejection in the declared test, defeats the replay."
+where_stated = ["data/output/audit/dip-statistic-replay/README.txt", "data/output/audit/dip-statistic-replay/result.json"]
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+predecessor_relation_kind = "narrows"

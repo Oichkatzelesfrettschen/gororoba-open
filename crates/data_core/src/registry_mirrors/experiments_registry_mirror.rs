@@ -129,7 +129,7 @@
 //! cargo run --release --bin tensor-network -- scaling --n-min 2 --n-max 12 --output data/csv/entropy_scaling.csv
 //! ```
 //!
-//! ## E-008: GWTC-3 Mass Clumping (Dip Test)
+//! ## E-008: Archived combined-catalog mass dip sweep
 //!
 //! - Binary: `mass-clumping`
 //! - Input: data/external/gwosc_all_events.csv
@@ -137,10 +137,10 @@
 //! - Deterministic: `false`
 //! - Seed: `42`
 //! - GPU: `false`
-//! - Claims: C-007
+//! - Claims: (none)
 //!
 //! Method:
-//! Hartigan dip test for multimodality of BBH mass distribution. Permutation-based p-value.
+//! Historical Rust sweep on combined-catalog point summaries. Its former statistic is superseded.
 //!
 //! Run command:
 //! ```bash

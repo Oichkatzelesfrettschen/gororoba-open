@@ -1,0 +1,42 @@
+# Corrected dip registry review
+
+The review checks the claims, experiment, insight and lineage records against
+the pinned MaNGA powers and the archived gravitational-wave catalogs.
+The falsifiers are a mismatch of an evidence digest, an unsupported
+statistic, a stale executable or claim edge, and a conclusion beyond
+the recorded samples.
+
+| Reader and head | Finding | Disposition |
+|---|---|---|
+| Gemini Neon high, 8e01d243 | The successor claims moments that the replay omits. The executable control uses the wrong sample. | The a22b58af7 replay emits the coefficient of variation, kurtosis and log-power checks. Its control evaluates the eight squared midpoints. |
+| Gemini Neon high, 8e01d243 | The parity note loses its theorem scope and archived tolerance references. | The parity provenance note names both historical tolerances and the missing C++ fixtures. The registry keeps the algebraic anchor and Provisional status. |
+| Gemini Neon high, 8e01d243 | Two contradicted claims remain connected by narrowing alone, and four open insights repeat obsolete values. | The append-only records add supersession relations and four evidence-bound insight admissions. The prior statements and relation history remain available. |
+| Gemini Neon high, 8e01d243 | Experiment and evidence prose omit the relevant scope and the exports leave ordinal churn. | The audit gives sample counts, simulation parameters and the fixed and fitted log-power variance shares. The compatibility reader splices live status into cached claim text. The local artifact registration uses the command's default evidence lane. |
+| OpenCode Go Iceman Contributor and OpenCode Zen Nemotron Lightning, 7d63e2786 | The first route stops at its time limit. The second reaches its free usage limit. | Neither attempt supplies a verdict. The independent Sonnet delta supplies the next pass. |
+| Sonnet 5.5 high via agy, 5dfb40ee1 | E-008's lineage still links C-007 and conflicts with the experiment's command and seed. | The retired experiment and regenerated XL-008 keep the original Rust command and seed 42 and drop the C-007 edge. The independent seed 7281 replay remains a separate audit artifact. |
+| Sonnet 5.5 high via agy, 5dfb40ee1 | The cohort wording misses overlap. The claim corrections and generated ordinals require traceability. | A join confirms all 35 confident event-version identifiers in the 176 selected combined records. The compared estimands differ. The typed correction preserves original claim text. Edge ordinals remain generated. |
+| Hosted Codex, 903b5fefc | The reference replay needs a typed Rust entry point for its Python libraries. | The existing mass-clumping CLI exposes the replay under the optional reference-dip feature. It passes the typed root to the embedded interpreter. |
+| Gemini Neon high, 81ca93c0f | The opt-in CLI, dependency and result contract pass the delta review. The new wrapper needs its license header. | The wrapper carries the MIT SPDX identifier. The active replay validates both input digests and exact package versions. |
+
+The Sonnet run reports shared Git tracking configuration changes from a
+concurrent worktree removal. Its subject commit and tracked contents
+remain fixed. The acting reconciliation checks each material result
+against the source.
+
+The workstation runs the canonical registry export tools, mirror
+freshness, knowledge-atoms verify and execution-planning --verify.
+The semantic lineage comparison keeps all 286 lineage identities,
+changes only the E-008 row and removes precisely its C-007 edge.
+SQLite integrity passes. The offline catalog replay confirms 35
+identifiers, 1,470 fields and the 1,400-field combined-holding join.
+
+The workstation builds the mass-clumping command with and without the
+reference-dip feature and warnings denied. The typed reference command
+returns every archived p-value exactly. Floating fields agree within
+1.12e-16 absolute. The CLI rejects a conflicting sweep seed and the
+optimized interpreter rejects mutations of each input digest.
+
+The MaNGA result records descriptive moments and uniform-reference
+nonrejections. The catalog dip concerns filtered point estimates.
+Population modality, the original selection-weighted mixture and
+the historical C++ parity remain separate evidentiary questions.

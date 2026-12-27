@@ -1,0 +1,5 @@
+claim_id = "C-1829"
+expected_statement = "The 6,995 retained MaNGA power records give a coefficient-of-variation ratio of 0.9912 for CD versus the mean of the three controls. The excess kurtoses are 283.7, 288.1, 294.7 and 280.4. Reference AS 217 dips are 0.001950, 0.001922, 0.001781 and 0.002364 and give no uniform-reference rejection for any of the four columns."
+expected_where_stated = "data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/result.json"
+statement = "For 6,995 MaNGA observations, linear powers in CD, G2, J3O and sl2 order have population excess kurtoses 283.7, 288.1, 294.7 and 280.4. The ratio of CD coefficient of variation to the mean for the three controls is 0.9912. Reference AS 217 dip statistics are 0.001950, 0.001922, 0.001781 and 0.002364, with four uniform-reference p-values of 1.0."
+where_stated = "data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/replay.py.txt; data/output/audit/dip-statistic-replay/result.json; data/results/e183/cross_algebra_correlation.galaxies.csv"

@@ -1,0 +1,58 @@
+admission_id = "i-204-reference-dip-adjudication"
+insight_id = "I-204"
+disposition = "Revise the obsolete dip clause and preserve the distinct historical findings."
+falsifier = "Recover a uniform-reference rejection on the pinned replay inputs."
+successor = "C-1829"
+residual = "Population cause and all other methods retain separate criteria."
+
+[expected]
+title = "Outlier-dominated stacking: 5% of galaxies contribute 67% of DFT power, driving both kurtosis and null result"
+status = "unknown"
+summary = "The extreme kurtosis (~284, C-1421) and outlier domination (C-1427) are two faces of the same phenomenon: MaNGA's galaxy population has a heavy-tailed Fourier power distribution where ~5% of galaxies contribute ~67% of the stacked DFT coefficient. These outliers are likely: (1) edge-on galaxies with large projection corrections, (2) very massive spirals with strong bulge-disk decomposition residuals, or (3) galaxies with poor NFW fits (cusp-core mismatch). Their phases are coherent (~0.17 rad) because their baryonic systematics point in the same direction. The middle 60% of galaxies have reversed phase (-2.5 rad) and near-zero amplitude, consistent with symmetric noise. This bimodal population structure explains why mean stacking gives SNR=0.29 but median stacking would give SNR near zero: the 'signal' is the baryonic signature of 350 outlier galaxies, not dark matter physics."
+claim_refs = ["C-1421", "C-1427"]
+
+[revised]
+title = "Heavy tails and outlier sensitivity in MaNGA stacking"
+status = "partial"
+summary = "The retained powers have large excess kurtoses. The historical outlier analysis reports that roughly five percent of galaxies contribute roughly 67 percent of the stacked DFT coefficient. Inclination, bulge–disk residuals and halo-fit error remain candidate explanations. The corrected dip gives no evidence for the former bimodal-population attribution."
+claim_refs = ["C-1421", "C-1427", "C-1829"]
+status_note = "The pinned AS 217 replay revises the modality clause. Other historical claims retain their individual evidence boundaries."
+
+[[evidence_files]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+sha256 = "5f4c73f5062e16056bc6d0a3ffcac62d59ae6cc758c1c1fca0002a4bb6c0d480"
+
+[[predicates]]
+id = "dip"
+proposition = "The corrected reference dip tests give four nonrejections."
+kind = "asserted_proposition"
+evidence_layer = "implementation_conformance"
+outcome = "revised"
+execution_status = "replayed"
+boundary = "Linear powers and the four retained MaNGA templates."
+evidence_anchors = ["data/output/audit/dip-statistic-replay/result.json"]
+
+[[predicates.evidence_bindings]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+json_pointer = "/manga"
+
+[[references]]
+claim_id = "C-1421"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1427"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1829"
+predicate_id = "dip"
+role = "supports"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."

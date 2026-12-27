@@ -1,0 +1,19 @@
+[transition]
+transition_key = "c-1438-supersede-duplicate-manga-dip"
+source_claim_id = "C-1438"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+exercised_falsifier = "Repeat the asserted universal dip rejection with the corrected statistic on the archived 6,995 records."
+proposed_claim_status = "Superseded"
+rationale = "The pointwise replay gives no rejections. The shared descriptive-moments result survives in the successor."
+unresolved_assumptions = ["The replay does not identify a galaxy-population cause."]
+actor = "registry-review"
+reason = "Resolve the parallel statement of the same obsolete dip finding."
+transition_timestamp = "2026-12-27T21:12:26.173436+00:00"
+expected_source_state_sha256 = "e4747e0cf4217e8f85f0576d97a714bb64e7779a4e2aa6282e3071ec1f1b2c4e"
+expected_claim_id_max = 1829
+[[existing_successor]]
+claim_id = "C-1829"
+expected_status = "Verified"
+predecessor_relation_kind = "narrows"

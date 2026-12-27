@@ -4,8 +4,22 @@
 [claims_atoms]
 updated = "deterministic"
 authoritative = true
-atom_count = 1641
-unique_claim_count = 1641
+atom_count = 1643
+unique_claim_count = 1643
+
+[[atom]]
+id = "CLA-0007"
+claim_id = "C-007"
+statement = "The historical Phase 2D report records that two Gaussian components improve the reported BIC for 35 GWTC-3 events. This is exploratory evidence about a mixture fit. Density modes and their astrophysical interpretation remain unresolved."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = "2026-02-06"
+where_stated = "data/output/audit/dip-statistic-replay/README.txt"
+verification_rule = "The original release CSV survives. The injection inputs, fit implementation and fit receipts remain unlocated. The gororoba-math claims ledger a62384f64 scopes proofs/verified/C007_BHMassAlgebraicAnchor.v to octonion norm nonnegativity and zero detection. The combined-catalog dip replay includes all 35 confident event-version identifiers among its 176 selected rows. It tests point-summary shape across four releases. It does not replay the weighted mixture fit."
+where_stated_refs = ["README.txt", "data/output/audit/dip-statistic-replay/README.txt"]
+verification_refs = ["proofs/verified/C007_BHMassAlgebraicAnchor.v"]
+cross_refs = []
 
 [[atom]]
 id = "CLA-0024"
@@ -16,9 +30,9 @@ status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-28"
 where_stated = "`cpp/`, `cpp/tests/test_cd_algebra.cpp`, `cpp/benchmarks/bench_cd_multiply.cpp`"
-verification_rule = "Algebraic foundation kernel-checked via Rocq 9.1: proofs/verified/C024_NormMultiplicativeAnchor.v. C++/Python numerical agreement verified via Rust/Catch2 test harness. | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; software agreement claim; the cited theorems state norm multiplicativity at dimensions 2, 4 and 8."
+verification_rule = "gororoba-math claims ledger a62384f64 records no proof owed for empirical parity. The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8. See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds."
 where_stated_refs = ["cpp/", "cpp/benchmarks/bench_cd_multiply.cpp", "cpp/tests/test_cd_algebra.cpp"]
-verification_refs = ["Rust/Catch2", "proofs/verified/C024_NormMultiplicativeAnchor.v"]
+verification_refs = ["c-024-parity-provenance.txt", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v"]
 cross_refs = []
 
 [[atom]]
@@ -2528,7 +2542,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-0880"
+id = "CLA-0882"
 claim_id = "C-192"
 statement = "CD doubling formula: our cd_multiply_batch does NOT use the standard Cayley-Dickson doubling formula (a,b)(c,d) = (ac - d*conj(b), conj(a)*d + cb). The deviation is O(1) at all dims (mean 0.39-1.14). This is a documented convention difference, not a bug: all other algebraic properties (conjugate reversal, norm composition at dim<=8, alternativity, flexibility) are verified correct."
 status_token = "PROVISIONAL"
@@ -2542,7 +2556,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1092"
+id = "CLA-1094"
 claim_id = "C-404"
 statement = "Bulk locality can be organized by boundary modular data K_A=-log rho_A and entanglement wedge reconstruction; robustness is naturally described by operator-algebra QEC (code subspace)."
 status_token = "PROVISIONAL"
@@ -2556,7 +2570,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1093"
+id = "CLA-1095"
 claim_id = "C-405"
 statement = "Observers can be modeled as (approximate) correctable record algebras selected by open-system dynamics L_open (GKSL/Lindblad); redundancy in the environment yields classical records (pointer observables) resembling repetition-code robustness."
 status_token = "PROVISIONAL"
@@ -2570,7 +2584,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1095"
+id = "CLA-1097"
 claim_id = "C-407"
 statement = "Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere) across tuned degrees of freedom (e.g., box-kite choice, smoothing scale, catalog cuts)."
 status_token = "PROVISIONAL"
@@ -2584,7 +2598,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1100"
+id = "CLA-1102"
 claim_id = "C-412"
 statement = "\"Holographic Entropy Trap\" 5-phase mechanism (Injection -> Lensing -> Sedenion Resonance -> Parton Decay -> Extraction) visualized in Director's Cut animation."
 status_token = "PROVISIONAL"
@@ -2598,7 +2612,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1107"
+id = "CLA-1109"
 claim_id = "C-419"
 statement = "Digital Matter BOM generation pipeline produces fabrication-ready CSVs tracking layer stoichiometry, mass density (ng/cm2), and specific vendor MPNs."
 status_token = "PROVISIONAL"
@@ -2612,7 +2626,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1111"
+id = "CLA-1113"
 claim_id = "C-423"
 statement = "Grand Unified Simulator v4 integrates CUDA-based relativistic ray tracing with robust FDFD electromagnetic field solving to visualize multi-scale warp-metamaterial interactions."
 status_token = "PROVISIONAL"
@@ -2626,7 +2640,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1112"
+id = "CLA-1114"
 claim_id = "C-424"
 statement = "\"Holographic Warp Gate\" simulation harmonizes Alcubierre metric gradients with Kozyrev p-adic noise and Spaceplate refractive index compression ($R \\approx 5$) to model structured vacuum control."
 status_token = "PROVISIONAL"
@@ -2640,7 +2654,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1116"
+id = "CLA-1118"
 claim_id = "C-428"
 statement = "Integrated Warp Geodesic Simulation traces null rays through a Kerr metric background using 'NegDimCosmology' expansion parameters; escape/capture conditions are successfully visualized in a plot."
 status_token = "PROVISIONAL"
@@ -2654,7 +2668,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1119"
+id = "CLA-1121"
 claim_id = "C-431"
 statement = "The Sedenion Zero Divisor manifold, when projected into 3D perturbation space (e2, e5, e14), forms a coherent, non-trivial isosurface, visualizing the 'shadow' of the 16D algebraic singularity."
 status_token = "PROVISIONAL"
@@ -2668,7 +2682,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1122"
+id = "CLA-1124"
 claim_id = "C-434"
 statement = "Material stack Silicon-Gold-Ice VIII reconciled with literature-supported optical constants (Si n=3.48, Au complex eps, Ice VIII n=1.73 @ 30 GPa) for 1550nm Analogue Optics experiments."
 status_token = "PROVISIONAL"
@@ -2682,7 +2696,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1123"
+id = "CLA-1125"
 claim_id = "C-435"
 statement = "\"Power Pipeline\" energy bookkeeping model (Photon intensity -> boundary absorption -> Plasmon field -> Parton jitter field) replaces stochastic state changes in Warp Ring simulations."
 status_token = "PROVISIONAL"
@@ -2696,7 +2710,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1240"
+id = "CLA-1242"
 claim_id = "C-552"
 statement = "Construction Method Determines Algebraic Properties, Not Dimension Alone: Multiple families of 4D algebras exist (Hamilton H, split-quaternions ell, dual quaternions, biquaternions, tessarines) differing in construction method (CD doubling, tensor product, complexification, extension). Commutativity, divisibility, and norm composition properties vary by construction method, NOT just by dimension. Tessarines (commutative, tensor product) are inaccessible via any CD gamma choice, proving construction method is the fundamental arbiter of algebra properties."
 status_token = "PROVISIONAL"
@@ -2710,7 +2724,7 @@ verification_refs = []
 cross_refs = ["I-020", "I-022"]
 
 [[atom]]
-id = "CLA-1250"
+id = "CLA-1252"
 claim_id = "C-562"
 statement = "Rust Algebra Crate Survey: Comprehensive evaluation of 71 Rust algebra crates identified 3 Tier-1 candidates suitable for Phase 3a-3d validation: wedged (dimension-agnostic GA, Apache-2.0), geonum (O(1) complexity claims, BSD-3-Clause), and amari (comprehensive ecosystem, license TBD). No Jordan algebra crates exist; Phase 3b requires custom trait implementation. Legacy abstract algebra crates (alga, algebra, un_algebra) are archived/unmaintained and unsuitable."
 status_token = "PROVISIONAL"
@@ -2724,7 +2738,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1254"
+id = "CLA-1256"
 claim_id = "C-566"
 statement = "Construction Mechanism Determines Property Class: The commutativity class (0%, 80-90%, or 100%) is determined entirely by the algebraic construction mechanism (Cayley-Dickson, Clifford, or Jordan), independent of dimension or metric signature. Cayley-Dickson universally exhibits 0% commutative pairs at all dims >=4 regardless of gamma. Clifford algebras universally exhibit 80-90% commutative pairs at all dims regardless of (p,q) signature. Jordan algebras universally exhibit 100% commutativity at all dims regardless of A_1/A_2/A_3 choice. This establishes that algebraic property classes are discrete and mechanism-determined, not continuous or metric-tuned."
 status_token = "PROVISIONAL"
@@ -2738,7 +2752,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1255"
+id = "CLA-1257"
 claim_id = "C-567"
 statement = "Three-Level Architecture Hierarchy Is Universal: All algebra families (Cayley-Dickson, Clifford, Jordan) follow a three-level hierarchy where Level 1 (Construction Mechanism) is primary determinant, Level 2 (Dimension) is secondary, and Level 3 (Metric/Parameters) is tertiary. This hierarchy is not specific to one family but applies universally across major construction methods. The hierarchy explains why: (1) same dimension with different mechanisms yields opposite properties, (2) dimension-dependent thresholds (e.g., associativity loss at CD dim 8) affect some mechanisms but not others, (3) metric parameters control secondary properties (zero-divisor count) but not primary properties (commutativity class)."
 status_token = "PROVISIONAL"
@@ -2752,7 +2766,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1256"
+id = "CLA-1258"
 claim_id = "C-568"
 statement = "Commutativity-Associativity Trade-Off Law: Algebras enforcing commutativity (Jordan: 100% commutative) sacrifice associativity (fundamentally non-associative except degenerate case). Algebras preserving associativity (Clifford: always associative) do so with selective commutativity (80-90%). Cayley-Dickson trades off differently: universal non-commutativity (0%) with dimension-dependent associativity (full at dims 2-4, lost at dims 8+). This law suggests a fundamental tension in algebra design: achieving both full commutativity and associativity simultaneously is impossible for non-trivial algebras."
 status_token = "PROVISIONAL"
@@ -2766,7 +2780,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1257"
+id = "CLA-1259"
 claim_id = "C-569"
 statement = "Metric Signature Is Purely Parametric: Metric parameters (CD gamma vectors, Clifford (p,q) signatures) control secondary properties like zero-divisor count and distribution, but do NOT determine fundamental properties like commutativity class or associativity structure. All gamma choices in CD preserve 0% commutativity (gamma-invariant). All (p,q) choices in Clifford preserve 80-90% commutativity ((p,q)-invariant). Jordan algebras have no metric parameters. This establishes metric as a Level 3 tuning knob only, not a design choice affecting primary properties."
 status_token = "PROVISIONAL"
@@ -2780,7 +2794,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1347"
+id = "CLA-1349"
 claim_id = "C-659"
 statement = "The retained 16^3 historical E-027 percolation run reports an adaptive two-sided null-test p value of 0.5841584158415841 after 100 permutations with NonSignificantEarly stopping. The proposed p < 0.05 spatial-shuffle rejection remains inconclusive for that run."
 status_token = "PROVISIONAL"
@@ -2794,7 +2808,7 @@ verification_refs = []
 cross_refs = ["C-659"]
 
 [[atom]]
-id = "CLA-1363"
+id = "CLA-1365"
 claim_id = "C-675"
 statement = "E-027 Multi-Scale GPU Convergence: Imbalance-velocity anti-correlation is robust across 4 grid scales (16^3 to 128^3, 4K to 2M cells). Best Spearman correlation at lambda=10: -0.976 (16^3), -1.000 (32^3), -0.999 (64^3), -0.998 (128^3). Pearson r > -0.999 at all scales. The signal does not weaken with grid refinement."
 status_token = "PROVISIONAL"
@@ -2808,7 +2822,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1478"
+id = "CLA-1480"
 claim_id = "C-790"
 statement = "CWT Ricker wavelet analysis confirms Ghost absence in Wow! S-band (ghost-band power 4%) and Swarm magnetic field (ghost-band power 0%). The phi^{-1/2} signal is physically absent in these datasets, not hidden as a delocalized scale-invariant feature below FFT resolution."
 status_token = "PROVISIONAL"
@@ -2822,7 +2836,7 @@ verification_refs = []
 cross_refs = ["E-062"]
 
 [[atom]]
-id = "CLA-1522"
+id = "CLA-1524"
 claim_id = "C-834"
 statement = "At the fixed nominal Son-Chekhova source inputs and thickness 10 um, the corrected signed SFWM implementation gives R_cas/R_dir = 0.0477442355934858 < 0.05 and matches the retained 80-digit reference. The deterministic input envelope [0.04088750057509066, 0.05578719347757] crosses 0.05, leaving source-input threshold robustness provisional."
 status_token = "PROVISIONAL"
@@ -2836,7 +2850,7 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1557"
+id = "CLA-1559"
 claim_id = "C-869"
 statement = "At the center of the implemented nacelle shift, the shape-function derivative is below 0.01 in magnitude (test_shape_derivative_zero_at_center), the logistic gating function is below 0.01 at the tested interior radius (test_gating_interior_is_zero), and the default-parameter York time satisfies |theta| < 0.1 (test_york_time_zero_at_center). The Rocq theorem C869_interior_flat gives the exact zero of the shape-function derivative at the center of the Rocq model, and C869_gating_suppressed bounds its gating function below 1/2 at rho = 0 under the hypothesis delta < rho_0 (with kappa > 0 and rho_0 > 0). test_center_extrinsic_curvature_is_zero asserts the exact center values at default parameters: every K_ij component and every component of its trace-free part equals 0.0, and the ADM York time and nacelle_york_time(0,0,0) equal 0.0 (a signed zero -0.0 compares equal). Flatness on an interior region (a constant shift and vanishing tidal forces away from the center) is not established: the logistic gate and nearly uniform modulation do not certify it."
 status_token = "PARTIAL"
@@ -2850,7 +2864,7 @@ verification_refs = ["1/2", "rocq/open/verified/C869_InteriorFlat.v", "warp_metr
 cross_refs = []
 
 [[atom]]
-id = "CLA-1562"
+id = "CLA-1564"
 claim_id = "C-874"
 statement = "At the center of the implemented nacelle shift, the shape function and the axial taper equal 1 within 0.01 (test_shape_function_at_center, test_axial_taper_center) and the default-parameter York time satisfies |theta| < 0.1 (test_york_time_zero_at_center); test_center_extrinsic_curvature_is_zero asserts that at the center with default parameters nacelle_york_time(0,0,0) and the ADM York time equal 0.0 (a signed zero -0.0 compares equal). The Rocq theorems C874_shape_unity, C874_axial_taper_unity and C874_axial_deriv_zero give the exact center values and the zero axial taper derivative for the Rocq model functions. Vanishing York time throughout the nacelle interior (rho << rho_0, |x| << L) is a region statement and is not established: the logistic gate and tanh envelope are phenomenological and do not certify exact flatness away from the center."
 status_token = "PARTIAL"
@@ -2864,7 +2878,7 @@ verification_refs = ["rocq/open/verified/C874_YorkTimeVanishesInterior.v", "warp
 cross_refs = []
 
 [[atom]]
-id = "CLA-1610"
+id = "CLA-1612"
 claim_id = "C-922"
 statement = "Zero-divisor graph spectral dimension d_s(t) at CD dim N from the full finite-graph heat trace (zero Laplacian modes included) of the first cross-assessor ZD component, measured for N = 16, 32, 64, 128, 256, 512 on the 300-point geometric time grid from 0.01 to 50 (298 curve rows per N). Result: all 1788 retained d_s values are finite and lie between 0 and 6.661; at each N, d_s(t) rises monotonically to one peak (1.574, 2.585, 3.567, 4.567, 5.597, 6.660 for N = 16 to 512) and then falls toward 0 at late time: the fall is strict at N = 16 and 32 and non-increasing at N >= 64, where the last 22, 48, 74 and 99 curve rows (N = 64, 128, 256, 512) are exactly 0. The longest slope-flat window at each N is a finite-size tail that ends at ln t = 3.855 near the late end of the grid and has flatness_score 0 (d_s mean 4.7e-3 at N = 16, 1.6e-4 at N = 512), so no continuum plateau appears. Components are near-complete finite graphs (K_{2,2,...,2}) with uniform eigenvalue spectra lacking multi-scale structure."
 status_token = "PARTIAL"
@@ -2878,7 +2892,7 @@ verification_refs = []
 cross_refs = ["E-084"]
 
 [[atom]]
-id = "CLA-1615"
+id = "CLA-1617"
 claim_id = "C-927"
 statement = "Adaptive proximity threshold epsilon(N) = 1.3*sqrt(16/N) prevents near-ZD fraction saturation at high CD dimensions. At dim=32, the fixed 1.3 rad threshold gives near_frac=1.0 (concentration of measure artifact); the adaptive threshold gives near_frac < 1.0."
 status_token = "PROVISIONAL"
@@ -2892,7 +2906,7 @@ verification_refs = ["associator_entropy.rs", "claim-falsification-fleet-j-zd-sp
 cross_refs = []
 
 [[atom]]
-id = "CLA-1624"
+id = "CLA-1626"
 claim_id = "C-939"
 statement = "The Arleo-Falmagne scaling ansatz achieves a lower BIC than the fractional Langevin heavy-quark model (3 parameters) when compared against ALICE Pb-Pb R_AA data, noting the caveat that the Langevin model targets D-meson R_AA (heavy quarks) while AF targets light hadron R_AA."
 status_token = "PROVISIONAL"

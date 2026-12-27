@@ -13,8 +13,8 @@
 //!
 //! # Pre-registered protocol
 //!
-//! Per claim C-007, the analysis requires N >= 50 events.  The binary aborts
-//! if fewer events are available after filtering.
+//! The catalog sweep requires at least 50 events. The historical C-007
+//! mixture fit uses a different estimator and a smaller release cohort.
 //!
 //! # Usage
 //!
@@ -31,6 +31,10 @@ use std::path::PathBuf;
 
 use data_core::catalogs::gwtc::parse_gwtc3_csv;
 use stats_core::dip::hartigan_dip_test;
+
+#[cfg(feature = "reference-dip")]
+#[path = "mass_clumping/reference_replay.rs"]
+mod reference_replay;
 
 const MIN_EVENTS: usize = 50;
 
@@ -54,6 +58,11 @@ struct Cli {
     /// Output CSV path.
     #[arg(long, default_value = "data/csv/gwtc3_mass_clumping_dip.csv")]
     output: PathBuf,
+
+    /// Run the independent reference audit against the retained inputs in this repository.
+    #[cfg(feature = "reference-dip")]
+    #[arg(long, value_name = "REPO_ROOT", conflicts_with_all = ["input", "n_permutations", "seed", "output"])]
+    reference_replay: Option<PathBuf>,
 }
 
 /// Extract a named mass column, filtering out zero/NaN values.
@@ -81,6 +90,15 @@ fn dip_verdict(p_value: f64) -> &'static str {
 
 fn main() {
     let cli = Cli::parse();
+    #[cfg(feature = "reference-dip")]
+    if let Some(root) = cli.reference_replay {
+        if let Err(error) = reference_replay::run(&root) {
+            eprintln!("Reference dip replay failed: {error:#}");
+            std::process::exit(1);
+        }
+        return;
+    }
+
     if cli.n_permutations == 0 {
         eprintln!("--n-permutations must be positive");
         std::process::exit(2);
@@ -110,7 +128,7 @@ fn main() {
 
     if events.len() < MIN_EVENTS {
         eprintln!(
-            "ABORT: Only {} events, need >= {} (pre-registered minimum from C-007 protocol)",
+            "ABORT: Only {} events, need >= {} for the catalog sweep",
             events.len(),
             MIN_EVENTS,
         );

@@ -5005,6 +5005,7 @@ dependencies = [
  "pathion_ellip",
  "plotters",
  "provenance_store",
+ "pyo3",
  "qgp_scaling",
  "quantum_core",
  "rand 0.10.1",

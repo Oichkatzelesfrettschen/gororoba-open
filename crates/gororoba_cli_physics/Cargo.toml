@@ -757,6 +757,7 @@ ort = { workspace = true, optional = true }
 pathion_ellip = { version = "0.1.0", path = "../pathion_ellip" }
 plotters = { workspace = true }
 provenance_store = { workspace = true }
+pyo3 = { version = "0.29", features = ["auto-initialize"], optional = true }
 qgp_scaling = { path = "../qgp_scaling" }
 quantum_core = { path = "../quantum_core" }
 rand = { workspace = true }
@@ -789,6 +790,7 @@ tempfile = { workspace = true }
 
 [features]
 default = []
+reference-dip = ["dep:pyo3"]
 gpu = ["lbm_3d_cuda", "sign_imbalance/gpu", "gororoba_algebra/gpu"]
 # ONNX real-model evaluation in the turboquant onnx-eval lane. Pulls the ort dep
 # (ONNX Runtime via ort 2.0.0-rc.12). When disabled, the binary still

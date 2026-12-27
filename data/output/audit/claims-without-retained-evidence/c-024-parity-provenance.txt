@@ -1,0 +1,17 @@
+Historical C++ and Python parity evidence
+
+The historical checkout at 983f816a2 holds
+src/gemini_physics/optimized_algebra.py and
+tests/test_cayley_dickson_properties.py. The checked first-party refs
+have not yielded the named C++ kernels, Catch2 fixtures or benchmark
+source. The historical Makefile lacks the cited cpp-test target.
+The evidence matrix at that revision names 2^-52 in its hypothesis and
+1e-12 in its decision rule. The original harness would decide which
+comparison and near-zero convention ran.
+
+The gororoba-math claims ledger at a62384f64 assigns no proof obligation
+to software parity. Its Rocq anchor proves norm multiplicativity at
+dimensions 2, 4 and 8. Opposite multiplication signs can preserve the
+same norm, so the theorem cannot establish numerical agreement.
+The current claim remains provisional pending recovery of the C++
+source and matched inputs.

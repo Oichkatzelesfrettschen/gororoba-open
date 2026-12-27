@@ -1,0 +1,72 @@
+admission_id = "i-199-reference-dip-adjudication"
+insight_id = "I-199"
+disposition = "Revise the obsolete dip clause and preserve the distinct historical findings."
+falsifier = "Recover a uniform-reference rejection on the pinned replay inputs."
+successor = "C-1829"
+residual = "Population cause and all other methods retain separate criteria."
+
+[expected]
+title = "Higher-order statistics quadruple falsification: persistence, bispectral, dip, and MI all confirm baryonic null"
+status = "unknown"
+summary = "Four novel higher-order statistical hypotheses tested against MaNGA null result: (H3) topological persistence N=1 feature, falsified as baryonic; (H1) bispectral Fano selection rule ratio=1.0, falsified as trivial; (H2) variance quantization dip D=0.46 p=0.0002, falsified as algebra-universal; (H4) cross-algebra MI 2.8-4.5 nats, falsified as algebra-universal. All four results reinforce the E-183/E-184 conclusion: the null is comprehensive across two-point statistics (power spectrum, correlation), three-point statistics (bispectrum), distributional shape (dip test, kurtosis), topological invariants (persistence), and information-theoretic measures (MI). The baryonic floor dominates every observable at x=0.5-1.22 r/r_s."
+claim_refs = ["C-1419", "C-1420", "C-1421", "C-1422"]
+
+[revised]
+title = "MaNGA higher-order controls and revised dip evidence"
+status = "partial"
+summary = "The historical controls report the persistence N=1 feature, a bispectral Fano ratio of 1.0, and cross-algebra mutual information of 2.8–4.5 nats. The corrected dip gives four nonrejections, and the reproduced coefficient-of-variation ratio is below the declared 1.5 threshold. The reported common baryonic floor remains a separate interpretation."
+claim_refs = ["C-1419", "C-1420", "C-1421", "C-1422", "C-1829"]
+status_note = "The pinned AS 217 replay revises the modality clause. Other historical claims retain their individual evidence boundaries."
+
+[[evidence_files]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+sha256 = "5f4c73f5062e16056bc6d0a3ffcac62d59ae6cc758c1c1fca0002a4bb6c0d480"
+
+[[predicates]]
+id = "dip"
+proposition = "The corrected reference dip tests give four nonrejections."
+kind = "asserted_proposition"
+evidence_layer = "implementation_conformance"
+outcome = "revised"
+execution_status = "replayed"
+boundary = "Linear powers and the four retained MaNGA templates."
+evidence_anchors = ["data/output/audit/dip-statistic-replay/result.json"]
+
+[[predicates.evidence_bindings]]
+path = "data/output/audit/dip-statistic-replay/result.json"
+json_pointer = "/manga"
+
+[[references]]
+claim_id = "C-1419"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1420"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1421"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1422"
+predicate_id = "dip"
+role = "historical_context"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
+
+[[references]]
+claim_id = "C-1829"
+predicate_id = "dip"
+role = "supports"
+provenance = "Retained MaNGA analysis and corrected dip replay."
+boundary = "This admission changes the modality interpretation. Other historical claims keep their own dispositions."
