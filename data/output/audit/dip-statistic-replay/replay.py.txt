@@ -8,6 +8,12 @@ from pathlib import Path
 import diptest
 import numpy as np
 
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def audit(values):
     dip, p = diptest.diptest(values, boot_pval=True, n_boot=10000, n_threads=4, seed=7281)
     return dict(n=int(values.size), dip=float(dip), p_uniform=float(p))
@@ -18,9 +24,10 @@ def replay(repo_root):
     catalog = root / "data/external/gwosc_all_events.csv"
     galaxies = root / "data/results/e183/cross_algebra_correlation.galaxies.csv"
 
+    require(diptest.__version__ == "0.10.0" and np.__version__ == "2.5.5", "reference package versions differ")
     uniform = (np.arange(8, dtype=float) + 0.5) / 8
     squared_control = float(diptest.dipstat(uniform**2))
-    assert abs(squared_control - 1 / 16) < 1e-14
+    require(abs(squared_control - 1 / 16) < 1e-14, "squared-midpoint control failed")
     if catalog.is_file():
         catalog_bytes = catalog.read_bytes()
     else:
@@ -33,30 +40,38 @@ def replay(repo_root):
         writer.writerows(dataset["rows"])
         catalog_bytes = stream.getvalue().encode()
     catalog_sha = hashlib.sha256(catalog_bytes).hexdigest()
-    assert catalog_sha == "61deadfe0008420ce830b71a3995c45e1ba2cf54423a48fcf1366524861de19f"
+    require(
+        catalog_sha == "61deadfe0008420ce830b71a3995c45e1ba2cf54423a48fcf1366524861de19f",
+        "combined catalog digest differs from the retained input",
+    )
     events = list(csv.DictReader(io.StringIO(catalog_bytes.decode(), newline="")))
-    assert len(events) == 219
+    require(len(events) == 219, "expected 219 combined catalog records")
     critical = ("mass_1_source", "mass_2_source", "luminosity_distance")
     events = [row for row in events if all(float(row[field] or 0) > 0 for field in critical)]
-    assert len(events) == 176
+    require(len(events) == 176, "expected 176 selected catalog records")
     keys = ("mass_1_source", "mass_2_source", "chirp_mass_source")
     masses = {}
     for key in keys:
         values = np.array([float(row[key]) for row in events])
         values = values[np.isfinite(values) & (values > 0)]
-        assert values.size == 176
+        require(values.size == 176, f"{key} differs from the selected cohort")
         masses[key] = {"linear": audit(values), "log": audit(np.log(values))}
 
     labels = ["cd", "g2", "j3o", "sl2"]
-    with galaxies.open(newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    assert len({row["plateifu"] for row in rows}) == len(rows) == 6995
+    galaxy_bytes = galaxies.read_bytes()
+    galaxy_sha = hashlib.sha256(galaxy_bytes).hexdigest()
+    require(
+        galaxy_sha == "7a536508b534a454025fc7f6c053250fb5d18b6d45d0272b7c21bdd5b7ec411b",
+        "MaNGA table digest differs from the retained input",
+    )
+    rows = list(csv.DictReader(io.StringIO(galaxy_bytes.decode(), newline="")))
+    require(len({row["plateifu"] for row in rows}) == len(rows) == 6995, "expected 6995 distinct MaNGA records")
     coeffs = np.array(
         [[complex(float(row[f"{k}_re"]), float(row[f"{k}_im"])) for k in labels] for row in rows]
     )
-    assert np.isfinite(coeffs).all()
+    require(np.isfinite(coeffs).all(), "MaNGA projections contain nonfinite values")
     powers = coeffs.real**2 + coeffs.imag**2
-    assert (powers > 0).all()
+    require((powers > 0).all(), "MaNGA powers must be positive")
     mean = powers.mean(axis=0)
     centered = powers - mean
     variance = np.mean(centered**2, axis=0)
@@ -71,7 +86,7 @@ def replay(repo_root):
     np.testing.assert_allclose(contrasts, scaled[:, 0] - scaled[:, 1:].mean(axis=1), atol=1e-12, rtol=0)
     result = dict(
         versions=dict(diptest=diptest.__version__, numpy=np.__version__),
-        input_sha256={catalog.name: catalog_sha, galaxies.name: hashlib.sha256(galaxies.read_bytes()).hexdigest()},
+        input_sha256={catalog.name: catalog_sha, galaxies.name: galaxy_sha},
         squared_midpoint_control_dip=squared_control,
         uniform_reference_draws=10000,
         uniform_reference_seed=7281,
