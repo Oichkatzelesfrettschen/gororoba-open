@@ -70,6 +70,7 @@ fn excess_kurtosis(values: &[f64]) -> f64 {
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
+    anyhow::ensure!(cli.n_perm > 0, "--n-perm must be positive");
 
     eprintln!("=== H2: Variance Quantization Test ===");
     eprintln!();
@@ -98,18 +99,42 @@ fn main() -> anyhow::Result<()> {
         },
     ];
 
-    // Column indices: cd_re=1, cd_im=2, g2_re=3, g2_im=4, j3o_re=5, j3o_im=6, sl2_re=7, sl2_im=8.
-    for result in rdr.records() {
+    let labels = ["cd", "g2", "j3o", "sl2"];
+    let columns = labels
+        .map(|label| {
+            let real = format!("{label}_re");
+            let imag = format!("{label}_im");
+            let index = |key: &str| {
+                headers
+                    .iter()
+                    .position(|header| header == key)
+                    .ok_or_else(|| anyhow::anyhow!("missing required column {key}"))
+            };
+            Ok::<_, anyhow::Error>((index(&real)?, index(&imag)?))
+        })
+        .into_iter()
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    for (row, result) in rdr.records().enumerate() {
         let rec = result?;
-        for (alg_idx, re_col) in [1_usize, 3, 5, 7].iter().enumerate() {
-            let re: f64 = rec.get(*re_col).unwrap_or("0").parse().unwrap_or(0.0);
-            let im: f64 = rec.get(re_col + 1).unwrap_or("0").parse().unwrap_or(0.0);
+        for (algebra, &(real, imag)) in algebras.iter_mut().zip(&columns) {
+            let read = |column| -> anyhow::Result<f64> {
+                Ok(rec
+                    .get(column)
+                    .ok_or_else(|| {
+                        anyhow::anyhow!("row {} is missing a power coefficient", row + 2)
+                    })?
+                    .parse()?)
+            };
+            let re = read(real)?;
+            let im = read(imag)?;
             let power = re * re + im * im;
-            algebras[alg_idx].powers.push(power);
+            anyhow::ensure!(power.is_finite(), "row {} has a nonfinite power", row + 2);
+            algebra.powers.push(power);
         }
     }
 
     let n_gal = algebras[0].powers.len();
+    anyhow::ensure!(n_gal >= 4, "dip calibration needs at least four records");
     eprintln!("Loaded {} galaxies with 4 algebra powers", n_gal);
     eprintln!("Dip test: {} uniform draws, seed {}", cli.n_perm, cli.seed);
     eprintln!();

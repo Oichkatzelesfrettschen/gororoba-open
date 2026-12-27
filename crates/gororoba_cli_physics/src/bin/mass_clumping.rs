@@ -81,6 +81,10 @@ fn dip_verdict(p_value: f64) -> &'static str {
 
 fn main() {
     let cli = Cli::parse();
+    if cli.n_permutations == 0 {
+        eprintln!("--n-permutations must be positive");
+        std::process::exit(2);
+    }
 
     eprintln!("=== GWTC Mass Clumping: Hartigan Dip Test ===");
 
@@ -145,7 +149,7 @@ fn main() {
         }
 
         eprintln!(
-            "  Running dip test on {} (N={}, {} permutations)...",
+            "  Running dip test on {} (N={}, {} uniform draws)...",
             name,
             values.len(),
             cli.n_permutations

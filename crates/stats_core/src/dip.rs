@@ -47,7 +47,7 @@ pub struct DipTestResult {
 /// least concave majorant of the empirical CDF. The envelopes use opposite
 /// sides of each CDF jump. Distances stay in units of (2nD) until the final
 /// division. The zero-minimum convention gives a zero dip for a constant
-/// sample or an exactly collinear empirical rank diagram.
+/// sample, a sample shorter than four, or an exactly collinear rank diagram.
 ///
 /// # Panics
 ///
@@ -66,18 +66,9 @@ pub fn dip_statistic(sorted: &[f64]) -> f64 {
 
 fn dip_sorted(sorted: &[f64]) -> f64 {
     let n = sorted.len();
-    if n < 2 || sorted[0] == sorted[n - 1] {
+    if n < 4 || sorted[0] == sorted[n - 1] {
         return 0.0;
     }
-    // Dividing extreme input by a power of two preserves the rank diagram
-    // while keeping its largest coordinate differences and products finite.
-    let limit = f64::MAX / (4.0 * n as f64);
-    if sorted[0].abs().max(sorted[n - 1].abs()) > limit {
-        let scale = n.next_power_of_two() as f64 * 4.0;
-        let scaled: Vec<_> = sorted.iter().map(|value| value / scale).collect();
-        return dip_sorted(&scaled);
-    }
-
     let minorant = envelope_links(sorted, 0..n);
     let majorant = envelope_links(sorted, (0..n).rev());
     let mut gcm = Vec::with_capacity(n);
@@ -111,9 +102,19 @@ fn envelope_links(sorted: &[f64], indices: impl Iterator<Item = usize>) -> Vec<u
         while let [.., before, last] = vertices.as_slice() {
             let old_rank = last.abs_diff(*before) as f64;
             let new_rank = index.abs_diff(*last) as f64;
-            if (sorted[index] - sorted[*last]).abs() * old_rank
-                < (sorted[*last] - sorted[*before]).abs() * new_rank
-            {
+            let new_step = (sorted[index] - sorted[*last]).abs();
+            let old_step = (sorted[*last] - sorted[*before]).abs();
+            let new_product = new_step * old_rank;
+            let old_product = old_step * new_rank;
+            let correct_turn = if new_product.is_finite() && old_product.is_finite() {
+                new_product < old_product
+            } else {
+                // Only the overflowing comparison needs smaller coordinates.
+                let new_half = (sorted[index] * 0.5 - sorted[*last] * 0.5).abs();
+                let old_half = (sorted[*last] * 0.5 - sorted[*before] * 0.5).abs();
+                new_half / new_rank < old_half / old_rank
+            };
+            if correct_turn {
                 break;
             }
             vertices.pop();
@@ -152,7 +153,7 @@ fn modal_gap(sorted: &[f64], gcm: &[usize], lcm: &[usize]) -> (f64, usize, usize
         };
         let width = sorted[stop] - sorted[start];
         if width > 0.0 {
-            let fraction = (sorted[point] - sorted[start]) / width;
+            let fraction = interval_fraction(sorted[start], sorted[point], sorted[stop], width);
             let gap = sign * ((point - start) as f64 + sign - fraction * (stop - start) as f64);
             if gap >= best.0 {
                 best = (gap, left, right);
@@ -170,6 +171,15 @@ fn modal_gap(sorted: &[f64], gcm: &[usize], lcm: &[usize]) -> (f64, usize, usize
     best
 }
 
+fn interval_fraction(start: f64, point: f64, stop: f64, width: f64) -> f64 {
+    if width.is_finite() {
+        (point - start) / width
+    } else {
+        // Both positive differences share the same factor of two.
+        (point * 0.5 - start * 0.5) / (stop * 0.5 - start * 0.5)
+    }
+}
+
 fn outside_deviation(sorted: &[f64], vertices: &[usize], minorant: bool) -> f64 {
     let sign = if minorant { 1.0 } else { -1.0 };
     let mut worst = 0.0_f64;
@@ -180,7 +190,7 @@ fn outside_deviation(sorted: &[f64], vertices: &[usize], minorant: bool) -> f64 
         let width = sorted[stop] - sorted[start];
         if stop - start > 1 && width > 0.0 {
             for rank in start + 1..stop {
-                let fraction = (sorted[rank] - sorted[start]) / width;
+                let fraction = interval_fraction(sorted[start], sorted[rank], sorted[stop], width);
                 let gap = sign * ((rank - start) as f64 + sign - fraction * (stop - start) as f64);
                 worst = worst.max(gap);
             }
@@ -212,7 +222,7 @@ pub fn hartigan_dip_test(data: &[f64], n_perm: usize, rng: &mut ChaCha8Rng) -> D
 
     let observed_dip = dip_sorted(&sorted);
 
-    if n < 2 || n_perm == 0 {
+    if n < 4 || n_perm == 0 {
         return DipTestResult {
             dip_statistic: observed_dip,
             p_value: 1.0,
@@ -255,7 +265,7 @@ mod tests {
         let data: Vec<_> = (0..8)
             .map(|index| ((f64::from(index) + 0.5) / 8.0).powi(2))
             .collect();
-        assert!(dip_statistic(&data) <= 1.0 / 16.0);
+        assert!((dip_statistic(&data) - 1.0 / 16.0).abs() < 1e-14);
     }
 
     #[test]
@@ -351,6 +361,21 @@ mod tests {
 
         assert_eq!(result1.dip_statistic, result2.dip_statistic);
         assert_eq!(result1.p_value, result2.p_value);
+    }
+
+    #[test]
+    fn outlier_preserves_distinct_small_values() {
+        let a = f64::MIN_POSITIVE;
+        let b = f64::from_bits(a.to_bits() + 4);
+        for outlier in [1e100, f64::MAX] {
+            let data = [a, a, a, b, b, b, outlier];
+            assert!((dip_statistic(&data) - 3.0 / 14.0).abs() < 1e-14);
+        }
+    }
+
+    #[test]
+    fn reference_convention_for_three_points() {
+        assert_eq!(dip_statistic(&[0.0, 0.1, 1.0]), 0.0);
     }
 
     #[test]
