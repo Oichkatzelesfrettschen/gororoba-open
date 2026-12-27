@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "Sensitivity of MaNGA velocity residuals to sampling and refitting"
+baseline = "c69ca0452"
+evidence = "Retrospective. The historical tables were inspected before this record."
+observations = [
+  "E-202 labels a Q1 control synthetic_6bin with 200 valid bins. The Q3 stack has six.",
+  "E-192 prints six probabilities as zero to six decimals. E-201 fits seven overlapping jackknife modes.",
+  "The prefit gate includes noise in injected power. The synthesis prints a predetermined null.",
+]
+predictions = [
+  "A six-bin restriction on the original radial grid will retain exactly six matched bins or report inadequate support. Changing only the radial endpoint will fail that check.",
+  "With galaxy, noise, radial coordinates and template held fixed, unit processing returns signed gain 1 and complete template subtraction returns 0 to 1e-9. A gain outside this interval remains visible.",
+  "A run missing a positive injection cannot certify sensitivity. Mismatched grids, empty groups and changed evidence cannot produce the old unconditional conclusion.",
+  "The Q3 response to amplitude 0.004 will have a paired galaxy resampling interval spanning zero. A resolved response rejects this prediction. A failed positive control leaves the physical interpretation open.",
+]
+controls = "Compare original and matched Q1, Q3 and both signs of a prefit perturbation. Keep the original measurements. Compare real galaxies separately from synthetic curves. Count radial support and independent galaxies, and report resampling counts."
+analysis = "Run manga-null-synthesis, q3-injection-recovery and the manga_experiments tests. Reuse the historical input selection and random stream for replay. Report input and selection differences. Test alternate halo profiles, phase and wavenumber separately before a physical exclusion."
