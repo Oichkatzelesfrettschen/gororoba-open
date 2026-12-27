@@ -321,7 +321,7 @@ pub fn nfw_enclosed_mass_from_params(r_kpc: f64, p: &NfwParams) -> f64 {
 /// outer slope (beta), and transition sharpness (alpha) to vary with the
 /// stellar-to-halo mass ratio X = log10(M_star / M_halo).
 ///
-/// Calibrated from FIRE hydrodynamic zoom-in simulations.
+/// Calibrated on hydrodynamic galaxy simulations.
 ///
 /// Reference: Di Cintio et al. (2014), MNRAS 441, 2986
 #[derive(Debug, Clone)]
@@ -336,30 +336,16 @@ pub struct Dc14ShapeParams {
 
 /// Compute DC14 shape parameters from stellar-to-halo mass ratio.
 ///
-/// X = log10(M_star / M_halo). Valid range: roughly X in [-4.1, -1.3].
-/// Outside this range, the parameterization extrapolates but is not
-/// calibrated by the FIRE simulations.
-///
-/// The parameterization from Di Cintio et al. (2014) Table 3:
-///   alpha = 2.94 - log10[ (10^{4.04(X+2.33)})^{-1.3} + (10^{(X+2.33)})^{-0.36} ]
-///   beta  = 4.23 + 1.34*X + 0.26*X^2
-///   gamma = -0.06 + log10[ (10^{4.26(X+2.56)})^{-0.68} + 10^{(X+2.56)} ]
+/// Di Cintio et al. (2014), arXiv:1404.5959, equation (3).
+/// The calibration covers -4.1 < X < -1.3 for X = log10(M_star / M_halo).
+/// Callers select the mass range. Values outside it are extrapolations.
 pub fn dc14_shape_params(log_mstar_over_mhalo: f64) -> Dc14ShapeParams {
     let x = log_mstar_over_mhalo;
-
-    let alpha = {
-        let t1 = 10.0_f64.powf(4.04 * (x + 2.33));
-        let term = t1.powf(-1.3) + 10.0_f64.powf((x + 2.33) * (-0.36));
-        2.94 - term.log10()
-    };
-
+    let a = x + 2.33;
+    let g = x + 2.56;
+    let alpha = 2.94 - (10.0_f64.powf(-1.08 * a) + 10.0_f64.powf(2.29 * a)).log10();
     let beta = 4.23 + 1.34 * x + 0.26 * x * x;
-
-    let gamma = {
-        let t1 = 10.0_f64.powf(4.26 * (x + 2.56));
-        let term = t1.powf(-0.68) + 10.0_f64.powf(x + 2.56);
-        -0.06 + term.log10()
-    };
+    let gamma = -0.06 + (10.0_f64.powf(-0.68 * g) + 10.0_f64.powf(g)).log10();
 
     Dc14ShapeParams { alpha, beta, gamma }
 }
@@ -379,34 +365,28 @@ pub fn dc14_density(r_kpc: f64, r_s_kpc: f64, rho_s: f64, shape: &Dc14ShapeParam
     if denom > 0.0 { rho_s / denom } else { 0.0 }
 }
 
-/// DC14 enclosed mass M(r) via 64-point Gauss-Legendre quadrature.
-///
-/// M(r) = 4*pi * integral_0^r rho_DC14(r') * r'^2 dr'
-///
-/// Uses Gauss-Legendre on [0, r_kpc] with 64 points, which gives
-/// better than 1e-6 relative accuracy for the smooth DC14 profile.
+/// Integrate 4 pi rho(r) r^2 dr with r = R t^2. The transformed integrand
+/// scales as t^(5 - 2 gamma) near zero and vanishes for calibrated DC14 slopes.
 pub fn dc14_enclosed_mass(r_kpc: f64, r_s_kpc: f64, rho_s: f64, shape: &Dc14ShapeParams) -> f64 {
     if r_kpc <= 0.0 {
         return 0.0;
     }
 
-    // Composite Simpson's rule with 64 intervals (129 evaluation points).
-    let n = 64;
-    let mut sum = 0.0_f64;
-    let dr = r_kpc / n as f64;
-    for i in 0..n {
-        let r_lo = i as f64 * dr;
-        let r_mid = r_lo + 0.5 * dr;
-        let r_hi = r_lo + dr;
-
-        let f_lo = dc14_density(r_lo.max(1e-10), r_s_kpc, rho_s, shape) * r_lo * r_lo;
-        let f_mid = dc14_density(r_mid, r_s_kpc, rho_s, shape) * r_mid * r_mid;
-        let f_hi = dc14_density(r_hi, r_s_kpc, rho_s, shape) * r_hi * r_hi;
-
-        sum += (f_lo + 4.0 * f_mid + f_hi) * dr / 6.0;
+    const N: usize = 128;
+    let mut sum = 0.0;
+    for i in 1..=N {
+        let t = i as f64 / N as f64;
+        let radius = r_kpc * t * t;
+        let weight = if i == N {
+            1.0
+        } else if i.is_multiple_of(2) {
+            2.0
+        } else {
+            4.0
+        };
+        sum += weight * dc14_density(radius, r_s_kpc, rho_s, shape) * radius.powi(2) * t;
     }
-
-    4.0 * PI * sum
+    8.0 * PI * r_kpc * sum / (3.0 * N as f64)
 }
 
 // ---------------------------------------------------------------------------
@@ -421,6 +401,38 @@ mod tests {
     fn reltol(a: f64, b: f64, tol: f64) -> bool {
         let d = (a - b).abs();
         d <= tol * b.abs().max(a.abs()).max(f64::EPSILON)
+    }
+
+    #[test]
+    fn dc14_published_exponents_across_mass_ratios() {
+        // Decimal evaluation of equation (3) at 45 significant digits.
+        for (x, alpha, beta, gamma) in [
+            (-4.0, 1.1363989769807643, 3.03, 0.9208510435465264),
+            (-2.0, 2.1519833888202813, 2.59, 0.5471206203166771),
+            (-1.5, 1.0386076302573737, 2.805, 1.0071352924909336),
+        ] {
+            let p = dc14_shape_params(x);
+            assert!(reltol(p.alpha, alpha, 1e-12));
+            assert!(reltol(p.beta, beta, 1e-12));
+            assert!(reltol(p.gamma, gamma, 1e-12));
+        }
+    }
+
+    #[test]
+    fn dc14_mass_recovers_analytic_nfw_limit() {
+        let nfw = Dc14ShapeParams {
+            alpha: 1.0,
+            beta: 3.0,
+            gamma: 1.0,
+        };
+        for x in [1.0_f64, 10.0, 30.0] {
+            let expected = 4.0 * PI * 3.0 * 2.0_f64.powi(3) * (x.ln_1p() - x / (1.0 + x));
+            assert!(reltol(
+                dc14_enclosed_mass(x * 2.0, 2.0, 3.0, &nfw),
+                expected,
+                1e-6
+            ));
+        }
     }
 
     // --- concentration_mass_relation ---

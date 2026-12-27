@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "MaNGA halo predictions and correlated velocity controls"
+baseline = "57eef5744a43fb28da0e7bc5e5ca122f747ac67c"
+scope = "Prospective controls on previously inspected survey data. The split tests transfer between targets within the same archive."
+commands = [
+  "cargo test --locked -p manga_experiments --example physical_controls",
+  "cargo run --locked -p manga_experiments --example physical_controls",
+]
+
+[inputs]
+curves = "data/external/manga/rotcurves/manga_rotcurves_all.csv"
+curves_sha256 = "c5e842c4e8f28e8b55e03c8bea27c33567307ad3fa8b14036a9d9bf451387310"
+selection = "data/external/manga/dapall_selection.csv"
+selection_sha256 = "53d10bde89d6dd38e64c1c06c37378dc2881ef466699a4463311876d1fb5dbf1"
+inventory = """
+The exploratory identifier join finds 7025 plate-IFU keys and 6918 MaNGA IDs in the master.
+The b, c, d, e and e2 files contain 1362, 1345, 1365, 854 and 63 plate-IFU keys respectively.
+Every key already occurs in the master. These files supply zero new targets.
+"""
+
+[design]
+selection = """
+Use the first eligible plate-IFU in lexical order per MaNGA ID. Require at least eight
+distinct positive radii with finite velocities and positive measured errors. Sort by radius.
+Use the z=0 Moster grid for log stellar mass at least 7 and require the log stellar to halo
+mass ratio in [-4.1,-1.3]. Assign IDs with 64-bit FNV-1a modulo five equal to zero to
+testing. Keep the remaining IDs for training. The target is the sampling unit throughout.
+"""
+models = """
+Hold M200, r200, the radius of density slope -2 and all measured radii fixed across NFW
+and DC14. Normalize each enclosed mass to M200 at r200. Use the same inverse variance
+weights from velocity errors in km/s. The training mean of target-specific weighted
+velocity offsets supplies one fixed additive correction per profile. Predict test velocities
+without fitting to them. Compare per-target weighted RMS errors in km/s and take a paired
+999-draw target bootstrap percentile interval for the mean DC14 minus NFW difference.
+"""
+phase = """
+For a separate residual diagnostic, refit one weighted velocity offset per target and
+profile on all observed radii in every real and simulated curve. Hold the mass prior fixed.
+Project residual velocities with the same weights on seven complex harmonics at
+2 pi j r / (7 r_s,NFW), j=1 through 7. Average unit phases over test IDs. Use the maximum
+resultant length over all seven modes per profile. Recompute the maximum in each draw.
+"""
+noise = """
+Add independent Gaussian measurement noise with the observed errors plus a stationary
+Gaussian process with exponential covariance at the observed radii. Use lengths 1, 3
+and 10 kpc. Set its marginal scale to the training median of per-target unweighted RMS
+residuals pooled across profiles after fitting the local offset. This is a stress test.
+It can absorb model error and double count measurement scatter. The fixed additive
+offset projection cancels each generating profile exactly in the synthetic residual.
+Use 199 simulated maxima per length and rank by (1 + count at least observed) / 200.
+Use 40 further independent noise draws per length, each paired with a cosine injection
+of three times that scale at mode seven before the offset refit. Use ChaCha20 seed 434.
+"""
+
+[predictions]
+transfer = "The mean paired test error difference is negative. A nonnegative mean refutes the direction. An interval containing zero leaves the preference unresolved."
+phase = "The NFW maximum exceeds the simulated 95th percentile at all three lengths. Any tail rank above 0.05 refutes this prediction. DC14 is a sensitivity check."
+controls = "At each length, at most 6 of 40 zero controls and at least 32 of 40 injected controls have tail rank at most 0.05. Failure suspends the phase interpretation."
+checks = "Both enclosed masses agree with M200 within relative tolerance 1e-8. A shared ID, unequal support, undefined phase or failed mass check invalidates the comparison."
+limits = """
+The three intervening maps are the stellar mass prior, the profile to speed conversion
+and the harmonic projection after the offset fit. The comparison omits disk and gas masses,
+beam and inclination uncertainties and correlations between targets. A small rank challenges
+the specified noise family. It cannot identify a physical cause or an algebra. New targets
+and independently measured covariance are required for external validation.
+"""
+
+[equation_check]
+source = "https://arxiv.org/abs/1404.5959v1"
+publication_sha256 = "f31cedddc2595b25ab013c85c14bd81346d18caaa7c7c7cb87e22506cf416c09"
+command = "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/equation3_dc14.csv"
+diagnosis = """
+Equation (3) uses powers -1.08 and +2.29 of 10^(X+2.33) for alpha.
+Gamma uses powers -0.68 and +1 of 10^(X+2.56). The prior code introduced
+additional factors of 4.04 and 4.26 and used different alpha exponents.
+Three high-precision decimal evaluations test the published formula.
+The previous radial integral used Simpson panels despite a Gauss-Legendre
+description. Substitution r = R t^2 makes the integrand vanish at the origin.
+At 30 scale radii the relative error against analytic NFW falls from
+0.000101886 to about 0.000000092 with the same 128 subintervals.
+"""
+consequence = """
+The ordered diagnostic with fixed scale density and radius changes from
+3.773445 to 0.135571 for the first-mode DC14 to NFW power ratio.
+NFW power stays at 0.0103861744. DC14 power falls to 0.00140806321.
+The legacy speed cut applies to both profiles and admits 6995 curves versus
+6994 before correction. The historical comparison changes sample as well as
+shape. Use physical_controls.csv for the matched prediction test.
+"""
+
+[measurement]
+table = "data/results/e202/physical_controls.csv"
+result = """
+Training uses 5508 galaxies. The 1380 other IDs supply 24825 test radii.
+Training offsets are 9.0855 km/s for NFW and 29.0462 for DC14. Mean test
+errors are 83.0220 and 83.3300 km/s. The paired difference is +0.3080 km/s,
+with 95 percent bootstrap interval [-0.8721, 1.4591]. DC14 wins on 559 IDs.
+The mean refutes the predicted sign and the interval leaves the ordering unresolved.
+"""
+phase = """
+The seven-mode maxima are 0.238596 for NFW and 0.212743 for DC14.
+All six tail ranks reach the 1/200 floor. At 1, 3 and 10 kpc the zero
+controls give 1, 3 and 4 rejections out of 40. All 40 strong injections
+pass at each length. The controls meet the registered limits. A shared
+smooth radial mismatch can also align phases across galaxies. These tests
+reject the centered noise models and leave the physical cause open.
+The radial transfer diagnostic measures the frequency ambiguity directly.
+"""
+
+[grid_support]
+limits = """
+The Moster inversion searches log10(M200 in solar masses) from 10.00
+through 14.99 in 0.01 dex increments. The maximum log stellar mass
+on the grid is 11.76914. Two training targets exceed this ceiling
+and use the final point. One test target within range rounds to the
+same point. Extreme-mass predictions depend on the grid endpoints.
+"""

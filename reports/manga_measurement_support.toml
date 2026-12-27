@@ -121,6 +121,7 @@ comparison = "https://arxiv.org/abs/1802.00465"
 limit = "The MaNGA Data Analysis Pipeline and external rotation-curve literature provide context. Neither validates the local halo normalization or the choice of template."
 
 [profile_comparison]
+status = "Historical output at 57eef5744 before correction of equation (3). The profile labels describe the old implementation. See manga_physical_controls.toml for corrected results and replay."
 model_source = "https://arxiv.org/abs/1404.5959"
 tables = ["ordered_dc14.csv", "ordered_dc14.spectral.csv", "ordered_dc14.summary.csv", "ordered_manga_stack.csv"]
 finding = """
@@ -157,6 +158,7 @@ commands = [
  "cargo run --locked -p manga_experiments --example prefit_response > data/results/e202/prefit_response_matched.csv",
  "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- stacking-manga --csv data/results/e202/ordered_manga_stack.csv",
  "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- galaxy-phase --rayleigh-csv data/results/e202/ordered_phase.csv --cluster-csv data/results/e202/ordered_phase_clusters.csv",
+ # The ordered comparison command below uses revision 57eef5744.
  "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/ordered_dc14.csv",
  "cargo run --locked -p gororoba_cli_physics --bin q3-injection-recovery",
  "cargo run --locked -p gororoba_cli_physics --bin manga-null-synthesis -- --e194-csv data/results/e202/ordered_phase.csv --e202-csv data/results/e202/q3_injection_recovery_distinct.csv",

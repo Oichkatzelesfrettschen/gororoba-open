@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "SPARC sensitivity to luminous matter and MaNGA velocity offsets"
+protocol_utc = "2026-12-27T22:53:22Z"
+baseline = "a49d87787da10defd5bad1ad47eb6dcb7bcf711a"
+commands = [
+  "cargo test --locked -p manga_experiments --example sparc_transfer",
+  "cargo run --locked -p manga_experiments --example sparc_transfer -- data/external",
+]
+
+[inputs]
+photometry = "sparc/table1.dat"
+photometry_sha256 = "86771a7f9f7af768ba7932dc57c6a9d81de16a287d98f4cd49bd2b4fb2a42c5c"
+components = "sparc/table2_rotcurves.dat"
+components_sha256 = "7d027e515441c6b4ebbf6aadee0327e6ad81156c4e8b151af2f6d62cb44c3962"
+curves = "manga/rotcurves/manga_rotcurves_all.csv"
+curves_sha256 = "c5e842c4e8f28e8b55e03c8bea27c33567307ad3fa8b14036a9d9bf451387310"
+selection = "manga/dapall_selection.csv"
+selection_sha256 = "53d10bde89d6dd38e64c1c06c37378dc2881ef466699a4463311876d1fb5dbf1"
+inventory = "Exploratory inventory finds 175 galaxy names and 3391 radii. The retained SPARC tables lack sky coordinates. Physical overlap with MaNGA remains unresolved."
+
+[design]
+models = """
+Use the SPARC mass models (Lelli et al. 2016, AJ 152, 157) at catalog distances.
+Treat each galaxy as local (z=0). Use 0.5 times the total 3.6 micron luminosity
+in solar units as the stellar mass proxy for the Moster inversion. Omit the Li et al.
+2020 best fits in sparc_nfw because they use the test velocities. Keep the same
+halo mass and slope -2 radius for NFW and DC14 as in manga_physical_controls.
+Compare the halo alone with the square root of halo speed squared plus
+S(gas) + 0.5 S(disk) + 0.7 S(bulge), where S(v) = v abs(v).
+The bulge factor enters the speed model only. The photometric proxy neglects
+the difference in disk and bulge mass to light ratios.
+"""
+support = """
+Apply the shared mass and radius cuts in physical_controls/sample.rs via a reversible
+ordinal key for each SPARC name. Reject duplicate radii and malformed observations.
+Drop a radius for all arms if either combined squared speed is nonpositive.
+Keep at least eight common radii. Report discarded counts.
+"""
+comparison = """
+Use zero offset first. Repeat with one fixed velocity offset per profile added after
+computing each speed. Average the inverse variance weighted mean residual per MaNGA
+training ID, excluding FNV-1a modulo five equal to zero. Fit nothing to SPARC velocities.
+For each target report sqrt(sum(w (observed - model - offset)^2) / sum(w)) in km/s
+with w = 1 / measured error squared. Average paired differences equally over galaxies.
+"""
+
+[predictions]
+primary = "The mean DC14 minus NFW error remains negative after adding luminous matter at zero offset. A nonnegative mean refutes this direction."
+sensitivity = "Adding luminous matter lowers mean error for each profile at zero offset. A nonnegative paired change refutes the prediction for that profile. A reversal of the profile ranking under MaNGA offsets challenges transfer."
+checks = "A known positive component recovers a synthetic speed. Negative gas lowers the squared speed. A nonpositive sum for either halo excludes the radius for both. Duplicate radii invalidate the comparison."
+limits = "The external survey tests fixed assumptions about stellar masses, distance, inclination and velocity errors. The result does not establish disjoint targets, a best-fit halo preference or a physical cause."
+
+[measurement]
+table = "data/results/e202/sparc_transfer.csv"
+summary = """
+The paired comparison retains 141 of 175 galaxies and 3154 radii.
+One UGC01281 ring drops because a combined squared speed is nonpositive.
+The radius itself is positive. Mean weighted RMS errors
+in km/s are 35.455 for NFW and 36.794 for DC14 with halos alone.
+Adding luminous components changes these to 36.109 and 25.060.
+The combined sign meets the criterion. Luminous matter reverses the
+halo-only ordering. The improvement prediction fails for NFW.
+DC14 has lower combined error on 112 of 141 galaxies.
+"""
+transfer = """
+Applying the fixed MaNGA offsets changes the combined errors to 43.191
+and 46.208 km/s. DC14 then wins on 24 galaxies. The ranking reverses.
+The offsets may absorb omitted luminous matter or other survey differences.
+This comparison tests transport of those specific offsets and does not
+identify the source of the mismatch. The measured speed uncertainties
+omit correlated systematics from distance, inclination and mass to light ratio.
+"""
