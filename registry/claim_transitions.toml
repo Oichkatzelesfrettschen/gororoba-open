@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 337
+event_count = 338
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -6140,7 +6140,7 @@ source_claim_id = "C-006"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Verified"
+current_status = "Superseded"
 exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
 rationale = "The status page in history names another file, GWTC-3_GWpy_Official.csv with 35 events. The cited data path is absent; a compressed table with the name GWTC-3_confident.csv survives under data/output/audit/frb-inversion-null-sensitivity, and no retained file compares it with the GWOSC snapshot."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -7098,7 +7098,7 @@ source_claim_id = "C-006"
 expected_prior_status = "Provisional"
 experiment_verdict = "Replicates"
 proposed_claim_status = "Verified"
-current_status = "Verified"
+current_status = "Superseded"
 exercised_falsifier = "A differing ID or typed exported field, or a different historical CSV digest, defeats the replay."
 rationale = "The archive matches the historical Git bytes and every one of 1470 fields in the retained 35-event snapshot."
 unresolved_assumptions = ["The replay covers the CSV export. JSON-only metadata and live catalog changes are separate."]
@@ -7170,3 +7170,26 @@ reason = "Resolve the parallel statement of the same obsolete dip finding."
 transition_timestamp = "2026-12-27T21:12:26.173436+00:00"
 transition_spec_sha256 = "b0c5dd8571ea3700a46d6f99c05c872b5b43a4ec94970da69d12528f9784acea"
 successors = []
+
+[[transition]]
+event_id = 338
+transition_key = "c-006-version-the-bound-retrieval-evidence"
+source_claim_id = "C-006"
+expected_prior_status = "Verified"
+experiment_verdict = "Replicates"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "A changed Git blob, a held CSV digest mismatch, a response digest mismatch, or a typed field mismatch defeats the record."
+rationale = "The archived CSV, both held line endings, a bound HTTPS receipt and combined holding are covered by the finite replay. The successor records the current verification date and the direct evidence."
+unresolved_assumptions = ["The archived loader execution and JSON-only metadata remain outside file parity."]
+evidence_artifact_ids = ["ART-C006-GWTC3-SNAPSHOT-REPLAY", "ART-GWTC3-HTTPS-PARITY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Advance the finite result to a dated receipt-bound record while preserving the original claim history."
+transition_timestamp = "2026-12-27T21:28:40.655974+00:00"
+transition_spec_sha256 = "51257d5f9a6a7b459b0990ae9f0f98c8b6decffcad59d62bb7f377d878799e48"
+
+[[transition.successors]]
+proposal_key = "gwtc3-dated-catalog-parity"
+canonical_claim_id = "C-1830"
+relation_kind = "supersedes"

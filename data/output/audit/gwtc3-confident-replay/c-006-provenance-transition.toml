@@ -1,0 +1,25 @@
+[transition]
+transition_key = "c-006-version-the-bound-retrieval-evidence"
+source_claim_id = "C-006"
+expected_prior_status = "Verified"
+experiment_verdict = "Replicates"
+evidence_artifact_ids = ["ART-C006-GWTC3-SNAPSHOT-REPLAY", "ART-GWTC3-HTTPS-PARITY"]
+exercised_falsifier = "A changed Git blob, a held CSV digest mismatch, a response digest mismatch, or a typed field mismatch defeats the record."
+proposed_claim_status = "Superseded"
+rationale = "The archived CSV, both held line endings, a bound HTTPS receipt and combined holding are covered by the finite replay. The successor records the current verification date and the direct evidence."
+unresolved_assumptions = ["The archived loader execution and JSON-only metadata remain outside file parity."]
+actor = "registry-review"
+reason = "Advance the finite result to a dated receipt-bound record while preserving the original claim history."
+transition_timestamp = "2026-12-27T21:28:40.655974+00:00"
+expected_source_state_sha256 = "3fb884d174ae859fd6b407333d9ee2297dbe983896e6d3cf5b473373ac0595e3"
+expected_claim_id_max = 1829
+[[successor]]
+proposal_key = "gwtc3-dated-catalog-parity"
+statement = "The historical GWTC-3 confident CSV Git blob, archived CSV and both held CSV line endings match the declared file witnesses. The bound GWOSC HTTPS response agrees on 35 event-version identifiers and 1,470 typed CSV fields. The separate combined holding matches 1,400 of those mapped fields."
+initial_status = "Verified"
+source_or_implementation_boundary = "Offline file comparison with a December 27, 2026 HTTPS retrieval receipt."
+required_falsifier = "Any differing blob, line-ending digest, response digest, event-version key or typed compared field defeats the result."
+status_note = "Run `data/output/audit/gwtc3-confident-replay/compare_snapshot.py.txt` with `data/output/audit/gwtc3-confident-replay/https-retrieval.json` and the retained JSON snapshot. The historical proof anchor establishes a separate algebraic statement."
+where_stated = ["data/output/audit/gwtc3-confident-replay/README.txt", "data/output/audit/gwtc3-confident-replay/https-retrieval.json"]
+evidence_artifact_ids = ["ART-GWTC3-HTTPS-PARITY"]
+predecessor_relation_kind = "supersedes"

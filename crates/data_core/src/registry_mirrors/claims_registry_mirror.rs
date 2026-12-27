@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1642
+//! Total claims: 1643
 //!
 //! ## C-001
 //!
@@ -50,7 +50,7 @@
 //!
 //! ## C-006
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-01-28
 //! - Statement: The historical GWTC-3 confident CSV at commit 983f816a2 matches the retained GWOSC jsonfull snapshot on 35 event-version identifiers and all 1,470 exported field values.
 //! - Where stated: `data/output/audit/gwtc3-confident-replay/README.txt`
@@ -13142,4 +13142,12 @@
 //! - Last verified: 2026-12-27
 //! - Statement: The 6,995 retained MaNGA power records give a coefficient-of-variation ratio of 0.9912 for CD versus the mean of the three controls. The excess kurtoses are 283.7, 288.1, 294.7 and 280.4. Reference AS 217 dips are 0.001950, 0.001922, 0.001781 and 0.002364 and give no uniform-reference rejection for any of the four columns.
 //! - Where stated: data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/result.json
+//! - What would verify/refute it:
+//!
+//! ## C-1830
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-27
+//! - Statement: The historical GWTC-3 confident CSV Git blob, archived CSV and both held CSV line endings match the declared file witnesses. The bound GWOSC HTTPS response agrees on 35 event-version identifiers and 1,470 typed CSV fields. The separate combined holding matches 1,400 of those mapped fields.
+//! - Where stated: data/output/audit/gwtc3-confident-replay/README.txt; data/output/audit/gwtc3-confident-replay/https-retrieval.json
 //! - What would verify/refute it:
