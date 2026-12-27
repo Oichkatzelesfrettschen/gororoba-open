@@ -18,8 +18,8 @@ matches an empty CSV cell to a JSON null. The JSON also carries unit
 metadata and strain links that the CSV does not export. A separate
 comparison of EH-0070 matches the 35 identifiers and 40 additional
 columns after header mapping. The combined catalog uses different DOI
-and detail URL values. This replay tests the archived CSV, while the
-historical runtime path still needs its own evidence.
+and detail URL values. The historical CSV at commit 983f816a2 matches the archived bytes.
+Replacing its 36 LF line endings with CRLF gives the EH-0001 bytes.
 
 Run the archived evidence command from the repository root. The compressed
 snapshot preserves the exact response bytes after decompression.
@@ -34,3 +34,14 @@ Public source: https://gwosc.org/eventapi/jsonfull/GWTC-3-confident/
 Source credit: Gravitational Wave Open Science Center (GWOSC), GWTC-3 confident catalog.
 Released data license: https://creativecommons.org/licenses/by/4.0/
 License notice: https://gwosc.org/data/
+
+During the December 27, 2026 UTC retrieval, GWOSC returns HTTP 200. The
+https-retrieval.json receipt records the endpoint, response date, size
+and digest. Run the comparison with --retrieval and that receipt to
+verify its body binding. The --check-combined option verifies EH-0070.
+The response body has the same SHA-256 as the decompressed retained JSON.
+The 1,470 comparisons comprise 1,225 non-null cells and 245 empty-cell
+and JSON-null pairs. The offline replay reads the historical CSV from Git
+and checks its bytes and both held line-ending digests. Use a checkout
+with history that includes 983f816a2. The runtime loader's historical
+execution remains outside the file parity check.

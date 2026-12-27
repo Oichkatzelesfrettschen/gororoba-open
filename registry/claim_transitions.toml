@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 333
+event_count = 334
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -6140,7 +6140,7 @@ source_claim_id = "C-006"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Verified"
 exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
 rationale = "The status page in history names another file, GWTC-3_GWpy_Official.csv with 35 events. The cited data path is absent; a compressed table with the name GWTC-3_confident.csv survives under data/output/audit/frb-inversion-null-sensitivity, and no retained file compares it with the GWOSC snapshot."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -7090,3 +7090,22 @@ transition_spec_sha256 = "871e44a7e06bbf406f8f22d8f54c990496fcbdd8a8d26493b87ada
 proposal_key = "laminar-start-up-law-of-the-sine-forced-flow"
 canonical_claim_id = "C-1828"
 relation_kind = "refines"
+
+[[transition]]
+event_id = 334
+transition_key = "c-006-gwtc3-retained-snapshot-parity"
+source_claim_id = "C-006"
+expected_prior_status = "Provisional"
+experiment_verdict = "Replicates"
+proposed_claim_status = "Verified"
+current_status = "Verified"
+exercised_falsifier = "A differing ID or typed exported field, or a different historical CSV digest, defeats the replay."
+rationale = "The archive matches the historical Git bytes and every one of 1470 fields in the retained 35-event snapshot."
+unresolved_assumptions = ["The replay covers the CSV export. JSON-only metadata and live catalog changes are separate."]
+evidence_artifact_ids = ["ART-C006-GWTC3-SNAPSHOT-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Record the verified finite catalog comparison."
+transition_timestamp = "2026-12-27T19:53:45+00:00"
+transition_spec_sha256 = "b8a9dc97284976d817565e740a836eec3233178de84e47b09f03d5cf50c6ec93"
+successors = []

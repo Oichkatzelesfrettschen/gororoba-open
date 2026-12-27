@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import io
 import json
+import subprocess
 import tomllib
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -49,13 +50,47 @@ def equal(field: str, csv_value: str, json_value: object) -> bool:
     return False
 
 
+
+def compare_combined(header: list[str], records: list[list[str]]) -> None:
+    dataset = tomllib.loads((HOLDING / "EH-0070_gwosc_all_events.toml").read_text())["dataset"]
+    entries = [dict(zip(dataset["header"], row, strict=True)) for row in dataset["rows"]]
+    rows = {row["shortname"]: row for row in entries if row["catalog"] == "GWTC-3-confident"}
+    if len(rows) != len(records) or set(rows) != {row[0] for row in records}:
+        raise SystemExit("combined-catalog event-version identifiers differ")
+    mapping = {"commonName": "name", "catalog.shortName": "catalog"}
+    checked = 0
+    for key, *values in records:
+        for field, value in zip(header[1:], values, strict=True):
+            if field in {"reference", "jsonurl"}:
+                continue
+            other = rows[key][mapping.get(field, field.lower())]
+            if value != other and (
+                field in TEXT_FIELDS or not value or not other or Decimal(value) != Decimal(other)
+            ):
+                raise SystemExit(f"{key}: combined-catalog {field} differs")
+            checked += 1
+    print(f"Combined holding: {len(rows)} identifiers and {checked} fields agree")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--expect-snapshot-sha256")
+    parser.add_argument("--retrieval", type=Path)
+    parser.add_argument("--check-combined", action="store_true")
     args = parser.parse_args()
     raw = gzip.decompress(ARCHIVE.read_bytes())
-    csv_digest = hashlib.sha256(raw).hexdigest()
+    historical = subprocess.run(
+        ["git", "-C", str(ROOT), "show", "983f816a2:data/external/GWTC-3_confident.csv"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    if raw != historical:
+        raise SystemExit("archived CSV differs from the historical Git source")
+    csv_digests = {
+        "EH-0001_gwtc_3_confident.toml": hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest(),
+        "EH-0004_gwtc_3_confident.toml": hashlib.sha256(raw).hexdigest(),
+    }
     csv_rows = list(csv.reader(io.StringIO(raw.decode(), newline="")))
     header, *records = csv_rows
     if not header or header[0] != "id" or len(set(header)) != len(header):
@@ -70,7 +105,7 @@ def main() -> None:
             or records != dataset["rows"]
         ):
             raise SystemExit(f"{name}: archived CSV header, shape or rows differ")
-        if name.startswith("EH-0004") and csv_digest != dataset["source_sha256"]:
+        if csv_digests[name] != dataset["source_sha256"]:
             raise SystemExit(f"{name}: archived CSV digest differs")
     snapshot = args.snapshot.read_bytes()
     if args.snapshot.suffix == ".gz":
@@ -81,6 +116,15 @@ def main() -> None:
         and snapshot_digest != args.expect_snapshot_sha256
     ):
         raise SystemExit("GWOSC response digest differs")
+    if args.retrieval is not None:
+        receipt = json.loads(args.retrieval.read_bytes())
+        if (
+            receipt["url"] != "https://gwosc.org/eventapi/jsonfull/GWTC-3-confident/"
+            or receipt["http_status"] != 200
+            or receipt["body_bytes"] != len(snapshot)
+            or receipt["body_sha256"] != snapshot_digest
+        ):
+            raise SystemExit("GWOSC retrieval receipt differs")
     events = json.loads(
         snapshot,
         parse_float=Decimal,
@@ -99,9 +143,11 @@ def main() -> None:
             if field not in events[key] or not equal(field, value, events[key][field]):
                 raise SystemExit(f"{key}: {field} differs")
             fields += 1
-    print(f"CSV sha256 {csv_digest}")
+    print(f"CSV sha256 {csv_digests['EH-0004_gwtc_3_confident.toml']}")
     print(f"GWOSC JSON sha256 {snapshot_digest}")
     print(f"{len(records)} event-version identifiers and {fields} field values agree")
+    if args.check_combined:
+        compare_combined(header, records)
 
 
 if __name__ == "__main__":

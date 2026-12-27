@@ -73,6 +73,20 @@ verification_refs = ["proofs/verified/C005_ZDAnnihilatorGeometry.v", "rocq/open/
 cross_refs = []
 
 [[atom]]
+id = "CLA-0006"
+claim_id = "C-006"
+statement = "The historical GWTC-3 confident CSV at commit 983f816a2 matches the retained GWOSC jsonfull snapshot on 35 event-version identifiers and all 1,470 exported field values."
+status_token = "VERIFIED"
+status_detail = "Verified"
+hypothesis_class = "verified_claim"
+last_verified = "2026-01-28"
+where_stated = "`data/output/audit/gwtc3-confident-replay/README.txt`"
+verification_rule = "The historical CSV at 983f816a2 matches the retained archive. The replay checks 35 event-version identifiers and 1,470 exported fields with typed exact decimal comparisons. JSON-only unit metadata and strain links lie outside the CSV export. The algebraic proof anchor concerns a separate property."
+where_stated_refs = ["README.txt", "data/output/audit/gwtc3-confident-replay/README.txt"]
+verification_refs = []
+cross_refs = []
+
+[[atom]]
 id = "CLA-0007"
 claim_id = "C-007"
 statement = "GWTC-3 BH mass distribution is suggestive of multimodality (Phase 2D mixture modeling); any link to \\\"negative dimension eigenmodes\\\" remains a speculative interpretation."
