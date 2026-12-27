@@ -107,3 +107,12 @@ smooth radial mismatch can also align phases across galaxies. These tests
 reject the centered noise models and leave the physical cause open.
 The radial transfer diagnostic measures the frequency ambiguity directly.
 """
+
+[grid_support]
+limits = """
+The Moster inversion searches log10(M200 in solar masses) from 10.00
+through 14.99 in 0.01 dex increments. The maximum log stellar mass
+on the grid is 11.76914. Two training targets exceed this ceiling
+and use the final point. One test target within range rounds to the
+same point. Extreme-mass predictions depend on the grid endpoints.
+"""

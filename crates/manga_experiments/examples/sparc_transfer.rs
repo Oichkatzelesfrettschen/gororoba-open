@@ -182,7 +182,7 @@ fn main() -> Result<(), String> {
         println!();
     }
     eprintln!(
-        "SPARC input={} eligible={} kept={kept} nonpositive radii dropped={dropped}",
+        "SPARC input={} eligible={} kept={kept} nonpositive squared speeds dropped={dropped}",
         galaxies.len(),
         sample.len()
     );

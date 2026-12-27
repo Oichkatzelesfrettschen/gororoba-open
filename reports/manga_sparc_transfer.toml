@@ -54,10 +54,12 @@ limits = "The external survey tests fixed assumptions about stellar masses, dist
 table = "data/results/e202/sparc_transfer.csv"
 summary = """
 The paired comparison retains 141 of 175 galaxies and 3154 radii.
-One nonpositive radius drops before selection. Mean weighted RMS errors
+One UGC01281 ring drops because a combined squared speed is nonpositive.
+The radius itself is positive. Mean weighted RMS errors
 in km/s are 35.455 for NFW and 36.794 for DC14 with halos alone.
 Adding luminous components changes these to 36.109 and 25.060.
-The primary prediction survives. The improvement prediction fails for NFW.
+The combined sign meets the criterion. Luminous matter reverses the
+halo-only ordering. The improvement prediction fails for NFW.
 DC14 has lower combined error on 112 of 141 galaxies.
 """
 transfer = """
