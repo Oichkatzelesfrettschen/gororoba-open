@@ -18,8 +18,8 @@ matches an empty CSV cell to a JSON null. The JSON also carries unit
 metadata and strain links that the CSV does not export. A separate
 comparison of EH-0070 matches the 35 identifiers and 40 additional
 columns after header mapping. The combined catalog uses different DOI
-and detail URL values. This replay tests the archived CSV, while the
-historical runtime path still needs its own evidence.
+and detail URL values. The historical CSV at commit 983f816a2 matches the archived bytes.
+Replacing its 36 LF line endings with CRLF gives the EH-0001 bytes.
 
 Run the archived evidence command from the repository root. The compressed
 snapshot preserves the exact response bytes after decompression.

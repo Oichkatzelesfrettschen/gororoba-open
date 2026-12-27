@@ -8,20 +8,6 @@ atom_count = 1641
 unique_claim_count = 1641
 
 [[atom]]
-id = "CLA-0006"
-claim_id = "C-006"
-statement = "GWTC-3 \"confident events\" data integrated into `data/external/GWTC-3_confident.csv` and matches the GWOSC eventapi jsonfull endpoint snapshot."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "research_claim"
-last_verified = "2026-01-28"
-where_stated = "`docs/archive/RESEARCH_STATUS.md`, `docs/BIBLIOGRAPHY.md`"
-verification_rule = "Algebraic foundation kernel-checked via Rocq 9.1: proofs/verified/C006_GWAlgebraicAnchor.v. Physical/statistical GWTC-3 data integration verified via Rust test harness. | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; data integration claim; the cited theorems state octonion left distributivity and norm multiplicativity."
-where_stated_refs = ["BIBLIOGRAPHY.md", "RESEARCH_STATUS.md", "docs/BIBLIOGRAPHY.md", "docs/archive/RESEARCH_STATUS.md"]
-verification_refs = ["Physical/statistical", "proofs/verified/C006_GWAlgebraicAnchor.v"]
-cross_refs = []
-
-[[atom]]
 id = "CLA-0024"
 claim_id = "C-024"
 statement = "C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance)."

@@ -50,10 +50,10 @@
 //!
 //! ## C-006
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-01-28
-//! - Statement: GWTC-3 "confident events" data integrated into `data/external/GWTC-3_confident.csv` and matches the GWOSC eventapi jsonfull endpoint snapshot.
-//! - Where stated: `docs/archive/RESEARCH_STATUS.md`, `docs/BIBLIOGRAPHY.md`
+//! - Statement: The historical GWTC-3 confident CSV at commit 983f816a2 matches the retained GWOSC jsonfull snapshot on 35 event-version identifiers and all 1,470 exported field values.
+//! - Where stated: `data/output/audit/gwtc3-confident-replay/README.txt`
 //! - What would verify/refute it:
 //!
 //! ## C-007
