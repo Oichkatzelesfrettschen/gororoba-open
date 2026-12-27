@@ -47,7 +47,8 @@ over the original points is permutation invariant in exact arithmetic. This dist
 of radial support from changing the measured velocities.
 """
 
-[measurement]
+[initial_measurement]
+revision = "7cfc01524, exploratory visit-count replay"
 table = "data/results/e202/q3_injection_recovery_matched.csv"
 method = """
 Divide radius by halo scale radius. Stack fractional speed residuals relative to the predicted
@@ -91,7 +92,7 @@ free-slope E-201 red-noise predictions leave the admissible interval [0,1] for a
 length. Reject that extrapolation. Clipping the predictions would hide the calibration failure.
 """
 
-[synthetic]
+[initial_synthetic]
 table = "data/results/e202/prefit_response.csv"
 method = """
 Inject both signs before the one-parameter halo fit and compare with an unperturbed fit on the
@@ -182,3 +183,32 @@ A fixed draw that loses a required radius supplies no measurement. Intervals con
 success. Inspect acceptance counts before comparing them. This check follows inspection
 of the adaptive intervals and is exploratory.
 '''
+
+[measurement]
+table = "data/results/e202/q3_injection_recovery_distinct.csv"
+revision = "2bc3e71b1"
+design = """
+The reproduction commands generate 18 rows. Each mass quartile receives three amplitudes
+and three radial masks. A fixed mask accepts only the contiguous prefix of the original
+grid starting at index zero with exactly six or sixteen coordinates. The adaptive mask
+selects qualifying radii in each draw. The table retains all amplitudes. The rows below
+give the response at 0.004 and type 7 percentile intervals over successful draws.
+"""
+columns = ["quartile", "mask", "radii", "baseline", "delta", "lo", "hi", "successful_of_200", "same_support_of_200"]
+rows = [
+  ["Q3", "standard", 16, 1.992768, 0.003579, 0.000844, 0.010120, 200, 151],
+  ["Q3", "matched_q3", 6, 1.956224, 0.004680, -0.015569, 0.027690, 200, 200],
+  ["Q3", "matched_q3_16bin", 16, 1.992768, 0.003579, 0.000843, 0.008575, 151, 151],
+  ["Q1", "standard", 23, 0.464128, -0.000662, -0.001822, 0.003206, 200, 47],
+  ["Q1", "matched_q3", 6, 1.804213, -0.006393, -0.160500, 0.053074, 200, 200],
+  ["Q1", "matched_q3_16bin", 16, 0.395884, -0.001762, -0.003797, 0.005528, 200, 200],
+]
+finding = """
+The Q3 increase persists when all sixteen radii survive. The 49 unsuccessful fixed draws
+make that result conditional. The adaptive and fixed analyses reuse the same observations.
+Six radii give a larger point change but an interval spanning zero. Each Q1 interval spans
+zero. This supports a sensitivity to the injected shape on the longer Q3 grid. It does
+not establish a difference between populations or an astrophysical origin. An independent
+sample with adequate outer coverage can test whether the response persists without selection
+on successful draws. The initial measurement and simulation preserve earlier comparisons.
+"""
