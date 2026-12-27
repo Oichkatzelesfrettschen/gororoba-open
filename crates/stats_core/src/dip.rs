@@ -8,13 +8,12 @@
 //! # Algorithm
 //!
 //! 1. Sort the data.
-//! 2. Compute the empirical CDF F_n.
-//! 3. Find the Greatest Convex Minorant (GCM) from below and the Least
-//!    Concave Majorant (LCM) from above.
-//! 4. The dip = max(GCM deviation, LCM deviation) / 2.
+//! 2. Fit the greatest convex minorant (GCM) and least concave majorant
+//!    (LCM) to opposite sides of the empirical CDF jumps.
+//! 3. Narrow the modal interval and accumulate the departures outside it.
 //!
-//! The p-value is estimated via permutation: repeatedly draw from U(0,1),
-//! compute the dip, and count how often the uniform dip exceeds the observed.
+//! Estimate the p-value by simulation under the uniform reference null.
+//! Each draw uses a fresh sample of the same size as the observations.
 //!
 //! # Literature
 //!
@@ -22,6 +21,8 @@
 //!   Annals of Statistics, 13(1), 70-84.
 //! - Hartigan, P. M. (1985). Algorithm AS 217: Computation of the dip statistic.
 //!   Journal of the Royal Statistical Society C, 34(3), 320-325.
+//! - The envelope scan follows the corrected AS 217 reference used by
+//!   Maechler, Lu, Urlus and Kolyvakis in https://github.com/RUrlus/diptest.
 
 use rand::RngExt;
 use rand_chacha::ChaCha8Rng;
@@ -32,205 +33,184 @@ pub struct DipTestResult {
     /// The dip statistic D_n.  Larger values indicate stronger evidence
     /// against unimodality.
     pub dip_statistic: f64,
-    /// Permutation-based p-value: fraction of uniform samples with dip >= D_n.
+    /// Monte Carlo p-value under the uniform null with a plus-one correction.
     pub p_value: f64,
-    /// Number of permutations used for p-value estimation.
+    /// Number of uniform draws used for p-value estimation.
     pub n_permutations: usize,
     /// Sample size.
     pub n_samples: usize,
 }
 
-/// Compute the dip statistic for sorted data.
+/// Compute the Hartigan dip statistic for finite data sorted in ascending order.
 ///
-/// Implements Algorithm AS 217 (Hartigan 1985): iteratively narrows a
-/// "modal interval" [low, high] from which a unimodal distribution rises
-/// to the left and falls to the right, computing the GCM on the left and
-/// LCM on the right to find the maximum deviation.
+/// AS 217 narrows a modal interval using the greatest convex minorant and
+/// least concave majorant of the empirical CDF. The envelopes use opposite
+/// sides of each CDF jump. Distances stay in units of (2nD) until the final
+/// division. The zero-minimum convention gives a zero dip for a constant
+/// sample or an exactly collinear empirical rank diagram.
 ///
-/// # Arguments
-/// * `sorted` - Data sorted in non-decreasing order.  Must have length >= 2.
+/// # Panics
 ///
-/// # Returns
-/// The dip statistic D_n (non-negative).
+/// Panics if any observation is nonfinite or the input is out of order.
 pub fn dip_statistic(sorted: &[f64]) -> f64 {
+    assert!(
+        sorted.iter().all(|x| x.is_finite()),
+        "nonfinite observation"
+    );
+    assert!(
+        sorted.windows(2).all(|pair| pair[0] <= pair[1]),
+        "dip statistic requires sorted observations"
+    );
+    dip_sorted(sorted)
+}
+
+fn dip_sorted(sorted: &[f64]) -> f64 {
     let n = sorted.len();
-    if n < 2 {
+    if n < 2 || sorted[0] == sorted[n - 1] {
         return 0.0;
     }
+    // Dividing extreme input by a power of two preserves the rank diagram
+    // while keeping its largest coordinate differences and products finite.
+    let limit = f64::MAX / (4.0 * n as f64);
+    if sorted[0].abs().max(sorted[n - 1].abs()) > limit {
+        let scale = n.next_power_of_two() as f64 * 4.0;
+        let scaled: Vec<_> = sorted.iter().map(|value| value / scale).collect();
+        return dip_sorted(&scaled);
+    }
 
-    // Normalized uniform CDF: F_n(x_i) = (i+1)/(n+1) for i in 0..n
-    // This is the Hazen plotting position, smoothed to avoid 0 and 1.
-    let nf = n as f64;
-
-    // We iterate to find the modal interval.
-    // Start with the full range.
-    let mut low = 0_usize;
-    let mut high = n - 1;
-
-    let max_iter = n; // Convergence guaranteed in at most n iterations
-
+    let minorant = envelope_links(sorted, 0..n);
+    let majorant = envelope_links(sorted, (0..n).rev());
+    let mut gcm = Vec::with_capacity(n);
+    let mut lcm = Vec::with_capacity(n);
+    let (mut low, mut high) = (0, n - 1);
     let mut dip = 0.0_f64;
 
-    for _ in 0..max_iter {
-        if high <= low + 1 {
+    while low < high {
+        collect_vertices(&minorant, high, low, &mut gcm);
+        collect_vertices(&majorant, low, high, &mut lcm);
+        let (gap, left, right) = modal_gap(sorted, &gcm, &lcm);
+        if gap < dip {
             break;
         }
-
-        // On [low..=high], compute GCM from the left and LCM from the right.
-        let _len = high - low + 1;
-
-        // GCM: greatest convex minorant of the empirical CDF on [low..high]
-        // Using (x, F) pairs where x = sorted[i], F = (i - low) / (high - low)
-        // Normalized so F(low) = 0, F(high) = 1.
-
-        // GCM from left
-        let mut gcm_indices = vec![low];
-        for i in (low + 1)..=high {
-            while gcm_indices.len() >= 2 {
-                let j = gcm_indices[gcm_indices.len() - 1];
-                let k = gcm_indices[gcm_indices.len() - 2];
-                // Slopes in data space: (F(i) - F(k)) / (x(i) - x(k))
-                // F(i) = (i - low) / (high - low), but for comparison
-                // we can just use index differences (monotone transform)
-                let dx_ki = sorted[i] - sorted[k];
-                let dx_kj = sorted[j] - sorted[k];
-                let di_ki = (i - k) as f64;
-                let di_kj = (j - k) as f64;
-                // slope = dF/dx = (delta_index / delta_x) * (1/len)
-                // Compare slopes: (di_ki / dx_ki) vs (di_kj / dx_kj)
-                // Cross multiply to avoid division by zero:
-                // di_ki * dx_kj vs di_kj * dx_ki
-                if dx_ki.abs() < 1e-30 || dx_kj.abs() < 1e-30 {
-                    // Coincident data points
-                    hull_pop_tie(&mut gcm_indices, i, j, true);
-                } else if di_kj * dx_ki >= di_ki * dx_kj {
-                    // slope(k->j) >= slope(k->i): j is above the line k->i
-                    gcm_indices.pop();
-                } else {
-                    break;
-                }
-            }
-            gcm_indices.push(i);
-        }
-
-        // LCM from left (concave majorant)
-        let mut lcm_indices = vec![low];
-        for i in (low + 1)..=high {
-            while lcm_indices.len() >= 2 {
-                let j = lcm_indices[lcm_indices.len() - 1];
-                let k = lcm_indices[lcm_indices.len() - 2];
-                let dx_ki = sorted[i] - sorted[k];
-                let dx_kj = sorted[j] - sorted[k];
-                let di_ki = (i - k) as f64;
-                let di_kj = (j - k) as f64;
-                if dx_ki.abs() < 1e-30 || dx_kj.abs() < 1e-30 {
-                    hull_pop_tie(&mut lcm_indices, i, j, false);
-                } else if di_kj * dx_ki <= di_ki * dx_kj {
-                    lcm_indices.pop();
-                } else {
-                    break;
-                }
-            }
-            lcm_indices.push(i);
-        }
-
-        // Compute maximum deviation between empirical CDF and GCM/LCM
-        let range = (high - low) as f64;
-        let mut max_dev = 0.0_f64;
-        let mut mn = low;
-        let mut mx = high;
-
-        // GCM deviations
-        for w in 0..(gcm_indices.len() - 1) {
-            let il = gcm_indices[w];
-            let ir = gcm_indices[w + 1];
-            let dx = sorted[ir] - sorted[il];
-            for i in il..=ir {
-                let f_empirical = (i - low) as f64 / range;
-                let f_gcm = if dx.abs() < 1e-30 {
-                    (il - low) as f64 / range
-                } else {
-                    let t = (sorted[i] - sorted[il]) / dx;
-                    ((il - low) as f64 + t * (ir - il) as f64) / range
-                };
-                let dev = (f_empirical - f_gcm).abs();
-                if dev > max_dev {
-                    max_dev = dev;
-                    mn = i;
-                }
-            }
-        }
-
-        // LCM deviations
-        for w in 0..(lcm_indices.len() - 1) {
-            let il = lcm_indices[w];
-            let ir = lcm_indices[w + 1];
-            let dx = sorted[ir] - sorted[il];
-            for i in il..=ir {
-                let f_empirical = (i - low) as f64 / range;
-                let f_lcm = if dx.abs() < 1e-30 {
-                    (ir - low) as f64 / range
-                } else {
-                    let t = (sorted[i] - sorted[il]) / dx;
-                    ((il - low) as f64 + t * (ir - il) as f64) / range
-                };
-                let dev = (f_empirical - f_lcm).abs();
-                if dev > max_dev {
-                    max_dev = dev;
-                    mx = i;
-                }
-            }
-        }
-
-        dip = dip.max(max_dev / (2.0 * nf / range));
-
-        // Narrow the modal interval
-        let new_low = mn;
-        let new_high = mx;
-        if new_low >= new_high {
+        dip = dip
+            .max(outside_deviation(sorted, &gcm[left..], true))
+            .max(outside_deviation(sorted, &lcm[right..], false));
+        let next = (gcm[left], lcm[right]);
+        if next == (low, high) {
             break;
         }
-        if new_low == low && new_high == high {
-            break; // Converged
-        }
-        low = new_low;
-        high = new_high;
+        (low, high) = next;
     }
-
-    dip
+    dip / (2.0 * n as f64)
 }
 
-/// Helper for hull construction with tied x-values.
-fn hull_pop_tie(hull: &mut Vec<usize>, _new: usize, _existing: usize, is_gcm: bool) {
-    if is_gcm {
-        hull.pop(); // For GCM, keep lower y (the new point)
-    } else {
-        hull.pop(); // For LCM, keep higher y (the new point)
+fn envelope_links(sorted: &[f64], indices: impl Iterator<Item = usize>) -> Vec<usize> {
+    let mut links = vec![0; sorted.len()];
+    let mut vertices: Vec<usize> = Vec::with_capacity(sorted.len());
+    for index in indices {
+        while let [.., before, last] = vertices.as_slice() {
+            let old_rank = last.abs_diff(*before) as f64;
+            let new_rank = index.abs_diff(*last) as f64;
+            if (sorted[index] - sorted[*last]).abs() * old_rank
+                < (sorted[*last] - sorted[*before]).abs() * new_rank
+            {
+                break;
+            }
+            vertices.pop();
+        }
+        links[index] = vertices.last().copied().unwrap_or(index);
+        vertices.push(index);
+    }
+    links
+}
+
+fn collect_vertices(links: &[usize], mut from: usize, to: usize, vertices: &mut Vec<usize>) {
+    vertices.clear();
+    vertices.push(from);
+    while from != to {
+        from = links[from];
+        vertices.push(from);
     }
 }
 
-/// Run the Hartigan dip test with permutation-based p-value.
+fn modal_gap(sorted: &[f64], gcm: &[usize], lcm: &[usize]) -> (f64, usize, usize) {
+    let last_gcm = gcm.len() - 1;
+    let last_lcm = lcm.len() - 1;
+    if last_gcm == 1 && last_lcm == 1 {
+        return (0.0, last_gcm, last_lcm);
+    }
+
+    let mut best = (0.0_f64, last_gcm, last_lcm);
+    let (mut lower, mut upper) = (last_gcm - 1, 1);
+    loop {
+        let g = gcm[lower];
+        let l = lcm[upper];
+        let (point, start, stop, left, right, sign) = if g > l {
+            (l, gcm[lower + 1], g, lower + 1, upper, 1.0)
+        } else {
+            (g, lcm[upper - 1], l, lower, upper, -1.0)
+        };
+        let width = sorted[stop] - sorted[start];
+        if width > 0.0 {
+            let fraction = (sorted[point] - sorted[start]) / width;
+            let gap = sign * ((point - start) as f64 + sign - fraction * (stop - start) as f64);
+            if gap >= best.0 {
+                best = (gap, left, right);
+            }
+        }
+        if g > l {
+            upper = (upper + 1).min(last_lcm);
+        } else {
+            lower = lower.saturating_sub(1);
+        }
+        if gcm[lower] == lcm[upper] {
+            break;
+        }
+    }
+    best
+}
+
+fn outside_deviation(sorted: &[f64], vertices: &[usize], minorant: bool) -> f64 {
+    let sign = if minorant { 1.0 } else { -1.0 };
+    let mut worst = 0.0_f64;
+    for pair in vertices.windows(2) {
+        let start = pair[0].min(pair[1]);
+        let stop = pair[0].max(pair[1]);
+        worst = worst.max(1.0);
+        let width = sorted[stop] - sorted[start];
+        if stop - start > 1 && width > 0.0 {
+            for rank in start + 1..stop {
+                let fraction = (sorted[rank] - sorted[start]) / width;
+                let gap = sign * ((rank - start) as f64 + sign - fraction * (stop - start) as f64);
+                worst = worst.max(gap);
+            }
+        }
+    }
+    worst
+}
+
+/// Run the Hartigan dip test against the uniform reference null.
 ///
 /// # Arguments
 /// * `data` - Sample data (any order; will be sorted internally).
-/// * `n_perm` - Number of permutations for p-value estimation.
+/// * `n_perm` - Number of uniform draws for p-value estimation.
 /// * `rng` - Deterministic RNG for reproducibility.
 ///
 /// # Returns
 /// `DipTestResult` with the dip statistic, p-value, and metadata.
 ///
 /// # Panics
-/// Panics if `data` is empty.
+/// Panics if `data` is empty or contains a nonfinite observation.
 pub fn hartigan_dip_test(data: &[f64], n_perm: usize, rng: &mut ChaCha8Rng) -> DipTestResult {
     assert!(!data.is_empty(), "data must not be empty");
 
     let n = data.len();
 
-    // Sort the data
+    assert!(data.iter().all(|x| x.is_finite()), "nonfinite observation");
     let mut sorted = data.to_vec();
-    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    sorted.sort_unstable_by(f64::total_cmp);
 
-    let observed_dip = dip_statistic(&sorted);
+    let observed_dip = dip_sorted(&sorted);
 
     if n < 2 || n_perm == 0 {
         return DipTestResult {
@@ -241,14 +221,13 @@ pub fn hartigan_dip_test(data: &[f64], n_perm: usize, rng: &mut ChaCha8Rng) -> D
         };
     }
 
-    // Permutation test: draw uniform samples and compute dip
+    // Reuse the draw buffer across simulations.
     let mut count_ge = 0_usize;
 
     for _ in 0..n_perm {
-        let mut uniform_sample: Vec<f64> = (0..n).map(|_| rng.random::<f64>()).collect();
-        uniform_sample.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
-        let perm_dip = dip_statistic(&uniform_sample);
-        if perm_dip >= observed_dip {
+        sorted.fill_with(|| rng.random::<f64>());
+        sorted.sort_unstable_by(f64::total_cmp);
+        if dip_sorted(&sorted) >= observed_dip {
             count_ge += 1;
         }
     }
@@ -268,6 +247,31 @@ mod tests {
     use super::*;
     use rand::SeedableRng;
     use rand_chacha::ChaCha8Rng;
+
+    #[test]
+    fn squared_uniform_midpoints_respect_the_unimodal_cdf_bound() {
+        // The CDF sqrt(x) maps these points to the midpoints of the eight
+        // empirical jumps. Its maximum CDF error is exactly 1/16.
+        let data: Vec<_> = (0..8)
+            .map(|index| ((f64::from(index) + 0.5) / 8.0).powi(2))
+            .collect();
+        assert!(dip_statistic(&data) <= 1.0 / 16.0);
+    }
+
+    #[test]
+    fn gaps_and_ties_match_two_separated_point_masses() {
+        let data = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+        assert_eq!(dip_statistic(&data), 0.25);
+        let extreme = [
+            -f64::MAX,
+            -f64::MAX,
+            -f64::MAX,
+            f64::MAX,
+            f64::MAX,
+            f64::MAX,
+        ];
+        assert_eq!(dip_statistic(&extreme), 0.25);
+    }
 
     #[test]
     fn test_uniform_small_dip() {
