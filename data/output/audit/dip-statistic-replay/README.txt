@@ -1,0 +1,58 @@
+Hartigan dip replay for catalog masses and survey Fourier powers
+
+The retired statistic gives 3/32 for the eight squared midpoints
+x_i = ((i+1/2)/8)^2. The unimodal CDF F(x)=sqrt(x) on [0,1] passes
+through the midpoint of each empirical jump. Its maximum CDF distance
+is 1/16. This bounds the actual dip above by 1/16 and falsifies the
+retired statistic. Hartigan and Hartigan define the distance in
+doi:10.1214/aos/1176346577. The independent replay uses the corrected
+AS 217 implementation in diptest 0.10.0 under NumPy 2.5.5.
+
+Run python3 data/output/audit/dip-statistic-replay/replay.py.txt . from
+the repository root with those versions and the two inputs named by
+SHA-256 in result.json. The GWOSC CSV is an external catalog cache.
+The in-tree MaNGA projections are at data/results/e183/.
+The replay uses 10,000 same-size uniform draws with seed 7281.
+The values are pointwise Monte Carlo p-values.
+
+MaNGA powers (C-1421)
+
+The 6,995 plateifu records give linear-scale dips of 0.001950, 0.001922,
+0.001781 and 0.002364 for CD, G2, J3O and sl2. All four p-values equal
+1.0, so this run gives no pointwise rejection. It refutes the reported
+value near 0.46 and its universal-rejection conclusion. The archived
+coefficient-of-variation ratio CD to mean controls is 0.9912, below
+its 1.5 threshold. The four reported excess kurtoses of 283.7, 288.1,
+294.7 and 280.4 also reproduce. These are descriptive moments of
+the retained records. A hypothesis about the cause of the power
+distribution needs independent galaxy-level controls.
+
+The common-amplitude direction accounts for nearly all the log-power
+variance. The CD log power minus the mean of the three control log
+powers removes a common multiplicative gain identically. Its observed
+dip is 0.001781. This control alone leaves the source of the common
+factor unidentified.
+
+Combined catalog point summaries (E-008)
+
+The 176 selected rows from the four releases give linear-scale
+dip p-values 0.0215, 0.0007 and 0.0003 for primary, secondary and chirp
+mass. Log mass gives 0.2460, 0.0329 and 0.0206. The primary mass result
+thus changes at a nominal 0.05 threshold. Nonlinear coordinates can
+change density modes. The previous CSV preserves the superseded
+statistic and rejection labels. This replay concerns point summaries.
+Population inference requires event posterior samples and a selection
+model, as described in arXiv:2409.14143.
+
+GWTC-3 mixture (C-007)
+
+The report at 6e3181a1e:registry/claims.toml records that a two-Gaussian
+fit to 35 events gained 6.82 BIC units unweighted and 29.12 selection
+weighted. One width reached its bound. Two components can describe a
+unimodal density. The original fit and decision protocol are absent
+from the inspected repository history. E-008 uses another cohort and
+does not adjudicate the earlier mixture. Published GWTC-3 population
+inference reports structure in chirp mass under its own assumptions
+(doi:10.1103/PhysRevX.13.011048). Reproducing the original fit and
+counting the modes under explicit selection and scale choices would
+test C-007 directly.
