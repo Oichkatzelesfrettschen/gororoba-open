@@ -5,7 +5,10 @@ C-006 compares the archived GWTC-3 confident event CSV with the GWOSC
 `96b5292325bef325a3df686f21e3103560f625933f63aec684ba8c28ff7bb0eb`.
 The replay compares all rows against the two registry holdings, EH-0001 and
 EH-0004. Both holdings contain the same row values. The raw CSV digest
-matches EH-0004. EH-0001 records a different raw digest for the same parsed rows.
+matches EH-0004. The live CSV endpoint used by the Rust catalog loader
+(https://gwosc.org/eventapi/csv/GWTC-3-confident/) returned the EH-0001
+digest, 6e154917fa65b4f0c41e5bc57123aa1e8fa09a3ff027bd7f0c00a7ca82f7766b.
+The live and archived CSV files have identical parsed headers and rows.
 
 The GWOSC response read on December 27, 2026 UTC has SHA-256
 `3c210ec19b3a3c4403e3eecd45b52f24136b74638143b5fcb0c0f631a3fc7ae1`.
