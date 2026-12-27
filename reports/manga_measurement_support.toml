@@ -57,7 +57,7 @@ Inject the D16 template into the residuals. Reuse the same observations within e
 pair. Draw 200 bootstrap samples of MaNGA IDs with replacement and carry each ID's visits together.
 The stack still weights observations. Each original bin must have enough distinct galaxies.
 The full arm reselects radial support per draw. The matched arm fixes indices 0 through 5 on
-the original 200-point grid. Its maximum normalized radius is 0.738694.
+the original 200-point grid. Its maximum normalized radius is 0.738693.
 """
 observations_per_quartile = 1748
 q3_unique_and_contributing = [1713, 832]
@@ -102,7 +102,7 @@ injected template energy. Zero amplitude has undefined gain. Each configuration 
 columns = ["fractional_noise", "radii", "mean_signed_gain"]
 rows = [[0.05, 30, 0.993330], [0.0, 30, 0.993929], [0.05, 6, 0.878702]]
 interpretation = """
-At 30 samples, removing noise changes gain by 0.00060. Reducing to six samples at fixed 5 percent
+At 30 samples, changing noise and weights together changes gain by 0.00060. Reducing to six samples at fixed 5 percent
 noise costs 0.115. The toy model samples 0.5 through 10. Its waveform, nuisance fit and sampled
 radii differ from the observed Q3 analysis. The simulation cannot calibrate the observed score.
 """
@@ -153,10 +153,32 @@ scope = "The synthesis combines historical dimension and red-noise tables with e
 [reproduction]
 working_directory = "Repository root, with both input digests verified. Preserve the older data/results/e183 and e202 tables."
 commands = [
- "cargo run --locked -p manga_experiments --example prefit_response > data/results/e202/prefit_response.csv",
+ "cargo run --locked -p manga_experiments --example prefit_response > data/results/e202/prefit_response_matched.csv",
  "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- stacking-manga --csv data/results/e202/ordered_manga_stack.csv",
  "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- galaxy-phase --rayleigh-csv data/results/e202/ordered_phase.csv --cluster-csv data/results/e202/ordered_phase_clusters.csv",
  "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/ordered_dc14.csv",
  "cargo run --locked -p gororoba_cli_physics --bin q3-injection-recovery",
- "cargo run --locked -p gororoba_cli_physics --bin manga-null-synthesis -- --e194-csv data/results/e202/ordered_phase.csv --e202-csv data/results/e202/q3_injection_recovery_matched.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin manga-null-synthesis -- --e194-csv data/results/e202/ordered_phase.csv --e202-csv data/results/e202/q3_injection_recovery_distinct.csv",
 ]
+
+[matched_weights]
+table = "data/results/e202/prefit_response_matched.csv"
+finding = '''
+Hold fit errors at max(0.05 times model speed, 1 km/s) and widen the mass search from
+the earlier upper boundary near log mass 13 to the interval 9 through 14. The gain at
+30 radii is 0.993330177 with noise and 0.993330723 without. The contrast falls to 0.000000546.
+The noisy gain at six radii is 0.878701949. The sampling effect therefore persists.
+All five noiseless zero-amplitude cells have residual RMS about 1.02e-10. Their normalized
+score is undefined. The optimizer and weight changes together explain the revised comparison.
+'''
+[resampling_check]
+design = '''
+Keep the first ordered replay intact at 7cfc01524. It uses visit counts to choose support
+within a bootstrap draw. The revised calculation requires three distinct targets in every
+accepted bin and keeps each object's visits in the same mass quartile. Break mass ties by
+plate and integral field unit. Use linearly interpolated type 7 percentile endpoints. Compare
+both quartiles at 16 fixed Q3 radii as well as the historical six and the adaptive mask.
+A fixed draw that loses a required radius supplies no measurement. Intervals condition on
+success. Inspect acceptance counts before comparing them. This check follows inspection
+of the adaptive intervals and is exploratory.
+'''

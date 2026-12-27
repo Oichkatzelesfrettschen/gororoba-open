@@ -1,6 +1,8 @@
 //! E-202 measures the response of stacked velocity residuals to an injection.
-//! Q1 uses both its full support and the exact six Q3 coordinates on the
-//! original grid. Each bootstrap draw pairs baseline and injected curves.
+//! Each quartile uses adaptive support and the same two fixed sets of six
+//! and sixteen Q3 coordinates. A bootstrap draw repeats whole targets.
+//! Multiplicity weights the stack while distinct targets determine support.
+//! Fixed intervals condition on draws that cover every requested bin.
 //! The physical origin of the Q3 peak remains open.
 
 use anyhow::{Context, ensure};
@@ -15,7 +17,10 @@ use cosmology_core::{
 use data_core::catalogs::manga::{parse_manga_dapall_csv, parse_manga_rotcurves};
 use rand::prelude::*;
 use rand_chacha::ChaCha8Rng;
-use std::{collections::HashMap, path::PathBuf};
+use std::{
+    collections::{HashMap, HashSet},
+    path::PathBuf,
+};
 
 const G_KPC_KMS2: f64 = 4.302e-6;
 
@@ -54,12 +59,13 @@ struct Cli {
 
     #[arg(
         long,
-        default_value = "data/results/e202/q3_injection_recovery_matched.csv"
+        default_value = "data/results/e202/q3_injection_recovery_distinct.csv"
     )]
     out_csv: PathBuf,
 }
 
 struct GalaxyWithMass {
+    plateifu: String,
     log_m200: f64,
     residuals: NormalizedResiduals,
 }
@@ -71,6 +77,30 @@ struct Measurement {
     snr: f64,
 }
 
+/// Count each target once per bin. Discard a draw if the stack accepts fewer
+/// visits than the closed radial intervals predict for any bin.
+fn distinct_counts(
+    curves: &[NormalizedResiduals],
+    grid: &[f64],
+    observations: &[usize],
+) -> Option<Vec<usize>> {
+    let mut bins = vec![(HashSet::new(), 0_usize); grid.len()];
+    for curve in curves {
+        let first = curve.points.first()?;
+        let last = curve.points.last()?;
+        let start = grid.partition_point(|&x| x < first.x);
+        let end = grid.partition_point(|&x| x <= last.x);
+        for (ids, visits) in bins.get_mut(start..end)? {
+            ids.insert(curve.name.as_str());
+            *visits += 1;
+        }
+    }
+    if !bins.iter().map(|(_, visits)| visits).eq(observations) {
+        return None;
+    }
+    Some(bins.iter().map(|(ids, _)| ids.len()).collect())
+}
+
 /// Fourier amplitudes and centered RMS use the same measured bins.
 /// The fixed mask checks the index and coordinate together so a new grid
 /// with the same bin count cannot substitute for matched support.
@@ -80,14 +110,18 @@ fn measure(
     fixed: Option<&[(usize, f64)]>,
 ) -> Option<Measurement> {
     let stack = stack_residuals(curves, config);
+    if stack.n_galaxies != curves.len() {
+        return None;
+    }
     let minimum = config.min_galaxies_per_bin;
+    let distinct = distinct_counts(curves, &stack.x_grid, &stack.n_contributing)?;
     let support: Vec<_> = match fixed {
         Some(mask) => {
-            if mask.len() != 6 || !mask.windows(2).all(|p| p[0].0 < p[1].0) {
+            if !matches!(mask.len(), 6 | 16) {
                 return None;
             }
-            for &(i, x) in mask {
-                if stack.x_grid.get(i) != Some(&x) || stack.n_contributing[i] < minimum {
+            for (index, &(i, x)) in mask.iter().enumerate() {
+                if i != index || stack.x_grid.get(i) != Some(&x) || distinct[i] < minimum {
                     return None;
                 }
             }
@@ -98,7 +132,7 @@ fn measure(
             .iter()
             .copied()
             .enumerate()
-            .filter(|&(i, _)| stack.n_contributing[i] >= minimum)
+            .filter(|&(i, _)| distinct[i] >= minimum)
             .collect(),
     };
     if support.len() < 3 {
@@ -106,7 +140,7 @@ fn measure(
     }
     let mut counts = vec![0; config.n_grid];
     for &(i, _) in &support {
-        counts[i] = stack.n_contributing[i];
+        counts[i] = distinct[i];
     }
     let values: Vec<_> = support.iter().map(|&(i, _)| stack.delta_stack[i]).collect();
     let n = values.len() as f64;
@@ -148,17 +182,51 @@ fn pair(
 
 /// Each MaNGA object can have several observations. Preserve first-observation
 /// order so a catalog with unique objects replays the historical random draws.
-fn clusters(curves: &[NormalizedResiduals]) -> Vec<Vec<usize>> {
+fn clusters<'a>(names: impl Iterator<Item = &'a str>) -> Vec<Vec<usize>> {
     let mut ids = HashMap::new();
     let mut groups: Vec<Vec<usize>> = Vec::new();
-    for (i, curve) in curves.iter().enumerate() {
-        let group = ids.entry(&curve.name).or_insert_with(|| {
+    for (i, name) in names.enumerate() {
+        let group = ids.entry(name).or_insert_with(|| {
             groups.push(Vec::new());
             groups.len() - 1
         });
         groups[*group].push(i);
     }
     groups
+}
+
+/// Keep the observation-rank boundaries. A target takes the quartile of its
+/// first visit in mass and Plate-IFU order, including visits across a boundary.
+fn quartile_indices(galaxies: &mut [GalaxyWithMass]) -> anyhow::Result<[Vec<usize>; 2]> {
+    let size = galaxies.len() / 4;
+    ensure!(size >= 3, "insufficient observations for quartile stacks");
+    galaxies.sort_by(|a, b| {
+        a.log_m200
+            .total_cmp(&b.log_m200)
+            .then_with(|| a.plateifu.cmp(&b.plateifu))
+    });
+    let mut rank = 0;
+    let mut selected = [Vec::new(), Vec::new()];
+    for group in clusters(galaxies.iter().map(|g| g.residuals.name.as_str())) {
+        let first = &galaxies[group[0]];
+        ensure!(
+            group
+                .iter()
+                .all(|&i| galaxies[i].log_m200 == first.log_m200),
+            "conflicting halo masses for target {}",
+            first.residuals.name
+        );
+        let quartile = rank / size;
+        rank += group.len();
+        if matches!(quartile, 0 | 2) {
+            selected[quartile / 2].extend(group);
+        }
+    }
+    ensure!(
+        selected.iter().all(|q| q.len() >= 3),
+        "empty or undersized quartile"
+    );
+    Ok(selected)
 }
 
 #[derive(Default)]
@@ -174,11 +242,13 @@ impl Bootstrap {
             return None;
         }
         self.deltas.sort_by(f64::total_cmp);
-        Some([
-            self.deltas[n / 2],
-            self.deltas[n / 40],
-            self.deltas[39 * n / 40],
-        ])
+        // Hyndman-Fan type 7 interpolates between adjacent order statistics.
+        Some([0.5, 0.025, 0.975].map(|q| {
+            let h = (n - 1) as f64 * q;
+            let a = self.deltas[h.floor() as usize];
+            let b = self.deltas[h.ceil() as usize];
+            a + h.fract() * (b - a)
+        }))
     }
 }
 
@@ -196,14 +266,14 @@ impl Arm<'_> {
         alpha: f64,
         requested: usize,
     ) -> anyhow::Result<Vec<String>> {
-        let label = if self.fixed.is_some() {
-            "matched_q3"
-        } else {
-            "standard"
+        let label = match self.fixed {
+            Some(mask) if mask.len() == 16 => "matched_q3_16bin",
+            Some(_) => "matched_q3",
+            None => "standard",
         };
         let (base, after) = pair(self.curves, config, self.fixed, alpha)
             .with_context(|| format!("{} {label} lacks usable paired support", self.quartile))?;
-        let groups = clusters(self.curves);
+        let groups = clusters(self.curves.iter().map(|curve| curve.name.as_str()));
         let contributors = groups
             .iter()
             .filter(|group| {
@@ -219,21 +289,6 @@ impl Arm<'_> {
             contributors >= config.min_galaxies_per_bin,
             "insufficient distinct contributing galaxies"
         );
-        for &(_, x) in &base.support {
-            let count = groups
-                .iter()
-                .filter(|group| {
-                    group.iter().any(|&i| {
-                        let p = &self.curves[i].points;
-                        p[0].x <= x && x <= p[p.len() - 1].x
-                    })
-                })
-                .count();
-            ensure!(
-                count >= config.min_galaxies_per_bin,
-                "too few distinct galaxies at {x}"
-            );
-        }
         let mut rng = ChaCha8Rng::seed_from_u64(self.seed);
         let mut boot = Bootstrap::default();
         for _ in 0..requested {
@@ -298,17 +353,24 @@ impl Arm<'_> {
     }
 }
 
-fn main() -> anyhow::Result<()> {
-    let cli = Cli::parse();
+fn validate(cli: &Cli) -> anyhow::Result<()> {
+    gororoba_cli_physics::check_distinct_paths(&cli.out_csv, &cli.rotcurves)?;
+    gororoba_cli_physics::check_distinct_paths(&cli.out_csv, &cli.dapall)?;
     ensure!(cli.min_points > 0, "a rotation curve needs measured points");
     ensure!(
-        cli.x_min.is_finite() && cli.x_max.is_finite() && cli.x_max > cli.x_min,
-        "the radial grid needs finite, increasing limits"
+        cli.x_min >= 0.0 && cli.x_max.is_finite() && cli.x_max > cli.x_min,
+        "the radial grid needs finite, nonnegative, increasing limits"
     );
     ensure!(
         cli.cd_dim == 16,
         "the registered D16 controls require cd_dim=16"
     );
+    Ok(())
+}
+
+fn main() -> anyhow::Result<()> {
+    let cli = Cli::parse();
+    validate(&cli)?;
 
     eprintln!("Loading MaNGA rotation curves...");
     let rotcurves = parse_manga_rotcurves(&cli.rotcurves).map_err(|e| anyhow::anyhow!(e))?;
@@ -370,10 +432,11 @@ fn main() -> anyhow::Result<()> {
             ensure!(!meta.mangaid.is_empty(), "missing MaNGA object identifier");
             ensure!(
                 points.iter().all(|p| p.x.is_finite())
-                    && points.windows(2).all(|w| w[0].x <= w[1].x),
-                "rotation curve radii must be finite and sorted"
+                    && points.windows(2).all(|w| w[0].x < w[1].x),
+                "rotation curve radii must be finite and strictly increasing"
             );
             galaxies.push(GalaxyWithMass {
+                plateifu: galaxy.plateifu.clone(),
                 log_m200,
                 residuals: NormalizedResiduals {
                     name: meta.mangaid.clone(),
@@ -386,25 +449,19 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
-    let n_total = galaxies.len();
-    eprintln!("Normalized {} galaxies ({} skipped)", n_total, skipped);
+    eprintln!(
+        "Normalized {} observations ({} skipped)",
+        galaxies.len(),
+        skipped
+    );
+    let [q1, q3] = quartile_indices(&mut galaxies)?;
+    let q1_galaxies: Vec<NormalizedResiduals> =
+        q1.iter().map(|&i| galaxies[i].residuals.clone()).collect();
+    let q3_galaxies: Vec<NormalizedResiduals> =
+        q3.iter().map(|&i| galaxies[i].residuals.clone()).collect();
 
-    // Sort by log(M200) and extract quartiles
-    galaxies.sort_by(|a, b| a.log_m200.partial_cmp(&b.log_m200).unwrap());
-    let q_size = n_total / 4;
-    ensure!(q_size >= 3, "insufficient observations for quartile stacks");
-
-    let q1_galaxies: Vec<NormalizedResiduals> = galaxies[..q_size]
-        .iter()
-        .map(|g| g.residuals.clone())
-        .collect();
-    let q3_galaxies: Vec<NormalizedResiduals> = galaxies[2 * q_size..3 * q_size]
-        .iter()
-        .map(|g| g.residuals.clone())
-        .collect();
-
-    let q3_log_m200_min = galaxies[2 * q_size].log_m200;
-    let q3_log_m200_max = galaxies[3 * q_size - 1].log_m200;
+    let q3_log_m200_min = galaxies[q3[0]].log_m200;
+    let q3_log_m200_max = galaxies[q3[q3.len() - 1]].log_m200;
     eprintln!(
         "Q3: N={}, log(M200)=[{:.2}, {:.2}]",
         q3_galaxies.len(),
@@ -425,41 +482,32 @@ fn main() -> anyhow::Result<()> {
     };
     let q3 = measure(&q3_galaxies, &config, None).context("Q3 lacks usable radial support")?;
     ensure!(
-        q3.support.len() >= 6 && q3.support.iter().take(6).enumerate().all(|(i, p)| i == p.0),
-        "Q3 has {} valid bins, the matched comparison requires six",
+        q3.support.len() >= 16
+            && q3
+                .support
+                .iter()
+                .take(16)
+                .enumerate()
+                .all(|(i, p)| i == p.0),
+        "Q3 has {} valid bins, the matched comparison requires bins 0 through 15",
         q3.support.len()
     );
     let q1_seed = cli.seed.wrapping_add(1000);
-    let arms = [
-        Arm {
-            quartile: "Q3",
-            curves: &q3_galaxies,
-            fixed: None,
-            seed: cli.seed,
-        },
-        Arm {
-            quartile: "Q3",
-            curves: &q3_galaxies,
-            fixed: Some(&q3.support[..6]),
-            seed: cli.seed,
-        },
-        Arm {
-            quartile: "Q1",
-            curves: &q1_galaxies,
-            fixed: None,
-            seed: q1_seed,
-        },
-        Arm {
-            quartile: "Q1",
-            curves: &q1_galaxies,
-            fixed: Some(&q3.support[..6]),
-            seed: q1_seed,
-        },
-    ];
     let mut records = Vec::new();
     for alpha in [0.001, 0.004, 0.01] {
-        for arm in &arms {
-            records.push(arm.record(&config, alpha, cli.n_bootstrap)?);
+        for (quartile, curves, seed) in [
+            ("Q3", &q3_galaxies, cli.seed),
+            ("Q1", &q1_galaxies, q1_seed),
+        ] {
+            for fixed in [None, Some(&q3.support[..6]), Some(&q3.support[..16])] {
+                let arm = Arm {
+                    quartile,
+                    curves,
+                    fixed,
+                    seed,
+                };
+                records.push(arm.record(&config, alpha, cli.n_bootstrap)?);
+            }
         }
     }
 
@@ -567,7 +615,10 @@ mod tests {
     fn matched_bootstrap_resamples_objects_and_reports_missing_intervals() {
         let (config, mut curves) = fixture();
         curves.push(curves[0].clone());
-        assert_eq!(clusters(&curves)[0], vec![0, 8]);
+        assert_eq!(
+            clusters(curves.iter().map(|g| g.name.as_str()))[0],
+            vec![0, 8]
+        );
         let full = measure(&curves, &config, None).unwrap();
         let arm = Arm {
             quartile: "Q1",
@@ -583,8 +634,96 @@ mod tests {
         assert_ne!(record[8], record[9]);
         assert_eq!(record[24], "8");
         assert_eq!(record[25], "0|1|2|3|4|5");
-        assert_eq!(record[28], "40");
+        assert_eq!(record[27], "40");
+        assert!((10..=40).contains(&record[28].parse::<usize>().unwrap()));
         assert_eq!(record[31], "9");
-        assert_eq!(record[32], "40");
+        assert_eq!(record[32], record[28]);
+    }
+
+    #[test]
+    fn repeated_targets_cannot_supply_missing_outer_bins() {
+        let (config, mut curves) = fixture();
+        let full = measure(&curves, &config, None).unwrap();
+        let mask = &full.support[..16];
+        for curve in &mut curves[2..] {
+            curve.points[1].x = mask[5].1;
+        }
+        curves.push(curves[0].clone());
+        assert_eq!(measure(&curves, &config, None).unwrap().support, &mask[..6]);
+        assert!(pair(&curves, &config, Some(mask), 0.004).is_none());
+        curves[2].points[1].x = mask[15].1;
+        let (before, after) = pair(&curves, &config, Some(mask), 0.004).unwrap();
+        assert_eq!(before.support, mask);
+        assert_eq!(after.support, mask);
+        let mut shifted = mask.to_vec();
+        shifted[15].1 += 1e-6;
+        assert!(measure(&curves, &config, Some(&shifted)).is_none());
+        let arm = Arm {
+            quartile: "Q3",
+            curves: &curves,
+            fixed: Some(mask),
+            seed: 42,
+        };
+        let record = arm.record(&config, 0.004, 200).unwrap();
+        assert_eq!(record[1], "matched_q3_16bin");
+        assert_eq!(record[6], "16");
+        assert_eq!(record[27], "200");
+        assert!((1..200).contains(&record[28].parse::<usize>().unwrap()));
+        assert_eq!(record[32], record[28]);
+    }
+
+    #[test]
+    fn tied_masses_keep_whole_targets_in_deterministic_quartiles() {
+        let (_, curves) = fixture();
+        let mut galaxies: Vec<_> = (0..12)
+            .map(|i| {
+                let mut residuals = curves[0].clone();
+                residuals.name = format!("id-{}", if i == 10 { 2 } else { i });
+                GalaxyWithMass {
+                    plateifu: format!("plate-{i:02}"),
+                    log_m200: 12.0,
+                    residuals,
+                }
+            })
+            .collect();
+        let expected = [vec![0, 1, 2, 10], vec![5, 6, 7]];
+        assert_eq!(quartile_indices(&mut galaxies).unwrap(), expected);
+        galaxies.reverse();
+        assert_eq!(quartile_indices(&mut galaxies).unwrap(), expected);
+        galaxies[10].log_m200 = 13.0;
+        assert!(quartile_indices(&mut galaxies).is_err());
+    }
+
+    #[test]
+    fn bootstrap_percentiles_interpolate_between_order_statistics() {
+        let mut boot = Bootstrap {
+            deltas: (0..10).rev().map(f64::from).collect(),
+            ..Bootstrap::default()
+        };
+        let [median, lo, hi] = boot.interval().unwrap();
+        assert!((median - 4.5).abs() < 1e-14);
+        assert!((lo - 0.225).abs() < 1e-14);
+        assert!((hi - 8.775).abs() < 1e-14);
+    }
+
+    #[test]
+    fn cli_rejects_output_aliases_and_invalid_grids() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut cli = Cli::parse_from(["q3-injection-recovery"]);
+        assert_eq!(cli.seed, 42);
+        assert!(cli.out_csv.ends_with("q3_injection_recovery_distinct.csv"));
+        cli.rotcurves = dir.path().join("curves.csv");
+        cli.dapall = dir.path().join("dapall.csv");
+        cli.out_csv = cli.dapall.clone();
+        assert!(validate(&cli).is_err());
+        cli.out_csv = cli.rotcurves.clone();
+        assert!(validate(&cli).is_err());
+        cli.out_csv = dir.path().join("output.csv");
+        assert!(validate(&cli).is_ok());
+        cli.x_max = cli.x_min;
+        assert!(validate(&cli).is_err());
+        cli.x_max = 10.0;
+        cli.min_points = 0;
+        assert!(validate(&cli).is_err());
     }
 }

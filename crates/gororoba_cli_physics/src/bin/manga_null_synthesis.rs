@@ -150,7 +150,7 @@ fn process_e183(root: &Path, dims: &[usize]) -> Result<Vec<Row>> {
     let supported: Vec<_> = ranges
         .iter()
         .zip(&grid)
-        .filter_map(|(&(a, b), &(_, n))| (n > 0).then_some(b - a))
+        .filter_map(|(&(a, b), &(_, n))| (n >= 10).then_some(b - a))
         .collect();
     ensure!(!supported.is_empty(), "empty radial support");
     let label = format!("{dims:?}");
@@ -183,7 +183,7 @@ fn process_e183(root: &Path, dims: &[usize]) -> Result<Vec<Row>> {
             "dim_invariance_n_bins",
             count as f64,
             count,
-            "Bins with contributors.",
+            "Historical bins with at least ten contributing curves.",
         ),
     ])
 }
@@ -225,10 +225,17 @@ fn assess_phases(t: &Table) -> Result<Vec<Row>> {
         min_p = min_p.min(p);
         let log_probability = -(contributing as f64) * v * v;
         if counted {
-            let expected = log_probability.exp();
             ensure!(
-                (p - expected).abs() <= 1e-12 * expected,
+                p > 0. && (p.ln() - log_probability).abs() <= 1e-10,
                 "inconsistent phase count or probability"
+            );
+        }
+        if !counted {
+            // Legacy probabilities and R were rounded independently to six places.
+            let low_r = (v - 0.00000051).max(0.);
+            ensure!(
+                p <= (-2. * low_r.powi(2)).exp() + 0.00000051,
+                "impossible legacy phase probability"
             );
         }
         let logp = log_probability / std::f64::consts::LN_10;
@@ -386,6 +393,8 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
         );
         let label = format!("{q}/{cfg} alpha={alpha}");
         let name = match (q, cfg) {
+            ("Q3", "matched_q3_16bin") => "q3_16bin_delta_snr",
+            ("Q1", "matched_q3_16bin") => "q1_16bin_delta_snr",
             ("Q3", "matched_q3") => "q3_6bin_delta_snr",
             ("Q3", "standard") => "q3_standard_delta_snr",
             ("Q1", "standard") => "q1_standard_delta_snr",
@@ -412,9 +421,22 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
                         && ix.len() == x.len()
                         && ix.windows(2).all(|p| p[0] < p[1])
                         && ix.iter().all(|&i| i < 200)
+                        && ix
+                            .iter()
+                            .zip(&x)
+                            .all(|(&i, &v)| (v - (0.5 + i as f64 * (9.5 / 199.))).abs() < 1e-12)
                         && ix.starts_with(&[0, 1, 2, 3, 4, 5]),
                     "bad support"
                 );
+                for (suffix, score) in [("base", base), ("inj", t.value(r, "injected_snr")?)] {
+                    let mut peak = 0.0_f64;
+                    for mode in 1..=7 {
+                        let v = t.value(r, &format!("mode{mode}_{suffix}"))?;
+                        ensure!(v >= 0., "negative mode score");
+                        peak = peak.max(v);
+                    }
+                    ensure!((score - peak).abs() <= 1e-12, "peak disagrees with modes");
+                }
                 let key = (q, cfg);
                 let reference = arms_by_name
                     .entry(key)
@@ -424,10 +446,13 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
                     "baseline changes across injections"
                 );
                 let (rank, condition) = spectrum(&x)?;
-                if cfg == "matched_q3" {
-                    ensure!(n == 6, "expected six matched bins");
+                if cfg.starts_with("matched_q3") {
+                    ensure!(
+                        n == if cfg == "matched_q3" { 6 } else { 16 },
+                        "wrong fixed mask size"
+                    );
                     let entry = support
-                        .entry(alpha.to_bits())
+                        .entry((cfg, alpha.to_bits()))
                         .or_insert_with(|| (ix.clone(), x.clone()));
                     ensure!(entry == &(ix, x), "different matched support");
                 }
@@ -449,7 +474,7 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
                     );
                 }
                 ensure!(
-                    cfg != "matched_q3" || same == success,
+                    !cfg.starts_with("matched_q3") || same == success,
                     "support changed in fixed arm"
                 );
                 if success < 10 {
@@ -460,7 +485,10 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
                     result.push_str("Insufficient draws.");
                 }
             } else {
-                ensure!(cfg != "matched_q3", "missing matched coordinates");
+                ensure!(
+                    !cfg.starts_with("matched_q3"),
+                    "missing matched coordinates"
+                );
                 result.push_str("Historical interval. ");
             }
             if t.field(r, "boot_lo_95")? != "NA" {
@@ -498,6 +526,24 @@ fn assess_injections(t: &Table) -> Result<Vec<Row>> {
     let mut arms = vec![("Q3", "standard"), ("Q1", "standard")];
     if matched {
         arms.extend([("Q3", "matched_q3"), ("Q1", "matched_q3")]);
+        if arms_by_name
+            .keys()
+            .any(|&(_, cfg)| cfg == "matched_q3_16bin")
+        {
+            arms.extend([("Q1", "matched_q3_16bin"), ("Q3", "matched_q3_16bin")]);
+            for q in ["Q1", "Q3"] {
+                let (_, full, _) = arms_by_name
+                    .get(&(q, "standard"))
+                    .context("missing full arm")?;
+                let (_, mask, _) = arms_by_name
+                    .get(&(q, "matched_q3_16bin"))
+                    .context("missing 16-bin arm")?;
+                ensure!(
+                    full.starts_with(mask) && (q != "Q3" || full == mask),
+                    "wrong ordered mask"
+                );
+            }
+        }
         for q in ["Q1", "Q3"] {
             let (_, full, _) = arms_by_name
                 .get(&(q, "standard"))
@@ -642,6 +688,7 @@ mod tests {
         assert!(assess_injections(&records).is_ok());
         let valid = records.rows[0].clone();
         for (key, replacement) in [
+            ("mode1_base", "999"),
             ("n_bootstrap_success", "0"),
             ("boot_hi_95", "NA"),
             ("boot_median", "999"),
@@ -696,8 +743,37 @@ mod tests {
     }
 
     #[test]
+    fn impossible_and_underflowed_probabilities_fail() {
+        for counted in [true, false] {
+            let mut header =
+                csv::StringRecord::from(vec!["mode", "k", "rayleigh_r", "rayleigh_p", "n_gal"]);
+            if counted {
+                header.push_field("n_valid");
+            }
+            let rows = (1..=7)
+                .map(|m| {
+                    let mut row = csv::StringRecord::from(vec![
+                        m.to_string(),
+                        (std::f64::consts::TAU * m as f64 / 7.).to_string(),
+                        "0.9".into(),
+                        if counted { "0".into() } else { "1".into() },
+                        "7024".into(),
+                    ]);
+                    if counted {
+                        row.push_field("6000");
+                    }
+                    row
+                })
+                .collect();
+            assert!(assess_phases(&Table { header, rows }).is_err());
+        }
+    }
+
+    #[test]
     fn retained_tables_flag_out_of_range_predictions() {
         let root = repo_root::path!("data/results");
+        let radial = process_e183(&root, &[16, 64]).unwrap();
+        assert_eq!(radial[2].n, 16);
         let rows = process_e201(&root.join("e201/face_on_red_noise_rayleigh.csv")).unwrap();
         assert_eq!((rows[0].value, rows[2].value), (4., 1.));
         let phases = process_e194(&root.join("e183/galaxy_phase_coherence.csv")).unwrap();

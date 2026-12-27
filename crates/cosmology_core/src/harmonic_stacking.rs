@@ -139,6 +139,9 @@ pub struct NormalizedPoint {
 }
 
 /// A galaxy's normalized rotation curve residuals.
+///
+/// Gridded stacks require a positive scale radius, strictly increasing
+/// nonnegative radii, and positive uncertainties. Each quantity must be finite.
 #[derive(Debug, Clone)]
 pub struct NormalizedResiduals {
     /// Galaxy identifier.
@@ -152,7 +155,7 @@ pub struct NormalizedResiduals {
 /// Result of the stacking analysis.
 #[derive(Debug, Clone)]
 pub struct StackingResult {
-    /// Number of galaxies stacked.
+    /// Number of valid curves before the per-bin coverage cut.
     pub n_galaxies: usize,
     /// CD dimension used for analysis.
     pub cd_dim: usize,
@@ -212,40 +215,50 @@ impl Default for StackingConfig {
     }
 }
 
-/// Linearly interpolate a galaxy's residuals onto the common x-grid.
-///
-/// Returns (delta_v, delta_v_err) at each grid point, or None if the
-/// grid point falls outside the galaxy's radial range.
-fn interpolate_residuals(galaxy: &NormalizedResiduals, x_grid: &[f64]) -> Vec<Option<(f64, f64)>> {
+/// Each covered grid point carries its residual and uncertainty.
+type InterpolatedCurve = Vec<Option<(f64, f64)>>;
+
+/// Both stacks reject a malformed curve before sampling any bin. Equal radii
+/// lack a unique residual and the curve supplies no model for combining them.
+fn interpolate_residuals(
+    galaxy: &NormalizedResiduals,
+    x_grid: &[f64],
+) -> Option<InterpolatedCurve> {
     let pts = &galaxy.points;
-    if pts.is_empty() {
-        return vec![None; x_grid.len()];
+    let range = pts.first()?.x..=pts.last()?.x;
+    if !galaxy.r_s_kpc.is_finite()
+        || galaxy.r_s_kpc <= 0.0
+        || !pts.iter().all(|p| {
+            p.x.is_finite()
+                && p.x >= 0.0
+                && p.delta_v.is_finite()
+                && p.delta_v_err.is_finite()
+                && p.delta_v_err > 0.0
+        })
+        || !pts.is_sorted_by(|a, b| a.x < b.x)
+    {
+        return None;
     }
 
-    x_grid
+    let samples = x_grid
         .iter()
         .map(|&x| {
-            // Find bracketing points
-            if x < pts[0].x || x > pts[pts.len() - 1].x {
+            if !range.contains(&x) {
                 return None;
             }
-            // Binary search for left bracket
-            let idx = match pts.binary_search_by(|p| p.x.partial_cmp(&x).unwrap()) {
-                Ok(i) => {
-                    return Some((pts[i].delta_v, pts[i].delta_v_err));
-                }
-                Err(i) => i,
-            };
-            if idx == 0 || idx >= pts.len() {
-                return None;
+            let idx = pts.partition_point(|p| p.x < x);
+            let p1 = pts.get(idx)?;
+            if p1.x == x {
+                return Some((p1.delta_v, p1.delta_v_err));
             }
-            let (p0, p1) = (&pts[idx - 1], &pts[idx]);
+            let p0 = pts.get(idx.checked_sub(1)?)?;
             let t = (x - p0.x) / (p1.x - p0.x);
             let dv = p0.delta_v + t * (p1.delta_v - p0.delta_v);
             let de = p0.delta_v_err + t * (p1.delta_v_err - p0.delta_v_err);
-            Some((dv, de))
+            (dv.is_finite() && de.is_finite() && de > 0.0).then_some((dv, de))
         })
-        .collect()
+        .collect();
+    Some(samples)
 }
 
 /// Stack normalized rotation curve residuals from multiple galaxies.
@@ -259,8 +272,6 @@ pub fn stack_residuals(
     galaxies: &[NormalizedResiduals],
     config: &StackingConfig,
 ) -> StackingResult {
-    let n_gal = galaxies.len();
-
     // Build uniform x-grid
     let dx = (config.x_max - config.x_min) / (config.n_grid as f64 - 1.0);
     let x_grid: Vec<f64> = (0..config.n_grid)
@@ -268,9 +279,9 @@ pub fn stack_residuals(
         .collect();
 
     // Interpolate all galaxies onto common grid
-    let interp: Vec<Vec<Option<(f64, f64)>>> = galaxies
+    let interp: Vec<_> = galaxies
         .iter()
-        .map(|g| interpolate_residuals(g, &x_grid))
+        .filter_map(|g| interpolate_residuals(g, &x_grid))
         .collect();
 
     // Stack with (optional) inverse-variance weighting
@@ -351,7 +362,7 @@ pub fn stack_residuals(
     };
 
     StackingResult {
-        n_galaxies: n_gal,
+        n_galaxies: interp.len(),
         cd_dim: cd.cd_dim,
         n_modes: cd.n_modes,
         x_grid,
@@ -1044,7 +1055,7 @@ pub struct EigenmodeStackResult {
     pub explained_variance: Vec<f64>,
     /// `max_k(zd_overlaps[k] * sqrt(lambda_k / lambda_mean))`.
     pub reconstruction_snr: f64,
-    /// Number of galaxies used.
+    /// Number of valid curves before applying the coverage mask.
     pub n_galaxies: usize,
     /// Number of eigenmodes retained.
     pub n_modes_kept: usize,
@@ -1067,7 +1078,6 @@ pub fn eigenmode_stack(
     n_modes: usize,
 ) -> EigenmodeStackResult {
     let n_r = config.n_grid;
-    let n_gal = galaxies.len();
 
     // Build common x-grid
     let dx = if n_r > 1 {
@@ -1076,6 +1086,11 @@ pub fn eigenmode_stack(
         0.0
     };
     let x_grid: Vec<f64> = (0..n_r).map(|i| config.x_min + i as f64 * dx).collect();
+    let interp: Vec<_> = galaxies
+        .iter()
+        .filter_map(|g| interpolate_residuals(g, &x_grid))
+        .collect();
+    let n_gal = interp.len();
 
     let empty = EigenmodeStackResult {
         x_grid: x_grid.clone(),
@@ -1091,12 +1106,6 @@ pub fn eigenmode_stack(
     if n_gal == 0 || n_r == 0 {
         return empty;
     }
-
-    // Interpolate all galaxies and build X matrix [n_gal x n_r] with mask
-    let interp: Vec<Vec<Option<(f64, f64)>>> = galaxies
-        .iter()
-        .map(|g| interpolate_residuals(g, &x_grid))
-        .collect();
 
     // Compute column means weighted by coverage count
     let mut col_count = vec![0_usize; n_r];
@@ -1262,6 +1271,91 @@ mod tests {
             name: name.to_string(),
             r_s_kpc: r_s,
             points,
+        }
+    }
+
+    fn measured_curve(samples: &[(f64, f64, f64)]) -> NormalizedResiduals {
+        NormalizedResiduals {
+            name: "curve".into(),
+            r_s_kpc: 10.0,
+            points: samples
+                .iter()
+                .map(|&(x, delta_v, delta_v_err)| NormalizedPoint {
+                    x,
+                    delta_v,
+                    delta_v_err,
+                })
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn interpolation_preserves_endpoints_and_skips_invalid_grid_positions() {
+        let curve = measured_curve(&[(0.5, -1.0, 0.25), (1.0, 3.0, 0.75)]);
+        let grid = [0.25, 0.5, 0.75, 1.0, 1.25, f64::NAN, f64::INFINITY];
+        assert_eq!(
+            interpolate_residuals(&curve, &grid),
+            Some(vec![
+                None,
+                Some((-1.0, 0.25)),
+                Some((1.0, 0.5)),
+                Some((3.0, 0.75)),
+                None,
+                None,
+                None,
+            ])
+        );
+    }
+
+    #[test]
+    fn both_stacks_reject_duplicate_radii_in_either_order() {
+        let config = StackingConfig {
+            x_min: 0.5,
+            x_max: 1.0,
+            n_grid: 3,
+            min_galaxies_per_bin: 1,
+            ..Default::default()
+        };
+        let valid = measured_curve(&[(0.5, -1.0, 0.25), (1.0, 3.0, 0.75)]);
+        for (first, second) in [(0.0, 1.0), (1.0, 0.0)] {
+            let duplicate =
+                measured_curve(&[(0.5, first, 0.1), (0.5, second, 0.1), (1.0, 0.0, 0.1)]);
+            let modes = eigenmode_stack(std::slice::from_ref(&duplicate), &config, 1);
+            assert_eq!(modes.n_galaxies, 0);
+            assert_eq!(modes.n_modes_kept, 0);
+            let stack = stack_residuals(&[valid.clone(), duplicate], &config);
+            assert_eq!(stack.n_galaxies, 1);
+            assert_eq!(stack.n_contributing, [1, 1, 1]);
+            assert_eq!(stack.delta_stack, [-1.0, 1.0, 3.0]);
+        }
+    }
+
+    #[test]
+    fn malformed_curves_lose_all_bins_even_at_valid_endpoints() {
+        let left = (0.5, 0.0, 0.1);
+        let right = (1.0, 1.0, 0.1);
+        let grid = [0.5, 0.75, 1.0];
+        for middle in [
+            (1.25, 0.0, 0.1),
+            (f64::NAN, 0.0, 0.1),
+            (0.75, f64::INFINITY, 0.1),
+            (0.75, 0.0, f64::NAN),
+            (0.75, 0.0, f64::INFINITY),
+            (0.75, 0.0, 0.0),
+            (0.75, 0.0, -0.1),
+        ] {
+            let curve = measured_curve(&[left, middle, right]);
+            assert!(interpolate_residuals(&curve, &grid).is_none());
+        }
+        assert!(interpolate_residuals(&measured_curve(&[]), &grid).is_none());
+        for (start, end) in [(-0.5, 1.0), (0.5, f64::INFINITY), (-0.0, 0.0)] {
+            let curve = measured_curve(&[(start, 0.0, 0.1), (end, 1.0, 0.1)]);
+            assert!(interpolate_residuals(&curve, &grid).is_none());
+        }
+        let mut curve = measured_curve(&[left, right]);
+        for scale in [0.0, -1.0, f64::INFINITY, f64::NAN] {
+            curve.r_s_kpc = scale;
+            assert!(interpolate_residuals(&curve, &grid).is_none());
         }
     }
 

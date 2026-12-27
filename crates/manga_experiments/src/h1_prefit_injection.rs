@@ -1,15 +1,19 @@
 //! H1 measures signed amplitude recovery through a one-parameter NFW refit.
 //! Each trial fits a noisy curve and both signs of one harmonic perturbation.
 //! All three residuals use the true model's scale and the same radial samples.
-//! A zero-amplitude cell measures the baseline SNR and has undefined gain.
+//! A zero-amplitude cell has undefined gain. With noise removed, only the
+//! numerical fit residual remains in that cell, so its score is undefined.
 //! The gate measures mean amplitude loss on synthetic curves only.
 
 use crate::common::{
-    Verdict, detection_snr, fourier_power_at_wavenumbers, generate_synthetic_galaxy,
-    inject_zd_signal, nfw_v_circ, predicted_wavenumbers_cd16,
+    SyntheticGalaxy, Verdict, detection_snr, fourier_power_at_wavenumbers, galaxy_with_fit_errors,
+    inject_zd_signal, nfw_v_circ, predicted_wavenumbers_cd16, rms,
 };
 use cosmology_core::nfw_utils;
 use rayon::prelude::*;
+
+/// All H1 arms use five percent of model speed with the shared 1 km/s floor.
+pub const FIT_ERROR_FRACTION: f64 = 0.05;
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -40,7 +44,7 @@ impl Default for H1Config {
             seeds: vec![1, 2, 3, 4, 5],
             absorption_gate_threshold: 0.60,
             n_radial_points: 30,
-            noise_frac: 0.05,
+            noise_frac: FIT_ERROR_FRACTION,
         }
     }
 }
@@ -61,8 +65,9 @@ pub struct GalaxyInjectionResult {
     /// Projection onto the positive and negative templates, respectively.
     pub gain_positive: Option<f64>,
     pub gain_negative: Option<f64>,
-    /// Diagnostic SNR of the positive arm, or the baseline at zero amplitude.
-    pub snr: f64,
+    /// Peak Fourier amplitude divided by fractional residual RMS in the positive arm.
+    pub snr: Option<f64>,
+    pub fractional_residual_rms: f64,
 }
 
 #[derive(Debug, Clone)]
@@ -75,7 +80,8 @@ pub struct CellResult {
     /// One minus signed amplitude gain. Amplification yields negative loss.
     pub mean_absorption: Option<f64>,
     pub std_absorption: Option<f64>,
-    pub mean_snr: f64,
+    pub mean_snr: Option<f64>,
+    pub mean_fractional_residual_rms: f64,
     pub n_galaxies: usize,
 }
 
@@ -92,26 +98,15 @@ pub struct H1Result {
 /// 1D bounded NFW fit on a rotation curve (r, v_obs).
 ///
 /// Performs a coarse grid search plus golden-section refinement over log_m200
-/// to minimise chi-squared. Returns best-fit M_200.
+/// to minimize chi-squared. Returns best-fit M_200.
 fn fit_nfw_to_curve(r: &[f64], v_obs: &[f64], v_err: &[f64], z: f64) -> f64 {
-    // 1-parameter grid search + golden-section refinement over log_m200.
+    // The coarse grid spans 9 to 14 dex and brackets both ends of the 11 to 13 dex sample.
     let mut best_chi2 = f64::MAX;
     let mut best_log_m = 11.0;
 
-    // Coarse grid
-    for i in 0..60 {
-        let log_m = 10.0 + 0.05 * i as f64;
-        let m200 = 10.0_f64.powf(log_m);
-        let chi2: f64 = r
-            .iter()
-            .zip(v_obs.iter())
-            .zip(v_err.iter())
-            .map(|((&ri, &vo), &ve)| {
-                let vm = nfw_v_circ(ri, m200, z);
-                let d = (vo - vm) / ve.max(1.0);
-                d * d
-            })
-            .sum();
+    for i in -20..=80 {
+        let log_m = 10.0 + 0.05 * f64::from(i);
+        let chi2 = chi2_at(log_m, r, v_obs, v_err, z);
         if chi2 < best_chi2 {
             best_chi2 = chi2;
             best_log_m = log_m;
@@ -168,6 +163,17 @@ fn paired_gain(baseline: &[f64], perturbed: &[f64], template: &[f64]) -> Option<
     gain.is_finite().then_some(gain)
 }
 
+fn h1_galaxy(log_m200: f64, n_points: usize, noise_frac: f64, seed: u64) -> SyntheticGalaxy {
+    galaxy_with_fit_errors(
+        log_m200,
+        0.03,
+        n_points,
+        noise_frac,
+        FIT_ERROR_FRACTION,
+        seed,
+    )
+}
+
 fn run_single_galaxy(
     log_m200_true: f64,
     alpha: f64,
@@ -175,8 +181,8 @@ fn run_single_galaxy(
     n_points: usize,
     noise_frac: f64,
 ) -> GalaxyInjectionResult {
-    let z = 0.03;
-    let galaxy = generate_synthetic_galaxy(log_m200_true, z, n_points, noise_frac, seed);
+    let galaxy = h1_galaxy(log_m200_true, n_points, noise_frac, seed);
+    let z = galaxy.meta.z;
     let m200_true = 10.0_f64.powf(log_m200_true);
     let r_s = nfw_utils::nfw_params_from_mass(m200_true, z).r_s_kpc;
     let r: Vec<_> = galaxy.rotation_curve.iter().map(|p| p.r_kpc).collect();
@@ -223,7 +229,8 @@ fn run_single_galaxy(
         recovered_power: power(&change).iter().sum(),
         gain_positive,
         gain_negative,
-        snr: detection_snr(&power(&positive), &positive),
+        snr: (noise_frac > 0.0 || alpha > 0.0).then(|| detection_snr(&power(&positive), &positive)),
+        fractional_residual_rms: rms(&positive),
     }
 }
 
@@ -270,7 +277,16 @@ fn cell(config: &H1Config, alpha: f64, seed: u64) -> CellResult {
         mean_gain,
         mean_absorption: mean_gain.map(|g| 1.0 - g),
         std_absorption,
-        mean_snr: results.iter().map(|r| r.snr).sum::<f64>() / n,
+        mean_snr: results
+            .iter()
+            .map(|r| r.snr)
+            .sum::<Option<f64>>()
+            .map(|s| s / n),
+        mean_fractional_residual_rms: results
+            .iter()
+            .map(|r| r.fractional_residual_rms)
+            .sum::<f64>()
+            / n,
         n_galaxies: results.len(),
     }
 }
@@ -334,6 +350,51 @@ pub fn run_h1(config: &H1Config) -> H1Result {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::common::generate_synthetic_galaxy;
+
+    #[test]
+    fn removing_noise_preserves_fit_weights_and_exposes_the_numerical_floor() {
+        let noisy = h1_galaxy(12.0, 30, 0.05, 42);
+        let exact = h1_galaxy(12.0, 30, 0.0, 42);
+        assert_eq!(noisy.rotation_curve.len(), 30);
+        assert_eq!(exact.rotation_curve.len(), 30);
+        assert_ne!(
+            noisy.rotation_curve[0].v_obs.to_bits(),
+            exact.rotation_curve[0].v_obs.to_bits()
+        );
+        for (a, b) in noisy.rotation_curve.iter().zip(&exact.rotation_curve) {
+            assert_eq!(a.r_kpc.to_bits(), b.r_kpc.to_bits());
+            assert_eq!(a.v_err.to_bits(), b.v_err.to_bits());
+            assert_eq!(b.v_err.to_bits(), (0.05 * b.v_obs).max(1.0).to_bits());
+        }
+        let config = H1Config {
+            n_galaxies: 3,
+            seeds: vec![42],
+            alpha_values: vec![0.0, 0.01],
+            noise_frac: 0.0,
+            ..H1Config::default()
+        };
+        let result = run_h1(&config);
+        let baseline = &result.cells[0];
+        assert_eq!(baseline.mean_snr, None);
+        assert!(baseline.mean_fractional_residual_rms < 1e-8);
+        assert!(result.cells[1].mean_snr.is_some());
+        assert!(result.cells[1].mean_gain.is_some());
+        assert!(run_single_galaxy(12.0, 0.0, 42, 30, 0.05).snr.is_some());
+    }
+
+    #[test]
+    fn six_point_fit_allows_excursions_beyond_the_simulated_mass_range() {
+        for log_mass in [10.9, 13.1] {
+            let galaxy = h1_galaxy(log_mass, 6, 0.0, 42);
+            let points = &galaxy.rotation_curve;
+            let radii: Vec<_> = points.iter().map(|p| p.r_kpc).collect();
+            let speeds: Vec<_> = points.iter().map(|p| p.v_obs).collect();
+            let errors: Vec<_> = points.iter().map(|p| p.v_err).collect();
+            let fit = fit_nfw_to_curve(&radii, &speeds, &errors, 0.03);
+            assert!((fit.log10() - log_mass).abs() < 1e-8);
+        }
+    }
 
     #[test]
     fn paired_projection_preserves_sign_and_amplification() {

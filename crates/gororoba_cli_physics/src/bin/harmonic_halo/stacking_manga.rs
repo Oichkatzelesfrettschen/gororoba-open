@@ -4,12 +4,11 @@
 //! Moster+2013 SMHM relation for NFW priors, normalizes to x = r/r_s,
 //! and stacks for harmonic halo detection.
 //!
-//! This is the N~2500 successor to the N=93 SPARC stacking (E-180).
-//! With sqrt(N) ~ 50, the noise floor drops from ~1.6% to ~0.3%,
-//! bringing sub-percent alpha_zd into reach.
+//! Independent curves provide a reference scaling for noise. Actual
+//! sensitivity depends on the number and weights at each radius.
 //!
 //! Usage:
-//!   harmonic-halo-stacking-manga --rotcurves data/external/manga/rotcurves/manga_rotcurves_all.csv \
+//!   harmonic-halo stacking-manga --rotcurves data/external/manga/rotcurves/manga_rotcurves_all.csv \
 //!       --dapall data/external/manga/dapall_selection.csv --cd-dim 16 --csv manga_stacking.csv
 //!
 //! Reference: E-183 (MaNGA harmonic stacking)
@@ -25,7 +24,7 @@ use cosmology_core::{
 use data_core::catalogs::manga::{parse_manga_dapall_csv, parse_manga_rotcurves};
 use std::path::PathBuf;
 
-/// Gravitational constant in kpc^3 Msun^{-1} (km/s)^2 units.
+/// Gravitational constant in kpc Msun^{-1} (km/s)^2 units.
 const G_KPC_KMS2: f64 = 4.302e-6;
 
 #[derive(Args)]
@@ -88,6 +87,21 @@ pub struct Cli {
 }
 
 pub fn run(cli: Cli) -> anyhow::Result<()> {
+    anyhow::ensure!(
+        cli.min_points > 0
+            && cli.n_grid > 1
+            && cli.min_per_bin > 0
+            && cli.x_min.is_finite()
+            && cli.x_max.is_finite()
+            && cli.x_max > cli.x_min,
+        "invalid radial support"
+    );
+    for input in [&cli.rotcurves, &cli.dapall]
+        .into_iter()
+        .chain(cli.euclid_morphology_csv.iter())
+    {
+        gororoba_cli_physics::check_distinct_paths(input, &cli.csv)?;
+    }
     // Load rotation curves
     eprintln!(
         "Loading MaNGA rotation curves from {}...",

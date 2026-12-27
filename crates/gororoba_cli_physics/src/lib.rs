@@ -30,3 +30,36 @@ pub mod voyager_encounter;
 fn takens_descriptor_sedenion_lane_matches_scalar_reference() {
     crate::heliosphere_eval::assert_takens_descriptor_sedenion_lane_matches_scalar_reference();
 }
+
+/// Guard catalog inputs and sibling products against output aliases.
+pub fn check_distinct_paths(a: &std::path::Path, b: &std::path::Path) -> anyhow::Result<()> {
+    use anyhow::{Context, ensure};
+    use std::path::{Path, PathBuf};
+    fn resolved(path: &Path) -> anyhow::Result<PathBuf> {
+        if path.try_exists()? || path.is_symlink() {
+            return Ok(path.canonicalize()?);
+        }
+        let parent = path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+        Ok(parent
+            .canonicalize()?
+            .join(path.file_name().context("missing filename")?))
+    }
+    ensure!(
+        resolved(a)? != resolved(b)?,
+        "conflicting paths {a:?} and {b:?}"
+    );
+    #[cfg(unix)]
+    if a.try_exists()? && b.try_exists()? {
+        use std::os::unix::fs::MetadataExt;
+        let x = a.metadata()?;
+        let y = b.metadata()?;
+        ensure!(
+            (x.dev(), x.ino()) != (y.dev(), y.ino()),
+            "hard-linked paths {a:?} and {b:?}"
+        );
+    }
+    Ok(())
+}

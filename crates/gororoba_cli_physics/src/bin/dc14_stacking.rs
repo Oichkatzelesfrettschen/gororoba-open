@@ -57,6 +57,27 @@ struct Cli {
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
+    anyhow::ensure!(
+        cli.min_points > 0
+            && cli.x_min.is_finite()
+            && cli.x_max.is_finite()
+            && cli.x_max > cli.x_min,
+        "invalid radial support"
+    );
+    let spectral = cli.out_csv.with_extension("spectral.csv");
+    let summary = cli.out_csv.with_extension("summary.csv");
+    let paths = [
+        &cli.rotcurves,
+        &cli.dapall,
+        &cli.out_csv,
+        &spectral,
+        &summary,
+    ];
+    for i in 2..paths.len() {
+        for before in &paths[..i] {
+            gororoba_cli_physics::check_distinct_paths(before, paths[i])?;
+        }
+    }
 
     eprintln!("Loading MaNGA rotation curves from {:?}...", cli.rotcurves);
     let rotcurves = parse_manga_rotcurves(&cli.rotcurves).map_err(|e| anyhow::anyhow!(e))?;

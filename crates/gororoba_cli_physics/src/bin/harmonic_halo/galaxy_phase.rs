@@ -19,10 +19,8 @@ use cosmology_core::{
     nfw_utils::{nfw_enclosed_mass_from_params, nfw_params_from_mass},
 };
 use data_core::catalogs::manga::{parse_manga_dapall_csv, parse_manga_rotcurves};
-use std::{
-    collections::BTreeMap,
-    path::{Path, PathBuf},
-};
+use gororoba_cli_physics::check_distinct_paths;
+use std::{collections::BTreeMap, path::PathBuf};
 
 const G_KPC_KMS2: f64 = 4.302e-6;
 
@@ -176,36 +174,6 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     wtr.flush()?;
     eprintln!("Rayleigh CSV written to {:?}", cli.rayleigh_csv);
 
-    Ok(())
-}
-
-fn check_distinct_paths(a: &Path, b: &Path) -> anyhow::Result<()> {
-    fn resolved(path: &Path) -> anyhow::Result<PathBuf> {
-        if path.try_exists()? || path.is_symlink() {
-            return Ok(path.canonicalize()?);
-        }
-        let parent = path
-            .parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or(Path::new("."));
-        Ok(parent
-            .canonicalize()?
-            .join(path.file_name().context("missing filename")?))
-    }
-    ensure!(
-        resolved(a)? != resolved(b)?,
-        "conflicting paths {a:?} and {b:?}"
-    );
-    #[cfg(unix)]
-    if a.try_exists()? && b.try_exists()? {
-        use std::os::unix::fs::MetadataExt;
-        let x = a.metadata()?;
-        let y = b.metadata()?;
-        ensure!(
-            (x.dev(), x.ino()) != (y.dev(), y.ino()),
-            "hard-linked paths {a:?} and {b:?}"
-        );
-    }
     Ok(())
 }
 
