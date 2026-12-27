@@ -4,93 +4,92 @@ import io
 import json
 import tomllib
 from pathlib import Path
-from sys import argv
 
 import diptest
 import numpy as np
-
-root = Path(argv[1])
-catalog = root / "data/external/gwosc_all_events.csv"
-galaxies = root / "data/results/e183/cross_algebra_correlation.galaxies.csv"
-
 
 def audit(values):
     dip, p = diptest.diptest(values, boot_pval=True, n_boot=10000, n_threads=4, seed=7281)
     return dict(n=int(values.size), dip=float(dip), p_uniform=float(p))
 
 
-uniform = (np.arange(8, dtype=float) + 0.5) / 8
-squared_control = float(diptest.dipstat(uniform**2))
-assert abs(squared_control - 1 / 16) < 1e-14
-if catalog.is_file():
-    catalog_bytes = catalog.read_bytes()
-else:
-    holding = root / "registry/data/external_csv_holding/EH-0070_gwosc_all_events.toml"
-    dataset = tomllib.loads(holding.read_text(encoding="utf-8"))["dataset"]
-    header = ["shortName" if field == "shortname" else field for field in dataset["header"]]
-    stream = io.StringIO(newline="")
-    writer = csv.writer(stream, lineterminator="\r\n")
-    writer.writerow(header)
-    writer.writerows(dataset["rows"])
-    catalog_bytes = stream.getvalue().encode()
-catalog_sha = hashlib.sha256(catalog_bytes).hexdigest()
-assert catalog_sha == "61deadfe0008420ce830b71a3995c45e1ba2cf54423a48fcf1366524861de19f"
-events = list(csv.DictReader(io.StringIO(catalog_bytes.decode(), newline="")))
-assert len(events) == 219
-critical = ("mass_1_source", "mass_2_source", "luminosity_distance")
-events = [row for row in events if all(float(row[field] or 0) > 0 for field in critical)]
-assert len(events) == 176
-keys = ("mass_1_source", "mass_2_source", "chirp_mass_source")
-masses = {}
-for key in keys:
-    values = np.array([float(row[key]) for row in events])
-    values = values[np.isfinite(values) & (values > 0)]
-    assert values.size == 176
-    masses[key] = {"linear": audit(values), "log": audit(np.log(values))}
+def replay(repo_root):
+    root = Path(repo_root)
+    catalog = root / "data/external/gwosc_all_events.csv"
+    galaxies = root / "data/results/e183/cross_algebra_correlation.galaxies.csv"
 
-labels = ["cd", "g2", "j3o", "sl2"]
-with galaxies.open(newline="") as stream:
-    rows = list(csv.DictReader(stream))
-assert len({row["plateifu"] for row in rows}) == len(rows) == 6995
-coeffs = np.array(
-    [[complex(float(row[f"{k}_re"]), float(row[f"{k}_im"])) for k in labels] for row in rows]
-)
-assert np.isfinite(coeffs).all()
-powers = coeffs.real**2 + coeffs.imag**2
-assert (powers > 0).all()
-mean = powers.mean(axis=0)
-centered = powers - mean
-variance = np.mean(centered**2, axis=0)
-cv = np.sqrt(variance) / mean
-cv_ratio = float(cv[0] / np.mean(cv[1:]))
-kurtosis = np.mean(centered**4, axis=0) / variance**2 - 3
-logs = np.log(powers)
-_, singular, vh = np.linalg.svd(logs - logs.mean(axis=0), full_matrices=False)
-contrasts = logs[:, 0] - logs[:, 1:].mean(axis=1)
-scale = np.exp(np.linspace(-20, 20, len(rows)))
-scaled = np.log(scale[:, None] * powers)
-np.testing.assert_allclose(contrasts, scaled[:, 0] - scaled[:, 1:].mean(axis=1), atol=1e-12, rtol=0)
-result = dict(
-    versions=dict(diptest=diptest.__version__, numpy=np.__version__),
-    input_sha256={catalog.name: catalog_sha, galaxies.name: hashlib.sha256(galaxies.read_bytes()).hexdigest()},
-    squared_midpoint_control_dip=squared_control,
-    uniform_reference_draws=10000,
-    uniform_reference_seed=7281,
-    manga_moments=dict(
-        column_order=labels,
-        ddof=0,
-        power="re^2 + im^2",
-        cv=cv.tolist(),
-        cd_to_control_cv_ratio=cv_ratio,
-        excess_kurtosis=kurtosis.tolist(),
-    ),
-    gwtc=masses,
-    manga={key: {"linear": audit(powers[:, i]), "log": audit(logs[:, i])} for i, key in enumerate(labels)},
-    log_equal_direction_share=float(np.var(logs @ np.ones(4) / 2) / np.var(logs, axis=0).sum()),
-    log_first_pc_share=float(singular[0] ** 2 / (singular**2).sum()),
-    log_first_pc_loadings=np.abs(vh[0]).tolist(),
-    cd_vs_controls=audit(contrasts),
-    cd_vs_each_control={key: audit(logs[:, 0] - logs[:, i]) for i, key in enumerate(labels) if i},
-    cd_vs_controls_quantiles=np.quantile(contrasts, [0.01, 0.05, 0.5, 0.95, 0.99]).tolist(),
-)
-print(json.dumps(result, indent=2, allow_nan=False))
+    uniform = (np.arange(8, dtype=float) + 0.5) / 8
+    squared_control = float(diptest.dipstat(uniform**2))
+    assert abs(squared_control - 1 / 16) < 1e-14
+    if catalog.is_file():
+        catalog_bytes = catalog.read_bytes()
+    else:
+        holding = root / "registry/data/external_csv_holding/EH-0070_gwosc_all_events.toml"
+        dataset = tomllib.loads(holding.read_text(encoding="utf-8"))["dataset"]
+        header = ["shortName" if field == "shortname" else field for field in dataset["header"]]
+        stream = io.StringIO(newline="")
+        writer = csv.writer(stream, lineterminator="\r\n")
+        writer.writerow(header)
+        writer.writerows(dataset["rows"])
+        catalog_bytes = stream.getvalue().encode()
+    catalog_sha = hashlib.sha256(catalog_bytes).hexdigest()
+    assert catalog_sha == "61deadfe0008420ce830b71a3995c45e1ba2cf54423a48fcf1366524861de19f"
+    events = list(csv.DictReader(io.StringIO(catalog_bytes.decode(), newline="")))
+    assert len(events) == 219
+    critical = ("mass_1_source", "mass_2_source", "luminosity_distance")
+    events = [row for row in events if all(float(row[field] or 0) > 0 for field in critical)]
+    assert len(events) == 176
+    keys = ("mass_1_source", "mass_2_source", "chirp_mass_source")
+    masses = {}
+    for key in keys:
+        values = np.array([float(row[key]) for row in events])
+        values = values[np.isfinite(values) & (values > 0)]
+        assert values.size == 176
+        masses[key] = {"linear": audit(values), "log": audit(np.log(values))}
+
+    labels = ["cd", "g2", "j3o", "sl2"]
+    with galaxies.open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len({row["plateifu"] for row in rows}) == len(rows) == 6995
+    coeffs = np.array(
+        [[complex(float(row[f"{k}_re"]), float(row[f"{k}_im"])) for k in labels] for row in rows]
+    )
+    assert np.isfinite(coeffs).all()
+    powers = coeffs.real**2 + coeffs.imag**2
+    assert (powers > 0).all()
+    mean = powers.mean(axis=0)
+    centered = powers - mean
+    variance = np.mean(centered**2, axis=0)
+    cv = np.sqrt(variance) / mean
+    cv_ratio = float(cv[0] / np.mean(cv[1:]))
+    kurtosis = np.mean(centered**4, axis=0) / variance**2 - 3
+    logs = np.log(powers)
+    _, singular, vh = np.linalg.svd(logs - logs.mean(axis=0), full_matrices=False)
+    contrasts = logs[:, 0] - logs[:, 1:].mean(axis=1)
+    scale = np.exp(np.linspace(-20, 20, len(rows)))
+    scaled = np.log(scale[:, None] * powers)
+    np.testing.assert_allclose(contrasts, scaled[:, 0] - scaled[:, 1:].mean(axis=1), atol=1e-12, rtol=0)
+    result = dict(
+        versions=dict(diptest=diptest.__version__, numpy=np.__version__),
+        input_sha256={catalog.name: catalog_sha, galaxies.name: hashlib.sha256(galaxies.read_bytes()).hexdigest()},
+        squared_midpoint_control_dip=squared_control,
+        uniform_reference_draws=10000,
+        uniform_reference_seed=7281,
+        manga_moments=dict(
+            column_order=labels,
+            ddof=0,
+            power="re^2 + im^2",
+            cv=cv.tolist(),
+            cd_to_control_cv_ratio=cv_ratio,
+            excess_kurtosis=kurtosis.tolist(),
+        ),
+        gwtc=masses,
+        manga={key: {"linear": audit(powers[:, i]), "log": audit(logs[:, i])} for i, key in enumerate(labels)},
+        log_equal_direction_share=float(np.var(logs @ np.ones(4) / 2) / np.var(logs, axis=0).sum()),
+        log_first_pc_share=float(singular[0] ** 2 / (singular**2).sum()),
+        log_first_pc_loadings=np.abs(vh[0]).tolist(),
+        cd_vs_controls=audit(contrasts),
+        cd_vs_each_control={key: audit(logs[:, 0] - logs[:, i]) for i, key in enumerate(labels) if i},
+        cd_vs_controls_quantiles=np.quantile(contrasts, [0.01, 0.05, 0.5, 0.95, 0.99]).tolist(),
+    )
+    return json.dumps(result, indent=2, allow_nan=False)

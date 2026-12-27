@@ -8,11 +8,17 @@ retired statistic. Hartigan and Hartigan define the distance in
 doi:10.1214/aos/1176346577. The independent replay uses the corrected
 AS 217 implementation in diptest 0.10.0 under NumPy 2.5.5.
 
-Run python3 data/output/audit/dip-statistic-replay/replay.py.txt . from
-the repository root with those versions and the two inputs named by
-SHA-256 in result.json. The replay reconstructs exact CSV bytes from the tracked EH-0070 holding
-when the external catalog cache is absent.
-The in-tree MaNGA projections are at data/results/e183/.
+Run the typed reference entry point from the repository root with CPython
+3.13, diptest 0.10.0 and NumPy 2.5.5 visible to the embedded interpreter.
+
+  cargo run --locked --profile validation -p gororoba_cli_physics \
+    --features reference-dip --bin mass-clumping -- --reference-replay .
+
+For a virtual environment, point PYO3_PYTHON at that environment's Python
+and add its site-packages directory to PYTHONPATH before building and
+running. The command prints the reference JSON. It checks both digests
+and reconstructs the exact CSV from the tracked EH-0070 holding when the
+external catalog cache is absent. The MaNGA input is at data/results/e183/.
 The replay uses 10,000 same-size uniform draws with seed 7281.
 The values are pointwise Monte Carlo p-values.
 
