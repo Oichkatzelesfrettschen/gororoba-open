@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1641
+//! Total claims: 1642
 //!
 //! ## C-001
 //!
@@ -58,7 +58,7 @@
 //!
 //! ## C-007
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: GWTC-3 BH mass distribution is suggestive of multimodality (Phase 2D mixture modeling); any link to \"negative dimension eigenmodes\" remains a speculative interpretation.
 //! - Where stated: `docs/archive/RESEARCH_STATUS.md`, `crates/gororoba_cli_physics/src/bin/mass_clumping.rs`, `registry/bibliography.toml` (BIB-0001), `crates/stats_core/src/claims_gates.rs`, `src/scripts/analysis/gwtc3_mass_clumping_null_models.py`, `src/scripts/analysis/gwtc3_mass_clumping_bootstrap.py`, `src/scripts/analysis/gwtc3_mass_clumping_decision_rule_summary.py`, `src/scripts/analysis/gwtc3_selection_weight_sweep.py`, `crates/stats_core/src/claims_gates.rs`, `src/scripts/data/convert_gwtc3_injections_hdf.py`, `src/scripts/analysis/gwtc3_selection_function_from_injections.py`, `src/scripts/analysis/gwtc3_modality_preregistered.py`, `src/scripts/analysis/gwtc3_bayesian_mixture.py`, `data/external/gwtc3_injection_summary.csv`, `data/external/gwtc3_injection_summary_7890398.csv`, `data/csv/gwtc3_selection_function_binned.csv`, `data/csv/gwtc3_selection_function_binned_7890398.csv`, `data/csv/gwtc3_selection_function_binned_combined.csv`, `data/csv/gwtc3_selection_function_binned_combined_altbins.csv`, `data/csv/gwtc3_mass_clumping_metrics.csv`, `data/csv/gwtc3_mass_clumping_null_models.csv`, `data/csv/gwtc3_mass_clumping_bootstrap_counts.csv`, `data/csv/gwtc3_mass_clumping_bootstrap_summary.csv`, `data/csv/gwtc3_mass_clumping_decision_rule_summary.csv`, `data/csv/gwtc3_selection_bias_control_metrics.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o123.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o3a_altbins.csv`, `data/csv/gwtc3_selection_bias_control_metrics_o123_altbins.csv`, `data/csv/gwtc3_selection_weight_sweep.csv`, `data/csv/gwtc3_selection_weight_sweep_o123.csv`, `data/csv/gwtc3_selection_weight_sweep_o3a_altbins.csv`, `data/csv/gwtc3_selection_weight_sweep_o123_altbins.csv`, `data/csv/gwtc3_bayesian_mixture_results.csv`, `docs/preregistered/GWTC3_MODALITY_TEST.md`, `docs/preregistered/GWTC3_BAYESIAN_MIXTURE.md`
@@ -10258,7 +10258,7 @@
 //!
 //! ## C-1421
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-18
 //! - Statement: H2 variance quantization FALSIFIED as ZD-specific: Hartigan dip test detects extreme multimodality in per-galaxy Fourier power distributions for ALL four algebras (D=0.46, p=0.0002, 5000 permutations). However, multimodality is algebra-universal: CD-ZD D=0.4627, G2 D=0.4630, J3O D=0.4637, sl2 D=0.4621. CV ratio (CD/others) = 0.9912, firmly below the 1.5x threshold. Excess kurtosis is extreme and algebra-universal: CD-ZD=283.7, G2=288.1, J3O=294.7, sl2=280.4. The multimodality is driven by the galaxy population mass distribution, not ZD forcing.
 //! - Where stated: crates/gororoba_cli_physics/src/bin/variance_quantization_test.rs
@@ -10394,7 +10394,7 @@
 //!
 //! ## C-1438
 //!
-//! - Status: `Verified`
+//! - Status: `Superseded`
 //! - Last verified: 2026-03-18
 //! - Statement: Variance quantization (Hartigan dip): all 4 algebras show D~0.46, p=0.0002 (significant multimodality). Kurtosis: CD-ZD=283.7, G2=288.1, J3O=294.7, sl2=280.4. CV ratio CD/others=0.991. The extreme kurtosis and multimodality are ALGEBRA-UNIVERSAL (baryonic population bimodality from spirals vs dwarfs), not CD-ZD specific.
 //! - Where stated: crates/gororoba_cli_physics/src/bin/variance_quantization_test.rs
@@ -13134,4 +13134,12 @@
 //! - Last verified: 2026-12-26
 //! - Statement: In a periodic cube of N cells per axis driven from rest by a force A sin(ky) with k = 2 pi/N, the top speed of the CUDA D3Q19 BGK solver in FP64 after n steps lies within 8.1 percent of A/(nu k^2) (1 - exp(-nu k^2 n)), nu being the mean viscosity, in 32 runs with N = 16, 32, 64 and 128, mean viscosity from 0.24 to 0.33 and Mach number up to 0.38. In steady flow it grows as N to the power 1.97 to 2.00.
 //! - Where stated: data/output/audit/e027-velocity-rerun/speed.csv; data/output/audit/e027-velocity-rerun/source-map.toml; crates/gororoba_cli_physics/src/bin/e027_topology_v2.rs
+//! - What would verify/refute it:
+//!
+//! ## C-1829
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-27
+//! - Statement: The 6,995 retained MaNGA power records give a coefficient-of-variation ratio of 0.9912 for CD versus the mean of the three controls. The excess kurtoses are 283.7, 288.1, 294.7 and 280.4. Reference AS 217 dips are 0.001950, 0.001922, 0.001781 and 0.002364 and give no uniform-reference rejection for any of the four columns.
+//! - Where stated: data/output/audit/dip-statistic-replay/README.txt; data/output/audit/dip-statistic-replay/result.json
 //! - What would verify/refute it:

@@ -1,0 +1,15 @@
+[transition]
+transition_key = "c-007-restore-exploratory-mixture-status"
+source_claim_id = "C-007"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+exercised_falsifier = "Check whether the corrected E-008 dip supports the historical mixture on the same cohort, and seek the original mixture inputs, implementation and fit."
+proposed_claim_status = "Provisional"
+rationale = "The original report for 35 events preserves two-component BIC gains of 6.82 and 29.12 with one width at its bound. The source fit has not been recovered. E-008 uses 176 combined-catalog summaries and the corrected result changes with coordinates."
+unresolved_assumptions = ["Mixture components and density modes are distinct. A population claim requires uncertainty and selection controls."]
+actor = "registry-review"
+reason = "Preserve the exploratory finding while retiring verification by E-008."
+transition_timestamp = "2026-12-27T21:10:36Z"
+expected_source_state_sha256 = "2f0a9ebfe1f0f491878b49dc1dec1c733b7e9288342f9bdedeafe49b1e43235e"
+expected_claim_id_max = 1829

@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 334
+event_count = 337
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7108,4 +7108,65 @@ actor = "registry-review"
 reason = "Record the verified finite catalog comparison."
 transition_timestamp = "2026-12-27T19:53:45+00:00"
 transition_spec_sha256 = "b8a9dc97284976d817565e740a836eec3233178de84e47b09f03d5cf50c6ec93"
+successors = []
+
+[[transition]]
+event_id = 335
+transition_key = "c-1421-dip-statistic-replay"
+source_claim_id = "C-1421"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Reproduce the four reported dip values near 0.46 with an independent AS 217 implementation on the same 6,995 records."
+rationale = "The corrected statistics are between 0.0017806980 and 0.0023637158. All four uniform-reference p-values are 1.0. The coefficient-of-variation ratio and excess kurtoses reproduce."
+unresolved_assumptions = ["The replay measures retained Fourier powers. The cause of common amplitude and galaxy-level population modality require separate controls."]
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Retire the incorrect statistic and preserve the reproducible descriptive results."
+transition_timestamp = "2026-12-27T21:10:36Z"
+transition_spec_sha256 = "a4584451855a39750ab41540d1e3ea1fb8d885544428573a9eaa5b7215630743"
+
+[[transition.successors]]
+proposal_key = "manga-power-dip-and-moments"
+canonical_claim_id = "C-1829"
+relation_kind = "narrows"
+
+[[transition]]
+event_id = 336
+transition_key = "c-007-restore-exploratory-mixture-status"
+source_claim_id = "C-007"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Check whether the corrected E-008 dip supports the historical mixture on the same cohort, and seek the original mixture inputs, implementation and fit."
+rationale = "The original report for 35 events preserves two-component BIC gains of 6.82 and 29.12 with one width at its bound. The source fit has not been recovered. E-008 uses 176 combined-catalog summaries and the corrected result changes with coordinates."
+unresolved_assumptions = ["Mixture components and density modes are distinct. A population claim requires uncertainty and selection controls."]
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Preserve the exploratory finding while retiring verification by E-008."
+transition_timestamp = "2026-12-27T21:10:36Z"
+transition_spec_sha256 = "c8f943af53e9bf95cbe9bc621bffe40332b4c2ebebc1478b4dbcc780e25b59f1"
+successors = []
+
+[[transition]]
+event_id = 337
+transition_key = "c-1438-supersede-duplicate-manga-dip"
+source_claim_id = "C-1438"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Superseded"
+current_status = "Superseded"
+exercised_falsifier = "Repeat the asserted universal dip rejection with the corrected statistic on the archived 6,995 records."
+rationale = "The pointwise replay gives no rejections. The shared descriptive-moments result survives in the successor."
+unresolved_assumptions = ["The replay does not identify a galaxy-population cause."]
+evidence_artifact_ids = ["ART-DIP-STATISTIC-REPLAY"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Resolve the parallel statement of the same obsolete dip finding."
+transition_timestamp = "2026-12-27T21:12:26.173436+00:00"
+transition_spec_sha256 = "b0c5dd8571ea3700a46d6f99c05c872b5b43a4ec94970da69d12528f9784acea"
 successors = []

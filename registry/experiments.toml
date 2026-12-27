@@ -219,6 +219,7 @@ run = "cargo run --release --bin mass-clumping -- --n-permutations 10000 --seed 
 run_command_sha256 = "ed3c2b072a68930190dad3e602856382bddef01b367b2addb6806c8893fb39f9"
 seed = 42
 status = "active"
+status_note = "The archived CSV records the superseded dip routine. The reference AS 217 replay in data/output/audit/dip-statistic-replay gives primary, secondary and chirp point-summary p-values 0.0215, 0.0007 and 0.0003 on linear mass. Log-mass p-values are 0.2460, 0.0329 and 0.0206. The test draws uniform reference samples. Population inference needs event posteriors and selection effects."
 status_token = "ACTIVE"
 title = "GWTC-3 Mass Clumping (Dip Test)"
 truth_surface_consumption = []
