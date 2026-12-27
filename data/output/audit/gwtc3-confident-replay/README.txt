@@ -35,7 +35,10 @@ Source credit: Gravitational Wave Open Science Center (GWOSC), GWTC-3 confident 
 Released data license: https://creativecommons.org/licenses/by/4.0/
 License notice: https://gwosc.org/data/
 
-The independent HTTPS replay on December 27, 2026 UTC returns HTTP 200.
+During the December 27, 2026 UTC retrieval, GWOSC returns HTTP 200. The
+https-retrieval.json receipt records the endpoint, response date, size
+and digest. Run the comparison with --retrieval and that receipt to
+verify its body binding. The --check-combined option verifies EH-0070.
 The response body has the same SHA-256 as the decompressed retained JSON.
 The 1,470 comparisons comprise 1,225 non-null cells and 245 empty-cell
 and JSON-null pairs. The offline replay reads the historical CSV from Git
