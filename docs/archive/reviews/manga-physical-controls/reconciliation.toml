@@ -1,0 +1,30 @@
+tier = "T3"
+base = "57eef5744"
+brief = """
+Check the DC14 exponents and normalization, the paired velocity prediction,
+galaxy separation, radial support, mode and null controls, and SPARC transfer.
+Require a locator or arithmetic falsifier and independently check the CSVs.
+"""
+initial = """
+The acting review at de166ef8d identifies the changing speed-cut population,
+the uncertainty crossing zero, the first-mode ambiguity, and the SPARC reversal.
+An independent numerical reader verifies 1380 test IDs and 24825 radii.
+The reader identifies two training masses beyond the grid, rejection of
+a ring for its squared speed, and the change of sign after adding luminous
+matter. The source and rows support all three corrections in 59030ff56.
+"""
+external = """
+Gemini 4 Neon high times out at de166ef8d. OpenCode Zen Iceman, Nemotron
+Lightning and Flint hit the free limit. Go Iceman contributor times out
+at 59030ff56. These attempts supply no verdict. Go Beam contributor high
+checks 59030ff56 and finds the corrected reports consistent. The reader
+requests a library replay and comparison with the CSV measurements.
+"""
+reconciliation = """
+The acting review accepts the three corrections and the replay request.
+The 30 library tests, 30 halo tests and example suites of 6, 6 and 5 pass.
+The example suites share tests. The CLI target contains zero tests.
+The CLI run reproduces the profile, spectral and summary tables byte for
+byte. The SPARC replay preserves the CSV after the diagnostic correction.
+Fits remain conditional on the catalog, mass prescription and chosen offsets.
+"""
