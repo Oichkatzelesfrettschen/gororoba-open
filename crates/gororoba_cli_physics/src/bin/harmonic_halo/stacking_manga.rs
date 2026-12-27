@@ -249,7 +249,7 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     eprintln!("Galaxies stacked: {}", result.n_galaxies);
     eprintln!("Modes analyzed: {}", result.n_modes);
     eprintln!("RMS residual: {:.6}", result.rms_residual);
-    eprintln!("Detection SNR: {:.2}", result.detection_snr);
+    eprintln!("Harmonic score: {:.2}", result.detection_snr);
     eprintln!("alpha_zd estimate: {:.6}", result.alpha_zd_estimate);
     eprintln!();
 
@@ -272,9 +272,12 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
 
     let thr = detection_threshold(normalized.len(), 0.05);
     eprintln!();
-    eprintln!("Detection threshold (5% v_err): alpha_zd >= {:.6}", thr);
     eprintln!(
-        "Improvement over SPARC (N=93): {:.1}x",
+        "Ideal threshold with independent curves and 5% velocity errors: {:.6}",
+        thr
+    );
+    eprintln!(
+        "Ideal noise relative to 93 curves: {:.3}x",
         (93.0_f64 / normalized.len() as f64).sqrt()
     );
 

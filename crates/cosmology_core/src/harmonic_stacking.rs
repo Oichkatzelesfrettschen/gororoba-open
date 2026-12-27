@@ -766,41 +766,59 @@ pub fn derivative_stack(
     (x_out, dy_out)
 }
 
-/// Result of a jackknife phase coherence test.
-///
-/// The Rayleigh R statistic measures how tightly jackknife-sample DFT phases
-/// cluster around their mean. R -> 1 indicates a phase-coherent signal
-/// (each jackknife sample produces the same phase). R -> 0 indicates that
-/// phases scatter randomly, consistent with noise.
+/// Rayleigh statistics for individual curves or leave-one-bin-out replicates.
+/// Modes with fewer than two phases retain the defaults R = 0 and p = 1.
+/// Check `n_valid` before interpreting either value.
 #[derive(Debug, Clone)]
 pub struct PhaseCoherenceResult {
     /// Wavenumbers tested.
     pub wavenumbers: Vec<f64>,
-    /// Rayleigh R statistic in [0, 1] for each wavenumber.
-    /// R = (1/n) * |sum_j exp(i * phi_j)| where phi_j are jackknife phases.
+    /// Mean resultant length of the contributing unit phase vectors.
     pub rayleigh_r: Vec<f64>,
-    /// Approximate p-value under H0 (uniformly distributed phases).
-    /// p ~= exp(-n * R^2) for large n (Rayleigh test approximation).
+    /// Nominal large-sample tail exp(-n_valid * R^2) for independent uniform phases.
     pub rayleigh_p: Vec<f64>,
-    /// Number of jackknife samples (= number of valid x bins).
+    /// Number of finite phases with finite positive power at each wavenumber.
+    pub n_valid: Vec<usize>,
+    /// Input count before phase selection. E-192 counts jackknife replicates.
+    /// E-194 counts input rotation curves under the same historical field name.
     pub n_jackknife: usize,
 }
 
-/// Jackknife phase coherence test.
-///
-/// For each valid x-bin, drop it from the sum and recompute the DFT phase.
-/// The resulting n_jackknife phases are tested for circular clustering using
-/// the Rayleigh R statistic.
-///
-/// # Interpretation
-///
-/// A signal from physical forcing would produce consistent complex Fourier
-/// coefficients regardless of which single bin is excluded. Noise would cause
-/// the phase to wander as different bins are excluded. The Rayleigh p-value
-/// tests the null hypothesis that the jackknife phases are uniform on [-pi, pi].
-///
-/// For SNR < 1 (baryonic noise-dominated), R is expected near 0.1-0.3 with
-/// p ~ 0.5-0.9, confirming that the DFT phases are not coherent.
+impl PhaseCoherenceResult {
+    fn from_dfts(wavenumbers: &[f64], dfts: &[Vec<(f64, f64)>]) -> Self {
+        let nk = wavenumbers.len();
+        let mut result = Self {
+            wavenumbers: wavenumbers.to_vec(),
+            rayleigh_r: vec![0.0; nk],
+            rayleigh_p: vec![1.0; nk],
+            n_valid: vec![0; nk],
+            n_jackknife: dfts.len(),
+        };
+        for ki in 0..nk {
+            let mut sum_cos = 0.0_f64;
+            let mut sum_sin = 0.0_f64;
+            for spectrum in dfts {
+                let (power, phase) = spectrum[ki];
+                if power.is_finite() && power > 0.0 && phase.is_finite() {
+                    sum_cos += phase.cos();
+                    sum_sin += phase.sin();
+                    result.n_valid[ki] += 1;
+                }
+            }
+            let n = result.n_valid[ki];
+            if n >= 2 {
+                let r = (sum_cos * sum_cos + sum_sin * sum_sin).sqrt() / n as f64;
+                result.rayleigh_r[ki] = r;
+                result.rayleigh_p[ki] = (-(n as f64) * r * r).exp();
+            }
+        }
+        result
+    }
+}
+
+/// E-192 drops each supported radial bin in turn and measures phase stability.
+/// Overlapping replicates share data. Their nominal Rayleigh tail requires
+/// separate calibration before it can measure statistical significance.
 pub fn jackknife_phase_coherence(
     x_grid: &[f64],
     delta: &[f64],
@@ -812,14 +830,8 @@ pub fn jackknife_phase_coherence(
         .filter(|&j| n_contributing[j] >= min_per_bin)
         .collect();
 
-    let m = valid_idx.len();
-    let nk = wavenumbers.len();
-
-    // phases[ki] accumulates the DFT phase for each jackknife drop.
-    let mut jk_re: Vec<Vec<f64>> = vec![Vec::with_capacity(m); nk];
-    let mut jk_im: Vec<Vec<f64>> = vec![Vec::with_capacity(m); nk];
-
-    for drop in 0..m {
+    let mut dfts = vec![vec![(0.0, 0.0); wavenumbers.len()]; valid_idx.len()];
+    for (drop, spectrum) in dfts.iter_mut().enumerate() {
         for (ki, &k) in wavenumbers.iter().enumerate() {
             let mut re = 0.0_f64;
             let mut im = 0.0_f64;
@@ -835,45 +847,15 @@ pub fn jackknife_phase_coherence(
             }
             if count > 0 {
                 let norm = count as f64;
-                jk_re[ki].push(re / norm);
-                jk_im[ki].push(im / norm);
+                re /= norm;
+                im /= norm;
+                spectrum[ki] = (re * re + im * im, im.atan2(re));
             }
         }
     }
 
-    let mut rayleigh_r = vec![0.0_f64; nk];
-    let mut rayleigh_p = vec![1.0_f64; nk];
-
-    for ki in 0..nk {
-        let n = jk_re[ki].len();
-        if n < 2 {
-            continue;
-        }
-        // Convert (re, im) vectors to unit-complex phases, then Rayleigh R.
-        let mut sum_cos = 0.0_f64;
-        let mut sum_sin = 0.0_f64;
-        for (&r, &i) in jk_re[ki].iter().zip(&jk_im[ki]) {
-            let phi = i.atan2(r);
-            sum_cos += phi.cos();
-            sum_sin += phi.sin();
-        }
-        let r = (sum_cos * sum_cos + sum_sin * sum_sin).sqrt() / n as f64;
-        rayleigh_r[ki] = r;
-        // Rayleigh test: T = 2*n*R^2 ~ chi2(2) under H0. p ~= exp(-T/2).
-        rayleigh_p[ki] = (-(n as f64) * r * r).exp();
-    }
-
-    PhaseCoherenceResult {
-        wavenumbers: wavenumbers.to_vec(),
-        rayleigh_r,
-        rayleigh_p,
-        n_jackknife: m,
-    }
+    PhaseCoherenceResult::from_dfts(wavenumbers, &dfts)
 }
-
-// ---------------------------------------------------------------------------
-// Galaxy-ensemble phase coherence (Item 2: N=6992 vs N=19 jackknife)
-// ---------------------------------------------------------------------------
 
 /// Per-galaxy complex DFT at each wavenumber.
 ///
@@ -881,11 +863,7 @@ pub fn jackknife_phase_coherence(
 /// computes the normalized DFT at each wavenumber in x = r/r_s
 /// coordinates. Returns (power, phase) per galaxy per mode.
 ///
-/// Unlike the x-bin jackknife (N_jackknife = 19), this operates on the
-/// galaxy ENSEMBLE (N_gal = 6992), giving ~sqrt(6992/19) ~ 19x more
-/// statistical power. Expected Rayleigh R under H0: 1/sqrt(N_gal) ~ 0.012.
-///
-/// Galaxies with fewer than `min_points` contribute zero (excluded).
+/// Curves with fewer than `min_points` contribute zero power at every mode.
 pub fn per_galaxy_dft(
     galaxies: &[NormalizedResiduals],
     wavenumbers: &[f64],
@@ -921,58 +899,16 @@ pub fn per_galaxy_dft(
         .collect()
 }
 
-/// Galaxy-ensemble Rayleigh phase coherence test.
-///
-/// For each wavenumber, computes the per-galaxy DFT phase (using
-/// `per_galaxy_dft`) and applies the Rayleigh R statistic across all
-/// N_gal galaxies. This corrects the fundamental limitation of the
-/// x-bin jackknife (N=19 bins vs N=6992 galaxies).
-///
-/// Under H0 (incoherent phases), expected R ~ 1/sqrt(N_gal) ~ 0.012
-/// with p > 0.9. A signal at alpha_zd = 0.004 would produce R > 0.1.
-///
-/// Returns `PhaseCoherenceResult` with `n_jackknife` = N_gal.
+/// E-194 measures the concentration of individual rotation curve phases.
+/// Each curve contributes one phase per mode with finite positive power.
+/// Repeated observations and shared selection can correlate those phases.
 pub fn galaxy_ensemble_phase_coherence(
     galaxies: &[NormalizedResiduals],
     wavenumbers: &[f64],
     min_points: usize,
 ) -> PhaseCoherenceResult {
     let per_gal = per_galaxy_dft(galaxies, wavenumbers, min_points);
-    let nk = wavenumbers.len();
-    let n_gal = galaxies.len();
-
-    let mut rayleigh_r = vec![0.0_f64; nk];
-    let mut rayleigh_p = vec![1.0_f64; nk];
-
-    for ki in 0..nk {
-        let mut sum_cos = 0.0_f64;
-        let mut sum_sin = 0.0_f64;
-        let mut n_valid = 0_usize;
-
-        for gal_dfts in &per_gal {
-            let (power, phase) = gal_dfts[ki];
-            if power > 0.0 {
-                sum_cos += phase.cos();
-                sum_sin += phase.sin();
-                n_valid += 1;
-            }
-        }
-
-        if n_valid < 2 {
-            continue;
-        }
-        let r = (sum_cos * sum_cos + sum_sin * sum_sin).sqrt() / n_valid as f64;
-        rayleigh_r[ki] = r;
-        // Rayleigh test: T = 2*n*R^2 ~ chi2(2) under H0 -> p = exp(-n*R^2)
-        rayleigh_p[ki] = (-(n_valid as f64) * r * r).exp();
-    }
-
-    PhaseCoherenceResult {
-        wavenumbers: wavenumbers.to_vec(),
-        rayleigh_r,
-        rayleigh_p,
-        n_jackknife: n_gal,
-    }
+    PhaseCoherenceResult::from_dfts(wavenumbers, &per_gal)
 }
 
 // ---------------------------------------------------------------------------
@@ -1583,9 +1519,9 @@ mod tests {
     }
 
     #[test]
-    fn test_galaxy_ensemble_phase_coherence_noise() {
-        // 20 galaxies with random-ish residuals (no coherent phase).
-        // Rayleigh R should be small.
+    fn test_galaxy_ensemble_phase_coherence_counts_positive_power() {
+        // Seven zero residuals leave seven negative and six positive curves.
+        // Their opposing phases sum to one unit vector at each mode.
         let galaxies: Vec<_> = (0..20)
             .map(|i| {
                 make_galaxy(
@@ -1599,10 +1535,23 @@ mod tests {
         let wavenumbers = predicted_wavenumbers();
         let result = galaxy_ensemble_phase_coherence(&galaxies, &wavenumbers, 3);
         assert_eq!(result.n_jackknife, 20);
-        // All Rayleigh R values should be finite
-        for &r in &result.rayleigh_r {
-            assert!(r.is_finite(), "Rayleigh R should be finite");
+        assert_eq!(result.n_valid, vec![13; wavenumbers.len()]);
+        for (&r, &p) in result.rayleigh_r.iter().zip(&result.rayleigh_p) {
+            assert!((r - 1.0 / 13.0).abs() < 1e-14);
+            assert!((p - (-1.0_f64 / 13.0).exp()).abs() < 1e-14);
         }
+    }
+
+    #[test]
+    fn jackknife_phase_coherence_counts_power_by_mode() {
+        // Dropping either endpoint cancels the constant mode exactly.
+        let result =
+            jackknife_phase_coherence(&[0.0, 1.0, 2.0], &[1.0, -1.0, 1.0], &[5; 3], 5, &[0.0, 1.0]);
+        assert_eq!(result.n_jackknife, 3);
+        assert_eq!(result.n_valid, [1, 3]);
+        assert_eq!(result.rayleigh_p[0], 1.0);
+        let r = result.rayleigh_r[1];
+        assert!((result.rayleigh_p[1] - (-3.0 * r * r).exp()).abs() < 1e-14);
     }
 
     #[test]

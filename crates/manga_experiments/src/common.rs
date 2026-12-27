@@ -10,7 +10,7 @@ use std::f64::consts::PI;
 // ---------------------------------------------------------------------------
 
 /// Gravitational constant in kpc (km/s)^2 / M_sun.
-pub const G_KPC_KMS2: f64 = 4.301e-3;
+pub const G_KPC_KMS2: f64 = 4.302e-6;
 
 /// Planck 2018 matter fraction.
 pub const OMEGA_M: f64 = 0.315;
@@ -287,4 +287,11 @@ mod tests {
         let v = vec![1.0, -1.0, 1.0, -1.0];
         assert!((rms(&v) - 1.0).abs() < 1e-12);
     }
+}
+
+#[test]
+fn solar_mass_and_kiloparsec_velocity_scale() {
+    let halo = cosmology_core::nfw_utils::nfw_params_from_mass(1e12, 0.0);
+    let speed = nfw_v_circ(halo.r200_kpc, 1e12, 0.0);
+    assert!((100.0..220.0).contains(&speed), "{speed} km/s");
 }

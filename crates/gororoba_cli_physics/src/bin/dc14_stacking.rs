@@ -1,17 +1,7 @@
-//! DC14 baryonic feedback efficiency measurement via stacking comparison.
-//!
-//! Computes rotation curves using the Di Cintio et al. (2014) feedback-modified
-//! density profile instead of pure NFW, then stacks the residuals and compares
-//! spectral shapes. If DC14 is a better model, the residual RMS should be lower
-//! and the spectral index different from the NFW baseline.
-//!
-//! The Michelson-Morley inversion: a "failed" ZD search becomes a successful
-//! measurement of baryonic feedback efficiency.
-//!
-//! Detection: DC14 RMS < NFW RMS AND extracted eta in `[0.01, 0.05]`
-//! Rejection: DC14 RMS >= NFW RMS OR chi2/dof > 3
-//!
-//! Reference: Hypothesis H3, plan imperative-skipping-kahn.md
+//! Compare fractional velocity residuals under two halo profiles.
+//! Both profiles use the NFW scale radius and density. The fractional
+//! errors change with the model speed, so the weights also change.
+//! A physical attribution needs independent mass and noise controls.
 //! Reference: Di Cintio et al. (2014), MNRAS 441, 2986
 
 use clap::Parser;
@@ -31,7 +21,7 @@ const G_KPC_KMS2: f64 = 4.302e-6;
 
 #[derive(Parser)]
 #[command(name = "dc14-stacking")]
-#[command(about = "DC14 vs NFW stacking comparison (baryonic feedback measurement)")]
+#[command(about = "DC14 vs NFW stacking comparison on shared radii")]
 struct Cli {
     /// Path to MaNGA rotation curves CSV.
     #[arg(
@@ -217,7 +207,20 @@ fn main() -> anyhow::Result<()> {
         &wavenumbers,
     );
 
-    // Compare
+    anyhow::ensure!(
+        nfw_result.x_grid == dc14_result.x_grid
+            && nfw_result.n_contributing == dc14_result.n_contributing
+            && nfw_result
+                .n_contributing
+                .iter()
+                .filter(|&&n| n >= config.min_galaxies_per_bin)
+                .count()
+                >= 3
+            && nfw_result.rms_residual.is_finite()
+            && nfw_result.rms_residual > 0.0
+            && dc14_result.rms_residual.is_finite(),
+        "comparison needs paired support and finite residuals"
+    );
     eprintln!("\n--- NFW vs DC14 stacking comparison ---");
     eprintln!(
         "NFW:  N={}, RMS={:.6}, SNR={:.4}",
@@ -238,9 +241,6 @@ fn main() -> anyhow::Result<()> {
         "mode", "k", "nfw_power", "dc14_power", "ratio"
     );
 
-    let mut chi2 = 0.0_f64;
-    let mut chi2_dof = 0_usize;
-
     for mode_idx in 0..n_modes {
         let k = wavenumbers[mode_idx];
         let np = nfw_power[mode_idx];
@@ -255,24 +255,7 @@ fn main() -> anyhow::Result<()> {
             dp,
             ratio
         );
-
-        // Chi2 contribution: (NFW_power - DC14_power)^2 / NFW_power
-        if np > 1e-20 {
-            chi2 += (np - dp).powi(2) / np;
-            chi2_dof += 1;
-        }
     }
-
-    let chi2_per_dof = if chi2_dof > 0 {
-        chi2 / chi2_dof as f64
-    } else {
-        f64::NAN
-    };
-
-    eprintln!(
-        "\nChi2/dof (spectral shape difference): {:.4}",
-        chi2_per_dof
-    );
 
     // Stacked profile comparison (bin-by-bin)
     eprintln!("\n--- Stacked profile comparison (first 20 valid bins) ---");
@@ -296,21 +279,9 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
-    // Detection/rejection
-    eprintln!("\n--- Detection criteria ---");
-    if dc14_result.rms_residual < nfw_result.rms_residual {
-        eprintln!("DC14 has LOWER residual RMS (better model for stacked data)");
-    } else {
-        eprintln!("DC14 has HIGHER residual RMS (NFW is better for stacked data)");
-    }
-
-    if dc14_result.rms_residual < nfw_result.rms_residual && chi2_per_dof < 3.0 {
-        eprintln!("RESULT: DETECTION -- baryonic feedback signature measurable");
-    } else if dc14_result.rms_residual >= nfw_result.rms_residual || chi2_per_dof > 3.0 {
-        eprintln!("RESULT: REJECTED -- DC14 does not improve over NFW for stacked curves");
-    } else {
-        eprintln!("RESULT: INCONCLUSIVE");
-    }
+    eprintln!(
+        "The RMS contrast depends on halo normalization and weighting. Feedback remains untested."
+    );
 
     // Write output CSV
     let mut wtr = csv::Writer::from_path(&cli.out_csv)?;

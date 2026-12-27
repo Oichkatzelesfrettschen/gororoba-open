@@ -1,23 +1,8 @@
-//! # H1: Pre-Fit Injection Recovery (BLOCKING)
-//!
-//! Injects a CD-ZD harmonic signal **before** NFW fitting and checks whether
-//! the fitting procedure absorbs the signal.  Prior runs only injected
-//! post-fit; this tests whether NFW freedom can mimic the ZD signature.
-//!
-//! ## Design
-//! - 500 synthetic galaxies x 4 \alpha_zd values x 5 RNG seeds = 10 000 trials
-//! - For each trial:
-//!   1. Generate clean NFW rotation curve
-//!   2. Inject ZD harmonic signal (amplitude \alpha_zd)
-//!   3. Fit NFW to the *contaminated* curve (Nelder-Mead)
-//!   4. Compute residuals of the fit
-//!   5. Measure Fourier power at CD-predicted wavenumbers
-//!   6. Compare recovered power to injected power -> absorption fraction
-//! - **Gate**: if mean absorption > 60 %, the pipeline is blind -> STOP.
-//!
-//! ## Ablation: no injection (\alpha = 0) establishes the noise floor.
-//!
-//! ~125 seconds compute (synthetic data, no I/O).
+//! H1 measures signed amplitude recovery through a one-parameter NFW refit.
+//! Each trial fits a noisy curve and both signs of one harmonic perturbation.
+//! All three residuals use the true model's scale and the same radial samples.
+//! A zero-amplitude cell measures the baseline SNR and has undefined gain.
+//! The gate measures mean amplitude loss on synthetic curves only.
 
 use crate::common::{
     Verdict, detection_snr, fourier_power_at_wavenumbers, generate_synthetic_galaxy,
@@ -39,7 +24,7 @@ pub struct H1Config {
     pub alpha_values: Vec<f64>,
     /// RNG seeds for each independent realization.
     pub seeds: Vec<u64>,
-    /// Absorption fraction above which the pipeline is declared blind.
+    /// Maximum mean fractional amplitude loss in this synthetic experiment.
     pub absorption_gate_threshold: f64,
     /// Number of radial points per synthetic rotation curve.
     pub n_radial_points: usize,
@@ -69,47 +54,40 @@ impl Default for H1Config {
 pub struct GalaxyInjectionResult {
     /// Injected \alpha_zd.
     pub alpha_injected: f64,
-    /// Total injected Fourier power (at CD wavenumbers).
+    /// Fourier power of the known fractional template.
     pub injected_power: f64,
-    /// Recovered Fourier power after NFW re-fit.
+    /// Fourier power of the positive injection's paired residual change.
     pub recovered_power: f64,
-    /// Absorption fraction: 1 - recovered/injected.  Clamped to `[0,1]`.
-    pub absorption: f64,
-    /// Detection SNR of residuals.
+    /// Projection onto the positive and negative templates, respectively.
+    pub gain_positive: Option<f64>,
+    pub gain_negative: Option<f64>,
+    /// Diagnostic SNR of the positive arm, or the baseline at zero amplitude.
     pub snr: f64,
 }
 
-// ---------------------------------------------------------------------------
-// Aggregate result
-// ---------------------------------------------------------------------------
-
-/// Aggregate result for one (\alpha, seed) cell.
 #[derive(Debug, Clone)]
 pub struct CellResult {
     pub alpha: f64,
     pub seed: u64,
-    pub mean_absorption: f64,
-    pub std_absorption: f64,
+    pub gain_positive: Option<f64>,
+    pub gain_negative: Option<f64>,
+    pub mean_gain: Option<f64>,
+    /// One minus signed amplitude gain. Amplification yields negative loss.
+    pub mean_absorption: Option<f64>,
+    pub std_absorption: Option<f64>,
     pub mean_snr: f64,
     pub n_galaxies: usize,
 }
 
-/// Full H1 experiment result.
 #[derive(Debug, Clone)]
 pub struct H1Result {
-    /// Per-cell results (one per (\alpha, seed) pair).
     pub cells: Vec<CellResult>,
-    /// Grand-mean absorption across all non-zero-\alpha cells.
-    pub mean_absorption: f64,
-    /// Gate verdict.
+    /// Equal-weight mean across the positive-amplitude cells.
+    pub mean_gain: Option<f64>,
+    pub mean_absorption: Option<f64>,
     pub verdict: Verdict,
-    /// Human-readable summary.
     pub summary: String,
 }
-
-// ---------------------------------------------------------------------------
-// Core logic
-// ---------------------------------------------------------------------------
 
 /// 1D bounded NFW fit on a rotation curve (r, v_obs).
 ///
@@ -170,7 +148,26 @@ fn chi2_at(log_m: f64, r: &[f64], v_obs: &[f64], v_err: &[f64], z: f64) -> f64 {
         .sum()
 }
 
-/// Run one injection-recovery trial for a single galaxy.
+/// The signed projection measures response along the known template. The
+/// subtraction cancels the same realized noise in the two fitted curves.
+fn paired_gain(baseline: &[f64], perturbed: &[f64], template: &[f64]) -> Option<f64> {
+    if baseline.len() != template.len() || perturbed.len() != template.len() {
+        return None;
+    }
+    let norm = template.iter().map(|s| s * s).sum::<f64>();
+    if !norm.is_finite() || norm <= 0.0 {
+        return None;
+    }
+    let gain = perturbed
+        .iter()
+        .zip(baseline)
+        .zip(template)
+        .map(|((&y, &b), &s)| (y - b) * s)
+        .sum::<f64>()
+        / norm;
+    gain.is_finite().then_some(gain)
+}
+
 fn run_single_galaxy(
     log_m200_true: f64,
     alpha: f64,
@@ -181,219 +178,244 @@ fn run_single_galaxy(
     let z = 0.03;
     let galaxy = generate_synthetic_galaxy(log_m200_true, z, n_points, noise_frac, seed);
     let m200_true = 10.0_f64.powf(log_m200_true);
-    let params_true = nfw_utils::nfw_params_from_mass(m200_true, z);
-    let r_s = params_true.r_s_kpc;
+    let r_s = nfw_utils::nfw_params_from_mass(m200_true, z).r_s_kpc;
+    let r: Vec<_> = galaxy.rotation_curve.iter().map(|p| p.r_kpc).collect();
+    let x: Vec<_> = r.iter().map(|&ri| ri / r_s).collect();
+    let v_model: Vec<_> = r.iter().map(|&ri| nfw_v_circ(ri, m200_true, z)).collect();
+    let v_err: Vec<_> = galaxy.rotation_curve.iter().map(|p| p.v_err).collect();
+    let mut template = vec![0.0; x.len()];
+    inject_zd_signal(&x, &mut template, alpha, seed.wrapping_add(1_000_000));
 
-    let r: Vec<f64> = galaxy.rotation_curve.iter().map(|p| p.r_kpc).collect();
-    let x: Vec<f64> = r.iter().map(|&ri| ri / r_s).collect();
-
-    // Step 1: compute clean fractional residuals.
-    let v_model: Vec<f64> = r.iter().map(|&ri| nfw_v_circ(ri, m200_true, z)).collect();
-    let mut v_obs_injected: Vec<f64> = galaxy.rotation_curve.iter().map(|p| p.v_obs).collect();
-    let v_err: Vec<f64> = galaxy.rotation_curve.iter().map(|p| p.v_err).collect();
-
-    // Step 2: inject ZD signal into *velocities* (pre-fit).
-    if alpha > 0.0 {
-        let mut delta_frac = vec![0.0; x.len()];
-        inject_zd_signal(&x, &mut delta_frac, alpha, seed.wrapping_add(1_000_000));
-        for (vo, (vm, df)) in v_obs_injected
-            .iter_mut()
-            .zip(v_model.iter().zip(delta_frac.iter()))
-        {
-            *vo += df * vm; // add fractional signal in velocity space
-        }
-    }
-
-    // Measure injected power (on the delta-v residual *before* re-fit).
-    let delta_injected: Vec<f64> = v_obs_injected
-        .iter()
-        .zip(v_model.iter())
-        .map(|(&vo, &vm)| if vm > 1.0 { (vo - vm) / vm } else { 0.0 })
-        .collect();
-    let wavenumbers = predicted_wavenumbers_cd16();
-    let power_injected = fourier_power_at_wavenumbers(&x, &delta_injected, &wavenumbers);
-    let total_injected: f64 = power_injected.iter().sum();
-
-    // Step 3: fit NFW to the *contaminated* curve.
-    let m200_fit = fit_nfw_to_curve(&r, &v_obs_injected, &v_err, z);
-
-    // Step 4: compute residuals from the fit.
-    let v_fit: Vec<f64> = r.iter().map(|&ri| nfw_v_circ(ri, m200_fit, z)).collect();
-    let params_fit = nfw_utils::nfw_params_from_mass(m200_fit, z);
-    let r_s_fit = params_fit.r_s_kpc;
-    let x_fit: Vec<f64> = r.iter().map(|&ri| ri / r_s_fit).collect();
-
-    let delta_recovered: Vec<f64> = v_obs_injected
-        .iter()
-        .zip(v_fit.iter())
-        .map(|(&vo, &vf)| if vf > 1.0 { (vo - vf) / vf } else { 0.0 })
-        .collect();
-
-    // Step 5: measure recovered Fourier power.
-    let power_recovered = fourier_power_at_wavenumbers(&x_fit, &delta_recovered, &wavenumbers);
-    let total_recovered: f64 = power_recovered.iter().sum();
-
-    let snr = detection_snr(&power_recovered, &delta_recovered);
-
-    // Step 6: absorption.
-    let absorption = if total_injected > 1e-30 {
-        (1.0 - total_recovered / total_injected).clamp(0.0, 1.0)
-    } else {
-        0.0
+    // Every arm shares the true model denominator. Only the fitted mass varies.
+    let residuals = |sign: f64| -> Vec<f64> {
+        let observed: Vec<_> = galaxy
+            .rotation_curve
+            .iter()
+            .zip(&v_model)
+            .zip(&template)
+            .map(|((p, &vm), &s)| p.v_obs + sign * vm * s)
+            .collect();
+        let mass = fit_nfw_to_curve(&r, &observed, &v_err, z);
+        r.iter()
+            .zip(observed)
+            .zip(&v_model)
+            .map(|((&ri, vo), &vm)| (vo - nfw_v_circ(ri, mass, z)) / vm)
+            .collect()
     };
-
+    let baseline = residuals(0.0);
+    let positive = if alpha > 0.0 {
+        residuals(1.0)
+    } else {
+        baseline.clone()
+    };
+    let gain_positive = paired_gain(&baseline, &positive, &template);
+    let gain_negative = if alpha > 0.0 {
+        paired_gain(&baseline, &residuals(-1.0), &template).map(|g| -g)
+    } else {
+        None
+    };
+    let change: Vec<_> = positive.iter().zip(&baseline).map(|(p, b)| p - b).collect();
+    let wavenumbers = predicted_wavenumbers_cd16();
+    let power = |series: &[f64]| fourier_power_at_wavenumbers(&x, series, &wavenumbers);
     GalaxyInjectionResult {
         alpha_injected: alpha,
-        injected_power: total_injected,
-        recovered_power: total_recovered,
-        absorption,
-        snr,
+        injected_power: power(&template).iter().sum(),
+        recovered_power: power(&change).iter().sum(),
+        gain_positive,
+        gain_negative,
+        snr: detection_snr(&power(&positive), &positive),
     }
 }
 
-// ---------------------------------------------------------------------------
-// Public experiment entry point
-// ---------------------------------------------------------------------------
+fn cell(config: &H1Config, alpha: f64, seed: u64) -> CellResult {
+    let dm = 2.0 / (config.n_galaxies as f64 - 1.0).max(1.0);
+    let results: Vec<_> = (0..config.n_galaxies)
+        .map(|i| {
+            run_single_galaxy(
+                11.0 + dm * i as f64,
+                alpha,
+                seed.wrapping_mul(100_000).wrapping_add(i as u64),
+                config.n_radial_points,
+                config.noise_frac,
+            )
+        })
+        .collect();
+    let n = results.len() as f64;
+    let gain_positive = results
+        .iter()
+        .map(|r| r.gain_positive)
+        .sum::<Option<f64>>()
+        .map(|s| s / n);
+    let gain_negative = results
+        .iter()
+        .map(|r| r.gain_negative)
+        .sum::<Option<f64>>()
+        .map(|s| s / n);
+    let mean_gain = gain_positive.zip(gain_negative).map(|(p, m)| (p + m) / 2.0);
+    let std_absorption = mean_gain.and_then(|mean| {
+        let sum = results
+            .iter()
+            .map(|r| {
+                let gain = (r.gain_positive? + r.gain_negative?) / 2.0;
+                Some((gain - mean).powi(2))
+            })
+            .sum::<Option<f64>>()?;
+        Some((sum / n).sqrt())
+    });
+    CellResult {
+        alpha,
+        seed,
+        gain_positive,
+        gain_negative,
+        mean_gain,
+        mean_absorption: mean_gain.map(|g| 1.0 - g),
+        std_absorption,
+        mean_snr: results.iter().map(|r| r.snr).sum::<f64>() / n,
+        n_galaxies: results.len(),
+    }
+}
 
-/// Run the full H1 experiment.
+fn verdict_for_loss(loss: Option<f64>, limit: f64) -> Verdict {
+    match loss {
+        Some(value) if value.is_finite() && value <= limit => Verdict::Pass,
+        Some(value) if value.is_finite() => Verdict::Fail,
+        _ => Verdict::Uncertain,
+    }
+}
+
 pub fn run_h1(config: &H1Config) -> H1Result {
-    let log_m200_min = 11.0;
-    let log_m200_max = 13.0;
-
-    let tasks: Vec<(f64, u64)> = config
+    let valid = config.n_galaxies > 0
+        && config.n_radial_points > 1
+        && config.noise_frac.is_finite()
+        && config.noise_frac >= 0.0
+        && config
+            .alpha_values
+            .iter()
+            .all(|a| a.is_finite() && *a >= 0.0)
+        && (0.0..=1.0).contains(&config.absorption_gate_threshold);
+    let tasks: Vec<_> = config
         .alpha_values
         .iter()
         .flat_map(|&a| config.seeds.iter().map(move |&s| (a, s)))
         .collect();
-
-    let cells: Vec<CellResult> = tasks
-        .par_iter()
-        .map(|&(alpha, seed)| {
-            let dm = (log_m200_max - log_m200_min) / (config.n_galaxies as f64 - 1.0).max(1.0);
-            let results: Vec<GalaxyInjectionResult> = (0..config.n_galaxies)
-                .map(|i| {
-                    let log_m = log_m200_min + dm * (i as f64);
-                    let gseed = seed.wrapping_mul(100_000).wrapping_add(i as u64);
-                    run_single_galaxy(
-                        log_m,
-                        alpha,
-                        gseed,
-                        config.n_radial_points,
-                        config.noise_frac,
-                    )
-                })
-                .collect();
-
-            let absorptions: Vec<f64> = results.iter().map(|r| r.absorption).collect();
-            let snrs: Vec<f64> = results.iter().map(|r| r.snr).collect();
-            let (mean_abs, var_abs, mean_snr) = if absorptions.is_empty() {
-                (0.0, 0.0, 0.0)
-            } else {
-                let mean_abs = absorptions.iter().sum::<f64>() / absorptions.len() as f64;
-                let var_abs = absorptions
-                    .iter()
-                    .map(|a| (a - mean_abs).powi(2))
-                    .sum::<f64>()
-                    / absorptions.len() as f64;
-                let mean_snr = snrs.iter().sum::<f64>() / snrs.len() as f64;
-                (mean_abs, var_abs, mean_snr)
-            };
-
-            CellResult {
-                alpha,
-                seed,
-                mean_absorption: mean_abs,
-                std_absorption: var_abs.sqrt(),
-                mean_snr,
-                n_galaxies: config.n_galaxies,
-            }
-        })
-        .collect();
-
-    // Gate: mean absorption across non-zero-alpha cells.
-    let nonzero: Vec<&CellResult> = cells.iter().filter(|c| c.alpha > 0.0).collect();
-    let mean_absorption = if nonzero.is_empty() {
-        0.0
+    let cells: Vec<_> = if valid {
+        tasks.par_iter().map(|&(a, s)| cell(config, a, s)).collect()
     } else {
-        nonzero.iter().map(|c| c.mean_absorption).sum::<f64>() / nonzero.len() as f64
+        Vec::new()
     };
-
-    let verdict = if mean_absorption > config.absorption_gate_threshold {
-        Verdict::Fail
+    let controls: Vec<_> = cells.iter().filter(|c| c.alpha > 0.0).collect();
+    let mean_gain = if controls.is_empty() {
+        None
     } else {
-        Verdict::Pass
+        controls
+            .iter()
+            .map(|c| c.mean_gain)
+            .sum::<Option<f64>>()
+            .map(|sum| sum / controls.len() as f64)
+            .filter(|g| g.is_finite())
     };
-
+    let mean_absorption = mean_gain.map(|g| 1.0 - g);
+    let verdict = verdict_for_loss(mean_absorption, config.absorption_gate_threshold);
     let summary = format!(
-        "H1 Pre-Fit Injection Recovery: mean_absorption={:.3} (gate={:.2}) -> {:?}\n\
-         {} cells, {} galaxies/cell, {} alpha values, {} seeds",
-        mean_absorption,
+        "Synthetic prefit signed gain={mean_gain:?}, amplitude loss={mean_absorption:?}, limit={}, positive cells={}, galaxies/cell={}, verdict={verdict:?}",
         config.absorption_gate_threshold,
-        verdict,
-        cells.len(),
-        config.n_galaxies,
-        config.alpha_values.len(),
-        config.seeds.len(),
+        controls.len(),
+        config.n_galaxies
     );
-
     H1Result {
         cells,
+        mean_gain,
         mean_absorption,
         verdict,
         summary,
     }
 }
 
-// ---------------------------------------------------------------------------
-// Tests
-// ---------------------------------------------------------------------------
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Smoke test with small parameters.
     #[test]
-    fn test_h1_smoke() {
+    fn paired_projection_preserves_sign_and_amplification() {
+        let baseline = [4.1, -5.0, 2.2];
+        let signal = [0.003, -0.001, 0.002];
+        for (expected, expected_verdict) in [
+            (1.0, Verdict::Pass),
+            (0.0, Verdict::Fail),
+            (-1.0, Verdict::Fail),
+            (1.25, Verdict::Pass),
+        ] {
+            let response: Vec<_> = baseline
+                .iter()
+                .zip(signal)
+                .map(|(&b, s)| b + expected * s)
+                .collect();
+            let actual = paired_gain(&baseline, &response, &signal).unwrap();
+            assert!((actual - expected).abs() < 1e-9);
+            let verdict = verdict_for_loss(Some(1.0 - actual), 0.60);
+            assert_eq!(verdict, expected_verdict);
+        }
+        assert_eq!(paired_gain(&baseline, &baseline, &[0.0; 3]), None);
+        assert_eq!(paired_gain(&baseline, &baseline[..2], &signal), None);
+        assert_eq!(paired_gain(&baseline, &[f64::NAN; 3], &signal), None);
+    }
+
+    #[test]
+    fn empty_or_zero_only_cannot_certify_recovery() {
+        let config = H1Config {
+            n_galaxies: 2,
+            alpha_values: vec![0.0],
+            seeds: vec![7],
+            ..H1Config::default()
+        };
+        let result = run_h1(&config);
+        assert_eq!(result.cells[0].mean_gain, None);
+        assert_eq!(result.mean_absorption, None);
+        assert_eq!(result.verdict, Verdict::Uncertain);
+        for incomplete in [
+            H1Config {
+                seeds: vec![],
+                ..H1Config::default()
+            },
+            H1Config {
+                n_galaxies: 0,
+                ..H1Config::default()
+            },
+            H1Config {
+                alpha_values: vec![],
+                ..H1Config::default()
+            },
+            H1Config {
+                n_radial_points: 0,
+                ..H1Config::default()
+            },
+        ] {
+            assert_eq!(run_h1(&incomplete).verdict, Verdict::Uncertain);
+        }
+    }
+
+    #[test]
+    fn both_signs_use_the_same_template_and_noise() {
         let config = H1Config {
             n_galaxies: 10,
             alpha_values: vec![0.0, 0.01],
             seeds: vec![42],
-            absorption_gate_threshold: 0.60,
-            n_radial_points: 20,
-            noise_frac: 0.05,
+            ..H1Config::default()
         };
         let result = run_h1(&config);
-        assert_eq!(result.cells.len(), 2); // 2 alpha x 1 seed
-        assert!(result.mean_absorption >= 0.0 && result.mean_absorption <= 1.0);
-        // With \alpha=0.01, absorption should be moderate (pipeline should pass)
-        println!("{}", result.summary);
-    }
-
-    /// The noise-floor cell (\alpha=0) should have ~0 absorption.
-    #[test]
-    fn test_h1_noise_floor() {
-        let config = H1Config {
-            n_galaxies: 20,
-            alpha_values: vec![0.0],
-            seeds: vec![7],
-            absorption_gate_threshold: 0.60,
-            n_radial_points: 20,
-            noise_frac: 0.05,
-        };
-        let result = run_h1(&config);
-        // \alpha=0 -> no injection -> absorption is meaningless (filtered out)
-        assert_eq!(result.mean_absorption, 0.0);
+        assert_eq!(result.cells.len(), 2);
+        let c = &result.cells[1];
+        assert!(c.gain_positive.unwrap() > 0.4);
+        assert!(c.gain_negative.unwrap() > 0.4);
         assert_eq!(result.verdict, Verdict::Pass);
-    }
-
-    /// Test the single-galaxy injection-recovery function.
-    #[test]
-    fn test_single_galaxy_recovery() {
-        let r = run_single_galaxy(12.0, 0.02, 42, 30, 0.05);
-        assert!(r.absorption >= 0.0 && r.absorption <= 1.0);
-        assert!(r.injected_power > 0.0);
-        assert!(r.recovered_power >= 0.0);
+        let trial = |noise| run_single_galaxy(12.0, 0.02, 42, 30, noise);
+        assert_eq!(
+            trial(0.0).injected_power.to_bits(),
+            trial(0.05).injected_power.to_bits()
+        );
+        let zero = run_single_galaxy(12.0, 0.0, 42, 30, 0.05);
+        assert_eq!(zero.injected_power.to_bits(), 0.0_f64.to_bits());
+        assert_eq!(zero.gain_positive, None);
     }
 
     /// Verify that fit_nfw_to_curve can recover the input mass.
