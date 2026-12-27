@@ -1,0 +1,27 @@
+[[experiment]]
+binary = "mass-clumping"
+binary_experiment_declared = "E-008"
+binary_registered = true
+claim_refs = []
+claims = []
+dataset_label_refs = []
+dataset_refs = ["EX-0030", "PC-0083", "EX-0024", "PC-0044"]
+deterministic = false
+external_source_refs = []
+gpu = false
+id = "E-008"
+input = "data/external/gwosc_all_events.csv"
+input_path_refs = ["data/external/gwosc_all_events.csv"]
+lineage_id = "XL-008"
+method = "Historical Rust sweep on combined-catalog point summaries. Its former statistic is superseded."
+output = ["data/csv/gwtc3_mass_clumping_dip.csv"]
+output_path_refs = ["data/csv/gwtc3_mass_clumping_dip.csv"]
+reproducibility_class = "seeded_stochastic_replay"
+run = "cargo run --release --bin mass-clumping -- --n-permutations 10000 --seed 42"
+run_command_sha256 = "ed3c2b072a68930190dad3e602856382bddef01b367b2addb6806c8893fb39f9"
+seed = 42
+status = "deprecated"
+status_token = "DEPRECATED"
+title = "Archived combined-catalog mass dip sweep"
+truth_surface_consumption = []
+status_note = "The command and seed identify the historical Rust run. The independent AS 217 replay and its six linear and log mass results live at data/output/audit/dip-statistic-replay. The 176 filtered rows include the 35 GWTC-3-confident event versions. The replay tests point-summary distribution shape and does not reproduce the historical 35-event mixture fit."

@@ -129,22 +129,22 @@
 //! cargo run --release --bin tensor-network -- scaling --n-min 2 --n-max 12 --output data/csv/entropy_scaling.csv
 //! ```
 //!
-//! ## E-008: Combined catalog mass summaries under the uniform-reference dip test
+//! ## E-008: Archived combined-catalog mass dip sweep
 //!
 //! - Binary: `mass-clumping`
-//! - Input: registry/data/external_csv_holding/EH-0070_gwosc_all_events.toml
-//! - Output: data/output/audit/dip-statistic-replay/result.json
+//! - Input: data/external/gwosc_all_events.csv
+//! - Output: data/csv/gwtc3_mass_clumping_dip.csv
 //! - Deterministic: `false`
-//! - Seed: `7281`
+//! - Seed: `42`
 //! - GPU: `false`
 //! - Claims: (none)
 //!
 //! Method:
-//! Corrected AS 217 as implemented by diptest 0.10.0 on 176 of 219 catalog summaries. Compare 10,000 uniform draws on linear and log mass.
+//! Historical Rust sweep on combined-catalog point summaries. Its former statistic is superseded.
 //!
 //! Run command:
 //! ```bash
-//! python3 data/output/audit/dip-statistic-replay/replay.py.txt .
+//! cargo run --release --bin mass-clumping -- --n-permutations 10000 --seed 42
 //! ```
 //!
 //! ## E-009: Negative-Dimension Eigenvalue Convergence

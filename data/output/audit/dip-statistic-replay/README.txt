@@ -37,7 +37,8 @@ factor unidentified.
 
 Combined catalog point summaries (E-008)
 
-The 176 selected rows from the four releases give linear-scale
+The 176 selected rows from the four releases include all 35 confident
+GWTC-3 event-version identifiers. The point-summary replay gives linear-scale
 dip p-values 0.0215, 0.0007 and 0.0003 for primary, secondary and chirp
 mass. Log mass gives 0.2460, 0.0329 and 0.0206. The primary mass result
 thus changes at a nominal 0.05 threshold. Nonlinear coordinates can
@@ -52,8 +53,8 @@ The report at 6e3181a1e:registry/claims.toml records that a two-Gaussian
 fit to 35 events gained 6.82 BIC units unweighted and 29.12 selection
 weighted. One width reached its bound. Two components can describe a
 unimodal density. The event CSV survives. The executable fit, injection inputs and fit
-outputs remain absent from the inspected repository history. E-008 uses another cohort and
-does not adjudicate the earlier mixture. Published GWTC-3 population
+outputs remain absent from the inspected repository history. The combined-catalog test uses a larger, overlapping cohort and
+does not reproduce the earlier weighted mixture fit. Published GWTC-3 population
 inference reports structure in chirp mass under its own assumptions
 (doi:10.1103/PhysRevX.13.011048). Reproducing the original fit and
 counting the modes under explicit selection and scale choices would
