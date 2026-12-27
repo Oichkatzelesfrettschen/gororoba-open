@@ -129,6 +129,7 @@ pub fn moster2013_log_m200(log_m_star: f64) -> f64 {
 ///
 /// Format: name,r_kpc,v_obs_km_s,v_err_km_s
 /// Rows for one galaxy are contiguous, grouped by name.
+/// Each curve returns in numeric radius order. Equal radii retain input order.
 pub fn parse_manga_rotcurves(path: &Path) -> Result<Vec<MangaGalaxy>, String> {
     let content = std::fs::read_to_string(path).map_err(|e| format!("read error: {e}"))?;
 
@@ -189,6 +190,9 @@ pub fn parse_manga_rotcurves(path: &Path) -> Result<Vec<MangaGalaxy>, String> {
         return Err(format!("no valid rotation curves in {}", path.display()));
     }
 
+    for galaxy in &mut galaxies {
+        galaxy.points.sort_by(|a, b| a.r_kpc.total_cmp(&b.r_kpc));
+    }
     Ok(galaxies)
 }
 
@@ -297,6 +301,48 @@ name,r_kpc,v_obs_km_s,v_err_km_s
         assert_eq!(galaxies[1].plateifu, "7443-1902");
         assert_eq!(galaxies[1].points.len(), 5);
         assert!((galaxies[0].points[0].r_kpc - 0.50).abs() < 1e-10);
+    }
+
+    #[test]
+    fn numeric_radius_order_preserves_measurements_and_galaxy_order() {
+        let content = "\
+name,r_kpc,v_obs_km_s,v_err_km_s,psf_flag
+8485-1901,0.8,31,2,true
+8485-1901,10.4,86,6,false
+8485-1901,1.2,47,3,true
+7443-1902,11.1,121,5,false
+7443-1902,2.2,61,4,true
+7443-1902,2.2,63,1,false
+name,r_kpc,v_obs_km_s,v_err_km_s,psf_flag
+";
+        let path = write_temp(content, ".csv");
+        let galaxies = parse_manga_rotcurves(Path::new(&path)).unwrap();
+        assert_eq!(galaxies.len(), 2);
+        assert_eq!(galaxies[0].plateifu, "8485-1901");
+        assert_eq!(galaxies[1].plateifu, "7443-1902");
+        let rows = |galaxy: &MangaGalaxy| {
+            galaxy
+                .points
+                .iter()
+                .map(|p| (p.r_kpc, p.v_obs_km_s, p.v_err_km_s, p.psf_flag))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            rows(&galaxies[0]),
+            [
+                (0.8, 31., 2., true),
+                (1.2, 47., 3., true),
+                (10.4, 86., 6., false)
+            ]
+        );
+        assert_eq!(
+            rows(&galaxies[1]),
+            [
+                (2.2, 61., 4., true),
+                (2.2, 63., 1., false),
+                (11.1, 121., 5., false)
+            ]
+        );
     }
 
     #[test]

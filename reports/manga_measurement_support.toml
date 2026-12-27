@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+title = "Sensitivity of MaNGA velocity residuals to sampling and refitting"
+baseline = "c69ca0452"
+evidence = "Retrospective. The historical tables were inspected before this record."
+observations = [
+  "E-202 labels a Q1 control synthetic_6bin with 200 valid bins. The Q3 stack has six.",
+  "The ensemble table (E-194 in the registry, historically labeled E-192 in synthesis) prints six probabilities as zero to six decimals. E-201 fits seven overlapping jackknife modes.",
+  "The prefit gate includes noise in injected power. The synthesis prints a predetermined null.",
+]
+predictions = [
+  "A six-bin restriction on the original radial grid will retain exactly six matched bins or report inadequate support. Changing only the radial endpoint will fail that check.",
+  "With galaxy, noise, radial coordinates and template held fixed, unit processing returns signed gain 1 and complete template subtraction returns 0 to 1e-9. A gain outside this interval remains visible.",
+  "A run missing a positive injection cannot certify sensitivity. Mismatched grids, empty groups and changed evidence cannot produce the old unconditional conclusion.",
+  "The Q3 response to amplitude 0.004 will have a paired galaxy resampling interval spanning zero. A resolved response rejects this prediction. A failed positive control leaves the physical interpretation open.",
+]
+controls = "Compare original and matched Q1, Q3 and both signs of a prefit perturbation. Keep the original measurements. Compare real galaxies separately from synthetic curves. Count radial support and independent galaxies, and report resampling counts."
+analysis = "Run manga-null-synthesis, q3-injection-recovery and the manga_experiments tests. Reuse the historical input selection and random stream for replay. Report input and selection differences. Test alternate halo profiles, phase and wavenumber separately before a physical exclusion."
+
+[unit_check]
+observation = "Synthetic curves use 4.301e-3 with radius in kpc. The observed-curve binary uses 4.302e-6."
+mechanism = "The first value uses parsecs. At fixed mass and radius the circular speed scales as sqrt(G)."
+test = "cargo test -p manga_experiments --lib"
+prediction = "For 10^12 solar masses, the velocity at r200 lies between 100 and 220 km/s. The old scale fails by a factor near sqrt(1000). Recheck the fit because its error floor is in km/s."
+
+[ordering]
+observation = "The input file has 3364 decreases within curves. Binary search requires numerical order. The unsorted replay recovers Q3 SNR 3.5957 on six bins."
+prediction = "Sorting may change the Q3 support count. Require all six coordinates for a direct comparison. Label any different support separately."
+test = "cargo run -p gororoba_cli_physics --bin q3-injection-recovery"
+
+[ordered_replay]
+scope = "Exploratory rerun of the historical D16 radial stack, phase table and halo comparison after the parser correction. Use separate filenames and keep historical products unchanged."
+falsifier = "Compare the ordered input with the historical results. A different profile ratio or changed sample invalidates direct transfer of that historical number. A similar ratio still needs galaxy-level and nuisance controls."
+
+[inputs]
+rotation_curves = "data/external/manga/rotcurves/manga_rotcurves_all.csv"
+rotation_sha256 = "c5e842c4e8f28e8b55e03c8bea27c33567307ad3fa8b14036a9d9bf451387310"
+selection = "data/external/manga/dapall_selection.csv"
+selection_sha256 = "53d10bde89d6dd38e64c1c06c37378dc2881ef466699a4463311876d1fb5dbf1"
+audit = """
+The file contains a repeated header, 126441 measurements and 7025 contiguous plate-IFU groups.
+3364 adjacent radii decrease across 2054 curves. All 2054 end below their true outer radius.
+444 start above their final radius. Endpoint checks reject every interpolation on such a curve.
+For example, text order can place 10.4728 before 1.2567. The shared parser now sorts numerically
+within each group, keeping the entire measurement together. Equal radii retain their input order.
+Other results that interpolate these curves require replay before reuse. An ungridded Fourier sum
+over the original points is permutation invariant in exact arithmetic. This distinguishes a loss
+of radial support from changing the measured velocities.
+"""
+
+[initial_measurement]
+revision = "7cfc01524, exploratory visit-count replay"
+table = "data/results/e202/q3_injection_recovery_matched.csv"
+method = """
+Divide radius by halo scale radius. Stack fractional speed residuals relative to the predicted
+circular speed. Measure the largest of seven Fourier amplitudes divided by the centered radial
+RMS. This score can change through either numerator or denominator. It has no Gaussian calibration.
+Inject the D16 template into the residuals. Reuse the same observations within each before/after
+pair. Draw 200 bootstrap samples of MaNGA IDs with replacement and carry each ID's visits together.
+The stack still weights observations. Each original bin must have enough distinct galaxies.
+The full arm reselects radial support per draw. The matched arm fixes indices 0 through 5 on
+the original 200-point grid. Its maximum normalized radius is 0.738693.
+"""
+observations_per_quartile = 1748
+q3_unique_and_contributing = [1713, 832]
+q1_unique_and_contributing = [1728, 899]
+columns = ["mass_quartile", "support", "bins", "baseline", "change_at_0.004", "lower_95", "upper_95", "same_support_of_200"]
+rows = [
+  ["Q3", "adaptive", 16, 1.992768, 0.003579, 0.000802, 0.011792, 107],
+  ["Q3", "matched", 6, 1.956224, 0.004680, -0.015540, 0.030980, 200],
+  ["Q1", "adaptive", 23, 0.464128, -0.000662, -0.001619, 0.003206, 49],
+  ["Q1", "matched", 6, 1.804213, -0.006393, -0.160415, 0.071929, 200],
+]
+finding = """
+The predicted interval spanning zero fails for Q3 with adaptive support and holds at six fixed
+radii. The six-radius point response is larger while its uncertainty grows. The Q1 baseline
+increases almost fourfold under the same restriction. Equal bin count alone misses this effect.
+The original score of 3.5957 depends on misordered input. A change under injection measures
+sensitivity to that perturbation. Establishing a physical signal requires an independently
+calibrated noise model, a halo comparison and predictions on held-out galaxies.
+"""
+identifiability = """
+Remove offset and slope from the 14 sine and cosine columns on the actual support. Six rows
+leave at most four directions. The measured rank is four. On Q3's 16 rows only ten directions
+survive a relative cutoff of 1e-10. The retained condition numbers are about 1.02e4 and 9.60e9.
+The counts depend on the cutoff. This bounds what can be distinguished even with perfect code.
+"""
+controls = """
+The historical Q1 synthetic_6bin control has 200 valid bins. The historical ensemble table
+prints six probabilities as zero. The registry assigns galaxy phases to E-194 and the overlapping
+leave-one-bin-out test to E-192. Keep the two sample units separate. Four fixed-slope and one
+free-slope E-201 red-noise predictions leave the admissible interval [0,1] for a mean resultant
+length. Reject that extrapolation. Clipping the predictions would hide the calibration failure.
+"""
+
+[initial_synthetic]
+table = "data/results/e202/prefit_response.csv"
+method = """
+Inject both signs before the one-parameter halo fit and compare with an unperturbed fit on the
+same noise. Project the paired residual difference onto the injected waveform and divide by
+injected template energy. Zero amplitude has undefined gain. Each configuration includes
+500 simulated galaxies per cell, five seeds and amplitudes 0, 0.005, 0.01 and 0.02.
+"""
+columns = ["fractional_noise", "radii", "mean_signed_gain"]
+rows = [[0.05, 30, 0.993330], [0.0, 30, 0.993929], [0.05, 6, 0.878702]]
+interpretation = """
+At 30 samples, changing noise and weights together changes gain by 0.00060. Reducing to six samples at fixed 5 percent
+noise costs 0.115. The toy model samples 0.5 through 10. Its waveform, nuisance fit and sampled
+radii differ from the observed Q3 analysis. The simulation cannot calibrate the observed score.
+"""
+
+[template]
+purpose = "Reuse the same questions for stacked sky images and stacked galaxy curves."
+fields = ["quantity", "sampling unit", "support", "paired control", "nuisance treatment", "decision", "fresh falsifier"]
+manga = ["Change in maximum harmonic score", "MaNGA ID with all visits", "Full versus identical radii", "Same sample before and after injection", "Freeze halo for observed residuals and refit synthetic halos", "Report paired interval and rank after removing offset and slope", "Independent galaxies with a second halo model"]
+sky = ["Maximum track score", "Night with shared references", "Same complete displaced tracks", "Reverse motion and omit dense night", "Fit the other seasons and test reference noise", "Report calibrated maximum rank and missing support", "Fresh images and pixel-level moving plants"]
+rule = "Freeze the searched domain, controls, threshold and test set before scoring. A support change creates a separate estimand. Preserve the original result."
+
+[context]
+pipeline = "https://github.com/sdss/mangadap"
+comparison = "https://arxiv.org/abs/1802.00465"
+limit = "The MaNGA Data Analysis Pipeline and external rotation-curve literature provide context. Neither validates the local halo normalization or the choice of template."
+
+[profile_comparison]
+model_source = "https://arxiv.org/abs/1404.5959"
+tables = ["ordered_dc14.csv", "ordered_dc14.spectral.csv", "ordered_dc14.summary.csv", "ordered_manga_stack.csv"]
+finding = """
+The first radial bin goes from 2488 to 2884 observations in the D16 stack. On 6994 normalized
+input curves the DC14 to NFW first-mode power ratio falls from 60.913525 to 3.773445.
+NFW power rises from 0.0007804 to 0.010386 while DC14 falls from 0.047537 to 0.039192.
+The denominator drives most of the change. The ordered fractional residual RMS remains
+smaller for DC14 (0.085416 versus 0.125424). The harmonic scores are 2.317697 and 0.812546.
+DC14 relates the density profile to stellar-to-halo mass ratio in simulations. The local
+comparison fixes NFW scale density and scale radius, changes the fractional error weights
+and lacks independently fitted disk masses. Power is not a variance for a chi-square test.
+These data do not identify baryonic feedback. Fit equal enclosed masses, compare on identical
+velocity errors in km/s and predict independent galaxies before attributing the difference.
+"""
+
+[phase_replay]
+tables = ["ordered_phase.csv", "ordered_phase_clusters.csv"]
+finding = """
+The ordered replay agrees with the historical phase file to its six printed decimals.
+All seven modes have 7024 positive-power curves from 6917 MaNGA IDs. The seventh nominal
+Rayleigh probability is 2.667e-61 under independent uniform phases. For each target g,
+average the unit phase vectors of its visits to obtain u_g. Under independent fair signs
+on targets the cross terms cancel and the RMS of their mean is sqrt(sum |u_g|^2) / G.
+Giving each ID equal weight moves the seventh resultant length from 0.140915 to 0.139797.
+Its conditional sign-flip RMS is 0.012013. Repeated visits alone cannot explain the
+concentration. A common radial window, selection or a biased velocity model could break
+sign symmetry. Test a correlated velocity null at the same radii before using a probability.
+"""
+scope = "The synthesis combines historical dimension and red-noise tables with explicitly selected new phase and injection tables. Its dimension equality refers to the historical stacks only."
+
+[reproduction]
+working_directory = "Repository root, with both input digests verified. Preserve the older data/results/e183 and e202 tables."
+commands = [
+ "cargo run --locked -p manga_experiments --example prefit_response > data/results/e202/prefit_response_matched.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- stacking-manga --csv data/results/e202/ordered_manga_stack.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin harmonic-halo -- galaxy-phase --rayleigh-csv data/results/e202/ordered_phase.csv --cluster-csv data/results/e202/ordered_phase_clusters.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/ordered_dc14.csv",
+ "cargo run --locked -p gororoba_cli_physics --bin q3-injection-recovery",
+ "cargo run --locked -p gororoba_cli_physics --bin manga-null-synthesis -- --e194-csv data/results/e202/ordered_phase.csv --e202-csv data/results/e202/q3_injection_recovery_distinct.csv",
+]
+
+[matched_weights]
+table = "data/results/e202/prefit_response_matched.csv"
+finding = '''
+Hold fit errors at max(0.05 times model speed, 1 km/s) and widen the mass search from
+the earlier upper boundary near log mass 13 to the interval 9 through 14. The gain at
+30 radii is 0.993330177 with noise and 0.993330723 without. The contrast falls to 0.000000546.
+The noisy gain at six radii is 0.878701949. The sampling effect therefore persists.
+All five noiseless zero-amplitude cells have residual RMS about 1.02e-10. Their normalized
+score is undefined. The optimizer and weight changes together explain the revised comparison.
+'''
+[resampling_check]
+design = '''
+Keep the first ordered replay intact at 7cfc01524. It uses visit counts to choose support
+within a bootstrap draw. The revised calculation requires three distinct targets in every
+accepted bin and keeps each object's visits in the same mass quartile. Break mass ties by
+plate and integral field unit. Use linearly interpolated type 7 percentile endpoints. Compare
+both quartiles at 16 fixed Q3 radii as well as the historical six and the adaptive mask.
+A fixed draw that loses a required radius supplies no measurement. Intervals condition on
+success. Inspect acceptance counts before comparing them. This check follows inspection
+of the adaptive intervals and is exploratory.
+'''
+
+[measurement]
+table = "data/results/e202/q3_injection_recovery_distinct.csv"
+revision = "2bc3e71b1"
+design = """
+The reproduction commands generate 18 rows. Each mass quartile receives three amplitudes
+and three radial masks. A fixed mask accepts only the contiguous prefix of the original
+grid starting at index zero with exactly six or sixteen coordinates. The adaptive mask
+selects qualifying radii in each draw. The table retains all amplitudes. The rows below
+give the response at 0.004 and type 7 percentile intervals over successful draws.
+"""
+columns = ["quartile", "mask", "radii", "baseline", "delta", "lo", "hi", "successful_of_200", "same_support_of_200"]
+rows = [
+  ["Q3", "standard", 16, 1.992768, 0.003579, 0.000844, 0.010120, 200, 151],
+  ["Q3", "matched_q3", 6, 1.956224, 0.004680, -0.015569, 0.027690, 200, 200],
+  ["Q3", "matched_q3_16bin", 16, 1.992768, 0.003579, 0.000843, 0.008575, 151, 151],
+  ["Q1", "standard", 23, 0.464128, -0.000662, -0.001822, 0.003206, 200, 47],
+  ["Q1", "matched_q3", 6, 1.804213, -0.006393, -0.160500, 0.053074, 200, 200],
+  ["Q1", "matched_q3_16bin", 16, 0.395884, -0.001762, -0.003797, 0.005528, 200, 200],
+]
+finding = """
+The Q3 increase persists when all sixteen radii survive. The 49 unsuccessful fixed draws
+make that result conditional. The adaptive and fixed analyses reuse the same observations.
+Six radii give a larger point change but an interval spanning zero. Each Q1 interval spans
+zero. This supports a sensitivity to the injected shape on the longer Q3 grid. It does
+not establish a difference between populations or an astrophysical origin. An independent
+sample with adequate outer coverage can test whether the response persists without selection
+on successful draws. The initial measurement and simulation preserve earlier comparisons.
+"""

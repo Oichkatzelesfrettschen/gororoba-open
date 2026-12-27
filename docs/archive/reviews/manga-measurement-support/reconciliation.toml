@@ -1,0 +1,30 @@
+tier = "T3"
+base = "c69ca0452"
+brief = """
+Check ordering, radial support, independent targets, units, paired response, phase denominators
+and physical claims against committed Rust and CSV files. Give each finding a locator and a
+falsifier. Run git diff --check. Keep raw data replay separate from source review.
+"""
+disposition = "The acting session resolves each finding against the source under the Codex review procedure. The Advisor tool is unavailable."
+native = """
+At 7cfc01524 the input audit finds 2054 wrong endpoints and four directions after removing
+offset and slope at six radii. A phase concentration under an independent uniform null leaves
+correlated velocity noise open. The replay and report retain both limitations.
+"""
+neon_high = """
+At 7cfc01524 the first reader identifies six problems. Commits 9f6464b6b and 2bc3e71b1
+supply the following corrections.
+1. Require distinct targets in every draw and separate adaptive from fixed support.
+2. Retain the phase counts and the changed DC14 ratio in the measurement report.
+3. Validate probabilities, historical bin counts, amplitude pairs and coordinates in synthesis.
+4. Reject nonfinite, unordered and duplicate coordinates before interpolation.
+5. Match fit weights, widen the mass grid and leave the noiseless zero-input score undefined.
+6. Guard CLI inputs, keep repeated targets together, state the tie rule and correct the units.
+"""
+opencode_go_iceman_contributor_free = """
+At 2bc3e71b1 the free reader finds the distinct-target table missing and the fixed mask
+narrower than documented. The completed replay supplies all 18 rows and feeds the 44-row
+synthesis. The report names the two contiguous prefixes, counts unsuccessful draws and
+separates the initial 12-row run. The fixed mask rejects substitutions by design.
+"""
+validation = "76 focused tests pass. The workstation replay matches the earlier profile and phase products byte for byte. The full workspace suite is not run."
