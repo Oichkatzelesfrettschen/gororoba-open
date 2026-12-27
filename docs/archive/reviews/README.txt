@@ -58,3 +58,4 @@ during their review. Paths are repository-relative.
 - claim-clauses-against-their-sources/README.txt: Review record: registry: supersede 15 claims their sources contradict, repair 49 locators
 - bounce-carter-scorecard/README.txt: Review record: bounce model with one Friedmann equation, Carter constant with mass, scorecard with measured uncertainties
 - kozyrev-wavelet-evidence/README.txt: Review record: an exact wavelet test and an evidence contract for C-042
+- albert-spread-bound/README.txt: Review record: gororoba_algebra: bound the Albert eigenvalue spread and test it

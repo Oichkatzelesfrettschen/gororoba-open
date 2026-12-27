@@ -7,10 +7,13 @@
 //!
 //! Date: 2026-02-10, Sprint 35-36
 
-use gororoba_algebra::construction::{
-    albert::{AlbertElement, ComplexAlbertElement},
-    complex_octonion::ComplexOctonion,
-    freudenthal_triple::albert_cubic_norm,
+use gororoba_algebra::{
+    construction::{
+        albert::{AlbertElement, ComplexAlbertElement},
+        complex_octonion::ComplexOctonion,
+        freudenthal_triple::albert_cubic_norm,
+    },
+    physics::octonion_field::{oct_conjugate, oct_multiply},
 };
 use num_complex::Complex;
 
@@ -115,8 +118,8 @@ fn test_albert_jordan_identity_property() {
 
 #[test]
 fn test_albert_singh_delta_squared_statistics() {
-    // Research Singh's claim that delta^2 = 3/8 for certain trace-free elements
-    // Survey shows: delta^2 typically in range [2.5, 3.8], mean ~3.21
+    // Unit octonion entries put delta^2 between 3N/4 and N with N = 3 + 3a^2/4, so this
+    // survey stays above 9/4 and cannot meet a matrix with N = 3/8.
 
     let mut delta_sq_samples = Vec::new();
 
@@ -134,9 +137,13 @@ fn test_albert_singh_delta_squared_statistics() {
             elem.off[2][((oct_idx + 1) % 7) + 1] = 1.0;
 
             let d2 = elem.delta_squared();
-            if !d2.is_nan() {
-                delta_sq_samples.push(d2);
-            }
+            let n = 3.0 + 0.75 * a * a;
+            assert!(
+                d2 >= 0.75 * n - 1e-12 && d2 <= n + 1e-12,
+                "delta^2 = {d2} outside [{}, {n}]",
+                0.75 * n
+            );
+            delta_sq_samples.push(d2);
         }
     }
 
@@ -151,23 +158,16 @@ fn test_albert_singh_delta_squared_statistics() {
         .copied()
         .fold(f64::NEG_INFINITY, f64::max);
 
-    let singh_predicted = 3.0 / 8.0;
-
-    println!(
-        "Albert delta^2 survey: {} samples, mean={:.6}, min={:.6}, max={:.6}, predicted={:.6}",
-        delta_sq_samples.len(),
-        mean,
-        min,
-        max,
-        singh_predicted
-    );
-
-    // Singh's result is for specific trace-free HERMITIAN forms, not all trace-free elements
-    // So we expect variation, but should see clustering
-    assert!(
-        delta_sq_samples.len() > 15,
-        "Need sufficient samples for statistics"
-    );
+    assert_eq!(delta_sq_samples.len(), 21);
+    // Mean and range are the same for the determinant of the cyclic layout; the first element,
+    // with N = 15/4 and determinant 9/4 against -7/4, is not.
+    assert!((delta_sq_samples[0] - 3.396908244339).abs() < 1e-10);
+    for (value, expected) in [(mean, 3.2132), (min, 2.5054), (max, 3.7467)] {
+        assert!(
+            (value - expected).abs() < 5e-5,
+            "{value} against {expected}"
+        );
+    }
 }
 
 #[test]
@@ -397,4 +397,93 @@ fn complexified_determinant_satisfies_cubic_identity() {
             );
         }
     }
+}
+
+/// Half the squared trace norm of the trace-free part of x.
+fn half_tracefree_norm(x: &AlbertElement) -> f64 {
+    let mean = x.trace() / 3.0;
+    let mut tracefree = x.clone();
+    for value in &mut tracefree.diag {
+        *value -= mean;
+    }
+    tracefree.norm_sq() / 2.0
+}
+
+fn assert_spread(x: &AlbertElement, expected: f64) {
+    for spread in [x.delta_squared(), x.delta_squared_x87()] {
+        assert!(
+            (spread - expected).abs() < 1e-12,
+            "delta^2 = {spread} against {expected}"
+        );
+    }
+}
+
+/// The matrices of Singh (arXiv:2205.06614): the diagonal is (q, q, q), and the entries
+/// at (1,2), (3,1) and (2,3) are v, w v and w (w v) with w = exp(2 pi e_1 / 3). The quaternion
+/// frame e_1, e_2, e_3 stands for the frame each printed matrix uses.
+fn rotation_orbit_matrix(q: f64, v: [f64; 8]) -> AlbertElement {
+    let mut w = [0.0; 8];
+    w[0] = -0.5;
+    w[1] = 3.0_f64.sqrt() / 2.0;
+    let second = oct_multiply(&w, &v);
+    let third = oct_multiply(&w, &second);
+    AlbertElement::new([q; 3], [third, oct_conjugate(&second), v])
+}
+
+#[test]
+fn spread_of_the_printed_matrices_is_their_squared_norm() {
+    let quark = [0.0, 0.25, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let positron = quark.map(|entry: f64| -entry);
+    let neutrino = [0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    for (q, v, expected) in [
+        (1.0 / 3.0, quark, 0.375),
+        (2.0 / 3.0, quark, 0.375),
+        (1.0, positron, 0.375),
+        (0.0, neutrino, 0.75),
+    ] {
+        let x = rotation_orbit_matrix(q, v);
+        assert!((half_tracefree_norm(&x) - expected).abs() < 1e-14);
+        assert!((x.det() - q * (q * q - expected)).abs() < 1e-14);
+        assert!((x.eigenvalues()[1] - q).abs() < 1e-12);
+        assert_spread(&x, expected);
+
+        let doubled = rotation_orbit_matrix(q, v.map(|entry| 2.0 * entry));
+        assert_spread(&doubled, 4.0 * expected);
+    }
+}
+
+#[test]
+fn spread_depends_on_the_determinant() {
+    // t^3 - 5t - 4 = (t + 1)(t^2 - t - 4). The term 2 Re((x_1 x_2) x_3) of the cyclic layout
+    // is zero here and would give delta^2 = 5.
+    let mut x = AlbertElement::zero();
+    x.off[0][1] = -1.0;
+    x.off[0][2] = 1.0;
+    x.off[1][0] = 1.0;
+    x.off[1][3] = 1.0;
+    x.off[2][1] = 1.0;
+    assert_eq!(x.characteristic_coefficients(), (0.0, -5.0, 4.0));
+    assert_eq!(cubic_identity_residual(&x), [0.0; 27]);
+    assert_spread(&x, 4.25);
+}
+
+#[test]
+fn spread_reaches_its_lower_bound_where_two_eigenvalues_meet() {
+    let mut x = AlbertElement::zero();
+    for entry in &mut x.off {
+        entry[0] = 1.0;
+    }
+    assert_eq!(half_tracefree_norm(&x), 3.0);
+    assert_eq!(x.characteristic_coefficients(), (0.0, -3.0, 2.0));
+    assert_spread(&x, 2.25);
+}
+
+#[test]
+fn spread_of_generic_element_lies_inside_the_bound() {
+    let x = AlbertElement::new(GENERIC_DIAG, GENERIC_OFF);
+    let n = half_tracefree_norm(&x);
+    let spread = x.delta_squared();
+    assert!(0.75 * n < spread && spread < n, "{spread} against N = {n}");
+    // The determinant of the cyclic layout, -160, gives 82.024220.
+    assert!((spread - 82.291604900779).abs() < 1e-10, "{spread}");
 }

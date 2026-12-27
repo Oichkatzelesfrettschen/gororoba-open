@@ -45,8 +45,10 @@ pub fn embed_to_albert(
     AlbertElement::new(diag, off)
 }
 
-/// Computes the delta^2 invariant for the state embedded in J_3(O).
-/// Singh predicts 3/8 for certain universal spectra.
+/// Squared half-distance between the outer eigenvalues of the embedded state.
+///
+/// The diagonal is a multiple of the identity, so N = |a|^2 + |b|^2 + |T|^2 bounds the value:
+/// 3N/4 <= delta^2 <= N.
 pub fn albert_delta_sq(
     state: &TwoQubitState,
     a: &Vector3<f64>,

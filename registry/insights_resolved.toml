@@ -324,7 +324,7 @@ date = "2026-02-09"
 id = "I-039"
 sprint = 29
 status = "verified"
-status_note = "The historical research summary retains its original wording. C-586 now records 168 exact zero-product factor occurrences with zero scalar coordinates and imaginary V_2(R^7) frames; full-octonion V_8,2 constraints omit the sedenion scalar domain. The finite diagnostic and global manifold source theorem retain separate evidence scopes."
+status_note = "The historical research summary retains its original wording. C-586 now records 168 exact zero-product factor occurrences with zero scalar coordinates and imaginary V_2(R^7) frames; full-octonion V_8,2 constraints omit the sedenion scalar domain. The finite diagnostic and global manifold source theorem retain separate evidence scopes. C-585 now states the bound 3N/4 <= delta^2 <= N of the real algebra: 3/8 is the squared norm of chosen matrices there, so the complexified algebra is not required."
 summary = "Sprint 29 executed five parallel research directions: (D1) Gresnigt subalgebra decomposition -- 15 alternative subalgebras, uniform structure, depth as mass discriminator (I-038). (D2) Albert algebra J_3(O) -- 27D exceptional Jordan algebra with Cardano eigenvalue solver; Singh delta^2=3/8 NOT reproduced for real trace-free elements, likely requires complexified algebra (C-584, C-585 NEGATIVE). (D3) Koebisu Stiefel manifold -- 168/168 confirmed ZDs satisfy V_{8,2} exactly (C-586). (D4) Tang convention unblocking -- depth-based norms (0.87-2.0 range) insufficient for 3500:1 mass hierarchy (C-587 NEGATIVE). (L4) Imbalance convergence -- reusable compute_imbalance_index() function, dim=2048 test scaffolded (C-588). Two genuine negative results (C-585, C-587) constrain future approaches: raw associator norms and generic real J_3(O) elements are insufficient for mass ratio predictions."
 title = "Five-Direction Research Sprint: Stiefel V_{8,2}, Albert J_3(O), and Negative Results"
 
@@ -594,7 +594,7 @@ date = "2026-02-10"
 id = "I-058"
 sprint = 35
 status = "verified"
-summary = "Singh's delta^2 = 3/8 conjecture for Albert algebra is element-dependent, not universal. Two surveys of 21 trace-free elements with unit octonion entries give mean delta^2 3.21 (range 2.51--3.75) and 3.28 (range 2.53--3.75), suggesting delta^2 is a sensitive invariant tied to specific element properties (rank, eigenvalue structure, octonion component distribution) rather than a universal constant. The prediction likely applies to special rank-1 projector bases, not generic elements."
+summary = "delta^2, the squared half-distance between the outer eigenvalues of an element of J_3(O), is set by two invariants of its trace-free part X_0: 3N/4 <= delta^2 <= N with N = tr(X_0^2)/2, and the place inside the interval follows from D = det(X_0), with delta^2 = N exactly when D = 0. The value 3/8 of arXiv:2205.06614 is the squared norm N of the three charged-fermion matrices chosen there, which have D = 0; it holds in the real algebra and scales with the entries, and the neutrino matrix there has 3/4. Two surveys of 21 trace-free elements with unit octonion entries give mean delta^2 3.21 (range 2.51--3.75) and 3.28 (range 2.53--3.75); there N >= 3, so 3/8 lies out of their reach."
 title = "Singh delta^2 = 3/8 Conjecture Is Element-Dependent"
 
 [[insight]]

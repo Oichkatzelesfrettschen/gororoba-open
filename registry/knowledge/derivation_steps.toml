@@ -85841,12 +85841,12 @@ claim_id = "C-643"
 claim_refs = ["C-643"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]."
-text_sha256 = "fcda5babf64a238b0b82c4395f857498a89b73477360d7705dac122813d064bb"
+text = "Singh's delta^2 = 3/8 = 0.375 is not a universal invariant of trace-free elements of J_3(O). Over 21 trace-free elements with unit octonion entries delta^2 has mean 3.2132 and range [2.5054, 3.7467]; the E-205 survey, 21 elements with a second choice of units, has mean 3.2792 and range [2.5256, 3.7467]. Unit entries and the diagonal (a, -a/2, -a/2) give N = tr(X^2)/2 = 3 + 3a^2/4, and 3N/4 <= delta^2 <= N, so every element of this family has delta^2 >= 9/4: the surveys show the variation of delta^2 and could not have met 3/8."
+text_sha256 = "5404fa716d8df246c39b2d7797da77b88f3b20cf3a67dfe2cd3221f0ce693fb1"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.375", "2", "2.5054", "2.5256", "205", "21", "3", "3.2132", "3.2792", "3.7467", "8"]
-key_tokens = ["J_3", "Over", "Singh", "choice", "delta", "elements", "entries", "free", "has", "invariant", "mean", "not", "octonion", "range", "second", "survey", "trace", "unit", "units", "universal"]
+numeric_constants = ["0.375", "2", "2.5054", "2.5256", "205", "21", "3", "3.2132", "3.2792", "3.7467", "4", "8", "9"]
+key_tokens = ["J_3", "Over", "Singh", "Unit", "choice", "could", "delta", "diagonal", "element", "elements", "entries", "every", "family", "free", "give", "has", "have", "invariant", "mean", "met"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

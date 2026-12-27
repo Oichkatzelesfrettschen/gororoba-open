@@ -38881,28 +38881,28 @@ target_kind = "rust_source_path"
 id = "CED-05554"
 claim_id = "C-585"
 edge_role = "where_stated"
-target_ref = "CURRENT::PATH crates/gororoba_algebra/src/construction/albert.rs (LEGACY::PATH crates/algebra_core/src/construction/albert.rs"
+target_ref = "albert.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-05555"
 claim_id = "C-585"
 edge_role = "where_stated"
-target_ref = "albert.rs"
+target_ref = "crates/gororoba_algebra/src/construction/albert.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-05556"
 claim_id = "C-585"
 edge_role = "where_stated"
-target_ref = "crates/algebra_core/src/construction/albert.rs"
+target_ref = "crates/gororoba_algebra/tests/test_albert_algebra.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-05557"
 claim_id = "C-585"
 edge_role = "where_stated"
-target_ref = "crates/gororoba_algebra/src/construction/albert.rs"
+target_ref = "test_albert_algebra.rs"
 target_kind = "rust_source_path"
 
 [[edge]]

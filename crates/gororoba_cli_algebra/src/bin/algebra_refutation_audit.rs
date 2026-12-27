@@ -4,8 +4,8 @@
 //! - C-445: motif classes are not decided by a GF(2)-linear predicate
 //! - C-466: multiplication coupling does not extend generically across bases
 //! - C-518: the candidate-B associator sign does not classify pure triangles
-//! - C-585: Singh's delta^2 = 3/8 is not reproduced generically for real
-//!   trace-free J_3(O) elements
+//! - C-585: delta^2 = 3/8 is no property of every trace-free element of J_3(O);
+//!   the 21 elements here have N >= 3 and so delta^2 >= 9/4
 
 use algebra_analysis::{
     boxkites::{CrossPair, motif_components_for_cross_assessors},
