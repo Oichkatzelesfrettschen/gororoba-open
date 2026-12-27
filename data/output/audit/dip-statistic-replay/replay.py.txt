@@ -1,6 +1,8 @@
 import csv
 import hashlib
+import io
 import json
+import tomllib
 from pathlib import Path
 from sys import argv
 
@@ -18,9 +20,22 @@ def audit(values):
 
 
 uniform = (np.arange(8, dtype=float) + 0.5) / 8
-assert diptest.dipstat(uniform) <= 1 / 16
-with catalog.open(newline="") as stream:
-    events = list(csv.DictReader(stream))
+squared_control = float(diptest.dipstat(uniform**2))
+assert abs(squared_control - 1 / 16) < 1e-14
+if catalog.is_file():
+    catalog_bytes = catalog.read_bytes()
+else:
+    holding = root / "registry/data/external_csv_holding/EH-0070_gwosc_all_events.toml"
+    dataset = tomllib.loads(holding.read_text(encoding="utf-8"))["dataset"]
+    header = ["shortName" if field == "shortname" else field for field in dataset["header"]]
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream, lineterminator="\r\n")
+    writer.writerow(header)
+    writer.writerows(dataset["rows"])
+    catalog_bytes = stream.getvalue().encode()
+catalog_sha = hashlib.sha256(catalog_bytes).hexdigest()
+assert catalog_sha == "61deadfe0008420ce830b71a3995c45e1ba2cf54423a48fcf1366524861de19f"
+events = list(csv.DictReader(io.StringIO(catalog_bytes.decode(), newline="")))
 assert len(events) == 219
 critical = ("mass_1_source", "mass_2_source", "luminosity_distance")
 events = [row for row in events if all(float(row[field] or 0) > 0 for field in critical)]
@@ -43,6 +58,12 @@ coeffs = np.array(
 assert np.isfinite(coeffs).all()
 powers = coeffs.real**2 + coeffs.imag**2
 assert (powers > 0).all()
+mean = powers.mean(axis=0)
+centered = powers - mean
+variance = np.mean(centered**2, axis=0)
+cv = np.sqrt(variance) / mean
+cv_ratio = float(cv[0] / np.mean(cv[1:]))
+kurtosis = np.mean(centered**4, axis=0) / variance**2 - 3
 logs = np.log(powers)
 _, singular, vh = np.linalg.svd(logs - logs.mean(axis=0), full_matrices=False)
 contrasts = logs[:, 0] - logs[:, 1:].mean(axis=1)
@@ -51,10 +72,21 @@ scaled = np.log(scale[:, None] * powers)
 np.testing.assert_allclose(contrasts, scaled[:, 0] - scaled[:, 1:].mean(axis=1), atol=1e-12, rtol=0)
 result = dict(
     versions=dict(diptest=diptest.__version__, numpy=np.__version__),
-    input_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (catalog, galaxies)},
-    uniform_control_dip=float(diptest.dipstat(uniform)),
+    input_sha256={catalog.name: catalog_sha, galaxies.name: hashlib.sha256(galaxies.read_bytes()).hexdigest()},
+    squared_midpoint_control_dip=squared_control,
+    uniform_reference_draws=10000,
+    uniform_reference_seed=7281,
+    manga_moments=dict(
+        column_order=labels,
+        ddof=0,
+        power="re^2 + im^2",
+        cv=cv.tolist(),
+        cd_to_control_cv_ratio=cv_ratio,
+        excess_kurtosis=kurtosis.tolist(),
+    ),
     gwtc=masses,
     manga={key: {"linear": audit(powers[:, i]), "log": audit(logs[:, i])} for i, key in enumerate(labels)},
+    log_equal_direction_share=float(np.var(logs @ np.ones(4) / 2) / np.var(logs, axis=0).sum()),
     log_first_pc_share=float(singular[0] ** 2 / (singular**2).sum()),
     log_first_pc_loadings=np.abs(vh[0]).tolist(),
     cd_vs_controls=audit(contrasts),

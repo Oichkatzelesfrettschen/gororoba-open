@@ -10,7 +10,8 @@ AS 217 implementation in diptest 0.10.0 under NumPy 2.5.5.
 
 Run python3 data/output/audit/dip-statistic-replay/replay.py.txt . from
 the repository root with those versions and the two inputs named by
-SHA-256 in result.json. The GWOSC CSV is an external catalog cache.
+SHA-256 in result.json. The replay reconstructs exact CSV bytes from the tracked EH-0070 holding
+when the external catalog cache is absent.
 The in-tree MaNGA projections are at data/results/e183/.
 The replay uses 10,000 same-size uniform draws with seed 7281.
 The values are pointwise Monte Carlo p-values.
@@ -22,15 +23,16 @@ The 6,995 plateifu records give linear-scale dips of 0.001950, 0.001922,
 1.0, so this run gives no pointwise rejection. It refutes the reported
 value near 0.46 and its universal-rejection conclusion. The archived
 coefficient-of-variation ratio CD to mean controls is 0.9912, below
-its 1.5 threshold. The four reported excess kurtoses of 283.7, 288.1,
+its 1.5 threshold. The moments use population centering and scaling
+(ddof = 0) on linear power re^2 + im^2. The excess kurtoses of 283.7, 288.1,
 294.7 and 280.4 also reproduce. These are descriptive moments of
 the retained records. A hypothesis about the cause of the power
 distribution needs independent galaxy-level controls.
 
-The common-amplitude direction accounts for nearly all the log-power
-variance. The CD log power minus the mean of the three control log
+The fixed equal-weight direction accounts for 98.977 percent of the
+log-power variance. The fitted first component accounts for 98.999 percent. The CD log power minus the mean of the three control log
 powers removes a common multiplicative gain identically. Its observed
-dip is 0.001781. This control alone leaves the source of the common
+dip is 0.001781 with uniform-reference p = 1.0. This control alone leaves the source of the common
 factor unidentified.
 
 Combined catalog point summaries (E-008)
@@ -49,8 +51,8 @@ GWTC-3 mixture (C-007)
 The report at 6e3181a1e:registry/claims.toml records that a two-Gaussian
 fit to 35 events gained 6.82 BIC units unweighted and 29.12 selection
 weighted. One width reached its bound. Two components can describe a
-unimodal density. The original fit and decision protocol are absent
-from the inspected repository history. E-008 uses another cohort and
+unimodal density. The event CSV survives. The executable fit, injection inputs and fit
+outputs remain absent from the inspected repository history. E-008 uses another cohort and
 does not adjudicate the earlier mixture. Published GWTC-3 population
 inference reports structure in chirp mass under its own assumptions
 (doi:10.1103/PhysRevX.13.011048). Reproducing the original fit and
