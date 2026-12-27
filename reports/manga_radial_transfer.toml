@@ -51,3 +51,32 @@ or a biased readout need not imply an exactly absent mode. These paired response
 the measured velocities. They isolate sampling and fitting effects and give neither
 physical amplitudes nor recovery rates under fresh noise.
 """
+
+[measurement]
+table = "data/results/e202/radial_transfer.csv"
+result = """
+Among 1380 held galaxies the median rank is four of fourteen at relative
+cutoff 0.001 and eight at 1e-8. Zero galaxies retain all fourteen at either
+cutoff. The median first-mode energy fraction after removing the offset
+is 0.0064525, against 0.268130 for mode seven. The best competing pair
+reproduces a median 0.9999759 of the surviving first-mode energy.
+All 2760 noiseless first-mode injections lose the raw peak comparison,
+2579 to mode seven. Sine and cosine injections on a galaxy share its radii.
+"""
+mechanism = """
+On a short interval the centered sine begins with k times centered radius.
+The centered cosine begins with minus half k squared times centered squared
+radius. Different frequencies therefore share the leading two directions.
+Raw inner products reward the larger norm. A seven-mode maximum can detect
+coherence while carrying very little information about frequency.
+"""
+correction = """
+An exploratory second read compares the squared residual after projection
+onto each orthonormal sine and cosine pair, divided by injected energy.
+Require the winning loss to beat the runner-up by an explicit gap.
+At 1e-10 all 2760 first-mode injections select their true pair.
+Only 61 retain a gap above 0.001. Duplicate pairs give zero decisive wins
+and complete uniform periods separate all modes. A noiseless arithmetic
+recovery gives an upper bound on interpretation. The gap is a sensitivity
+test and has no calibrated probability interpretation.
+"""

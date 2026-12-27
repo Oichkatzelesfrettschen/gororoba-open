@@ -49,3 +49,22 @@ primary = "The mean DC14 minus NFW error remains negative after adding luminous 
 sensitivity = "Adding luminous matter lowers mean error for each profile at zero offset. A nonnegative paired change refutes the prediction for that profile. A reversal of the profile ranking under MaNGA offsets challenges transfer."
 checks = "A known positive component recovers a synthetic speed. Negative gas lowers the squared speed. A nonpositive sum for either halo excludes the radius for both. Duplicate radii invalidate the comparison."
 limits = "The external survey tests fixed assumptions about stellar masses, distance, inclination and velocity errors. The result does not establish disjoint targets, a best-fit halo preference or a physical cause."
+
+[measurement]
+table = "data/results/e202/sparc_transfer.csv"
+summary = """
+The paired comparison retains 141 of 175 galaxies and 3154 radii.
+One nonpositive radius drops before selection. Mean weighted RMS errors
+in km/s are 35.455 for NFW and 36.794 for DC14 with halos alone.
+Adding luminous components changes these to 36.109 and 25.060.
+The primary prediction survives. The improvement prediction fails for NFW.
+DC14 has lower combined error on 112 of 141 galaxies.
+"""
+transfer = """
+Applying the fixed MaNGA offsets changes the combined errors to 43.191
+and 46.208 km/s. DC14 then wins on 24 galaxies. The ranking reverses.
+The offsets may absorb omitted luminous matter or other survey differences.
+This comparison tests transport of those specific offsets and does not
+identify the source of the mismatch. The measured speed uncertainties
+omit correlated systematics from distance, inclination and mass to light ratio.
+"""

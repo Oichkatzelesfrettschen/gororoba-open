@@ -65,3 +65,45 @@ beam and inclination uncertainties and correlations between targets. A small ran
 the specified noise family. It cannot identify a physical cause or an algebra. New targets
 and independently measured covariance are required for external validation.
 """
+
+[equation_check]
+source = "https://arxiv.org/abs/1404.5959v1"
+publication_sha256 = "f31cedddc2595b25ab013c85c14bd81346d18caaa7c7c7cb87e22506cf416c09"
+command = "cargo run --locked -p gororoba_cli_physics --bin dc14-stacking -- --out-csv data/results/e202/equation3_dc14.csv"
+diagnosis = """
+Equation (3) uses powers -1.08 and +2.29 of 10^(X+2.33) for alpha.
+Gamma uses powers -0.68 and +1 of 10^(X+2.56). The prior code introduced
+additional factors of 4.04 and 4.26 and used different alpha exponents.
+Three high-precision decimal evaluations test the published formula.
+The previous radial integral used Simpson panels despite a Gauss-Legendre
+description. Substitution r = R t^2 makes the integrand vanish at the origin.
+At 30 scale radii the relative error against analytic NFW falls from
+0.000101886 to about 0.000000092 with the same 128 subintervals.
+"""
+consequence = """
+The ordered diagnostic with fixed scale density and radius changes from
+3.773445 to 0.135571 for the first-mode DC14 to NFW power ratio.
+NFW power stays at 0.0103861744. DC14 power falls to 0.00140806321.
+The legacy speed cut applies to both profiles and admits 6995 curves versus
+6994 before correction. The historical comparison changes sample as well as
+shape. Use physical_controls.csv for the matched prediction test.
+"""
+
+[measurement]
+table = "data/results/e202/physical_controls.csv"
+result = """
+Training uses 5508 galaxies. The 1380 other IDs supply 24825 test radii.
+Training offsets are 9.0855 km/s for NFW and 29.0462 for DC14. Mean test
+errors are 83.0220 and 83.3300 km/s. The paired difference is +0.3080 km/s,
+with 95 percent bootstrap interval [-0.8721, 1.4591]. DC14 wins on 559 IDs.
+The mean refutes the predicted sign and the interval leaves the ordering unresolved.
+"""
+phase = """
+The seven-mode maxima are 0.238596 for NFW and 0.212743 for DC14.
+All six tail ranks reach the 1/200 floor. At 1, 3 and 10 kpc the zero
+controls give 1, 3 and 4 rejections out of 40. All 40 strong injections
+pass at each length. The controls meet the registered limits. A shared
+smooth radial mismatch can also align phases across galaxies. These tests
+reject the centered noise models and leave the physical cause open.
+The radial transfer diagnostic measures the frequency ambiguity directly.
+"""
