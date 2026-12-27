@@ -1,0 +1,20 @@
+GWTC-3 confident catalog replay review
+
+The reviewers checked the archived CSV and the retained public
+jsonfull response against the two canonical data holdings.
+
+Helium medium reviewed a043e1fc2 and found permissive null handling,
+duplicate key acceptance, and a missing header and shape check.
+Commit da8693461 addresses those findings and stores the replay as
+archived audit text. The response bytes are retained in e744fb180.
+
+Sonnet 5.5 high reviewed 1e89bdc3c. The pinned command reproduces
+all 35 identifiers and 1,470 fields. Its numeric-to-string mutant
+exposed a type mismatch accepted by the original comparison.
+
+The follow-up compares string fields as strings and the event
+version as an integer. Other exported fields take numbers or a null
+corresponding to a blank CSV cell. Six controls reject, including
+numeric strings with identical text and a floating event version.
+The replay compares archived sources. It leaves the historical
+runtime path and canonical claim transition open.

@@ -1,0 +1,108 @@
+"""Check the retained GWTC-3 CSV against a caller-supplied GWOSC JSON snapshot."""
+
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import json
+import tomllib
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+HOLDING = ROOT / "registry/data/external_csv_holding"
+ARCHIVE = (
+    ROOT
+    / "data/output/audit/frb-inversion-null-sensitivity/historical/transformed/data/external/GWTC-3_confident.csv.gz"
+)
+
+
+def unique_object(items: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in items:
+        if key in result:
+            raise SystemExit(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def reject_constant(value: str) -> None:
+    raise SystemExit(f"nonstandard JSON number: {value}")
+
+
+TEXT_FIELDS = frozenset(("commonName", "catalog.shortName", "reference", "jsonurl"))
+
+
+def equal(field: str, csv_value: str, json_value: object) -> bool:
+    if field in TEXT_FIELDS:
+        return isinstance(json_value, str) and csv_value == json_value
+    if field == "version":
+        return type(json_value) is int and csv_value == str(json_value)
+    if json_value is None:
+        return csv_value == ""
+    if type(json_value) is int or isinstance(json_value, Decimal):
+        try:
+            return Decimal(csv_value) == json_value
+        except InvalidOperation:
+            return False
+    return False
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument("--expect-snapshot-sha256")
+    args = parser.parse_args()
+    raw = gzip.decompress(ARCHIVE.read_bytes())
+    csv_digest = hashlib.sha256(raw).hexdigest()
+    csv_rows = list(csv.reader(io.StringIO(raw.decode(), newline="")))
+    header, *records = csv_rows
+    if not header or header[0] != "id" or len(set(header)) != len(header):
+        raise SystemExit("invalid GWTC-3 CSV header")
+    normalized_header = [name.lower().replace(".", "_") for name in header]
+    for name in ("EH-0001_gwtc_3_confident.toml", "EH-0004_gwtc_3_confident.toml"):
+        dataset = tomllib.loads((HOLDING / name).read_text())["dataset"]
+        if (
+            normalized_header != dataset["header"]
+            or len(records) != dataset["row_count"]
+            or len(header) != dataset["column_count"]
+            or records != dataset["rows"]
+        ):
+            raise SystemExit(f"{name}: archived CSV header, shape or rows differ")
+        if name.startswith("EH-0004") and csv_digest != dataset["source_sha256"]:
+            raise SystemExit(f"{name}: archived CSV digest differs")
+    snapshot = args.snapshot.read_bytes()
+    if args.snapshot.suffix == ".gz":
+        snapshot = gzip.decompress(snapshot)
+    snapshot_digest = hashlib.sha256(snapshot).hexdigest()
+    if (
+        args.expect_snapshot_sha256 is not None
+        and snapshot_digest != args.expect_snapshot_sha256
+    ):
+        raise SystemExit("GWOSC response digest differs")
+    events = json.loads(
+        snapshot,
+        parse_float=Decimal,
+        parse_constant=reject_constant,
+        object_pairs_hook=unique_object,
+    )["events"]
+    if len({row[0] for row in records}) != len(records) or {
+        row[0] for row in records
+    } != set(events):
+        raise SystemExit(
+            "GWOSC event-version identifiers differ or CSV contains duplicate identifiers"
+        )
+    fields = 0
+    for key, *values in records:
+        for field, value in zip(header[1:], values, strict=True):
+            if field not in events[key] or not equal(field, value, events[key][field]):
+                raise SystemExit(f"{key}: {field} differs")
+            fields += 1
+    print(f"CSV sha256 {csv_digest}")
+    print(f"GWOSC JSON sha256 {snapshot_digest}")
+    print(f"{len(records)} event-version identifiers and {fields} field values agree")
+
+
+if __name__ == "__main__":
+    main()
