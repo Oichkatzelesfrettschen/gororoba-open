@@ -47,7 +47,7 @@ pub struct DipTestResult {
 /// least concave majorant of the empirical CDF. The envelopes use opposite
 /// sides of each CDF jump. Distances stay in units of (2nD) until the final
 /// division. The zero-minimum convention gives a zero dip for a constant
-/// sample, a sample shorter than four, or an exactly collinear rank diagram.
+/// sample or an exactly collinear empirical rank diagram.
 ///
 /// # Panics
 ///
@@ -66,7 +66,7 @@ pub fn dip_statistic(sorted: &[f64]) -> f64 {
 
 fn dip_sorted(sorted: &[f64]) -> f64 {
     let n = sorted.len();
-    if n < 4 || sorted[0] == sorted[n - 1] {
+    if n < 2 || sorted[0] == sorted[n - 1] {
         return 0.0;
     }
     let minorant = envelope_links(sorted, 0..n);
@@ -222,7 +222,7 @@ pub fn hartigan_dip_test(data: &[f64], n_perm: usize, rng: &mut ChaCha8Rng) -> D
 
     let observed_dip = dip_sorted(&sorted);
 
-    if n < 4 || n_perm == 0 {
+    if n < 2 || n_perm == 0 {
         return DipTestResult {
             dip_statistic: observed_dip,
             p_value: 1.0,
@@ -374,8 +374,9 @@ mod tests {
     }
 
     #[test]
-    fn reference_convention_for_three_points() {
-        assert_eq!(dip_statistic(&[0.0, 0.1, 1.0]), 0.0);
+    fn reference_distinguishes_three_point_geometries() {
+        assert_eq!(dip_statistic(&[0.0, 0.5, 1.0]), 0.0);
+        assert!((dip_statistic(&[0.0, 0.1, 1.0]) - 1.0 / 6.0).abs() < 1e-14);
     }
 
     #[test]
