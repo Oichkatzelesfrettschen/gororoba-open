@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import io
 import json
+import subprocess
 import tomllib
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -55,7 +56,17 @@ def main() -> None:
     parser.add_argument("--expect-snapshot-sha256")
     args = parser.parse_args()
     raw = gzip.decompress(ARCHIVE.read_bytes())
-    csv_digest = hashlib.sha256(raw).hexdigest()
+    historical = subprocess.run(
+        ["git", "-C", str(ROOT), "show", "983f816a2:data/external/GWTC-3_confident.csv"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    if raw != historical:
+        raise SystemExit("archived CSV differs from the historical Git source")
+    csv_digests = {
+        "EH-0001_gwtc_3_confident.toml": hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest(),
+        "EH-0004_gwtc_3_confident.toml": hashlib.sha256(raw).hexdigest(),
+    }
     csv_rows = list(csv.reader(io.StringIO(raw.decode(), newline="")))
     header, *records = csv_rows
     if not header or header[0] != "id" or len(set(header)) != len(header):
@@ -70,7 +81,7 @@ def main() -> None:
             or records != dataset["rows"]
         ):
             raise SystemExit(f"{name}: archived CSV header, shape or rows differ")
-        if name.startswith("EH-0004") and csv_digest != dataset["source_sha256"]:
+        if csv_digests[name] != dataset["source_sha256"]:
             raise SystemExit(f"{name}: archived CSV digest differs")
     snapshot = args.snapshot.read_bytes()
     if args.snapshot.suffix == ".gz":
@@ -99,7 +110,7 @@ def main() -> None:
             if field not in events[key] or not equal(field, value, events[key][field]):
                 raise SystemExit(f"{key}: {field} differs")
             fields += 1
-    print(f"CSV sha256 {csv_digest}")
+    print(f"CSV sha256 {csv_digests["EH-0004_gwtc_3_confident.toml"]}")
     print(f"GWOSC JSON sha256 {snapshot_digest}")
     print(f"{len(records)} event-version identifiers and {fields} field values agree")
 

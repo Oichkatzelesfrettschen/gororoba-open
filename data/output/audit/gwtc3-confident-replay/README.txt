@@ -34,3 +34,11 @@ Public source: https://gwosc.org/eventapi/jsonfull/GWTC-3-confident/
 Source credit: Gravitational Wave Open Science Center (GWOSC), GWTC-3 confident catalog.
 Released data license: https://creativecommons.org/licenses/by/4.0/
 License notice: https://gwosc.org/data/
+
+The independent HTTPS replay on December 27, 2026 UTC returns HTTP 200.
+The response body has the same SHA-256 as the decompressed retained JSON.
+The 1,470 comparisons comprise 1,225 non-null cells and 245 empty-cell
+and JSON-null pairs. The offline replay reads the historical CSV from Git
+and checks its bytes and both held line-ending digests. Use a checkout
+with history that includes 983f816a2. The runtime loader's historical
+execution remains outside the file parity check.
