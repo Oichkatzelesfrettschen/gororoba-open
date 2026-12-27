@@ -18,10 +18,16 @@ columns after header mapping. The combined catalog uses different DOI
 and detail URL values. This replay tests the archived CSV, while the
 historical runtime path still needs its own evidence.
 
-Run the archived evidence command from the repository root with a saved GWOSC response.
+Run the archived evidence command from the repository root. The compressed
+snapshot preserves the exact response bytes after decompression.
 
   PYTHON=${PYTHON:-python3}
-  "$PYTHON" -B data/output/audit/gwtc3-confident-replay/compare_snapshot.py.txt SNAPSHOT \
+  "$PYTHON" -B data/output/audit/gwtc3-confident-replay/compare_snapshot.py.txt \
+    data/output/audit/gwtc3-confident-replay/gwosc-jsonfull.json.gz \
     --expect-snapshot-sha256 3c210ec19b3a3c4403e3eecd45b52f24136b74638143b5fcb0c0f631a3fc7ae1
 
 Public source: https://gwosc.org/eventapi/jsonfull/GWTC-3-confident/
+
+Source credit: Gravitational Wave Open Science Center (GWOSC), GWTC-3 confident catalog.
+Released data license: https://creativecommons.org/licenses/by/4.0/
+License notice: https://gwosc.org/data/

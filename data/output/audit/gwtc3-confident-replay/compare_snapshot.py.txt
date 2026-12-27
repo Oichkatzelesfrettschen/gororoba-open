@@ -68,6 +68,8 @@ def main() -> None:
         if name.startswith("EH-0004") and csv_digest != dataset["source_sha256"]:
             raise SystemExit(f"{name}: archived CSV digest differs")
     snapshot = args.snapshot.read_bytes()
+    if args.snapshot.suffix == ".gz":
+        snapshot = gzip.decompress(snapshot)
     snapshot_digest = hashlib.sha256(snapshot).hexdigest()
     if (
         args.expect_snapshot_sha256 is not None
