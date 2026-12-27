@@ -1,0 +1,20 @@
+# Historical GWTC-3 parity review
+
+The claim concerns the archived CSV and the retained public response.
+The evidence holds every key and typed value plus the historical Git blob.
+The review tests whether the canonical promotion exceeds that boundary.
+
+| Reader and head | Finding | Disposition |
+|---|---|---|
+| Gemini Neon high, a0318862a | The first replay does not check the Git object or the second holding's line endings. | Fixed in 54202488f. |
+| Gemini Neon high, a0318862a | The live response needs retrieval evidence and null cells need explicit accounting. | Fixed in 54202488f and a8f9d75cc. The README counts non-null and null cells. The retrieval record binds the body SHA-256 to the HTTP response metadata. |
+| Gemini Neon high, a0318862a | The date and generic evidence graph preserve inherited registry metadata. | Boundary. The transition supplies the actual December 27 verification date and a typed retained-evidence artifact. The older last_verified column and ancillary norm theorem are legacy metadata. Their correction belongs to the canonical metadata follow-up. |
+| Gemini Neon high, a0318862a | Generated ordinal churn and an empty TSV cell produce a large diff and a trailing tab. | Boundary. Semantic replay removes generated ordinals and confirms only C-006 changes. The TSV schema requires the final field delimiter. |
+| Beam Contributor, 54202488f | The combined holding and HTTP receipt need executable controls. | Fixed in a8f9d75cc. |
+| Beam Contributor, 54202488f | The replay requires the Git object and covers the files rather than loader execution. | Boundary. The exact historical commit and runtime scope are explicit in the evidence instructions. |
+
+The acting reconciliation confirms the Git blob match, both line-ending
+digests, the HTTP 200 body match and 35 event identifiers. It checks 1,470
+release fields and 1,400 combined-holding fields. A mismatched response
+digest rejects. The semantic export check confirms the unrelated legacy
+foreign-key orphan is unchanged.
