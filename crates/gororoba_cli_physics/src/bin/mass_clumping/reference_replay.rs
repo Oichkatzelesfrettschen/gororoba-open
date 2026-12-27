@@ -1,7 +1,7 @@
 use anyhow::{Context, Result};
 use pyo3::{prelude::*, types::PyModule};
 use std::{
-    ffi::{CString, c_str},
+    ffi::CString,
     io::{self, Write},
     path::Path,
 };
@@ -15,8 +15,8 @@ pub(super) fn run(root: &Path) -> Result<()> {
         PyModule::from_code(
             python,
             &source,
-            c_str!("dip_reference_replay.py"),
-            c_str!("dip_reference_replay"),
+            c"dip_reference_replay.py",
+            c"dip_reference_replay",
         )?
         .getattr("replay")?
         .call1((root,))?
