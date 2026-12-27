@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 use anyhow::{Context, Result};
 use pyo3::{prelude::*, types::PyModule};
 use std::{
