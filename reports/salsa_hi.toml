@@ -283,3 +283,24 @@ At l=180 degrees circular radial velocities vanish for every radius.
 Mask singular directions and nonpositive distances. A reconstructed
 map conditional on flat rotation cannot independently establish it.
 """
+
+[reproduction]
+command = "cargo run -p data_core --example salsa_recovery -- 3 8 1024 2048 3072 5120 6144 7680 < brage.txt"
+inputs = """
+Use the sample at the pinned source commit and check its digest.
+The arguments are peak power, full width at half maximum in bins, and
+zero-based centers. Repeat with widths 16 and 32. The Rust replay agrees
+with the independent median implementation to six decimal places at all
+18 positions and widths. Each injection uses the same accumulated raw
+array. The telescope instead filters each cycle before time averaging.
+The two operators need not commute. A test of on-sky completeness needs
+the individual cycles or controlled paired observations.
+"""
+csv_test = """
+An independent synthetic export at 1420.4 MHz, 512 channels, 2.5 MHz
+and -9000 m/s correction has baseline 8+v/50 and a 20 K Gaussian at
+zero with standard deviation 5 km/s, v in km/s. Bounds -80 -35 35 80
+return 250.662827 K km/s against 100 sqrt(2 pi). A second subtraction
+of 9000 m/s fails closure. A raw export fails the kelvin integral.
+A native on-sky CSV remains untested.
+"""

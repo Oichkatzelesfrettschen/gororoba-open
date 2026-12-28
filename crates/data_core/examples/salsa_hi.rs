@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Read one Galactic SALSA CSV on stdin. Optional velocities in km/s
 //! specify lower band, line start, line end and upper band.
-use data_core::catalogs::salsa::Spectrum;
+use data_core::catalogs::hi_cube::salsa::Spectrum;
 use std::io::Read;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

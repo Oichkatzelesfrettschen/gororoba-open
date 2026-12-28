@@ -29,9 +29,8 @@
 
 use anyhow::{Context, Result, anyhow};
 use clap::Parser;
-use data_core::catalogs::{
-    hi_cube::{HiCubeMetadata, parse_hi_cube_metadata},
-    hi_spectral::OpticalAxis,
+use data_core::catalogs::hi_cube::{
+    HiCubeMetadata, hi_spectral::OpticalAxis, parse_hi_cube_metadata,
 };
 use fitsio::{FitsFile, hdu::HduInfo};
 use std::{
@@ -533,7 +532,7 @@ fn main() -> Result<()> {
         for (r_kpc, v_circ, v_err, psf_flag) in &rings {
             anyhow::ensure!(
                 v_circ.is_finite()
-                    && v_circ.abs() < data_core::catalogs::hi_spectral::C_KM_S
+                    && v_circ.abs() < data_core::catalogs::hi_cube::hi_spectral::C_KM_S
                     && v_err.is_finite(),
                 "invalid circular speed or uncertainty"
             );

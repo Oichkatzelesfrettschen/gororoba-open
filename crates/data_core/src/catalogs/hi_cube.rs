@@ -19,6 +19,9 @@
 //! de Blok et al. (2008), AJ 136, 2648 (THINGS rotation curves)
 //! LITTLE THINGS: Hunter et al. (2012), AJ 144, 134
 
+pub mod hi_spectral;
+pub mod salsa;
+
 use std::path::Path;
 
 /// Metadata required to extract a rotation curve from a 3D HI FITS velocity cube.
@@ -191,7 +194,7 @@ pub fn parse_hi_rotcurves(path: &Path) -> Result<Vec<HiRotationCurve>, String> {
             continue;
         }
 
-        if v.abs() >= super::hi_spectral::C_KM_S {
+        if v.abs() >= hi_spectral::C_KM_S {
             return Err(format!(
                 "{name}: impossible circular speed {v} km/s at {r} kpc, check the spectral axis and re-extract the cube"
             ));
