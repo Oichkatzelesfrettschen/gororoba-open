@@ -140,3 +140,38 @@ covers 99.938% of the truncated 6 degree kernel. This tests reduction
 stability on the same data. Independent dates, dishes and calibrated
 paired spectra remain separate tests.
 """
+
+[registration]
+source = "https://doi.org/10.5281/zenodo.5500447"
+file = "https://zenodo.org/api/records/5500447/files/hi4pi_1.5deg.fits/content"
+sha256 = "61ade44866d9e7fe75ea0de9e1d3574caa586e1cad572c10a884876a95933ebd"
+credit = "HI4PI Collaboration, Radio Astronomy HI 4 PI low resolution Cartesian Image Cube, Zenodo 5500447, CC BY 4.0. Beam averages and comparison derived here."
+license = "https://creativecommons.org/licenses/by/4.0/"
+check = """
+The missing HiPS spectral labels motivate a second reduction of the
+same survey. The Zenodo FITS header states GLON-CAR, GLAT-CAR, 0.5 deg
+pixels, 1.5 deg beam, K, VRAD in m/s, LSRK and RESTFRQ 1420405751.77 Hz.
+The 723 by 363 by 343 cube passes the archive digest and both FITS
+checksums. Its third axis has the same step and zero reference value
+as HiPS. CRPIX3 is 171.921630003202. Before comparing intensity, this
+difference predicts zero-based CAR index i-300 for HiPS frame i.
+Use the same kernels with 1.5 deg replacing 0.27 deg and pixel area
+proportional to cosine of latitude. For every beam and delta from -2
+through 2 compare HiPS frame i to CAR plane i-300+delta for the 179
+frames, without scaling or offset fitting. Divide RMS by the largest
+CAR value for that shift. Test for a minimum at delta zero, RMS below
+2 percent of peak, correlation above 0.999 and coverage above 99 percent.
+"""
+result = """
+All seven favor zero additional shift. At zero the RMS spans 0.36 to
+1.26 percent of peak. The minimum correlation is 0.99981 rounded to
+five places. The area ratio in alignment.csv uses the full padded
+CAR range 58..240. hips_profiles.csv and car_profiles.csv preserve
+the two aligned reductions before spectral smoothing. Recompute the
+nonzero shifts with the extra end planes in the source cube.
+At W=4 and F=6, the CAR comparison to Brage gives r=0.99660, with
+survey maxima at -40 and -2 km/s. The latter moves one grid bin from
+the HiPS result. These controls support the adopted velocity mapping
+and approximate survey scale on the tested field. They share HI4PI
+observations and leave the receiver calibration open.
+"""
