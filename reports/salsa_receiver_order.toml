@@ -17,7 +17,7 @@ rand 0.10.1 and rand_distr 0.6.0. StdRng streams can vary with version.
 cargo test --locked -p data_core --example salsa_cycles --example salsa_recovery
 cargo clippy --locked -p data_core --example salsa_cycles --example salsa_recovery --no-deps -- -D warnings
 cargo run --locked --release -p data_core --example salsa_cycles -- 2101 2000000 32
-cargo run --locked --release -p data_core --example salsa_cycles -- 87942 2000000 48
+cargo run --locked --release -p data_core --example salsa_cycles -- 87942 2000000 48 --check
 
 Each cargo run command prints a ratio table followed by a separate
 injection table. The first argument seeds the generator. The other two
@@ -60,7 +60,11 @@ The 512-channel means for A and B are 0.123295 K and 0.003991 K.
 The 8192-channel means are 1.996969 K and 0.075472 K. The paired means
 are 0.119302 K and 1.921013 K, respectively. All six held-out
 means fall within 2.28 simulated standard errors of their targets.
-The recorded test uses five standard errors and a mean ratio above 20.
+The recorded test uses five standard errors and the ratio of sample means
+mean(A)/mean(B) above 20 with positive mean(B) at each channel count.
+The optional --check flag applies these conditions and all four shape
+conditions after printing both tables. Its exit code tests the recorded
+sample criteria. A different random draw can fail a correct model.
 Both recorded seeds meet those criteria. A positive two-standard-error
 fluctuation shared by both 512-channel estimates can lower their ratio
 below 20. The criterion applies to these draws only. Use the paired
@@ -74,9 +78,14 @@ uses a radius of at most 64+24+3 bins. Two passes change only points
 within 182 bins of the injection. The distance from its support to the
 edge exceeds twice that radius. The patch isolates the response of a
 line well inside a full spectrum. Width is full width at half maximum.
-A peak of 30 K means excess normalized power 30/300. The experiment
+A peak of 30 K means excess normalized power 30/300. At 1420.405752 MHz one native bin spans 0.0644 km/s. The widths sample
+0.52, 1.03 and 2.06 km/s at 2.5 MHz. The large differences here occur
+for the two narrower widths. The experiment
 isolates the signal-arm filter before grouping or division. It omits
-the extra thermal variance of a true hot line. Each response divides
+the extra thermal variance of a true hot line. Under pure radiometer
+scaling a 120 K excess on 300 K would multiply peak variance by
+(420/300)^2 = 1.96. The nonlinear filter gives no guaranteed bound on
+recovery when that variance changes. Each response divides
 the signed difference of filtered areas by the injected area.
 
 Held-out means on seed 87942

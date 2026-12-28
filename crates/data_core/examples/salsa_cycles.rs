@@ -32,7 +32,7 @@ impl Moments {
     }
 }
 
-fn ratios(seed: u64, trials: usize, channels: usize) {
+fn ratios(seed: u64, trials: usize, channels: usize) -> bool {
     let k = (K * (NATIVE / channels)) as f64;
     let dist = Gamma::new(k, 1. / k).unwrap();
     let mut rng = StdRng::seed_from_u64(seed);
@@ -53,11 +53,13 @@ fn ratios(seed: u64, trials: usize, channels: usize) {
         pooled.add(b);
         residual.add(a - slope * b);
     }
+    let mut within = true;
     for (name, value, target) in [
         ("ratio", &first, T / (k - 1.)),
         ("pool", &pooled, T / (m * k - 1.)),
         ("paired", &residual, T * (slope - 1.)),
     ] {
+        within &= (value.mean - target).abs() < 5. * value.se();
         println!(
             "{name},{channels},{trials},{target:.9},{:.9},{:.9},{:.4}",
             value.mean,
@@ -65,9 +67,18 @@ fn ratios(seed: u64, trials: usize, channels: usize) {
             (value.mean - target) / value.se()
         );
     }
+    within && pooled.mean > 0. && first.mean > 20. * pooled.mean
 }
 
-fn injection(seed: u64, trials: usize, peak_k: f64, width: f64) {
+fn replication(peak: f64, width: f64, difference: f64) -> bool {
+    match (peak, width) {
+        (30., 8.) | (120., 16.) => difference > 0.6,
+        (_, 32.) => difference.abs() < 0.02,
+        _ => true,
+    }
+}
+
+fn injection(seed: u64, trials: usize, peak_k: f64, width: f64) -> f64 {
     // Each pass depends on at most 64+24+3 neighbors on either side.
     // The finite input support and integration window leave both margins intact.
     let (n, center) = (1024usize, 512usize);
@@ -123,6 +134,7 @@ fn injection(seed: u64, trials: usize, peak_k: f64, width: f64) {
         difference.mean,
         difference.se()
     );
+    difference.mean
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -133,20 +145,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .parse()?;
     let trials: usize = args.next().ok_or("missing ratio trials")?.parse()?;
     let groups: usize = args.next().ok_or("missing groups")?.parse()?;
+    let check = match args.next().as_deref() {
+        Some("--check") => true,
+        None => false,
+        _ => return Err("only --check follows the group count".into()),
+    };
     if args.next().is_some() || trials < 2 || groups < 2 {
         return Err("expected a seed and two sample sizes of at least two".into());
     }
     println!("estimator,channels,trials,expected_K,mean_K,se_K,z");
+    let mut pass = true;
     for channels in [512, 8192] {
-        ratios(seed ^ channels as u64, trials, channels);
+        pass &= ratios(seed ^ channels as u64, trials, channels);
     }
     println!(
         "peak_K,width_bins,groups,cycle_first,cycle_se,average_first,average_se,paired_difference,paired_se"
     );
     for peak in [30., 120.] {
         for width in [8., 16., 32.] {
-            injection(seed, groups, peak, width);
+            let difference = injection(seed, groups, peak, width);
+            pass &= replication(peak, width, difference);
         }
+    }
+    if check && !pass {
+        return Err("sample fails the recorded receiver criteria".into());
     }
     Ok(())
 }
@@ -154,6 +176,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn replication_limits_are_strict() {
+        assert!(!replication(30., 8., 0.6));
+        assert!(replication(120., 16., 0.61));
+        assert!(!replication(120., 32., -0.02));
+        assert!(replication(30., 32., 0.019));
+    }
+
     #[test]
     fn uncertainty_counts_independent_groups() {
         let mut m = Moments::default();
