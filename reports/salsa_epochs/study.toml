@@ -194,7 +194,8 @@ year by longitude and rotate the survey edge array right by every
 possible shift. At 10 percent the matched median of 2 beats every
 nonzero shift in 2017 and 2021 (best mismatch 6 in each). In 2023 one
 shift scores 2 against the matched 10 on just three nearby pointings.
-At 10 percent the 2023 edges fail the shift control even though the
+At 10 percent with the primary quadratic baseline, one of two shifts
+beats the matched 2023 edges. The
 separate 140 degree integration replicates the two spectral peaks.
 At 20 percent the matched median of 2 beats both 8 and 12. At 5 percent
 only two pairs remain and their median absolute error reaches 107.
@@ -205,7 +206,9 @@ archival_controls = """
 Apply the identical epoch test outside 6 degrees to all 89 archived
 SALSA pointings in 100..180 longitude and +/-12 latitude. In offaxis.csv
 25 clear the correlation threshold. Five also match both maxima within
-6 km/s. In the separate survey grid, 83 of 390 remote profiles clear
+6 km/s. Two matches lie within 8 degrees, where the beam tails still
+overlap. Three of 80 beyond 10 degrees pass both conditions. In the
+separate survey grid, 83 of 390 remote profiles clear
 r>0.8. The archive gate tests repeatability at a known target. It cannot
 locate an unknown pointing. The off-axis profiles sample correlated sky
 structure with uneven coverage and differing instrument settings.
@@ -227,6 +230,9 @@ edge = """
 In wing.csv change only the baseline degree for the three 2023 directions
 at the 10 percent threshold. The first two estimates each span 8 km/s.
 Degree 2 remains primary. The third estimate stays at 27 km/s.
+Recompute both shifts against each new set of observed edges. At both
+degrees 1 and 3, medians for shifts 0, 1, 2 are 2, 10, 14 km/s versus
+10, 2, 14 for degree 2. Three directions give a fragile ordering.
 geometry.csv varies the step height at fixed T=5 K and dispersion 8 for
 the native beam. Changing 20 to 80 K lowers all inferred speeds by
 6.88 km/s. In the primary model at 65, 70 and 75 degrees, V0 sin l
