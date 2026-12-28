@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: MIT
+title = "Receiver order and narrow hydrogen features"
+experiment = """
+Averaging first changes the classification of a narrow feature. The
+effect appears even with a perfectly stable bandpass and without radio
+interference in this thermal simulation. That makes calibration with a
+single accumulated background ambiguous.
+
+Inputs and reproducibility
+
+The model follows the operation order of SALSA v1.5.47,
+https://github.com/salsa-telescope/salsa/tree/e1921b63eab84717719514f7e98244c8697d5526
+in src/models/salsa_telescope.rs. The two-pass median and deviation
+filter shares its implementation with salsa_recovery. The isolated run uses Rust 1.97.0 on Linux,
+rand 0.10.1 and rand_distr 0.6.0. StdRng streams can vary with version.
+
+cargo test --locked -p data_core --example salsa_cycles --example salsa_recovery
+cargo clippy --locked -p data_core --example salsa_cycles --example salsa_recovery --no-deps -- -D warnings
+cargo run --locked --release -p data_core --example salsa_cycles -- 2101 2000000 32
+cargo run --locked --release -p data_core --example salsa_cycles -- 87942 2000000 48 --check
+
+Each cargo run command prints a ratio table followed by a separate
+injection table. The first argument seeds the generator. The other two
+arguments set the number of independent 30-cycle integrations in each
+test. The ratio simulation uses separate streams for the two grids.
+The injection simulation pairs the same noise draws across conditions.
+Its standard errors describe the average across independent groups of
+30 cycles. Each group supplies one paired difference. The repeated
+conditions within a seed share samples.
+
+Ratio mechanism
+
+At 2.5 million complex samples/s, half a second contains 152 complete
+8192-point transforms, with 4816 samples left. Independent Gaussian
+voltage produces exponential powers. Summing 16 independent bins for
+512 channels multiplies gamma shape by 16. The simulation assumes no
+window correlation, clipping, reference emission, retune transient or
+gain drift. Each block has mean one and gamma shape k of 2432 or 152.
+
+Let S and R denote independent block powers. For R with shape k and
+scale 1/k, integrating R^(-j) against its density gives
+E[R^(-j)] = k^j Gamma(k-j)/Gamma(k), k>j. E[S^2]=(k+1)/k. Thus for
+T=300 K, A=mean(T(S/R-1)), m=30,
+E[A] = T/(k-1)
+Var[A] = T^2 k(2k-1) / (m (k-1)^2 (k-2)).
+Pooling the powers first gives B=T(sum(S)/sum(R)-1). Replace k by mk
+and m by 1 in the moments. Time averaging alone retains the mean bias
+of A. More cycles reduce its variance. A fitted constant baseline can
+absorb a uniform bias. A uniform offset alone cannot mimic a narrow line.
+
+A paired check removes much of the shared noise. Conditional on both
+sums the block fractions are independent Dirichlet vectors. Each signal
+fraction has mean 1/m and each reciprocal reference fraction has mean
+(mk-1)/(k-1). Hence E[A | sums] = a B + T(a-1), a=(mk-1)/(m(k-1)).
+The paired residual A-aB has this same constant mean for every pair of
+sums. It tests processing order with far greater precision in the model.
+The held-out 512-channel standard error falls from 0.001112 K for A to
+0.0000271 K for A-aB. The two statistics estimate different quantities.
+The 512-channel means for A and B are 0.123295 K and 0.003991 K.
+The 8192-channel means are 1.996969 K and 0.075472 K. The paired means
+are 0.119302 K and 1.921013 K, respectively. All six held-out
+means fall within 2.28 simulated standard errors of their targets.
+The recorded test uses five standard errors and the ratio of sample means
+mean(A)/mean(B) above 20 with positive mean(B) at each channel count.
+The optional --check flag applies these conditions and all four shape
+conditions after printing both tables. Its exit code tests the recorded
+sample criteria. A different random draw can fail a correct model.
+Both recorded seeds meet those criteria. A positive two-standard-error
+fluctuation shared by both 512-channel estimates can lower their ratio
+below 20. The criterion applies to these draws only. Use the paired
+contrast for precision and retain all estimates on other seeds.
+
+Shape mechanism
+
+The injection is a fixed additive Gaussian power profile truncated at
+96 native bins on either side, on a 1024-bin interior patch. One pass
+uses a radius of at most 64+24+3 bins. Two passes change only points
+within 182 bins of the injection. The distance from its support to the
+edge exceeds twice that radius. The patch isolates the response of a
+line well inside a full spectrum. Width is full width at half maximum.
+A peak of 30 K means excess normalized power 30/300. At 1420.405752 MHz one native bin spans 0.0644 km/s. The widths sample
+0.52, 1.03 and 2.06 km/s at 2.5 MHz. The large differences here occur
+for the two narrower widths. The experiment
+isolates the signal-arm filter before grouping or division. It omits
+the extra thermal variance of a true hot line. Under pure radiometer
+scaling a 120 K excess on 300 K would multiply peak variance by
+(420/300)^2 = 1.96. The nonlinear filter gives no guaranteed bound on
+recovery when that variance changes. Each response divides
+the signed difference of filtered areas by the injected area.
+
+Held-out means on seed 87942
+Peak K  Width bins   Cycle first  Average first   Difference +/- SE
+    30           8        0.9672         0.1375      0.8298  0.0165
+    30          16        0.9941         0.8585      0.1357  0.0427
+    30          32        0.9985         1.0001     -0.0016  0.0018
+   120           8        0.3643         0.0222      0.3420  0.0114
+   120          16        0.9054         0.1127      0.7927  0.0333
+   120          32        1.0012         1.0001      0.0012  0.0005
+
+At 05:45 UTC on 2026-12-28 the recorded replication targets require
+differences above 0.6 at 30 K/8 bins and 120 K/16 bins, and absolute
+differences below 0.02 at width 32. All four conditions hold. Both
+seeds probe the same model. A quieter average raises the line's
+contrast with the local deviation threshold. That mechanism explains
+why increasing line power can reduce the fraction that survives.
+The held-out 8-bin cycle-first area in equivalent peak units rises
+from 29.0 to 43.7 K while the input quadruples. Real completeness
+requires independent receiver cycles and matched controls.
+"""
