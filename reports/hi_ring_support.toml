@@ -21,8 +21,9 @@ The comparisons precede rounding. Match the cube hashes below to files
 under data/external/things before comparing totals.
 """
 predictions = """
-After the positive extraction and before the controls, the recorded
-prediction sets at least half of positive ring keys in common with the
+At 05:48:10 UTC on 2026-12-28 after the positive extraction and before
+the controls, the local experiment log records the prediction. The
+threshold sets at least half of positive ring keys in common with the
 inverted selection and fewer inverted rings after requiring adjacency.
 The same data motivate and test the diagnostic. The test measures
 selection sensitivity and leaves survey generalization open.
