@@ -26,8 +26,8 @@ average channel widths from integrated spectra. hi_cube.rs reads those
 metadata and derived radial points. In crates/gororoba_cli_physics/src/bin,
 hi_cube_rotcurve_extractor.rs reduces external galaxy cubes to a first
 moment and deprojects rings. harmonic_halo/stacking_hi.rs consumes the
-curves for Fourier and eigenmode stacking. Missing stellar masses trigger
-a common 1e11 solar mass assumption. Keep that sensitivity test separate.
+curves for Fourier and eigenmode stacking. Missing stellar masses exclude a galaxy by default.
+A common 1e11 solar mass defines a separate sensitivity test.
 gaia_mw_rotation.rs feeds harmonic_halo/mw.rs with stellar circular speeds.
 An internal Galactic sightline supplies neither external rings nor stellar
 speeds. SALSA FITS uses spectral axis 1 and two singleton target axes.
@@ -331,7 +331,13 @@ use residual-scaled, blanked, primary-beam corrected natural weighting
 for global spectra and two 20 percent crossings for systemic velocity.
 The metadata generator computes the flux centroid. Preserve its estimator
 identity. Treat current extraction as diagnostic until spatial, mask and
-velocity conventions pass an independent comparison. The stacking-hi
+velocity conventions pass an independent comparison. The diagnostic RMS
+uses negative samples from both outer tenths of the spectral grid. Its
+second moment estimates noise power under zero-centered symmetry. Broad
+absorption or a baseline offset invalidates that model. Signed ring means
+remain visible in the diagnostic output. Stacking rejects negative values.
+Use a manifest for product suffixes. Otherwise each normalized identifier
+requires a unique matching FITS stem. The stacking-hi
 command skips unknown stellar masses unless --allow-fiducial-mass selects
 the 1e11 solar mass sensitivity model.
 """

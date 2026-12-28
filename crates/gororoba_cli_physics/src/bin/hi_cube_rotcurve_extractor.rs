@@ -10,7 +10,7 @@
 //!
 //! Algorithm:
 //!   1. Read cube data and WCS velocity axis from FITS header.
-//!   2. Estimate global RMS from first 10% (emission-free) channels.
+//!   2. Estimate RMS from negative samples at both spectral edges.
 //!   3. Moment-1 map: v_mom1(y,x) = sum_ch(T*v)/sum_ch(T), T > sigma_clip*rms.
 //!   4. Ring averaging: v_circ = (v_obs - v_sys) / (sin(i)*cos(theta)),
 //!      excluding |cos(theta)| < 0.5 (minor-axis noise).
@@ -48,8 +48,8 @@ const ARCSEC_TO_RAD: f64 = std::f64::consts::PI / (180.0 * 3_600.0);
 #[command(name = "hi-cube-rotcurve-extractor")]
 #[command(about = "Extract HI 21cm rotation curves from FITS velocity cubes (E-193)")]
 struct Cli {
-    /// Directory containing FITS cube files (located by galaxy-name substring match).
-    #[arg(long, default_value = "data/external/things")]
+    /// Directory of FITS cubes. Supply a manifest for product-specific names.
+    #[arg(long, default_value = "data/external/things/cubes")]
     cube_dir: PathBuf,
 
     /// Galaxy metadata CSV: name,ra_deg,dec_deg,distance_mpc,inclination_deg,pa_deg,
@@ -153,8 +153,13 @@ fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
         "expected barycentric or historical heliocentric coordinates"
     );
     anyhow::ensure!(
-        ctype.trim() != "VELO-HEL" || velref == Some(258),
-        "legacy VELO-HEL needs explicit radio VELREF 258"
+        match ctype.trim() {
+            "VELO-HEL" => velref == Some(258),
+            "VRAD" => velref != Some(2),
+            "VOPT" | "FELO" | "FELO-HEL" | "VOPT-F2W" => velref != Some(258),
+            _ => true,
+        },
+        "velocity convention conflicts with VELREF or lacks the legacy radio flag"
     );
     anyhow::ensure!(
         frame.is_some() || velref.is_some() || ctype.trim().ends_with("-HEL"),
@@ -208,37 +213,32 @@ fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
 
 // ---- Moment-1 computation ----
 
-/// Estimate global RMS noise from the first 10% of velocity channels.
-///
-/// For THINGS / HALOGAS cubes the systemic velocity is well away from v=0,
-/// so the first fraction of channels is typically emission-free and gives a
-/// reliable noise estimate without requiring per-pixel masking.
-fn estimate_rms(cube: &HiCube) -> f64 {
-    let n_noise_ch = (cube.n_ch / 10).clamp(1, cube.n_ch);
-    let n_pix = cube.ny * cube.nx;
-    let mut sum_sq = 0.0_f64;
-    let mut count = 0_usize;
-    for ch in 0..n_noise_ch {
-        for pix in 0..n_pix {
-            let v = cube.data[ch * n_pix + pix];
-            if v.is_finite() {
-                sum_sq += (v as f64) * (v as f64);
+/// For zero-centered symmetric noise E[X^2 | X < 0] equals the variance.
+/// Positive emission cannot enter the sum directly. Absorption, baseline
+/// offsets and residual sidelobes still bias this diagnostic estimator.
+fn estimate_rms(cube: &HiCube) -> Result<f64> {
+    let edge = (cube.n_ch / 10).max(1);
+    let mut sum = 0.;
+    let mut count = 0usize;
+    for (ch, plane) in cube.data.chunks_exact(cube.ny * cube.nx).enumerate() {
+        if ch >= edge && ch < cube.n_ch - edge {
+            continue;
+        }
+        for &x in plane {
+            if x.is_finite() && x < 0. {
+                sum += f64::from(x).powi(2);
                 count += 1;
             }
         }
     }
-    if count == 0 {
-        return 1.0;
-    }
-    (sum_sq / count as f64).sqrt()
+    anyhow::ensure!(count >= 2, "insufficient negative edge samples for RMS");
+    Ok((sum / count as f64).sqrt())
 }
 
 /// Compute the flux-weighted mean velocity (moment-1) map with sigma-clip masking.
 ///
 /// Returns a flat `[ny * nx]` array. Pixels with no unmasked emission are NaN.
-fn moment1_map(cube: &HiCube, sigma_clip: f64) -> Vec<f64> {
-    let rms = estimate_rms(cube);
-    let threshold = sigma_clip * rms;
+fn moment1_map(cube: &HiCube, threshold: f64) -> Vec<f64> {
     let n_pix = cube.ny * cube.nx;
 
     let mut sum_tv = vec![0.0_f64; n_pix];
@@ -314,7 +314,8 @@ fn extract_rings(
     } else {
         (nx.min(ny) as f64 / 2.0 - 1.0) * cdelt
     };
-    let n_rings = ((effective_max / ring_width_arcsec) as usize).max(1);
+    let outer = (nx as f64).hypot(ny as f64) * cdelt / cos_i;
+    let n_rings = ((effective_max.min(outer) / ring_width_arcsec) as usize).max(1);
 
     // Accumulate v_circ samples per ring.
     let mut ring_samples: Vec<Vec<f64>> = vec![Vec::new(); n_rings];
@@ -390,28 +391,28 @@ fn extract_rings(
 
 // ---- File discovery ----
 
-/// Find a FITS cube file for a galaxy by case-insensitive name substring match.
-///
-/// Searches `dir` for files ending in `.fits` or `.fits.gz` whose name
-/// contains `needle` (spaces replaced with underscores for matching).
-fn find_fits_file(dir: &Path, needle: &str) -> Option<PathBuf> {
-    let needle_lower = needle.to_lowercase().replace(' ', "_");
-    let entries = std::fs::read_dir(dir).ok()?;
-    let mut candidates: Vec<PathBuf> = entries
-        .filter_map(|e| e.ok())
-        .map(|e| e.path())
-        .filter(|p| {
-            let name = p
-                .file_name()
-                .and_then(|n| n.to_str())
-                .unwrap_or("")
-                .to_lowercase();
-            (name.ends_with(".fits") || name.ends_with(".fits.gz"))
-                && name.contains(needle_lower.as_str())
-        })
-        .collect();
-    candidates.sort();
-    candidates.into_iter().next()
+/// Product suffixes require an explicit manifest. Galaxy identifiers
+/// alone admit an exact normalized stem and a unique file.
+fn find_fits_file(dir: &Path, needle: &str) -> Result<Option<PathBuf>> {
+    let key = things_name_key(needle);
+    anyhow::ensure!(!key.is_empty(), "empty galaxy identifier");
+    let mut candidate = None;
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        let Some(name) = path.file_name().and_then(|s| s.to_str()) else {
+            continue;
+        };
+        let lower = name.to_ascii_lowercase();
+        if let Some(stem) = lower
+            .strip_suffix(".fits")
+            .or_else(|| lower.strip_suffix(".fits.gz"))
+            && things_name_key(stem) == key
+        {
+            anyhow::ensure!(candidate.is_none(), "ambiguous cube for {needle}");
+            candidate = Some(path);
+        }
+    }
+    Ok(candidate)
 }
 
 fn things_name_key(raw: &str) -> String {
@@ -462,12 +463,25 @@ fn resolve_cube_path(
     cube_dir: &Path,
     manifest: Option<&HashMap<String, PathBuf>>,
     galaxy_name: &str,
-) -> Option<PathBuf> {
+) -> Result<Option<PathBuf>> {
     if let Some(manifest) = manifest {
         let key = things_name_key(galaxy_name);
-        return manifest.get(&key).map(|relative| cube_dir.join(relative));
+        return Ok(manifest.get(&key).map(|relative| cube_dir.join(relative)));
     }
     find_fits_file(cube_dir, galaxy_name)
+}
+
+fn validate_geometry(meta: &HiCubeMetadata) -> Result<()> {
+    anyhow::ensure!(
+        meta.beam_fwhm_arcsec.is_finite()
+            && meta.beam_fwhm_arcsec > 0.
+            && (0.0..=90.0).contains(&meta.inclination_deg)
+            && meta.pa_deg.is_finite()
+            && meta.v_sys_km_s.is_finite(),
+        "invalid beam, inclination, position angle or systemic speed for {}",
+        meta.name
+    );
+    Ok(())
 }
 
 // ---- Entry point ----
@@ -508,7 +522,8 @@ fn main() -> Result<()> {
     let mut n_skip = 0_usize;
 
     for meta in &metas {
-        let cube_path = match resolve_cube_path(&cli.cube_dir, cube_manifest.as_ref(), &meta.name) {
+        let cube_path = match resolve_cube_path(&cli.cube_dir, cube_manifest.as_ref(), &meta.name)?
+        {
             Some(p) => p,
             None => {
                 eprintln!(
@@ -529,8 +544,12 @@ fn main() -> Result<()> {
         );
         let cube = load_hi_cube(&resolved).with_context(|| format!("loading {}", meta.name))?;
 
-        anyhow::ensure!(meta.v_sys_km_s.is_finite(), "invalid systemic speed");
-        let mom1 = moment1_map(&cube, cli.sigma_clip);
+        validate_geometry(meta)?;
+        let rms =
+            estimate_rms(&cube).with_context(|| format!("estimating noise for {}", meta.name))?;
+        let threshold = cli.sigma_clip * rms;
+        anyhow::ensure!(threshold.is_finite(), "nonfinite mask threshold");
+        let mom1 = moment1_map(&cube, threshold);
         let rings = extract_rings(&mom1, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels);
 
         if rings.is_empty() {
@@ -637,6 +656,16 @@ mod tests {
         let cube = load_hi_cube(&path).unwrap();
         assert_eq!(cube.n_ch, 3);
         assert!((cube.v_km_s[0] - 567.58595195178).abs() < 1e-6);
+        let conflict = dir.path().join("conflict.fits");
+        std::fs::copy(&path, &conflict).unwrap();
+        let mut bytes = std::fs::read(&conflict).unwrap();
+        let card = bytes
+            .chunks_exact_mut(80)
+            .find(|c| c.starts_with(b"VELREF  "))
+            .unwrap();
+        card[10..30].copy_from_slice(b"                 258");
+        std::fs::write(&conflict, bytes).unwrap();
+        assert!(load_hi_cube(&conflict).is_err());
         let mut file = FitsFile::edit(&path).unwrap();
         file.primary_hdu()
             .unwrap()
@@ -669,7 +698,11 @@ mod tests {
     fn supplied_manifest_is_exhaustive() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("NGC_925.FITS"), []).unwrap();
-        assert!(resolve_cube_path(dir.path(), Some(&HashMap::new()), "NGC 925").is_none());
+        assert!(
+            resolve_cube_path(dir.path(), Some(&HashMap::new()), "NGC 925")
+                .unwrap()
+                .is_none()
+        );
         let list = dir.path().join("manifest.csv");
         std::fs::write(
             &list,
@@ -681,8 +714,32 @@ mod tests {
 
     #[test]
     fn test_find_fits_file_no_match() {
-        let dir = std::env::temp_dir();
-        assert!(find_fits_file(&dir, "nonexistent_galaxy_xyz12345").is_none());
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::write(root.join("NGC_9250.FITS"), []).unwrap();
+        assert!(find_fits_file(root, "NGC 925").unwrap().is_none());
+        std::fs::write(root.join("NGC_925.FITS"), []).unwrap();
+        assert_eq!(
+            find_fits_file(root, "NGC925").unwrap(),
+            Some(root.join("NGC_925.FITS"))
+        );
+        std::fs::write(root.join("NGC925.fits.gz"), []).unwrap();
+        assert!(find_fits_file(root, "NGC 925").is_err());
+    }
+
+    #[test]
+    fn noise_requires_support_and_is_symmetric_under_axis_reversal() {
+        let mut cube = make_cube(10, 2, 2, f32::NAN, 100.);
+        assert!(estimate_rms(&cube).is_err());
+        cube.data.fill(100.);
+        assert!(estimate_rms(&cube).is_err());
+        cube.data[0] = -3.;
+        cube.data[39] = -4.;
+        cube.data[8] = -1000.;
+        for _ in 0..2 {
+            assert_eq!(estimate_rms(&cube).unwrap(), 12.5_f64.sqrt());
+            cube.data.reverse();
+        }
     }
 
     #[test]
@@ -699,6 +756,16 @@ mod tests {
             channel_width_km_s: 2.6,
             v_sys_km_s: 500.0,
         };
+        assert!(validate_geometry(&meta).is_ok());
+        for beam in [f64::NAN, -1., 0.] {
+            assert!(
+                validate_geometry(&HiCubeMetadata {
+                    beam_fwhm_arcsec: beam,
+                    ..meta.clone()
+                })
+                .is_err()
+            );
+        }
         let cube = make_cube(1, 5, 5, 5.0, 500.0);
         let mom1 = vec![500.0_f64; 25];
         let rings = extract_rings(&mom1, &meta, &cube, 0.0, 1);

@@ -133,6 +133,12 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         cli.rotcurves.display()
     );
     let rotcurves = parse_hi_rotcurves(&cli.rotcurves).map_err(|e| anyhow::anyhow!(e))?;
+    anyhow::ensure!(
+        rotcurves
+            .iter()
+            .all(|curve| curve.points.iter().all(|p| p.v_circ_km_s >= 0.)),
+        "signed ring estimates require orientation and mask qualification before stacking"
+    );
     eprintln!("  Loaded {} galaxies", rotcurves.len());
 
     eprintln!("Loading HI metadata from {}...", cli.meta_csv.display());

@@ -44,15 +44,21 @@ pub struct MwRotationCurve {
 pub fn parse_mw_rotation_curve(path: &Path, source: &str) -> Result<MwRotationCurve, String> {
     let content = std::fs::read_to_string(path).map_err(|e| format!("read error: {e}"))?;
 
-    let upper_first = content
+    let ou = source.eq_ignore_ascii_case("Ou2024");
+    let mut upper_first = ou;
+    let mut lower_first = false;
+    for header in content
         .lines()
         .filter(|line| line.trim_start().starts_with('#'))
-        .any(|line| {
-            line.split_whitespace()
-                .collect::<Vec<_>>()
-                .windows(2)
-                .any(|pair| pair == ["sigma_plus", "sigma_minus"])
-        });
+    {
+        for pair in header.split_whitespace().collect::<Vec<_>>().windows(2) {
+            upper_first |= pair == ["sigma_plus", "sigma_minus"];
+            lower_first |= pair == ["sigma_minus", "sigma_plus"] || pair == ["eV_lo", "eV_hi"];
+        }
+    }
+    if upper_first && lower_first {
+        return Err("conflicting velocity uncertainty order".into());
+    }
     let mut points = Vec::new();
     for line in content.lines() {
         let line = line.trim();
@@ -182,6 +188,17 @@ mod tests {
         assert!((p.v_err_lo_km_s - 1.00).abs() < 1e-12);
         assert!((p.v_err_hi_km_s - 1.28).abs() < 1e-12);
         assert!((p.v_err_sym_km_s() - 1.14).abs() < 1e-12);
+    }
+
+    #[test]
+    fn ou_schema_survives_header_loss_and_rejects_inversion() {
+        let path = write_temp("6.27 231.07 1.28 1.00 764\n");
+        assert_eq!(
+            parse_mw_rotation_curve(&path, "Ou2024").unwrap().points[0].v_err_lo_km_s,
+            1.
+        );
+        let reverse = write_temp("# sigma_minus sigma_plus\n6.27 231.07 1 2\n");
+        assert!(parse_mw_rotation_curve(&reverse, "Ou2024").is_err());
     }
 
     #[test]
