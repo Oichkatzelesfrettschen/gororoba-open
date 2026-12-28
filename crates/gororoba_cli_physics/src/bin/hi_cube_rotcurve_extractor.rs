@@ -61,7 +61,12 @@ struct Cli {
     #[arg(long)]
     cube_manifest: Option<PathBuf>,
 
-    /// New output rotation curves CSV. Existing observations remain intact.
+    /// Count ring support on both signs and with spectral adjacency.
+    /// The output contains per-galaxy counts only.
+    #[arg(long)]
+    support_audit: bool,
+
+    /// New output CSV. Existing observations remain intact.
     #[arg(long)]
     out_csv: PathBuf,
 
@@ -239,8 +244,16 @@ fn estimate_rms(cube: &HiCube) -> Result<f64> {
 ///
 /// Returns a flat `[ny * nx]` array. Pixels with no unmasked emission are NaN.
 fn moment1_map(cube: &HiCube, threshold: f64) -> Vec<f64> {
-    let n_pix = cube.ny * cube.nx;
+    masked_moment(cube, threshold, false, false)
+}
 
+fn masked_moment(cube: &HiCube, threshold: f64, invert: bool, adjacent: bool) -> Vec<f64> {
+    let n_pix = cube.ny * cube.nx;
+    let signed = |i: usize| {
+        let x = f64::from(cube.data[i]);
+        if invert { -x } else { x }
+    };
+    let passes = |x: f64| x.is_finite() && x > threshold;
     let mut sum_tv = vec![0.0_f64; n_pix];
     let mut sum_t = vec![0.0_f64; n_pix];
 
@@ -248,8 +261,13 @@ fn moment1_map(cube: &HiCube, threshold: f64) -> Vec<f64> {
         let v = cube.v_km_s[ch];
         let base = ch * n_pix;
         for pix in 0..n_pix {
-            let t = cube.data[base + pix] as f64;
-            if t.is_finite() && t > threshold {
+            let i = base + pix;
+            let t = signed(i);
+            if passes(t)
+                && (!adjacent
+                    || (ch > 0 && passes(signed(i - n_pix)))
+                    || (ch + 1 < cube.n_ch && passes(signed(i + n_pix))))
+            {
                 sum_tv[pix] += t * v;
                 sum_t[pix] += t;
             }
@@ -509,14 +527,26 @@ fn main() -> Result<()> {
 
     let root = cli.cube_dir.canonicalize()?;
     let mut wtr = csv::Writer::from_writer(Vec::new());
-    wtr.write_record([
-        "name",
-        "r_kpc",
-        "v_obs_km_s",
-        "v_err_km_s",
-        "psf_flag",
-        "distance_mpc",
-    ])?;
+    if cli.support_audit {
+        wtr.write_record([
+            "name",
+            "positive",
+            "inverted",
+            "overlap",
+            "adjacent",
+            "inverted_adjacent",
+            "adjacent_overlap",
+        ])?;
+    } else {
+        wtr.write_record([
+            "name",
+            "r_kpc",
+            "v_obs_km_s",
+            "v_err_km_s",
+            "psf_flag",
+            "distance_mpc",
+        ])?;
+    }
 
     let mut n_ok = 0_usize;
     let mut n_skip = 0_usize;
@@ -549,6 +579,27 @@ fn main() -> Result<()> {
             estimate_rms(&cube).with_context(|| format!("estimating noise for {}", meta.name))?;
         let threshold = cli.sigma_clip * rms;
         anyhow::ensure!(threshold.is_finite(), "nonfinite mask threshold");
+        if cli.support_audit {
+            // All four selections share the same cube, threshold and ring grid.
+            // Identical center calculations provide exact keys before CSV rounding.
+            let support = |invert, adjacent| {
+                let map = masked_moment(&cube, threshold, invert, adjacent);
+                extract_rings(&map, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels)
+                    .into_iter()
+                    .map(|r| r.0.to_bits())
+                    .collect::<std::collections::HashSet<_>>()
+            };
+            let counts = |adjacent| {
+                let pos = support(false, adjacent);
+                let neg = support(true, adjacent);
+                (pos.len(), neg.len(), pos.intersection(&neg).count())
+            };
+            let (p, n, both) = counts(false);
+            let (pa, na, both_a) = counts(true);
+            wtr.serialize((&meta.name, p, n, both, pa, na, both_a))?;
+            n_ok += 1;
+            continue;
+        }
         let mom1 = moment1_map(&cube, threshold);
         let rings = extract_rings(&mom1, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels);
 
@@ -673,6 +724,25 @@ mod tests {
             .unwrap();
         drop(file);
         assert!(load_hi_cube(&path).is_err());
+    }
+
+    #[test]
+    fn adjacent_channels_follow_one_sightline_and_one_sign() {
+        let mut cube = make_cube(3, 2, 2, 0., 100.);
+        cube.data = vec![4., -5., 0., 5., 6., -5., 5., -6., 0., 0., 5., f32::INFINITY];
+        let p = masked_moment(&cube, 3., false, true);
+        let n = masked_moment(&cube, 3., true, true);
+        assert_eq!(p[0], 106.);
+        assert_eq!(p[2], 115.);
+        assert!(p[1].is_nan() && p[3].is_nan());
+        assert_eq!(n[1], 105.);
+        assert!(n[0].is_nan() && n[2].is_nan() && n[3].is_nan());
+        assert!(
+            masked_moment(&cube, 5., false, true)
+                .iter()
+                .all(|v| v.is_nan())
+        );
+        assert_eq!(moment1_map(&cube, 3.)[3], 100.);
     }
 
     #[test]

@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MIT
+title = "Sign reversal and spectral continuity in THINGS ring selection"
+inputs = "33 retained robust-weighted cubes, 34 catalog rows and 29 objects in the resulting radial tables"
+metadata_sha256 = "35946165172840f854c363d6423810615726d3114e49398eeb052d9017ec43a9"
+manifest_sha256 = "92fa603e371691c812f940bea4a751ff9eedbef8d52c3f29effaf4906b726bd2"
+command = "hi-cube-rotcurve-extractor --cube-dir data/external/things/cubes --cube-manifest data/external/things/things_cube_manifest.csv --meta-csv data/external/things/things_metadata.csv --support-audit --out-csv support.csv"
+method = """
+Use a fresh output file. Sum each count column over galaxies. All four
+masks share the RMS from the original cube and the same ring geometry.
+The inverted mask selects samples below minus three RMS. Its positive
+weights equal the negated intensity. The adjacent masks require at least
+one immediately neighboring channel at the same sky pixel to pass the
+same signed threshold. A pair keeps both members. Intersection refers to
+the galaxy and ring center. The contributing pixels and velocities can
+differ. A zero count records an empty selection, including an inclination
+outside 20 to 80 degrees. A missing cube produces a skip in the log.
+"""
+predictions = """
+After the positive extraction and before the controls, the recorded
+prediction sets at least half of positive ring keys in common with the
+inverted selection and fewer inverted rings after requiring adjacency.
+The same data motivate and test the diagnostic. The test measures
+selection sensitivity and leaves survey generalization open.
+"""
+positive = 3833
+inverted = 3726
+overlap = 3723
+adjacent = 2974
+inverted_adjacent = 1574
+adjacent_overlap = 1281
+interpretation = """
+A ring needs five surviving pixels. Even independent Gaussian noise
+gives probability 1-(1-p)^N of at least one positive excursion in N
+channels per pixel, p approximately 0.00135 at three sigma. With 100
+channels this probability is about 0.126. The union bound for a pair
+in independent channels is 99 p^2, about 0.00018. Wide rings offer many
+opportunities for a small support threshold. Real channels and pixels
+correlate. Negative samples include subtraction artifacts, absorption
+and sidelobes. Overlap estimates neither the false discovery rate nor
+the fraction of velocities attributable to noise.
+
+The old and corrected axes under the original mask produce the same
+3836 ring keys. The number of absolute speeds above c falls from 237
+to zero. With the symmetric edge estimator 867 of 3833 signed means
+remain negative. Requiring spectral adjacency changes 1709 of the 2974
+shared means by more than 10 km/s. Preserve the signed results. A disk
+extent or mass estimate requires spatial registration, independent beam
+counts, inclination and systemic checks, and side-specific consistency.
+"""
