@@ -207,8 +207,8 @@ a speed at or above light speed. Lesser unit errors can still pass.
 Ou et al. table 1 (https://arxiv.org/pdf/2303.12838) and the retained
 sigma_plus sigma_minus header place the upper error first. At 6.27 kpc
 the lower and upper errors are 1.00 and 1.28 km/s. The change preserves
-the mean 1.14 used by harmonic_halo/mw.rs. Its default source label
-remains Jiao2023. Track the actual input separately.
+the mean 1.14 used by harmonic_halo/mw.rs. Its metadata source label
+uses the catalog filename or an explicit custom source.
 """
 
 [filter_validation]
@@ -303,4 +303,35 @@ zero with standard deviation 5 km/s, v in km/s. Bounds -80 -35 35 80
 return 250.662827 K km/s against 100 sqrt(2 pi). A second subtraction
 of 9000 m/s fails closure. A raw export fails the kelvin integral.
 A native on-sky CSV remains untested.
+"""
+
+[interoperability]
+upstream = "https://github.com/salsa-telescope/salsa/tree/e1921b63eab84717719514f7e98244c8697d5526"
+legacy = "https://github.com/varenius/salsa/tree/b12912206f5f9e3925a6cdab24fda618e7bf2b7e/SalsaSpectrum/Example"
+finding = """
+src/fits.rs writes the first channel in CRVAL1. RESTFRQ records the atomic
+frequency rounded to nine significant digits. Use the CSV rest value
+1420405751.77 Hz and add VELOSYS once in m/s. SalsaSpectrum.m lines
+155-164 uses CRVAL1 as the Doppler reference and subtracts VELO-LSR in
+km/s. At 1420.4 MHz in a 2.5 MHz band with zero correction these formulas
+give +1.214 and -264.060 km/s respectively. Adding +10 km/s separates the
+two values by a further 20 km/s. This is source arithmetic. Compare paired
+native exports before interpreting an observed discrepancy. Older GNU
+Radio exports use a different pixel offset. The fits feature reads current
+Galactic exports only and rejects that older format.
+"""
+
+[consumer_policy]
+qualification = """
+A positional join uses galaxy identifiers and Table 1 positions. It does
+not qualify velocities. Pass --out-csv with a fresh path when extracting.
+The retained RO cubes have elliptical CLEAN beams with major axes from
+4.85 to 13.74 arcsec in AIPS HISTORY. Walter et al. (2008) Tables 3-5
+use residual-scaled, blanked, primary-beam corrected natural weighting
+for global spectra and two 20 percent crossings for systemic velocity.
+The metadata generator computes the flux centroid. Preserve its estimator
+identity. Treat current extraction as diagnostic until spatial, mask and
+velocity conventions pass an independent comparison. The stacking-hi
+command skips unknown stellar masses unless --allow-fiducial-mass selects
+the 1e11 solar mass sensitivity model.
 """

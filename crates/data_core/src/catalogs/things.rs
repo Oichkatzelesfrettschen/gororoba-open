@@ -479,11 +479,11 @@ pub fn build_things_hi_metadata(
             let channel_width_km_s = spectrum
                 .map(ThingsHiSpectrum::channel_width_km_s)
                 .filter(|value| value.is_finite() && *value > 0.0)
-                .unwrap_or(5.2);
+                .unwrap_or(f64::NAN);
             let v_sys_km_s = spectrum
                 .map(ThingsHiSpectrum::systemic_velocity_km_s)
                 .filter(|value| value.is_finite())
-                .unwrap_or(0.0);
+                .unwrap_or(f64::NAN);
             HiCubeMetadata {
                 name: galaxy.name.clone(),
                 ra_deg: galaxy.ra_hours * 15.0,

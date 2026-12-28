@@ -28,6 +28,12 @@ pub struct Spectrum<'a> {
     delta_hz: f64,
 }
 
+/// Positive correction increases radio recession velocity. The start of
+/// the passband sets the frequency grid, never the atomic reference.
+pub fn radio_vlsr_km_s(hz: f64, correction_mps: f64) -> f64 {
+    C_KM_S * ((HI_HZ - hz) / HI_HZ) + correction_mps / 1000.0
+}
+
 fn number(value: &str) -> Result<f64, &'static str> {
     value
         .parse::<f64>()
@@ -87,7 +93,7 @@ impl<'a> Spectrum<'a> {
             if fields.next().is_some() {
                 return Err("extra column");
             }
-            let expected = 1000.0 * C_KM_S * ((HI_HZ - frequency_hz) / HI_HZ) + correction;
+            let expected = 1000.0 * radio_vlsr_km_s(frequency_hz, correction);
             // The correction rounds to 0.01 m/s, each velocity to 0.0001 m/s.
             if (velocity - expected).abs() > 0.005051 {
                 return Err("frequency and LSR velocity disagree");
@@ -201,6 +207,9 @@ impl<'a> Spectrum<'a> {
     }
 }
 
+#[cfg(feature = "fits")]
+pub mod fits;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -217,6 +226,16 @@ mod tests {
             writeln!(result, "{f},{y},{v:.4}").unwrap();
         }
         result
+    }
+
+    #[test]
+    fn rest_frequency_and_correction_sign_are_independent_of_band_origin() {
+        for offset in [-12000., 0., 10000.] {
+            let v = radio_vlsr_km_s(1_420_400_000., offset);
+            assert!((v - (1.2139751363 + offset / 1000.)).abs() < 1e-9);
+            let legacy = -C_KM_S * 1_250_000. / 1_419_150_000. - offset / 1000.;
+            assert!((legacy - v).abs() > 240.);
+        }
     }
 
     #[test]

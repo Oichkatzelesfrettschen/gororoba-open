@@ -6,7 +6,7 @@
 //! averaging.
 //!
 //! Output CSV (name,r_kpc,v_obs_km_s,v_err_km_s,psf_flag) is compatible with
-//! harmonic-halo-stacking-manga and parse_manga_rotcurves().
+//! harmonic-halo stacking-hi and parse_hi_rotcurves(). Distance follows the flag.
 //!
 //! Algorithm:
 //!   1. Read cube data and WCS velocity axis from FITS header.
@@ -18,11 +18,12 @@
 //!
 //! Usage:
 //!   hi-cube-rotcurve-extractor \
-//!     --cube-dir data/external/things/ \
+//!     --cube-dir data/external/things/cubes \
+//!     --cube-manifest data/external/things/things_cube_manifest.csv \
 //!     --meta-csv data/external/things/things_metadata.csv \
-//!     --out-csv data/external/things/things_rotcurves.csv
+//!     --out-csv things_optical.csv
 //!
-//! Reference: E-193, C-1375
+//! Reference: E-193
 //! THINGS: Walter et al. (2008), AJ 136, 2563
 //! de Blok et al. (2008), AJ 136, 2648 (THINGS rotation curves)
 //! LITTLE THINGS: Hunter et al. (2012), AJ 144, 134
@@ -61,7 +62,7 @@ struct Cli {
     cube_manifest: Option<PathBuf>,
 
     /// New output rotation curves CSV. Existing observations remain intact.
-    #[arg(long, default_value = "data/external/things/things_rotcurves.csv")]
+    #[arg(long)]
     out_csv: PathBuf,
 
     /// Sigma-clipping threshold for moment-1 mask (T > sigma_clip * rms).
@@ -154,6 +155,10 @@ fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
     anyhow::ensure!(
         ctype.trim() != "VELO-HEL" || velref == Some(258),
         "legacy VELO-HEL needs explicit radio VELREF 258"
+    );
+    anyhow::ensure!(
+        frame.is_some() || velref.is_some() || ctype.trim().ends_with("-HEL"),
+        "missing spectral reference frame"
     );
     let units = optional_string(&mut fptr, "CUNIT3")?;
     let rest = if ctype.trim() == "FREQ" {
@@ -430,7 +435,7 @@ fn load_cube_manifest(path: &Path) -> Result<HashMap<String, PathBuf>> {
     let mut map = HashMap::new();
     for row in reader.records() {
         let row = row?;
-        let key = row.get(key_idx).unwrap_or("").trim();
+        let key = things_name_key(row.get(key_idx).unwrap_or(""));
         let filename = row.get(filename_idx).unwrap_or("").trim();
         anyhow::ensure!(
             !key.is_empty() && !filename.is_empty(),
@@ -446,8 +451,7 @@ fn load_cube_manifest(path: &Path) -> Result<HashMap<String, PathBuf>> {
             "manifest requires a FITS basename"
         );
         anyhow::ensure!(
-            map.insert(key.to_string(), PathBuf::from(filename))
-                .is_none(),
+            map.insert(key, PathBuf::from(filename)).is_none(),
             "duplicate galaxy key"
         );
     }
@@ -461,9 +465,7 @@ fn resolve_cube_path(
 ) -> Option<PathBuf> {
     if let Some(manifest) = manifest {
         let key = things_name_key(galaxy_name);
-        if let Some(relative) = manifest.get(&key) {
-            return Some(cube_dir.join(relative));
-        }
+        return manifest.get(&key).map(|relative| cube_dir.join(relative));
     }
     find_fits_file(cube_dir, galaxy_name)
 }
@@ -473,6 +475,14 @@ fn resolve_cube_path(
 fn main() -> Result<()> {
     env_logger::init();
     let cli = Cli::parse();
+    anyhow::ensure!(
+        cli.sigma_clip.is_finite()
+            && cli.sigma_clip > 0.0
+            && cli.max_r_arcsec.is_finite()
+            && cli.max_r_arcsec >= 0.0
+            && cli.min_ring_pixels > 0,
+        "invalid extraction thresholds"
+    );
 
     eprintln!("Loading metadata from {}...", cli.meta_csv.display());
     let metas = parse_hi_cube_metadata(&cli.meta_csv).map_err(|e| anyhow::anyhow!(e))?;
@@ -653,6 +663,20 @@ mod tests {
         let cube = make_cube(1, 3, 3, 0.001, 50.0);
         let mom1 = moment1_map(&cube, 1_000.0);
         assert!(mom1.iter().all(|v| v.is_nan()));
+    }
+
+    #[test]
+    fn supplied_manifest_is_exhaustive() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("NGC_925.FITS"), []).unwrap();
+        assert!(resolve_cube_path(dir.path(), Some(&HashMap::new()), "NGC 925").is_none());
+        let list = dir.path().join("manifest.csv");
+        std::fs::write(
+            &list,
+            "galaxy_key,filename\nNGC925,a.FITS\nNGC_925,b.FITS\n",
+        )
+        .unwrap();
+        assert!(load_cube_manifest(&list).is_err());
     }
 
     #[test]
