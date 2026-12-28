@@ -166,12 +166,29 @@ result = """
 All seven favor zero additional shift. At zero the RMS spans 0.36 to
 1.26 percent of peak. The minimum correlation is 0.99981 rounded to
 five places. The area ratio in alignment.csv uses the full padded
-CAR range 58..240. hips_profiles.csv and car_profiles.csv preserve
+CAR range 58 through 240 inclusive. hips_profiles.csv and car_profiles.csv preserve
 the two aligned reductions before spectral smoothing. Recompute the
 nonzero shifts with the extra end planes in the source cube.
-At W=4 and F=6, the CAR comparison to Brage gives r=0.99660, with
+At W=4 and F=6, the CAR comparison to Brage gives r about 0.997, with
 survey maxima at -40 and -2 km/s. The latter moves one grid bin from
 the HiPS result. These controls support the adopted velocity mapping
 and approximate survey scale on the tested field. They share HI4PI
 observations and leave the receiver calibration open.
+"""
+residuals = """
+Full-range RMS includes quiet channels. As an exploratory check,
+residuals.csv compares HiPS minus CAR on the emission window
+[-100,30], the negative window [-90,-30] in km/s and CAR samples
+at or above half of each CAR peak. Normalize by the full CAR peak.
+The central 6 degree RMS rises from 0.84 percent overall to 1.12
+percent on emission and 1.67 percent on the bright subset. The latter
+has a signed mean of +1.42 percent. The largest central discrepancy
+is +1.94 K at zero-based CAR plane 142. The 130 degree control reaches
++2.46 K (4.60 percent) at plane 138 and 2.40 percent RMS on its
+bright subset. HiPS exceeds CAR on all seven bright subsets at every
+selected sample. The full-band 2 percent criterion applies to the
+original RMS statistic. It supplies no pointwise or bright-region
+bound. Distinguish smoothing and calibration with native beam maps
+and independently calibrated data. Quoted correlation digits identify
+a reduction, with physical precision limited by the response model.
 """
