@@ -14,6 +14,11 @@ same signed threshold. A pair keeps both members. Intersection refers to
 the galaxy and ring center. The contributing pixels and velocities can
 differ. A zero count records an empty selection, including an inclination
 outside 20 to 80 degrees. A missing cube produces a skip in the log.
+The negative_means column counts negative signed ring means on the
+positive mask. shifts_gt_10_km_s counts absolute changes above 10 km/s
+between the positive single and adjacent selections at the same radius.
+The comparisons precede rounding. Match the cube hashes below to files
+under data/external/things before comparing totals.
 """
 predictions = """
 After the positive extraction and before the controls, the recorded
@@ -39,11 +44,55 @@ correlate. Negative samples include subtraction artifacts, absorption
 and sidelobes. Overlap estimates neither the false discovery rate nor
 the fraction of velocities attributable to noise.
 
-The old and corrected axes under the original mask produce the same
-3836 ring keys. The number of absolute speeds above c falls from 237
-to zero. With the symmetric edge estimator 867 of 3833 signed means
+The threshold depends on negative edge samples. A baseline offset or
+varying noise across the field invalidates a symmetric noise model.
+Adjacency can only remove support. Its reduction alone follows largely
+from that subset relation. The observed overlap changes from 3723/3833
+to 1281/2974. One two-channel sidelobe spanning five pixels can still
+satisfy the test. A ring with bright emission and an unrelated negative
+patch can enter both sets. The Gaussian pair bound concerns one pixel,
+whereas the counts concern entire rings.
+
+With the symmetric edge estimator 867 of 3833 signed means
 remain negative. Requiring spectral adjacency changes 1709 of the 2974
 shared means by more than 10 km/s. Preserve the signed results. A disk
 extent or mass estimate requires spatial registration, independent beam
 counts, inclination and systemic checks, and side-specific consistency.
 """
+negative_means = 867
+shifts_gt_10_km_s = 1709
+
+[cube_sha256]
+"cubes/DDO154_RO_CUBE_THINGS.FITS" = "ebcf309b27bd8cdbe0fe7239ec7dcbf8972402a27acaec0cd22f91c8b247f0ad"
+"cubes/DDO53_RO_CUBE_THINGS.FITS" = "c79e970641c5a2a6313967f2982936fe18d7ffa9a50d9a5d9920243866f22444"
+"cubes/HO_II_RO_CUBE_THINGS.FITS" = "fbbcfb109870b4ed6238693e993816cc3381e5a84182eff91ba106d39b35f6e4"
+"cubes/HO_I_RO_CUBE_THINGS.FITS" = "0e26a50082301e334bf88425e6c65d1fe568fd645c661842c2abb41bfa768f29"
+"cubes/M81_DWA_RO_CUBE_THINGS.FITS" = "e36baea131b10a20a1aac38c716bc0999b1cf014b070b5399c881650d770ce6d"
+"cubes/M81_DWB_RO_CUBE_THINGS.FITS" = "0ba42a56250aef787773c4a0fa586cb2c17183156edd50977750c580027133e3"
+"cubes/NGC_1569_RO_CUBE_THINGS.FITS" = "aba91885d2d39744da8c79b87c038e67809bca85398aa15a63b865d1551dff94"
+"cubes/NGC_2366_RO_CUBE_THINGS.FITS" = "c6971b97269b4e86685da2a51da3389b881385db964776602e23128e674268ed"
+"cubes/NGC_2403_RO_CUBE_THINGS.FITS" = "dc655d41727067bc907aee1398be8d94a2592316679881dde1070d2a335e65fc"
+"cubes/NGC_2841_RO_CUBE_THINGS.FITS" = "aefe0a429598b3451c8aadc75929ef7187491512b5df84d828c24678eb7dbf10"
+"cubes/NGC_2903_RO_CUBE_THINGS.FITS" = "0060d0c3d1996291382b9dc4504dfec1ece728ca7ab649c1c4b098883c494218"
+"cubes/NGC_2976_RO_CUBE_THINGS.FITS" = "6c9e3e1f99826e0c5fd7cc4ce9f67d2978a5421d7325bbcfacb5865f23e9438f"
+"cubes/NGC_3031_RO_CUBE_THINGS.FITS" = "fb571ed1330220438b80489f480d345ac53a838030061c92bfe22d5181f309a6"
+"cubes/NGC_3077_RO_CUBE_THINGS.FITS" = "5b7bba00c1d5a75096b751e20ab9641114b0a4cef7f8c6d380ca52f84c3fe4c1"
+"cubes/NGC_3184_RO_CUBE_THINGS.FITS" = "d0cfb199e3b35d723325b0e9990426ba4d5e9e84f380a0371cc78f1ed8f41f4b"
+"cubes/NGC_3198_RO_CUBE_THINGS.FITS" = "0077136d4fd8c386cfda4e896e65a4ffd42d046a933ddf1f9158d851911d6883"
+"cubes/NGC_3351_RO_CUBE_THINGS.FITS" = "e4e899532118c700138a2cc2c975f047e9f64947cd740c08c2a067edf9f5ebb8"
+"cubes/NGC_3521_RO_CUBE_THINGS.FITS" = "c7a2433b1fcc092d52691ab5066b0efadce2813e76d6713634d235499fbb61b1"
+"cubes/NGC_3621_RO_CUBE_THINGS.FITS" = "197066322681941f5ece4a89ccef35b2988058b21a5ccbb74efae64083492856"
+"cubes/NGC_3627_RO_CUBE_THINGS.FITS" = "c8eb6de29924086f9d66060f70693d487f9804ca05cb8a7caf0249b023d01280"
+"cubes/NGC_4214_RO_CUBE_THINGS.FITS" = "63126f22b949e025f96dd56a90bf891adc40fc28ea574a90e6e505a9a5a648c2"
+"cubes/NGC_4449_RO_CUBE_THINGS.FITS" = "c6c1906f8213821363b2892207f253a83cbae61761515e339380bbd36020fc47"
+"cubes/NGC_4736_RO_CUBE_THINGS.FITS" = "91c99a2b4a448c916f95fe3c953a44f0c2430e8f6fe70bf912289c68dcafdeca"
+"cubes/NGC_4826_RO_CUBE_THINGS.FITS" = "6884f5b4c1cc848904fba905c889050bbb916e35a0f64a66d0d98ab3135bd31d"
+"cubes/NGC_5055_RO_CUBE_THINGS.FITS" = "2df0e2d72fc48c0077bfeaefc1d194c0291b209602b7a4c868cd303254a51b46"
+"cubes/NGC_5194_RO_CUBE_THINGS.FITS" = "5f27970abb5f0ba978154fa2431a9dce5075f981a6b193c045c8a5a506a71f99"
+"cubes/NGC_5236_RO_CUBE_THINGS.FITS" = "c9eee4b9e7042025534812ca16baba141331bb46eb9b436695e55d226bcbec0a"
+"cubes/NGC_5457_RO_CUBE_THINGS.FITS" = "0ed5d38fa54b8c2649cc176cac5f917af7d64ff3e17922e9aec6a8e7dde94402"
+"cubes/NGC_628_RO_CUBE_THINGS.FITS" = "2e3fa7b1ac45984a44b9c5f392d019ce5f01789fde18928ab208066055ded0e6"
+"cubes/NGC_6946_RO_CUBE_THINGS.FITS" = "e2ac6e162949b99d6d82ebd362e897af46fdd8a39e4c50b2ea85d1b450e4a1d9"
+"cubes/NGC_7331_RO_CUBE_THINGS.FITS" = "43072b9d6fa0f2e7d86e122953eac746b6c78c40b9285844e37b939013453801"
+"cubes/NGC_7793_RO_CUBE_THINGS.FITS" = "88a719b6e6a0b80737df0fb57a8d721c3b4ac68bf3355b10d3b0c7835d14101f"
+"cubes/NGC_925_RO_CUBE_THINGS.FITS" = "85677c6e217b9ff59797569d4f72c11cf4408e528cb76f07d2d53b38fb164b19"

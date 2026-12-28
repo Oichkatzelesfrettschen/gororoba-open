@@ -536,6 +536,8 @@ fn main() -> Result<()> {
             "adjacent",
             "inverted_adjacent",
             "adjacent_overlap",
+            "negative_means",
+            "shifts_gt_10_km_s",
         ])?;
     } else {
         wtr.write_record([
@@ -582,21 +584,52 @@ fn main() -> Result<()> {
         if cli.support_audit {
             // All four selections share the same cube, threshold and ring grid.
             // Identical center calculations provide exact keys before CSV rounding.
-            let support = |invert, adjacent| {
+            let support = |invert, adjacent| -> Result<HashMap<u64, f64>> {
                 let map = masked_moment(&cube, threshold, invert, adjacent);
-                extract_rings(&map, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels)
-                    .into_iter()
-                    .map(|r| r.0.to_bits())
-                    .collect::<std::collections::HashSet<_>>()
+                let mut values = HashMap::new();
+                for (r, v, err, _) in
+                    extract_rings(&map, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels)
+                {
+                    anyhow::ensure!(
+                        r.is_finite()
+                            && r > 0.
+                            && v.is_finite()
+                            && v.abs() < data_core::catalogs::hi_cube::hi_spectral::C_KM_S
+                            && err.is_finite(),
+                        "invalid ring in support audit"
+                    );
+                    anyhow::ensure!(
+                        values.insert(r.to_bits(), v).is_none(),
+                        "duplicate ring center"
+                    );
+                }
+                Ok(values)
             };
-            let counts = |adjacent| {
-                let pos = support(false, adjacent);
-                let neg = support(true, adjacent);
-                (pos.len(), neg.len(), pos.intersection(&neg).count())
-            };
-            let (p, n, both) = counts(false);
-            let (pa, na, both_a) = counts(true);
-            wtr.serialize((&meta.name, p, n, both, pa, na, both_a))?;
+            let p = support(false, false)?;
+            let n = support(true, false)?;
+            let pa = support(false, true)?;
+            let na = support(true, true)?;
+            let both = p.keys().filter(|key| n.contains_key(*key)).count();
+            let both_a = pa.keys().filter(|key| na.contains_key(*key)).count();
+            let negative = p.values().filter(|v| **v < 0.).count();
+            let mut shifts = 0usize;
+            for (key, v) in &pa {
+                let original = p
+                    .get(key)
+                    .context("adjacent ring lacks single-channel support")?;
+                shifts += usize::from((v - original).abs() > 10.);
+            }
+            wtr.serialize((
+                &meta.name,
+                p.len(),
+                n.len(),
+                both,
+                pa.len(),
+                na.len(),
+                both_a,
+                negative,
+                shifts,
+            ))?;
             n_ok += 1;
             continue;
         }
@@ -640,7 +673,7 @@ fn main() -> Result<()> {
     let mut output = std::fs::File::create_new(&cli.out_csv)?;
     std::io::Write::write_all(&mut output, &bytes)?;
     eprintln!(
-        "\nDone: {} extracted, {} skipped. Output: {}",
+        "\nDone: {} output galaxies, {} skipped. Output: {}",
         n_ok,
         n_skip,
         cli.out_csv.display()
