@@ -66,7 +66,9 @@ spectra = """
 Use least squares on raw sidebands [-200,-120] and [60,140] km/s.
 Refit the quadratic after rejecting residuals beyond four scaled MADs
 (1.4826) from the retained median until the mask stabilizes. Reconsider
-all sideband bins each pass. Retain 493 bins. Subtract, without switching.
+all sideband bins each pass. Each degree (raw1 linear, raw2 quadratic, raw3 cubic)
+starts from both intervals and refits its own mask. Each retains 493
+bins. Subtract the fit from every raw channel without switching.
 For each input integrate a unit Gaussian across its midpoint cells,
 normalize the weights and sample every 2 km/s. Kernel FWHM equals
 sqrt(W^2-R^2), W=4 or 6 km/s, R=1.49 km/s for HI4PI and one native
@@ -91,9 +93,26 @@ the sky axis by -20,+20 km/s gives 0.26578 and 0.23104. The two pairs
 of maxima (Brage, survey) are (-42,-40) and (-4,-4) km/s. Full-window
 r stays above 0.996 at 6 degrees over the three baseline degrees and
 both widths. The two highest Brage bins around -42 differ by only
-0.21% of peak. The 2 km/s peak difference supplies weak evidence for
-a physical offset. The 7 degree model also fits closely. Neither the
+0.20% of peak. The 2 km/s peak difference supplies weak evidence for
+a physical offset. At W=4 and 6 the 7 degree model scores 0.996386
+and 0.997452, above 0.996152 and 0.997114 at 6 degrees. The best
+width stays unbracketed. Control beams overlap in their tails. Both
+longitude controls clear 0.8 yet their negative-window peaks at -52
+and -32 miss the Brage peak by 10 km/s. Neither the
 beam width nor absolute flux follows from a correlation.
+"""
+center = """
+Exploratory receiver sensitivity in center.csv. Native channel 4096
+has power 11.346 between 17.083 and 17.429 at the band center. Its
+velocity is +12.274 km/s. Zero its smoothing weight and renormalize
+(minimum retained weight 0.9252). The +12 and +14 km/s samples change
+from -0.196 and -0.038 to +0.279 and +0.248. Local-window correlation
+rises from 0.99589 to 0.99835. Dropping the two output bins instead
+gives 0.99792. Both tests preserve both peak pairs. From +16 to +30,
+unmasked Brage power stays at 3.4 to 5.3 percent of peak while HI4PI
+falls to 0.12 percent. Retain the dip and floor as residuals. The
+single center bin explains the sign change. Its physical cause and
+the positive wing require separate evidence.
 """
 structure = """
 Exploratory after looking at the profile. Count interior peaks above
@@ -114,7 +133,9 @@ matches 38 despite hips_hierarchy=median. This result covers one
 transition and footprint. With finer pixel centers rather than shared
 parent weights, the largest absolute change divided by the maximum
 finer beam value is 0.00004192. Compare pooling.csv child_beam to
-subpixels.csv parent. Both normalize within the shared patch, which
+subpixels.csv parent. The child_shared_weights column instead uses
+the mean of four child samples with the parent weight, giving a peak-
+relative difference of 6.57e-10. All normalize on the same patch, which
 covers 99.938% of the truncated 6 degree kernel. This tests reduction
 stability on the same data. Independent dates, dishes and calibrated
 paired spectra remain separate tests.
