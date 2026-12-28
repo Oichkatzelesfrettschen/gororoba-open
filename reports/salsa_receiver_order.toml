@@ -19,7 +19,7 @@ cargo clippy --locked -p data_core --example salsa_cycles --example salsa_recove
 cargo run --locked --release -p data_core --example salsa_cycles -- 2101 2000000 32
 cargo run --locked --release -p data_core --example salsa_cycles -- 87942 2000000 48
 
-Each command prints a ratio table followed by a separate
+Each cargo run command prints a ratio table followed by a separate
 injection table. The first argument seeds the generator. The other two
 arguments set the number of independent 30-cycle integrations in each
 test. The ratio simulation uses separate streams for the two grids.
@@ -57,10 +57,14 @@ sums. It tests processing order with far greater precision in the model.
 The held-out 512-channel standard error falls from 0.001112 K for A to
 0.0000271 K for A-aB. The two statistics estimate different quantities.
 The 512-channel means for A and B are 0.123295 K and 0.003991 K.
-The 8192-channel means are 1.996969 K and 0.075472 K. All six held-out
+The 8192-channel means are 1.996969 K and 0.075472 K. The paired means
+are 0.119302 K and 1.921013 K, respectively. All six held-out
 means fall within 2.28 simulated standard errors of their targets.
 The recorded test uses five standard errors and a mean ratio above 20.
-The example prints all estimates, including failures on other seeds.
+Both recorded seeds meet those criteria. A positive two-standard-error
+fluctuation shared by both 512-channel estimates can lower their ratio
+below 20. The criterion applies to these draws only. Use the paired
+contrast for precision and retain all estimates on other seeds.
 
 Shape mechanism
 
