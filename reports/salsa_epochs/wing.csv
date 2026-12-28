@@ -1,0 +1,10 @@
+file,degree,edge,car_edge,delta
+example-spectrum01.txt,1,49,41,8
+example-spectrum01.txt,2,53,41,12
+example-spectrum01.txt,3,45,41,4
+example-spectrum02.txt,1,31,29,2
+example-spectrum02.txt,2,39,29,10
+example-spectrum02.txt,3,31,29,2
+example-spectrum03.txt,1,27,25,2
+example-spectrum03.txt,2,27,25,2
+example-spectrum03.txt,3,27,25,2

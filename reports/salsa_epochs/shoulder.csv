@@ -1,0 +1,13 @@
+file,degree,width,prominence_fraction,peak_kms
+Observe-1_spectrum_11091.fits,1,4,0.031470193,-74
+Observe-1_spectrum_11091.fits,1,6,0.01551277081,-74
+Observe-1_spectrum_11091.fits,2,4,0.03400106081,-74
+Observe-1_spectrum_11091.fits,2,6,0.0172672918,-74
+Observe-1_spectrum_11091.fits,3,4,0.03392701421,-74
+Observe-1_spectrum_11091.fits,3,6,0.01718667336,-74
+example-spectrum16.txt,1,4,0.07386198774,-72
+example-spectrum16.txt,1,6,0.03183103909,-72
+example-spectrum16.txt,2,4,0.07656547457,-72
+example-spectrum16.txt,2,6,0.03319409741,-72
+example-spectrum16.txt,3,4,0.07807938639,-72
+example-spectrum16.txt,3,6,0.03450109863,-72
