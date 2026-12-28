@@ -5,10 +5,7 @@
 //! 1. Traditional DFT stacking (via stack_residuals) -> stack_csv
 //! 2. PCA eigenmode stacking (via eigenmode_stack) -> eigen_csv
 //!
-//! For THINGS/LITTLE-THINGS galaxies lacking stellar mass data, falls back
-//! to a fiducial M_star = 1e11 Msun.
-//!
-//! Reference: E-195 (HI eigenmode stacking)
+//! A fixed stellar mass defines a separate sensitivity run.
 
 use clap::Args;
 use cosmology_core::{
@@ -38,6 +35,10 @@ pub struct Cli {
     /// HiCubeMetadata CSV (name, ra_deg, dec_deg, distance_mpc, inclination_deg, ...).
     #[arg(long, default_value = "data/external/things/things_metadata.csv")]
     meta_csv: PathBuf,
+
+    /// Use 1e11 solar masses where a measured mass is missing (sensitivity run).
+    #[arg(long)]
+    allow_fiducial_mass: bool,
 
     /// Cayley-Dickson dimension.
     #[arg(long, default_value_t = 16)]
@@ -132,6 +133,12 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         cli.rotcurves.display()
     );
     let rotcurves = parse_hi_rotcurves(&cli.rotcurves).map_err(|e| anyhow::anyhow!(e))?;
+    anyhow::ensure!(
+        rotcurves
+            .iter()
+            .all(|curve| curve.points.iter().all(|p| p.v_circ_km_s >= 0.)),
+        "signed ring estimates require orientation and mask qualification before stacking"
+    );
     eprintln!("  Loaded {} galaxies", rotcurves.len());
 
     eprintln!("Loading HI metadata from {}...", cli.meta_csv.display());
@@ -143,10 +150,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     // Try to load stellar masses from the same meta CSV
     let stellar_masses = try_load_stellar_masses(&cli.meta_csv);
     eprintln!(
-        "  Stellar masses found for {}/{} galaxies (fiducial {:.0e} Msun for rest)",
+        "  Stellar masses found for {}/{} galaxies. Fiducial sensitivity enabled: {}",
         stellar_masses.len(),
         metadata.len(),
-        FIDUCIAL_M_STAR_MSUN
+        cli.allow_fiducial_mass
     );
 
     // Build a map for quick rotation curve lookup by name
@@ -165,10 +172,14 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         };
 
         // Determine log10(M_halo) via SMHM
-        let log_ms = stellar_masses
-            .get(*name)
-            .copied()
-            .unwrap_or_else(|| FIDUCIAL_M_STAR_MSUN.log10());
+        let log_ms = match stellar_masses.get(*name) {
+            Some(value) => *value,
+            None if cli.allow_fiducial_mass => FIDUCIAL_M_STAR_MSUN.log10(),
+            None => {
+                eprintln!("  [skip] {name}: missing stellar mass");
+                continue;
+            }
+        };
         let log_m200 = moster2013_log_m200(log_ms);
         if !log_m200.is_finite() || log_m200 < 10.0 {
             skipped_smhm += 1;

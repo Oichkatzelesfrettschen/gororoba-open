@@ -1,15 +1,8 @@
-//! Gaia DR3 Milky Way rotation curve parser (Jiao et al. 2023).
+//! Milky Way circular speeds from stellar tracers.
 //!
-//! Parses the Milky Way circular velocity profile derived from Gaia DR3
-//! astrometry. This is the most precise single-galaxy rotation curve
-//! available, with sub-km/s errors from 5-25 kpc.
-//!
-//! The VizieR table (J/ApJ/946/73/table1) has columns:
-//!   R(kpc)  V_c(km/s)  eV_lo(km/s)  eV_hi(km/s)
-//!
-//! where eV_lo and eV_hi are asymmetric 1-sigma uncertainties.
-//!
-//! Reference: Jiao, Hammer, Wang et al., ApJ 946 (2023) 73.
+//! Jiao et al. (2023, A&A 678 A208) supply symmetric errors.
+//! Ou et al. (2024, Table 1) list positive then negative errors.
+//! Named Cepheid rows carry a separate radial uncertainty.
 
 use std::path::Path;
 
@@ -51,6 +44,21 @@ pub struct MwRotationCurve {
 pub fn parse_mw_rotation_curve(path: &Path, source: &str) -> Result<MwRotationCurve, String> {
     let content = std::fs::read_to_string(path).map_err(|e| format!("read error: {e}"))?;
 
+    let ou = source.eq_ignore_ascii_case("Ou2024");
+    let mut upper_first = ou;
+    let mut lower_first = false;
+    for header in content
+        .lines()
+        .filter(|line| line.trim_start().starts_with('#'))
+    {
+        for pair in header.split_whitespace().collect::<Vec<_>>().windows(2) {
+            upper_first |= pair == ["sigma_plus", "sigma_minus"];
+            lower_first |= pair == ["sigma_minus", "sigma_plus"] || pair == ["eV_lo", "eV_hi"];
+        }
+    }
+    if upper_first && lower_first {
+        return Err("conflicting velocity uncertainty order".into());
+    }
     let mut points = Vec::new();
     for line in content.lines() {
         let line = line.trim();
@@ -84,11 +92,11 @@ pub fn parse_mw_rotation_curve(path: &Path, source: &str) -> Result<MwRotationCu
             err_lo = verr;
             err_hi = verr;
         } else if ncols >= 4 {
-            // R V_c sigma+ sigma- [N_star] (Ou 2024)
             r = pfo(0);
             v_c = pfo(1);
-            err_lo = pfo(2).abs();
-            err_hi = pfo(3).abs();
+            let (lo, hi) = if upper_first { (3, 2) } else { (2, 3) };
+            err_lo = pfo(lo).abs();
+            err_hi = pfo(hi).abs();
         } else {
             // R V_c sigma (Jiao 2023)
             r = pfo(0);
@@ -168,6 +176,29 @@ mod tests {
         // Symmetric: lo == hi
         assert!((curve.points[0].v_err_lo_km_s - 2.2).abs() < 1e-10);
         assert!((curve.points[0].v_err_hi_km_s - 2.2).abs() < 1e-10);
+    }
+
+    #[test]
+    fn ou_table_lists_positive_uncertainty_first() {
+        let path = write_temp(
+            "# R_kpc  v_c_km_s  sigma_plus  sigma_minus  N_star\n6.27 231.07 1.28 1.00 764\n",
+        );
+        let curve = parse_mw_rotation_curve(&path, "Ou2024").unwrap();
+        let p = &curve.points[0];
+        assert!((p.v_err_lo_km_s - 1.00).abs() < 1e-12);
+        assert!((p.v_err_hi_km_s - 1.28).abs() < 1e-12);
+        assert!((p.v_err_sym_km_s() - 1.14).abs() < 1e-12);
+    }
+
+    #[test]
+    fn ou_schema_survives_header_loss_and_rejects_inversion() {
+        let path = write_temp("6.27 231.07 1.28 1.00 764\n");
+        assert_eq!(
+            parse_mw_rotation_curve(&path, "Ou2024").unwrap().points[0].v_err_lo_km_s,
+            1.
+        );
+        let reverse = write_temp("# sigma_minus sigma_plus\n6.27 231.07 1 2\n");
+        assert!(parse_mw_rotation_curve(&reverse, "Ou2024").is_err());
     }
 
     #[test]

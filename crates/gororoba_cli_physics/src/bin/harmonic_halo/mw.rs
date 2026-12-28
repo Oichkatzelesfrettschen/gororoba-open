@@ -30,6 +30,10 @@ pub struct Cli {
     )]
     gaia: PathBuf,
 
+    /// Source label for a custom table. Known catalog filenames supply their own label.
+    #[arg(long)]
+    source: Option<String>,
+
     /// MW halo virial mass in solar masses.
     #[arg(long, default_value_t = 1.0e12)]
     m200: f64,
@@ -57,7 +61,22 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         "Loading Gaia MW rotation curve from {}...",
         cli.gaia.display()
     );
-    let curve = parse_mw_rotation_curve(&cli.gaia, "Jiao2023").map_err(|e| anyhow::anyhow!(e))?;
+    let source = match cli.gaia.file_name().and_then(|s| s.to_str()) {
+        Some("jiao2023_table1.dat") => "Jiao2023",
+        Some("ou2024_rotation_curve.dat") => "Ou2024",
+        Some("mroz2019_cepheids.txt") => "Mroz2019",
+        _ => cli
+            .source
+            .as_deref()
+            .filter(|s| !s.trim().is_empty())
+            .ok_or_else(|| anyhow::anyhow!("custom MW table requires --source"))?,
+    };
+    anyhow::ensure!(
+        cli.source.as_deref().is_none_or(|s| s == source),
+        "conflicting MW source"
+    );
+    let curve = parse_mw_rotation_curve(&cli.gaia, source).map_err(|e| anyhow::anyhow!(e))?;
+    eprintln!("Stellar source: {}", curve.source);
     eprintln!(
         "  {} data points, R = {:.1} -- {:.1} kpc",
         curve.points.len(),

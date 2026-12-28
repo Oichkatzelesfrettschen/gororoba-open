@@ -1,0 +1,343 @@
+# SPDX-License-Identifier: MIT
+title = "Single-dish hydrogen spectra and the velocity conventions of galaxy cubes"
+scope = """
+The observation unit is one direction, epoch, dish, receiver configuration and
+spectrum. Keep frequency, amplitude, frame and processing history together.
+A solar scan constrains the angular response. A navigation signal tests the
+bandpass. Neutral hydrogen (HI) tests velocity structure. Each observable
+enters at its own resolution. A galaxy rotation curve is a derived product.
+"""
+
+[walkthrough]
+onsala = """
+SALSA v1.5.47, commit e1921b63eab84717719514f7e98244c8697d5526.
+src/models/salsa_telescope.rs forms 8192 FFT powers, filters each spectrum
+before averaging bins, and uses a shifted reference in switched mode.
+assets/observe_chart.js saveObserveCsv writes the save time. The guest CSV
+omits mode, target, start, gain and filter. Save those separately during
+acquisition. src/routes/observations.rs get_observation_csv adds available
+archive metadata. The archive exports the original spectrum. Display
+baseline fits stay separate. The Galactic third column already includes
+the LSR correction in m/s. Applying it twice moves the line.
+"""
+repository = """
+In crates/data_core/src/catalogs, things.rs derives systemic speeds and
+average channel widths from integrated spectra. hi_cube.rs reads those
+metadata and derived radial points. In crates/gororoba_cli_physics/src/bin,
+hi_cube_rotcurve_extractor.rs reduces external galaxy cubes to a first
+moment and deprojects rings. harmonic_halo/stacking_hi.rs consumes the
+curves for Fourier and eigenmode stacking. Missing stellar masses exclude a galaxy by default.
+A common 1e11 solar mass defines a separate sensitivity test.
+gaia_mw_rotation.rs feeds harmonic_halo/mw.rs with stellar circular speeds.
+An internal Galactic sightline supplies neither external rings nor stellar
+speeds. SALSA FITS uses spectral axis 1 and two singleton target axes.
+The external extractor expects spectral axis 3 and a resolved sky image.
+"""
+scope_limits = """
+The Wow! catalog in data_core represents a different instrument and time
+sampling. algebra_experimental::wow_signal::wow_signal_filter compares
+inverse norms to a frequency and returns a selected fraction. A physical
+unit map and a calibrated null distribution are missing. Keep it outside
+the detector. Require other algebras, randomized support-preserving
+controls and removal of each mapping before interpreting a residual.
+"""
+
+[replay]
+baseline_commit = "1a2323d7e95d51d2ad09458420e89115c02cac1c"
+curve_sha256 = "a11049075d5fc0a528f279c3dfb79ece575ccf0a07acfdc7b39a53b67421ec90"
+metadata_sha256 = "35946165172840f854c363d6423810615726d3114e49398eeb052d9017ec43a9"
+finding = """
+The retained data/external/things/things_rotcurves.csv has 3836 rows
+from 29 galaxies, including 237 with |v| above c and 3526 above 1000 km/s.
+Quarantine that digest for science. Re-extract to a fresh path. Dividing
+the final column by 1000 also rescales the systemic subtraction and the
+two frequency grids. The legacy loader supplies km/s for absent CUNIT3.
+NGC 925 channel 47 then reads 565000 km/s instead of 565 km/s.
+The 33 RO cube headers contain 30 FELO-HEL, one VELO-HEL (VELREF 258)
+and two FREQ. All omit CUNIT3. Astropy 8.0.3 WCS translates the first
+group to VOPT-F2W, the second to VRAD. WCS default velocity is m/s.
+Match names ignoring spaces and underscores. The optical end-to-end
+spacing divided by the metadata spacing ranges from 0.9986 to 1.0033
+(rounded outward). This checks units. It cannot establish that both
+sources use the same reference frame, centering or optical convention.
+"""
+physics = """
+A uniform frequency increment gives a nonlinear optical speed. Write
+w=(i+1-CRPIX3) CDELT3 in km/s, v0=CRVAL3 in km/s and c=299792.458 km/s.
+Then f/f_ref=1-w/(c+v0) and v=v0+w/(1-w/(c+v0)). This reproduces the
+derivative at the reference pixel. The optical definition is c(f_HI/f-1).
+For radio speed u=c(1-f/f_HI), the same optical coordinate is u/(1-u/c).
+A convention conversion preserves the frame. It cannot correct the
+observer's motion. Require compatible frame and rest frequency metadata.
+"""
+
+[checks]
+wcs = """
+Across 2611 channels, the optical formula agrees within 1e-6 km/s with
+Astropy 8.0.3 WCS spectral world coordinates (one-based), converting
+frequency with each RESTFREQ and radio velocity to optical. Legacy
+WCS translation notices describe the interpretation. Compare the actual
+Rust loader to that oracle before interpreting any new stack.
+"""
+source = "https://github.com/salsa-telescope/salsa/tree/e1921b63eab84717719514f7e98244c8697d5526"
+sample = "src/models/testdata/brage-hi-12.5mhz-8192ch-rfi-off.txt"
+sha256 = "7096eece0ae49fd74a6de1c4c5c498d81f677043380b4e0e4a4645c87e3b4af1"
+filter = """
+Public Brage raw powers, l=140 deg, b=0, 2026-11-01T20:07:24Z, 40 dB.
+An independent numerical replay of clip_rfi_spikes uses two passes, a
+129-bin median, residual neighbors at distances 5 through 24, a one-sided
+4.5 scaled MAD threshold (factor 1.4826), and replacement out to 3 bins.
+Group consecutive sets of 16 by mean. Filtering first leaves zero-based
+channels 257 through 278 unchanged and reduces the absolute excess at
+239, 441, 444 and 445 below 3% of the original excess relative to the
+median of the eight bins i-12 through i-5. Reversing the order changes
+the line window by up to 17.06% of raw power per bin. This is one
+fixture, with regions selected upstream, not a blind detection test.
+"""
+injections = """
+Add 3 exp(-4 ln(2) ((i-3200)/w)^2) in the file's own units. Divide
+sum(filter(data+line)-filter(data)) by sum(line) over the full file.
+At widths w=8,16,32 native bins, the ratios are -0.00370, 0.05053,
+1.00000. Replacement can depress the local baseline. The sign measures
+a differential response, not physical absorption. At 12.5 MHz the
+native step is 0.322 km/s. The same filter in bins spans five times as
+much velocity here as at 2.5 MHz. Validate narrow components separately.
+"""
+
+[references]
+instrument = "https://salsa.oso.chalmers.se/technical"
+formats = "https://salsa.oso.chalmers.se/technical/data-formats"
+receiver = "https://salsa.oso.chalmers.se/technical/receiver"
+manual = "https://salsa.oso.chalmers.se/support/manual"
+hi = "https://salsa.oso.chalmers.se/experiments/hi"
+beam = "https://salsa.oso.chalmers.se/experiments/sun"
+gnss = "https://salsa.oso.chalmers.se/experiments/gnss"
+terminal = "https://arxiv.org/abs/1608.03683"
+terminal_sha256 = "ad7593e2e3d339c97b5daf025ab711c0fd4d32fd52dc5e9f0856e1162ad1ffa6"
+survey = "https://arxiv.org/abs/1610.06175"
+survey_sha256 = "50db7a9352f400525a293b5445fb265c5839ccfbe84298221fa02fbf6b009106"
+
+[[roadmap]]
+work = "Verify the exported axes before fitting"
+requires = "Current Galactic SALSA CSV with independent observation log"
+accept = """
+Check increasing frequency, descending radio VLSR, m/s and correction
+closure to export precision. Preserve original labels. Compare the mean
+FFT-bin frequency to those labels using a tone sweep. At 512 channels
+and 2.5 MHz the 16-bin mean lies 7.5 native bins higher, which lowers
+the modeled radio velocity by 0.4831 km/s. At 8192 channels it vanishes.
+A nonuniform weight, retuning or an upstream label change refutes the
+correction. Treat this as a response model pending instrument calibration.
+"""
+
+[[roadmap]]
+work = "Measure transfer and quantify spectral leakage"
+requires = "Raw power series and native grid before filtering"
+accept = """
+Repeat the Brage injection test across widths, amplitudes, band positions
+and independent dishes. Keep the two orders and blank controls. Estimate
+completeness and spurious detections on held-out spectra. Store masks.
+Compare raw and switched runs with equal settings and measure line-free
+variance against actual integration time before quoting sensitivity.
+"""
+
+[[roadmap]]
+work = "Predict spectra from the sky before inverting a Galactic map"
+requires = "Beam cut at known elevation, HI4PI cube, masks and response"
+accept = """
+HI4PI table 1 gives 16.2 arcmin FWHM, 1.29 km/s spacing and 1.49 km/s
+resolution. A Gaussian 6 degree target takes a 5.994 degree smoothing
+kernel in quadrature. Use solid angle weights and per-channel coverage.
+Match both velocity responses to a common coarser resolution. Forward
+model the switched reference before the baseline. Hold out longitudes
+and dates. Reject if residuals follow the receiver or gain more closely
+than sky direction. A smoothed survey and its pixels share evidence.
+"""
+
+[[roadmap]]
+work = "Compare velocity envelopes with independent stellar tracers"
+requires = "Response-matched profiles, matched solar motion and distance scales"
+accept = """
+Fit the terminal wing with broadened steps following McClure-Griffiths
+and Dickey section 3. Test against injected blends and streaming. Compare
+predicted velocity edges in longitude space. Never select the tallest bin
+as the tangent speed. For R0=8.5 kpc, l=30 to 60 deg covers 4.25 to
+7.3612 kpc. The local gaia_mw_rotation inputs include 0/18 Jiao rows,
+3/37 Ou bins and 175/773 Mroz rows there. Recompute cuts after matching
+solar constants. Carry asymmetric uncertainties and shared calibration.
+Use latitude profiles as priors and keep both allowed distances.
+"""
+
+[[roadmap]]
+work = "Revalidate external galaxy stacks independently"
+requires = "New optical axes, beam metadata, centers and systemic conventions"
+accept = """
+Check projected axes and near/far disk sides on injected rotating cubes.
+Estimate noise from verified line-free channels. Propagate independent
+beam counts instead of pixel counts. Compare the global spectrum against
+THINGS table 4 and separate WCS, mask and mass-model effects before
+rerunning stacking. Reject a common spectral peak that follows grid
+spacing, angular smoothing, radius normalization or the fiducial mass.
+"""
+
+[analysis]
+operator = """
+Run cargo run -p data_core --example salsa_hi < observation.csv for
+Galactic guest or archive metadata checks. A switched archive adds the
+option of four ordered bounds in km/s, for example
+cargo run -p data_core --example salsa_hi -- -140 -100 30 70 < observation.csv
+after verifying that the outer intervals contain only baseline. The
+line includes both inner endpoints. The flanks supply an unweighted
+least-squares linear baseline and residual scatter with n-2 degrees of
+freedom. Sum signed channel residuals times positive velocity spacing.
+Vary the windows. Curvature, residual HI in the flanks, or correlated
+noise limit inference. The diagnostic returns neither a detection
+significance nor a terminal speed. A coherent wrong correction in both
+header and data passes a closure check. Check time and direction too.
+"""
+qualification = """
+An isolated Rust 1.97.0 diagnostic package compiles the catalog modules
+and extractor against fitsio 0.21.1. Spatial 2 by 2 central cutouts
+retain all 2611 spectral samples of 33 RO cubes. The Rust channel axes
+match the independent WCS oracle within 1e-6 km/s. Complete image
+re-extraction and hosted workspace qualification remain separate.
+The extractor requires a fresh output path. Supply a manifest of FITS
+basenames inside the cube directory. The shared rotation reader rejects
+a speed at or above light speed. Lesser unit errors can still pass.
+Ou et al. table 1 (https://arxiv.org/pdf/2303.12838) and the retained
+sigma_plus sigma_minus header place the upper error first. At 6.27 kpc
+the lower and upper errors are 1.00 and 1.28 km/s. The change preserves
+the mean 1.14 used by harmonic_halo/mw.rs. Its metadata source label
+uses the catalog filename or an explicit custom source.
+"""
+
+[filter_validation]
+protocol = """
+After exploration at bin 3200, fix the same amplitude, six further
+centers and predictions of median recovery below 0.5 at width 8 and
+above 0.9 at width 32. Add each line separately to the original spectrum.
+These are synthetic additions to one background, not independent sky
+measurements. Use zero-based indices. Values below are rounded.
+"""
+centers = [1024, 2048, 3072, 5120, 6144, 7680]
+width_8 = [0.049628, 0.042232, 0.034770, 0.114498, 0.029440, 0.126876]
+width_16 = [0.084894, 0.091008, 0.085795, 0.149737, 0.099927, 0.187336]
+width_32 = [1.003102, 1.000000, 1.010164, 1.012075, 1.026429, 1.000000]
+
+[observing]
+access = """
+Chalmers operates three 2.3 m dishes at Onsala, 57 degrees 24 minutes N,
+11 degrees 55 minutes E. Guest access takes the first available dish for
+up to 30 minutes, expires after about three idle minutes and yields to
+a booking. Save CSV after End before reloading. Reserve a specific dish
+in an account for one whole UTC hour. The archive offers PNG, CSV and FITS.
+The manual permits considerate AI assistance. Public source alone does
+not establish a supported automation API or a right to occupy a dish.
+"""
+hardware = """
+The interface allows 1350 to 1700 MHz. The 1350 to 1620 MHz
+recommendation applies to the filtered Vale and Brage front ends.
+Torre's broadband amplifier also admits out-of-band interference. Check
+each baseline. Only one dish uses 25 MHz at once on the shared link.
+The sample format changes from 16 to 8 bit I/Q above 5 MHz. GNSS mode
+presets raw power and 25 MHz. Use the format specification for units.
+At 10 degrees elevation GPS range is 24713 km for a circular orbit at
+20200 km height over a 6371 km sphere. The extra free-space loss is
+20 log10(24713/20200) = 1.75 dB, well below the GNSS guide's 10 dB.
+"""
+schedule = """
+Astropy AltAz with zero refraction and bundled Earth orientation data,
+2026-12-28 UTC. At 01:00 (17:00 PST on Dec 27), b=0 and l=120 through
+200 in 10 degree steps yield 39.8 to 56.7 degrees elevation. The 120
+degree direction crosses north near 05:12 and 17:11 UTC. At 08:00
+and 15:00 UTC l=30 is only 16.6 and 17.0 degrees high. At 11:00
+and 12:00 the 30,40,50,60 degree samples all exceed 29 degrees.
+The Sun peaks near 9.3 degrees that day, below the solar lab's suggested
+15 degrees. Check the planner for the actual date and the entire scan.
+"""
+radiometry = """
+One linear polarization. The nominal 2.5 MHz span is 527.653 km/s.
+The 512 labels are 4882.8125 Hz or 1.030572 km/s apart. The sampled
+endpoint separation is 511 steps. The switched ratio 300(S/R-1) has
+weak-line standard deviation 300 sqrt((1/15+1/15)/4882.8125)=1.568 K
+for independent powers and ideal rectangular noise bandwidth. A bright
+line raises the ratio and the variance. Estimate real noise empirically.
+The 300 K scale is approximate to a factor of two. A 2.5 ppm clock
+contributes 0.7495 km/s. The HI guide estimates 0.6 km/s for the LSR
+approximation. Quadrature gives 0.96 km/s only under independence and
+a common error convention. A high-SNR fit can locate a centroid more
+precisely than it establishes its absolute velocity.
+"""
+kinematics = """
+At b=0, v=(R0 Omega(R)-V0) sin(l), with Omega=V/R. A tangent maximum
+requires decreasing Omega with radius and emitting gas at the tangent.
+Solid-body rotation gives constant Omega and no distinguished maximum.
+At 30 degrees, R0=8.5 kpc, V0=220 km/s and a terminal speed of 110
+give 4.25 kpc and 220 km/s. For a flat curve dv_terminal/dl=-V0 cos(l)
+per radian. A 6 degree beam spans about 20 km/s and 0.77 kpc there.
+These are gradient scales, not independent Gaussian measurement errors.
+A flat prior makes R=R0 V0 sin(l)/(V0 sin(l)+v). The distance branches
+R0 cos(l) +/- sqrt(R^2-R0^2 sin(l)^2) coalesce at the tangent. At
+109 km/s they split by 0.813 kpc. At 111 the discriminant is negative.
+At l=180 degrees circular radial velocities vanish for every radius.
+Mask singular directions and nonpositive distances. A reconstructed
+map conditional on flat rotation cannot independently establish it.
+"""
+
+[reproduction]
+command = "cargo run -p data_core --example salsa_recovery -- 3 8 1024 2048 3072 5120 6144 7680 < brage.txt"
+inputs = """
+Use the sample at the pinned source commit and check its digest.
+The arguments are peak power, full width at half maximum in bins, and
+zero-based centers. Repeat with widths 16 and 32. The Rust replay agrees
+with the independent median implementation to six decimal places at all
+18 positions and widths. Each injection uses the same accumulated raw
+array. The telescope instead filters each cycle before time averaging.
+The two operators need not commute. A test of on-sky completeness needs
+the individual cycles or controlled paired observations.
+"""
+csv_test = """
+An independent synthetic export at 1420.4 MHz, 512 channels, 2.5 MHz
+and -9000 m/s correction has baseline 8+v/50 and a 20 K Gaussian at
+zero with standard deviation 5 km/s, v in km/s. Bounds -80 -35 35 80
+return 250.662827 K km/s against 100 sqrt(2 pi). A second subtraction
+of 9000 m/s fails closure. A raw export fails the kelvin integral.
+A native on-sky CSV remains untested.
+"""
+
+[interoperability]
+upstream = "https://github.com/salsa-telescope/salsa/tree/e1921b63eab84717719514f7e98244c8697d5526"
+legacy = "https://github.com/varenius/salsa/tree/b12912206f5f9e3925a6cdab24fda618e7bf2b7e/SalsaSpectrum/Example"
+finding = """
+src/fits.rs writes the first channel in CRVAL1. RESTFRQ records the atomic
+frequency rounded to nine significant digits. Use the CSV rest value
+1420405751.77 Hz and add VELOSYS once in m/s. SalsaSpectrum.m lines
+155-164 uses CRVAL1 as the Doppler reference and subtracts VELO-LSR in
+km/s. At 1420.4 MHz in a 2.5 MHz band with zero correction these formulas
+give +1.214 and -264.060 km/s respectively. Adding +10 km/s separates the
+two values by a further 20 km/s. This is source arithmetic. Compare paired
+native exports before interpreting an observed discrepancy. Older GNU
+Radio exports use a different pixel offset. The fits feature reads current
+Galactic exports only and rejects that older format.
+"""
+
+[consumer_policy]
+qualification = """
+A positional join uses galaxy identifiers and Table 1 positions. It does
+not qualify velocities. Pass --out-csv with a fresh path when extracting.
+The retained RO cubes have elliptical CLEAN beams with major axes from
+4.85 to 13.74 arcsec in AIPS HISTORY. Walter et al. (2008) Tables 3-5
+use residual-scaled, blanked, primary-beam corrected natural weighting
+for global spectra and two 20 percent crossings for systemic velocity.
+The metadata generator computes the flux centroid. Preserve its estimator
+identity. Treat current extraction as diagnostic until spatial, mask and
+velocity conventions pass an independent comparison. The diagnostic RMS
+uses negative samples from both outer tenths of the spectral grid. Its
+second moment estimates noise power under zero-centered symmetry. Broad
+absorption or a baseline offset invalidates that model. Signed ring means
+remain visible in the diagnostic output. Stacking rejects negative values.
+Use a manifest for product suffixes. Otherwise each normalized identifier
+requires a unique matching FITS stem. The stacking-hi
+command skips unknown stellar masses unless --allow-fiducial-mass selects
+the 1e11 solar mass sensitivity model.
+"""

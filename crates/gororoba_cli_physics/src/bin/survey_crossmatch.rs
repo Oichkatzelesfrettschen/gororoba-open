@@ -14,7 +14,6 @@ use data_core::{
         chime::parse_chime_csv,
         desi_bao::desi_dr2_bao,
         gaia::parse_gaia_csv,
-        hi_cube::parse_hi_rotcurves,
         hst::parse_hst_public_metadata_csv,
         jwst::parse_jwst_public_metadata_csv,
         lotss::{LoTSSRelease, crossmatch_points_against_fits_catalog, lotss_fits_row_count},
@@ -1813,7 +1812,7 @@ fn cmd_catalog_matrix(args: CatalogMatrixArgs) -> Result<()> {
             points: things_points,
         },
     ];
-    if let Some(rotcurves_path) = args.things_rotcurves.as_ref().filter(|path| path.exists()) {
+    if let Some(rotcurves_path) = args.things_rotcurves.as_ref() {
         point_catalogs.push(PreparedPointMatrixCatalog {
             catalog: "THINGS HI rotcurves".to_string(),
             path: rotcurves_path.clone(),
@@ -2023,11 +2022,23 @@ fn things_name_key(raw: &str) -> String {
 
 #[cfg(feature = "euclid-catalog")]
 fn load_things_rotcurve_name_set(path: &Path) -> Result<HashSet<String>> {
-    let curves = parse_hi_rotcurves(path).map_err(anyhow::Error::msg)?;
-    Ok(curves
-        .into_iter()
-        .map(|curve| things_name_key(&curve.name))
-        .collect())
+    // Membership selects Table 1 positions. Velocities require separate qualification.
+    let mut csv = csv::Reader::from_path(path)?;
+    if csv.headers()?.get(0) != Some("name") {
+        bail!("expected a THINGS name column");
+    }
+    let mut keys = HashSet::new();
+    for row in csv.records() {
+        let key = things_name_key(row?.get(0).unwrap_or_default());
+        if key.is_empty() {
+            bail!("empty THINGS name");
+        }
+        keys.insert(key);
+    }
+    if keys.is_empty() {
+        bail!("empty THINGS selection");
+    }
+    Ok(keys)
 }
 
 #[cfg(feature = "euclid-catalog")]
@@ -2036,7 +2047,7 @@ fn load_things_galaxies_filtered(
     things_rotcurves: Option<&Path>,
 ) -> Result<Vec<data_core::catalogs::things::ThingsGalaxy>> {
     let mut galaxies = parse_things_galaxies(table1_path).map_err(anyhow::Error::msg)?;
-    if let Some(rotcurves_path) = things_rotcurves.filter(|path| path.exists()) {
+    if let Some(rotcurves_path) = things_rotcurves {
         let allowed = load_things_rotcurve_name_set(rotcurves_path)?;
         galaxies.retain(|galaxy| allowed.contains(&things_name_key(&galaxy.name)));
     }

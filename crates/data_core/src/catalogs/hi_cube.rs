@@ -9,15 +9,17 @@
 //! owns CSV I/O and struct definitions; the binary owns FITS I/O and physics.
 //!
 //! Output CSV from the extractor:
-//!   name, r_kpc, v_obs_km_s, v_err_km_s, psf_flag
+//!   name, r_kpc, v_obs_km_s, v_err_km_s, psf_flag, distance_mpc
 //!
-//! This format is compatible with parse_manga_rotcurves() (which reads the first
-//! four columns), and with harmonic-halo-stacking input via harmonic_halo_stacking_manga.
+//! The harmonic-halo stacking-hi command consumes the deprojected speeds.
 //!
-//! Reference: E-193, C-1375
+//! Reference: E-193
 //! THINGS: Walter et al. (2008), AJ 136, 2563
 //! de Blok et al. (2008), AJ 136, 2648 (THINGS rotation curves)
 //! LITTLE THINGS: Hunter et al. (2012), AJ 144, 134
+
+pub mod hi_spectral;
+pub mod salsa;
 
 use std::path::Path;
 
@@ -160,7 +162,8 @@ pub fn parse_hi_rotcurves(path: &Path) -> Result<Vec<HiRotationCurve>, String> {
     let content = std::fs::read_to_string(path).map_err(|e| format!("read error: {e}"))?;
     let mut galaxies: Vec<HiRotationCurve> = Vec::new();
     let mut current_name = String::new();
-    let mut current_dist = 0.0_f64;
+    let mut current_dist = f64::NAN;
+    let mut seen = std::collections::HashSet::new();
     let mut current_points: Vec<HiRotationPoint> = Vec::new();
 
     for line in content.lines() {
@@ -169,29 +172,46 @@ pub fn parse_hi_rotcurves(path: &Path) -> Result<Vec<HiRotationCurve>, String> {
             continue;
         }
         let fields: Vec<&str> = line.split(',').collect();
-        if fields.len() < 4 {
-            continue;
+        if !(4..=6).contains(&fields.len()) {
+            return Err("invalid HI rotation row".into());
         }
 
         let name = fields[0].trim().to_string();
         let r: f64 = fields[1].trim().parse().unwrap_or(f64::NAN);
         let v: f64 = fields[2].trim().parse().unwrap_or(f64::NAN);
         let e: f64 = fields[3].trim().parse().unwrap_or(f64::NAN);
-        let psf: bool = fields
+        let psf = fields
             .get(4)
-            .and_then(|s| s.trim().parse().ok())
+            .map(|s| s.trim().parse::<bool>())
+            .transpose()
+            .map_err(|_| format!("{name}: invalid beam flag"))?
             .unwrap_or(false);
-        // Optional 6th column: distance_mpc (populated when grouping galaxies)
-        let dist: f64 = fields
+        let dist = fields
             .get(5)
-            .and_then(|s| s.trim().parse().ok())
-            .unwrap_or(0.0);
-
-        if !r.is_finite() || !v.is_finite() {
-            continue;
+            .map(|s| s.trim().parse::<f64>())
+            .transpose()
+            .map_err(|_| format!("{name}: invalid distance"))?;
+        if name.is_empty()
+            || !r.is_finite()
+            || r <= 0.0
+            || !v.is_finite()
+            || !e.is_finite()
+            || e <= 0.0
+            || dist.is_some_and(|x| !x.is_finite() || x <= 0.0)
+        {
+            return Err(format!("{name}: invalid radius, speed, error or distance"));
+        }
+        let dist = dist.unwrap_or(f64::NAN);
+        if v.abs() >= hi_spectral::C_KM_S {
+            return Err(format!(
+                "{name}: impossible circular speed {v} km/s at {r} kpc, check the spectral axis and re-extract the cube"
+            ));
         }
 
         if name != current_name {
+            if !seen.insert(name.clone()) {
+                return Err(format!("{name}: noncontiguous HI data"));
+            }
             if !current_points.is_empty() {
                 galaxies.push(HiRotationCurve {
                     name: current_name.clone(),
@@ -201,12 +221,16 @@ pub fn parse_hi_rotcurves(path: &Path) -> Result<Vec<HiRotationCurve>, String> {
             }
             current_name = name;
             current_dist = dist;
+        } else if current_dist.to_bits() != dist.to_bits()
+            || current_points.last().is_some_and(|last| r <= last.r_kpc)
+        {
+            return Err(format!("{name}: inconsistent distance or unordered radii"));
         }
 
         current_points.push(HiRotationPoint {
             r_kpc: r,
             v_circ_km_s: v,
-            v_err_km_s: if e.is_finite() && e > 0.0 { e } else { 5.0 },
+            v_err_km_s: e,
             psf_flag: psf,
         });
     }
@@ -289,6 +313,21 @@ NGC 3198,10.0,145.0,3.5,false
     }
 
     #[test]
+    fn rejects_unknown_errors_and_repeated_radii() {
+        for rows in [
+            "a,1,2,NaN",
+            "a,1,2,-3",
+            "a,1,2,3,maybe",
+            "a,1,2,3\na,1,3,4",
+            "a,1,2,3\nb,1,2,3\na,2,2,3",
+            "a,1,2,3,true,5\na,2,2,3,true,4",
+        ] {
+            let path = write_temp(rows, ".csv");
+            assert!(parse_hi_rotcurves(&path).is_err(), "{rows}");
+        }
+    }
+
+    #[test]
     fn test_parse_hi_rotcurves_no_psf_column() {
         // Backward compatibility: no psf_flag column -> all false
         let content = "\
@@ -300,6 +339,15 @@ NGC 2403,3.0,100.0,4.0
         let curves = parse_hi_rotcurves(Path::new(&path)).unwrap();
         assert_eq!(curves[0].points.len(), 2);
         assert!(!curves[0].points[0].psf_flag);
+    }
+
+    #[test]
+    fn impossible_ring_speed_invalidates_the_product() {
+        let path = write_temp(
+            "name,r_kpc,v_obs_km_s,v_err_km_s\nA,1,120,5\nA,2,-310000,6\n",
+            ".csv",
+        );
+        assert!(parse_hi_rotcurves(&path).is_err());
     }
 
     #[test]
