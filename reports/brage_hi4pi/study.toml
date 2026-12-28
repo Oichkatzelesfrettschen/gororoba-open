@@ -1,0 +1,194 @@
+title = "Velocity structure in Brage raw power and the HI4PI survey"
+scope = """
+One published time average at Galactic (140, 0) degrees tests profile
+shape. The upstream fixture already targets HI. Different windows,
+beams and controls share evidence. They supply neither a blind search
+nor a false alarm rate. See reports/salsa_hi.toml for receiver conventions.
+"""
+
+[inputs]
+receiver = "https://github.com/salsa-telescope/salsa/blob/e1921b63eab84717719514f7e98244c8697d5526/src/models/testdata/brage-hi-12.5mhz-8192ch-rfi-off.txt"
+survey = "https://alasky.cds.unistra.fr/HI4PI/C_HI4PI_HI/"
+credit = "HI4PI Collaboration (2016), A&A 594 A116, doi:10.1051/0004-6361/201629178. HiPS by CDS, CNRS/Unistra, ODbL-1.0."
+license = "https://opendatacommons.org/licenses/odbl/1-0/"
+access = """
+Use the raw receiver file as brage.txt. Under the survey URL read
+properties and Norder{k}/Dir0/Npix{p}_{i}.fits for order k, tile p,
+zero-based frame i. inputs.sha256 pins order 0 tile 0 frames 360..538
+inclusive as planes/Npix0_{i}.fits and frame 472 as geometry/{k}_{p}.fits
+at orders 1 and 2. fine.sha256 pins order 1 tile 3 as fine/Npix3_{i}.fits.
+Check both with sha256sum -c in the download directory. Each tile contains
+a 2880-byte header and 512 squared big-endian float32 samples. The files
+omit the final FITS record padding. Reject a short payload. Read ORDER,
+NPIX, NAXIS, BITPIX and scaling before interpreting the samples.
+"""
+
+[coordinates]
+sky = """
+The delivered order 0 header gives zero-based (1334.78,-879.00) for
+Brage, outside its 512 square tile. It repeats the order 2 tile 0 WCS.
+Use equatorial HPX face 0 with FITS CRPIX=(256.5,768.5), CRVAL=(0,0),
+PV2=(4,3) and CD=(45/512)*[[-1,-1],[1,-1]] deg. Brage maps to
+(333.3212,163.8755). For order 2 tile 12 at zero-based pixel (x,y),
+the parent coordinates are ((x+1024.5)/4-0.5,(y+512.5)/4-0.5).
+Its own WCS and tile 0's agree with their parent sky coordinates to
+1e-8 deg on a 3 by 3 grid each. Median-reduced child patches correlate
+above 0.99999 with all six expected regions on frame 472. Wrong
+same-size regions of the disjoint partition score below 0.55.
+"""
+velocity = """
+Model HI4PI radio LSR velocity as (i+1-471.921630003202)*1.28821496912415
+km/s. The properties give zero reference value, VLSR coverage and
+1288.21496912415 spacing. The survey scale supports m/s. The individual
+tiles lack spectral WCS and brightness units. Treat the frame origin,
+LSRK alignment and survey intensity scale as assumptions. Shifting the
+axis one channel either way gives full-window r of 0.99255 and 0.98506.
+For Brage at 2026-11-01T20:07:24 UTC, 40 dB, filter off, raw mode, use
+f=1420400000+(j-4096)*12500000/8192 Hz for j=0..8191. Use
+299792.458*(1-f/1420405751.77) km/s plus 11.060306 km/s. The projected
+Earth and Onsala velocity contributes 9.082201 km/s (57.4 N, 11.916667 E,
+zero altitude, built-in ephemeris). Astropy LSRK contributes 1.978105.
+This correction estimates the missing frame term. A SALSA export with
+VLSR already includes its own correction. Apply it once.
+"""
+
+[method]
+beam = """
+For each finite pixel integrate a circular Gaussian through four sigma
+with solid angle pi/(3*512^2) sr. Use sigma=sqrt(F^2-0.27^2)/sqrt(8 ln 2)
+degrees for target FWHM F and nominal survey FWHM 0.27 deg. Divide by
+valid weight in each plane. Require at least 99% of the truncated
+spherical integral. The minimum ratio exceeds 0.99999 for the seven
+profiles in profiles.csv. Pixel quadrature can exceed unity slightly.
+The model neglects sidelobes and the extra HiPS sampling response.
+"""
+spectra = """
+Use least squares on raw sidebands [-200,-120] and [60,140] km/s.
+Refit the quadratic after rejecting residuals beyond four scaled MADs
+(1.4826) from the retained median until the mask stabilizes. Reconsider
+all sideband bins each pass. Each degree (raw1 linear, raw2 quadratic, raw3 cubic)
+starts from both intervals and refits its own mask. Each retains 493
+bins. Subtract the fit from every raw channel without switching.
+For each input integrate a unit Gaussian across its midpoint cells,
+normalize the weights and sample every 2 km/s. Kernel FWHM equals
+sqrt(W^2-R^2), W=4 or 6 km/s, R=1.49 km/s for HI4PI and one native
+0.322054 km/s spacing for Brage. These approximate responses leave
+finite cell and receiver shape uncertainty. Use Pearson correlation
+without optimizing velocity lag. The angular CSVs use a nearest
+order-zero pixel, six Gaussian targets and three baseline degrees.
+"""
+prediction = """
+Before profile extraction the prediction sets r>0.8 on [-100,30] km/s,
+above both latitude and both 20 km/s shift controls. Compare both
+longitude controls too. Require positive raw excess maxima within
+4 km/s of the survey maxima separately on [-90,-30] and [-24,20].
+The primary comparison uses F=6 deg, W=4 km/s and a quadratic baseline.
+"""
+
+[results]
+comparison = """
+The full profile gives r=0.9961523. Controls at b=+8,-8 give 0.72192
+and 0.68616. Longitudes 130 and 150 give 0.85812 and 0.89397. Shifting
+the sky axis by -20,+20 km/s gives 0.26578 and 0.23104. The two pairs
+of maxima (Brage, survey) are (-42,-40) and (-4,-4) km/s. Full-window
+r stays above 0.996 at 6 degrees over the three baseline degrees and
+both widths. The two highest Brage bins around -42 differ by only
+0.20% of peak. The 2 km/s peak difference supplies weak evidence for
+a physical offset. At W=4 and 6 the 7 degree model scores 0.996386
+and 0.997452, above 0.996152 and 0.997114 at 6 degrees. The best
+width stays unbracketed. Control beams overlap in their tails. Both
+longitude controls clear 0.8 yet their negative-window peaks at -52
+and -32 miss the Brage peak by 10 km/s. Neither the
+beam width nor absolute flux follows from a correlation.
+"""
+center = """
+Exploratory receiver sensitivity in center.csv. Native channel 4096
+has power 11.346 between 17.083 and 17.429 at the band center. Its
+velocity is +12.274 km/s. Zero its smoothing weight and renormalize
+(minimum retained weight 0.9252). The +12 and +14 km/s samples change
+from -0.196 and -0.038 to +0.279 and +0.248. Local-window correlation
+rises from 0.99589 to 0.99835. Dropping the two output bins instead
+gives 0.99792. Both tests preserve both peak pairs. From +16 to +30,
+unmasked Brage power stays at 3.4 to 5.3 percent of peak while HI4PI
+falls to 0.12 percent. Retain the dip and floor as residuals. The
+single center bin explains the sign change. Its physical cause and
+the positive wing require separate evidence.
+"""
+structure = """
+Exploratory after looking at the profile. Count interior peaks above
+3% of the series maximum in topographic prominence. With W=4 the
+nearest survey pixel gives five peaks, the 6 degree survey gives three
+and Brage gives three. At -74 km/s the local prominence between -84
+and -64 equals 4.47% for the 6 degree profile and 4.70% for Brage.
+At W=6 and F=7 it falls to 2.38% in the survey. The local maximum
+persists while the peak count changes. Neither a cloud count nor an
+arm assignment follows. structure.csv records the local prominence and
+the full-window peak list separately.
+"""
+hierarchy = """
+On the 35 frames in fine.sha256 compare order 1 tile 3 with parent
+rows 0..255 and columns 256..511. All 2293760 finite values match the
+2 by 2 arithmetic mean in float64 rounded to float32. The median
+matches 38 despite hips_hierarchy=median. This result covers one
+transition and footprint. With finer pixel centers rather than shared
+parent weights, the largest absolute change divided by the maximum
+finer beam value is 0.00004192. Compare pooling.csv child_beam to
+subpixels.csv parent. The child_shared_weights column instead uses
+the mean of four child samples with the parent weight, giving a peak-
+relative difference of 6.57e-10. All normalize on the same patch, which
+covers 99.938% of the truncated 6 degree kernel. This tests reduction
+stability on the same data. Independent dates, dishes and calibrated
+paired spectra remain separate tests.
+"""
+
+[registration]
+source = "https://doi.org/10.5281/zenodo.5500447"
+file = "https://zenodo.org/api/records/5500447/files/hi4pi_1.5deg.fits/content"
+sha256 = "61ade44866d9e7fe75ea0de9e1d3574caa586e1cad572c10a884876a95933ebd"
+credit = "HI4PI Collaboration, Radio Astronomy HI 4 PI low resolution Cartesian Image Cube, Zenodo 5500447, CC BY 4.0. Beam averages and comparison derived here."
+license = "https://creativecommons.org/licenses/by/4.0/"
+check = """
+The missing HiPS spectral labels motivate a second reduction of the
+same survey. The Zenodo FITS header states GLON-CAR, GLAT-CAR, 0.5 deg
+pixels, 1.5 deg beam, K, VRAD in m/s, LSRK and RESTFRQ 1420405751.77 Hz.
+The 723 by 363 by 343 cube passes the archive digest and both FITS
+checksums. Its third axis has the same step and zero reference value
+as HiPS. CRPIX3 is 171.921630003202. Before comparing intensity, this
+difference predicts zero-based CAR index i-300 for HiPS frame i.
+Use the same kernels with 1.5 deg replacing 0.27 deg and pixel area
+proportional to cosine of latitude. For every beam and delta from -2
+through 2 compare HiPS frame i to CAR plane i-300+delta for the 179
+frames, without scaling or offset fitting. Divide RMS by the largest
+CAR value for that shift. Test for a minimum at delta zero, RMS below
+2 percent of peak, correlation above 0.999 and coverage above 99 percent.
+"""
+result = """
+All seven favor zero additional shift. At zero the RMS spans 0.36 to
+1.26 percent of peak. The minimum correlation is 0.99981 rounded to
+five places. The area ratio in alignment.csv uses the full padded
+CAR range 58 through 240 inclusive. hips_profiles.csv and car_profiles.csv preserve
+the two aligned reductions before spectral smoothing. Recompute the
+nonzero shifts with the extra end planes in the source cube.
+At W=4 and F=6, the CAR comparison to Brage gives r about 0.997, with
+survey maxima at -40 and -2 km/s. The latter moves one grid bin from
+the HiPS result. These controls support the adopted velocity mapping
+and approximate survey scale on the tested field. They share HI4PI
+observations and leave the receiver calibration open.
+"""
+residuals = """
+Full-range RMS includes quiet channels. As an exploratory check,
+residuals.csv compares HiPS minus CAR on the emission window
+[-100,30], the negative window [-90,-30] in km/s and CAR samples
+at or above half of each CAR peak. Normalize by the full CAR peak.
+The central 6 degree RMS rises from 0.84 percent overall to 1.12
+percent on emission and 1.67 percent on the bright subset. The latter
+has a signed mean of +1.42 percent. The largest central discrepancy
+is +1.94 K at zero-based CAR plane 142. The 130 degree control reaches
++2.46 K (4.60 percent) at plane 138 and 2.40 percent RMS on its
+bright subset. HiPS exceeds CAR on all seven bright subsets at every
+selected sample. The full-band 2 percent criterion applies to the
+original RMS statistic. It supplies no pointwise or bright-region
+bound. Distinguish smoothing and calibration with native beam maps
+and independently calibrated data. Quoted correlation digits identify
+a reduction, with physical precision limited by the response model.
+"""
