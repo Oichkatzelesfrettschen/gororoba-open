@@ -191,6 +191,12 @@ pub fn parse_hi_rotcurves(path: &Path) -> Result<Vec<HiRotationCurve>, String> {
             continue;
         }
 
+        if v.abs() >= super::hi_spectral::C_KM_S {
+            return Err(format!(
+                "{name}: impossible circular speed {v} km/s at {r} kpc, check the spectral axis and re-extract the cube"
+            ));
+        }
+
         if name != current_name {
             if !current_points.is_empty() {
                 galaxies.push(HiRotationCurve {
@@ -300,6 +306,15 @@ NGC 2403,3.0,100.0,4.0
         let curves = parse_hi_rotcurves(Path::new(&path)).unwrap();
         assert_eq!(curves[0].points.len(), 2);
         assert!(!curves[0].points[0].psf_flag);
+    }
+
+    #[test]
+    fn impossible_ring_speed_invalidates_the_product() {
+        let path = write_temp(
+            "name,r_kpc,v_obs_km_s,v_err_km_s\nA,1,120,5\nA,2,-310000,6\n",
+            ".csv",
+        );
+        assert!(parse_hi_rotcurves(&path).is_err());
     }
 
     #[test]

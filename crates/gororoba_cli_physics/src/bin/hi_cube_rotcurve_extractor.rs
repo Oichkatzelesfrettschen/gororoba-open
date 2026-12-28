@@ -29,17 +29,16 @@
 
 use anyhow::{Context, Result, anyhow};
 use clap::Parser;
-use data_core::catalogs::hi_cube::{HiCubeMetadata, parse_hi_cube_metadata};
+use data_core::catalogs::{
+    hi_cube::{HiCubeMetadata, parse_hi_cube_metadata},
+    hi_spectral::OpticalAxis,
+};
 use fitsio::{FitsFile, hdu::HduInfo};
 use std::{
     collections::HashMap,
     path::{Path, PathBuf},
 };
 
-/// HI 21cm rest frequency in Hz.
-const HI_REST_FREQ_HZ: f64 = 1_420_405_751.77;
-/// Speed of light in km/s.
-const C_KM_S: f64 = 299_792.458;
 /// arcsec -> radians conversion.
 const ARCSEC_TO_RAD: f64 = std::f64::consts::PI / (180.0 * 3_600.0);
 
@@ -62,7 +61,7 @@ struct Cli {
     #[arg(long)]
     cube_manifest: Option<PathBuf>,
 
-    /// Output rotation curves CSV.
+    /// New output rotation curves CSV. Existing observations remain intact.
     #[arg(long, default_value = "data/external/things/things_rotcurves.csv")]
     out_csv: PathBuf,
 
@@ -102,9 +101,8 @@ struct HiCube {
 ///   - 3D `[n_ch, ny, nx]`         (standard THINGS format)
 ///   - 4D `[1, n_ch, ny, nx]`      (single-Stokes wrapper)
 ///
-/// Velocity axis is reconstructed from WCS keywords CRPIX3, CRVAL3, CDELT3.
-/// CTYPE3 = FREQ is converted to radio velocity using the HI 21cm rest frequency.
-/// CUNIT3 = m/s is converted to km/s.
+/// The spectral axis and the systemic speed share the optical convention.
+/// The input catalog and cube must already use compatible reference frames.
 fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
     let path_str = fits_path.to_str().context("non-UTF8 path")?;
     let mut fptr =
@@ -119,7 +117,7 @@ fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
     // cfitsio reports shape as [NAXIS_N, ..., NAXIS_2, NAXIS_1].
     let (n_ch, ny, nx) = match &hdu.info {
         HduInfo::ImageInfo { shape, .. } if shape.len() == 3 => (shape[0], shape[1], shape[2]),
-        HduInfo::ImageInfo { shape, .. } if shape.len() == 4 => {
+        HduInfo::ImageInfo { shape, .. } if shape.len() == 4 && shape[0] == 1 => {
             // [Stokes=1, n_ch, ny, nx]: single-Stokes wrapper
             (shape[1], shape[2], shape[3])
         }
@@ -132,44 +130,64 @@ fn load_hi_cube(fits_path: &Path) -> Result<HiCube> {
         other => return Err(anyhow!("primary HDU is not an image: {:?}", other)),
     };
 
-    // Read WCS velocity axis keywords; fall back to sensible defaults.
-    let crpix3: f64 = hdu.read_key::<f64>(&mut fptr, "CRPIX3").unwrap_or(1.0);
-    let crval3: f64 = hdu.read_key::<f64>(&mut fptr, "CRVAL3").unwrap_or(0.0);
-    let cdelt3: f64 = hdu.read_key::<f64>(&mut fptr, "CDELT3").unwrap_or(1.0);
-    let ctype3: String = hdu
-        .read_key::<String>(&mut fptr, "CTYPE3")
-        .unwrap_or_else(|_| "VRAD".to_string());
-    let cunit3: String = hdu
-        .read_key::<String>(&mut fptr, "CUNIT3")
-        .unwrap_or_else(|_| "km/s".to_string());
-
-    // Pixel angular scale from CDELT2 (degrees/pixel).
-    let cdelt2_deg: f64 = hdu
-        .read_key::<f64>(&mut fptr, "CDELT2")
-        .unwrap_or(1.0 / 3_600.0);
+    anyhow::ensure!(n_ch > 0 && nx > 1 && ny > 1, "expected a resolved sky cube");
+    let optional_string = |file: &mut FitsFile, key| -> Result<Option<String>> {
+        match hdu.read_key::<String>(file, key) {
+            Ok(value) => Ok(Some(value)),
+            Err(fitsio::errors::Error::Fits(e)) if e.status == 202 => Ok(None),
+            Err(e) => Err(e.into()),
+        }
+    };
+    let ctype: String = hdu.read_key(&mut fptr, "CTYPE3")?;
+    let velref = optional_string(&mut fptr, "VELREF")?
+        .map(|v| v.trim().parse::<u16>())
+        .transpose()?;
+    let frame = optional_string(&mut fptr, "SPECSYS")?;
+    anyhow::ensure!(
+        frame
+            .as_deref()
+            .is_none_or(|v| matches!(v.trim(), "BARYCENT" | "HELIOCEN"))
+            && velref.is_none_or(|v| matches!(v, 2 | 258))
+            && !ctype.ends_with("-LSR")
+            && !ctype.ends_with("-OBS"),
+        "expected barycentric or historical heliocentric coordinates"
+    );
+    anyhow::ensure!(
+        ctype.trim() != "VELO-HEL" || velref == Some(258),
+        "legacy VELO-HEL needs explicit radio VELREF 258"
+    );
+    let units = optional_string(&mut fptr, "CUNIT3")?;
+    let rest = if ctype.trim() == "FREQ" {
+        let key = if optional_string(&mut fptr, "RESTFRQ")?.is_some() {
+            "RESTFRQ"
+        } else {
+            "RESTFREQ"
+        };
+        Some(hdu.read_key::<f64>(&mut fptr, key)?)
+    } else {
+        None
+    };
+    let axis = OpticalAxis {
+        kind: ctype.trim(),
+        unit: units.as_deref().map(str::trim),
+        reference_pixel: hdu.read_key(&mut fptr, "CRPIX3")?,
+        reference_value: hdu.read_key(&mut fptr, "CRVAL3")?,
+        increment: hdu.read_key(&mut fptr, "CDELT3")?,
+        rest_hz: rest,
+    };
+    let v_km_s = axis.velocities(n_ch).map_err(anyhow::Error::msg)?;
+    let cdelt2_deg: f64 = hdu.read_key(&mut fptr, "CDELT2")?;
     let cdelt_arcsec = cdelt2_deg.abs() * 3_600.0;
-
-    // Build per-channel velocity in km/s using FITS WCS linear formula:
-    //   v[i] = CRVAL3 + (i + 1 - CRPIX3) * CDELT3   (1-indexed channel i+1)
-    let mut v_km_s: Vec<f64> = (0..n_ch)
-        .map(|i| crval3 + (i as f64 + 1.0 - crpix3) * cdelt3)
-        .collect();
-
-    if ctype3.trim().starts_with("FREQ") {
-        // Frequency axis: convert Hz -> radio velocity km/s.
-        // v_radio = c * (1 - f/f_rest)
-        for v in &mut v_km_s {
-            *v = C_KM_S * (1.0 - *v / HI_REST_FREQ_HZ);
-        }
-    } else if cunit3.trim().eq_ignore_ascii_case("m/s") {
-        // VRAD / VOPT in m/s: convert to km/s.
-        for v in &mut v_km_s {
-            *v /= 1_000.0;
-        }
-    }
+    anyhow::ensure!(
+        cdelt_arcsec.is_finite() && cdelt_arcsec > 0.0,
+        "invalid CDELT2"
+    );
 
     // Read cube data. For 4D cubes, read only the first Stokes plane (n_ch*ny*nx pixels).
-    let n_total = n_ch * ny * nx;
+    let n_total = n_ch
+        .checked_mul(ny)
+        .and_then(|n| n.checked_mul(nx))
+        .context("cube size overflow")?;
     let data: Vec<f32> = hdu
         .read_section(&mut fptr, 0, n_total)
         .map_err(|e| anyhow!("read_section primary HDU: {}", e))?;
@@ -415,10 +433,24 @@ fn load_cube_manifest(path: &Path) -> Result<HashMap<String, PathBuf>> {
         let row = row?;
         let key = row.get(key_idx).unwrap_or("").trim();
         let filename = row.get(filename_idx).unwrap_or("").trim();
-        if key.is_empty() || filename.is_empty() {
-            continue;
-        }
-        map.insert(key.to_string(), PathBuf::from(filename));
+        anyhow::ensure!(
+            !key.is_empty() && !filename.is_empty(),
+            "missing cube key or filename"
+        );
+        anyhow::ensure!(
+            Path::new(filename).file_name().and_then(|s| s.to_str()) == Some(filename)
+                && filename
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || "._- ".contains(c))
+                && (filename.to_ascii_lowercase().ends_with(".fits")
+                    || filename.to_ascii_lowercase().ends_with(".fits.gz")),
+            "manifest requires a FITS basename"
+        );
+        anyhow::ensure!(
+            map.insert(key.to_string(), PathBuf::from(filename))
+                .is_none(),
+            "duplicate galaxy key"
+        );
     }
     Ok(map)
 }
@@ -431,14 +463,7 @@ fn resolve_cube_path(
     if let Some(manifest) = manifest {
         let key = things_name_key(galaxy_name);
         if let Some(relative) = manifest.get(&key) {
-            let candidate = if relative.is_absolute() {
-                relative.clone()
-            } else {
-                cube_dir.join(relative)
-            };
-            if candidate.exists() {
-                return Some(candidate);
-            }
+            return Some(cube_dir.join(relative));
         }
     }
     find_fits_file(cube_dir, galaxy_name)
@@ -454,17 +479,13 @@ fn main() -> Result<()> {
     let metas = parse_hi_cube_metadata(&cli.meta_csv).map_err(|e| anyhow::anyhow!(e))?;
     eprintln!("  {} galaxies in metadata catalog", metas.len());
     let cube_manifest = if let Some(path) = &cli.cube_manifest {
-        if path.exists() {
-            eprintln!("Loading preferred cube manifest from {}...", path.display());
-            Some(load_cube_manifest(path)?)
-        } else {
-            None
-        }
+        Some(load_cube_manifest(path)?)
     } else {
         None
     };
 
-    let mut wtr = csv::Writer::from_path(&cli.out_csv)?;
+    let root = cli.cube_dir.canonicalize()?;
+    let mut wtr = csv::Writer::from_writer(Vec::new());
     wtr.write_record([
         "name",
         "r_kpc",
@@ -492,15 +513,14 @@ fn main() -> Result<()> {
         };
 
         eprintln!("Processing {} ({})...", meta.name, cube_path.display());
-        let cube = match load_hi_cube(&cube_path) {
-            Ok(c) => c,
-            Err(e) => {
-                eprintln!("  [skip] {}: load error: {}", meta.name, e);
-                n_skip += 1;
-                continue;
-            }
-        };
+        let resolved = cube_path.canonicalize()?;
+        anyhow::ensure!(
+            resolved.starts_with(&root) && resolved.is_file(),
+            "cube outside input directory"
+        );
+        let cube = load_hi_cube(&resolved).with_context(|| format!("loading {}", meta.name))?;
 
+        anyhow::ensure!(meta.v_sys_km_s.is_finite(), "invalid systemic speed");
         let mom1 = moment1_map(&cube, cli.sigma_clip);
         let rings = extract_rings(&mom1, meta, &cube, cli.max_r_arcsec, cli.min_ring_pixels);
 
@@ -511,6 +531,12 @@ fn main() -> Result<()> {
         }
 
         for (r_kpc, v_circ, v_err, psf_flag) in &rings {
+            anyhow::ensure!(
+                v_circ.is_finite()
+                    && v_circ.abs() < data_core::catalogs::hi_spectral::C_KM_S
+                    && v_err.is_finite(),
+                "invalid circular speed or uncertainty"
+            );
             wtr.write_record([
                 meta.name.as_str(),
                 &format!("{r_kpc:.6}"),
@@ -530,7 +556,10 @@ fn main() -> Result<()> {
         n_ok += 1;
     }
 
-    wtr.flush()?;
+    anyhow::ensure!(n_ok > 0, "no rotation curves extracted");
+    let bytes = wtr.into_inner()?;
+    let mut output = std::fs::File::create_new(&cli.out_csv)?;
+    std::io::Write::write_all(&mut output, &bytes)?;
     eprintln!(
         "\nDone: {} extracted, {} skipped. Output: {}",
         n_ok,
@@ -556,6 +585,56 @@ mod tests {
             v_km_s: (0..n_ch).map(|i| v0 + i as f64 * 10.0).collect(),
             cdelt_arcsec: 5.0,
         }
+    }
+
+    #[test]
+    fn manifest_admits_single_fits_names() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("manifest.csv");
+        for (name, valid) in [
+            ("NGC_925.FITS", true),
+            ("../other.fits", false),
+            ("/other.fits", false),
+            ("data.txt", false),
+        ] {
+            std::fs::write(&file, format!("galaxy_key,filename\nNGC925,{name}\n")).unwrap();
+            assert_eq!(load_cube_manifest(&file).is_ok(), valid);
+        }
+    }
+
+    #[test]
+    fn legacy_cube_reads_meters_per_second_without_a_unit_key() {
+        use fitsio::images::{ImageDescription, ImageType};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("test.fits");
+        let desc = ImageDescription {
+            data_type: ImageType::Float,
+            dimensions: &[1, 3, 2, 2],
+        };
+        {
+            let mut file = FitsFile::create(&path)
+                .with_custom_primary(&desc)
+                .open()
+                .unwrap();
+            let hdu = file.primary_hdu().unwrap();
+            hdu.write_key(&mut file, "CTYPE3", "FELO-HEL").unwrap();
+            hdu.write_key(&mut file, "VELREF", 2i32).unwrap();
+            hdu.write_key(&mut file, "CDELT2", 1.0 / 3600.0).unwrap();
+            hdu.write_key(&mut file, "CRPIX3", 2.0).unwrap();
+            hdu.write_key(&mut file, "CRVAL3", 565000.0).unwrap();
+            hdu.write_key(&mut file, "CDELT3", -2585.929688).unwrap();
+            hdu.write_image(&mut file, &[1.0f32; 12]).unwrap();
+        }
+        let cube = load_hi_cube(&path).unwrap();
+        assert_eq!(cube.n_ch, 3);
+        assert!((cube.v_km_s[0] - 567.58595195178).abs() < 1e-6);
+        let mut file = FitsFile::edit(&path).unwrap();
+        file.primary_hdu()
+            .unwrap()
+            .write_key(&mut file, "SPECSYS", "LSRK")
+            .unwrap();
+        drop(file);
+        assert!(load_hi_cube(&path).is_err());
     }
 
     #[test]

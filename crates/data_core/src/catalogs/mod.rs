@@ -43,6 +43,7 @@ pub mod helios;
 pub mod helios_fetch;
 pub mod hepdata_table;
 pub mod hi_cube;
+pub mod hi_spectral;
 pub mod hic_raa;
 #[cfg(feature = "fetch")]
 pub mod hic_raa_fetch;
@@ -119,6 +120,7 @@ pub mod psp_sqtn_fetch;
 pub mod rosetta;
 #[cfg(feature = "fetch")]
 pub mod rosetta_fetch;
+pub mod salsa;
 pub mod sdo_hmi;
 pub mod sdss;
 #[cfg(feature = "fetch")]
