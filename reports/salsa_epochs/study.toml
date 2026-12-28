@@ -1,0 +1,243 @@
+title = "Which hydrogen features survive a change of epoch, instrument or response?"
+scope = """
+Two earlier SALSA integrations reproduce the two broad velocity features
+of the 2026 Brage measurement. Independent dates test repeatability of
+the sky spectrum. Only Vale supplies a named second instrument. Neither
+archive establishes a second Brage integration within one degree.
+The channels, overlapping directions, repeated reductions and two
+HI4PI products share information. Counts describe these data only.
+"""
+
+[inputs]
+pilot = "reports/brage_hi4pi/study.toml at e1fd22cf1"
+survey = "HI4PI Collaboration (2016), doi:10.1051/0004-6361/201629178. HiPS by CDS, CNRS/Unistra, ODbL-1.0. Cartesian cube, doi:10.5281/zenodo.5500447, CC BY 4.0. Derived comparisons."
+fits = "Hossain and Mallik (2018), doi:10.5281/zenodo.1182827, Milky-Way-Mapping 1.0.0, MIT"
+archive_sha256 = "278d6b84443569b827b1f1e431ef524b683edd80b0f0ffd984168dc226abc4bc"
+text2021 = "https://github.com/sharonjanagal/Rotation-of-curve-of-Milky-Way/tree/52e6d3b9fbeca65959e6cca14d1ac04bb8807d69"
+text2023 = "https://github.com/ASmaller/SALSAToppings/tree/fb966ca45a128ab6e045d4e51fb942632245b1ef/data/input"
+legacy = "https://github.com/varenius/salsa/tree/b12912206f5f9e3925a6cdab24fda618e7bf2b7e"
+selection = """
+Verify tables.sha256 in this directory. The pilot pins the receiver,
+survey inputs and frame conversion. Reuse its profiles.csv column Brage
+and angular4.csv and angular6.csv. inventory.csv maps Observe-N/name
+to Observe-N_name. The 579 distinct 256-channel FITS files comprise 371
+Vale and 208 Brage files. Read pointing from CRVAL2 and CRVAL3 as the
+writer stores them. Times reproduce DATE-OBS, integration in seconds.
+text.csv includes 12 SALSA exports 38885..38896 and 33 example-spectrum
+exports 01..33. Exclude 38897 and 38898, whose headers and grids differ.
+Count byte-identical copies once. Text seconds have extra digits. Retain
+the date and explicit LSR velocity, leave dish and precise time unknown.
+All velocities use km/s and angles use degrees.
+"""
+
+[epochs]
+method = """
+Select every integration within one degree of (140,0) by great-circle
+distance. For zero-based i set f = CRVAL1 + (i-CRPIX1) CDELT1 in Hz and
+v = 299792.458 (1-f/RESTFREQ) - VELO-LSR. Control_program/spectrum.py
+lines 202-226 and 267-284 motivate this legacy convention. Compare i+1
+(literal FITS), i-1 with CRVAL1 replacing RESTFREQ (SalsaSpectrum.m)
+and reversed VELO-LSR sign. Apply the pilot's iterative quadratic fit
+to [-200,-120] and [60,140] independently for each axis. residual_mad
+is 1.4826 times median absolute deviation. Smooth each with the pilot
+cell integral to 4 km/s FWHM using one channel spacing as input FWHM.
+Use a 2 km/s grid and Pearson r without lag fitting. Test r>0.8 on
+[-100,30] and maxima within 6 on both [-90,-30] and [-24,20].
+Compare heights only within a profile. The adjacent Vale profile table
+gives the source convention. The two text columns are already LSR and
+uncalibrated antenna temperature. Use the supplied velocity once.
+"""
+result = """
+Vale 11091 on 2017-08-11 lies 0.925 degrees away. Its r is 0.989644,
+with peaks -42 and -6 versus -42 and -4 for Brage on 2026-11-01.
+The literal and MATLAB alternatives give 0.95346 and 0.99471.
+The wrong sign gives -0.29122. The higher MATLAB score illustrates
+axis sensitivity and does not select a frequency convention. The closest
+2017 Brage lies 5.311 degrees away. Example 16 on 2023-04-11 lies 0.207
+degrees away and gives 0.99127 with peaks -40 and -6. Both dates pass.
+This tests the broad features only. See the separate exploratory test below.
+"""
+
+[direction]
+method = """
+Use the pilot Cartesian cube in radio LSRK. Sum finite pixels with
+cos(latitude) weights times a Gaussian in angular distance truncated
+at four sigma. Use sigma=sqrt(6^2-1.5^2)/sqrt(8 ln 2) degrees and require
+99 percent valid weight. Normalize by valid weight. Smooth spectra as
+above with 1.49 km/s input FWHM. Rank 81 integer longitudes 100..180
+at b=0,+/-6,+/-12. Remote means distance greater than 6 plus 1e-10
+degrees to guard the boundary. Compare the full and both peak windows.
+"""
+result = """
+The full maximum lies within three degrees at (139,0), r=0.9974612.
+The recorded (140,0) ranks second at 0.9966048. The remote maximum
+is 0.9328681 at (115,-6). For the negative and local windows the
+remote maxima reach 0.9936738 and 0.9880504, close to the central
+0.996743 and 0.9958941. The joint shape separates these directions
+better. The grid gives neither pointing accuracy nor all-sky uniqueness.
+"""
+
+[brightness]
+specification = "https://salsa.oso.chalmers.se/technical#tsys-calibration"
+test = """
+For Brage excess x and HiPS temperature y fit g=sum(x y)/sum(x^2)
+in one peak window. Test g sum(x)/sum(y)-1 in the other on the common
+grid. Reverse the windows. At 6 degrees, 4 km/s and baseline degree 2,
+g=17.50249 and 16.84424 K per archived power unit. Signed area errors
+are +3.53 and -3.50 percent. All 36 combinations of train window,
+beam 5/6/7, width 4/6 and degree 1/2/3 stay inside 10 percent
+(-8.41 to +9.41 percent). Shared baseline and smoothing couple windows.
+This checks relative line areas against the assumed survey scale.
+"""
+limit = """
+For uniform extended emission x = G eta_mb T_B. Replacing G by a G
+and eta_mb by eta_mb/a preserves every datum. The fitted inverse
+product absorbs beam mismatch and background error. A point source
+requires an independent response in power per Jy or calibrated antenna
+temperature and effective area via S=2 k_B T_A/A_eff in SI for an
+unpolarized source. SALSA calls raw power relative. Its nominal switched
+300 K scale itself uses a rough survey comparison, uncertain by about
+a factor of two. Neither route provides absolute flux here.
+"""
+beam = """
+Use legacy Developer_notes/Beam_measurements/Beam_YYYY-MM-DD files
+aldata and azdata. Deduplicate identical offset pairs and powers. Fit
+floor + height exp(-4 ln(2) ((offset-center)/FWHM)^2) by least squares
+with nonnegative height, center within +/-5 and width 0.1..30 degrees.
+Free nonnegative floors yield 5.47..5.94 degrees. Fixing each floor at
+its sample minimum moves the estimates (beam.csv, rms column reports
+residual standard deviation). The February Vale solar scans at 1410 MHz
+probe commanded offsets. March metadata give less context. These widths
+supply a scale check only. Modern Brage needs its own beam and gain.
+"""
+
+[tracers]
+catalog = "Reid et al. (2019), VizieR J/ApJ/885/131/table1, doi:10.26093/cds/vizier.18850131"
+test = """
+Use approximate Galactic coordinates encoded in source names. Require
+a Perseus tracer within 3 degrees and 10 km/s of -42 and an Outer
+tracer within 3 degrees and 10 km/s of -74. Both searches fail.
+Within 10 degrees the nearest Perseus match G136.84+01.16 at -42 lies
+3.366 degrees away. G135.27+02.79 at -72 lies 5.49 degrees away.
+Gaussian responses exp(-4 ln(2) (distance/6)^2) are 0.418 and 0.098.
+These describe angular weight, not membership probability.
+"""
+geometry = """
+Set d=1/parallax_mas kpc, D=d cos b, R^2=R0^2+D^2-2 R0 D cos l.
+For a flat disk v=V0 (R0/R-1) sin l cos b with R0=8.15 and V0=236.
+G136.84+01.16 gives d=2.13 kpc and v=-27.31, a residual of -14.69.
+Parallax inversion here is descriptive. Streaming motions, parameter
+choices, distance errors and multiple clouds confound a unique assignment.
+A tracer distance applies to the tracer. Resolving the HI needs spatial
+continuity and independent distance brackets such as absorption against
+sources of known distance. The -74 shoulder remains a candidate.
+"""
+
+[cycles]
+test = """
+Use the pilot's 8192 raw values y. Two constant cycles y,y and two
+positive cycles y+2e,y-2e with e the unit vector at zero-based bin 3200
+have identical binary64 means. Apply crates/data_core/examples/salsa/filter.rs
+semantics separately. Twice take a centered 129-bin median m and residual
+y-m, clipping neighborhoods at the band ends. For residuals 5..24 bins
+away compute median and 1.4826 times median absolute deviation. Replace
+each positive excursion above that median by more than 4.5 positive
+scales and its three neighbors either side with their own m. Use the
+same input across each pass. Average the filtered pairs.
+"""
+result = """
+The second filtered mean minus the first differs at bins 3197..3203,
+by -1.0845 at 3200. This constructive counterexample rules out unique
+cycle recovery even with exact mean power. Actual event rates, clipping
+loss and switch-arm covariance require unaveraged blocks from both arms.
+See reports/salsa_receiver_order.toml for the separate simulation.
+"""
+
+[rotation]
+model = """
+Use b=0 and l=25..75 by 5 in the Cartesian cube at 1.5 and 6 degrees.
+At native spectral sampling find the last run of at least three
+nonnegative velocity samples at or above threshold T. Use the midpoint
+to the next sample, rejecting an absent run or missing crossing.
+An ideal 40 K step blurred by Gaussian dispersion s has wing temperature
+40 Phi((v_terminal-v)/s), where Phi is the standard normal CDF.
+Subtract s Phi_inverse(1-T/40) from the edge. This is a sensitivity
+model. For circular rotation, gas reaching the tangent point and
+a non-increasing angular speed with radius in quadrant I, neglecting streaming, R=R0 sin l and V=v_terminal+V0 sin l.
+The line of sight at 140 degrees has no forward inner tangent point.
+"""
+result = """
+The 1.5 degree primary with T=5 K, s=8, R0=8.15 kpc, V0=236 gives
+221.39..252.20 km/s over 3.44..7.87 kpc. All eleven speeds lie within
+10 percent of V0. Nine of 396 parameter combinations violate that
+bound across T=2/5/10, s=5/8/11, both beams and the paired solar
+parameters (8.15,236) and (8.5,220). These cases share spectra.
+The envelope does not measure the outer rotation curve or a mass profile.
+"""
+archive = """
+Exploratory paired.csv uses every SALSA file at 25<=l<=75 and |b|<=1
+and a 6 degree Cartesian beam at its actual position. Fit the archival
+quadratic on [-200,-120] and [175,215]. Use the source FITS axis and
+exported text velocities. Smooth both to 4 km/s, use
+0..170 by 2 and each profile's own peak times 0.10 (also 0.05, 0.20).
+Apply the same three-sample edge with three quiet samples immediately
+afterward. Mark censored edges nan. mad_fraction divides the native
+sideband residual scale by the smoothed peak. Proxies add 236 sin l
+without dispersion correction, approximating b=0. Compare raw edges.
+"""
+control = """
+At 10 percent all 28 pairs have edges, 26 within 10 km/s and median
+absolute difference 2. The two misses are +12 near 29.92 and 64.80
+degrees. At 5 percent four are censored and only 19 of 24 valid pairs
+agree within 10. At 20 percent 27 of 28 agree. In shifts.csv sort each
+year by longitude and rotate the survey edge array right by every
+possible shift. At 10 percent the matched median of 2 beats every
+nonzero shift in 2017 and 2021 (best mismatch 6 in each). In 2023 one
+shift scores 2 against the matched 10 on just three nearby pointings.
+At 10 percent with the primary quadratic baseline, one of two shifts
+beats the matched 2023 edges. The
+separate 140 degree integration replicates the two spectral peaks.
+At 20 percent the matched median of 2 beats both 8 and 12. At 5 percent
+only two pairs remain and their median absolute error reaches 107.
+"""
+
+[sensitivity]
+archival_controls = """
+Apply the identical epoch test outside 6 degrees to all 89 archived
+SALSA pointings in 100..180 longitude and +/-12 latitude. In offaxis.csv
+25 clear the correlation threshold. Five also match both maxima within
+6 km/s. Two matches lie within 8 degrees, where the beam tails still
+overlap. Three of 80 beyond 10 degrees pass both conditions. In the
+separate survey grid, 83 of 390 remote profiles clear
+r>0.8. The archive gate tests repeatability at a known target. It cannot
+locate an unknown pointing. The off-axis profiles sample correlated sky
+structure with uneven coverage and differing instrument settings.
+"""
+shoulder = """
+Repeat the pilot prominence test on the two earlier epochs after
+examining the main peaks. Restrict the search to [-84,-64]. For each
+local maximum in [-78,-70] subtract the higher of its two surrounding
+minima before reaching a higher peak or the interval boundary. Divide
+by the full-window maximum and retain the largest prominence. At 4 km/s
+and baseline degree 2, Vale gives 3.40 percent at -74 and the 2023 file
+gives 7.66 percent at -72. Both exceed 3 percent for degrees 1..3.
+At 6 km/s Vale drops to 1.73 percent while retaining its velocity.
+The 2023 file stays above 3 percent. Peak location survives more
+settings than a detection based on fixed prominence. This exploratory
+comparison does not establish a cloud count or significance.
+"""
+edge = """
+In wing.csv change only the baseline degree for the three 2023 directions
+at the 10 percent threshold. The first two estimates each span 8 km/s.
+Degree 2 remains primary. The third estimate stays at 27 km/s.
+Recompute both shifts against each new set of observed edges. At both
+degrees 1 and 3, medians for shifts 0, 1, 2 are 2, 10, 14 km/s versus
+10, 2, 14 for degree 2. Three directions give a fragile ordering.
+geometry.csv varies the step height at fixed T=5 K and dispersion 8 for
+the native beam. Changing 20 to 80 K lowers all inferred speeds by
+6.88 km/s. In the primary model at 65, 70 and 75 degrees, V0 sin l
+supplies 88 to 93 percent of V. With x=sin l the normalized laws
+1, x and 1/sqrt(x) for flat, solid-body and Keplerian rotation all
+lie within 10 percent of unity there. This tolerance alone has little
+discriminating power near the solar circle.
+"""
