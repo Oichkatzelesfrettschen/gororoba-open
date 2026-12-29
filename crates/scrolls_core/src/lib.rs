@@ -766,45 +766,76 @@ mod tests {
         );
     }
 
-    /// The count of records under `root` and those whose rows or header no longer hash to the digests they store.
-    fn records_off_their_digests(root: &Path) -> (usize, Vec<String>) {
-        let mut checked = 0;
+    /// The count of TOML records in `directory` and those whose rows or header miss the digests they store.
+    fn records_off_their_digests(directory: &Path) -> (usize, Vec<String>) {
+        let mut paths: Vec<_> = fs::read_dir(directory)
+            .expect("record directory")
+            .map(|entry| entry.expect("record entry").path())
+            .filter(|path| {
+                path.extension()
+                    .is_some_and(|extension| extension == "toml")
+            })
+            .collect();
+        paths.sort();
         let mut failures = Vec::new();
-        for class in ["canonical", "generated"] {
-            let mut paths: Vec<_> = fs::read_dir(root.join(class))
-                .expect("record directory")
-                .map(|entry| entry.expect("record entry").path())
-                .filter(|path| {
-                    path.extension()
-                        .is_some_and(|extension| extension == "toml")
-                })
-                .collect();
-            paths.sort();
-            for path in paths {
-                let text = fs::read_to_string(&path).expect("record text");
-                let record: ScrollDataset = toml::from_str(&text).expect("record");
-                let rows = record.dataset.rows.expect("inline rows");
-                checked += 1;
-                let name = path.file_name().expect("name").to_string_lossy();
-                if sha_text_ascii(&json_ascii_rows(&rows)) != record.dataset.row_value_sha256 {
-                    failures.push(format!("{name}: rows"));
-                }
-                if sha_text_ascii(&json_ascii_header(&record.dataset.header))
-                    != record.dataset.header_value_sha256
-                {
-                    failures.push(format!("{name}: header"));
-                }
+        for path in &paths {
+            let text = fs::read_to_string(path).expect("record text");
+            let record = toml::from_str::<ScrollDataset>(&text)
+                .expect("record")
+                .dataset;
+            let name = path.file_name().expect("name").to_string_lossy();
+            let rows = record.rows.expect("inline rows");
+            if sha_text_ascii(&json_ascii_rows(&rows)) != record.row_value_sha256 {
+                failures.push(format!("{name}: rows"));
+            }
+            if sha_text_ascii(&json_ascii_header(&record.header)) != record.header_value_sha256 {
+                failures.push(format!("{name}: header"));
             }
         }
-        (checked, failures)
+        (paths.len(), failures)
     }
 
     #[test]
     fn project_csv_records_hash_to_their_stored_digests() {
-        let (checked, failures) =
-            records_off_their_digests(&repo_root::path!("registry/data/project_csv"));
-        assert!(checked > 0, "no record read");
-        assert!(failures.is_empty(), "{failures:#?}");
+        // Cargo runs a test in its package directory, two levels below the workspace root.
+        for class in ["canonical", "generated"] {
+            let directory = Path::new("../../registry/data/project_csv").join(class);
+            let (checked, failures) = records_off_their_digests(&directory);
+            assert!(checked > 0, "no {class} record read");
+            assert!(failures.is_empty(), "{failures:#?}");
+        }
+    }
+
+    #[test]
+    fn a_reworded_record_misses_its_digests() {
+        let mut csv = NamedTempFile::new().expect("tmp");
+        writeln!(csv, "A,B").expect("write");
+        writeln!(csv, "one,2").expect("write");
+        let spec = ConvertSpec {
+            dataset_id: "T-0003",
+            slug: "reworded",
+            source_csv: "tmp/reworded.csv",
+            canonical_toml: "registry/data/test/T-0003_reworded.toml",
+            dataset_class: "canonical_dataset",
+            corpus_label: "test corpus",
+            migrated_by: "scrolls_core::tests",
+        };
+        let mut record = convert_csv_to_scroll(csv.path(), &spec)
+            .expect("convert")
+            .dataset;
+        let directory = tempfile::tempdir().expect("tmp dir");
+        let path = directory.path().join("T-0003.toml");
+        fs::write(&path, render_scroll_dataset(&record).expect("render")).expect("write");
+        assert_eq!(records_off_their_digests(directory.path()), (1, vec![]));
+
+        record.dataset.rows.as_mut().expect("inline rows")[0][0] = "uno".to_string();
+        record.dataset.header[1] = "c".to_string();
+        fs::write(&path, render_scroll_dataset(&record).expect("render")).expect("write");
+        let expected = vec![
+            "T-0003.toml: rows".to_string(),
+            "T-0003.toml: header".to_string(),
+        ];
+        assert_eq!(records_off_their_digests(directory.path()), (1, expected));
     }
 
     #[test]
