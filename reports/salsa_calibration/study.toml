@@ -45,7 +45,7 @@ values by 0.26 percent (local) and 1.27 percent (negative velocity).
 The LAB slope from the negative window is 17.7265 K per Brage unit.
 Against HI4PI the scaled areas differ by +4.85 percent on the local
 window and -3.44 percent in reverse. The five-degree forward transfer
-misses the 10 percent target at +10.98 percent. All six direct survey
+misses the exploratory 10 percent tolerance at +10.98 percent. All six direct survey
 area comparisons stay within 1.5 percent.
 """
 flux = """
@@ -68,7 +68,7 @@ Table 1 of Foster and Brunt contains repeated stellar rows, exclusions
 and multiple velocity components. Use their final region velocities,
 heliocentric stellar distances and uncertainties in table 2. Count
 each region once. Retain the 12 centers within six degrees. Angular
-weight is exp[-4 ln(2) (separation/6)^2]. Match within three degrees
+weight is exp[-4 ln(2) (separation/6)^2]. Match vHI within three degrees
 and 10 km/s of -42 or -74. Velocities use km/s. The 34 Gaia catalog
 centers within three degrees include eight without radial velocities
 (NA). Convert each available heliocentric mean to LSRK at its position
@@ -108,6 +108,7 @@ version and actual system temperature. Use the operator as a model.
 method = """
 Check the supplied velocity labels against c (1-f/nu) plus the recorded
 correction within 0.005051 m/s. Use this reconstructed grid once.
+Assume the same increasing frequency order in both arms.
 The reference tuning lies below the signal by 2.500 or 2.505 MHz.
 At the signal's frequency labels the same sky line in the denominator
 appears at v-delta, delta=c (center-reference)/nu. For shifts zero,
@@ -145,11 +146,17 @@ frequency offset much better than the nonlinear response.
 limit = """
 The modeled processor forms T(S_i/R_i-1) before the running average.
 Scaling each pair by its own positive factor preserves that output.
-Even the ratios can change. For a combined channel x choose references
+For an isolated combined channel x choose references
 1 and 2 and ratios 1+x/T minus and plus 0.01 respectively. The mean
 switched result remains x. Taking the ratio of the means gives x+1 K
 at T=300 K. This construction passes for all 66 wide target samples.
-The observed inverted feature therefore cannot recover cycle covariance,
+This one-channel example imposes no reciprocal coupling. A simultaneous
+reciprocal average can change under this perturbation. Permuting entire
+paired spectra preserves both sample means, including a coupled copy,
+while changing temporal order. Scaling both arms of each cycle by a
+shared positive factor before division preserves even coupled ratios
+while changing power covariance. These identities concern the modeled
+ratio stage. The export alone cannot recover native power covariance,
 dropouts or filter loss. These require synchronized native powers from
 both arms and receiver state before clipping. inventory_summary.csv
 classifies the 624 earlier exports, raw Brage fixture and 40 Vale files.
@@ -179,4 +186,49 @@ share one fitted baseline per feature, neighboring spectral response
 and a common exposure. The two directions are paired diagnostics.
 The result tests prediction across line strengths and velocities.
 It leaves the system temperature and native histories unidentified.
+"""
+
+[controls]
+brightness = """
+The 10 percent tolerance is an analysis choice for the pilot windows,
+not a calibration specification. For 5, 6 and 7 degrees the conversion
+runs from 534.63 through 769.72 to 1047.42 Jy/K. The seven-degree
+transfer gives -0.46 and +0.99 percent against HI4PI. Against LAB
+itself the signed errors 100 (scaled_Kkms/lab_Kkms - 1) in forward
+and reverse order are (+10.67,-9.35), (+4.58,-4.65), (-0.70,-0.18)
+percent. Choosing the smallest residual after varying the width would
+use the test data to estimate the beam. Six degrees stays the nominal
+width. The brightness agreement alone leaves a large flux uncertainty.
+"""
+tracers = """
+Three degrees is the half-power radius of the nominal Gaussian.
+The full six-degree sample adds four vHI matches at -42 outside that
+cut, Sh2-192, Sh2-193, Sh2-196 and Sh2-203, weights 0.226 to 0.268.
+The six Gaia matches at -42 in increasing median distance are Stock 23,
+COIN-Gaia 37, SAI 24, HSC 1120, Czernik 14 and Berkeley 66, spanning
+0.598 to 4.065 kpc. These velocity cuts use central values alone.
+"""
+repeat = """
+Join exports.csv and ghost.csv by date, retaining degree 2. The 39
+wide exports cover 31 distinct (l,b) pairs. Among eight repeat pairs,
+direct area changes by -23.76 percent at (130,0) and -19.53 percent
+at (145,6), later over earlier minus one. The other six changes range
+from -0.39 to +4.20 percent. The nominal law beats the same-window
+scaled mirror in 13 of 19 at absolute latitude up to three degrees
+and 2 of 20 farther away. This exploratory split confounds latitude
+with line strength, acquisition order and baseline error.
+All finite opposite correlations are positive. Their ranges for degrees
+1, 2 and 3 are 0.269 to 0.664, 0.078 to 0.395 and 0.054 to 0.412.
+The opposite position tests relative alignment. Its positive bias
+allows residual bandpass structure and precludes a centered noise null.
+"""
+temperature = """
+Exploratory target-only check. Replacing 300 by 343 K in the fixed law
+gives 0.872 K error over the same 66 samples. Minimize squared error
+over integer effective temperatures 150 to 600 K using wide_K and
+inverted_K. Fitting [-90,-30] selects 336 K, with 0.828 K test error
+on [-24,20] versus 1.399 K at 300. The reverse selects 355 K and gives
+0.888 versus 1.160 K. Both fits reuse one spectrum. Unequal background
+or bandpass gain can change this effective coefficient. Measuring
+receiver temperature requires independent calibration.
 """
