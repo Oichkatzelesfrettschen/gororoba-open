@@ -154,3 +154,29 @@ dropouts or filter loss. These require synchronized native powers from
 both arms and receiver state before clipping. inventory_summary.csv
 classifies the 624 earlier exports, raw Brage fixture and 40 Vale files.
 """
+
+[sensitivity]
+angular = """
+All three region matches lie 2.56 to 2.81 degrees from the center.
+Their nominal angular weights range from 0.546 to 0.604. An exploratory
+2.5 degree radius retains zero of the three. The ionized regions have
+stellar distances. A stellar distance is not an HI distance. The
+Perseus maser G136.84+01.16 lies 3.37 degrees away, outside the primary
+cut. Outer-arm G135.27+02.79 at -72 km/s lies 5.49 degrees away with
+model response 0.098. Neither assigns an arm to the full beam.
+"""
+transfer = """
+After examining same-window fits, test gain transfer on the same 39
+wide Vale observations. Freeze the quadratic baseline. On [-90,-30]
+estimate g=sum(x y)/sum(x^2), where x is direct and y is the inverted
+copy. Score g x and x/(1+x/300) on [-24,20], then exchange the windows.
+transfer.csv records both directions by date and gives each lower
+endpoint in km/s. The first transfer gives median root mean square
+errors of 1.530 and 1.356 K respectively. The scaled mirror wins
+15 of 39. The reverse gives 1.190 and 1.053 K with 14 mirror wins.
+The rival's same-window advantage reverses in this test. Distinct cells
+share one fitted baseline per feature, neighboring spectral response
+and a common exposure. The two directions are paired diagnostics.
+The result tests prediction across line strengths and velocities.
+It leaves the system temperature and native histories unidentified.
+"""
