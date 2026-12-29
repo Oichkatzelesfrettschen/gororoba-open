@@ -232,3 +232,17 @@ on [-24,20] versus 1.399 K at 300. The reverse selects 355 K and gives
 or bandpass gain can change this effective coefficient. Measuring
 receiver temperature requires independent calibration.
 """
+
+[verification]
+inputs = """
+Compute the two Brage correlations by joining target.csv to
+reports/brage_hi4pi/angular4.csv on v_kms and comparing narrow_K
+and wide_K with raw2. The external maser rows come from
+reports/salsa_epochs/tracers.csv. Both files use the pilot commit
+under sources. For each degree in ghost.csv require finite scores,
+r above 0.8 and r above all three comparison coefficients. The two
+mask oscillations are diagnostics from the original CSV reductions.
+The table retains only their censored scores. The assumed circular
+Gaussian omits sidelobes, asymmetry and changes with frequency.
+A measured two-dimensional beam can test that approximation.
+"""
