@@ -117,3 +117,72 @@ cycles require event logs. Accepted sample time alone loses them.
 Within-stack transients require finer blocks or digitizer samples.
 The raw Brage exposure has only a signal arm.
 """
+
+[diagnostics]
+temperature = """
+The aperture columns implied_Aeff_m2 and implied_efficiency calculate
+2 k_B 10^26 divided by the diffuse factor and that result divided by
+geometric area. Equating them with physical aperture quantities would
+assume unit coupling between antenna and beam brightness temperatures.
+Under the simple main beam relation T_A = eta_mb T_B they instead
+represent A_eff / eta_mb and eta_A / eta_mb. A ratio above one can
+coexist with physical efficiencies below one. The five-degree case
+rejects only the unit-coupling point-source interpretation. It does
+not exclude that beam width or calibrate the Brage receiver.
+"""
+beam = """
+All eight images and cubes carry BUNIT K (Tb). Their headers lack
+BMAJ and BMIN. Resolution and relative gain agreement remain unverified.
+The unit ceiling in the screen is a conditional diagnostic. It cannot
+classify a detection as authentic or spurious. No optical depth follows
+from these ratios alone.
+"""
+sensitivity = """
+The first valid shared channel (zero-based 17) reaches -25.18 K on
+source 2 at +44.71 km/s. Repeat with channels 18 through 270. In
+sensitivity.csv native uses those channels. Sign and dx,dy follow
+scores.csv. The positive source triggers and screens keep all the
+same counts. The 30 pixel shifts adjacent to another bright source
+can include that source's wings. Exclude controls within 0.20 degree
+(40 pixels) of any OTHER selected peak. This drops (4,+30,0) and
+(8,-30,0). The parent is deliberately 30 pixels away. With the
+original baseline this leaves four positive triggers in 74 controls
+at -42. With the revised baseline six positives and five negatives
+remain among 74. At -74 both counts stay zero. Control slopes are
+undefined (nan) and their screen flags are unused.
+"""
+blur = """
+Apply a one-pixel standard deviation Gaussian to either the HI planes
+or the continuum alone, with reflection at the 41 pixel patch boundary.
+Retain all 19 positions and use channels 18 through 270. At -42 the
+screen counts for native, smooth_HI and smooth_cont are 13, 14 and 6.
+At -74 they are 4, 2 and 4. At source 14 and -42 the slope changes
+from 1.239 to 0.933 or 1.655 respectively. The three-way sensitivity
+test does not establish the actual instrumental mismatch.
+"""
+wise = """
+WISE v2.3 CSV, fields WISE Name, HII Region, VLSR, Dist., Err Dist.,
+Dist. Method. The S201 row reads G138.494+01.634, S201, -35.5 km/s,
+2.9605 kpc, 0.303817 kpc, OG/Kin. Source 6 differs from the catalog
+center by 25.87 arcsec. The velocity-derived distance fails the
+independence criterion even when its formal error is small.
+"""
+intersection = """
+For a stricter sensitivity summary, intersect the three channel-18
+screen sets by source ID. Five positions (2, 3, 5, 7 and 11) remain
+near -42 and two (1 and 3) remain near -74. Source 3 is common to
+both lists. S201 leaves the -42 intersection. The smoothing choices
+share the same data. This intersection measures stability under the
+chosen perturbations and cannot establish a source distance.
+"""
+overlap = """
+Source 6 and sources 8 and 11 lie inside the angular radii of their
+nearest WISE entries. wise_overlap.csv supplies the identifying fields.
+The two group rows lack distances. Positional overlap with an extended
+region does not assign the compact emission to that region.
+The control centered 30 pixels left of source 8 includes a pixel
+of source 4's core on the outer annulus boundary. The 40-pixel
+exclusion addresses this overlap. The 0.1 C floor never binds here
+because both contrasts stay below 70 K. The original 10 K and local
+scatter terms determine the effective threshold.
+"""
