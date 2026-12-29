@@ -10,7 +10,9 @@ summary = """
 The preferred diagnostic uses channels 18 through 270. At -42 and
 -74 km/s the native maps yield 13 and 4 ideal-screen candidates in
 19 directions. Requiring agreement across both blur tests leaves
-5 and 2. Six of 74 displaced positions trigger at -42, five on
+5 and 2 at the exploratory unity ceiling. Varying the ceiling from
+0.95 to 1.20 gives 4 to 11 at -42 and two throughout at -74.
+Six of 74 displaced positions trigger at -42, five on
 reversal. At -74 both counts are zero. The low-continuum positions
 test background texture only. They cannot measure the false positive
 rate for absorption against a compact continuum source.
@@ -90,12 +92,15 @@ are 13 and 4. At -42 sources 8, 14 and 17 exceed unity in at least one
 ring. A failure can reflect foreground structure or resolution mismatch.
 """
 distance = """
-Source 6 is 25.9 arcsec from WISE G138.494+01.634 (S201). The peak
+Source 6 is 25.9 arcsec from WISE G138.494+01.634 (S201). For the
+original channel-17 baseline the peak
 at -38.56 gives D of 45.44 and 46.39 K. At -41.86 these become
-19.15 and 16.77 K. Its -74 search fails. The WISE 2.9605 kpc entry
+19.15 and 16.77 K. Starting at channel 18 gives peak depths of
+45.44 and 46.46 K in the native maps. Its -74 search fails. The WISE 2.9605 kpc entry
 uses OG/Kin, a kinematic method. It cannot independently establish the
 distance corresponding to the HI velocity. Source 1 near RFC J0326+5739
-passes at both velocities. Different rays cannot form a distance bracket.
+passes the native screen at both velocities. Smoothing the continuum
+removes it at -42. Different rays cannot form a distance bracket.
 A foreground distance test needs independent distances, optical depth
 sensitivity and covering evidence along matched rays. Even a successful
 bracket for cold gas would leave possible emission from warmer layers.
