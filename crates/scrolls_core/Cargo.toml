@@ -14,6 +14,7 @@ thiserror = { workspace = true }
 toml = { workspace = true }
 
 [dev-dependencies]
+repo_root = { workspace = true }
 tempfile = { workspace = true }
 
 [lints]

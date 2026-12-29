@@ -766,6 +766,47 @@ mod tests {
         );
     }
 
+    /// The count of records under `root` and those whose rows or header no longer hash to the digests they store.
+    fn records_off_their_digests(root: &Path) -> (usize, Vec<String>) {
+        let mut checked = 0;
+        let mut failures = Vec::new();
+        for class in ["canonical", "generated"] {
+            let mut paths: Vec<_> = fs::read_dir(root.join(class))
+                .expect("record directory")
+                .map(|entry| entry.expect("record entry").path())
+                .filter(|path| {
+                    path.extension()
+                        .is_some_and(|extension| extension == "toml")
+                })
+                .collect();
+            paths.sort();
+            for path in paths {
+                let text = fs::read_to_string(&path).expect("record text");
+                let record: ScrollDataset = toml::from_str(&text).expect("record");
+                let rows = record.dataset.rows.expect("inline rows");
+                checked += 1;
+                let name = path.file_name().expect("name").to_string_lossy();
+                if sha_text_ascii(&json_ascii_rows(&rows)) != record.dataset.row_value_sha256 {
+                    failures.push(format!("{name}: rows"));
+                }
+                if sha_text_ascii(&json_ascii_header(&record.dataset.header))
+                    != record.dataset.header_value_sha256
+                {
+                    failures.push(format!("{name}: header"));
+                }
+            }
+        }
+        (checked, failures)
+    }
+
+    #[test]
+    fn project_csv_records_hash_to_their_stored_digests() {
+        let (checked, failures) =
+            records_off_their_digests(&repo_root::path!("registry/data/project_csv"));
+        assert!(checked > 0, "no record read");
+        assert!(failures.is_empty(), "{failures:#?}");
+    }
+
     #[test]
     fn canonicalize_unicode_escape_literals_rewrites_escape_only_literals() {
         let input = "a = '\\u22A5'\nb = '\\u00A9\\u03B1'\nc = 'not_rewritten'\n";
