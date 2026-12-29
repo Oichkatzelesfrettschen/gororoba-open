@@ -1,0 +1,7 @@
+dish,format,payload,bins,files
+Brage,FITS,spectrum_only,256,208
+Brage,raw,one_power_vector,8192,1
+Vale,CSV,combined_switched,512,1
+Vale,CSV,combined_switched,8192,39
+Vale,FITS,spectrum_only,256,371
+unspecified,text,velocity_and_temperature,256,45
