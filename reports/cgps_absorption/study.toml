@@ -6,6 +6,16 @@ velocities. The directional sample supplies neither the fraction of
 Brage emission absorbed nor a distance to all the gas in the beam.
 """
 
+summary = """
+The preferred diagnostic uses channels 18 through 270. At -42 and
+-74 km/s the native maps yield 13 and 4 ideal-screen candidates in
+19 directions. Requiring agreement across both blur tests leaves
+5 and 2. Six of 74 displaced positions trigger at -42, five on
+reversal. At -74 both counts are zero. The low-continuum positions
+test background texture only. They cannot measure the false positive
+rate for absorption against a compact continuum source.
+"""
+
 [source]
 cgps = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cgps/"
 acknowledgement = "The research presented in this paper has used data from the Canadian Galactic Plane Survey, a Canadian project with international partners, supported by the Natural Sciences and Engineering Research Council."
@@ -59,6 +69,7 @@ interpretation. A channel search increases the opportunity for a match.
 
 [measurements]
 controls = """
+Original channel-17 baseline, retained for comparison only.
 At -42 km/s 16 of 19 sources and 5 of 76 displaced controls pass.
 Reversing polarity gives zero and five. At -74 the corresponding
 counts are 4 and zero, with zero and zero on reversal. These are
@@ -96,7 +107,8 @@ For an unpolarized unresolved source the conventional antenna relation
 is S/T_A = 2 k_B 10^26 / A_eff in Jy/K. With an ideal 2.3 m circular
 aperture and efficiency at most one, the response factor is at least
 664.61 Jy per antenna K. Interpreting the pilot five-degree diffuse
-factor as a point-source factor would require efficiency 1.243. This
+factor as a point-source factor with unit main beam coupling would
+require aperture efficiency 1.243. This
 rejects that interpretation under the stated aperture model. The other
 two efficiencies in aperture.csv are hypothetical. The raw Brage
 power still requires a traceable gain standard and angular response.
@@ -185,4 +197,22 @@ of source 4's core on the outer annulus boundary. The 40-pixel
 exclusion addresses this overlap. The 0.1 C floor never binds here
 because both contrasts stay below 70 K. The original 10 K and local
 scatter terms determine the effective threshold.
+"""
+ceiling = """
+Keep the positive triggers and slope above zero. Apply the same upper
+limit to D1/C1, D2/C2 and slope in each of the three map variants.
+sensitivity.csv carries the continuous inputs. For example the smoothed
+continuum at source 6 gives 46.46/46.33, just above unity. The ceilings
+0.95, 1.00, 1.05, 1.10 and 1.20 yield -42 intersections of 4, 5, 6, 8
+and 11. At -74 all five choices yield two. These exploratory limits
+quantify sensitivity to a cut. They supply neither gain errors nor
+physical transmissions above unity.
+"""
+radius = """
+The counts weight each sightline equally. Sources 1, 7, 9, 12, 13
+and 18 fall outside 2.5 degrees. Among the 13 remaining directions
+the unity intersections contain four at -42 and one at -74. The
+radial cut illustrates a hypothetical five-degree half-power width.
+A measured Brage beam and pointing history would support a weighted
+sky integral. Counts of compact directions cannot supply that integral.
 """
