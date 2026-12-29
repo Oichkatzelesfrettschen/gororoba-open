@@ -1,0 +1,156 @@
+title = "Brightness transfer, distance tracers and frequency switching near Galactic (140,0)"
+scope = """
+The 2026 November 1 Brage fixture records raw power. It has no switched
+reference arm. A separate LAB survey provides a sky scale for a model
+beam. Stellar distances constrain possible associations. Forty switched
+Vale spectra test the combined receiver output. All three experiments
+use archival data. The observer controls neither telescope nor receiver.
+"""
+
+[sources]
+pilot = "gororoba-open 4a1eabcc6 reports/brage_hi4pi and reports/salsa_epochs"
+lab = "Kalberla et al. 2005, VizieR VIII/76, https://vizier.cfa.harvard.edu/ftp/cats/VIII/76/lab250.fit.gz"
+lab_sha256 = "c5ba1cb0c24bed47196f2d2efb930eecaa85080a7cc60575d43a3bb2850633d3"
+hi4pi = "HI4PI Collaboration 2016, doi:10.1051/0004-6361/201629178, HiPS by CDS, CNRS/Unistra, ODbL-1.0"
+regions = "Foster and Brunt 2015, VizieR J/AJ/150/147/table2, doi:10.26093/cds/vizier.51500147"
+stars = "Hunt and Reffert 2023, Gaia DR3 clusters, VizieR J/A+A/673/A114/clusters"
+vale = "Begüm Yıldırım 2026, doi:10.5281/zenodo.24284306, CC BY 4.0. Derived comparisons from the 40 original CSV files."
+supplement_sha256 = "dbda7e4609609d340842d37f62e11cfecf47088737e00c458c5d03fe70b8225a"
+member = "raw_observations/SALSA_40_original_CSV.zip"
+member_sha256 = "9c75c820de810d413fc3ddfe45bdd9116330444763cc240f290a411f22a2400b"
+operator = "https://github.com/salsa-telescope/salsa/blob/e1921b63eab84717719514f7e98244c8697d5526/src/models/salsa_telescope.rs#L1342-L1374"
+formats = "https://salsa.oso.chalmers.se/technical/data-formats"
+scale = "https://salsa.oso.chalmers.se/technical#tsys-calibration"
+
+[brightness]
+method = """
+Read LAB as 16-bit scaled Galactic longitude, latitude and LSR velocity.
+Use the supplied half-degree coordinates from 180 to -180 longitude
+(drop the duplicate endpoint) and -90 to 90 latitude. Reject blank
+values in the 15 degree cap. Apply BZERO + BSCALE times the signed
+sample. At FWHM F=5,6,7 degrees weight by cos(latitude) times a circular
+Gaussian with sigma=sqrt(F^2-0.6^2)/sqrt(8 ln 2), truncated at four
+sigma in angular separation. Normalize each kernel to unit sum.
+Read the linear VELO-LSR axis in m/s. Use the pilot cell-integrated
+Gaussian with input resolution 1.3 km/s, target 4 km/s, 2 km/s grid.
+Use the pilot angular4.csv quadratic raw excess x and paired HI4PI
+beam. The two surveys have distinct observations but may share standards.
+Fit g=sum(x LAB)/sum(x^2) on [-90,-30] and compare g x to HI4PI on
+[-24,20], then reverse. Sum inclusive cells times 2 km/s. The windows
+share a baseline. Columns train_low and test_low name the lower limits.
+"""
+result = """
+At six degrees the two LAB areas exceed the corresponding HI4PI
+values by 0.26 percent (local) and 1.27 percent (negative velocity).
+The LAB slope from the negative window is 17.7265 K per Brage unit.
+Against HI4PI the scaled areas differ by +4.85 percent on the local
+window and -3.44 percent in reverse. The five-degree forward transfer
+misses the 10 percent target at +10.98 percent. All six direct survey
+area comparisons stay within 1.5 percent.
+"""
+flux = """
+For the peak-normalized model beam integrate Omega = 2 pi times the
+integral from 0 to pi of sin(t) exp[-4 ln(2) (t/F)^2] dt in radians.
+Use the Rayleigh-Jeans factor 2 k_B (nu/c)^2 Omega times 10^26 at
+nu=1420405751.77 Hz. The six-degree result is 769.72 Jy/K. The LAB
+line integrals weighted by this ideal beam are 1.106 and 1.491 million
+Jy km/s for local and negative velocities. These quantify diffuse
+sky emission through an assumed angular response. The large beam
+solid angle dominates the conversion. Neither this transfer nor a
+switched exposure on a different dish measures Brage point-source
+sensitivity. The 665 candidate spectra supply no matching traceable
+standard, independent effective area or measured Brage beam pattern.
+"""
+
+[distances]
+method = """
+Table 1 of Foster and Brunt contains repeated stellar rows, exclusions
+and multiple velocity components. Use their final region velocities,
+heliocentric stellar distances and uncertainties in table 2. Count
+each region once. Retain the 12 centers within six degrees. Angular
+weight is exp[-4 ln(2) (separation/6)^2]. Match within three degrees
+and 10 km/s of -42 or -74. Velocities use km/s. The 34 Gaia catalog
+centers within three degrees include eight without radial velocities
+(NA). Convert each available heliocentric mean to LSRK at its position
+using the Astropy solar velocity projection. The distance percentiles
+use pc and the median log age uses years. Type o means open cluster,
+m moving group. The velocity errors are catalog errors on the means.
+"""
+result = """
+Three region centers pass at -42. Sh2-198 gives -40.01 and 2.49 +/- 0.50
+kpc. Sh2-199 gives -34.03 and 1.76 +/- 0.14 kpc. LBN 676 gives -43.51
+and 3.50 +/- 0.70 kpc. The first and last rely on one associated star
+each. Only Sh2-199 has eight. At -74 the count is zero. The distance
+spread precludes using the closest velocity as a single distance.
+"""
+control = """
+SAI 24 at 2.045 kpc gives -45.65 km/s from seven stellar velocities.
+IC 1848 at 2.058 kpc gives -11.90 from five. Berkeley 66 at 4.065 kpc
+also clears the -42 velocity cut. UBC 1241 gives -74.29 at 3.261 kpc
+from one velocity. A cluster in the beam need not trace the gas.
+The nearby Perseus maser in reports/salsa_epochs/tracers.csv and
+the roughly two-kpc tracers support Perseus as a candidate for part
+of the -42 feature. No measured distance attaches uniquely to the
+emitting HI. A distance-bracketed absorption measurement along the
+same sightline would distinguish foreground and background gas.
+"""
+
+[switching]
+prediction = """
+The two 2026 November 13 Vale records at (140,0) reproduce the pilot
+shape with r=0.99655 and 0.99318 in time order. One has 512 channels
+over 2.5 MHz and the other 8192 over 25 MHz. Only the latter covers
+the reference copy. Each of the 39 wide records in exports.csv offers
+a signed frequency control. Each export supplies one combined amplitude
+per bin with gain 40 dB and filter on. The header lacks the software
+version and actual system temperature. Use the operator as a model.
+"""
+method = """
+Check the supplied velocity labels against c (1-f/nu) plus the recorded
+correction within 0.005051 m/s. Use this reconstructed grid once.
+The reference tuning lies below the signal by 2.500 or 2.505 MHz.
+At the signal's frequency labels the same sky line in the denominator
+appears at v-delta, delta=c (center-reference)/nu. For shifts zero,
+-delta, +delta and -delta +/-20 km/s subtract the shift from the grid
+and independently fit the pilot sidebands [-200,-120] and [60,140].
+Use the pilot clipping rule with a quadratic, also linear and cubic.
+Smooth to 4 km/s from one channel using the same cell integral.
+Compare the direct profile x with each sign-reversed copy on [-100,30]
+at 2 km/s intervals. Compare Pearson r without fitting a lag. A failed
+mask iteration leaves nan and counts against the joint test. For the
+target, target.csv gives both direct profiles, the wide inverted copy,
+its prediction and the sign-reversed opposite-position control.
+"""
+result = """
+All 39 quadratic correlations exceed 0.8 at the predicted offset.
+The median is 0.99808. In 38 the score exceeds all three controls.
+The remaining opposite-position fit alternates between two masks at
+(148,-3). A linear direct fit at (150,0) also cycles. Linear and cubic
+joint counts are 38 and 39. Repeated pointings and shared processing
+preclude interpreting the counts as independent trials.
+"""
+ratio = """
+For equal backgrounds and stable gain let x=T L/B be direct excess,
+where B is background and L line power. In the other arm, sign reversal
+gives T L/(B+L)=x/(1+x/T). Applying this ideal formula after smoothing
+and fitting is approximate. Use T=300 K as a nominal value only.
+Against a unit mirror the formula wins 39 of 39 quadratic comparisons
+by root mean square error (median 1.154 versus 4.161 K). An exploratory
+rival fits one multiplier through zero by least squares separately on
+each comparison window. The fixed law wins only 15 of 39, with median
+error 1.109 K for the scaled mirror. An affine fit yields 1.025 K.
+The rivals fit the evaluation data. These comparisons identify the
+frequency offset much better than the nonlinear response.
+"""
+limit = """
+The modeled processor forms T(S_i/R_i-1) before the running average.
+Scaling each pair by its own positive factor preserves that output.
+Even the ratios can change. For a combined channel x choose references
+1 and 2 and ratios 1+x/T minus and plus 0.01 respectively. The mean
+switched result remains x. Taking the ratio of the means gives x+1 K
+at T=300 K. This construction passes for all 66 wide target samples.
+The observed inverted feature therefore cannot recover cycle covariance,
+dropouts or filter loss. These require synchronized native powers from
+both arms and receiver state before clipping. inventory_summary.csv
+classifies the 624 earlier exports, raw Brage fixture and 40 Vale files.
+"""
