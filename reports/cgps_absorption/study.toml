@@ -1,0 +1,223 @@
+title = "Compact continuum and HI decrements in the Brage field"
+scope = """
+The SALSA field is Galactic (140,0). CGPS measures the sky independently.
+The search asks which sightlines show a depression near the two SALSA
+velocities. The directional sample supplies neither the fraction of
+Brage emission absorbed nor a distance to all the gas in the beam.
+"""
+
+summary = """
+The preferred diagnostic uses channels 18 through 270. At -42 and
+-74 km/s the native maps yield 13 and 4 ideal-screen candidates in
+19 directions. Requiring agreement across both blur tests leaves
+5 and 2 at the exploratory unity ceiling. Varying the ceiling from
+0.95 to 1.20 gives 4 to 11 at -42 and two throughout at -74.
+Six of 74 displaced positions trigger at -42, five on
+reversal. At -74 both counts are zero. The low-continuum positions
+test background texture only. They cannot measure the false positive
+rate for absorption against a compact continuum source.
+"""
+
+[source]
+cgps = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cgps/"
+acknowledgement = "The research presented in this paper has used data from the Canadian Galactic Plane Survey, a Canadian project with international partners, supported by the Natural Sciences and Engineering Research Council."
+download = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/data/pub/CGPS/ followed by each name in fits.sha256"
+compact = "Taylor et al. 2017, VizieR J/AJ/153/113, 3.15 degree cone, Galactic 140,0, added _Glon and _Glat"
+wise = "Anderson et al., https://astro.phys.wvu.edu/wise/catalog/wise_hii_V2.3.csv"
+rfc = "Petrov and Kovalev 2025, The Radio Fundamental Catalog, doi:10.3847/1538-4365/ad8c36, rfc_2026d, dataset doi:10.25966/dhrk-zh08"
+vlbi = "https://astrogeo.org/sol/rfc/rfc_2026d/rfc_2026d_cat.txt"
+pilot = "gororoba-open 01c4c19e6 reports/salsa_calibration, including study.toml, flux.csv and exports.csv"
+receiver = "https://github.com/salsa-telescope/salsa/blob/21f35f29e9715587190e87a034e45be2dfe8c66a/src/models/salsa_telescope.rs"
+formats = "https://salsa.oso.chalmers.se/technical/data-formats"
+
+[selection]
+method = """
+Select before reading HI spectra. Use CGPS 1420 MHz image peaks above
+25 K in a 21 by 21 pixel maximum filter within three degrees, at least
+24 pixels from an edge. Require peak minus median at radii 9 to 14
+pixels of at least 30 K. Visit larger edge margins first, discarding
+duplicates within 0.03 degree. Use the two-dimensional Galactic CAR WCS.
+Number sources.csv by descending contrast from 1. Nearest CGPS catalog
+positions lie within 14 arcsec. matches.csv also gives the nearest WISE
+center irrespective of association. vlbi.csv records five RFC positions
+within 20 arcsec. Positions alone supply no source redshift.
+"""
+axis = """
+Pixels span 0.005 degree. Use the HI header VELO-LSR axis in m/s and
+scale signed samples by BSCALE and BZERO. Some boundary channels carry
+BLANK. Use the shared valid indices 17 to 270 inclusive, zero based,
+in decreasing velocity order, about 0.82446 km/s per step. Every
+extracted HI patch is complete. Check alignment to one arcsecond.
+"""
+statistic = """
+The on-source value is a 3 by 3 pixel average. For each of two inclusive
+annuli (9 to 14 and 15 to 20 pixels) compute C = continuum on minus ring
+median and D(v) = HI ring median minus HI on. Subtract each D baseline,
+the median over available cells in [-150,-115] and [30,50] km/s. The
+upper side reaches 44.71. Repeat D for each quadrant of each annulus.
+profiles.csv gives on and the ten corrected differences in K.
+Average over three adjacent channels. In each ring require a mean
+of at least max(10 K, 0.1 C, 5 s), with s = 1.4826 times the median
+absolute deviation of three-cell means entirely in the baseline.
+Require all eight sector differences positive at the same center.
+Within 4 km/s of each target choose the passing center with greatest
+minimum ring depth. When all fail retain the greatest minimum and
+flag failure. scores.csv repeats the test with reversed sign and with
+four 30-pixel cardinal shifts per source, requiring both displaced
+absolute continuum contrasts under 5 K. The 76 shifted patches share sky.
+The thresholds are diagnostic cuts, without a statistical significance
+interpretation. A channel search increases the opportunity for a match.
+"""
+
+[measurements]
+controls = """
+Original channel-17 baseline, retained for comparison only.
+At -42 km/s 16 of 19 sources and 5 of 76 displaced controls pass.
+Reversing polarity gives zero and five. At -74 the corresponding
+counts are 4 and zero, with zero and zero on reversal. These are
+local decrements. Uneven emission can mimic continuum absorption.
+"""
+screen = """
+Exploratory after seeing the controls. For a uniform foreground with
+unchanged line emission between on and off positions, D/C = 1-exp(-tau)
+lies between zero and one. Require both fractions at most one at the
+selected positive trigger. Also check morphology inside six pixels.
+Remove a fitted plane from the continuum to obtain residual q, subtract
+each HI pixel's median baseline, then evaluate -sum(q HI)/sum(q q)
+on a three-channel average. Require this slope positive and at most one.
+The slope tests a common spatial template. It reuses the pixels.
+screen.csv retains the selected values and the three-cell measurements
+at the nearest fixed velocity even for failures. The restricted counts
+are 13 and 4. At -42 sources 8, 14 and 17 exceed unity in at least one
+ring. A failure can reflect foreground structure or resolution mismatch.
+"""
+distance = """
+Source 6 is 25.9 arcsec from WISE G138.494+01.634 (S201). For the
+original channel-17 baseline the peak
+at -38.56 gives D of 45.44 and 46.39 K. At -41.86 these become
+19.15 and 16.77 K. Starting at channel 18 gives peak depths of
+45.44 and 46.46 K in the native maps. Its -74 search fails. The WISE 2.9605 kpc entry
+uses OG/Kin, a kinematic method. It cannot independently establish the
+distance corresponding to the HI velocity. Source 1 near RFC J0326+5739
+passes the native screen at both velocities. Smoothing the continuum
+removes it at -42. Different rays cannot form a distance bracket.
+A foreground distance test needs independent distances, optical depth
+sensitivity and covering evidence along matched rays. Even a successful
+bracket for cold gas would leave possible emission from warmer layers.
+"""
+
+[instrument]
+flux = """
+For an unpolarized unresolved source the conventional antenna relation
+is S/T_A = 2 k_B 10^26 / A_eff in Jy/K. With an ideal 2.3 m circular
+aperture and efficiency at most one, the response factor is at least
+664.61 Jy per antenna K. Interpreting the pilot five-degree diffuse
+factor as a point-source factor with unit main beam coupling would
+require aperture efficiency 1.243. This
+rejects that interpretation under the stated aperture model. The other
+two efficiencies in aperture.csv are hypothetical. The raw Brage
+power still requires a traceable gain standard and angular response.
+"""
+cycles = """
+Source model only. The processor stacks complete 8192-sample FFT blocks
+separately for each arm, clips if enabled and averages frequency bins
+(lines 1255 to 1299). It divides powers before time averaging (1342
+to 1378). At one second per accepted cycle, the Vale durations imply
+7080 pairs. A prefilter copy of both 8192-bin power arrays per cycle
+in binary64 takes 927989760 bytes before headers. capacity.csv groups by
+output resolution. These are conditional sizes, not captured arrays.
+Store the power after stack normalization before clipping, cycle and
+attempt identifiers, per-arm start and stop times, full-scale factors,
+tunings, sample counts, flags, software version and final export.
+Separate half-second acquisitions are sequential. Skipped and short
+cycles require event logs. Accepted sample time alone loses them.
+Within-stack transients require finer blocks or digitizer samples.
+The raw Brage exposure has only a signal arm.
+"""
+
+[diagnostics]
+temperature = """
+The aperture columns implied_Aeff_m2 and implied_efficiency calculate
+2 k_B 10^26 divided by the diffuse factor and that result divided by
+geometric area. Equating them with physical aperture quantities would
+assume unit coupling between antenna and beam brightness temperatures.
+Under the simple main beam relation T_A = eta_mb T_B they instead
+represent A_eff / eta_mb and eta_A / eta_mb. A ratio above one can
+coexist with physical efficiencies below one. The five-degree case
+rejects only the unit-coupling point-source interpretation. It does
+not exclude that beam width or calibrate the Brage receiver.
+"""
+beam = """
+All eight images and cubes carry BUNIT K (Tb). Their headers lack
+BMAJ and BMIN. Resolution and relative gain agreement remain unverified.
+The unit ceiling in the screen is a conditional diagnostic. It cannot
+classify a detection as authentic or spurious. No optical depth follows
+from these ratios alone.
+"""
+sensitivity = """
+The first valid shared channel (zero-based 17) reaches -25.18 K on
+source 2 at +44.71 km/s. Repeat with channels 18 through 270. In
+sensitivity.csv native uses those channels. Sign and dx,dy follow
+scores.csv. The positive source triggers and screens keep all the
+same counts. The 30 pixel shifts adjacent to another bright source
+can include that source's wings. Exclude controls within 0.20 degree
+(40 pixels) of any OTHER selected peak. This drops (4,+30,0) and
+(8,-30,0). The parent is deliberately 30 pixels away. With the
+original baseline this leaves four positive triggers in 74 controls
+at -42. With the revised baseline six positives and five negatives
+remain among 74. At -74 both counts stay zero. Control slopes are
+undefined (nan) and their screen flags are unused.
+"""
+blur = """
+Apply a one-pixel standard deviation Gaussian to either the HI planes
+or the continuum alone, with reflection at the 41 pixel patch boundary.
+Retain all 19 positions and use channels 18 through 270. At -42 the
+screen counts for native, smooth_HI and smooth_cont are 13, 14 and 6.
+At -74 they are 4, 2 and 4. At source 14 and -42 the slope changes
+from 1.239 to 0.933 or 1.655 respectively. The three-way sensitivity
+test does not establish the actual instrumental mismatch.
+"""
+wise = """
+WISE v2.3 CSV, fields WISE Name, HII Region, VLSR, Dist., Err Dist.,
+Dist. Method. The S201 row reads G138.494+01.634, S201, -35.5 km/s,
+2.9605 kpc, 0.303817 kpc, OG/Kin. Source 6 differs from the catalog
+center by 25.87 arcsec. The velocity-derived distance fails the
+independence criterion even when its formal error is small.
+"""
+intersection = """
+For a stricter sensitivity summary, intersect the three channel-18
+screen sets by source ID. Five positions (2, 3, 5, 7 and 11) remain
+near -42 and two (1 and 3) remain near -74. Source 3 is common to
+both lists. S201 leaves the -42 intersection. The smoothing choices
+share the same data. This intersection measures stability under the
+chosen perturbations and cannot establish a source distance.
+"""
+overlap = """
+Source 6 and sources 8 and 11 lie inside the angular radii of their
+nearest WISE entries. wise_overlap.csv supplies the identifying fields.
+The two group rows lack distances. Positional overlap with an extended
+region does not assign the compact emission to that region.
+The control centered 30 pixels left of source 8 includes a pixel
+of source 4's core on the outer annulus boundary. The 40-pixel
+exclusion addresses this overlap. The 0.1 C floor never binds here
+because both contrasts stay below 70 K. The original 10 K and local
+scatter terms determine the effective threshold.
+"""
+ceiling = """
+Keep the positive triggers and slope above zero. Apply the same upper
+limit to D1/C1, D2/C2 and slope in each of the three map variants.
+sensitivity.csv carries the continuous inputs. For example the smoothed
+continuum at source 6 gives 46.46/46.33, just above unity. The ceilings
+0.95, 1.00, 1.05, 1.10 and 1.20 yield -42 intersections of 4, 5, 6, 8
+and 11. At -74 all five choices yield two. These exploratory limits
+quantify sensitivity to a cut. They supply neither gain errors nor
+physical transmissions above unity.
+"""
+radius = """
+The counts weight each sightline equally. Sources 1, 7, 9, 12, 13
+and 18 fall outside 2.5 degrees. Among the 13 remaining directions
+the unity intersections contain four at -42 and one at -74. The
+radial cut illustrates a hypothetical five-degree half-power width.
+A measured Brage beam and pointing history would support a weighted
+sky integral. Counts of compact directions cannot supply that integral.
+"""
