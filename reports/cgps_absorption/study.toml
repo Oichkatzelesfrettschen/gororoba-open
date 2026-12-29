@@ -1,0 +1,119 @@
+title = "Compact continuum and HI decrements in the Brage field"
+scope = """
+The SALSA field is Galactic (140,0). CGPS measures the sky independently.
+The search asks which sightlines show a depression near the two SALSA
+velocities. The directional sample supplies neither the fraction of
+Brage emission absorbed nor a distance to all the gas in the beam.
+"""
+
+[source]
+cgps = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cgps/"
+acknowledgement = "The research presented in this paper has used data from the Canadian Galactic Plane Survey, a Canadian project with international partners, supported by the Natural Sciences and Engineering Research Council."
+download = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/data/pub/CGPS/ followed by each name in fits.sha256"
+compact = "Taylor et al. 2017, VizieR J/AJ/153/113, 3.15 degree cone, Galactic 140,0, added _Glon and _Glat"
+wise = "Anderson et al., https://astro.phys.wvu.edu/wise/catalog/wise_hii_V2.3.csv"
+rfc = "Petrov and Kovalev 2025, The Radio Fundamental Catalog, doi:10.3847/1538-4365/ad8c36, rfc_2026d, dataset doi:10.25966/dhrk-zh08"
+vlbi = "https://astrogeo.org/sol/rfc/rfc_2026d/rfc_2026d_cat.txt"
+pilot = "gororoba-open 01c4c19e6 reports/salsa_calibration, including study.toml, flux.csv and exports.csv"
+receiver = "https://github.com/salsa-telescope/salsa/blob/21f35f29e9715587190e87a034e45be2dfe8c66a/src/models/salsa_telescope.rs"
+formats = "https://salsa.oso.chalmers.se/technical/data-formats"
+
+[selection]
+method = """
+Select before reading HI spectra. Use CGPS 1420 MHz image peaks above
+25 K in a 21 by 21 pixel maximum filter within three degrees, at least
+24 pixels from an edge. Require peak minus median at radii 9 to 14
+pixels of at least 30 K. Visit larger edge margins first, discarding
+duplicates within 0.03 degree. Use the two-dimensional Galactic CAR WCS.
+Number sources.csv by descending contrast from 1. Nearest CGPS catalog
+positions lie within 14 arcsec. matches.csv also gives the nearest WISE
+center irrespective of association. vlbi.csv records five RFC positions
+within 20 arcsec. Positions alone supply no source redshift.
+"""
+axis = """
+Pixels span 0.005 degree. Use the HI header VELO-LSR axis in m/s and
+scale signed samples by BSCALE and BZERO. Some boundary channels carry
+BLANK. Use the shared valid indices 17 to 270 inclusive, zero based,
+in decreasing velocity order, about 0.82446 km/s per step. Every
+extracted HI patch is complete. Check alignment to one arcsecond.
+"""
+statistic = """
+The on-source value is a 3 by 3 pixel average. For each of two inclusive
+annuli (9 to 14 and 15 to 20 pixels) compute C = continuum on minus ring
+median and D(v) = HI ring median minus HI on. Subtract each D baseline,
+the median over available cells in [-150,-115] and [30,50] km/s. The
+upper side reaches 44.71. Repeat D for each quadrant of each annulus.
+profiles.csv gives on and the ten corrected differences in K.
+Average over three adjacent channels. In each ring require a mean
+of at least max(10 K, 0.1 C, 5 s), with s = 1.4826 times the median
+absolute deviation of three-cell means entirely in the baseline.
+Require all eight sector differences positive at the same center.
+Within 4 km/s of each target choose the passing center with greatest
+minimum ring depth. When all fail retain the greatest minimum and
+flag failure. scores.csv repeats the test with reversed sign and with
+four 30-pixel cardinal shifts per source, requiring both displaced
+absolute continuum contrasts under 5 K. The 76 shifted patches share sky.
+The thresholds are diagnostic cuts, without a statistical significance
+interpretation. A channel search increases the opportunity for a match.
+"""
+
+[measurements]
+controls = """
+At -42 km/s 16 of 19 sources and 5 of 76 displaced controls pass.
+Reversing polarity gives zero and five. At -74 the corresponding
+counts are 4 and zero, with zero and zero on reversal. These are
+local decrements. Uneven emission can mimic continuum absorption.
+"""
+screen = """
+Exploratory after seeing the controls. For a uniform foreground with
+unchanged line emission between on and off positions, D/C = 1-exp(-tau)
+lies between zero and one. Require both fractions at most one at the
+selected positive trigger. Also check morphology inside six pixels.
+Remove a fitted plane from the continuum to obtain residual q, subtract
+each HI pixel's median baseline, then evaluate -sum(q HI)/sum(q q)
+on a three-channel average. Require this slope positive and at most one.
+The slope tests a common spatial template. It reuses the pixels.
+screen.csv retains the selected values and the three-cell measurements
+at the nearest fixed velocity even for failures. The restricted counts
+are 13 and 4. At -42 sources 8, 14 and 17 exceed unity in at least one
+ring. A failure can reflect foreground structure or resolution mismatch.
+"""
+distance = """
+Source 6 is 25.9 arcsec from WISE G138.494+01.634 (S201). The peak
+at -38.56 gives D of 45.44 and 46.39 K. At -41.86 these become
+19.15 and 16.77 K. Its -74 search fails. The WISE 2.9605 kpc entry
+uses OG/Kin, a kinematic method. It cannot independently establish the
+distance corresponding to the HI velocity. Source 1 near RFC J0326+5739
+passes at both velocities. Different rays cannot form a distance bracket.
+A foreground distance test needs independent distances, optical depth
+sensitivity and covering evidence along matched rays. Even a successful
+bracket for cold gas would leave possible emission from warmer layers.
+"""
+
+[instrument]
+flux = """
+For an unpolarized unresolved source the conventional antenna relation
+is S/T_A = 2 k_B 10^26 / A_eff in Jy/K. With an ideal 2.3 m circular
+aperture and efficiency at most one, the response factor is at least
+664.61 Jy per antenna K. Interpreting the pilot five-degree diffuse
+factor as a point-source factor would require efficiency 1.243. This
+rejects that interpretation under the stated aperture model. The other
+two efficiencies in aperture.csv are hypothetical. The raw Brage
+power still requires a traceable gain standard and angular response.
+"""
+cycles = """
+Source model only. The processor stacks complete 8192-sample FFT blocks
+separately for each arm, clips if enabled and averages frequency bins
+(lines 1255 to 1299). It divides powers before time averaging (1342
+to 1378). At one second per accepted cycle, the Vale durations imply
+7080 pairs. A prefilter copy of both 8192-bin power arrays per cycle
+in binary64 takes 927989760 bytes before headers. capacity.csv groups by
+output resolution. These are conditional sizes, not captured arrays.
+Store the power after stack normalization before clipping, cycle and
+attempt identifiers, per-arm start and stop times, full-scale factors,
+tunings, sample counts, flags, software version and final export.
+Separate half-second acquisitions are sequential. Skipped and short
+cycles require event logs. Accepted sample time alone loses them.
+Within-stack transients require finer blocks or digitizer samples.
+The raw Brage exposure has only a signal arm.
+"""
