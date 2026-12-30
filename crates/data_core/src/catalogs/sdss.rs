@@ -81,6 +81,16 @@ pub fn parse_sdss_quasar_csv(path: &Path) -> Result<Vec<SdssQuasar>, FetchError>
             .unwrap_or(f64::NAN)
     };
 
+    // SkyServer writes -9999 for a psfMag that has no measurement.
+    let get_mag = |record: &csv::StringRecord, idx: Option<usize>| -> f64 {
+        let magnitude = get_f64(record, idx);
+        if magnitude == -9999.0 {
+            f64::NAN
+        } else {
+            magnitude
+        }
+    };
+
     let mut quasars = Vec::new();
     for result in reader.records() {
         let record = match result {
@@ -99,11 +109,11 @@ pub fn parse_sdss_quasar_csv(path: &Path) -> Result<Vec<SdssQuasar>, FetchError>
             dec: get_f64(&record, idx_dec),
             z: get_f64(&record, idx_z),
             z_err: get_f64(&record, idx_zerr),
-            mag_u: get_f64(&record, idx_u),
-            mag_g: get_f64(&record, idx_g),
-            mag_r: get_f64(&record, idx_r),
-            mag_i: get_f64(&record, idx_i),
-            mag_z: get_f64(&record, idx_zband),
+            mag_u: get_mag(&record, idx_u),
+            mag_g: get_mag(&record, idx_g),
+            mag_r: get_mag(&record, idx_r),
+            mag_i: get_mag(&record, idx_i),
+            mag_z: get_mag(&record, idx_zband),
         });
     }
 
@@ -166,6 +176,27 @@ objid,ra,dec,z,zerr,u,g,r,i
         assert_eq!(quasars.len(), 1);
         assert!(quasars[0].ra.is_nan());
         assert!(quasars[0].mag_u.is_nan());
+    }
+
+    #[test]
+    fn test_sdss_unmeasured_magnitude_is_nan() {
+        let csv = "\
+objid,ra,dec,z,zerr,u,g,r,i
+340163637186422784,212.51527,0.21395063,0.1358213,7.235326E-05,-9999,-9999,18.40493,17.88203
+804011317668112384,54.734295,0.0034030935,0.308142,4.700987E-05,-9999,-9999,-9999,-9999
+";
+        let f = write_temp_csv(csv);
+        let quasars = parse_sdss_quasar_csv(f.path()).unwrap();
+        assert_eq!(quasars.len(), 2);
+        assert!(quasars[0].mag_u.is_nan() && quasars[0].mag_g.is_nan());
+        assert!((quasars[0].mag_r - 18.40493).abs() < 1e-9);
+        assert!((quasars[0].mag_i - 17.88203).abs() < 1e-9);
+        let q = &quasars[1];
+        assert!(
+            [q.mag_u, q.mag_g, q.mag_r, q.mag_i]
+                .iter()
+                .all(|m| m.is_nan())
+        );
     }
 
     #[test]
