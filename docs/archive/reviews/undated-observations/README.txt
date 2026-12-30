@@ -46,10 +46,11 @@ rows make any triple isosceles. A reading in NumPy (40000 triples, 100
 permutations) gives 0.2968 against 0.2634 with every dated row and 0.2509
 against 0.2459, p = 0.020, with each distinct row once. Repeated rows
 therefore carry most of the difference, and the row shows no hierarchy in
-the sky. reports/catalog_feature_null_classification_survey-core_2026-03-18.toml
-classes both missions as archive_structure_null.
+the sky. The retained classification of 2026-03-18
+(reports/catalog_feature_null_classification_survey-core_2026-03-18.toml)
+gives both missions the class archive_structure_null.
 
-Closed forms: the draft of the fiber counts (docs/archive/reviews/fiber-closed-forms/README.txt) said that
+Closed forms: docs/archive/reviews/fiber-closed-forms/README.txt said that
 the chosen terms are the only sets of their size among fourteen
 candidates, and listed none.
 The test takes all 15 terms n^a k^b with a = 0 to 4 and b = 0 to 2 and
