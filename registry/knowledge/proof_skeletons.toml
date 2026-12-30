@@ -141,7 +141,7 @@ assumptions = ["| C-021 | REFUTED: Hypothesis tested: 1024D Basis-to-Lattice map
 obligations = []
 derivation_steps = ["| C-005 | \"The geometry of sedenion zero divisors\" (Reggiani, 2024) implies specific manifold identifications (e.g., `G2`, `V_2(R^7)`). | `crates/algebra_analysis/src/grassmannian.rs` (test_c005_* tests), `data/csv/c005_grassmannian_zd_analysis.csv`, `docs/theory/REGGIANI_GEOMETRIC_VALIDATION.md` | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C005_ZDAnnihilatorGeometry.v \\| Proof scope per the gororoba-math claims ledger at commit a62384f64: owed; manifold identifications (G2, V_2(R^7)) of the sedenion zero-divisor set; rocq/open/verified/C005_ZDAnnihilatorGeometry.v proves annihilator facts at fixed elements, not the identification. |", "| C-010 | Falsifiable thesis: a metamaterial whose unit-cell couplings follow the sedenion zero-divisor incidence graph could realize a mode-selective holographic entropy sink; the disconnected 7-clique ZD topology implies local connected absorbers are insufficient without explicit non-local coupling. | `docs/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS.md`, `docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md`, `crates/materials_core/src/nonlocal_metamaterial.rs`, `crates/gororoba_cli_physics/src/bin/nonlocal_algebraic_metamaterial.rs`, `crates/algebra_analysis/src/boxkites.rs`, `crates/algebra_analysis/src/reggiani.rs`, `crates/algebra_analysis/src/crystal_bands.rs`, `crates/algebra_analysis/src/homotopy_algebra.rs`, `crates/optics_core/src/absorber_benchmark.rs`, `crates/quantum_core/src/magnonic_crystal.rs`, `crates/quantum_core/src/tight_binding.rs`, `crates/cosmology_core/src/sersic.rs`, `data/csv/c010_nonlocal_material_calibrations.csv`, `data/csv/sedenion_box_kites_clustered.csv`, `registry/data/project_csv/canonical/PC-0051_sedenion_box_kites_clustered.toml`, `crates/gororoba_cli_physics/src/bin/entropy_trap.rs`, `crates/gororoba_cli/src/thesis_42_support.rs`, `papers/MANIFEST.toml` | **Closed/Negative-Result** | 2026-03-12 | Kernel-checked via Rocq 9.1: proofs/verified/C010_ZDGraphDisconnected.v |", "| C-031 | By Hurwitz theorem, only dims 1/2/4/8 admit normed division algebras (R,C,H,O). In the CD tower at dim=16 (sedenions), norm composition fails and zero divisors exist; therefore any sedenion-valued field theory must specify an associative representation (or restrict to associative subalgebras) to define a unique action and a compatible Hilbert-space structure. | `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `crates/hurwitz_1898/src/composition.rs`, `src/scripts/analysis/c031_hurwitz_norm_composition_checks.py`, `data/csv/c031_hurwitz_norm_composition_checks.csv`, `tests/test_c031_hurwitz_norm_composition_checks.py`, `docs/C030_SEDENION_LAGRANGIAN_BYPASS.md`, `docs/SEDENION_FIELD_THEORY.md` | **Verified** | 2026-02-03 | Kernel-checked via Rocq 9.1: proofs/verified/C031_HurwitzComplete.v \\| Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Lean states the tower part at every level over an ordered ring: norm composition at levels 0 to 3, its failure and zero divisors at every level k >= 4; the Hurwitz classification of all normed division algebras and the field-theory consequence are not stated; the Rocq proofs rest on a Section hypothesis or an Axiom of the source. |", "| C-087 | A_inf=2 follows from statistical independence of (ab)c and a(bc). | `src/scripts/analysis/c087_associator_independence_audit.py`, `data/csv/c087_associator_independence_summary.csv`, `tests/test_c087_associator_independence_audit.py` | **Verified** | 2026-02-04 | |", "| C-1129 | Sedenion zero-divisor graph has at least 1 edge: there exist nonzero a, b with a*b = 0 (the Moreno-Froloff pair). The norm mismatch \\|a*b\\|^2 = 0 but \\|a\\|^2 = \\|b\\|^2 = 2 establishes Hurwitz failure at dim >= 16. Kernel-checked via Rocq 9.1. | proofs/verified/C957_VoudonZD.v (sedenion_zd_graph_nonempty, sed_zd_norm_mismatch, hurwitz_fails_implies_zd_persistent) | **Verified** | 2026-03-07 | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; Dim 16 only: norms stated positive, not both 2; Hurwitz failure at every dim >= 16 not stated. |", "| C-1136 | Topological friction scaling follows a resonant spatial cross-correlation pattern in the gravitational wave background. The 512D Cayley-Dickson frustration field explains 10.32% of spatial variance in NANOGrav 15-year residuals (cross-validated drop 5.73%), confirming that ~10% of stochastic pulsar variance is deterministic algebraic geometry. Falsified against synthetic nulls (CV drop < 0.2%). | reports/nanograv_falsification_report.toml, crates/gororoba_cli_data/src/bin/nanograv/avt_filter.rs | **Verified** | 2026-03-18 | |", "| C-1157 | Radial density profile n(r) = n_0*(r_0/r)^2 with residual < 20% for r in [1, 100] AU. Solar wind proton number density follows the r^-2 continuity equation scaling, verified by multi-spacecraft measurements (OMNI, Voyager, Pioneer, Ulysses, New Horizons). | crates/gororoba_cli_physics/src/bin/solar/wind_ic.rs (build_radial_profile, interpolate_radial) | **Provisional** | | Legacy status token: Pending \\| ADJUDICATED 2026-08-06 by the claim falsification fleet: status Provisional, fleet finding not_run. DURABLE CHECK that would decide this claim: Compute the residual against the MEASURED bins from build_radial_profile (never against interpolate_radial output), report max \\|n_measured - n_fit\\|/n_fit over r in [1,100] AU, assert < 0.20. Requires executing E-114. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-c-dm-null.toml |", "| C-1170 | Phi_i exact source term preserves mass to f64 machine precision (relative error < 10^-14 over 1000 LBM steps with uniform body force). This follows from sum_i(w_i * e_ia) = 0 and sum_i(w_i) = 1 in the D3Q19 lattice. | crates/lbm_3d/tests/test_guo_forcing.rs (test_phi_i_mass_conservation_machine_precision) | **Verified** | 2026-03-08 | |", "| C-1360 | Packed-double accumulation primitives in `cd_kernel::avx2_primitives` keep the stable public names `avx2_sum`, `avx2_dot`, `avx2_norm_sq`, and `avx2_norm_sq_16`, but the feature split is: `__m256d`, `_mm256_extractf128_pd`, and `_mm256_hadd_pd` are AVX packed-f64 operations, while `_mm256_fmadd_pd` is separately gated by the `fma` target feature. The reduction path therefore uses AVX for 256-bit packed doubles and AVX+FMA for the fused multiply-add kernels. `_mm256_fmadd_pd` computes `a*b + c` with one IEEE-754 rounding of the infinite-precision intermediate, so it is typically more accurate than separate binary64 multiply then add, but the right comparison to x87 is binary64 single rounding versus x87 extended-precision intermediates, not a fixed 'digits below x87' slogan. The dual-accumulator pattern (8 elements per iteration = 2 vector loads) breaks the carried dependency chain and is intended to fill Zen 3's two FMA pipes. Rust 2024 unsafe discipline still applies: matching SIMD intrinsics inside the right `#[target_feature]` context are safe, while raw pointer reads remain explicit `unsafe`. | crates/cd_kernel/src/avx2_primitives.rs (NEW, 280 LOC), crates/cd_kernel/src/lib.rs (re-exports), crates/algebra_analysis/benches/x87_bench.rs (avx2_fma variants in 5 benchmark groups) | **Verified** | 2026-03-12 | |", "| C-1361 | x87 FP-80 accumulation primitives (`x87_sum`, `x87_dot`, `x87_norm_sq`) were benchmarked against Kahan compensated and naive f64 accumulation in E-188 (Criterion 100-sample, nightly-2026-03-05, `--release`). The measured standout result is throughput, not just precision: `x87_norm_sq` is 27% faster than naive f64 at `n=512` (239ns vs 329ns) because the four-accumulator loop-inside-asm pattern exposes enough ILP to beat the carried-dependency naive path on this kernel. At `n=512`: sum `x87=354ns`, `naive=326ns`, `kahan=1379ns`; dot `x87=389ns`, `naive=331ns`, `kahan=1378ns`; norm_sq `x87=239ns`, `naive=329ns`, `kahan=1377ns`. At `n=128`, `x87_norm_sq` still leads slightly (60.3ns vs 63.1ns). `x87_norm_sq_16_fixed` measures 8.51ns. Horner remains slower on x87 (21.19ns vs 10.74ns at `n=16`) because it is a dependency chain, not an ILP-friendly reduction. The norm_sq win is therefore specific, real, and measurable evidence that the loop-inside-asm spill-prevention pattern (C-1349, I-172) improves throughput as well as precision. | crates/algebra_analysis/benches/x87_bench.rs (all groups), crates/algebra_analysis/src/x87_primitives.rs, E-188 | **Verified** | 2026-03-12 | |", "| C-1409 | Signal injection-recovery sweep (E-197) is currently miscalibrated and cannot be used as a sensitivity validation. Across injected alpha_zd values 0, 0.001, 0.002, 0.004, 0.008, and 0.016, the detected SNR remains nearly constant at 0.429-0.430 and the recovered alpha_zd remains nearly constant at 0.294-0.296. The recovery ratio therefore scales as 1/alpha_zd instead of staying near unity. This is a pipeline calibration blocker, not evidence that the present MaNGA lane can recover alpha_zd = 0.004. | crates/gororoba_cli_physics/src/bin/harmonic_halo_injection.rs, data/results/e183/injection_recovery.csv | **Verified** | 2026-03-17 | harmonic-halo injection binary rerun on MaNGA rotcurves_all + dapall_selection (7024 galaxies). |", "| C-1410 | Hypothesis C (red-noise spectral index) DETECTED: Galaxy-ensemble Rayleigh R follows a clean power law R(k) ~ k^{0.808} across all 7 CD-ZD modes, with predicted/observed ratios within [0.95, 1.09] for 7/7 modes. The implied PSD slope beta=-2*gamma=-1.62 is 73% consistent with the DC14 baryonic spectral slope beta=-2.21 from H3. The 27% discrepancy indicates the Rayleigh R scaling incorporates both the baryonic red-noise spectrum AND the galaxy-to-galaxy phase dispersion, which adds a k-dependent floor not captured by the colored-noise model alone. This power-law scaling is the quantitative fingerprint of baryonic systematics in the Rayleigh R diagnostic -- any genuine ZD signal would appear as a PEAK above this smooth baseline at a specific algebraic wavenumber. | crates/gororoba_cli_physics/src/bin/multifeature_shape_regression.rs, data/results/e183/multifeature_shape.csv | **Verified** | 2026-03-17 | multifeature-shape-regression binary (Hypothesis C section), 6995 galaxies, 7 modes, log-log fit |"]
 decision_rule = ""
-conclusion = "| ID | Claim | Where stated | Status | Last verified | What would verify/refute it | | | C-001 | Cayley-Dickson algebras become non-associative at 8D and beyond. | `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_sedenion_non_associative), `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/construction/hypercomplex.rs)` (test_non_associativity_scaling), `registry/bibliography.toml` (BIB-0077) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C001_CDNonAssociative.v | | | C-002 | 16D sedenions have zero divisors and lose norm composition. | `crates/algebra_analysis/src/boxkites.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C002_SedenionZDAndNormFail.v | | | C-003 | \"42 assessors\" / \"7 box-kites\" organize primitive sedenion zero divisors. | `crates/algebra_analysis/src/boxkites.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C003_AssessorsBoxkites.v | | | C-004 | The relevant symmetry group count is `PSL(2,7) has order 168` and an explicit 168-element action is constructed which permutes the 7 box-kites (as computed in-repo) as labeled subgraphs. | `docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry) | **Refuted** | 2026-01-28 | Refuted: generate_psl_2_7_permutations_16d closes to the order-21 Frobenius group, not a 168-element action, and the claim's dossier states the box-kite action is not replicated in code; the kernel-checked order and Fano line count theorems belong to C-1780. Evidence: data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml. | | | C-005 | \"The geometry of sedenion zero divisors\" (Reggiani, 2024) implies specific manifold identifications (e.g., `G2`, `V_2(R^7)`). | `crates/algebra_analysis/src/grassmannian.rs` (test_c005_* tests), `data/csv/c005_grassmannian_zd_analysis.csv`, `docs/theory/REGGIANI_GEOMETRIC_VALIDATION.md` | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C005_ZDAnnihilatorGeometry.v \\| Proof scope per the gororoba-math claims ledger at commit a62384f64: owed; manifold identifications (G2, V_2(R^7)) of the sedenion zero-divisor set; rocq/open/verified/C005_ZDAnnihilatorGeometry.v proves annihilator facts at fixed elements, not the identification. | | | C-007 | The historical Phase 2D report records that two Gaussian components improve the reported BIC for 35 GWTC-3 events. This is exploratory evidence about a mixture fit. Density modes and their astrophysical interpretation remain unresolved. | data/output/audit/dip-statistic-replay/README.txt | **Provisional** | 2026-02-06 | The original release CSV survives. The injection inputs, fit implementation and fit receipts remain unlocated. The gororoba-math claims ledger a62384f64 scopes proofs/verified/C007_BHMassAlgebraicAnchor.v to octonion norm nonnegativity and zero detection. The combined-catalog dip replay includes all 35 confident event-version identifiers among its 176 selected rows. It tests point-summary shape across four releases. It does not replay the weighted mixture fit. | | | C-008 | Toy operator mapping: `alpha = -1.5` yields `abs(d_s)=2` under Convention B; physical interpretation remains speculative. | `src/scripts/analysis/neg_dim_pde.py`, `docs/archive/RESEARCH_STATUS.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/theory/PARISI_SOURLAS_ALPHA_DERIVATION.md`, `src/scripts/analysis/parisi_sourlas_spectral_dimension.py`, `tests/test_parisi_sourlas_connection.py`, `data/csv/parisi_sourlas_spectral_dimension.csv` | **Closed/Toy** | 2026-02-05 | Kernel-checked via Rocq 9.1: proofs/verified/C008_AlphaFreeParameter.v | | | C-009 | Tensor-network experiment exhibits entropy scaling `S ~ log(L) + L^{0.5}`. | `docs/archive/RESEARCH_STATUS_FINAL.md`, `crates/quantum_core/src/holographic_entropy.rs`, `data/csv/tensor_entropy_scaling_fit.csv`, `docs/preregistered/TENSOR_ENTROPY_SCALING.md` | **Refuted** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C009_EntropyScalingRefuted.v | | | C-010 | Falsifiable thesis: a metamaterial whose unit-cell couplings follow the sedenion zero-divisor incidence graph could realize a mode-selective holographic entropy sink; the disconnected 7-clique ZD topology implies local connected absorbers are insufficient without explicit non-local coupling. | `docs/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS.md`, `docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md`, `crates/materials_core/src/nonlocal_metamaterial.rs`, `crates/gororoba_cli_physics/src/bin/nonlocal_algebraic_metamaterial.rs`, `crates/algebra_analysis/src/boxkites.rs`, `crates/algebra_analysis/src/reggiani.rs`, `crates/algebra_analysis/src/crystal_bands.rs`, `crates/algebra_analysis/src/homotopy_algebra.rs`, `crates/optics_core/src/absorber_benchmark.rs`, `crates/quantum_core/src/magnonic_crystal.rs`, `crates/quantum_core/src/tight_binding.rs`, `crates/cosmology_core/src/sersic.rs`, `data/csv/c010_nonlocal_material_calibrations.csv`, `data/csv/sedenion_box_kites_clustered.csv`, `registry/data/project_csv/canonical/PC-0051_sedenion_box_kites_clustered.toml`, `crates/gororoba_cli_physics/src/bin/entropy_trap.rs`, `crates/gororoba_cli/src/thesis_42_support.rs`, `papers/MANIFEST.toml` | **Closed/Negative-Result** | 2026-03-12 | Kernel-checked via Rocq 9.1: proofs/verified/C010_ZDGraphDisconnected.v | | | C-011 | Falsifiable thesis: in the repo's cosmology-materials synthesis, a gravastar-like anti-diffusion core pressure can be phenomenologically matched to a sedenion non-associative coherence-failure term from a scalar field at D_eff = -1.5; interpreted literally, black-hole candidates become sedenion solitons. | `docs/SEDENION_GRAVASTAR_EQUIVALENCE.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/GRAND_SYNTHESIS.md`, `docs/BIBLIOGRAPHY.md`, `refs.bib`, `crates/cosmology_core/src/tov.rs`, `crates/cosmology_core/src/gravastar.rs`, `crates/gororoba_cli_physics/src/bin/gravastar_sweep.rs`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `data/csv/genesis_gravastar_bridge.csv`, `registry/data/project_csv/canonical/PC-0034_genesis_gravastar_bridge.toml`, `data/csv/gravastar_anisotropic_stability.csv`, `data/csv/gravastar_ligo_mass_sweep.csv`, `data/csv/gravastar_polytropic_sweep.csv`, `data/csv/gravastar_radial_stability.csv`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `crates/cosmology_core/src/bypass_models.rs`, `crates/gororoba_cli_physics/src/bin/gravastar-bypass-compare.rs` | **Closed/Obstructed** | 2026-02-10 | Kernel-checked via Rocq 9.1: proofs/verified/C011_AssociatorObstruction.v | | | C-012 | \"Dark Energy as Negative Dimension Diffusion\" is a defensible physical interpretation (not just a metaphor). | `docs/NAVIGATOR.md`, `docs/PHYSICAL_INTERPRETATION.md`, `docs/NEGATIVE_DIMENSION_DARK_ENERGY_MODEL.md`, `docs/NEG_DIM_MULTIPROBE_EXPERIMENT.md`, `crates/spectral_core/src/neg_dim.rs`, `crates/spectral_core/src/neg_dim.rs`, `src/scripts/analysis/neg_dim_model_comparison.py`, `src/scripts/analysis/neg_dim_free_eta_comparison.py`, `src/scripts/data/fix_bao_observables.py`, `tests/test_neg_dim_dark_energy.py`, `tests/test_neg_dim_multidata.py`, `tests/test_neg_dim_free_eta_comparison.py`, `data/csv/neg_dim_model_comparison_results.csv`, `data/csv/neg_dim_free_eta_comparison_results.csv`, `docs/preregistered/NEG_DIM_MODEL_COMPARISON.md`, `docs/preregistered/NEG_DIM_FREE_ETA_AMENDMENT.md` | **Refuted** | 2026-01-30 | Kernel-checked via Rocq 9.1: proofs/verified/C012_NegDimRefuted.v |"
+conclusion = "| ID | Claim | Where stated | Status | Last verified | What would verify/refute it | | | C-001 | Cayley-Dickson algebras become non-associative at 8D and beyond. | `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_sedenion_non_associative), `CURRENT::PATH crates/gororoba_algebra/src/construction/hypercomplex.rs (LEGACY::PATH crates/algebra_core/src/construction/hypercomplex.rs)` (test_non_associativity_scaling), `registry/bibliography.toml` (BIB-0077) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C001_CDNonAssociative.v | | | C-002 | 16D sedenions have zero divisors and lose norm composition. | `crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C002_SedenionZDAndNormFail.v | | | C-003 | \"42 assessors\" / \"7 box-kites\" organize primitive sedenion zero divisors. | `crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073) | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C003_AssessorsBoxkites.v | | | C-004 | The relevant symmetry group count is `PSL(2,7) has order 168` and an explicit 168-element action is constructed which permutes the 7 box-kites (as computed in-repo) as labeled subgraphs. | `docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites/tests.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry) | **Refuted** | 2026-01-28 | Refuted: generate_psl_2_7_permutations_16d closes to the order-21 Frobenius group, not a 168-element action, and the claim's dossier states the box-kite action is not replicated in code; the kernel-checked order and Fano line count theorems belong to C-1780. Evidence: data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml. | | | C-005 | \"The geometry of sedenion zero divisors\" (Reggiani, 2024) implies specific manifold identifications (e.g., `G2`, `V_2(R^7)`). | `crates/algebra_analysis/src/grassmannian.rs` (test_c005_* tests), `data/csv/c005_grassmannian_zd_analysis.csv`, `docs/theory/REGGIANI_GEOMETRIC_VALIDATION.md` | **Verified** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C005_ZDAnnihilatorGeometry.v \\| Proof scope per the gororoba-math claims ledger at commit a62384f64: owed; manifold identifications (G2, V_2(R^7)) of the sedenion zero-divisor set; rocq/open/verified/C005_ZDAnnihilatorGeometry.v proves annihilator facts at fixed elements, not the identification. | | | C-007 | The historical Phase 2D report records that two Gaussian components improve the reported BIC for 35 GWTC-3 events. This is exploratory evidence about a mixture fit. Density modes and their astrophysical interpretation remain unresolved. | data/output/audit/dip-statistic-replay/README.txt | **Provisional** | 2026-02-06 | The original release CSV survives. The injection inputs, fit implementation and fit receipts remain unlocated. The gororoba-math claims ledger a62384f64 scopes proofs/verified/C007_BHMassAlgebraicAnchor.v to octonion norm nonnegativity and zero detection. The combined-catalog dip replay includes all 35 confident event-version identifiers among its 176 selected rows. It tests point-summary shape across four releases. It does not replay the weighted mixture fit. | | | C-008 | Toy operator mapping: `alpha = -1.5` yields `abs(d_s)=2` under Convention B; physical interpretation remains speculative. | `src/scripts/analysis/neg_dim_pde.py`, `docs/archive/RESEARCH_STATUS.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/theory/PARISI_SOURLAS_ALPHA_DERIVATION.md`, `src/scripts/analysis/parisi_sourlas_spectral_dimension.py`, `tests/test_parisi_sourlas_connection.py`, `data/csv/parisi_sourlas_spectral_dimension.csv` | **Closed/Toy** | 2026-02-05 | Kernel-checked via Rocq 9.1: proofs/verified/C008_AlphaFreeParameter.v | | | C-009 | Tensor-network experiment exhibits entropy scaling `S ~ log(L) + L^{0.5}`. | `docs/archive/RESEARCH_STATUS_FINAL.md`, `crates/quantum_core/src/holographic_entropy.rs`, `data/csv/tensor_entropy_scaling_fit.csv`, `docs/preregistered/TENSOR_ENTROPY_SCALING.md` | **Refuted** | 2026-02-06 | Kernel-checked via Rocq 9.1: proofs/verified/C009_EntropyScalingRefuted.v | | | C-010 | Falsifiable thesis: a metamaterial whose unit-cell couplings follow the sedenion zero-divisor incidence graph could realize a mode-selective holographic entropy sink; the disconnected 7-clique ZD topology implies local connected absorbers are insufficient without explicit non-local coupling. | `docs/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS.md`, `docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md`, `crates/materials_core/src/nonlocal_metamaterial.rs`, `crates/gororoba_cli_physics/src/bin/nonlocal_algebraic_metamaterial.rs`, `crates/algebra_analysis/src/boxkites.rs`, `crates/algebra_analysis/src/reggiani.rs`, `crates/algebra_analysis/src/crystal_bands.rs`, `crates/algebra_analysis/src/homotopy_algebra.rs`, `crates/optics_core/src/absorber_benchmark.rs`, `crates/quantum_core/src/magnonic_crystal.rs`, `crates/quantum_core/src/tight_binding.rs`, `crates/cosmology_core/src/sersic.rs`, `data/csv/c010_nonlocal_material_calibrations.csv`, `data/csv/sedenion_box_kites_clustered.csv`, `registry/data/project_csv/canonical/PC-0051_sedenion_box_kites_clustered.toml`, `crates/gororoba_cli_physics/src/bin/entropy_trap.rs`, `crates/gororoba_cli/src/thesis_42_support.rs`, `papers/MANIFEST.toml` | **Closed/Negative-Result** | 2026-03-12 | Kernel-checked via Rocq 9.1: proofs/verified/C010_ZDGraphDisconnected.v | | | C-011 | Falsifiable thesis: in the repo's cosmology-materials synthesis, a gravastar-like anti-diffusion core pressure can be phenomenologically matched to a sedenion non-associative coherence-failure term from a scalar field at D_eff = -1.5; interpreted literally, black-hole candidates become sedenion solitons. | `docs/SEDENION_GRAVASTAR_EQUIVALENCE.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/GRAND_SYNTHESIS.md`, `docs/BIBLIOGRAPHY.md`, `refs.bib`, `crates/cosmology_core/src/tov.rs`, `crates/cosmology_core/src/gravastar.rs`, `crates/gororoba_cli_physics/src/bin/gravastar_sweep.rs`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `data/csv/genesis_gravastar_bridge.csv`, `registry/data/project_csv/canonical/PC-0034_genesis_gravastar_bridge.toml`, `data/csv/gravastar_anisotropic_stability.csv`, `data/csv/gravastar_ligo_mass_sweep.csv`, `data/csv/gravastar_polytropic_sweep.csv`, `data/csv/gravastar_radial_stability.csv`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `crates/cosmology_core/src/bypass_models.rs`, `crates/gororoba_cli_physics/src/bin/gravastar-bypass-compare.rs` | **Closed/Obstructed** | 2026-02-10 | Kernel-checked via Rocq 9.1: proofs/verified/C011_AssociatorObstruction.v | | | C-012 | \"Dark Energy as Negative Dimension Diffusion\" is a defensible physical interpretation (not just a metaphor). | `docs/NAVIGATOR.md`, `docs/PHYSICAL_INTERPRETATION.md`, `docs/NEGATIVE_DIMENSION_DARK_ENERGY_MODEL.md`, `docs/NEG_DIM_MULTIPROBE_EXPERIMENT.md`, `crates/spectral_core/src/neg_dim.rs`, `crates/spectral_core/src/neg_dim.rs`, `src/scripts/analysis/neg_dim_model_comparison.py`, `src/scripts/analysis/neg_dim_free_eta_comparison.py`, `src/scripts/data/fix_bao_observables.py`, `tests/test_neg_dim_dark_energy.py`, `tests/test_neg_dim_multidata.py`, `tests/test_neg_dim_free_eta_comparison.py`, `data/csv/neg_dim_model_comparison_results.csv`, `data/csv/neg_dim_free_eta_comparison_results.csv`, `docs/preregistered/NEG_DIM_MODEL_COMPARISON.md`, `docs/preregistered/NEG_DIM_FREE_ETA_AMENDMENT.md` | **Refuted** | 2026-01-30 | Kernel-checked via Rocq 9.1: proofs/verified/C012_NegDimRefuted.v |"
 source_uid = "CONTROL_PLANE_CLAIMS"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
@@ -166,7 +166,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-002"]
-evidence_refs = ["annihilator.rs", "bibliography.toml", "boxkites.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "proofs/verified/C002_SedenionZDAndNormFail.v", "registry/bibliography.toml"]
+evidence_refs = ["annihilator.rs", "bibliography.toml", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "proofs/verified/C002_SedenionZDAndNormFail.v", "registry/bibliography.toml", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00010"
@@ -184,7 +184,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-003"]
-evidence_refs = ["SEDENION_ATLAS.md", "bibliography.toml", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/SEDENION_ATLAS.md", "proofs/verified/C003_AssessorsBoxkites.v", "registry/bibliography.toml"]
+evidence_refs = ["SEDENION_ATLAS.md", "bibliography.toml", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/SEDENION_ATLAS.md", "proofs/verified/C003_AssessorsBoxkites.v", "registry/bibliography.toml", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00011"
@@ -202,7 +202,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-004"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs", "SEDENION_ATLAS.md", "SEDENION_ZD_EXPERIMENTAL.md", "boxkites.rs", "c-004-psl27-generator-closure.toml", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_core/src/lie/group_theory.rs", "crates/gororoba_algebra/src/lie/group_theory.rs", "data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml", "docs/SEDENION_ATLAS.md", "docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md", "group_theory.rs"]
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs", "SEDENION_ATLAS.md", "SEDENION_ZD_EXPERIMENTAL.md", "c-004-psl27-generator-closure.toml", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/algebra_core/src/lie/group_theory.rs", "crates/gororoba_algebra/src/lie/group_theory.rs", "data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml", "docs/SEDENION_ATLAS.md", "docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md", "group_theory.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00012"
@@ -364,7 +364,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-013"]
-evidence_refs = ["BIBLIOGRAPHY.md", "DE_MARRAIS_REPLICATION.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/BIBLIOGRAPHY.md", "docs/DE_MARRAIS_REPLICATION.md", "proofs/verified/C013_AutomorphemesCoverage.v"]
+evidence_refs = ["BIBLIOGRAPHY.md", "DE_MARRAIS_REPLICATION.md", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/BIBLIOGRAPHY.md", "docs/DE_MARRAIS_REPLICATION.md", "proofs/verified/C013_AutomorphemesCoverage.v", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00021"
@@ -20560,7 +20560,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-443", "I-006"]
-evidence_refs = ["I-006", "INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/INSIGHTS.md"]
+evidence_refs = ["I-006", "INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01143"
@@ -21244,7 +21244,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-481"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "face_sign_census.rs"]
 
 [[skeleton]]
 id = "PRS-01181"
@@ -21262,7 +21262,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-482"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "face_sign_census.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01182"
@@ -21280,7 +21280,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-483"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01183"
@@ -21298,7 +21298,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-484"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01184"
@@ -21316,7 +21316,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-485"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01185"
@@ -21334,7 +21334,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-486"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01186"
@@ -21352,7 +21352,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-487"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01187"
@@ -21370,7 +21370,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-488"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01188"
@@ -21388,7 +21388,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-489"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01189"
@@ -21406,7 +21406,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-490"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01190"
@@ -21424,7 +21424,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-491"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01191"
@@ -21442,7 +21442,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-492"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01192"
@@ -21460,7 +21460,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-493"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01193"
@@ -21478,7 +21478,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-494"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01194"
@@ -21496,7 +21496,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-495"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01195"
@@ -21514,7 +21514,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-496"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01196"
@@ -21532,7 +21532,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-497"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01197"
@@ -21856,7 +21856,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-515"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01215"
@@ -21874,7 +21874,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-516"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01216"
@@ -21892,7 +21892,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-517"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01217"
@@ -21910,7 +21910,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-518"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01218"
@@ -21928,7 +21928,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-519"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01219"
@@ -21946,7 +21946,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-520"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01220"
@@ -21964,7 +21964,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-521"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01221"
@@ -21982,7 +21982,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-522"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01222"
@@ -22000,14 +22000,14 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-523"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01223"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-524"
 claim_id = "C-524"
-assumptions = ["Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric."]
+assumptions = ["Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256, agree with the counts recorded at n = 512 (C-531) and predicted those of the exhaustive census at n = 1024; no proof is recorded."]
 obligations = ["Establish evidence-backed status for C-524."]
 derivation_steps = []
 decision_rule = ""
@@ -22018,7 +22018,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-524"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "dimensional_census.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01224"
@@ -22036,7 +22036,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-525"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01225"
@@ -22054,7 +22054,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-526"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01226"
@@ -22072,7 +22072,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-527"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01227"
@@ -22090,7 +22090,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-528"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01228"
@@ -22126,7 +22126,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-530"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01230"
@@ -22144,7 +22144,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-531"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01231"
@@ -22162,7 +22162,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-532"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01232"
@@ -22180,7 +22180,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-533"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01233"
@@ -22198,7 +22198,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-534"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01234"
@@ -22612,7 +22612,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-557"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01257"
@@ -22630,7 +22630,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-558"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01258"
@@ -22648,7 +22648,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-559"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01259"
@@ -22846,7 +22846,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-570"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional_census.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional_census.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01270"
@@ -23411,7 +23411,7 @@ id = "PRS-01301"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-602"
 claim_id = "C-602"
-assumptions = ["Klein-four fiber symmetry (F(0,0) approx F(0,1) approx F(1,0) approx F(1,1)) holds at dim=4096 within statistical noise (<0.5% deviation)."]
+assumptions = ["The fiber counts at dimension 4096 are not enumerated. The closed forms of C-524 give F(0,1) 0.35 percent below F(0,0) and F(1,0) = F(1,1) 0.18 percent above it. The cited test reads the pure ratio alone, within 0.08 of 1/4."]
 obligations = ["Establish evidence-backed status for C-602."]
 derivation_steps = []
 decision_rule = ""
@@ -23422,7 +23422,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-602"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "dimensional.rs"]
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional.rs", "dimensional_census.rs"]
 
 [[skeleton]]
 id = "PRS-01302"
@@ -27220,7 +27220,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-813"]
-evidence_refs = ["annihilator.rs", "boxkites.rs", "cayley_dickson.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml"]
+evidence_refs = ["annihilator.rs", "cayley_dickson.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01513"

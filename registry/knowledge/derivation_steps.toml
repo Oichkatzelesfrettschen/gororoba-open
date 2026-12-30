@@ -79121,12 +79121,12 @@ claim_id = "C-524"
 claim_refs = ["C-524"]
 step_index = 1
 step_kind = "status_update"
-text = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric."
-text_sha256 = "a7db70774e2cb73a6ce240ddf1cb0ad7c2bde0b0c45e69c7f2edb16a3e8cf5a5"
+text = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256, agree with the counts recorded at n = 512 (C-531) and predicted those of the exhaustive census at n = 1024; no proof is recorded."
+text_sha256 = "93b5e31bfa0d3d5ad8039090c917b7de1351d441fe95cbf7701b7d984dfebbc1"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "1", "12596", "128", "13", "16", "2", "212048", "256", "32", "3407304", "622", "64"]
-key_tokens = ["Dim", "EXACTLY", "Fiber", "Four", "Klein", "Law", "NOT", "Symmetry", "all", "bit", "count", "dim", "dimensions", "dims", "edge", "equal", "every", "f1", "fibers", "have"]
+numeric_constants = ["0", "1", "1024", "118", "12596", "128", "1280", "13", "15", "16", "192", "2", "212048", "24", "256", "3", "32", "3407304", "384", "4", "512", "531", "622", "64", "8", "88", "98"]
+key_tokens = ["Dim", "Fiber", "Four", "Klein", "Law", "NOT", "Symmetry", "agree", "are", "bit", "census", "computed", "count", "counts", "dim", "dimension", "dims", "edge", "equal", "every"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -83641,12 +83641,12 @@ claim_id = "C-602"
 claim_refs = ["C-602"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Klein-four fiber symmetry (F(0,0) approx F(0,1) approx F(1,0) approx F(1,1)) holds at dim=4096 within statistical noise (<0.5% deviation)."
-text_sha256 = "cb7c23de5863218301e506e165d5d1faefb0b417932a2d394084a5ceaa326eaa"
+text = "The fiber counts at dimension 4096 are not enumerated. The closed forms of C-524 give F(0,1) 0.35 percent below F(0,0) and F(1,0) = F(1,1) 0.18 percent above it. The cited test reads the pure ratio alone, within 0.08 of 1/4."
+text_sha256 = "d4213563b8e11825886a2181f07f9815b11e929640509b50480d15d1acec5deb"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "0.5", "1", "4096"]
-key_tokens = ["Klein", "approx", "deviation", "dim", "fiber", "four", "holds", "noise", "statistical", "symmetry", "within"]
+numeric_constants = ["0", "0.08", "0.18", "0.35", "1", "4", "4096", "524"]
+key_tokens = ["above", "alone", "are", "below", "cited", "closed", "counts", "dimension", "enumerated", "fiber", "forms", "give", "not", "percent", "pure", "ratio", "reads", "test", "within"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

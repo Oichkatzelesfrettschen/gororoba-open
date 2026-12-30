@@ -167,6 +167,8 @@ fn main() {
         let local_mean = local_result.mean_local_index;
 
         // 3. Baire ultrametric fraction (trinary quantization)
+        // The distance falls with the length of the shared prefix, so d(x, z) <= max(d(x, y), d(y, z)) holds for
+        // every set of sequences: the fraction and its null are 1.0 for any input and separate nothing.
         let threshold = 0.3; // Components > 0.3 -> 1, < -0.3 -> -1, else 0
         let trinary: Vec<Vec<i8>> = elements
             .iter()
@@ -244,7 +246,7 @@ fn main() {
             );
 
             if slope > 0.0 && r_squared > 0.5 {
-                println!("PASS: Ultrametric fraction increases with CD doubling level (C-780)");
+                println!("PASS: Ultrametric fraction increases with CD doubling level");
             } else if slope > 0.0 {
                 println!(
                     "INFO: Positive trend (slope={:.4}) but weak fit (R^2={:.4})",
