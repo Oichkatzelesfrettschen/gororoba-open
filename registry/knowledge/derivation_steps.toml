@@ -81881,12 +81881,12 @@ claim_id = "C-571"
 claim_refs = ["C-571"]
 step_index = 1
 step_kind = "status_update"
-text = "The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This restates the 1:3 pure to mixed ratio (C-528); the partition into four fiber classes does not imply it."
-text_sha256 = "3814eefee76b723011dafe7068a3a012ba6fc055ecda95d9db915ac0e00c55bc"
+text = "The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it."
+text_sha256 = "f1194e135d00821953e0c46ba8966f39d9d02db9ba233939d0cc9bb011ec123f"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["1", "16", "256", "3", "4", "528"]
-key_tokens = ["class", "classes", "component", "dimension", "does", "every", "exactly", "fiber", "four", "holds", "imply", "into", "mixed", "not", "one", "partition", "pure", "pure_count", "quarter", "ratio"]
+numeric_constants = ["1", "16", "256", "3", "4", "528", "570"]
+key_tokens = ["class", "classes", "component", "dimension", "does", "every", "exactly", "fiber", "follows", "four", "gives", "holds", "imply", "into", "mixed", "not", "one", "partition", "pure", "pure_count"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

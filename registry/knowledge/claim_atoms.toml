@@ -25210,7 +25210,7 @@ source_line = 1267
 [[atom]]
 id = "CLA-1261"
 claim_id = "C-571"
-statement = "The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This restates the 1:3 pure to mixed ratio (C-528); the partition into four fiber classes does not imply it."
+statement = "The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it."
 status_token = "VERIFIED"
 status_detail = "**Verified**"
 last_verified = "2026-02-09"

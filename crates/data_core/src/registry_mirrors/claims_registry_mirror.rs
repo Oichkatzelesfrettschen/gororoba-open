@@ -4572,7 +4572,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This restates the 1:3 pure to mixed ratio (C-528); the partition into four fiber classes does not imply it.
+//! - Statement: The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
