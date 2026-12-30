@@ -535,7 +535,12 @@ mod tests {
     fn fiber_counts_follow_the_closed_forms() {
         for dim in [4usize, 8, 16, 32, 64] {
             let (found, _) = exhaustive_census(dim);
-            let counts = [found.fiber_00, found.fiber_01, found.fiber_10, found.fiber_11];
+            let counts = [
+                found.fiber_00,
+                found.fiber_01,
+                found.fiber_10,
+                found.fiber_11,
+            ];
             assert_eq!(
                 counts.map(|count| 7680 * count as i128),
                 scaled_closed_forms(dim as i128),
@@ -557,7 +562,10 @@ mod tests {
             for row in table.records() {
                 let row = row.expect("row");
                 let cell = |name: &str| -> i128 {
-                    let at = header.iter().position(|column| column == name).expect("column");
+                    let at = header
+                        .iter()
+                        .position(|column| column == name)
+                        .expect("column");
                     row[at].parse().expect("count")
                 };
                 let counts = ["fiber_00", "fiber_01", "fiber_10", "fiber_11"].map(cell);
