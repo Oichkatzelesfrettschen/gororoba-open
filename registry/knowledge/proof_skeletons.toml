@@ -20560,7 +20560,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-443", "I-006"]
-evidence_refs = ["I-006", "INSIGHTS.md", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
+evidence_refs = ["I-006", "INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01143"
@@ -21262,7 +21262,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-482"]
-evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "face_sign_census.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01182"
@@ -22007,7 +22007,7 @@ id = "PRS-01223"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-524"
 claim_id = "C-524"
-assumptions = ["Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded."]
+assumptions = ["Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded."]
 obligations = ["Establish evidence-backed status for C-524."]
 derivation_steps = []
 decision_rule = ""
@@ -22018,7 +22018,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-524"]
-evidence_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "tests.rs"]
+evidence_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "dimensional_census.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01224"
@@ -23422,7 +23422,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-602"]
-evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "closed_forms.py", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "data/output/audit/cd-fiber-closed-forms/closed_forms.py", "dimensional.rs"]
+evidence_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional.rs", "dimensional_census.rs"]
 
 [[skeleton]]
 id = "PRS-01302"
@@ -27220,7 +27220,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-813"]
-evidence_refs = ["annihilator.rs", "boxkites.rs", "cayley_dickson.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml"]
+evidence_refs = ["annihilator.rs", "cayley_dickson.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01513"

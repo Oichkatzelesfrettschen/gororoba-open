@@ -13156,9 +13156,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
-where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (motif_components_for_cross_assessors, test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)"
+where_stated = "`crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors), `crates/algebra_analysis/src/boxkites/tests.rs` (test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)"
 verification_rule = ""
-where_stated_refs = ["INSIGHTS.md", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
+where_stated_refs = ["INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
 verification_refs = []
 cross_refs = ["I-006"]
 
@@ -13702,9 +13702,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (generic_face_sign_census, test_generic_face_sign_census_dim64)"
+where_stated = "`crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim64)"
 verification_rule = ""
-where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "face_sign_census.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14285,14 +14285,14 @@ cross_refs = []
 [[atom]]
 id = "CLA-1214"
 claim_id = "C-524"
-statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded."
+statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `data/output/audit/cd-fiber-closed-forms/README.txt`"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (fiber_counts_follow_the_closed_forms, retained_censuses_follow_the_closed_forms), `data/output/audit/cd-fiber-closed-forms/README.txt`"
 verification_rule = ""
-where_stated_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "tests.rs"]
+where_stated_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "dimensional_census.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -15298,9 +15298,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-10"
-where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `data/output/audit/cd-fiber-closed-forms/closed_forms.py`"
+where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (retained_censuses_follow_the_closed_forms)"
 verification_rule = ""
-where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "closed_forms.py", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "data/output/audit/cd-fiber-closed-forms/closed_forms.py", "dimensional.rs"]
+where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional.rs", "dimensional_census.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -18210,9 +18210,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-19"
-where_stated = "registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)"
+where_stated = "registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites/tests.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)"
 verification_rule = "Sprint 55: Verified. find_zero_divisors(16, tol) returns nonzero pairs in cayley_dickson.rs. measure_associator_density() nonzero at dim=16. Alternativity fails (Moreno 1998). Codebase: 40+ CD tests."
-where_stated_refs = ["annihilator.rs", "boxkites.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml"]
+where_stated_refs = ["annihilator.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml", "tests.rs"]
 verification_refs = ["cayley_dickson.rs"]
 cross_refs = []
 

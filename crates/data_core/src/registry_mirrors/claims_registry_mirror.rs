@@ -3549,7 +3549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Pathion (dim=32) zero-divisor complement graph over the top-level cross pairs (low < 16 <= high; 2-blade planes joined by mutual annihilation) decomposes into 15 connected components, the 15 strut emanation tables (the complete plane graph has 22: these 15 plus 7 lifted sedenion box-kite components) with two distinct motif types: 8 heptacross (complete 7-partite K_{2,2,2,2,2,2,2}) and 7 mixed-degree components [4^12, 12^2]. This is structurally distinct from the sedenion (dim=16) pattern of 7 octahedral K_{2,2,2} components.
-//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (motif_components_for_cross_assessors, test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)
+//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors), `crates/algebra_analysis/src/boxkites/tests.rs` (test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)
 //! - What would verify/refute it:
 //!
 //! ## C-444
@@ -3861,7 +3861,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face Sign Census at dim=64: 48328 triangular faces across 31 components split into 5 regimes. (A) 1 pure-max (420 edges, 3640 tri, 2 patterns: 2730/910=3:1). (B) 8 full-max (420 edges, 3640 tri, 4 patterns). (C) 7 full-mid1 (276 edges, 1336 tri, 4 patterns). (D) 7 full-mid2 (228 edges, 824 tri, 4 patterns). (E) 8 pure-min (84 edges, 56 tri, 2 patterns: 42/14=3:1). The 84-edge pure components exactly reproduce dim=16's 42:14 census -- sedenion sub-algebra embedding.
-//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (generic_face_sign_census, test_generic_face_sign_census_dim64)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim64)
 //! - What would verify/refute it:
 //!
 //! ## C-483
@@ -4196,8 +4196,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded.
-//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `data/output/audit/cd-fiber-closed-forms/README.txt`
+//! - Statement: Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded.
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (fiber_counts_follow_the_closed_forms, retained_censuses_follow_the_closed_forms), `data/output/audit/cd-fiber-closed-forms/README.txt`
 //! - What would verify/refute it:
 //!
 //! ## C-525
@@ -4821,7 +4821,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
 //! - Statement: The fiber counts at dimension 4096 are not enumerated. The closed forms of C-524 give F(0,1) 0.35 percent below F(0,0) and F(1,0) = F(1,1) 0.18 percent above it. The cited test reads the pure ratio alone, within 0.08 of 1/4.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `data/output/audit/cd-fiber-closed-forms/closed_forms.py`
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (retained_censuses_follow_the_closed_forms)
 //! - What would verify/refute it:
 //!
 //! ## C-603
@@ -6509,7 +6509,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Sedenions from Cayley-Dickson doubling are non-associative, non-alternative, and have zero divisors.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites/tests.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)
 //! - What would verify/refute it:
 //!
 //! ## C-814
