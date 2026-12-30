@@ -13688,9 +13688,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (generic_face_sign_census, edge_sign_type_exact)"
+where_stated = "`crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census, edge_sign_type_exact)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "face_sign_census.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14285,7 +14285,7 @@ cross_refs = []
 [[atom]]
 id = "CLA-1214"
 claim_id = "C-524"
-statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256 and predicted the counts of the exhaustive census at n = 512 (C-531) and n = 1024; no proof is recorded."
+statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256, agree with the counts recorded at n = 512 (C-531) and predicted those of the exhaustive census at n = 1024; no proof is recorded."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"

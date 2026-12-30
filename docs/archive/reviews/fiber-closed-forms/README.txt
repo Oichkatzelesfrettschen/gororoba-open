@@ -40,3 +40,33 @@ commit that replays the text corrections from main.
 - The Baire control still runs and writes its constant column. No change:
   the retained table keeps its columns, and a comment states what they
   hold.
+
+Second readers
+--------------
+
+DeepSeek V4.1 Flash high (paid) and Mistral 5 Flash max read 188ae8861
+separately. DeepSeek counted n = 32 and 64 from the doubling rule in a
+program of its own and found the same integers. Both evaluated the forms
+exactly at every retained dimension, and found that the identity
+F(0,1) + F(1,0) + F(1,1) = 3 F(0,0) holds term by term.
+
+- I-018 and the roadmap called F(1,0) = F(1,1) universal (DeepSeek).
+  Fixed: at every dimension computed.
+- Both texts said the three nonzero classes hold unequal counts, while
+  two are equal (DeepSeek). Fixed: they do not hold equal counts.
+- C-524 called the counts at 512 predicted, which C-531 had recorded
+  before (Mistral). Fixed: 1024 alone is the prediction.
+- The README said one row was left to test each form with six terms
+  (DeepSeek). Fixed: the fit has one equation more than unknowns.
+- The new test located the tables through CARGO_MANIFEST_DIR (both), and
+  its comment named a data path (DeepSeek). Fixed: repo_root and C-524.
+- Nine claims cite boxkites.rs without a test name (Mistral). Read one by
+  one: C-481 named the wrong file for both functions. Fixed. C-1341 names
+  a field that boxkites.rs does not hold and a value of 0.5 that the code
+  of cosmology_core contradicts at dimensions 32 and 64; a work item
+  covers it. The others cite the module or its functions rightly.
+- The edge table repeats a citation by its bare file name (Mistral). No
+  change: the export did so before.
+- docs/latex/arxiv and registry/markdown_export hold the old texts
+  (DeepSeek). No change: both are snapshots of an earlier state, and
+  paper-build does not write the first.

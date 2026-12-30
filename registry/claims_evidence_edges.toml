@@ -36438,14 +36438,14 @@ target_kind = "rust_source_path"
 id = "CED-05205"
 claim_id = "C-481"
 edge_role = "where_stated"
-target_ref = "boxkites.rs"
+target_ref = "crates/algebra_analysis/src/boxkites/face_sign_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-05206"
 claim_id = "C-481"
 edge_role = "where_stated"
-target_ref = "crates/algebra_analysis/src/boxkites.rs"
+target_ref = "face_sign_census.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
