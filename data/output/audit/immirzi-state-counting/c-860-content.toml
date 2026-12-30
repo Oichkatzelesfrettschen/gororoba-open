@@ -1,0 +1,5 @@
+claim_id = "C-860"
+expected_statement = "Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result)."
+expected_where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (invert_entropy_bridge_bg_is_none test)"
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it."
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (constants_equal_their_defining_formulas, gamma_max_is_ceiling_for_all_phi); doi:10.1103/PhysRevLett.90.081301; doi:10.1088/0264-9381/21/22/015; doi:10.1103/PhysRevLett.80.904"
