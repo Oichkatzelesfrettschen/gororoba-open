@@ -1,0 +1,43 @@
+Reconciliation: gororoba-open pull request 444
+
+The three readers recompute the constants, the densities and the bound of
+claims 3 to 5 and agree with them. Each supports the refutation of C-925.
+
+| ID | Reader | Finding | Ruling | Disposition |
+|---|---|---|---|---|
+| G1 | Gemini | Clippy refuses two redundant closures | confirmed | Fixed in 0958fd145 |
+| G2 | Gemini | The evidence README names a transition file that is absent | confirmed | b183847f8 adds the file with the transition |
+| G3 | Gemini | verified_core holds the old constant and the wrong author | confirmed | Fixed in 0958fd145 |
+| G4 | Gemini | The class test passes with the verdict read from the statement | confirmed | Fixed in 0958fd145 with nine more cases |
+| G5 | Gemini | Established and Superseded fall through to statement words | confirmed | Fixed in 0958fd145: both give research_claim |
+| G6 | Gemini | The claim files cite tests and papers beyond their statements | confirmed | Fixed in 0958fd145 |
+| G7 | Gemini | The table tests skip the renderer, a backslash before a bar and a trailing empty cell | confirmed | Fixed in 0958fd145 |
+| G8 | Gemini | A comment names the wrong counting | confirmed | Fixed in 0958fd145 |
+| G9 | Gemini | NaN passes through the bridge | boundary | NaN in gives NaN out |
+| G10 | Gemini | The derived views, I-100, E-078 and the narrative are stale | confirmed | Fixed in 0958fd145, b4f617cee and b183847f8 |
+| D1 | DeepSeek | The I-102 description calls C-925 verified | confirmed | Partly fixed in b183847f8: the status note states the refutation. The registry commands offer no edit of a description |
+| D2 | DeepSeek | One narrative section still asserts the selection | confirmed | Fixed in 8face3d0f |
+| D3 | DeepSeek | A monograph note says the bridge derives the spin-1 value | confirmed | Fixed in 8face3d0f |
+| D4 | DeepSeek | docs/latex/arxiv keeps the former statements | boundary | An older submission copy that keeps its bytes |
+| D5 | DeepSeek | C-859 and C-928 go beyond the tests | partial | Fixed in 8face3d0f: C-859 speaks of this repository alone, and C-928 names the concavity of H as its reason |
+| D6 | DeepSeek | The README describes the factor 2 of Meissner loosely | confirmed | Fixed in 8face3d0f |
+| D7 | DeepSeek | Two tests of the maximum admit a shifted peak | confirmed | Fixed in 8face3d0f with the curvature beside the peak and four densities |
+| D8 | DeepSeek | The module comment mixes cycle imbalance and sign density | confirmed | Fixed in 8face3d0f. The dated summary in registry/project.toml stays as history |
+| M1 | Mistral | The I-102 description calls C-925 verified | confirmed | As D1 |
+| M2 | Mistral | markdown_export and docs/latex/arxiv keep the old I-100 text | boundary | The README of markdown_export marks its files as historical; the other is D4 |
+| M3 | Mistral | A row that starts with two bars shifts its columns | refuted | parse_claim_rows is the one caller and reads the rendered claim matrix, whose first cell is the claim id |
+| M4 | Mistral | A test case for a backslash before an escaped bar is missing | refuted | The round-trip test holds a statement with an escaped bar, which the renderer writes that way |
+| M5 | Mistral | compat_toml_text of C-925 keeps the old status | boundary | The write commands leave the status and note of that column alone; 141 claims already differed |
+| M6 | Mistral | The equation numbers of the papers are unread by this reader | refuted | Gemini read the three sources, equations included, during its review |
+
+The Advisor asked for four checks before the hosted round.
+
+| ID | Request | Result |
+|---|---|---|
+| A1 | Run the registry verifiers after the registry change | Done on b183847f8: registry-verify-control-plane, -mirrors, -semantic-atoms, -crossrefs, -evidence-provenance and -markdown-governance pass |
+| A2 | Compare the derived files by their text | Done. b4f617cee drops one equation line and seven narrative paragraphs, which are the rewritten narrative, and no claim, proof skeleton or derivation step. b183847f8 changes skeletons and steps of C-859, C-860, C-925 and C-928 alone |
+| A3 | Commit this record | Done |
+| A4 | Confirm that main holds the same control plane before the merge | Read again directly before the merge |
+
+registry-build-verify gave no verdict: its make rule starts a legacy rebuild,
+which the tool refuses while the database holds theorem identity events.
