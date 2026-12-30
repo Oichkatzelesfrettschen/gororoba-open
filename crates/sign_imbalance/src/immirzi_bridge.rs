@@ -709,6 +709,15 @@ mod tests {
     }
 
     #[test]
+    fn the_quaternion_density_leaves_the_former_window_of_the_bridge() {
+        // One of the three basis pairs is negative, so gamma = H(1/3)/(pi*sqrt(3)).
+        let phi = cd_imbalance_density(4);
+        assert!((phi - 1.0 / 3.0).abs() < 1e-15);
+        let gamma = imbalance_entropy_bridge(phi);
+        assert!((gamma - 0.116_98).abs() < 1e-5 && gamma < 0.12, "{gamma}");
+    }
+
+    #[test]
     fn imbalance_census_monotonicity() {
         let census = imbalance_density_census(64);
         assert!(census.len() >= 3, "should have at least 3 dimensions");
