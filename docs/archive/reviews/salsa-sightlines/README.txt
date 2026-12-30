@@ -1,7 +1,7 @@
 SPDX-License-Identifier: GPL-2.0-or-later
 
-Hydrogen sightlines, T2, acting pass only
-2026-12-30 05:24 UTC, 500d25f8ed0bdde5691d5c75edcf3c532e41d96f
+Hydrogen sightlines, T2, acting pass and three independent passes
+Acting pass: 2026-12-30 05:24 UTC, 500d25f8ed0bdde5691d5c75edcf3c532e41d96f
 
 Brief
 Check reports/cgps_absorption/study.toml [sightlines] against its inputs.
@@ -59,8 +59,8 @@ First pass, Gemini Helium medium on 5b7991e1b, verdict proceed.
 Second pass, Iceman and Iceman contributor (fix first) and Mistral 5
 Flash (proceed) on 38ee9ba63.
 6. All three: the provenance names a haversine, the replay uses the
-   cosine. Fixed. The provenance says which calculation stands here.
-7. Both Iceman readers: "that alignment" mixes S201 and SAI 24. Fixed.
+   cosine. Fixed in 6b84a9d6c. The provenance says which calculation stands here.
+7. Both Iceman readers: "that alignment" mixes S201 and SAI 24. Fixed in 6b84a9d6c.
    The text names both objects and their distances.
 8. Iceman contributor: the replay omits the three-degree cut.
    Boundary. Each star row lies within 2.99 deg, so the cut is idle.
@@ -68,6 +68,16 @@ Flash (proceed) on 38ee9ba63.
    that reader. Boundary. The source is named in the calibration study.
 10. Iceman: absorption toward peak 3 could part the -74 km/s gas.
    Boundary. That needs new data.
+
+Last local seat, DeepSeek V4.1 Flash (high) on 6b84a9d6c, fix first. It
+stands in for the Advisor, which timed out three times. It let all 13
+rows above stand.
+11. The three VizieR links loop at the mirror they name. Fixed. They
+    point at the catalog pages of the CDS.
+12. Two dispositions lack a commit, and the title is stale. Fixed.
+13. The replay asserts nothing. Fixed. It asserts the six lines of F2.
+14. Under full containment the nearest cluster is Berkeley 66, which
+    the study leaves out. Fixed. The study names it.
 
 Replay of F2 from the repository root, Python 3.11 or newer
 from csv import DictReader
@@ -79,6 +89,9 @@ data = read('cgps_absorption/sensitivity')
 def sep(p, s):
     l, b, L, B = [radians(float(z)) for z in (p['l'], p['b'], s['l'], s['b'])]
     return degrees(acos(cos(l - L) * cos(b) * cos(B) + sin(b) * sin(B)))
+want = {(-42, 0): (6, 3, 'Czernik_14', 0.493), (-42, 1): (3, 11, 'Berkeley_66', 1.587),
+        (-42, -1): (12, 7, 'CWNU_489', 0.297), (-74, 0): (1, 3, 'UBC_1241', 4.063),
+        (-74, 1): (1, 3, 'UBC_1241', 4.063), (-74, -1): (2, 3, 'HSC_1122', 2.621)}
 for v in (-42, -74):
     rows = [r for r in data if r['sign'] == '1' and r['dx'] == r['dy'] == '0'
             and int(r['target']) == v and r['screen'] == '1']
@@ -87,5 +100,7 @@ for v in (-42, -74):
     for k in (0, 1, -1):
         hits = [s for s in stars if s['LSRK_kms'] != 'NA'
                 and abs(float(s['LSRK_kms']) - v) + k * float(s['error_kms']) <= 10]
-        print(v, sorted(ids), k, len(hits),
-              min((round(sep(peaks[i - 1], s), 3), i, s['name']) for i in ids for s in hits))
+        near, i, name = min((round(sep(peaks[i - 1], s), 3), i, s['name'])
+                            for i in ids for s in hits)
+        assert (len(hits), i, name, near) == want[v, k], (v, k, len(hits), i, name, near)
+        print(v, sorted(ids), k, len(hits), near, i, name)

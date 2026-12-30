@@ -224,9 +224,9 @@ sky integral. Counts of compact directions cannot supply that integral.
 
 [sightlines]
 status = "Open for both gas distances and arm assignments"
-masers = "Reid et al. (2019), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJ/885/131/table1"
-regions = "Foster and Brunt (2015), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/150/147/table2"
-clusters = "Hunt and Reffert (2023), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A%2BA/673/A114/clusters"
+masers = "Reid et al. (2019), https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/885/131, table1"
+regions = "Foster and Brunt (2015), https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/150/147, table2"
+clusters = "Hunt and Reffert (2023), https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/673/A114, clusters"
 method = """
 Use the retained tables at 19092625b. For each target take the
 positive three-map intersection in diagnostics.intersection. Use
@@ -247,7 +247,8 @@ footprint cuts, and three Perseus masers pass the velocity cut. The closest pair
 G136.84+01.16 (2.661 deg). Czernik 14 has median distance 3.017 kpc
 (16th to 84th percentiles 2.983 to 3.052), but its velocity error
 13.65 km/s, the standard error over nine stars, exceeds the matching
-tolerance. Across the five ceilings
+tolerance. When one standard error must also fit the cut, the nearest
+pair becomes 11 to Berkeley 66 at 1.587 deg. Across the five ceilings
 in diagnostics.ceiling even the smallest cluster offset is 0.482 deg
 (6 to SAI 24 at 1.20). Peak 6 also overlaps the WISE region S201, whose
 kinematic distance is 2.96 kpc against 2.05 kpc for SAI 24. Neither the
