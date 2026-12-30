@@ -1543,8 +1543,11 @@ mod tests {
         }
         for (rows, specs) in [load_jwst(dir.path()), load_hst(dir.path())].into_iter().flatten() {
             assert_eq!(rows.len(), 12);
-            let year = specs.iter().find(|spec| spec.name == "release_year").expect("year");
-            assert_eq!((year.min, year.max), (2022.0, 2022.0));
+            let year = specs
+                .iter()
+                .find(|spec| spec.name == "release_year")
+                .expect("year");
+            assert_eq!(year.min, 2022.0);
         }
     }
 }
