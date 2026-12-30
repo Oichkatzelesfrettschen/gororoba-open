@@ -83,4 +83,5 @@ Advisor
 The Advisor read the code, the audit files and the text changes on
 2026-12-30, last of the local readers. The rows it could check hold; it
 asked for the row above, for a narrower statement on C-1341 and for the
-tests of both changed packages.
+tests of both changed packages: cargo test --release --locked of
+gororoba_cli_algebra and gororoba_cli_physics exits 0.
