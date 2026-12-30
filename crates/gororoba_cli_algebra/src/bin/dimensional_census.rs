@@ -581,4 +581,74 @@ mod tests {
         }
         assert_eq!(dims, [4, 8, 16, 32, 64, 128, 256, 512, 1024]);
     }
+
+    /// The rank of the rows modulo the prime 2^61 - 1, which is at most their rank over the rationals.
+    fn rank_modulo_prime(mut rows: Vec<Vec<i128>>) -> usize {
+        const P: i128 = (1 << 61) - 1;
+        let inverse = |value: i128| {
+            let (mut base, mut power, mut result) = (value, P - 2, 1);
+            while power > 0 {
+                if power & 1 == 1 {
+                    result = result * base % P;
+                }
+                base = base * base % P;
+                power >>= 1;
+            }
+            result
+        };
+        let mut rank = 0;
+        for column in 0..rows[0].len() {
+            let Some(pivot) = (rank..rows.len()).find(|&row| rows[row][column] != 0) else {
+                continue;
+            };
+            rows.swap(rank, pivot);
+            let lead = rows[rank].clone();
+            let scale = inverse(lead[column]);
+            for row in &mut rows[rank + 1..] {
+                let factor = row[column] * scale % P;
+                for (cell, top) in row.iter_mut().zip(&lead) {
+                    *cell = (*cell - factor * top % P).rem_euclid(P);
+                }
+            }
+            rank += 1;
+        }
+        rank
+    }
+
+    /// Among the 15 terms n^a k^b with a = 0 to 4 and b = 0 to 2, one set of four terms meets the seven counts of
+    /// F(0,0) at n = 4 to 256, and one set of six terms meets those of each other class. A smaller set that met them
+    /// would lie in several sets of the tested size. A rank above the number of terms refutes a set over the rationals.
+    #[test]
+    fn the_terms_of_the_closed_forms_are_the_only_ones_of_their_number() {
+        let terms: Vec<(u32, u32)> = (0..=4).flat_map(|a| (0..=2).map(move |b| (a, b))).collect();
+        let pure = vec![(0, 0), (1, 0), (2, 0), (4, 0)];
+        let mixed = vec![(0, 0), (1, 0), (2, 0), (2, 1), (3, 0), (4, 0)];
+        for (class, wanted) in [(0, pure), (1, mixed.clone()), (2, mixed)] {
+            let mut met = Vec::new();
+            for mask in 0u32..1 << terms.len() {
+                if mask.count_ones() as usize != wanted.len() {
+                    continue;
+                }
+                let set: Vec<(u32, u32)> = (0..terms.len())
+                    .filter(|&at| mask >> at & 1 == 1)
+                    .map(|at| terms[at])
+                    .collect();
+                let rows = (2u32..=8)
+                    .map(|k| {
+                        let n = 1i128 << k;
+                        let mut row: Vec<i128> = set
+                            .iter()
+                            .map(|&(a, b)| n.pow(a) * i128::from(k).pow(b))
+                            .collect();
+                        row.push(scaled_closed_forms(n)[class]);
+                        row
+                    })
+                    .collect();
+                if rank_modulo_prime(rows) <= set.len() {
+                    met.push(set);
+                }
+            }
+            assert_eq!(met, [wanted], "class {class}");
+        }
+    }
 }
