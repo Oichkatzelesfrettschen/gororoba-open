@@ -21,7 +21,7 @@ commit that replays the text corrections from main.
 - The roadmap called the ratio explained and eta a 2-bit invariant.
   Fixed in both texts.
 - The README claimed the fit unique among fourteen terms it did not name.
-  Fixed: the claim left; one free row remains to test each six-term form.
+  Fixed: the claim left.
 - The README stated the 1/n offsets without the condition that the forms
   hold for every k. Fixed.
 - C-524 claimed equal sizes at all dimensions. Fixed: at every dimension
@@ -60,13 +60,15 @@ F(0,1) + F(1,0) + F(1,1) = 3 F(0,0) holds term by term.
   (DeepSeek). Fixed: the fit has one equation more than unknowns.
 - The new test located the tables through CARGO_MANIFEST_DIR (both), and
   its comment named a data path (DeepSeek). Fixed: repo_root and C-524.
-- Nine claims cite boxkites.rs without a test name (Mistral). Read one by
-  one: C-481 named the wrong file for both functions. Fixed. C-1341 names
+- Nine claims cite boxkites.rs without a test name (Mistral). Each name was
+  searched in the file: C-481 named the wrong file for both functions.
+  Fixed. C-1341 names
   a field that boxkites.rs does not hold and a value of 0.5 that the code
   of cosmology_core contradicts at dimensions 32 and 64; a work item
-  covers it. The others cite the module or its functions rightly.
+  covers it. The others cite the module without a name, or a function it
+  holds; their statements were not audited.
 - The edge table repeats a citation by its bare file name (Mistral). No
   change: the export did so before.
 - docs/latex/arxiv and registry/markdown_export hold the old texts
   (DeepSeek). No change: both are snapshots of an earlier state, and
-  paper-build does not write the first.
+  paper-build writes under docs/latex/out alone.
