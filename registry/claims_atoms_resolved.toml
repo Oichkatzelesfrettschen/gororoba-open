@@ -18835,29 +18835,29 @@ cross_refs = []
 [[atom]]
 id = "CLA-1549"
 claim_id = "C-859"
-statement = "Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236."
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-19"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_bridge, tests)"
-verification_rule = "Sprint 56: Binary entropy H(3/8) = 0.6616, gamma = H/(pi*sqrt(3)) = 0.1216. deviation_NZJ < 0.02. Physical significance: H(phi) as degeneracy factor recovers gamma_NZJ at imbalance attractor."
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_at_vacuum, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.90.081301"
+verification_rule = "H(3/8) = 0.66156 nats, so gamma = 0.12158 against 0.12364. The earlier constant 0.1235565 had no source; the deviation stays below 2 percent. No derivation links the bridge to spin-1 counting."
+where_stated_refs = ["10.1103/PhysRevLett.90.081301", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
 verification_refs = ["3/8"]
 cross_refs = []
 
 [[atom]]
 id = "CLA-1550"
 claim_id = "C-860"
-statement = "Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result)."
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it."
 status_token = "ESTABLISHED"
 status_detail = "Established"
 hypothesis_class = "research_claim"
 last_verified = "2026-02-19"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (invert_entropy_bridge_bg_is_none test)"
-verification_rule = "Sprint 56: Honest negative result. gamma_BG=0.2375 is numerically computed from a transcendental equation, NOT expressible as ln(2)/(pi*sqrt(3)). The bridge's max is 0.1274 at phi=0.5, which is 46% below gamma_BG."
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = []
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_equals_entropy_at_half, invert_entropy_bridge_bg_is_none, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015"
+verification_rule = "The ceiling 0.12738 is the spin-1/2 counting value and lies 46 percent below the full counting value 0.23753, which solves a transcendental equation. The ordering holds for any input of the bridge."
+where_stated_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+verification_refs = ["spin-1/2"]
 cross_refs = []
 
 [[atom]]
@@ -19718,14 +19718,14 @@ cross_refs = []
 id = "CLA-1615"
 claim_id = "C-925"
 statement = "CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to a gamma in the NZJ-compatible range [0.12, 0.13], excluding the BG range [0.23, 0.24]. gamma_BG exceeds the bridge maximum."
-status_token = "VERIFIED"
-status_detail = "Verified"
-hypothesis_class = "verified_claim"
+status_token = "REFUTED"
+status_detail = "Refuted"
+hypothesis_class = "refuted_claim"
 last_verified = "2026-03-03"
 where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs"
-verification_rule = "Newton-Raphson inverse implemented. Selectivity analysis confirms: phi_NZJ ~ 0.36 in CD range, phi_BG = None (out of bridge range). All 24 immirzi_bridge tests pass."
+verification_rule = "Refuted: the quaternion density 1/3 maps to 0.11698, outside [0.12, 0.13]. Evidence: data/output/audit/immirzi-state-counting. The bridge excludes 0.23753 for every phi in (0,1), so the exclusion selects nothing."
 where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = []
+verification_refs = ["1/3", "data/output/audit/immirzi-state-counting"]
 cross_refs = []
 
 [[atom]]
@@ -19745,15 +19745,15 @@ cross_refs = []
 [[atom]]
 id = "CLA-1618"
 claim_id = "C-928"
-statement = "Immirzi bridge absolute ceiling gamma_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1): gamma(phi) <= gamma_max. Since gamma_BG = 0.2375 > gamma_max, the BG exclusion is structural: no CD imbalance density can ever reach gamma_BG through the entropy bridge."
+statement = "Since the binary entropy H is strictly concave with maximum ln(2) at 1/2, the binary entropy bridge satisfies gamma(phi) <= ln(2)/(pi*sqrt(3)) = 0.127384 for every phi in (0,1), with equality at phi = 1/2 alone. The ceiling is the spin-1/2 counting value, and the full counting value 0.23753 exceeds it because it admits every spin; the ordering holds between the two countings and states nothing about Cayley-Dickson signs."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-03"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs"
-verification_rule = "GAMMA_MAX constant aliased from BRIDGE_MAX. SelectivityResult includes gamma_max field. 4 new tests: identity with BRIDGE_MAX, entropy at half, ceiling sweep, selectivity ordering. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed. DURABLE CHECK that would decide this claim: Existing tests immirzi_bridge.rs::gamma_max_is_ceiling_for_all_phi and gamma_max_equals_entropy_at_half; promote to a verification_rule edge and fix the line-16 comment. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml", "immirzi_bridge.rs"]
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_is_ceiling_for_all_phi, imbalance_entropy_maximum_at_half, selectivity_includes_gamma_max); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015"
+verification_rule = "Tests: gamma_max_is_ceiling_for_all_phi, gamma_max_equals_entropy_at_half and constants_equal_their_defining_formulas. The bound is H(phi) <= ln(2). Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
+where_stated_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+verification_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"]
 cross_refs = []
 
 [[atom]]

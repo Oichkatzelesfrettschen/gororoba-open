@@ -28037,10 +28037,10 @@ id = "PRS-01558"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-859"
 claim_id = "C-859"
-assumptions = ["Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236."]
+assumptions = ["The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values."]
 obligations = ["Establish evidence-backed status for C-859."]
-derivation_steps = ["Sprint 56: Binary entropy H(3/8) = 0.6616, gamma = H/(pi*sqrt(3)) = 0.1216", "deviation_NZJ < 0.02", "Physical significance: H(phi) as degeneracy factor recovers gamma_NZJ at imbalance attractor"]
-decision_rule = "Sprint 56: Binary entropy H(3/8) = 0.6616, gamma = H/(pi*sqrt(3)) = 0.1216. deviation_NZJ < 0.02. Physical significance: H(phi) as degeneracy factor recovers gamma_NZJ at imbalance attractor."
+derivation_steps = ["H(3/8) = 0.66156 nats, so gamma = 0.12158 against 0.12364", "The earlier constant 0.1235565 had no source", "the deviation stays below 2 percent", "No derivation links the bridge to spin-1 counting"]
+decision_rule = "H(3/8) = 0.66156 nats, so gamma = 0.12158 against 0.12364. The earlier constant 0.1235565 had no source; the deviation stays below 2 percent. No derivation links the bridge to spin-1 counting."
 conclusion = "VERIFIED: Verified"
 source_uid = "C-859"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -28048,17 +28048,17 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-859"]
-evidence_refs = ["3/8", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+evidence_refs = ["10.1103/PhysRevLett.90.081301", "3/8", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
 
 [[skeleton]]
 id = "PRS-01559"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-860"
 claim_id = "C-860"
-assumptions = ["Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result)."]
+assumptions = ["The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it."]
 obligations = ["Establish evidence-backed status for C-860."]
-derivation_steps = ["Sprint 56: Honest negative result", "gamma_BG=0.2375 is numerically computed from a transcendental equation, NOT expressible as ln(2)/(pi*sqrt(3))", "The bridge's max is 0.1274 at phi=0.5, which is 46% below gamma_BG"]
-decision_rule = "Sprint 56: Honest negative result. gamma_BG=0.2375 is numerically computed from a transcendental equation, NOT expressible as ln(2)/(pi*sqrt(3)). The bridge's max is 0.1274 at phi=0.5, which is 46% below gamma_BG."
+derivation_steps = ["The ceiling 0.12738 is the spin-1/2 counting value and lies 46 percent below the full counting value 0.23753, which solves a transcendental equation", "The ordering holds for any input of the bridge"]
+decision_rule = "The ceiling 0.12738 is the spin-1/2 counting value and lies 46 percent below the full counting value 0.23753, which solves a transcendental equation. The ordering holds for any input of the bridge."
 conclusion = "ESTABLISHED: Established"
 source_uid = "C-860"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -28066,7 +28066,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-860"]
-evidence_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+evidence_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs", "spin-1/2"]
 
 [[skeleton]]
 id = "PRS-01560"
@@ -29227,16 +29227,16 @@ theorem_label = "C-925"
 claim_id = "C-925"
 assumptions = ["CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to a gamma in the NZJ-compatible range [0.12, 0.13], excluding the BG range [0.23, 0.24]. gamma_BG exceeds the bridge maximum."]
 obligations = ["Establish evidence-backed status for C-925."]
-derivation_steps = ["Newton-Raphson inverse implemented", "Selectivity analysis confirms: phi_NZJ ~ 0.36 in CD range, phi_BG = None (out of bridge range)", "All 24 immirzi_bridge tests pass"]
-decision_rule = "Newton-Raphson inverse implemented. Selectivity analysis confirms: phi_NZJ ~ 0.36 in CD range, phi_BG = None (out of bridge range). All 24 immirzi_bridge tests pass."
-conclusion = "VERIFIED: Verified"
+derivation_steps = ["Refuted: the quaternion density 1/3 maps to 0.11698, outside [0.12, 0.13]", "Evidence: data/output/audit/immirzi-state-counting", "The bridge excludes 0.23753 for every phi in (0,1), so the exclusion selects nothing"]
+decision_rule = "Refuted: the quaternion density 1/3 maps to 0.11698, outside [0.12, 0.13]. Evidence: data/output/audit/immirzi-state-counting. The bridge excludes 0.23753 for every phi in (0,1), so the exclusion selects nothing."
+conclusion = "REFUTED: Refuted"
 source_uid = "C-925"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-925"]
-evidence_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+evidence_refs = ["1/3", "crates/sign_imbalance/src/immirzi_bridge.rs", "data/output/audit/immirzi-state-counting", "immirzi_bridge.rs"]
 
 [[skeleton]]
 id = "PRS-01625"
@@ -29279,10 +29279,10 @@ id = "PRS-01627"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-928"
 claim_id = "C-928"
-assumptions = ["Immirzi bridge absolute ceiling gamma_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1): gamma(phi) <= gamma_max. Since gamma_BG = 0.2375 > gamma_max, the BG exclusion is structural: no CD imbalance density can ever reach gamma_BG through the entropy bridge."]
+assumptions = ["Since the binary entropy H is strictly concave with maximum ln(2) at 1/2, the binary entropy bridge satisfies gamma(phi) <= ln(2)/(pi*sqrt(3)) = 0.127384 for every phi in (0,1), with equality at phi = 1/2 alone. The ceiling is the spin-1/2 counting value, and the full counting value 0.23753 exceeds it because it admits every spin; the ordering holds between the two countings and states nothing about Cayley-Dickson signs."]
 obligations = ["Establish evidence-backed status for C-928."]
-derivation_steps = ["GAMMA_MAX constant aliased from BRIDGE_MAX", "SelectivityResult includes gamma_max field", "4 new tests: identity with BRIDGE_MAX, entropy at half, ceiling sweep, selectivity ordering", "Legacy status token: Pending", "ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed", "DURABLE CHECK that would decide this claim: Existing tests immirzi_bridge.rs::gamma_max_is_ceiling_for_all_phi and gamma_max_equals_entropy_at_half", "promote to a verification_rule edge and fix the line-16 comment", "Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"]
-decision_rule = "GAMMA_MAX constant aliased from BRIDGE_MAX. SelectivityResult includes gamma_max field. 4 new tests: identity with BRIDGE_MAX, entropy at half, ceiling sweep, selectivity ordering. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed. DURABLE CHECK that would decide this claim: Existing tests immirzi_bridge.rs::gamma_max_is_ceiling_for_all_phi and gamma_max_equals_entropy_at_half; promote to a verification_rule edge and fix the line-16 comment. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
+derivation_steps = ["Tests: gamma_max_is_ceiling_for_all_phi, gamma_max_equals_entropy_at_half and constants_equal_their_defining_formulas", "The bound is H(phi) <= ln(2)", "Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"]
+decision_rule = "Tests: gamma_max_is_ceiling_for_all_phi, gamma_max_equals_entropy_at_half and constants_equal_their_defining_formulas. The bound is H(phi) <= ln(2). Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
 conclusion = "VERIFIED: Verified"
 source_uid = "C-928"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -29290,7 +29290,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-928"]
-evidence_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "crates/sign_imbalance/src/immirzi_bridge.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml", "immirzi_bridge.rs"]
+evidence_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "claim-falsification-fleet-j-zd-spectral.toml", "crates/sign_imbalance/src/immirzi_bridge.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml", "immirzi_bridge.rs"]
 
 [[skeleton]]
 id = "PRS-01628"
