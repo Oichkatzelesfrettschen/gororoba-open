@@ -1753,6 +1753,7 @@ mod tests {
     fn a_row_keeps_its_empty_cells_and_a_trailing_escaped_bar() {
         assert_eq!(split_table_row(r"| a |  | \| b\| |"), ["a", "", "| b|"]);
         assert_eq!(split_table_row("| a |  |"), ["a", ""]);
+        assert_eq!(split_table_row("| a ||"), ["a", ""]);
         assert_eq!(split_table_row(r"| a | b\|"), ["a", "b|"]);
     }
 

@@ -10,8 +10,9 @@ Corichi and Krasnov 1998, doi:10.1103/PhysRevLett.80.904) and 0.1236373 at
 j = 1 (Dreyer 2003, doi:10.1103/PhysRevLett.90.081301, eq. 17). Counting every
 spin solves the sum over k >= 1 of 2 exp(-pi gamma sqrt(k(k+2))) = 1, with
 root 0.2375330 (Meissner 2004, doi:10.1088/0264-9381/21/22/015, eqs. 7 and 8).
-That sum admits the projections m = +j and m = -j of each spin; the weight
-2j+1 in place of 2 moves the root to 0.2740669.
+The weight 2 counts the two signs of a nonzero projection m, with the area
+taken at j = |m|. The weight k+1 moves the root to 0.2740669; the paper prints
+0.273985635 for that case, below its equation 11.
 
 Census of phi, and the bridge at each value:
 

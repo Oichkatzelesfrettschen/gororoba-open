@@ -1,5 +1,5 @@
 claim_id = "C-859"
 expected_statement = "Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236."
 expected_where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_bridge, tests)"
-statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; no derivation relates the two values."
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values."
 where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_at_vacuum, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.90.081301"

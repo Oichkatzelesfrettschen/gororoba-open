@@ -1416,10 +1416,9 @@ theories, where fast scrambling is usually associated with maximal chaos
 
 ### For Loop Quantum Gravity
 
-The Immirzi ceiling (gamma_max = 0.12738) structurally selects the NZJ
-branch, if the Immirzi parameter has algebraic origin. Combined with the
-integrable expander topology, this constrains spin foam models: the
-underlying combinatorial structure must be integrable, not chaotic.
+The Immirzi ceiling (gamma_max = 0.12738) selects no branch: it is the
+spin-1/2 counting value and bounds the bridge for every phi. The bridge
+therefore places no constraint on spin foam models.
 
 ### For Spectral Geometry
 
@@ -1434,15 +1433,15 @@ Cayley-Dickson doubling as the RG step.
 
 | Claim | Statement (abbreviated)                    | Status     |
 |-------|--------------------------------------------|------------|
-| C-922 | d_s(t) shows no stable plateau at any dim  | Verified   |
-| C-923 | Cross-dim d_s flow falsified               | Falsified  |
-| C-924 | Entropy upper bound via ZD count           | Pending    |
+| C-922 | d_s(t) shows no stable plateau at any dim  | Partial    |
+| C-923 | Cross-dim d_s flow falsified               | Refuted    |
+| C-924 | Entropy upper bound via ZD count           | Refuted    |
 | C-925 | CD selects NZJ Immirzi branch              | Refuted    |
-| C-926 | All components are expanders (gap > 0.6)   | Pending    |
-| C-927 | Adaptive epsilon prevents saturation       | Pending    |
-| C-928 | Absolute ceiling gamma_max = 0.12738       | Pending    |
-| C-929 | DegenerateIntegrable at all feasible dims  | Pending    |
-| C-930 | Universal across all motif classes          | Pending    |
+| C-926 | All components are expanders (gap > 0.6)   | Refuted    |
+| C-927 | Adaptive epsilon prevents saturation       | Provisional|
+| C-928 | Absolute ceiling gamma_max = 0.12738       | Verified   |
+| C-929 | DegenerateIntegrable at all feasible dims  | Refuted    |
+| C-930 | Universal across all motif classes          | Refuted    |
 | C-931 | Exact heat kernel P(t) and d_s(t) for K_{2,2,...,2} | Verified |
 | C-932 | Orthoplex w(z) = -1 + d_s: delta-BIC = -3.58 vs LCDM | Verified |
 

@@ -10,6 +10,8 @@
 //! The imbalance density phi of a Cayley-Dickson signed graph measures the fraction
 //! of imbalanced cycles (those whose product of edge signs is negative). For the
 //! sedenion multiplication table, phi -> 3/8 = 0.375 (the imbalance attractor).
+//! `cd_imbalance_density` measures another quantity, the share of negative products
+//! e_i e_j with i < j, which is 7/15 for the sedenions.
 //!
 //! The Immirzi parameter gamma scales the minimum quantum of area. Matching the
 //! horizon entropy fixes it, and the value depends on which punctures are counted:
@@ -607,6 +609,11 @@ mod tests {
                 "imbalance entropy should peak at phi=0.5: H({phi})={gamma}, H(0.5)={gamma_half}"
             );
         }
+        // Next to the peak the entropy falls by 2 (phi - 1/2)^2 nats.
+        for phi in [0.49, 0.51] {
+            let fall = (gamma_half - imbalance_entropy_bridge(phi)) * PI * 3.0_f64.sqrt();
+            assert!((fall - 2e-4).abs() < 1e-7, "{phi}: {fall}");
+        }
     }
 
     // -- Newton-Raphson inverse tests --
@@ -703,14 +710,16 @@ mod tests {
     #[test]
     fn the_quaternion_density_leaves_the_former_window_of_the_bridge() {
         // One of the three basis pairs is negative, so gamma = H(1/3)/(pi*sqrt(3)).
-        for (dim, density) in [
-            (4, 1.0 / 3.0),
-            (8, 3.0 / 7.0),
-            (16, 7.0 / 15.0),
-            (32, 15.0 / 31.0),
+        for (dim, density, bridge) in [
+            (4, 1.0 / 3.0, 0.116_976),
+            (8, 3.0 / 7.0, 0.125_502),
+            (16, 7.0 / 15.0, 0.126_975),
+            (32, 15.0 / 31.0, 0.127_288),
         ] {
             let phi = cd_imbalance_density(dim);
             assert!((phi - density).abs() < 1e-15, "dimension {dim}: {phi}");
+            let gamma = imbalance_entropy_bridge(phi);
+            assert!((gamma - bridge).abs() < 1e-6, "dimension {dim}: {gamma}");
         }
         let phi = cd_imbalance_density(4);
         let gamma = imbalance_entropy_bridge(phi);
