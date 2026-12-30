@@ -521,8 +521,8 @@ fn main() {
 mod tests {
     use super::exhaustive_census;
 
-    /// 7680 times (F(0,0), F(0,1), F(1,0) = F(1,1)) at n = 2^k: 7680 is the common denominator of the closed forms in
-    /// data/output/audit/cd-fiber-closed-forms/README.txt.
+    /// 7680 times (F(0,0), F(0,1), F(1,0) = F(1,1)) at n = 2^k: 7680 is the common denominator of the closed forms of
+    /// C-524.
     fn scaled_closed_forms(n: i128) -> [i128; 4] {
         let (k, lead) = (i128::from(n.ilog2()), 6 * n.pow(4));
         let pure = lead - 2240 * n * n + 21_120 * n - 50_176;
@@ -551,13 +551,13 @@ mod tests {
 
     #[test]
     fn retained_censuses_follow_the_closed_forms() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
+        let root = repo_root::path!("data");
         let mut dims = Vec::new();
         for name in [
             "csv/apt_dimensional_census_summary.csv",
             "output/audit/cd-fiber-closed-forms/apt_dimensional_census_512_1024.csv",
         ] {
-            let mut table = csv::Reader::from_path(format!("{root}/{name}")).expect("census table");
+            let mut table = csv::Reader::from_path(root.join(name)).expect("census table");
             let header = table.headers().expect("header").clone();
             for row in table.records() {
                 let row = row.expect("row");
