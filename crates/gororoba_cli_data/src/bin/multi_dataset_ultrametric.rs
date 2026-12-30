@@ -701,7 +701,10 @@ fn load_jwst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let observations = data_core::catalogs::jwst::parse_jwst_public_metadata_csv(&path).ok()?;
     let mut rows = Vec::new();
     for row in &observations {
-        let release_year = release_year_feature(&row.t_obs_release).unwrap_or(0.0);
+        // The archives give a planned observation no release date; a year of 0 would set the lower bound of the column.
+        let Some(release_year) = release_year_feature(&row.t_obs_release) else {
+            continue;
+        };
         if !row.s_ra.is_finite() || !row.s_dec.is_finite() {
             continue;
         }
@@ -736,7 +739,10 @@ fn load_hst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let observations = data_core::catalogs::hst::parse_hst_public_metadata_csv(&path).ok()?;
     let mut rows = Vec::new();
     for row in &observations {
-        let release_year = release_year_feature(&row.t_obs_release).unwrap_or(0.0);
+        // The archives give a planned observation no release date; a year of 0 would set the lower bound of the column.
+        let Some(release_year) = release_year_feature(&row.t_obs_release) else {
+            continue;
+        };
         if !row.s_ra.is_finite() || !row.s_dec.is_finite() {
             continue;
         }
@@ -1514,4 +1520,31 @@ fn load_catalog_cube_datasets(
 
 fn finite_or_zero(value: f64) -> f64 {
     if value.is_finite() { value } else { 0.0 }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{load_hst, load_jwst};
+
+    #[test]
+    fn an_observation_without_a_release_date_gives_no_row() {
+        let dir = tempfile::tempdir().expect("temporary directory");
+        let mut text = String::from(
+            "obsid,obs_collection,proposal_id,target_name,s_ra,s_dec,t_obs_release,filters,instrument_name,dataproduct_type,calib_level\n",
+        );
+        for id in 0..12 {
+            text += &format!("{id},JWST,100{id},T,{id}.5,-3.0,59800.5,F200W,NIRCAM/IMAGE,image,3\n");
+        }
+        for id in 12..15 {
+            text += &format!("{id},JWST,200{id},T,{id}.5,-3.0,,F200W,NIRCAM/IMAGE,image,-1\n");
+        }
+        for name in ["jwst_public_observations.csv", "hst_public_observations.csv"] {
+            std::fs::write(dir.path().join(name), &text).expect("table");
+        }
+        for (rows, specs) in [load_jwst(dir.path()), load_hst(dir.path())].into_iter().flatten() {
+            assert_eq!(rows.len(), 12);
+            let year = specs.iter().find(|spec| spec.name == "release_year").expect("year");
+            assert_eq!((year.min, year.max), (2022.0, 2022.0));
+        }
+    }
 }
