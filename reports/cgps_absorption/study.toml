@@ -249,8 +249,9 @@ G136.84+01.16 (2.661 deg). Czernik 14 has median distance 3.017 kpc
 13.65 km/s, the standard error over nine stars, exceeds the matching
 tolerance. Across the five ceilings
 in diagnostics.ceiling even the smallest cluster offset is 0.482 deg
-(6 to SAI 24 at 1.20). The S201 kinematic estimate cannot turn that
-alignment into independent evidence.
+(6 to SAI 24 at 1.20). Peak 6 also overlaps the WISE region S201, whose
+kinematic distance is 2.96 kpc against 2.05 kpc for SAI 24. Neither the
+overlap nor the offset is independent distance evidence.
 
 At -74 km/s no region passes. At every ceiling the sole cluster
 UBC 1241 and sole Outer maser G135.27+02.79 come closest to peak 3,

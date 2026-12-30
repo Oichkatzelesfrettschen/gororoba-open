@@ -16,8 +16,9 @@ The Brage comparison (e1fd22cf1), epoch tests (4a1eabcc6), calibration
 (01c4c19e6) and continuum controls (19092625b) are prior measurements.
 The comparison joins their retained products without new observations.
 The three tables.sha256 manifests and sensitivity.sha256 pass.
-The PR replay uses a haversine. An independent spherical cosine check
-with Python 3.12.16 uses screen flags at unity instead of the ratios.
+Two calculations agree. One uses a haversine and the ratios. The other
+uses the spherical cosine and the screen flags at unity; it ran under
+Python 3.12.16 and stands at the end of this file.
 
 Acting findings before independent reading
 F1. Refuted the hypothesis of disjoint peak sets. The intersections
@@ -46,8 +47,27 @@ rows omit parallax and velocity uncertainties. The 27 and 30 km/s
 opposite-arm offsets test only those nominal velocities. The cut
 cannot independently assign an arm or exclude an intervening layer.
 
-Independent reports and final reconciliation remain pending. The
-acting pass alone does not approve a merge.
+Independent readers and dispositions
+First pass, Gemini Helium medium on 5b7991e1b, verdict proceed.
+1. Masers take no footprint cut. Fixed in 38ee9ba63.
+2. HSC 1122 is a moving group. Fixed in 38ee9ba63.
+3. The replay stands in the pull request alone. Fixed in 38ee9ba63.
+4. The error of Czernik 14 is a standard error. Fixed in 38ee9ba63.
+5. "6 of 74" names no filter. Refuted. The count takes the displaced
+   positions at least 0.2 deg from another source, and all three readers
+   of the second pass recomputed 6 and 5 of 74.
+Second pass, Iceman and Iceman contributor (fix first) and Mistral 5
+Flash (proceed) on 38ee9ba63.
+6. All three: the provenance names a haversine, the replay uses the
+   cosine. Fixed. The provenance says which calculation stands here.
+7. Both Iceman readers: "that alignment" mixes S201 and SAI 24. Fixed.
+   The text names both objects and their distances.
+8. Iceman contributor: the replay omits the three-degree cut.
+   Boundary. Each star row lies within 2.99 deg, so the cut is idle.
+9. Mistral: the catalog page behind "standard error" was not opened by
+   that reader. Boundary. The source is named in the calibration study.
+10. Iceman: absorption toward peak 3 could part the -74 km/s gas.
+   Boundary. That needs new data.
 
 Replay of F2 from the repository root, Python 3.11 or newer
 from csv import DictReader
