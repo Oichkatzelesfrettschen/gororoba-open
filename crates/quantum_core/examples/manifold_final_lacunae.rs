@@ -83,7 +83,7 @@ fn main() {
     let j1 = calculate_mean_jacobian(&pts1);
     println!("   Mean Jacobian <J>: {:.4}", j1);
     println!(
-        "   Insight: J ~ 0.16. The divergence between Euclidean embedding geometry and Baire representations scales logarithmically as dimensions double. This provides the exact geometric cost of enforcing continuity on an fundamentally fractal structure.\n"
+        "   Insight: the excess over the shuffled null lies between 0.048 and 0.095; it rises from dimension 4 to 128 and is lower at 256.\n"
     );
 
     // 2. ZD Absorber Physicality

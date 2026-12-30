@@ -2,15 +2,15 @@
 id = "PC-0037"
 slug = "cd_ultrametric_scaling"
 source_csv = "data/csv/cd_ultrametric_scaling.csv"
-source_sha256 = "39ee5da3822a86e696b4420ffea84c57f6c6d601156a1cbffb740b6f19948a74"
-source_size_bytes = 467
+source_sha256 = "992298d8e3e6a0fb1fd50edab2992303fe2c6dd6dadf1f4d6c5680f3dacd95d3"
+source_size_bytes = 520
 has_header = true
 delimiter = ","
 quotechar = '"'
-row_count = 7
+row_count = 8
 column_count = 7
 header_value_sha256 = "3620ece5f34d5c6df8e597f044f633c63df18cfb00d06a59b418f7fd53c68232"
-row_value_sha256 = "ffb381d7a652503553de9fdc3ec07dbcff6efe324d5fcb657114b11521b8cf81"
+row_value_sha256 = "4b816bde2575e9311b8df81356034a286442be0b26fc8cf20568a91a41c23c50"
 migrated_on = "2026-02-09"
 migrated_by = "gororoba_cli::scrollify-csv"
 dataset_class = "canonical_dataset"
@@ -36,63 +36,72 @@ original_header = [
 rows = [
     [
     "2",
-    "0.247000",
-    "0.153820",
-    "0.093180",
-    "0.151440",
+    "0.245300",
+    "0.154424",
+    "0.090876",
+    "0.146500",
     "1.000000",
     "1.000000",
 ],
     [
     "4",
-    "0.217200",
-    "0.171273",
-    "0.045927",
-    "0.183280",
+    "0.221200",
+    "0.172284",
+    "0.048916",
+    "0.187900",
     "1.000000",
     "1.000000",
 ],
     [
     "8",
-    "0.279200",
-    "0.220300",
-    "0.058900",
-    "0.242840",
+    "0.274200",
+    "0.222579",
+    "0.051621",
+    "0.251880",
     "1.000000",
     "1.000000",
 ],
     [
     "16",
-    "0.356400",
-    "0.294647",
-    "0.061753",
-    "0.304480",
+    "0.361000",
+    "0.294478",
+    "0.066522",
+    "0.330740",
     "1.000000",
     "1.000000",
 ],
     [
     "32",
-    "0.464000",
-    "0.393220",
-    "0.070780",
-    "0.259512",
+    "0.473500",
+    "0.395085",
+    "0.078415",
+    "0.360792",
     "1.000000",
     "1.000000",
 ],
     [
     "64",
-    "0.620800",
-    "0.511680",
-    "0.109120",
+    "0.605300",
+    "0.517960",
+    "0.087340",
     "0.000000",
     "1.000000",
     "1.000000",
 ],
     [
     "128",
-    "0.758800",
-    "0.664993",
-    "0.093807",
+    "0.753000",
+    "0.658069",
+    "0.094931",
+    "NaN",
+    "1.000000",
+    "1.000000",
+],
+    [
+    "256",
+    "0.887100",
+    "0.807540",
+    "0.079560",
     "NaN",
     "1.000000",
     "1.000000",
@@ -104,7 +113,7 @@ index = 1
 name = "dim"
 original_name = "dim"
 inferred_type = "int"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -112,7 +121,7 @@ index = 2
 name = "euclid_frac"
 original_name = "euclid_frac"
 inferred_type = "float"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -120,7 +129,7 @@ index = 3
 name = "euclid_null"
 original_name = "euclid_null"
 inferred_type = "float"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -128,7 +137,7 @@ index = 4
 name = "euclid_excess"
 original_name = "euclid_excess"
 inferred_type = "float"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -136,7 +145,7 @@ index = 5
 name = "local_mean"
 original_name = "local_mean"
 inferred_type = "string"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -144,7 +153,7 @@ index = 6
 name = "baire_frac"
 original_name = "baire_frac"
 inferred_type = "float"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0
 
 [[column]]
@@ -152,5 +161,5 @@ index = 7
 name = "baire_null"
 original_name = "baire_null"
 inferred_type = "float"
-non_empty_count = 7
+non_empty_count = 8
 empty_count = 0

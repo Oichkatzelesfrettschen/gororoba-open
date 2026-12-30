@@ -53,8 +53,8 @@
 //!
 //! ## 6. Corollary: Black Hole QNM Ringing
 //!
-//! The value $\gamma \approx 0.1216$ derived from first-principles algebra aligns
-//! with the Domagala-Lewandowski value ($\gamma \approx 0.1236$) within 1.7%.
+//! The value $\gamma \approx 0.1216$ lies 1.7% below the spin-1 counting value
+//! ($\gamma \approx 0.1236$, Dreyer 2003). No derivation relates the two.
 //!
 //! ## 7. Law of Algebraic Frustration
 //!

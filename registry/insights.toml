@@ -2659,6 +2659,7 @@ id = "I-102"
 phase = "algebra"
 sprint = 60
 status = "open"
+status_note = "C-925 is refuted: the Immirzi bridge selects no branch, so the third connection of the description does not stand. Evidence: data/output/audit/immirzi-state-counting."
 title = "ZD Graph Spectral Dimension: Negative Result and Structural Explanation"
 
 [[insight]]

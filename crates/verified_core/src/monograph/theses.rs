@@ -11,7 +11,7 @@
 //! **Prediction:** $\gamma = H(3/8) / (\pi \sqrt{3}) \approx 0.1216$.
 //!
 //! **Verification Gate:** `verified_core::axiomatic_gates::tests::test_immirzi_derivation`.
-//! Matches Domagala-Lewandowski value ($\gamma \approx 0.1236$) within 1.7%.
+//! Lies 1.7% below the spin-1 counting value ($\gamma \approx 0.1236$, Dreyer 2003).
 //!
 //! ## Postulate 2: GUT Mixing Angle from Algebraic Twist
 //!

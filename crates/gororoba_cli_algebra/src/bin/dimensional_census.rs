@@ -516,3 +516,142 @@ fn main() {
 
     eprintln!("\nDone.");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::exhaustive_census;
+
+    /// 7680 times (F(0,0), F(0,1), F(1,0) = F(1,1)) at n = 2^k: 7680 is the common denominator of the closed forms of
+    /// C-524.
+    fn scaled_closed_forms(n: i128) -> [i128; 4] {
+        let (k, lead) = (i128::from(n.ilog2()), 6 * n.pow(4));
+        let pure = lead - 2240 * n * n + 21_120 * n - 50_176;
+        let skip = lead - 90 * n.pow(3) - 7240 * n * n + 33_600 * n - 60_416 + 1440 * k * n * n;
+        let near = lead + 45 * n.pow(3) + 260 * n * n + 14_880 * n - 45_056 - 720 * k * n * n;
+        [pure, skip, near, near]
+    }
+
+    #[test]
+    fn fiber_counts_follow_the_closed_forms() {
+        for dim in [4usize, 8, 16, 32, 64] {
+            let (found, _) = exhaustive_census(dim);
+            let counts = [
+                found.fiber_00,
+                found.fiber_01,
+                found.fiber_10,
+                found.fiber_11,
+            ];
+            assert_eq!(
+                counts.map(|count| 7680 * count as i128),
+                scaled_closed_forms(dim as i128),
+                "dim={dim}"
+            );
+        }
+    }
+
+    #[test]
+    fn retained_censuses_follow_the_closed_forms() {
+        let root = repo_root::path!("data");
+        let mut dims = Vec::new();
+        for name in [
+            "csv/apt_dimensional_census_summary.csv",
+            "output/audit/cd-fiber-closed-forms/apt_dimensional_census_512_1024.csv",
+        ] {
+            let mut table = csv::Reader::from_path(root.join(name)).expect("census table");
+            let header = table.headers().expect("header").clone();
+            for row in table.records() {
+                let row = row.expect("row");
+                let cell = |name: &str| -> i128 {
+                    let at = header
+                        .iter()
+                        .position(|column| column == name)
+                        .expect("column");
+                    row[at].parse().expect("count")
+                };
+                let counts = ["fiber_00", "fiber_01", "fiber_10", "fiber_11"].map(cell);
+                assert_eq!(
+                    counts.map(|count| 7680 * count),
+                    scaled_closed_forms(cell("dim")),
+                    "dim={}",
+                    cell("dim")
+                );
+                assert_eq!(counts.iter().sum::<i128>(), cell("n_triangles"));
+                dims.push(cell("dim"));
+            }
+        }
+        assert_eq!(dims, [4, 8, 16, 32, 64, 128, 256, 512, 1024]);
+    }
+
+    /// The rank of the rows modulo the prime 2^61 - 1, which is at most their rank over the rationals.
+    fn rank_modulo_prime(mut rows: Vec<Vec<i128>>) -> usize {
+        const P: i128 = (1 << 61) - 1;
+        let inverse = |value: i128| {
+            let (mut base, mut power, mut result) = (value, P - 2, 1);
+            while power > 0 {
+                if power & 1 == 1 {
+                    result = result * base % P;
+                }
+                base = base * base % P;
+                power >>= 1;
+            }
+            result
+        };
+        for cell in rows.iter_mut().flatten() {
+            *cell = cell.rem_euclid(P);
+        }
+        let mut rank = 0;
+        for column in 0..rows[0].len() {
+            let Some(pivot) = (rank..rows.len()).find(|&row| rows[row][column] != 0) else {
+                continue;
+            };
+            rows.swap(rank, pivot);
+            let lead = rows[rank].clone();
+            let scale = inverse(lead[column]);
+            for row in &mut rows[rank + 1..] {
+                let factor = row[column] * scale % P;
+                for (cell, top) in row.iter_mut().zip(&lead) {
+                    *cell = (*cell - factor * top % P).rem_euclid(P);
+                }
+            }
+            rank += 1;
+        }
+        rank
+    }
+
+    /// Among the 15 terms n^a k^b with a = 0 to 4 and b = 0 to 2, one set of four terms meets the seven counts of
+    /// F(0,0) at n = 4 to 256, and one set of six terms meets those of each other class. A smaller set that met them
+    /// would lie in several sets of the tested size. A rank above the number of terms refutes a set over the rationals.
+    #[test]
+    fn the_terms_of_the_closed_forms_are_the_only_ones_of_their_number() {
+        let terms: Vec<(u32, u32)> = (0..=4).flat_map(|a| (0..=2).map(move |b| (a, b))).collect();
+        let pure = vec![(0, 0), (1, 0), (2, 0), (4, 0)];
+        let mixed = vec![(0, 0), (1, 0), (2, 0), (2, 1), (3, 0), (4, 0)];
+        for (class, wanted) in [(0, pure), (1, mixed.clone()), (2, mixed)] {
+            let mut met = Vec::new();
+            for mask in 0u32..1 << terms.len() {
+                if mask.count_ones() as usize != wanted.len() {
+                    continue;
+                }
+                let set: Vec<(u32, u32)> = (0..terms.len())
+                    .filter(|&at| mask >> at & 1 == 1)
+                    .map(|at| terms[at])
+                    .collect();
+                let rows = (2u32..=8)
+                    .map(|k| {
+                        let n = 1i128 << k;
+                        let mut row: Vec<i128> = set
+                            .iter()
+                            .map(|&(a, b)| n.pow(a) * i128::from(k).pow(b))
+                            .collect();
+                        row.push(scaled_closed_forms(n)[class]);
+                        row
+                    })
+                    .collect();
+                if rank_modulo_prime(rows) <= set.len() {
+                    met.push(set);
+                }
+            }
+            assert_eq!(met, [wanted], "class {class}");
+        }
+    }
+}

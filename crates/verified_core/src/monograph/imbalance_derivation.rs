@@ -42,7 +42,7 @@
 //!
 //! ## 4. Physical Mapping
 //!
-//! As derived in `immirzi_bridge.rs`, this density maps to the Barbero-Immirzi
-//! parameter $\gamma_{NZJ} \approx 0.1236$ via the binary entropy bridge:
+//! The binary entropy bridge of `immirzi_bridge.rs` maps this density to a value
+//! 1.7% below the spin-1 counting value $\gamma_{NZJ} \approx 0.1236$ (Dreyer 2003):
 //!
 //! $$\gamma = \frac{H(3/8)}{\pi \sqrt{3}} \approx 0.1216$$

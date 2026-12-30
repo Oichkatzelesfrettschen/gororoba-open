@@ -785,7 +785,7 @@ fn generate_motif_summary() -> Result<()> {
     for dim in dims {
         let path = PathBuf::from(format!("data/csv/cd_motif_components_{dim}d.csv"));
         if !path.exists() {
-            continue;
+            bail!("missing component table {}", path.display());
         }
         let mut reader = ReaderBuilder::new().from_path(&path)?;
         let headers = reader.headers()?.clone();

@@ -20,7 +20,7 @@
 //!   multi-dataset-ultrametric --data-dir /path    # Custom data directory
 //!   multi-dataset-ultrametric --json              # JSON output
 
-use chrono::{DateTime, Datelike, Duration, TimeZone, Utc};
+use chrono::{DateTime, Datelike, Duration, NaiveDateTime, TimeZone, Utc};
 use clap::Parser;
 use data_core::{CatalogFeatureCube, parse_catalog_feature_cube_json};
 use rand::{SeedableRng, prelude::*};
@@ -679,14 +679,27 @@ fn load_gaia(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     Some((rows, specs))
 }
 
+/// The instant of an ISO date, with or without an offset, or of a modified Julian date; None for any other text.
 fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
+    let value = value.trim();
     if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
         return Some(dt.with_timezone(&Utc));
     }
-    let mjd = value.trim().parse::<f64>().ok()?;
+    if let Ok(dt) = NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S%.f") {
+        return Some(dt.and_utc());
+    }
+    let mjd = value.parse::<f64>().ok().filter(|day| day.is_finite())?;
     let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
     let millis = (mjd * 86_400_000.0).round() as i64;
-    Some(epoch + Duration::milliseconds(millis))
+    epoch.checked_add_signed(Duration::try_milliseconds(millis)?)
+}
+
+/// The filters of one observation: MAST joins them with a semicolon.
+fn filter_count(filters: &str) -> f64 {
+    filters
+        .split([';', '|'])
+        .filter(|name| !name.trim().is_empty())
+        .count() as f64
 }
 
 fn release_year_feature(value: &str) -> Option<f64> {
@@ -701,7 +714,10 @@ fn load_jwst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let observations = data_core::catalogs::jwst::parse_jwst_public_metadata_csv(&path).ok()?;
     let mut rows = Vec::new();
     for row in &observations {
-        let release_year = release_year_feature(&row.t_obs_release).unwrap_or(0.0);
+        // The archives give a planned observation no release date; a year of 0 would set the lower bound of the column.
+        let Some(release_year) = release_year_feature(&row.t_obs_release) else {
+            continue;
+        };
         if !row.s_ra.is_finite() || !row.s_dec.is_finite() {
             continue;
         }
@@ -709,7 +725,7 @@ fn load_jwst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.s_ra,
             row.s_dec,
             release_year,
-            data_core::pipe_count(&row.filters),
+            filter_count(&row.filters),
             row.proposal_id.parse::<f64>().unwrap_or(f64::NAN),
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
@@ -736,7 +752,10 @@ fn load_hst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let observations = data_core::catalogs::hst::parse_hst_public_metadata_csv(&path).ok()?;
     let mut rows = Vec::new();
     for row in &observations {
-        let release_year = release_year_feature(&row.t_obs_release).unwrap_or(0.0);
+        // The archives give a planned observation no release date; a year of 0 would set the lower bound of the column.
+        let Some(release_year) = release_year_feature(&row.t_obs_release) else {
+            continue;
+        };
         if !row.s_ra.is_finite() || !row.s_dec.is_finite() {
             continue;
         }
@@ -744,7 +763,7 @@ fn load_hst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.s_ra,
             row.s_dec,
             release_year,
-            data_core::pipe_count(&row.filters),
+            filter_count(&row.filters),
             row.proposal_id.parse::<f64>().unwrap_or(f64::NAN),
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
@@ -1514,4 +1533,61 @@ fn load_catalog_cube_datasets(
 
 fn finite_or_zero(value: f64) -> f64 {
     if value.is_finite() { value } else { 0.0 }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{filter_count, load_hst, load_jwst, parse_release_time};
+    use chrono::Datelike;
+
+    #[test]
+    fn an_observation_without_a_release_date_gives_no_row() {
+        let dir = tempfile::tempdir().expect("temporary directory");
+        for (name, mission) in [("jwst", "JWST"), ("hst", "HST")] {
+            let mut text = String::from(
+                "obsid,obs_collection,proposal_id,target_name,s_ra,s_dec,t_obs_release,filters,instrument_name,dataproduct_type,calib_level\n",
+            );
+            let dates = ["59800.5", "2022-08-09T12:00:00", "", "TBD", "NaN"];
+            for id in 0..30 {
+                let date = dates[id % 5];
+                text += &format!("{id},{mission},{id},T,{id}.5,-3.0,{date},A;B,CAM,image,3\n");
+            }
+            let path = dir.path().join(format!("{name}_public_observations.csv"));
+            std::fs::write(path, text).expect("table");
+        }
+        for (rows, specs) in [
+            load_jwst(dir.path()).expect("jwst rows"),
+            load_hst(dir.path()).expect("hst rows"),
+        ] {
+            assert_eq!(rows.len(), 12);
+            let year = specs
+                .iter()
+                .find(|spec| spec.name == "release_year")
+                .expect("year");
+            assert_eq!(year.min, 2022.0);
+            assert!(rows.iter().all(|row| row[3] == 2.0));
+        }
+    }
+
+    #[test]
+    fn a_release_time_is_a_date_or_nothing() {
+        for text in ["2024-01-01T00:00:00", " 2024-01-01T00:00:00Z ", "60310"] {
+            assert_eq!(parse_release_time(text).expect(text).year(), 2024, "{text}");
+        }
+        for text in ["", "NaN", "inf", "-inf", "1e300", "TBD"] {
+            assert_eq!(parse_release_time(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_semicolon_separates_filters() {
+        for (text, count) in [
+            ("F290LP;G395M", 2.0),
+            ("F200W", 1.0),
+            ("A|B|C", 3.0),
+            ("", 0.0),
+        ] {
+            assert_eq!(filter_count(text), count, "{text}");
+        }
+    }
 }

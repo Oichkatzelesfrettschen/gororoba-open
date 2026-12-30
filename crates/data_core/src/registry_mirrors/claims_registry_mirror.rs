@@ -21,7 +21,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: 16D sedenions have zero divisors and lose norm composition.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077)
 //! - What would verify/refute it:
 //!
 //! ## C-003
@@ -29,7 +29,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: "42 assessors" / "7 box-kites" organize primitive sedenion zero divisors.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073)
 //! - What would verify/refute it:
 //!
 //! ## C-004
@@ -37,7 +37,7 @@
 //! - Status: `Refuted`
 //! - Last verified: 2026-01-28
 //! - Statement: The relevant symmetry group count is `PSL(2,7) has order 168` and an explicit 168-element action is constructed which permutes the 7 box-kites (as computed in-repo) as labeled subgraphs.
-//! - Where stated: `docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry)
+//! - Where stated: `docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites/tests.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry)
 //! - What would verify/refute it:
 //!
 //! ## C-005
@@ -109,7 +109,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: de Marrais' GoTo "automorphemes" (from the 7 O-trips + the "8-ball" exclude rule) cover the 42 primitive assessors exactly twice; each assessor lies in exactly two automorphemes (Production Rule #3 uniqueness).
-//! - Where stated: `docs/DE_MARRAIS_REPLICATION.md`, `crates/algebra_analysis/src/boxkites.rs` (test_automorphemes_cover_assessors_twice, test_production_rule_3_unique_other), `docs/BIBLIOGRAPHY.md`
+//! - Where stated: `docs/DE_MARRAIS_REPLICATION.md`, `crates/algebra_analysis/src/boxkites/tests.rs` (test_automorphemes_cover_assessors_twice, test_production_rule_3_unique_other), `docs/BIBLIOGRAPHY.md`
 //! - What would verify/refute it:
 //!
 //! ## C-014
@@ -3549,7 +3549,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Pathion (dim=32) zero-divisor complement graph over the top-level cross pairs (low < 16 <= high; 2-blade planes joined by mutual annihilation) decomposes into 15 connected components, the 15 strut emanation tables (the complete plane graph has 22: these 15 plus 7 lifted sedenion box-kite components) with two distinct motif types: 8 heptacross (complete 7-partite K_{2,2,2,2,2,2,2}) and 7 mixed-degree components [4^12, 12^2]. This is structurally distinct from the sedenion (dim=16) pattern of 7 octahedral K_{2,2,2} components.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors, test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)
+//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors), `crates/algebra_analysis/src/boxkites/tests.rs` (test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)
 //! - What would verify/refute it:
 //!
 //! ## C-444
@@ -3853,7 +3853,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face Sign Census at dim=32 (pathions): 2408 triangular faces across the 15 top-level cross-pair components (low < 16 <= high) split into 3 regimes. (A) 7 heptacross components (84 edges, 280 triangles): all 4 FaceSignPattern realized (102 TwoSameOneOpp, 108 OneSameTwoOpp, 36 AllSame, 34 AllOpposite). (B) 1 special heptacross (84 edges, 280 triangles): only 2 patterns with 3:1 ratio (210 TwoSameOneOpp, 70 AllOpposite). (C) 7 mixed components (36 edges, 24 triangles): only 2 patterns with 3:1 ratio (18 TwoSameOneOpp, 6 AllOpposite). The 3:1 TwoSameOneOpp:AllOpposite ratio is universal in pure-regime components across dim=16 and dim=32.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (generic_face_sign_census, edge_sign_type_exact)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census, edge_sign_type_exact)
 //! - What would verify/refute it:
 //!
 //! ## C-482
@@ -3861,7 +3861,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face Sign Census at dim=64: 48328 triangular faces across 31 components split into 5 regimes. (A) 1 pure-max (420 edges, 3640 tri, 2 patterns: 2730/910=3:1). (B) 8 full-max (420 edges, 3640 tri, 4 patterns). (C) 7 full-mid1 (276 edges, 1336 tri, 4 patterns). (D) 7 full-mid2 (228 edges, 824 tri, 4 patterns). (E) 8 pure-min (84 edges, 56 tri, 2 patterns: 42/14=3:1). The 84-edge pure components exactly reproduce dim=16's 42:14 census -- sedenion sub-algebra embedding.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (generic_face_sign_census, test_generic_face_sign_census_dim64)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim64)
 //! - What would verify/refute it:
 //!
 //! ## C-483
@@ -3869,7 +3869,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Pure-regime 3:1 TwoSameOneOpp:AllOpposite Ratio Law: In every pure-regime component (only 2 face sign patterns) of the CD zero-divisor graph, the ratio TwoSameOneOpp:AllOpposite is exactly 3:1. Verified in 26 pure-regime components across 4 doublings: dim=16 (7x, 42:14), dim=32 mixed (7x, 18:6), dim=32 special (1x, 210:70), dim=64 pure-max (1x, 2730:910), dim=64 pure-min (8x, 42:14), dim=128 pure-max (1x, 26970:8990), dim=128 pure-min (9x, 90:30). SUPERSEDED by C-487 (Universal 3:1 Theorem) which proves this holds in ALL components, not just pure regimes.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_three_to_one_ratio_antibalanced)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_three_to_one_ratio_antibalanced)
 //! - What would verify/refute it:
 //!
 //! ## C-484
@@ -3877,7 +3877,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face Sign Census at dim=128: 821128 triangular faces across 63 components split into 9 regimes. (A) 1 pure-max (1860 edges, 35960 tri, 2 patterns: 26970/8990=3:1). (B) 9 full-max (1860 edges, 35960 tri, 4 patterns). (C-G) 7 full regimes each with distinct edge counts (1524/1284/1092/948/756/516 edges, 8/7/7/7/7/8 components). (H) 9 pure-min (180 edges, 120 tri, 2 patterns: 90/30=3:1). Group sizes palindromic: 1+[9,8,7,7,7,7,8,9].
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim128)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim128)
 //! - What would verify/refute it:
 //!
 //! ## C-485
@@ -3885,7 +3885,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Regime Count Formula: The number of distinct face sign regimes in the CD zero-divisor graph follows n_regimes = dim/16 + 1 for dim >= 32 (1 for dim=16). Verified at 4 dimensions: dim=16 (1), dim=32 (3), dim=64 (5), dim=128 (9). This corrects the earlier estimate 2*log2(dim/16)+1 which failed at dim=128. The formula decomposes as: 2 pure regimes + (dim/16 - 1) full regimes for dim >= 32.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_regime_and_edge_scaling_laws)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_and_edge_scaling_laws)
 //! - What would verify/refute it:
 //!
 //! ## C-486
@@ -3893,7 +3893,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Edge Count Extremal Formulas: For dim >= 32, the maximum edge count per component is E_max = C(dim/2-2, 2) - (dim/4-1), and the minimum edge count is E_min = 3*dim/2 - 12. The maximum component is nearly complete, missing exactly dim/4-1 edges. Verified at dims 32 (E_max=84, E_min=36), 64 (E_max=420, E_min=84), 128 (E_max=1860, E_min=180). Exactly 1 pure-max component at each dimension (the special component with XOR label = dim/4).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_regime_and_edge_scaling_laws, test_generic_face_sign_census_dim128)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_and_edge_scaling_laws, test_generic_face_sign_census_dim128)
 //! - What would verify/refute it:
 //!
 //! ## C-487
@@ -3901,7 +3901,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Universal 3:1 Theorem: In EVERY component of the CD zero-divisor graph at EVERY dimension d >= 16, both 3:1 ratio laws hold simultaneously: TwoSameOneOpp = 3*AllOpposite (odd-parity pair) and OneSameTwoOpp = 3*AllSame (even-parity pair). Verified in all 243 components across 5 dimensions (7+15+31+63+127). NOTE: Parity-specific edge regularity is FALSE in non-pure regimes -- the algebraic mechanism must arise from the CD multiplication table structure, not general graph-theoretic counting. Pure-regime C-483 is the special case where AllSame=OneSameTwoOpp=0.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_universal_double_three_to_one_law, test_generic_face_sign_census_dim256)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_universal_double_three_to_one_law, test_generic_face_sign_census_dim256)
 //! - What would verify/refute it:
 //!
 //! ## C-488
@@ -3909,7 +3909,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face Sign Census at dim=256: 13348104 triangular faces across 127 components split into 17 regimes (confirming dim/16+1 formula). 1 pure-max (7812 edges, 2 patterns), 15 full regimes (4 patterns each), 1 pure-min regime (372 edges, 10 components, 2 patterns). Universal 3:1 Theorem holds in all 127 components. Computation time: ~16s in release mode.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim256)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim256)
 //! - What would verify/refute it:
 //!
 //! ## C-489
@@ -3917,7 +3917,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Regime-GF(2) Class Correspondence: Face sign regimes = GF(2) edge-count classes + 1. The GF(2) separating classes (C-480) correspond exactly to edge-count groups (dim/16 classes). The face sign census adds 1 extra regime by splitting the max-edge class into pure-max (1 component, XOR label = dim/4) and full-max. At min-edge, ALL components are pure (no split). Verified at dims 32/64/128. Unifies motif census, GF(2) projective geometry, and face sign census.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_regime_gf2_class_correspondence)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_gf2_class_correspondence)
 //! - What would verify/refute it:
 //!
 //! ## C-490
@@ -3925,7 +3925,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Parity-Specific Edge Regularity is FALSE: In non-pure (4-pattern) face sign regime components, edges do NOT participate in the same number of even-parity (or odd-parity) triangles. At dim=32 comp[0], even-parity triangle counts per edge range from 4 to 8. This means the Universal 3:1 Theorem (C-487) cannot be proved via parity-specific counting arguments. The algebraic mechanism is deeper, arising from the CD multiplication table structure.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_parity_edge_regularity_breakdown)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_parity_edge_regularity_breakdown)
 //! - What would verify/refute it:
 //!
 //! ## C-491
@@ -3933,7 +3933,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Sigma Correspondence: For each edge in the ZD graph between cross-assessors a=(i,j) and b=(k,l), define sigma_ab = cd_basis_mul_sign(dim, i, k) * cd_basis_mul_sign(dim, j, l). Then sigma_ab = -1 iff edge is Same-type, +1 iff Opposite-type. This gives a closed-form edge sign determination bypassing the full diagonal_zero_products_exact computation.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)
 //! - What would verify/refute it:
 //!
 //! ## C-492
@@ -3941,7 +3941,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Half-Half Edge Law: In every component of the CD zero-divisor graph at every dimension >= 16, exactly half the edges are Same-type and half are Opposite-type (n_same = n_opposite). This is a fundamental property of the CD multiplication table's signed graph structure, verified at dims 16/32/64/128 across all 214 components.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism, test_half_half_edge_law_dim128)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism, test_half_half_edge_law_dim128)
 //! - What would verify/refute it:
 //!
 //! ## C-493
@@ -3949,7 +3949,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Parity Product Identity: For any triangle in the ZD graph with edges ab, bc, ac, the product sigma_ab * sigma_bc * sigma_ac = (-1)^{n_same} where n_same is the number of Same-type edges. This splits triangles into two parity classes: even-Same (product=+1, containing AllOpposite and TwoSameOneOpp) and odd-Same (product=-1, containing AllSame and OneSameTwoOpp).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)
 //! - What would verify/refute it:
 //!
 //! ## C-494
@@ -3957,7 +3957,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Quarter Rule (mechanism of 3:1 Theorem): Within each parity class of triangles in any ZD graph component, the 'pure' pattern (AllOpposite in even class, AllSame in odd class) is exactly 1/4 of the class total. The 3:1 ratio (C-487) follows: the 'mixed' patterns consume the remaining 3/4, giving TwoSameOneOpp = 3*AllOpposite and OneSameTwoOpp = 3*AllSame. The class total is always divisible by 4.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)
 //! - What would verify/refute it:
 //!
 //! ## C-495
@@ -3965,7 +3965,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Face sign census at dim=512: 255 components, 33 regimes (512/16 + 1), e_max=32004, e_min=756, 214M triangles, Universal 3:1 Theorem holds for all 255 components. Exactly 1 pure-max component. Confirms all scaling laws from C-486/C-487/C-488 at the 6th doubling.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim512)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim512)
 //! - What would verify/refute it:
 //!
 //! ## C-496
@@ -3973,7 +3973,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Fano Residue Distribution Law: At dim=2^n (n>=4), each ZD graph component has a unique XOR key (lo ^ hi), and the Fano residue (xor_key & 7) distributes as: 7 residues get dim/16 components each, 1 'deficit' residue gets dim/16 - 1 components. Total: 7*(dim/16) + (dim/16-1) = dim/2 - 1. The deficit residue is 0. This means the octonion Fano structure propagates through ALL doublings as a mod-8 partition of the XOR product space.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_octonion_subalgebra_fano_projection)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_octonion_subalgebra_fano_projection)
 //! - What would verify/refute it:
 //!
 //! ## C-497
@@ -3981,7 +3981,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Fano Projection Full Mixing: At dim>=32, every ZD graph component uses the FULL set of Fano projections (lo & 7) in its cross-assessor low indices. The octonion subalgebra does NOT partition component node membership -- it only labels components via the XOR product residue (C-496).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_octonion_subalgebra_fano_projection)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_octonion_subalgebra_fano_projection)
 //! - What would verify/refute it:
 //!
 //! ## C-498
@@ -4125,7 +4125,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Sigma Correspondence: For any CD dimension >= 16, the edge sign type (Same vs Opposite) in the cross-assessor ZD graph is exactly determined by sigma_ab = s(lo_a,lo_b) * s(hi_a,hi_b) where s = cd_basis_mul_sign. Same iff sigma=-1, Opposite iff sigma=+1. Verified on all edges at dims 16 (84), 32 (924), 64 (7980). Additionally, the Parity Product Theorem holds: product(sigma) over a triangle's 3 edges is +1 iff even number of Same edges (AllOpposite or TwoSameOneOpp) and -1 iff odd number (AllSame or OneSameTwoOpp). The Quarter Rule is exact: in each parity class, the 'pure' pattern (AllOpposite in even, AllSame in odd) is exactly 1/4 of the class total, with zero remainder. At dim=16, ONLY the even parity class exists (all 56 triangles have product=+1). Odd parity first appears at dim=32.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_sigma_correspondence_and_parity_product)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_sigma_correspondence_and_parity_product)
 //! - What would verify/refute it:
 //!
 //! ## C-516
@@ -4133,7 +4133,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Translation Derivative Identity: The sigma correspondence has a clean algebraic interpretation as a discrete derivative of the twist exponent. Define psi(i,j) in GF(2) by s(i,j) = (-1)^psi(i,j). For a component with XOR key k, sigma(x,y) = (-1)^{Delta_k psi(x,y)} where Delta_k psi(x,y) = psi(x,y) XOR psi(x XOR k, y XOR k). Within a component, hi_a = lo_a XOR k, so Delta_k psi(lo_a,lo_b) = psi(lo_a,lo_b) XOR psi(hi_a,hi_b). Verified on all edges at dims 16 (84), 32 (924), 64 (7980), 128 (65100) with zero exceptions.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_translation_derivative_and_half_half)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_translation_derivative_and_half_half)
 //! - What would verify/refute it:
 //!
 //! ## C-517
@@ -4141,7 +4141,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Half-Half Edge Law as Delta_k Balance: Within every motif component at every CD dimension >= 16, the translation derivative Delta_k psi is perfectly balanced: exactly half of edges have Delta_k psi = 0 (Opposite-type) and half have Delta_k psi = 1 (Same-type). Verified on ALL components: 7/7 at dim=16, 15/15 at dim=32, 31/31 at dim=64, 63/63 at dim=128. This is not approximate -- the balance is exact to the last edge in every component.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_translation_derivative_and_half_half)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_translation_derivative_and_half_half)
 //! - What would verify/refute it:
 //!
 //! ## C-518
@@ -4149,7 +4149,7 @@
 //! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Associator Sign Obstruction REFUTED: The CD associator sign A(i,j,k) = s(i,j)*s(i XOR j, k)*s(j,k)*s(i, j XOR k) does NOT separate pure from mixed triangles when applied as F(triangle) = (A(lo_a,lo_b,lo_c), A(hi_a,hi_b,hi_c)). At dim=16, F=(+1,+1) never occurs. At dim=32/64, all four F-values contain both pure and mixed triangles. A cross lo/hi variant also fails. However, within each F-fiber at dim=16, the pure:mixed ratio is exactly 1:3, suggesting the 1:3 ratio is a deeper invariant than the associator.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_associator_obstruction_candidate_b)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_associator_obstruction_candidate_b)
 //! - What would verify/refute it:
 //!
 //! ## C-519
@@ -4157,7 +4157,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: GF(2)-Linear 2-Bit Separator Exists: At dim=16, an exhaustive search over all GF(2)-linear functions of the 12 psi bits per triangle (3 edges x 4 psi matrix entries) found a perfect 2-bit separator: F=(0,0) iff pure. The separator found at dim=16 is: f1 = psi(lo_a,hi_b) XOR psi(hi_a,lo_b) (anti-diagonal XOR of edge ab's psi matrix), f2 = psi(lo_a,lo_b) XOR psi(lo_a,hi_b) XOR psi(lo_b,lo_c) XOR psi(hi_b,lo_c). Result: F=(0,0) captures all 14 pure and 0 mixed; the 3 nonzero fibers have 13, 16, 13 mixed triangles (confirming non-uniform distribution among mixed classes). No single-bit function achieves perfect separation.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_psi_matrix_obstruction_search)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_matrix_obstruction_search)
 //! - What would verify/refute it:
 //!
 //! ## C-520
@@ -4165,7 +4165,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Anti-Diagonal Parity Theorem (Generalization): Define eta(a,b) = psi(lo_a,hi_b) XOR psi(hi_a,lo_b) for each ZD edge (the 'anti-diagonal XOR' of the edge's psi matrix). A triangle (a,b,c) is 'pure' (AllOpposite in even parity class, AllSame in odd parity class) if and only if eta is constant across all three edges: eta(a,b) = eta(b,c) = eta(a,c). Equivalently, the 2-bit invariant F = (eta(ab) XOR eta(bc), eta(bc) XOR eta(ac)) takes values in GF(2)^2, and F=(0,0) iff pure. Verified PERFECTLY (zero mismatches) at dims 16 (56 triangles), 32 (2408), 64 (48328).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_separator_generalization)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_separator_generalization)
 //! - What would verify/refute it:
 //!
 //! ## C-521
@@ -4173,7 +4173,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Anti-Diagonal Parity Theorem at dim=128: The Anti-Diagonal Parity Theorem (C-520) holds at dim=128 with ZERO mismatches across 821,128 triangles in 63 components. Pure count = 205,282, Mixed count = 615,846 (exact 1:3 ratio). This provides the complete algebraic mechanism for the 3:1 Theorem (C-487): the 2-bit invariant F = (eta(ab) XOR eta(bc), eta(bc) XOR eta(ac)) takes values in GF(2)^2, with exactly 1 zero element and 3 nonzero elements. Pure triangles are the zero-element fiber. The nonzero fibers need not be equally sized (confirming the non-uniform distribution observed in face sign census data). The mechanism is purely algebraic: eta depends only on cd_basis_mul_sign via the off-diagonal terms of the edge psi matrix.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim128)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim128)
 //! - What would verify/refute it:
 //!
 //! ## C-522
@@ -4181,7 +4181,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Anti-Diagonal Parity Theorem at dim=256: Verified with ZERO mismatches across 13,348,104 triangles in 127 components (6.84s in release mode). Pure=3,337,026, Mixed=10,011,078 (exact 1:3 ratio). Klein-four fiber sizes: F(0,0)=3,337,026, F(0,1)=3,196,470, F(1,0)=3,407,304, F(1,1)=3,407,304. Edge eta balance: exactly 261,702 / 261,702 (50/50). Cycle rank (first GF(2) Betti number): 507,529.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim256)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim256)
 //! - What would verify/refute it:
 //!
 //! ## C-523
@@ -4189,15 +4189,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: GF(2) Coboundary Phase Transition: At dim=16, eta is a GF(2) coboundary (0 imbalanced cycles out of b1=49 independent cycles). At dim>=32, eta is NOT a coboundary: dim=32 has 224/729 imbalanced cycles (30.7%), dim=64 has 2672/7081 (37.7%), dim=128 has 23744/61257 (38.8%). The imbalance index appears to converge to ~39%. Additionally, within each dimension's regime structure, the pure-min regime (lowest edge count) always has imbalanced=0, meaning eta restricted to pure-min components is a coboundary at ALL dimensions. Only higher-edge-count regimes contribute imbalance.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)
 //! - What would verify/refute it:
 //!
 //! ## C-524
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)
+//! - Statement: Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256, agree with the counts recorded at n = 512 (C-531) and predicted those of the exhaustive census at n = 1024; no proof is recorded.
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (fiber_counts_follow_the_closed_forms, retained_censuses_follow_the_closed_forms), `data/output/audit/cd-fiber-closed-forms/README.txt`
 //! - What would verify/refute it:
 //!
 //! ## C-525
@@ -4205,7 +4205,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Eta Regime Independence: Within each edge-count regime (face sign census grouping), the following properties hold independently: (1) eta is exactly balanced on edges (eta=0 = eta=1), (2) the 1:3 pure:mixed ratio is exact, (3) F(1,0) = F(1,1) exactly. The eta mechanism operates identically across all regimes -- the regime structure does not affect the mechanism's ratio. However, the coboundary property IS regime-dependent: pure-min regimes have imbalanced=0 while higher-edge regimes do not.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_eta_regime_distribution)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_regime_distribution)
 //! - What would verify/refute it:
 //!
 //! ## C-526
@@ -4213,7 +4213,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Eta Doubling Recursion: For any cross-assessor edge (a,b) at dimension dim, eta(a,b) = 1 XOR eta_half(a',b') where eta_half uses psi at dimension dim/2 and a'=(lo_a, hi_a-half), b'=(lo_b, hi_b-half). This follows from the Cayley-Dickson doubling formula: case 2 (lo*hi) gives psi_half(hi_b-h, lo_a), case 3 (hi*lo) gives 1 XOR psi_half(hi_a-h, lo_b) due to conjugation. The '1 XOR' flip from conjugation is the sole algebraic origin of eta's non-triviality. lo_b=0 never occurs in cross-assessor pairs. The recursion immediately implies the Half-Half Edge Law: the flip inverts eta_half's balance.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_eta_doubling_decomposition)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_doubling_decomposition)
 //! - What would verify/refute it:
 //!
 //! ## C-527
@@ -4221,7 +4221,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: GF(2) Polynomial Degree of psi and eta: psi(i,j) has Algebraic Normal Form (ANF) degree exactly log2(dim): dim=4 degree 2, dim=8 degree 3, dim=16 degree 4, dim=32 degree 5. eta(a,b) has ANF degree exactly log2(dim)-1: dim=16 degree 3, dim=32 degree 4. The anti-diagonal XOR extraction reduces the effective polynomial degree by 1. psi has no degree-0 or degree-1 terms; eta has degree-1 terms (3 at dim=16, 4 at dim=32). The degree-2 monomials of psi equal C(log2(dim), 2) exactly.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_psi_gf2_polynomial_degree)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_gf2_polynomial_degree)
 //! - What would verify/refute it:
 //!
 //! ## C-528
@@ -4229,7 +4229,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Quarter Rule Exactness: pure * 4 = total EXACTLY at every dimension (not approximate, not asymptotic). This is a trivial algebraic consequence of the 1:3 ratio: if pure * 3 = nonpure = total - pure, then 4 * pure = total. Verified at dims 16, 32, 64, 128 with zero deviation.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_mechanism_depth_analysis)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_mechanism_depth_analysis)
 //! - What would verify/refute it:
 //!
 //! ## C-529
@@ -4245,7 +4245,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Vertex-Median Symmetry: F(1,0) = F(1,1) in canonical ordering (i<j<k) is explained by the symmetric role of the middle vertex j. Each mixed triangle has one 'odd' edge; N_{ij-odd} = N_{jk-odd} because both edges contain vertex j. Under cyclic vertex relabeling, the nonzero fiber counts {F(0,1), F(1,0), F(1,1)} cyclically permute. The real invariant is: two of the three nonzero fibers are always equal, and the unequal one corresponds to the 'diagonal' edge that skips the middle vertex. Verified at dims 16/32/64/128.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_vertex_median_symmetry, test_mechanism_depth_analysis)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_vertex_median_symmetry, test_mechanism_depth_analysis)
 //! - What would verify/refute it:
 //!
 //! ## C-531
@@ -4253,7 +4253,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Anti-Diagonal Parity Theorem verified at dim=512: 214,448,136 triangles across 255 components (254 nodes each, 33 regimes), 0 mismatches. Quarter Rule exact (pure*4 = total). Klein-four fibers: (0,0)=53612034, (0,1)=52311702, (1,0)=54262200, (1,1)=54262200. Vertex-median symmetry F(1,0)=F(1,1) holds. Edge eta perfectly balanced (2096262:2096262). Imbalance index 0.38111 continues oscillating convergence. This is the 7th dimension verified (16/32/64/128/256/512).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim512)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim512)
 //! - What would verify/refute it:
 //!
 //! ## C-532
@@ -4261,7 +4261,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: The psi/eta GF(2) framework extends to ALL Cayley-Dickson dimensions, not just dim>=16 where zero-divisors exist. At dim=2 (complex): single entry psi(1,1)=1. At dim=4 (quaternions): 3x3 psi matrix on imaginary basis elements, fully antisymmetric. At dim=8 (octonions): 7x7 psi matrix encodes the Fano plane structure. The eta twist (anti-diagonal XOR of psi) is defined universally, but produces zero-divisor geometry only when the algebra loses alternativity (dim>=16).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-533
@@ -4269,7 +4269,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: At dim=8 (octonions), the 7x7 psi matrix recovers the Fano plane: exactly 7 XOR-triple lines {a,b,c} with a^b=c exist among indices 1..7. The CD multiplication convention assigns 5 positive and 2 negative orientations to these lines. All 21 off-diagonal pairs in the psi matrix are antisymmetric (psi(a,b) != psi(b,a)), reflecting full non-commutativity of the octonions. This connects the GF(2) psi framework to the classical Fano plane description of octonion multiplication.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-534
@@ -4277,7 +4277,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: The fraction of psi=1 entries in the (dim-1)x(dim-1) imaginary psi matrix converges monotonically to 50% as dimension increases: 100.0% (dim=2), 66.7% (dim=4), 57.1% (dim=8), 53.3% (dim=16), 51.6% (dim=32). This reflects the asymptotic balance of the CD multiplication sign function: at infinite dimension, each basis product e_i*e_j is equally likely to be +e_k or -e_k. The convergence is geometric with ratio ~0.5 per doubling.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-535
@@ -4461,7 +4461,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Component Scaling Laws Verified at Practical Dimensions: The Cayley-Dickson zero-divisor motif component count formula (dim/2 - 1 components, dim/2 - 2 nodes per component, for the top-level cross-pair graph with low < dim/2 <= high; the complete plane graph also holds the lifted lower-dimension components, 22 at dim=32) holds exactly across all tested dimensions 16, 32, 64, 128, 256, and 512. This validates the universal scaling pattern that enables prediction of graph structure at any dimension without explicit enumeration.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_component_scaling_across_dimensions)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_component_scaling_across_dimensions)
 //! - What would verify/refute it:
 //!
 //! ## C-558
@@ -4469,7 +4469,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Imbalance Index and Eta Balance Law Verified at dim=512: The imbalance index at dim=512 is 0.381068, continuing the monotone convergence from dim=128 peak (0.388) toward the 3/8 = 0.375 asymptote. Eta edge balance is perfect (total eta=0 equals total eta=1 = 2,096,262), confirming the Half-Half Edge Law (C-517). This extends the imbalance oscillation sequence (C-529) to a new dimension and validates the convergence hypothesis at practical computational limits.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_imbalance_and_apt_dim512_full)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_imbalance_and_apt_dim512_full)
 //! - What would verify/refute it:
 //!
 //! ## C-559
@@ -4477,7 +4477,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Anti-Diagonal Parity Theorem Mechanism Verified at dim=256 with Zero Mismatches: Triangle enumeration at dim=256 yields 40,044,312 triangles: 10,011,078 pure (exactly 25%) and 30,033,234 mixed (exactly 75%), matching the 1:3 ratio predicted by the Klein-four fiber structure (F in GF(2)^2). Zero mismatches when checking APT consistency (pure iff eta constant). This is the largest practical brute-force verification of the mechanism and confirms 100% accuracy of the parity invariant.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_pathion_apt_mechanism_dim256_regression)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_pathion_apt_mechanism_dim256_regression)
 //! - What would verify/refute it:
 //!
 //! ## C-560
@@ -4565,14 +4565,14 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: APT 1:3 pure/mixed ratio holds exactly at all dimensions 16-256 (exhaustive census). The anti-diagonal parity eta(a,b) = psi(lo_a, hi_b) XOR psi(hi_a, lo_b) classifies every graph triangle as pure (eta constant) or mixed (eta non-constant), with pure/total = 0.250000 exactly across 14.2M+ graph triangles.
-//! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `crates/algebra_analysis/src/boxkites.rs` (test_apt_dim_32_fast, test_antidiagonal_parity_theorem_dim128)
+//! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_apt_dim_32_fast, test_antidiagonal_parity_theorem_dim128)
 //! - What would verify/refute it:
 //!
 //! ## C-571
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Quarter Rule is exact at all verified dimensions: pure_count * 4 = total_triangles with zero remainder. This is a direct corollary of the 1:3 ratio since triangles classify into exactly 4 fiber classes in GF(2)^2.
+//! - Statement: The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
@@ -4580,7 +4580,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1), F(1,0), F(1,1) each contain exactly 1/4 of all triangles, so the full distribution is exactly (1/4, 1/4, 1/4, 1/4) across fiber_00, fiber_01, fiber_10, fiber_11.
+//! - Statement: In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly 1/4 of the component triangles and the three mixed classes together hold exactly 3/4. With the vertices in the order i < j < k, F(1,0) and F(1,1) hold equal counts and F(0,1) holds another (C-524, C-530): at dimension 16 the counts of F(0,0), F(0,1), F(1,0) and F(1,1) are 14, 16, 13 and 13 of 56.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census fiber counters), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
@@ -4820,8 +4820,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
-//! - Statement: Klein-four fiber symmetry (F(0,0) approx F(0,1) approx F(1,0) approx F(1,1)) holds at dim=4096 within statistical noise (<0.5% deviation).
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance)
+//! - Statement: The fiber counts at dimension 4096 are not enumerated. The closed forms of C-524 give F(0,1) 0.35 percent below F(0,0) and F(1,0) = F(1,1) 0.18 percent above it. The cited test reads the pure ratio alone, within 0.08 of 1/4.
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (retained_censuses_follow_the_closed_forms)
 //! - What would verify/refute it:
 //!
 //! ## C-603
@@ -6509,7 +6509,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Sedenions from Cayley-Dickson doubling are non-associative, non-alternative, and have zero divisors.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites/tests.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)
 //! - What would verify/refute it:
 //!
 //! ## C-814
@@ -6876,16 +6876,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
-//! - Statement: Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236.
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_bridge, tests)
+//! - Statement: The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_at_vacuum, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.90.081301
 //! - What would verify/refute it:
 //!
 //! ## C-860
 //!
 //! - Status: `Established`
 //! - Last verified: 2026-02-19
-//! - Statement: Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result).
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (invert_entropy_bridge_bg_is_none test)
+//! - Statement: The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_equals_entropy_at_half, invert_entropy_bridge_bg_is_none, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015
 //! - What would verify/refute it:
 //!
 //! ## C-861
@@ -7402,7 +7402,7 @@
 //!
 //! ## C-925
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-03-03
 //! - Statement: CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to a gamma in the NZJ-compatible range [0.12, 0.13], excluding the BG range [0.23, 0.24]. gamma_BG exceeds the bridge maximum.
 //! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs
@@ -7428,8 +7428,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-03-03
-//! - Statement: Immirzi bridge absolute ceiling gamma_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1): gamma(phi) <= gamma_max. Since gamma_BG = 0.2375 > gamma_max, the BG exclusion is structural: no CD imbalance density can ever reach gamma_BG through the entropy bridge.
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs
+//! - Statement: Since the binary entropy H is strictly concave with maximum ln(2) at 1/2, the binary entropy bridge satisfies gamma(phi) <= ln(2)/(pi*sqrt(3)) = 0.127384 for every phi in (0,1), with equality at phi = 1/2 alone. The ceiling is the spin-1/2 counting value, and the full counting value 0.23753 exceeds it because it admits every spin; the ordering holds between the two countings and states nothing about Cayley-Dickson signs.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_is_ceiling_for_all_phi, imbalance_entropy_maximum_at_half, selectivity_includes_gamma_max); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015
 //! - What would verify/refute it:
 //!
 //! ## C-929

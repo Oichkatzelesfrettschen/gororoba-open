@@ -10,11 +10,13 @@
 //! Area eigenvalue (Rovelli & Smolin 1995):
 //!   A(j) = 8 pi gamma l_P^2 sqrt(j (j + 1))
 //!
-//! Boltzmann-Gibbs gamma (Meissner 2004):
-//!   gamma_BG ~ 0.2375  (transcendental, from state counting)
+//! Full state counting (Domagala & Lewandowski 2004; Meissner 2004, eqs. 7 and 8):
+//!   sum_{k>=1} 2 exp(-pi gamma_BG sqrt(k (k + 2))) = 1,  gamma_BG = 0.2375329...
 //!
-//! Non-zero j_min gamma (Domagala & Lewandowski 2004):
-//!   gamma_NZJ ~ 0.1236  (transcendental, from state counting)
+//! Counting punctures of one spin j alone:
+//!   gamma_j = ln(2j + 1) / (2 pi sqrt(j (j + 1)))
+//! which is ln(2)/(pi sqrt(3)) = 0.12738 at j = 1/2 (Ashtekar et al. 1998) and
+//! gamma_NZJ = ln(3)/(2 pi sqrt(2)) = 0.12364 at j = 1 (Dreyer 2003, eq. 17).
 //!
 //! LQG entropy with arbitrary gamma:
 //!   S = (gamma_0 / gamma) * A / (4 l_P^2)
@@ -26,6 +28,7 @@
 //! - Immirzi (1997): Class. Quantum Grav. 14, L177
 //! - Rovelli & Smolin (1995): Nucl. Phys. B 442, 593
 //! - Ashtekar, Baez, Corichi, Krasnov (1998): Phys. Rev. Lett. 80, 904
+//! - Dreyer (2003): Phys. Rev. Lett. 90, 081301
 //! - Meissner (2004): Class. Quantum Grav. 21, 5245
 //! - Domagala & Lewandowski (2004): Class. Quantum Grav. 21, 5233
 
@@ -36,46 +39,56 @@ use std::f64::consts::PI;
 // Immirzi parameter constants
 // ============================================================================
 
-/// Boltzmann-Gibbs value of the Immirzi parameter.
+/// Immirzi parameter of the full state counting, all spins included.
 ///
-/// Numerically computed from the transcendental equation arising from
-/// the Rovelli-Smolin state counting with j_min = 1/2 in the
-/// Boltzmann-Gibbs ensemble.  This is NOT `ln(2)/(pi*sqrt(3))`.
-///
-/// Meissner (2004), Class. Quantum Grav. 21, 5245.
-pub const GAMMA_BG: f64 = 0.237_532_956_559_5;
+/// Meissner (2004), Class. Quantum Grav. 21, 5245, eq. 8; the root of
+/// eq. 7, which [`immirzi_parameter_bg`] solves.
+pub const GAMMA_BG: f64 = 0.237_532_957_965_92;
 
-/// Non-zero j_min value of the Immirzi parameter.
+/// Immirzi parameter of punctures that all carry spin 1: `ln(3)/(2 pi sqrt(2))`.
 ///
-/// Numerically computed from the Domagala-Lewandowski counting where
-/// the minimum spin is j=1 rather than j=1/2.  Approximately but not
-/// exactly equal to `ln(3)/(pi*sqrt(8))`.
-///
-/// Domagala & Lewandowski (2004), Class. Quantum Grav. 21, 5233.
-pub const GAMMA_NZJ: f64 = 0.123_556_531_041_5;
+/// Dreyer (2003), Phys. Rev. Lett. 90, 081301, eq. 17, from the quasinormal
+/// mode spectrum with j_min = 1.
+pub const GAMMA_NZJ: f64 = 0.123_637_321_077_325;
 
 // ============================================================================
 // Runtime computation of gamma (for cross-validation in tests)
 // ============================================================================
 
-/// Return the Boltzmann-Gibbs Immirzi parameter.
+/// Solve the full state counting for the Immirzi parameter.
 ///
-/// This is a numerically-computed transcendental constant from
-/// state-counting; returned here for cross-validation against the
-/// hardcoded GAMMA_BG constant.
+/// The left side of `sum_{k>=1} 2 exp(-pi gamma sqrt(k (k + 2))) = 1`
+/// decreases in gamma, so bisection brackets the only root. The terms past
+/// k = 200 stay below 1e-40 on the bracket.
 pub fn immirzi_parameter_bg() -> f64 {
-    // The true gamma_BG is the unique positive solution of
-    //   sum_{j=1/2,1,...} (2j+1) exp(-gamma * 4*pi*sqrt(j(j+1))) = 1
-    // This is NOT a closed-form expression.  We return the constant.
-    GAMMA_BG
+    let count = |gamma: f64| -> f64 {
+        (1..=200)
+            .map(f64::from)
+            .map(|k| 2.0 * (-PI * gamma * (k * (k + 2.0)).sqrt()).exp())
+            .sum()
+    };
+    let (mut lo, mut hi) = (0.2_f64, 0.4_f64);
+    for _ in 0..60 {
+        let mid = 0.5 * (lo + hi);
+        if count(mid) > 1.0 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    0.5 * (lo + hi)
 }
 
-/// Return the non-zero j_min Immirzi parameter.
-///
-/// Numerically-computed from Domagala-Lewandowski state counting with
-/// j_min = 1; returned for cross-validation.
+/// Immirzi parameter when every puncture carries the one spin `j`:
+/// `ln(2j + 1) / (2 pi sqrt(j (j + 1)))`.
+pub fn single_spin_immirzi(j: f64) -> f64 {
+    assert!(j > 0.0, "j must be positive (half-integer spin label)");
+    (2.0 * j + 1.0).ln() / (2.0 * PI * (j * (j + 1.0)).sqrt())
+}
+
+/// Immirzi parameter of spin-1 punctures.
 pub fn immirzi_parameter_nzj() -> f64 {
-    GAMMA_NZJ
+    single_spin_immirzi(1.0)
 }
 
 // ============================================================================
@@ -198,6 +211,13 @@ mod tests {
             (computed - GAMMA_NZJ).abs() < 1e-12,
             "GAMMA_NZJ mismatch: const={GAMMA_NZJ}, runtime={computed}"
         );
+    }
+
+    #[test]
+    fn single_spin_counting_gives_the_1998_value_at_one_half() {
+        let expected = 2.0_f64.ln() / (PI * 3.0_f64.sqrt());
+        assert!((single_spin_immirzi(0.5) - expected).abs() < 1e-15);
+        assert!(single_spin_immirzi(0.5) < GAMMA_BG);
     }
 
     #[test]

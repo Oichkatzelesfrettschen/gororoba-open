@@ -24,9 +24,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_unit_zero_divisors_count), `crates/algebra_analysis/src/annihilator.rs` (test_known_zero_divisor_has_nontrivial_annihilator), `registry/bibliography.toml` (BIB-0077)"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C002_SedenionZDAndNormFail.v"
-where_stated_refs = ["annihilator.rs", "bibliography.toml", "boxkites.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "registry/bibliography.toml"]
+where_stated_refs = ["annihilator.rs", "bibliography.toml", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "registry/bibliography.toml", "tests.rs"]
 verification_refs = ["proofs/verified/C002_SedenionZDAndNormFail.v"]
 cross_refs = []
 
@@ -38,9 +38,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_primitive_assessors_count, test_sedenion_boxkite_count, test_assessors_partition_into_boxkites), `docs/SEDENION_ATLAS.md`, `registry/bibliography.toml` (BIB-0077), `registry/bibliography.toml` (BIB-0073)"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C003_AssessorsBoxkites.v"
-where_stated_refs = ["SEDENION_ATLAS.md", "bibliography.toml", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/SEDENION_ATLAS.md", "registry/bibliography.toml"]
+where_stated_refs = ["SEDENION_ATLAS.md", "bibliography.toml", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/SEDENION_ATLAS.md", "registry/bibliography.toml", "tests.rs"]
 verification_refs = ["proofs/verified/C003_AssessorsBoxkites.v"]
 cross_refs = []
 
@@ -52,9 +52,9 @@ status_token = "REFUTED"
 status_detail = "Refuted"
 hypothesis_class = "refuted_claim"
 last_verified = "2026-01-28"
-where_stated = "`docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry)"
+where_stated = "`docs/SEDENION_ATLAS.md`, `docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md` (XS-019), `CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs)`, `crates/algebra_analysis/src/boxkites/tests.rs` (Rust tests: test_sedenion_boxkite_structure, test_coassessor_symmetry)"
 verification_rule = "Refuted: generate_psl_2_7_permutations_16d closes to the order-21 Frobenius group, not a 168-element action, and the claim's dossier states the box-kite action is not replicated in code; the kernel-checked order and Fano line count theorems belong to C-1780. Evidence: data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml."
-where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs", "SEDENION_ATLAS.md", "SEDENION_ZD_EXPERIMENTAL.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_core/src/lie/group_theory.rs", "crates/gororoba_algebra/src/lie/group_theory.rs", "docs/SEDENION_ATLAS.md", "docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md", "group_theory.rs"]
+where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/lie/group_theory.rs (LEGACY::PATH crates/algebra_core/src/lie/group_theory.rs", "SEDENION_ATLAS.md", "SEDENION_ZD_EXPERIMENTAL.md", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/algebra_core/src/lie/group_theory.rs", "crates/gororoba_algebra/src/lie/group_theory.rs", "docs/SEDENION_ATLAS.md", "docs/external_sources/SEDENION_ZD_EXPERIMENTAL.md", "group_theory.rs", "tests.rs"]
 verification_refs = ["c-004-psl27-generator-closure.toml", "data/output/audit/2026-11-02/c-004-psl27-generator-closure.toml"]
 cross_refs = []
 
@@ -92,7 +92,7 @@ claim_id = "C-008"
 statement = "Toy operator mapping: `alpha = -1.5` yields `abs(d_s)=2` under Convention B; physical interpretation remains speculative."
 status_token = "CLOSED_TOY"
 status_detail = "Closed/Toy"
-hypothesis_class = "toy_model"
+hypothesis_class = "closed_claim"
 last_verified = "2026-02-05"
 where_stated = "`src/scripts/analysis/neg_dim_pde.py`, `docs/archive/RESEARCH_STATUS.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/theory/PARISI_SOURLAS_ALPHA_DERIVATION.md`, `src/scripts/analysis/parisi_sourlas_spectral_dimension.py`, `tests/test_parisi_sourlas_connection.py`, `data/csv/parisi_sourlas_spectral_dimension.csv`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C008_AlphaFreeParameter.v"
@@ -120,7 +120,7 @@ claim_id = "C-010"
 statement = "Falsifiable thesis: a metamaterial whose unit-cell couplings follow the sedenion zero-divisor incidence graph could realize a mode-selective holographic entropy sink; the disconnected 7-clique ZD topology implies local connected absorbers are insufficient without explicit non-local coupling."
 status_token = "CLOSED_NEGATIVE_RESULT"
 status_detail = "Closed/Negative-Result"
-hypothesis_class = "falsifiable_thesis"
+hypothesis_class = "closed_claim"
 last_verified = "2026-03-12"
 where_stated = "`docs/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS.md`, `docs/external_sources/C010_NONLOCAL_ALGEBRAIC_METAMATERIALS_SOURCES.md`, `crates/materials_core/src/nonlocal_metamaterial.rs`, `crates/gororoba_cli_physics/src/bin/nonlocal_algebraic_metamaterial.rs`, `crates/algebra_analysis/src/boxkites.rs`, `crates/algebra_analysis/src/reggiani.rs`, `crates/algebra_analysis/src/crystal_bands.rs`, `crates/algebra_analysis/src/homotopy_algebra.rs`, `crates/optics_core/src/absorber_benchmark.rs`, `crates/quantum_core/src/magnonic_crystal.rs`, `crates/quantum_core/src/tight_binding.rs`, `crates/cosmology_core/src/sersic.rs`, `data/csv/c010_nonlocal_material_calibrations.csv`, `data/csv/sedenion_box_kites_clustered.csv`, `registry/data/project_csv/canonical/PC-0051_sedenion_box_kites_clustered.toml`, `crates/gororoba_cli_physics/src/bin/entropy_trap.rs`, `crates/gororoba_cli/src/thesis_42_support.rs`, `papers/MANIFEST.toml`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C010_ZDGraphDisconnected.v"
@@ -134,7 +134,7 @@ claim_id = "C-011"
 statement = "Falsifiable thesis: in the repo's cosmology-materials synthesis, a gravastar-like anti-diffusion core pressure can be phenomenologically matched to a sedenion non-associative coherence-failure term from a scalar field at D_eff = -1.5; interpreted literally, black-hole candidates become sedenion solitons."
 status_token = "CLOSED_OBSTRUCTED"
 status_detail = "Closed/Obstructed"
-hypothesis_class = "falsifiable_thesis"
+hypothesis_class = "closed_claim"
 last_verified = "2026-02-10"
 where_stated = "`docs/SEDENION_GRAVASTAR_EQUIVALENCE.md`, `docs/NEGATIVE_DIMENSION_CLARIFICATIONS.md`, `docs/GRAND_SYNTHESIS.md`, `docs/BIBLIOGRAPHY.md`, `refs.bib`, `crates/cosmology_core/src/tov.rs`, `crates/cosmology_core/src/gravastar.rs`, `crates/gororoba_cli_physics/src/bin/gravastar_sweep.rs`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `data/csv/genesis_gravastar_bridge.csv`, `registry/data/project_csv/canonical/PC-0034_genesis_gravastar_bridge.toml`, `data/csv/gravastar_anisotropic_stability.csv`, `data/csv/gravastar_ligo_mass_sweep.csv`, `data/csv/gravastar_polytropic_sweep.csv`, `data/csv/gravastar_radial_stability.csv`, `crates/gororoba_cli/tests/integration_gravastar.rs`, `crates/cosmology_core/src/bypass_models.rs`, `crates/gororoba_cli_physics/src/bin/gravastar-bypass-compare.rs`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C011_AssociatorObstruction.v"
@@ -164,9 +164,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
-where_stated = "`docs/DE_MARRAIS_REPLICATION.md`, `crates/algebra_analysis/src/boxkites.rs` (test_automorphemes_cover_assessors_twice, test_production_rule_3_unique_other), `docs/BIBLIOGRAPHY.md`"
+where_stated = "`docs/DE_MARRAIS_REPLICATION.md`, `crates/algebra_analysis/src/boxkites/tests.rs` (test_automorphemes_cover_assessors_twice, test_production_rule_3_unique_other), `docs/BIBLIOGRAPHY.md`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C013_AutomorphemesCoverage.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: owed; no theorem states the double cover of the 42 assessors; C013_AutomorphemesCoverage.v states that the Fano plane has seven lines, three through each point."
-where_stated_refs = ["BIBLIOGRAPHY.md", "DE_MARRAIS_REPLICATION.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/BIBLIOGRAPHY.md", "docs/DE_MARRAIS_REPLICATION.md"]
+where_stated_refs = ["BIBLIOGRAPHY.md", "DE_MARRAIS_REPLICATION.md", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/BIBLIOGRAPHY.md", "docs/DE_MARRAIS_REPLICATION.md", "tests.rs"]
 verification_refs = ["proofs/verified/C013_AutomorphemesCoverage.v"]
 cross_refs = []
 
@@ -288,7 +288,7 @@ claim_id = "C-022"
 statement = "Toy model: map Cayley-Dickson doubling level n to surreal birthday n and test the CD property-loss milestones."
 status_token = "CLOSED_ANALOGY"
 status_detail = "Closed/Analogy"
-hypothesis_class = "toy_model"
+hypothesis_class = "closed_claim"
 last_verified = "2026-02-05"
 where_stated = "`docs/theory/unified_tensor_wheel_cd_framework.md`, `src/scripts/analysis/surreal_cd_ordinal_construction.py`, `data/csv/surreal_cd_ordinal_mapping.csv`, `tests/test_surreal_cd_ordinal.py`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C022_OrdinalAnalogy.v"
@@ -302,7 +302,7 @@ claim_id = "C-023"
 statement = "Toy model: interpret the CD associator as a discrete connection/holonomy signal over triples."
 status_token = "CLOSED_TOY"
 status_detail = "Closed/Toy"
-hypothesis_class = "toy_model"
+hypothesis_class = "closed_claim"
 last_verified = "2026-02-05"
 where_stated = "`docs/theory/unified_tensor_wheel_cd_framework.md`, `crates/algebra_analysis/src/grassmannian.rs`, `src/scripts/analysis/cd_fiber_holonomy_analysis.py`, `data/csv/cd_holonomy_basis_triples.csv`, `data/csv/cd_fiber_holonomy_comparison.csv`, `tests/test_cd_holonomy.py`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C023_AssociatorNotHolonomy.v"
@@ -330,7 +330,7 @@ claim_id = "C-026"
 statement = "Speculative program: if a statistically significant \"lower mass gap\" (~2.5-5 M_sun) is established, it may correspond to an \"algebraic tension\" region between stable zero-divisor nodes in the sedenion box-kite structure."
 status_token = "CLOSED_RESEARCH_PROGRAM"
 status_detail = "Closed/Research-Program"
-hypothesis_class = "speculative_claim"
+hypothesis_class = "closed_claim"
 last_verified = "2026-02-06"
 where_stated = "`docs/stellar_cartography/theory/HYPOTHESIS_DEF.md`, `docs/C026_MASS_GAP_MECHANISM.md`, `src/scripts/analysis/gwtc3_lower_mass_gap_metrics.py`, `data/csv/gwtc3_lower_mass_gap_metrics.csv`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C026_ZDGraphBlocks.v"
@@ -344,7 +344,7 @@ claim_id = "C-027"
 statement = "Toy model: define D_eff(rho) = 3 - k*log10(rho/rho_vac). With rho_h(M) = M/((4/3)*pi*r_s^3) at r_s = 2GM/c^2 (average density inside Schwarzschild radius), D_eff(rho_h(M)) crosses 0 at a critical mass M_crit (horizon \"phase transition\" proxy)."
 status_token = "VERIFIED"
 status_detail = "Verified"
-hypothesis_class = "toy_model"
+hypothesis_class = "verified_claim"
 last_verified = "2026-02-03"
 where_stated = "`docs/stellar_cartography/theory/ONTOLOGICAL_AXIOMS.md`, `crates/algebra_analysis/src/grassmannian.rs`, `crates/stats_core/src/claims_gates.rs`, `docs/C027_DEFF_HORIZON_TEST.md`, `src/scripts/analysis/deff_horizon_mass_scaling.py`, `data/csv/deff_horizon_mass_scaling_summary.csv`, `tests/test_c027_deff_horizon_mass_scaling.py`, `proofs/verified/C027_DeffHorizonToy.v`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C027_DeffHorizonToy.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; toy physics model; the cited theorems state the vacuum value and monotonicity of a natural-logarithm variant, not the zero crossing."
@@ -498,7 +498,7 @@ claim_id = "C-039"
 statement = "In CDT and asymptotic safety literature, spectral dimension D_s runs from ~4 (large scales) to ~2 (short scales); the repo implements a finite-graph toy D_s(t) computation for qualitative comparison."
 status_token = "VERIFIED"
 status_detail = "Verified"
-hypothesis_class = "toy_model"
+hypothesis_class = "verified_claim"
 last_verified = "2026-02-04"
 where_stated = "`docs/convos/pdf_extract_2b693d92f57d_exceptional_cosmological_framework_synthesis.md`, `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`, `crates/cosmology_core/src/spectral.rs`, `tests/test_spectral_dimension.py` (17 tests), `src/scripts/analysis/c039_spectral_dimension_bigraph_sweep.py`, `data/csv/c039_spectral_dimension_bigraph_curve.csv`, `data/csv/c039_spectral_dimension_bigraph_summary.csv`, `tests/test_c039_spectral_dimension_bigraph_artifacts.py`"
 verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C039_SpectralDimensionRunning.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; literature and software claim; the cited theorems state the range and monotonicity of the formula 4 - 2/(1+s)."
@@ -638,7 +638,7 @@ claim_id = "C-053"
 statement = "Toy mapping: Pathion (32D) tensor diagonal -> dielectric stack (TMM retrieval)."
 status_token = "VERIFIED"
 status_detail = "Verified"
-hypothesis_class = "toy_model"
+hypothesis_class = "verified_claim"
 last_verified = "2026-03-11"
 where_stated = "`crates/materials_core/src/pathion_toy_mapping.rs`, `crates/gororoba_cli_physics/src/bin/c053_pathion_metamaterial_mapping.rs`, `data/csv/c053_pathion_tmm_summary.csv`, `crates/gororoba_cli_physics/tests/c053_pathion_metamaterial_mapping.rs`, `docs/external_sources/C053_PATHION_METAMATERIAL_MAPPING_SOURCES.md`"
 verification_rule = "Degenerate toy and negative control: every layer has the same index, so the mapping carries no algebraic information. The column tmm_absorptance is the single-interface power transmittance 1 - ((n-1)/(n+1))^2 of the lossless index, not a stack absorptance; the transfer-matrix response of the stack is c053_stack_response in materials_core."
@@ -4516,7 +4516,7 @@ claim_id = "C-1332"
 statement = "The 7-mode harmonic halo signature is strictly falsifiable today using existing kinematic datasets. By normalizing galactic rotation curves to dimensionless r/r_s coordinates, the topological wavenumbers align at k_n' = 2*pi*n/7 regardless of galaxy mass. Stacking N rotation curves reduces the kinematic noise floor by sqrt(N), allowing the 42/84=0.5 amplitude signature to be resolved down to alpha_zd >= 0.005 using MaNGA DR17 IFU data (~10,000 galaxies). SPARC (175 galaxies) reaches alpha_zd >= 0.015, Gaia DR3/DR4 MW curve reaches alpha_zd >= 0.01 (systematics-limited). No need to wait for SKA 2030."
 status_token = "REFUTED"
 status_detail = "Refuted"
-hypothesis_class = "falsifiable_thesis"
+hypothesis_class = "refuted_claim"
 last_verified = "2026-03-12"
 where_stated = "crates/cosmology_core/src/harmonic_halos.rs, crates/cosmology_core/src/harmonic_stacking.rs (TO BE IMPLEMENTED), docs/research/sedenion_42_structure_audit_2026.md"
 verification_rule = "Legacy status token: Active | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Refuted, fleet finding partially_confirmed. DURABLE CHECK that would decide this claim: data/results/e183/injection_recovery.csv must show alpha_zd_recovered -> 0 as alpha_zd_injected -> 0 and detected_snr rising monotonically before any alpha_zd sensitivity limit may be quoted; currently the zero-injection row reads 0.29558. Companion check: a single sigma_v_frac must reproduce all quoted thresholds via 4*sigma_v_frac/sqrt(N). Anchors E-180, E-183, E-192, E-193. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-f-halo.toml"
@@ -4670,7 +4670,7 @@ claim_id = "C-1342"
 statement = "The number of motif components (box-kite generalizations) at CD dimension D is n_components = D/2 - 1, each containing D/2 - 2 cross-assessor nodes. Total cross-assessors = (D/2-1)(D/2-2). Verified computationally at D=16 (7*6=42), D=32 (15*14=210), D=64 (31*30=930), and analytically to D=4096."
 status_token = "SUPERSEDED"
 status_detail = "Superseded"
-hypothesis_class = "verified_claim"
+hypothesis_class = "research_claim"
 last_verified = ""
 where_stated = "crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors, test_motif_component_count_formula)"
 verification_rule = ""
@@ -5706,7 +5706,7 @@ claim_id = "C-1426"
 statement = "D3 window function sensitivity: contrarian hypothesis that the 0.72 r/r_s data window makes long-wavelength modes undetectable was REFUTED. Targeted DFT on the actual data grid shows >100% recovery at ALL 7 modes: mode 1 at 185%, mode 2 at 151%, modes 3-7 at 102-119%. The overrecovery at modes 1-2 is spectral leakage from the non-periodic window boundary, which artificially amplifies low-frequency power. Effective DOF = 14.0 (no reduction). The null result is NOT invalidated by the data window. However, the 185% overrecovery at mode 1 means smooth baryonic gradients (cusp-to-bulge transition) leak into low-k Fourier coefficients, partially explaining the red-noise spectral structure."
 status_token = "VERIFIED"
 status_detail = "Verified"
-hypothesis_class = "refuted_claim"
+hypothesis_class = "verified_claim"
 last_verified = "2026-03-18"
 where_stated = "crates/gororoba_cli_physics/src/bin/window_function_sensitivity.rs"
 verification_rule = "window-function-sensitivity binary on manga_stack_D16.csv. 16 valid bins, injection recovery at 7 CD-ZD wavenumbers."
@@ -7792,7 +7792,7 @@ claim_id = "C-1606"
 statement = "240 E8 roots verified."
 status_token = "ESTABLISHED"
 status_detail = "Established"
-hypothesis_class = "verified_claim"
+hypothesis_class = "research_claim"
 last_verified = "2026-04-13"
 where_stated = "TurboQuant CD bridge (2026-03-28), `crates/cd_kernel/src/turboquant/e8_rotation.rs`, `docs/reports/turboquant_claims_2026-03-28.md`"
 verification_rule = "Verified by e8 root tests."
@@ -13156,9 +13156,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-06"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors, test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)"
+where_stated = "`crates/algebra_analysis/src/boxkites.rs` (motif_components_for_cross_assessors), `crates/algebra_analysis/src/boxkites/tests.rs` (test_motif_census_32d_summary, test_complement_graph_regression_dim16), `docs/INSIGHTS.md` (I-006)"
 verification_rule = ""
-where_stated_refs = ["INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "docs/INSIGHTS.md"]
+where_stated_refs = ["INSIGHTS.md", "boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "docs/INSIGHTS.md", "tests.rs"]
 verification_refs = []
 cross_refs = ["I-006"]
 
@@ -13688,9 +13688,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (generic_face_sign_census, edge_sign_type_exact)"
+where_stated = "`crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census, edge_sign_type_exact)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "face_sign_census.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13702,9 +13702,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (generic_face_sign_census, test_generic_face_sign_census_dim64)"
+where_stated = "`crates/algebra_analysis/src/boxkites/face_sign_census.rs` (generic_face_sign_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim64)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/face_sign_census.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "face_sign_census.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13716,9 +13716,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_three_to_one_ratio_antibalanced)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_three_to_one_ratio_antibalanced)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13730,9 +13730,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim128)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim128)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13744,9 +13744,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_regime_and_edge_scaling_laws)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_and_edge_scaling_laws)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13758,9 +13758,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_regime_and_edge_scaling_laws, test_generic_face_sign_census_dim128)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_and_edge_scaling_laws, test_generic_face_sign_census_dim128)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13772,9 +13772,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_universal_double_three_to_one_law, test_generic_face_sign_census_dim256)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_universal_double_three_to_one_law, test_generic_face_sign_census_dim256)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13786,9 +13786,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim256)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim256)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13800,9 +13800,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_regime_gf2_class_correspondence)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_regime_gf2_class_correspondence)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13814,9 +13814,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_parity_edge_regularity_breakdown)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_parity_edge_regularity_breakdown)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13828,9 +13828,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13842,9 +13842,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism, test_half_half_edge_law_dim128)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism, test_half_half_edge_law_dim128)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13856,9 +13856,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13870,9 +13870,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_double_three_to_one_algebraic_mechanism)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_double_three_to_one_algebraic_mechanism)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13884,9 +13884,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_generic_face_sign_census_dim512)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_generic_face_sign_census_dim512)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13898,9 +13898,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_octonion_subalgebra_fano_projection)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_octonion_subalgebra_fano_projection)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -13912,9 +13912,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_octonion_subalgebra_fano_projection)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_octonion_subalgebra_fano_projection)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14164,9 +14164,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_sigma_correspondence_and_parity_product)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_sigma_correspondence_and_parity_product)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14178,9 +14178,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_translation_derivative_and_half_half)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_translation_derivative_and_half_half)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14192,9 +14192,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_translation_derivative_and_half_half)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_translation_derivative_and_half_half)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14206,9 +14206,9 @@ status_token = "REFUTED"
 status_detail = "Refuted"
 hypothesis_class = "refuted_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_associator_obstruction_candidate_b)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_associator_obstruction_candidate_b)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14220,9 +14220,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_psi_matrix_obstruction_search)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_matrix_obstruction_search)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14234,9 +14234,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_separator_generalization)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_separator_generalization)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14248,9 +14248,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim128)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim128)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14262,9 +14262,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim256)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim256)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14276,23 +14276,23 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
 [[atom]]
 id = "CLA-1214"
 claim_id = "C-524"
-statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have EXACTLY equal sizes at all dimensions and within every edge-count regime. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric."
+statement = "Klein-Four Fiber Symmetry Law: The two nonzero-f1 fibers F(1,0) and F(1,1) of the 2-bit invariant F have equal sizes at every dimension computed, n = 16 to 1024, and within every edge-count regime at n = 16, 32 and 64. Dim=16: 13=13, dim=32: 622=622, dim=64: 12596=12596, dim=128: 212048=212048, dim=256: 3407304=3407304. This symmetry holds per-regime as well (verified at dims 16/32/64). The F(0,0)/F(0,1) pair is NOT symmetric. With k = log2 n the counts at n = 4 to 1024 equal F(0,0) = n^4/1280 - 7n^2/24 + 11n/4 - 98/15, F(0,1) = n^4/1280 - 3n^3/256 - 181n^2/192 + 35n/8 - 118/15 + 3kn^2/16 and F(1,0) = F(1,1) = n^4/1280 + 3n^3/512 + 13n^2/384 + 31n/16 - 88/15 - 3kn^2/32. The forms are fitted on n = 4 to 256, agree with the counts recorded at n = 512 (C-531) and predicted those of the exhaustive census at n = 1024; no proof is recorded."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_cohomology_and_klein_four_fibers, test_eta_regime_distribution), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (fiber_counts_follow_the_closed_forms, retained_censuses_follow_the_closed_forms), `data/output/audit/cd-fiber-closed-forms/README.txt`"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["README.txt", "crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "data/output/audit/cd-fiber-closed-forms/README.txt", "dimensional_census.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14304,9 +14304,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_eta_regime_distribution)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_regime_distribution)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14318,9 +14318,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_eta_doubling_decomposition)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_eta_doubling_decomposition)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14332,9 +14332,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_psi_gf2_polynomial_degree)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_gf2_polynomial_degree)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14346,9 +14346,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_mechanism_depth_analysis)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_mechanism_depth_analysis)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14374,9 +14374,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_vertex_median_symmetry, test_mechanism_depth_analysis)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_vertex_median_symmetry, test_mechanism_depth_analysis)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14388,9 +14388,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_antidiagonal_parity_theorem_dim512)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_antidiagonal_parity_theorem_dim512)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14402,9 +14402,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14416,9 +14416,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14430,9 +14430,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_psi_eta_tower_dim2_dim4_dim8)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14456,7 +14456,7 @@ claim_id = "C-536"
 statement = "Legacy ZD Adjacency Matrix Cross-Validation REFUTED: The legacy CSV files 'Zero-Divisor_Adjacency_Matrix__16D/32D/64D_.csv' encode a same-parity adjacency pattern (A[i][j]=1 iff i%2==j%2 and i!=j), which does NOT correspond to any algebraic structure in Cayley-Dickson algebras. Specifically: (1) All non-identity CD basis elements ANTI-COMMUTE at every dimension >=4 (0/105 commuting pairs at dim=16, 0/465 at dim=32, 0/1953 at dim=64). (2) Same-parity adjacency agrees with anti-commutativity only ~50% of the time (53.3% at dim=16, 51.6% at dim=32, 50.8% at dim=64), which is chance level. (3) Individual basis elements are never zero-divisors (e_i*e_j = +/-e_{i XOR j} != 0); ZDs require linear combinations. The legacy matrices are an artifact of flawed analysis, not algebraic truth."
 status_token = "SUPERSEDED"
 status_detail = "Superseded"
-hypothesis_class = "refuted_claim"
+hypothesis_class = "research_claim"
 last_verified = "2026-02-09"
 where_stated = "`crates/algebra_analysis/src/legacy_crossval.rs` (test_legacy_zd_adjacency_16d_is_commutativity, _32d_structure, _64d_structure)"
 verification_rule = "Merged into C-020"
@@ -14738,9 +14738,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_component_scaling_across_dimensions)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_component_scaling_across_dimensions)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14752,9 +14752,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_imbalance_and_apt_dim512_full)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_imbalance_and_apt_dim512_full)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14766,9 +14766,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/algebra_analysis/src/boxkites.rs` (test_pathion_apt_mechanism_dim256_regression)"
+where_stated = "`crates/algebra_analysis/src/boxkites/tests.rs` (test_pathion_apt_mechanism_dim256_regression)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -14850,16 +14850,16 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-09"
-where_stated = "`crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `crates/algebra_analysis/src/boxkites.rs` (test_apt_dim_32_fast, test_antidiagonal_parity_theorem_dim128)"
+where_stated = "`crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `crates/algebra_analysis/src/boxkites/tests.rs` (test_apt_dim_32_fast, test_antidiagonal_parity_theorem_dim128)"
 verification_rule = ""
-where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional_census.rs"]
+where_stated_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional_census.rs", "tests.rs"]
 verification_refs = []
 cross_refs = []
 
 [[atom]]
 id = "CLA-1261"
 claim_id = "C-571"
-statement = "Quarter Rule is exact at all verified dimensions: pure_count * 4 = total_triangles with zero remainder. This is a direct corollary of the 1:3 ratio since triangles classify into exactly 4 fiber classes in GF(2)^2."
+statement = "The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
@@ -14873,7 +14873,7 @@ cross_refs = []
 [[atom]]
 id = "CLA-1262"
 claim_id = "C-572"
-statement = "Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1), F(1,0), F(1,1) each contain exactly 1/4 of all triangles, so the full distribution is exactly (1/4, 1/4, 1/4, 1/4) across fiber_00, fiber_01, fiber_10, fiber_11."
+statement = "In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly 1/4 of the component triangles and the three mixed classes together hold exactly 3/4. With the vertices in the order i < j < k, F(1,0) and F(1,1) hold equal counts and F(0,1) holds another (C-524, C-530): at dimension 16 the counts of F(0,0), F(0,1), F(1,0) and F(1,1) are 14, 16, 13 and 13 of 56."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
@@ -15002,7 +15002,7 @@ claim_id = "C-581"
 statement = "All 15 hyperplanes of Z_2^4 (sedenion index group) are alternative algebras (octonion subalgebras). Every order-8 XOR-closed subgroup of {0..15} containing 0 passes the alternative identity [x,x,y]=0 for all basis triples. All 15 subalgebras have 7 Fano triples each."
 status_token = "SUPERSEDED"
 status_detail = "Superseded"
-hypothesis_class = "closed_claim"
+hypothesis_class = "research_claim"
 last_verified = "2026-02-09"
 where_stated = "`crates/algebra_analysis/src/subalgebra.rs` (test_all_subalgebras_are_alternative, test_hyperplane_enumeration_dim16)"
 verification_rule = ""
@@ -15114,7 +15114,7 @@ claim_id = "C-589"
 statement = "The 8D lattice dimension in CD codebook is structurally driven by octonion algebra (Hurwitz unique 8D normed division algebra), NOT by E8 roots or arbitrary design. Evidence: (1) C-453 verified 8D dimension invariant across ALL CD dimensions (256-2048); (2) C-455 refuted E8 root involvement (zero E8 roots in ZD-adjacent differences); (3) C-458 verified all lattice points satisfy octonion-like parity constraints (trinary, even-sum, even-weight); (4) Filtration hierarchy (Lambda_2048->1024->512->256) partitions base universe injectively into 8D space."
 status_token = "VERIFIED"
 status_detail = "Verified"
-hypothesis_class = "refuted_claim"
+hypothesis_class = "verified_claim"
 last_verified = "2026-02-10"
 where_stated = "`crates/algebra_analysis/src/codebook.rs`, research findings from Phase 5b octonion/lattice investigation"
 verification_rule = "verified_constraint"
@@ -15293,14 +15293,14 @@ cross_refs = []
 [[atom]]
 id = "CLA-1292"
 claim_id = "C-602"
-statement = "Klein-four fiber symmetry (F(0,0) approx F(0,1) approx F(1,0) approx F(1,1)) holds at dim=4096 within statistical noise (<0.5% deviation)."
+statement = "The fiber counts at dimension 4096 are not enumerated. The closed forms of C-524 give F(0,1) 0.35 percent below F(0,0) and F(1,0) = F(1,1) 0.18 percent above it. The cited test reads the pure ratio alone, within 0.08 of 1/4."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-10"
-where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance)"
+where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs)` (test_apt_dim4096_cross_validate_imbalance), `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (retained_censuses_follow_the_closed_forms)"
 verification_rule = ""
-where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "dimensional.rs"]
+where_stated_refs = ["CURRENT::PATH crates/gororoba_algebra/src/gpu/dimensional.rs (LEGACY::PATH crates/algebra_core/src/gpu/dimensional.rs", "crates/algebra_core/src/gpu/dimensional.rs", "crates/gororoba_algebra/src/gpu/dimensional.rs", "crates/gororoba_cli_algebra/src/bin/dimensional_census.rs", "dimensional.rs", "dimensional_census.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -18210,9 +18210,9 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-19"
-where_stated = "registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)"
+where_stated = "registry/hypercomplex_taxonomy.toml (S-001), crates/algebra_analysis/src/boxkites/tests.rs (test_primitive_assessors_count), crates/algebra_analysis/src/annihilator.rs (test_known_zero_divisor_has_nontrivial_annihilator)"
 verification_rule = "Sprint 55: Verified. find_zero_divisors(16, tol) returns nonzero pairs in cayley_dickson.rs. measure_associator_density() nonzero at dim=16. Alternativity fails (Moreno 1998). Codebase: 40+ CD tests."
-where_stated_refs = ["annihilator.rs", "boxkites.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml"]
+where_stated_refs = ["annihilator.rs", "crates/algebra_analysis/src/annihilator.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "hypercomplex_taxonomy.toml", "registry/hypercomplex_taxonomy.toml", "tests.rs"]
 verification_refs = ["cayley_dickson.rs"]
 cross_refs = []
 
@@ -18835,29 +18835,29 @@ cross_refs = []
 [[atom]]
 id = "CLA-1549"
 claim_id = "C-859"
-statement = "Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236."
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-19"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_bridge, tests)"
-verification_rule = "Sprint 56: Binary entropy H(3/8) = 0.6616, gamma = H/(pi*sqrt(3)) = 0.1216. deviation_NZJ < 0.02. Physical significance: H(phi) as degeneracy factor recovers gamma_NZJ at imbalance attractor."
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_at_vacuum, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.90.081301"
+verification_rule = "H(3/8) = 0.66156 nats, so gamma = 0.12158 against 0.12364. The earlier constant 0.1235565 had no source; the deviation stays below 2 percent. No derivation links the bridge to spin-1 counting."
+where_stated_refs = ["10.1103/PhysRevLett.90.081301", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
 verification_refs = ["3/8"]
 cross_refs = []
 
 [[atom]]
 id = "CLA-1550"
 claim_id = "C-860"
-statement = "Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result)."
+statement = "The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it."
 status_token = "ESTABLISHED"
 status_detail = "Established"
 hypothesis_class = "research_claim"
 last_verified = "2026-02-19"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (invert_entropy_bridge_bg_is_none test)"
-verification_rule = "Sprint 56: Honest negative result. gamma_BG=0.2375 is numerically computed from a transcendental equation, NOT expressible as ln(2)/(pi*sqrt(3)). The bridge's max is 0.1274 at phi=0.5, which is 46% below gamma_BG."
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = []
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_equals_entropy_at_half, invert_entropy_bridge_bg_is_none, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015"
+verification_rule = "The ceiling 0.12738 is the spin-1/2 counting value and lies 46 percent below the full counting value 0.23753, which solves a transcendental equation. The ordering holds for any input of the bridge."
+where_stated_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+verification_refs = ["spin-1/2"]
 cross_refs = []
 
 [[atom]]
@@ -19718,14 +19718,14 @@ cross_refs = []
 id = "CLA-1615"
 claim_id = "C-925"
 statement = "CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to a gamma in the NZJ-compatible range [0.12, 0.13], excluding the BG range [0.23, 0.24]. gamma_BG exceeds the bridge maximum."
-status_token = "VERIFIED"
-status_detail = "Verified"
-hypothesis_class = "verified_claim"
+status_token = "REFUTED"
+status_detail = "Refuted"
+hypothesis_class = "refuted_claim"
 last_verified = "2026-03-03"
 where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs"
-verification_rule = "Newton-Raphson inverse implemented. Selectivity analysis confirms: phi_NZJ ~ 0.36 in CD range, phi_BG = None (out of bridge range). All 24 immirzi_bridge tests pass."
+verification_rule = "Refuted: the quaternion density 1/3 maps to 0.11698, outside [0.12, 0.13]. Evidence: data/output/audit/immirzi-state-counting. The bridge excludes 0.23753 for every phi in (0,1), so the exclusion selects nothing."
 where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = []
+verification_refs = ["1/3", "data/output/audit/immirzi-state-counting"]
 cross_refs = []
 
 [[atom]]
@@ -19745,15 +19745,15 @@ cross_refs = []
 [[atom]]
 id = "CLA-1618"
 claim_id = "C-928"
-statement = "Immirzi bridge absolute ceiling gamma_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1): gamma(phi) <= gamma_max. Since gamma_BG = 0.2375 > gamma_max, the BG exclusion is structural: no CD imbalance density can ever reach gamma_BG through the entropy bridge."
+statement = "Since the binary entropy H is strictly concave with maximum ln(2) at 1/2, the binary entropy bridge satisfies gamma(phi) <= ln(2)/(pi*sqrt(3)) = 0.127384 for every phi in (0,1), with equality at phi = 1/2 alone. The ceiling is the spin-1/2 counting value, and the full counting value 0.23753 exceeds it because it admits every spin; the ordering holds between the two countings and states nothing about Cayley-Dickson signs."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-03-03"
-where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs"
-verification_rule = "GAMMA_MAX constant aliased from BRIDGE_MAX. SelectivityResult includes gamma_max field. 4 new tests: identity with BRIDGE_MAX, entropy at half, ceiling sweep, selectivity ordering. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Verified, fleet finding confirmed. DURABLE CHECK that would decide this claim: Existing tests immirzi_bridge.rs::gamma_max_is_ceiling_for_all_phi and gamma_max_equals_entropy_at_half; promote to a verification_rule edge and fix the line-16 comment. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
-where_stated_refs = ["crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
-verification_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml", "immirzi_bridge.rs"]
+where_stated = "crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_is_ceiling_for_all_phi, imbalance_entropy_maximum_at_half, selectivity_includes_gamma_max); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015"
+verification_rule = "Tests: gamma_max_is_ceiling_for_all_phi, gamma_max_equals_entropy_at_half and constants_equal_their_defining_formulas. The bound is H(phi) <= ln(2). Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
+where_stated_refs = ["10.1088/0264-9381/21/22/015", "10.1103/PhysRevLett.80.904", "crates/sign_imbalance/src/immirzi_bridge.rs", "immirzi_bridge.rs"]
+verification_refs = ["claim-falsification-fleet-j-zd-spectral.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"]
 cross_refs = []
 
 [[atom]]

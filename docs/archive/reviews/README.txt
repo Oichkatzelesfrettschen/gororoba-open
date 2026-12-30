@@ -59,3 +59,6 @@ during their review. Paths are repository-relative.
 - bounce-carter-scorecard/README.txt: Review record: bounce model with one Friedmann equation, Carter constant with mass, scorecard with measured uncertainties
 - kozyrev-wavelet-evidence/README.txt: Review record: an exact wavelet test and an evidence contract for C-042
 - albert-spread-bound/README.txt: Review record: gororoba_algebra: bound the Albert eigenvalue spread and test it
+- escaped-bars-and-immirzi-counting/README.txt: Review record: table rows split at escaped bars, claim classes from status words, and the counting behind each Immirzi value (gororoba-open pull request 444)
+- csv-reruns-and-fiber-claims/README.txt: Review record: registry, data_core: rerun four CSV tables, correct the fiber claims, read unmeasured SDSS magnitudes as missing (gororoba-open pull request 446)
+- undated-observations/README.txt: Review record: gororoba_cli_data: leave undated observations out; dimensional-census: test the terms of the closed forms
