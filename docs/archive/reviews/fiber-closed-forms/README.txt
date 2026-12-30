@@ -63,12 +63,24 @@ F(0,1) + F(1,0) + F(1,1) = 3 F(0,0) holds term by term.
 - Nine claims cite boxkites.rs without a test name (Mistral). Each name was
   searched in the file: C-481 named the wrong file for both functions.
   Fixed. C-1341 names
-  a field that boxkites.rs does not hold and a value of 0.5 that the code
-  of cosmology_core contradicts at dimensions 32 and 64; a work item
-  covers it. The others cite the module without a name, or a function it
+  a field assessor_fraction that boxkites.rs does not hold. The one field
+  of that name, in harmonic_halos.rs, is set to 4/7 and 1854/3036 at
+  dimensions 32 and 64, which its comment calls FBF; whether it is the
+  quantity the claim puts at 0.5 is open, and a work item covers it. The others cite the module without a name, or a function it
   holds; their statements were not audited.
 - The edge table repeats a citation by its bare file name (Mistral). No
   change: the export did so before.
 - docs/latex/arxiv and registry/markdown_export hold the old texts
   (DeepSeek). No change: both are snapshots of an earlier state, and
   paper-build writes under docs/latex/out alone.
+- test_eta_cohomology_and_klein_four_fibers does not assert the equality at
+  dimension 16, and C-524 cites it (DeepSeek). No change to that test: the
+  new tests read F(1,0) = F(1,1) = 13 at 16 and at every retained row.
+
+Advisor
+-------
+
+The Advisor read the code, the audit files and the text changes on
+2026-12-30, last of the local readers. The rows it could check hold; it
+asked for the row above, for a narrower statement on C-1341 and for the
+tests of both changed packages.

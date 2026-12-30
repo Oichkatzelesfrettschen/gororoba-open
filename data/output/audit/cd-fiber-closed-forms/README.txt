@@ -24,7 +24,9 @@ fall as 1/n: F(0,1) like -15/n and F(1,0) like +7.5/n. At n = 4096 they give
 -0.354 and +0.177 percent.
 
 Files: apt_dimensional_census_512_1024.csv holds the two census rows. The
-toml and txt files are the specifications applied through gororoba-db.
+toml and txt files are the specifications of C-524, C-602, E-014 and I-018,
+applied through gororoba-db. The other claims of the same change took a new
+path in where_stated alone, and the roadmap entry took the text of I-018.
 
 Check: cargo test -p gororoba_cli_algebra --bin dimensional-census
 counts n = 4 to 64 again and compares every retained row in integers.
