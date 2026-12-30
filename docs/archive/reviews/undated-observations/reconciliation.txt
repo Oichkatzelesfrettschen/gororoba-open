@@ -1,0 +1,40 @@
+Dispositions of the findings, by reader. The heads are named in README.txt.
+
+agy
+- JWST margin from metadata and repeats: accepted. The filter separator is
+  repaired and the table rerun; the record measures the repeats.
+- Test skipped a loader that returns None: repaired (expect).
+- Cube loader left out of the open list: added.
+- NaN and infinity as dates: repaired, with a test.
+- Rank helper without reduction of its input: repaired.
+- Archive counts, bands and the fourteen candidates: the record says what is
+  not retained and names the file that holds the claim of fourteen.
+
+opencode
+- ISO date without an offset: read now, with a test. No retained row has one.
+- Unparsable dates untested: the test holds an empty cell, TBD and NaN.
+- Archive metadata unnamed: added with the retained classification.
+- 5000 of 33245 rows enter each run: the sample is drawn with a fixed seed.
+  Two other samples of 5000 were read in NumPy (all rows, distinct rows), and
+  the record states both. A run that keeps every row without the year column
+  is not made; the record says why it keeps the split.
+- Two of three p-values: corrected.
+- Class 3 absent from the rank test: its closed form equals that of class 2,
+  which retained_censuses_follow_the_closed_forms holds, so it adds no case.
+- PC identifiers shared by several files, and two of three records in
+  registry/project_csv_canonical_datasets.toml: older than this change and
+  left as they stand.
+
+vibe
+- 281 planned rows name no filter: corrected.
+- Equality of the first run with the others: narrowed to the two runs in the
+  history of the table.
+- No hierarchy in the sky: narrowed; the residual 0.005 and the dependence of
+  the columns are stated.
+- Date-only text is no date for the parser: no retained row holds one.
+- E-002 and the ladder program: named as open.
+
+Reach of the parser: the catalog cube writes RFC 3339 dates or none, so the
+wider date forms change no cube row. The digests of the two catalogs were
+read on both hosts. The NumPy reading is a script outside this repository; its
+sample size, permutations and tolerance of 5 percent are those stated.

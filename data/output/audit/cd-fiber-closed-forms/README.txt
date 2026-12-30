@@ -13,6 +13,10 @@ The three forms satisfy F(0,1) + F(1,0) + F(1,1) = 3 F(0,0) for all n, k.
 Source of the forms. They were fitted on the seven rows n = 4 to 256 of
 data/csv/apt_dimensional_census_summary.csv. F(0,0) has four coefficients;
 each other form has six, so its fit has one equation more than unknowns.
+Among the 15 terms n^a k^b with a = 0 to 4 and b = 0 to 2, these are the
+only sets of four and of six terms that meet the seven counts, and no
+smaller set meets them. The terms were chosen by that search, so it bounds
+the choice and proves nothing for larger k.
 
 Test. The counts at n = 1024 were written down from the forms on 2026-12-30
 before the run, and the registry held none; the exhaustive census gives the
@@ -29,4 +33,5 @@ applied through gororoba-db. The other claims of the same change took a new
 path in where_stated alone, and the roadmap entry took the text of I-018.
 
 Check: cargo test -p gororoba_cli_algebra --bin dimensional-census
-counts n = 4 to 64 again and compares every retained row in integers.
+counts n = 4 to 64 again, compares every retained row in integers, and
+tests every set of terms.
