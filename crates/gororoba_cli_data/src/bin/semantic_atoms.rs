@@ -1092,23 +1092,36 @@ fn status_token(status: &str) -> String {
     }
 }
 
+/// Class of a claim. A verdict (refuted, verified, closed) comes from the status alone, since the same words in a
+/// statement describe its subject. An established or superseded claim is resolved too and has no class of its own. The
+/// nature of an open claim comes from whole words of either text.
 fn hypothesis_class(statement: &str, status: &str) -> String {
-    let text = format!("{statement} {status}").to_lowercase();
-    if text.contains("falsifiable thesis") || text.contains("falsifiable") {
-        "falsifiable_thesis".to_string()
-    } else if text.contains("toy") {
-        "toy_model".to_string()
-    } else if text.contains("speculative") {
-        "speculative_claim".to_string()
-    } else if text.contains("refuted") {
-        "refuted_claim".to_string()
-    } else if text.contains("verified") {
-        "verified_claim".to_string()
-    } else if text.contains("closed") {
-        "closed_claim".to_string()
+    let words = |text: &str| -> BTreeSet<String> {
+        text.to_lowercase()
+            .split(|ch: char| !ch.is_alphanumeric())
+            .map(ToOwned::to_owned)
+            .collect()
+    };
+    let status = words(status);
+    let either = &words(statement) | &status;
+    let class = if status.contains("refuted") {
+        "refuted_claim"
+    } else if status.contains("verified") {
+        "verified_claim"
+    } else if status.contains("closed") {
+        "closed_claim"
+    } else if status.contains("established") || status.contains("superseded") {
+        "research_claim"
+    } else if either.contains("falsifiable") {
+        "falsifiable_thesis"
+    } else if either.contains("toy") {
+        "toy_model"
+    } else if either.contains("speculative") {
+        "speculative_claim"
     } else {
-        "research_claim".to_string()
-    }
+        "research_claim"
+    };
+    class.to_string()
 }
 
 fn extract_backtick_refs(text: &str) -> Result<Vec<String>> {
@@ -1354,6 +1367,36 @@ fn render_list(values: &[String]) -> String {
 #[cfg(test)]
 mod claim_falsifier_tests {
     use super::*;
+
+    #[test]
+    fn hypothesis_class_reads_the_status_and_whole_words() {
+        for (statement, status, class) in [
+            ("bounds the enclosed mass", "Provisional", "research_claim"),
+            ("the subalgebra is closed", "Provisional", "research_claim"),
+            ("an unverified relation", "Unverified", "research_claim"),
+            ("a stoya lattice", "Provisional", "research_claim"),
+            ("a toy lattice", "Provisional", "toy_model"),
+            ("a toy lattice", "Refuted", "refuted_claim"),
+            ("the enclosed mass", "Verified", "verified_claim"),
+            ("any statement", "Closed/Analogy", "closed_claim"),
+            ("a falsifiable thesis", "Provisional", "falsifiable_thesis"),
+            ("a speculative link", "Provisional", "speculative_claim"),
+            ("verified by replay", "Provisional", "research_claim"),
+            ("the refuted relation", "Provisional", "research_claim"),
+            ("the refuted relation", "Verified", "verified_claim"),
+            ("verified by replay", "Closed/Refuted", "refuted_claim"),
+            ("a toy lattice", "Closed/Toy", "closed_claim"),
+            ("a toy lattice", "Verified", "verified_claim"),
+            ("a toy lattice", "Established", "research_claim"),
+            ("a speculative link", "Superseded", "research_claim"),
+        ] {
+            assert_eq!(
+                hypothesis_class(statement, status),
+                class,
+                "{statement} / {status}"
+            );
+        }
+    }
 
     #[test]
     fn rule_segments_keep_dotted_identifiers_whole() {

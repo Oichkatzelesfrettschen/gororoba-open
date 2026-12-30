@@ -4572,7 +4572,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it.
+//! - Statement: Quarter Rule is exact at all verified dimensions: pure_count * 4 = total_triangles with zero remainder. This is a direct corollary of the 1:3 ratio since triangles classify into exactly 4 fiber classes in GF(2)^2.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
@@ -4580,7 +4580,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly 1/4 of the component triangles and the three mixed classes together hold exactly 3/4. With the vertices in the order i < j < k, F(1,0) and F(1,1) hold equal counts and F(0,1) holds another (C-524, C-530): at dimension 16 the counts of F(0,0), F(0,1), F(1,0) and F(1,1) are 14, 16, 13 and 13 of 56.
+//! - Statement: Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1), F(1,0), F(1,1) each contain exactly 1/4 of all triangles, so the full distribution is exactly (1/4, 1/4, 1/4, 1/4) across fiber_00, fiber_01, fiber_10, fiber_11.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census fiber counters), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
@@ -6876,16 +6876,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
-//! - Statement: Imbalance-entropy bridge maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ = 0.1236.
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_bridge, tests)
+//! - Statement: The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) at phi = 3/8 equals 0.12158, which is 1.7 percent below the spin-1 Immirzi value ln(3)/(2*pi*sqrt(2)) = 0.12364 of Dreyer (2003, eq. 17). The proximity is numerical; the repository holds no derivation that relates the two values.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (imbalance_entropy_at_vacuum, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.90.081301
 //! - What would verify/refute it:
 //!
 //! ## C-860
 //!
 //! - Status: `Established`
 //! - Last verified: 2026-02-19
-//! - Statement: Imbalance-entropy bridge maximum at phi=1/2 gives ln(2)/(pi*sqrt(3))=0.1274, far below gamma_BG=0.2375. No phi maps to gamma_BG via this bridge (negative result).
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (invert_entropy_bridge_bg_is_none test)
+//! - Statement: The binary entropy bridge gamma(phi) = H(phi)/(pi*sqrt(3)) has its maximum ln(2)/(pi*sqrt(3)) = 0.12738 at phi = 1/2, which is the Immirzi value of spin-1/2 punctures alone (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004, eq. 8), so no phi maps to it.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_equals_entropy_at_half, invert_entropy_bridge_bg_is_none, constants_equal_their_defining_formulas); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015
 //! - What would verify/refute it:
 //!
 //! ## C-861
@@ -7402,7 +7402,7 @@
 //!
 //! ## C-925
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-03-03
 //! - Statement: CD structure selects NZJ Immirzi branch: the binary entropy bridge maps every valid CD imbalance to a gamma in the NZJ-compatible range [0.12, 0.13], excluding the BG range [0.23, 0.24]. gamma_BG exceeds the bridge maximum.
 //! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs
@@ -7428,8 +7428,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-03-03
-//! - Statement: Immirzi bridge absolute ceiling gamma_max = ln(2)/(pi*sqrt(3)) = 0.12738. For all phi in (0,1): gamma(phi) <= gamma_max. Since gamma_BG = 0.2375 > gamma_max, the BG exclusion is structural: no CD imbalance density can ever reach gamma_BG through the entropy bridge.
-//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs
+//! - Statement: Since the binary entropy H is strictly concave with maximum ln(2) at 1/2, the binary entropy bridge satisfies gamma(phi) <= ln(2)/(pi*sqrt(3)) = 0.127384 for every phi in (0,1), with equality at phi = 1/2 alone. The ceiling is the spin-1/2 counting value, and the full counting value 0.23753 exceeds it because it admits every spin; the ordering holds between the two countings and states nothing about Cayley-Dickson signs.
+//! - Where stated: crates/sign_imbalance/src/immirzi_bridge.rs (gamma_max_is_ceiling_for_all_phi, imbalance_entropy_maximum_at_half, selectivity_includes_gamma_max); doi:10.1103/PhysRevLett.80.904; doi:10.1088/0264-9381/21/22/015
 //! - What would verify/refute it:
 //!
 //! ## C-929

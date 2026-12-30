@@ -81,7 +81,7 @@ pub fn parse_sdss_quasar_csv(path: &Path) -> Result<Vec<SdssQuasar>, FetchError>
             .unwrap_or(f64::NAN)
     };
 
-    // SkyServer writes -9999 for a psfMag that has no measurement.
+    // The SkyServer DR18 export holds -9999 where a psfMag has no value.
     let get_mag = |record: &csv::StringRecord, idx: Option<usize>| -> f64 {
         let magnitude = get_f64(record, idx);
         if magnitude == -9999.0 {
