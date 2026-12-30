@@ -75,15 +75,15 @@ Total experiments: 286.\\[0.5em]
 
 \textbf{Claims:} C-350, C-351, C-352, C-353, C-354, C-355, C-356, C-357, C-358, C-359, C-360
 
-\subsection{E-008: GWTC-3 Mass Clumping (Dip Test)}\label{sec:e008}
+\subsection{E-008: Archived combined-catalog mass dip sweep}\label{sec:e008}
 
-\textbf{Binary:} \texttt{mass-clumping} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
+\textbf{Binary:} \texttt{mass-clumping} \quad \textbf{Status:} deprecated \quad \textbf{Deterministic:} no \quad \textbf{GPU:} no
 
-\textbf{Method:} Hartigan dip test for multimodality of BBH mass distribution. Permutation-based p-value.
+\textbf{Method:} Historical Rust sweep on combined-catalog point summaries. Its former statistic is superseded.
 
 \textbf{Run:} \texttt{cargo run --release --bin mass-clumping -- --n-permutations 10000 --seed 42}
 
-\textbf{Claims:} C-007
+\textbf{Claims:} none
 
 \subsection{E-009: Negative-Dimension Eigenvalue Convergence}\label{sec:e009}
 
