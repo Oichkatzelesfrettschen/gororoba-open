@@ -241,12 +241,13 @@ measure projected separations. They ignore source extent and do not
 test continuity across an extended cloud.
 """
 result = """
-At -42 km/s three regions, six clusters and three Perseus masers
-pass the velocity and footprint cuts. The closest pairs at unity are
+At -42 km/s three regions and six clusters pass the velocity and
+footprint cuts, and three Perseus masers pass the velocity cut. The closest pairs at unity are
 7 to LBN 676 (1.214 deg), 3 to Czernik 14 (0.493 deg) and 5 to
 G136.84+01.16 (2.661 deg). Czernik 14 has median distance 3.017 kpc
 (16th to 84th percentiles 2.983 to 3.052), but its velocity error
-13.65 km/s exceeds the matching tolerance. Across the five ceilings
+13.65 km/s, the standard error over nine stars, exceeds the matching
+tolerance. Across the five ceilings
 in diagnostics.ceiling even the smallest cluster offset is 0.482 deg
 (6 to SAI 24 at 1.20). The S201 kinematic estimate cannot turn that
 alignment into independent evidence.

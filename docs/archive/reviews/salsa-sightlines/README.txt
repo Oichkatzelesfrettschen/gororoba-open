@@ -8,8 +8,8 @@ Check reports/cgps_absorption/study.toml [sightlines] against its inputs.
 Try to falsify the three-map intersection, tracer selection and angular
 minima. Test whether velocity uncertainty changes the ranking. Identify
 any independently located pair that constrains the same absorbing gas.
-Cite a row or calculation for each finding. The replay commands are
-in the pull request body.
+Cite a row or calculation for each finding. The replay stands at the
+end of this file.
 
 Provenance
 The Brage comparison (e1fd22cf1), epoch tests (4a1eabcc6), calibration
@@ -34,7 +34,8 @@ At -42, k=0 gives six clusters and peak 3 to Czernik 14 at 0.493 deg.
 Full containment (k=1) gives three and peak 11 to Berkeley 66 at
 1.587 deg. Overlap (k=-1) gives twelve and peak 7 to CWNU 489 at
 0.297 deg. At -74 the first two tests give one and peak 3 to UBC 1241
-at 4.063 deg. Overlap gives two and peak 3 to HSC 1122 at 2.621 deg.
+at 4.063 deg. Overlap gives two and peak 3 to HSC 1122, a moving group
+(type m in stars.csv), at 2.621 deg.
 The ranking depends on the cut. These are sensitivity tests on means,
 without a model for intrinsic motion or a confidence bound on the gas.
 
@@ -47,3 +48,24 @@ cannot independently assign an arm or exclude an intervening layer.
 
 Independent reports and final reconciliation remain pending. The
 acting pass alone does not approve a merge.
+
+Replay of F2 from the repository root, Python 3.11 or newer
+from csv import DictReader
+from math import acos, cos, degrees, radians, sin
+def read(p): return list(DictReader(open('reports/' + p + '.csv')))
+stars = read('salsa_calibration/stars')
+peaks = read('cgps_absorption/sources')
+data = read('cgps_absorption/sensitivity')
+def sep(p, s):
+    l, b, L, B = [radians(float(z)) for z in (p['l'], p['b'], s['l'], s['b'])]
+    return degrees(acos(cos(l - L) * cos(b) * cos(B) + sin(b) * sin(B)))
+for v in (-42, -74):
+    rows = [r for r in data if r['sign'] == '1' and r['dx'] == r['dy'] == '0'
+            and int(r['target']) == v and r['screen'] == '1']
+    ids = set.intersection(*[{int(r['id']) for r in rows if r['mode'] == m}
+                             for m in ('native', 'smooth_HI', 'smooth_cont')])
+    for k in (0, 1, -1):
+        hits = [s for s in stars if s['LSRK_kms'] != 'NA'
+                and abs(float(s['LSRK_kms']) - v) + k * float(s['error_kms']) <= 10]
+        print(v, sorted(ids), k, len(hits),
+              min((round(sep(peaks[i - 1], s), 3), i, s['name']) for i in ids for s in hits))
