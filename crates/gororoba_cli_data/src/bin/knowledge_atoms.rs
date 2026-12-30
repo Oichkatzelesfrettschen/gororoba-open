@@ -613,6 +613,29 @@ fn pipe_escape(value: &str) -> String {
     value.replace('|', "\\|").replace('\n', " ")
 }
 
+/// Cells of one Markdown table row, split at its unescaped bars with each `\|` read back as `|`, the inverse of
+/// `pipe_escape` on a single line.
+fn split_table_row(line: &str) -> Vec<String> {
+    let line = line.trim();
+    let mut chars = line.strip_prefix('|').unwrap_or(line).chars().peekable();
+    let mut cells = Vec::new();
+    let mut cell = String::new();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '\\' if chars.peek() == Some(&'|') => {
+                chars.next();
+                cell.push('|');
+            }
+            '|' => cells.push(std::mem::take(&mut cell).trim().to_string()),
+            _ => cell.push(ch),
+        }
+    }
+    if !cell.trim().is_empty() {
+        cells.push(cell.trim().to_string());
+    }
+    cells
+}
+
 fn parse_claim_rows(doc: &SourceDoc) -> Result<Vec<ClaimAtom>> {
     let claim_id_re = Regex::new(r"\bC-\d{3,}\b")?;
     let evidence_ref_re = Regex::new(r"\b(?:C|I|E)-\d{3}\b")?;
@@ -629,11 +652,7 @@ fn parse_claim_rows(doc: &SourceDoc) -> Result<Vec<ClaimAtom>> {
         if !line.starts_with('|') {
             continue;
         }
-        let cells: Vec<String> = line
-            .trim_matches('|')
-            .split('|')
-            .map(|cell| cell.trim().to_string())
-            .collect();
+        let cells = split_table_row(line);
         if cells.len() < 6 {
             continue;
         }
@@ -1700,6 +1719,29 @@ mod tests {
             false
         ));
         assert!(!origin_path_state_is_consistent("origin_path_absent", true));
+    }
+
+    #[test]
+    fn a_statement_with_bars_round_trips_through_render_and_parse() {
+        let statement = "max|F_DM|/max|F_Lorentz| < 10^-6 and |S|";
+        let row = format!(
+            "| C-1156 | {} | {} | **Provisional** | 2026-03-07 | {} |",
+            pipe_escape(statement),
+            pipe_escape("crates/x.rs (a|b)"),
+            pipe_escape("ratio | bound")
+        );
+        let atoms = parse_claim_rows(&test_source(&row)).expect("parse claim rows");
+        assert_eq!(atoms.len(), 1);
+        assert_eq!(atoms[0].statement, statement);
+        assert_eq!(atoms[0].where_stated, "crates/x.rs (a|b)");
+        assert_eq!(atoms[0].status_token, "PROVISIONAL");
+        assert_eq!(atoms[0].last_verified, "2026-03-07");
+        assert_eq!(atoms[0].verification_rule, "ratio | bound");
+    }
+
+    #[test]
+    fn a_row_keeps_its_empty_cells_and_a_trailing_escaped_bar() {
+        assert_eq!(split_table_row(r"| a |  | \| b\| |"), ["a", "", "| b|"]);
     }
 
     #[test]
