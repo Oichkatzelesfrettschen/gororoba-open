@@ -191,6 +191,8 @@ objid,ra,dec,z,zerr,u,g,r,i,z_mag
         assert!(quasars[0].mag_u.is_nan() && quasars[0].mag_g.is_nan());
         assert!((quasars[0].mag_r - 18.40493).abs() < 1e-9);
         assert!((quasars[0].mag_i - 17.88203).abs() < 1e-9);
+        assert!((quasars[0].mag_z - 17.5).abs() < 1e-9);
+        assert!((quasars[1].z - 0.308142).abs() < 1e-9);
         let q = &quasars[1];
         assert!(
             [q.mag_u, q.mag_g, q.mag_r, q.mag_i, q.mag_z]

@@ -83,7 +83,7 @@ fn main() {
     let j1 = calculate_mean_jacobian(&pts1);
     println!("   Mean Jacobian <J>: {:.4}", j1);
     println!(
-        "   Insight: the excess over the shuffled null stays between 0.049 and 0.095 from dimension 2 to 256 and follows no steady trend.\n"
+        "   Insight: the excess over the shuffled null lies between 0.048 and 0.095; it rises from dimension 4 to 128 and is lower at 256.\n"
     );
 
     // 2. ZD Absorber Physicality
