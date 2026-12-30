@@ -33,27 +33,28 @@ on the retained catalogs, and PC-0016, PC-0017 and PC-0020 render it.
   JWST, dated rows                0.272570   0.264183    0.008387
   JWST, dated rows, two filters   0.294380   0.260097    0.034283
 Each other row is equal in the second and third runs, which stand in the
-history of the table; the output of the first run is not retained. The bands of the second run,
-0.273 and 0.267, and of the third, 0.297 and 0.263, each with 0.01 either
-side, were written before the run in a file outside this repository. The
-table it replaces held p = 0.3333 or 1.0000 in each row, two of the three
-values that two permutations allow. p = 0.0050 is 1/201, the least value
-of 200 permutations. Claim C-442 cites the table and stays Refuted: HST
-metadata, which no radio survey made, also passes.
+history of the table; the output of the first run is not retained. The bands
+of the second run, 0.273 and 0.267, and of the third, 0.297 and 0.263, each
+with 0.01 either side, were written before the run in a file outside this
+repository. The table it replaces held p = 0.3333 or 1.0000 in each row, two
+of the three values that two permutations allow. p = 0.0050 is 1/201, the
+least value of 200 permutations. Claim C-442 cites the table and stays
+Refuted: HST metadata, which no radio survey made, also passes.
 
 What the JWST row measures: the columns are archive metadata. The proposal
-number is an identifier, the calibration level takes two values in the
-dated rows, and the columns depend on each other (release year against
-proposal number r = 0.62, calibration level against filter count 0.39).
-A shuffle of each column breaks that dependence. The 33245 dated rows hold 11176 distinct rows, and two equal
-rows make any triple isosceles. A reading in NumPy (40000 triples, 100
-permutations) gives 0.2968 against 0.2634 with every dated row and 0.2509
-against 0.2459, p = 0.020, with each distinct row once. Counting each
-distinct row once therefore removes most of the difference. Triples that
-hold two equal rows are 0.9 percent of all and give about 0.007 of the
-0.033; the rest follows the weight that repeats give their neighbors. A
-difference of 0.005 stays, and the dependence of the columns can cause it.
-The row is no evidence of a hierarchy in the sky. The retained classification of 2026-03-18
+number is an identifier, the calibration level takes two values in the dated
+rows, and the columns depend on each other (release year against proposal
+number r = 0.62, calibration level against filter count 0.39). A shuffle of
+each column breaks that dependence. The 33245 dated rows hold 11176 distinct
+rows, and two equal rows make any triple isosceles. A reading in NumPy
+(40000 triples, 100 permutations) gives 0.2968 against 0.2634 with every
+dated row and 0.2509 against 0.2459, p = 0.020, with each distinct row once.
+Counting each distinct row once therefore removes most of the difference.
+Triples that hold two equal rows are 0.9 percent of all and give about 0.007
+of the 0.033; the rest follows the weight that repeats give their neighbors.
+A difference of 0.005 stays, and the dependence of the columns can cause it.
+The row is no evidence of a hierarchy in the sky. The retained
+classification of 2026-03-18
 (reports/catalog_feature_null_classification_survey-core_2026-03-18.toml)
 gives both missions the class archive_structure_null.
 
@@ -80,9 +81,10 @@ filters by the bar alone. Their retained outputs are not rerun here. E-002 in
 registry/experiments.toml describes an earlier run over nine catalogs.
 
 Reviewers: agy (Gemini Neon) and opencode (DeepSeek v4.1 Flash) on
-d0107d25d, vibe (Mistral 5 Flash) on 00f2577bf. The first two asked for the date forms, the strict test, the metadata columns and
-the third p-value; agy found the filter separator and the repeated rows.
-agy also read the repeated rows as the whole difference, p = 0.83; the
-reading above, with the filters counted, leaves 0.005 of 0.034.
-vibe repeated the reading of distinct rows (0.2497 against 0.2449), split
-the difference as stated above, and found the 281 rows without a filter.
+d0107d25d, vibe (Mistral 5 Flash) on 00f2577bf. The first two asked for the
+date forms, the strict test, the metadata columns and the third p-value; agy
+found the filter separator and the repeated rows. agy also read the repeated
+rows as the whole difference, p = 0.83; the reading above, with the filters
+counted, leaves 0.005 of 0.034. vibe repeated the reading of distinct rows
+(0.2497 against 0.2449), split the difference as stated above, and found the
+281 rows without a filter.
