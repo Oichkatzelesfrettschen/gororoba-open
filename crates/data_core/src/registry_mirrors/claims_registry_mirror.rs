@@ -4580,7 +4580,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1), F(1,0), F(1,1) each contain exactly 1/4 of all triangles, so the full distribution is exactly (1/4, 1/4, 1/4, 1/4) across fiber_00, fiber_01, fiber_10, fiber_11.
+//! - Statement: In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly 1/4 of the component triangles, and the three mixed classes F(0,1), F(1,0), F(1,1) together hold exactly 3/4. The mixed classes are not all equal: F(1,0) and F(1,1) hold equal counts (C-524) and F(0,1) holds another, as 14, 16, 13 and 13 of the 56 triangles at dimension 16 show.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census fiber counters), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
