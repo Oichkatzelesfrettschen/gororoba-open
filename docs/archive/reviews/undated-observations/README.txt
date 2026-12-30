@@ -19,6 +19,9 @@ Other archives, read on 2026-12-30 with curl; the replies are not retained:
 A level of -1 marks a planned observation. No archive read holds a date to
 repair the rows, so the loaders leave them out.
 
+Dropping the column in place of the rows would keep 6755 planned
+observations, which the calibration level -1 still splits from the rest.
+
 Filters: MAST joins the filters of an observation with a semicolon, and
 the loaders counted vertical bars, so the column was one in every row that
 names a filter and 0 in 281 planned rows that name none. They now count
@@ -64,9 +67,6 @@ candidates, and listed none.
 The test takes all 15 terms n^a k^b with a = 0 to 4 and b = 0 to 2 and
 finds one set of four for F(0,0) and one of six for each other class.
 
-Dropping the column in place of the rows would keep 6755 planned
-observations, which the calibration level -1 still splits from the rest.
-
 Inputs, held outside git (sha256):
   jwst_public_observations.csv
   c496966e0b143f6b4bba33a230e32a16a4c4b6ce5dc6b31fdef21a04e640f934
@@ -75,10 +75,13 @@ Inputs, held outside git (sha256):
 
 Open: catalog_feature_deconfound, cosmology_dimension_ladder,
 mast_program_clustering and the catalog-cube loader of
-multi_dataset_ultrametric also give an undated observation the year or
-time 0, and cosmology_dimension_ladder also reads NaN as a date and counts
-filters by the bar alone. Their retained outputs are not rerun here. E-002 in
-registry/experiments.toml describes an earlier run over nine catalogs.
+multi_dataset_ultrametric also give an undated observation the year or time
+0. data_core::pipe_count, which catalog_feature_cube calls,
+cosmology_dimension_ladder and mast_program_clustering count filters by the
+bar alone, so the classification of 2026-03-18 rests on a constant filter
+column. cosmology_dimension_ladder also reads NaN as a date. Their retained
+outputs are not rerun here. E-002 in registry/experiments.toml describes an
+earlier run over nine catalogs.
 
 Reviewers: agy (Gemini Neon) and opencode (DeepSeek v4.1 Flash) on
 d0107d25d, vibe (Mistral 5 Flash) on 00f2577bf. The first two asked for the
