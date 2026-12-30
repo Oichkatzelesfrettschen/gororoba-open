@@ -181,9 +181,9 @@ objid,ra,dec,z,zerr,u,g,r,i
     #[test]
     fn test_sdss_unmeasured_magnitude_is_nan() {
         let csv = "\
-objid,ra,dec,z,zerr,u,g,r,i
-340163637186422784,212.51527,0.21395063,0.1358213,7.235326E-05,-9999,-9999,18.40493,17.88203
-804011317668112384,54.734295,0.0034030935,0.308142,4.700987E-05,-9999,-9999,-9999,-9999
+objid,ra,dec,z,zerr,u,g,r,i,z_mag
+340163637186422784,212.51527,0.21395063,0.1358213,7.235326E-05,-9999,-9999,18.40493,17.88203,17.5
+804011317668112384,54.734295,0.0034030935,0.308142,4.700987E-05,-9999,-9999,-9999,-9999,-9999.0
 ";
         let f = write_temp_csv(csv);
         let quasars = parse_sdss_quasar_csv(f.path()).unwrap();
@@ -193,7 +193,7 @@ objid,ra,dec,z,zerr,u,g,r,i
         assert!((quasars[0].mag_i - 17.88203).abs() < 1e-9);
         let q = &quasars[1];
         assert!(
-            [q.mag_u, q.mag_g, q.mag_r, q.mag_i]
+            [q.mag_u, q.mag_g, q.mag_r, q.mag_i, q.mag_z]
                 .iter()
                 .all(|m| m.is_nan())
         );

@@ -116,7 +116,7 @@ fn main() {
     let j2 = calculate_mean_jacobian(&pts2);
     println!("   Mean Jacobian <J>: {:.4}", j2);
     println!(
-        "   Insight: J ~ -0.016. The ratio of pure topological components (fiber_00 vs mixed) is virtually invariant as dimensions double (32 -> 64). The structural breakdown of higher algebras preserves an intrinsic pure/mixed invariant ratio.\n"
+        "   Insight: the pure ratio is exactly 1/4 at every dimension from 16 to 256; dimensions 4 and 8 hold no triangle.\n"
     );
 
     // 17. Cosmology Map Algebra Alignment (Embedding Complexity)
