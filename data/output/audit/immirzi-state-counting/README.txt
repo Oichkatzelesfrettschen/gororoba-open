@@ -10,6 +10,8 @@ Corichi and Krasnov 1998, doi:10.1103/PhysRevLett.80.904) and 0.1236373 at
 j = 1 (Dreyer 2003, doi:10.1103/PhysRevLett.90.081301, eq. 17). Counting every
 spin solves the sum over k >= 1 of 2 exp(-pi gamma sqrt(k(k+2))) = 1, with
 root 0.2375330 (Meissner 2004, doi:10.1088/0264-9381/21/22/015, eqs. 7 and 8).
+That sum admits the projections m = +j and m = -j of each spin; the weight
+2j+1 in place of 2 moves the root to 0.2740669.
 
 Census of phi, and the bridge at each value:
 
@@ -27,10 +29,11 @@ the spin-1/2 value 0.12738 for any input, algebraic or not. The exclusion of
 
 The census ran in a script that builds the product by the Cayley-Dickson
 doubling. The crate test
-the_quaternion_density_leaves_the_former_window_of_the_bridge checks the row
-of dimension 4 with the sign function of the library, and
+the_quaternion_density_leaves_the_former_window_of_the_bridge checks the four
+densities with the sign function of the library, and
 constants_equal_their_defining_formulas checks the constants.
 
 Files: c-859-content.toml, c-860-content.toml and c-928-content.toml restate
 three claims through claim correct-content; c-925-transition.toml refutes the
-fourth through claim transition apply.
+fourth through claim transition apply. e-078-experiment.toml restates the
+experiment that evaluates the bridge.

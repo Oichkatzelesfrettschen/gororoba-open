@@ -56,6 +56,6 @@
 //!
 //! $$\gamma_{Algebraic} = \frac{H(3/8)}{\pi \sqrt{3}} \approx 0.1216$$
 //!
-//! This value aligns within 1.7% of the Domagala-Lewandowski value ($\gamma \approx 0.1236$),
-//! derived from quasinormal mode ringing. This suggests the "ringing" of black holes
-//! is an observation of the underlying algebraic imbalance of the sedenion vacuum.
+//! This value lies 1.7% below the spin-1 counting value ($\gamma \approx 0.1236$), which
+//! Dreyer (2003) derives from the quasinormal mode spectrum. The proximity is numerical;
+//! no derivation relates the two.

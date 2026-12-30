@@ -28,11 +28,12 @@ mod tests {
     #[test]
     fn test_immirzi_derivation() {
         let gamma = derive_immirzi_parameter();
-        let dl_value = 0.123556531;
-        let deviation = (gamma - dl_value).abs() / dl_value;
+        // Spin-1 counting, Dreyer (2003), eq. 17: ln(3) / (2 pi sqrt(2)).
+        let spin_one = 3.0f64.ln() / (2.0 * PI * 2.0f64.sqrt());
+        let deviation = (gamma - spin_one).abs() / spin_one;
 
         println!("Algebraic Barbero-Immirzi Parameter: {}", gamma);
-        println!("Domagala-Lewandowski: {}", dl_value);
+        println!("Spin-1 counting: {}", spin_one);
         println!("Deviation: {:.2}%", deviation * 100.0);
 
         // Assert within 2%

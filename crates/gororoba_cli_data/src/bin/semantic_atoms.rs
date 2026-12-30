@@ -1093,7 +1093,8 @@ fn status_token(status: &str) -> String {
 }
 
 /// Class of a claim. A verdict (refuted, verified, closed) comes from the status alone, since the same words in a
-/// statement describe its subject; the nature of a claim without a verdict comes from whole words of either text.
+/// statement describe its subject. An established or superseded claim is resolved too and has no class of its own. The
+/// nature of an open claim comes from whole words of either text.
 fn hypothesis_class(statement: &str, status: &str) -> String {
     let words = |text: &str| -> BTreeSet<String> {
         text.to_lowercase()
@@ -1109,6 +1110,8 @@ fn hypothesis_class(statement: &str, status: &str) -> String {
         "verified_claim"
     } else if status.contains("closed") {
         "closed_claim"
+    } else if status.contains("established") || status.contains("superseded") {
+        "research_claim"
     } else if either.contains("falsifiable") {
         "falsifiable_thesis"
     } else if either.contains("toy") {
@@ -1377,6 +1380,15 @@ mod claim_falsifier_tests {
             ("the enclosed mass", "Verified", "verified_claim"),
             ("any statement", "Closed/Analogy", "closed_claim"),
             ("a falsifiable thesis", "Provisional", "falsifiable_thesis"),
+            ("a speculative link", "Provisional", "speculative_claim"),
+            ("verified by replay", "Provisional", "research_claim"),
+            ("the refuted relation", "Provisional", "research_claim"),
+            ("the refuted relation", "Verified", "verified_claim"),
+            ("verified by replay", "Closed/Refuted", "refuted_claim"),
+            ("a toy lattice", "Closed/Toy", "closed_claim"),
+            ("a toy lattice", "Verified", "verified_claim"),
+            ("a toy lattice", "Established", "research_claim"),
+            ("a speculative link", "Superseded", "research_claim"),
         ] {
             assert_eq!(
                 hypothesis_class(statement, status),

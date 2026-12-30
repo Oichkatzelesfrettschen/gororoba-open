@@ -83,8 +83,8 @@ pub struct ImmirziMappingResult {
 
 /// Entropy bridge mapping: gamma = ln(2*phi + 1) / (pi * sqrt(3)).
 ///
-/// Motivated by the Boltzmann-Gibbs entropy counting where ln(2) appears
-/// from the j=1/2 spin degeneracy. Replacing 2 with 2*phi+1 generalizes
+/// Motivated by the counting of spin-1/2 punctures, where ln(2) is the
+/// logarithm of the two states of each. Replacing 2 with 2*phi+1 generalizes
 /// the degeneracy factor to depend on imbalance.
 pub fn entropy_bridge(phi: f64) -> f64 {
     (2.0 * phi + 1.0).ln() / (PI * 3.0_f64.sqrt())
@@ -426,7 +426,7 @@ mod tests {
         assert!((GAMMA_NZJ - single(1.0)).abs() < 1e-15);
         assert!((BRIDGE_MAX - single(0.5)).abs() < 1e-15);
         let count: f64 = (1..=200)
-            .map(|k| f64::from(k))
+            .map(f64::from)
             .map(|k| 2.0 * (-PI * GAMMA_BG * (k * (k + 2.0)).sqrt()).exp())
             .sum();
         assert!(
@@ -488,17 +488,9 @@ mod tests {
         // H(0.375) = 0.375*0.9808 + 0.625*0.4700 = 0.3678 + 0.2938 = 0.6616
         // gamma = 0.6616 / (pi*sqrt(3)) = 0.6616/5.4414 = 0.1216
         let gamma = imbalance_entropy_bridge(VACUUM_PHI);
-        // This should be very close to gamma_NZJ (0.1236)!
-        assert!(
-            gamma > 0.11 && gamma < 0.13,
-            "imbalance entropy at vacuum: {gamma}"
-        );
-        // Check proximity to gamma_NZJ
-        let dev = (gamma - GAMMA_NZJ).abs() / GAMMA_NZJ;
-        assert!(
-            dev < 0.02,
-            "imbalance entropy at vacuum should be near gamma_NZJ: dev={dev:.4}"
-        );
+        assert!((gamma - 0.121_580).abs() < 1e-6, "{gamma}");
+        let below = (GAMMA_NZJ - gamma) / GAMMA_NZJ;
+        assert!((below - 0.016_64).abs() < 1e-5, "{below}");
     }
 
     #[test]
@@ -611,8 +603,8 @@ mod tests {
         for phi in [0.1, 0.2, 0.3, 0.375, 0.4, 0.6, 0.7, 0.8, 0.9] {
             let gamma = imbalance_entropy_bridge(phi);
             assert!(
-                gamma <= gamma_half + 1e-15,
-                "imbalance entropy should be maximal at phi=0.5: H({phi})={gamma} > H(0.5)={gamma_half}"
+                gamma < gamma_half - 1e-3,
+                "imbalance entropy should peak at phi=0.5: H({phi})={gamma}, H(0.5)={gamma_half}"
             );
         }
     }
@@ -711,8 +703,16 @@ mod tests {
     #[test]
     fn the_quaternion_density_leaves_the_former_window_of_the_bridge() {
         // One of the three basis pairs is negative, so gamma = H(1/3)/(pi*sqrt(3)).
+        for (dim, density) in [
+            (4, 1.0 / 3.0),
+            (8, 3.0 / 7.0),
+            (16, 7.0 / 15.0),
+            (32, 15.0 / 31.0),
+        ] {
+            let phi = cd_imbalance_density(dim);
+            assert!((phi - density).abs() < 1e-15, "dimension {dim}: {phi}");
+        }
         let phi = cd_imbalance_density(4);
-        assert!((phi - 1.0 / 3.0).abs() < 1e-15);
         let gamma = imbalance_entropy_bridge(phi);
         assert!((gamma - 0.116_98).abs() < 1e-5 && gamma < 0.12, "{gamma}");
     }

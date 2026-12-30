@@ -63,7 +63,7 @@ pub const GAMMA_NZJ: f64 = 0.123_637_321_077_325;
 pub fn immirzi_parameter_bg() -> f64 {
     let count = |gamma: f64| -> f64 {
         (1..=200)
-            .map(|k| f64::from(k))
+            .map(f64::from)
             .map(|k| 2.0 * (-PI * gamma * (k * (k + 2.0)).sqrt()).exp())
             .sum()
     };

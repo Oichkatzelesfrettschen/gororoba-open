@@ -1724,14 +1724,24 @@ mod tests {
     #[test]
     fn a_statement_with_bars_round_trips_through_render_and_parse() {
         let statement = "max|F_DM|/max|F_Lorentz| < 10^-6 and |S|";
-        let row = format!(
-            "| C-1156 | {} | {} | **Provisional** | 2026-03-07 | {} |",
-            pipe_escape(statement),
-            pipe_escape("crates/x.rs (a|b)"),
-            pipe_escape("ratio | bound")
-        );
-        let atoms = parse_claim_rows(&test_source(&row)).expect("parse claim rows");
-        assert_eq!(atoms.len(), 1);
+        let claim = |id: &str, statement: &str| ClaimRecord {
+            id: id.to_string(),
+            statement: statement.to_string(),
+            status: "Provisional".to_string(),
+            where_stated: "crates/x.rs (a|b)".to_string(),
+            last_verified: "2026-03-07".to_string(),
+            formal_proof: None,
+            status_note: Some("ratio | bound".to_string()),
+            compat_toml_text: String::new(),
+        };
+        let escaped = r"a \| b";
+        let matrix = render_claim_matrix_from_control_plane(&[
+            claim("C-1156", statement),
+            claim("C-1050", escaped),
+        ]);
+        let atoms = parse_claim_rows(&test_source(&matrix)).expect("parse claim rows");
+        assert_eq!(atoms.len(), 2);
+        assert_eq!(atoms[1].statement, escaped);
         assert_eq!(atoms[0].statement, statement);
         assert_eq!(atoms[0].where_stated, "crates/x.rs (a|b)");
         assert_eq!(atoms[0].status_token, "PROVISIONAL");
@@ -1742,6 +1752,8 @@ mod tests {
     #[test]
     fn a_row_keeps_its_empty_cells_and_a_trailing_escaped_bar() {
         assert_eq!(split_table_row(r"| a |  | \| b\| |"), ["a", "", "| b|"]);
+        assert_eq!(split_table_row("| a |  |"), ["a", ""]);
+        assert_eq!(split_table_row(r"| a | b\|"), ["a", "b|"]);
     }
 
     #[test]
