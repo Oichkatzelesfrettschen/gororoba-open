@@ -596,6 +596,9 @@ mod tests {
             }
             result
         };
+        for cell in rows.iter_mut().flatten() {
+            *cell = cell.rem_euclid(P);
+        }
         let mut rank = 0;
         for column in 0..rows[0].len() {
             let Some(pivot) = (rank..rows.len()).find(|&row| rows[row][column] != 0) else {
