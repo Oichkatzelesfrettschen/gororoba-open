@@ -90,7 +90,7 @@
 //!
 //! - Priority: `high`
 //! - Status: `done`
-//! - Description: Complete mechanistic explanation for the Universal 3:1 Theorem (C-487). The GF(2) twist exponent psi(i,j) per edge yields a 2-bit anti-diagonal XOR invariant eta. Per triangle, the Klein-four invariant F = (eta_ab XOR eta_bc, eta_bc XOR eta_ac) in GF(2)^2 has 1 zero state (pure) and 3 nonzero states (mixed), forcing the 1:3 ratio combinatorially. Verified at dims 16/32/64/128/256. Key sub-results: sigma correspondence (C-515), Half-Half Edge Law (C-517), GF(2) coboundary phase transition at dim=16 (C-523), Klein-four fiber symmetry F(1,0)=F(1,1) universal (C-524), eta regime independence (C-525), CD doubling recursion eta=1 XOR eta_half (C-526), psi ANF degree=log2(dim) and eta degree=log2(dim)-1 (C-527).
+//! - Description: Complete mechanistic explanation for the Universal 3:1 Theorem (C-487). The GF(2) twist exponent psi(i,j) per edge yields a 2-bit anti-diagonal XOR invariant eta. Per triangle, the Klein-four invariant F = (eta_ab XOR eta_bc, eta_bc XOR eta_ac) in GF(2)^2 is zero on the pure triangles and nonzero on the mixed ones. The 1:3 ratio is an exhaustive count (C-570); the number of states does not force it, since the three nonzero classes hold unequal counts (C-572). Verified at dims 16/32/64/128/256. Key sub-results: sigma correspondence (C-515), Half-Half Edge Law (C-517), GF(2) coboundary phase transition at dim=16 (C-523), Klein-four fiber symmetry F(1,0)=F(1,1) universal (C-524), eta regime independence (C-525), CD doubling recursion eta=1 XOR eta_half (C-526), psi ANF degree=log2(dim) and eta degree=log2(dim)-1 (C-527).
 //! - Primary outputs:
 //!   - `crates/algebra_analysis/src/boxkites.rs`
 //!   - `registry/claims.tsv`
