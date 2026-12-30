@@ -1737,7 +1737,7 @@ mod tests {
         let escaped = r"a \| b";
         let matrix = render_claim_matrix_from_control_plane(&[
             claim("C-1156", statement),
-            claim("C-1050", escaped),
+            claim("C-1157", escaped),
         ]);
         let atoms = parse_claim_rows(&test_source(&matrix)).expect("parse claim rows");
         assert_eq!(atoms.len(), 2);
