@@ -221,3 +221,57 @@ radial cut illustrates a hypothetical five-degree half-power width.
 A measured Brage beam and pointing history would support a weighted
 sky integral. Counts of compact directions cannot supply that integral.
 """
+
+[sightlines]
+status = "Open for both gas distances and arm assignments"
+masers = "Reid et al. (2019), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJ/885/131/table1"
+regions = "Foster and Brunt (2015), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/150/147/table2"
+clusters = "Hunt and Reffert (2023), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A%2BA/673/A114/clusters"
+method = """
+Use the retained tables at 19092625b. For each target take the
+positive three-map intersection in diagnostics.intersection. Use
+sources.csv row numbers starting at one. From reports/salsa_calibration
+take regions.csv vHI and stars.csv LSRK_kms within 10 km/s of the target
+and centers within three degrees of (140,0). Skip missing velocities.
+From reports/salsa_epochs/tracers.csv take all four masers before
+the same velocity cut, including the beam outskirts. Use approximate
+l,b from the maser names. Minimize great-circle angle over all pairs
+of surviving peaks and tracer centers within each class. These angles
+measure projected separations. They ignore source extent and do not
+test continuity across an extended cloud.
+"""
+result = """
+At -42 km/s three regions, six clusters and three Perseus masers
+pass the velocity and footprint cuts. The closest pairs at unity are
+7 to LBN 676 (1.214 deg), 3 to Czernik 14 (0.493 deg) and 5 to
+G136.84+01.16 (2.661 deg). Czernik 14 has median distance 3.017 kpc
+(16th to 84th percentiles 2.983 to 3.052), but its velocity error
+13.65 km/s exceeds the matching tolerance. Across the five ceilings
+in diagnostics.ceiling even the smallest cluster offset is 0.482 deg
+(6 to SAI 24 at 1.20). The S201 kinematic estimate cannot turn that
+alignment into independent evidence.
+
+At -74 km/s no region passes. At every ceiling the sole cluster
+UBC 1241 and sole Outer maser G135.27+02.79 come closest to peak 3,
+at 4.063 and 5.561 deg respectively. The cluster has one radial
+velocity and a median distance of 3.261 kpc (3.211 to 3.313).
+Peak 3 passes both screens and has no entry in wise_overlap.csv.
+"""
+limits = """
+The retained Outer maser misses -42 by 30 km/s. The closest Perseus
+velocity misses -74 by 27 km/s. Each opposite-arm association fails
+the same 10 km/s test in this small sample. Widening that cut to
+30 admits both alternatives. Even the nominally matching masers
+have flat rotation residuals of -14.69 and -9.36 km/s respectively
+for G136.84+01.16 and G135.27+02.79. Neither the cut nor inverse
+parallax gives an uncertainty interval on gas distance. Multiple
+layers can contribute at either velocity.
+
+A confirmed absorption line against an independently located source
+would put the absorbing component in front of that source. A nearer
+non-detection could bound it from below only with matched coverage,
+adequate optical-depth sensitivity and evidence for a common screen.
+No such pair follows from these tables. Even a bracket would apply
+only to that component. Reject a proposed arm for it if a reliable
+bracket excludes the arm's full distance range on that ray.
+"""
