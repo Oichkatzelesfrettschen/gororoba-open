@@ -11,10 +11,14 @@
 //! of imbalanced cycles (those whose product of edge signs is negative). For the
 //! sedenion multiplication table, phi -> 3/8 = 0.375 (the imbalance attractor).
 //!
-//! The Immirzi parameter gamma encodes the minimum quantum of area. Two canonical
-//! values exist:
-//! - gamma_BG = ln(2)/(pi*sqrt(3)) = 0.2375 (Boltzmann-Gibbs, Meissner 2004)
-//! - gamma_NZJ = ln(3)/(pi*sqrt(8)) = 0.1236 (Domagala-Lewandowski 2004)
+//! The Immirzi parameter gamma scales the minimum quantum of area. Matching the
+//! horizon entropy fixes it, and the value depends on which punctures are counted:
+//! - all spins: gamma_BG = 0.2375329..., the root of
+//!   sum_{k>=1} 2 exp(-pi*gamma*sqrt(k(k+2))) = 1 (Meissner 2004, from the counting
+//!   of Domagala and Lewandowski 2004); it has no known closed form
+//! - one spin j: gamma_j = ln(2j+1)/(2*pi*sqrt(j(j+1))), which is
+//!   ln(2)/(pi*sqrt(3)) = 0.12738 at j = 1/2 (Ashtekar, Baez, Corichi, Krasnov 1998)
+//!   and gamma_NZJ = ln(3)/(2*pi*sqrt(2)) = 0.12364 at j = 1 (Dreyer 2003)
 //!
 //! # Mapping candidates
 //!
@@ -33,14 +37,20 @@
 //!
 //! # Key result
 //!
-//! The imbalance-entropy bridge maps phi=3/8 to within 1.7% of gamma_NZJ,
-//! suggesting a connection between CD imbalance and the NZJ Immirzi parameter.
-//! No natural mapping to gamma_BG exists: the bridge's maximum (0.1274 at phi=0.5)
-//! is far below gamma_BG (0.2375).
+//! The bridge gamma(phi) = H(phi)/(pi*sqrt(3)) is the j = 1/2 counting with the
+//! entropy ln 2 of one spin-1/2 puncture replaced by H(phi) <= ln 2. Its ceiling is
+//! therefore the 1998 value itself, and gamma_BG lies above it because the full
+//! counting admits more states than spin 1/2 alone. That ordering holds between the
+//! two countings whatever phi is, so it carries no information on Cayley-Dickson signs.
+//!
+//! At phi = 3/8 the bridge gives 0.12158, 1.7% below gamma_NZJ. The two numbers are
+//! H(3/8)/(pi*sqrt(3)) and ln(3)/(pi*sqrt(8)); no derivation relates them.
 //!
 //! # References
 //! - Barbero (1995): Phys. Rev. D 51, 5507
 //! - Immirzi (1997): Class. Quantum Grav. 14, L177
+//! - Ashtekar, Baez, Corichi & Krasnov (1998): Phys. Rev. Lett. 80, 904
+//! - Dreyer (2003): Phys. Rev. Lett. 90, 081301
 //! - Meissner (2004): Class. Quantum Grav. 21, 5245
 //! - Domagala & Lewandowski (2004): Class. Quantum Grav. 21, 5233
 //! - Rovelli & Smolin (1995): Nucl. Phys. B 442, 593
@@ -50,11 +60,11 @@ use std::f64::consts::PI;
 /// Vacuum imbalance attractor (3/8).
 pub const VACUUM_PHI: f64 = 3.0 / 8.0;
 
-/// Boltzmann-Gibbs Immirzi parameter.
-pub const GAMMA_BG: f64 = 0.237_532_956_559_5;
+/// Immirzi parameter of the full state counting (Meissner 2004, eq. 8).
+pub const GAMMA_BG: f64 = 0.237_532_957_965_92;
 
-/// Domagala-Lewandowski Immirzi parameter.
-pub const GAMMA_NZJ: f64 = 0.123_556_531_041_5;
+/// Immirzi parameter of spin-1 punctures, ln(3)/(2*pi*sqrt(2)) (Dreyer 2003, eq. 17).
+pub const GAMMA_NZJ: f64 = 0.123_637_321_077_325;
 
 /// Result of mapping imbalance density to Immirzi parameter.
 #[derive(Debug, Clone, Copy)]
@@ -100,7 +110,7 @@ pub fn log_bridge_bg(phi: f64) -> f64 {
 /// gamma = [phi * ln(1/phi) + (1-phi) * ln(1/(1-phi))] / (pi * sqrt(3))
 ///
 /// Uses the binary entropy of the imbalance fraction as the degeneracy
-/// factor. The denominator pi*sqrt(3) matches the NZJ-family normalization.
+/// factor. The denominator pi*sqrt(3) is 2*pi*sqrt(j(j+1)) at j = 1/2.
 /// At phi = 1/2 (maximal imbalance), H = ln(2), giving ln(2)/(pi*sqrt(3)) = 0.1274.
 /// At phi = 3/8 (imbalance attractor), H(3/8)/(pi*sqrt(3)) = 0.1216, within 1.7% of gamma_NZJ.
 pub fn imbalance_entropy_bridge(phi: f64) -> f64 {
@@ -174,9 +184,9 @@ pub const BRIDGE_MAX: f64 = 0.127_384_023_140_948;
 ///
 /// gamma_max = H_nat(0.5) / (pi * sqrt(3)) = ln(2) / (pi * sqrt(3)) = 0.12738.
 /// This is the maximum gamma achievable by ANY imbalance density phi in (0,1),
-/// attained uniquely at phi=0.5 (maximal binary entropy). Since gamma_BG=0.2375
-/// exceeds this ceiling, the BG exclusion is STRUCTURAL: no CD imbalance density
-/// can ever map to gamma_BG through the entropy bridge.
+/// attained uniquely at phi=0.5 (maximal binary entropy). It equals the spin-1/2
+/// counting value, which the full counting value gamma_BG=0.2375 exceeds, so no
+/// phi maps to gamma_BG; the ordering is a fact about the two countings.
 pub const GAMMA_MAX: f64 = BRIDGE_MAX;
 
 /// Invert the imbalance-entropy bridge on the LEFT branch (0, 0.5).
@@ -314,14 +324,14 @@ pub struct SelectivityResult {
     pub gamma_max: f64,
 }
 
-/// Test whether the CD algebraic structure selects gamma_NZJ over gamma_BG.
+/// Invert the bridge at gamma_NZJ and gamma_BG.
 ///
 /// The imbalance-entropy bridge maps phi -> gamma. By inverting:
 /// - gamma_NZJ = 0.1236 -> phi_NZJ (should be near 3/8)
 /// - gamma_BG = 0.2375 -> phi_BG (should be None, out of bridge range)
 ///
-/// If phi_NZJ lands near the CD imbalance attractor and phi_BG does not
-/// exist, then the CD structure SELECTS the NZJ branch.
+/// The outcome follows from the ceiling and from GAMMA_NZJ < BRIDGE_MAX, so it
+/// holds for any phi range that contains phi_NZJ and selects no branch.
 pub fn selectivity_analysis() -> SelectivityResult {
     let phi_nzj = invert_entropy_bridge_newton(GAMMA_NZJ).unwrap_or(0.0);
     let phi_bg = invert_entropy_bridge_newton(GAMMA_BG);
@@ -409,6 +419,21 @@ pub fn phi_in_achievable_range(target: f64, census: &[(usize, f64)]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn constants_equal_their_defining_formulas() {
+        let single = |j: f64| (2.0 * j + 1.0).ln() / (2.0 * PI * (j * (j + 1.0)).sqrt());
+        assert!((GAMMA_NZJ - single(1.0)).abs() < 1e-15);
+        assert!((BRIDGE_MAX - single(0.5)).abs() < 1e-15);
+        let count: f64 = (1..=200)
+            .map(|k| f64::from(k))
+            .map(|k| 2.0 * (-PI * GAMMA_BG * (k * (k + 2.0)).sqrt()).exp())
+            .sum();
+        assert!(
+            (count - 1.0).abs() < 1e-12,
+            "state count at GAMMA_BG: {count}"
+        );
+    }
 
     #[test]
     fn entropy_bridge_at_vacuum() {
