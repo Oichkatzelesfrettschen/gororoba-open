@@ -3,7 +3,7 @@
 
 \section{Claims Evidence Matrix}\label{sec:claims-appendix}
 
-Total claims: 1641.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (204), Refuted (132), Superseded (55), Theoretical (1), Verified (1176).
+Total claims: 1643.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (204), Refuted (132), Superseded (58), Theoretical (1), Verified (1175).
 
 \begin{longtable}{|l|p{7cm}|l|l|l|}
 \hline
@@ -24,9 +24,9 @@ C-004 & The relevant symmetry group count is `PSL(2,7) has order 168` and an exp
 \hline
 C-005 & "The geometry of sedenion zero divisors" (Reggiani, 2024) implies specific manifold identifications... & Verified & -- & `crates/algebra\_analysis/src/grassm... \\
 \hline
-C-006 & GWTC-3 "confident events" data integrated into `data/external/GWTC-3\_confident.csv` and matches the... & Provisional & -- & `docs/archive/RESEARCH\_STATUS.md`,... \\
+C-006 & The historical GWTC-3 confident CSV at commit 983f816a2 matches the retained GWOSC jsonfull... & Superseded & -- & `data/output/audit/gwtc3-confident-... \\
 \hline
-C-007 & GWTC-3 BH mass distribution is suggestive of multimodality (Phase 2D mixture modeling); any link to... & Verified & -- & `docs/archive/RESEARCH\_STATUS.md`,... \\
+C-007 & The historical Phase 2D report records that two Gaussian components improve the reported BIC for 35... & Provisional & -- & data/output/audit/dip-statistic-rep... \\
 \hline
 C-008 & Toy operator mapping: `alpha = -1.5` yields `abs(d\_s)=2` under Convention B; physical... & Closed/Toy & -- & `src/scripts/analysis/neg\_dim\_pde.p... \\
 \hline
@@ -954,7 +954,7 @@ C-142 & Power-associativity x\textasciicircum{}m * x\textasciicircum{}n = x\text
 \hline
 C-1420 & H1 bispectral Fano selection rule FALSIFIED: bicoherence b\textasciicircum{}2 = 1.0 for ALL 28 mode-pair triads (7... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1421 & H2 variance quantization FALSIFIED as ZD-specific: Hartigan dip test detects extreme multimodality... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1421 & H2 variance quantization FALSIFIED as ZD-specific: Hartigan dip test detects extreme multimodality... & Superseded & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-1422 & H4 cross-algebra mutual information FALSIFIED as ZD-selective: KSG MI estimator (k=5 neighbors,... & Verified & -- & src/ghost\_stats/mutual\_information\_... \\
 \hline
@@ -990,7 +990,7 @@ C-1436 & Bispectral Fano selection rule: bicoherence = 1.0000 for ALL 28 triples
 \hline
 C-1437 & Persistence topology: N\_persistent=1 (one persistent H\_0 feature, lifetime 0.199). All other... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1438 & Variance quantization (Hartigan dip): all 4 algebras show D\textasciitilde{}0.46, p=0.0002 (significant... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
+C-1438 & Variance quantization (Hartigan dip): all 4 algebras show D\textasciitilde{}0.46, p=0.0002 (significant... & Superseded & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
 C-1439 & Cross-algebra mutual information: all 6 pairwise NMI=0.000 (KSG estimator, k=5). Raw MI ranges... & Verified & -- & src/ghost\_stats/mutual\_information\_... \\
 \hline
@@ -1754,7 +1754,11 @@ C-1827 & The saturation fit A (1 - c D\textasciicircum{}-p) of the mean squared 
 \hline
 C-1828 & In a periodic cube of N cells per axis driven from rest by a force A sin(ky) with k = 2 pi/N, the... & Provisional & -- & data/output/audit/e027-velocity-rer... \\
 \hline
+C-1829 & For 6,995 MaNGA observations, linear powers in CD, G2, J3O and sl2 order have population excess... & Verified & -- & data/output/audit/dip-statistic-rep... \\
+\hline
 C-183 & Iterated commutator:||[[a,b],c]||/||[a,b]||-> 2.0 as dim increases (1.33 at dim=4, 1.99 at... & Verified & -- & crates/cd\_kernel/tests/cayley\_dicks... \\
+\hline
+C-1830 & The historical GWTC-3 confident CSV Git blob, archived CSV and both held CSV line endings match the... & Verified & -- & data/output/audit/gwtc3-confident-r... \\
 \hline
 C-184 & Malcev identity [J(a,b,c), a] = J(a, b, [a,c]) holds EXACTLY at dim=8. Trivially true at dim=4... & Verified & -- & crates/cd\_kernel/tests/cayley\_dicks... \\
 \hline
@@ -2530,9 +2534,9 @@ C-569 & Metric Signature Is Purely Parametric: Metric parameters (CD gamma vecto
 \hline
 C-570 & APT 1:3 pure/mixed ratio holds exactly at all dimensions 16-256 (exhaustive census). The... & Verified & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
 \hline
-C-571 & Quarter Rule is exact at all verified dimensions: pure\_count * 4 = total\_triangles with zero... & Verified & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
+C-571 & The pure class holds exactly one quarter of the component triangles at every verified dimension (16... & Verified & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
 \hline
-C-572 & Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1),... & Verified & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
+C-572 & In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly... & Verified & -- & `crates/gororoba\_cli\_algebra/src/bi... \\
 \hline
 C-573 & GPU infrastructure for dimensional analysis is operational: eta matrix, graph construction, and... & Verified & -- & `CURRENT::PATH... \\
 \hline
