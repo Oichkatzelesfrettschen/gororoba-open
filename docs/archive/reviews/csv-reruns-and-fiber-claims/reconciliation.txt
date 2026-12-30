@@ -1,0 +1,63 @@
+Findings and dispositions
+
+Neon
+1. Two example programs print slopes of former tables: fixed.
+2. E-014 asks for equal mixed classes: fixed, it counts them.
+3. The appendices keep the old sentences: fixed, generate-latex writes them.
+   docs/latex/arxiv and registry/markdown_export are dated snapshots:
+   boundary.
+4. C-571 infers its quarter from the number of classes: fixed. I-018 and
+   registry/roadmap.toml infer the 1:3 ratio the same way: open.
+5. C-572 does not say why one class differs: fixed, it names the vertex
+   order and C-530.
+6. The catalog cube turns a missing magnitude into 0.0: open.
+7. -999.0, Inf and Infinity pass parse_f64_or_nan: open; the local SDSS file
+   holds none of them.
+8. The test omits z_mag: fixed.
+9. The pass banner of cd-ultrametric-scaling names C-780, an unrelated
+   claim: open.
+10. baire_frac and baire_null read 1.0 in every row of the scaling table, so
+    that control separates nothing: open. The former table reads the same.
+11. local_mean reads 0.0 at dimension 64 and NaN from 128 on: open. The
+    former record reads 0.0 at 64 as well.
+12. E-014 calls itself deterministic while the census holds elapsed_ms: open.
+13. The mirror check does not read the appendices or the snapshots: boundary
+    for the snapshots, open for the appendices.
+14. C-602 states approximate equality at dimension 4096: open. The offset of
+    F(0,1) falls from 6.6 to 4.2 percent between dimensions 128 and 256; the
+    claim gives 0.5 percent at 4096 from a sample.
+
+DeepSeek
+15. C-571 cites C-528 for the ratio, which is C-570: fixed.
+16. The example states 0.049 as the minimum, which is 0.0489: fixed.
+17. The z_mag test passes with a lost column: fixed, the measured value is
+    asserted. With the sentinel changed to -9998 the test fails.
+18. The caller leaves out rows with a missing magnitude, so its count
+    changes: intended, and stated in the pull request.
+19. artifact_regen.rs is a second writer of the motif table and writes an
+    empty one when its inputs are absent: open.
+20. A dated report of 2026-03-18 keeps both old sentences: boundary.
+21. The c071g residual names the date coding alone: fixed, it names the
+    parser as well.
+
+Mistral
+22. The same gap in the z_mag test: fixed.
+23. I-035 states a bound of 0.2 percent that held only as an absolute
+    difference: fixed, it gives both ratios and the commit of their record.
+24. The appendix cell cuts C-572 before the counts: boundary, the generator
+    cuts every statement.
+25. C-524 and C-530 cite boxkites.rs for tests in boxkites/tests.rs: open.
+
+Advisor
+26. Branch behind main with a binary store: fixed by the merge and replay.
+27. The rand version as the cause of the scaling change is inference: marked
+    hypothesis. The March build also has another toolchain and source.
+28. The meaning of -9999 has no SDSS page behind it: stated as measured in
+    the local file.
+29. The concurrent-write notice of the first reader's wrapper: read, it
+    lists the configuration of another review's worktree.
+
+Measured in the local catalog: 3 of 50000 rows hold -9999, one in u and g
+and two in all four magnitudes. A build of 7342e42c0 draws the first and
+gives a null fraction of 0.1355; the present draw holds none and gives 0.167
+to 0.169.
