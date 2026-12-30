@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-30T06:19:22Z"
+transition_key = "c-925-bridge-selects-no-branch"
+source_claim_id = "C-925"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-IMMIRZI-STATE-COUNTING"]
+exercised_falsifier = "Find a Cayley-Dickson sign density that the bridge maps outside [0.12, 0.13]. Observed: the quaternion table has one negative product among its three basis pairs, phi = 1/3, and H(1/3)/(pi*sqrt(3)) = 0.11698."
+proposed_claim_status = "Refuted"
+rationale = "The stated window fails at the first density of the module's own census (cd_imbalance_density at dimension 4; the densities 3/7, 7/15 and 15/31 of dimensions 8, 16 and 32 lie inside it). The exclusion of the full counting value is no selection: the bridge ceiling ln(2)/(pi*sqrt(3)) is the spin-1/2 counting value, below the full counting value for every phi, so C-860 and C-928 hold for any input and carry no information on the algebra."
+unresolved_assumptions = ["The census counts negative basis products above the diagonal; the cycle density 3/8 of the module comment is another quantity, for which the bridge gives 0.12158, inside the window."]
+actor = "registry-review"
+reason = "Refute the branch selection of C-925 (gororoba-open issue 308)."
+expected_source_state_sha256 = "271f7b273344f956b6a23c7dd7b36134ac3bf4f0c285d88fdebc13c660c577e9"
+expected_claim_id_max = 1830

@@ -4,9 +4,9 @@
 [conflict_markers]
 updated = "deterministic"
 authoritative = true
-marker_count = 96
+marker_count = 97
 high_severity_count = 86
-medium_severity_count = 10
+medium_severity_count = 11
 low_severity_count = 0
 kind_count = 2
 
@@ -1579,6 +1579,23 @@ id = "CM-0093"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
+claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
+source_registry = "registry/research_narratives.toml"
+source_document = "docs/theory/cayley_dickson_integrable_expanders.md"
+section_label = "9. Experimental Evidence Summary"
+line_start = 308
+line_end = 327
+positive_evidence = ["verified"]
+negative_evidence = ["refuted"]
+source_content_sha256 = "04021acf12387ff01d67ef9dab40c87e6f272858952bee4da0a08661ae302982"
+jaccard_overlap = 0.000000
+notes = "Section contains both positive and negative validation language."
+
+[[marker]]
+id = "CM-0094"
+marker_kind = "section_polarity_conflict"
+severity = "medium"
+status = "open"
 claim_refs = []
 source_registry = "registry/external_sources.toml"
 source_document = "docs/external_sources/HELIOSPHERE_DATASET_PROGRESS_2026-03-09.md"
@@ -1592,7 +1609,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0094"
+id = "CM-0095"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1609,7 +1626,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0095"
+id = "CM-0096"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1626,7 +1643,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0096"
+id = "CM-0097"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"

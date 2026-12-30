@@ -1322,7 +1322,7 @@
 //! - Claims: C-859, C-860, C-861
 //!
 //! Method:
-//! Evaluate 6 candidate mappings from imbalance density phi to Immirzi parameter gamma. Key finding: imbalance-entropy bridge H(phi)/(pi*sqrt(3)) maps phi=3/8 to gamma ~ 0.122, within 2% of gamma_NZJ. Binary entropy at phi=1/2 recovers gamma_BG exactly.
+//! Evaluate 6 candidate mappings from imbalance density phi to Immirzi parameter gamma. Key finding: imbalance-entropy bridge H(phi)/(pi*sqrt(3)) maps phi=3/8 to gamma ~ 0.122, 1.7% below the spin-1 counting value 0.12364. At phi=1/2 the bridge gives its maximum 0.12738, the spin-1/2 counting value; the full counting value 0.23753 lies above it.
 //!
 //! Run command:
 //! ```bash
