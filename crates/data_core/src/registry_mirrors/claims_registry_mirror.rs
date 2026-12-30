@@ -4572,7 +4572,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Quarter Rule is exact at all verified dimensions: pure_count * 4 = total_triangles with zero remainder. This is a direct corollary of the 1:3 ratio since triangles classify into exactly 4 fiber classes in GF(2)^2.
+//! - Statement: The pure class holds exactly one quarter of the component triangles at every verified dimension (16 to 256): pure_count * 4 = total_triangles with zero remainder. This follows from the 1:3 pure to mixed ratio (C-570) by the step C-528 gives; the partition into four fiber classes does not imply it.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
@@ -4580,7 +4580,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Klein-Four Fiber Symmetry holds in dimensional census: the three mixed fiber classes F(0,1), F(1,0), F(1,1) each contain exactly 1/4 of all triangles, so the full distribution is exactly (1/4, 1/4, 1/4, 1/4) across fiber_00, fiber_01, fiber_10, fiber_11.
+//! - Statement: In the exhaustive dimensional census at dimensions 16 to 256 the pure class F(0,0) holds exactly 1/4 of the component triangles and the three mixed classes together hold exactly 3/4. With the vertices in the order i < j < k, F(1,0) and F(1,1) hold equal counts and F(0,1) holds another (C-524, C-530): at dimension 16 the counts of F(0,0), F(0,1), F(1,0) and F(1,1) are 14, 16, 13 and 13 of 56.
 //! - Where stated: `crates/gororoba_cli_algebra/src/bin/dimensional_census.rs` (exhaustive_census fiber counters), `data/csv/apt_dimensional_census_summary.csv`
 //! - What would verify/refute it:
 //!
