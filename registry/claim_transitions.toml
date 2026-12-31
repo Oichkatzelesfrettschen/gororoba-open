@@ -7503,8 +7503,8 @@ evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
 experiment_ids = []
 actor = "registry-review"
 reason = "Lower the status of a claim that no test shows."
-transition_timestamp = "2026-12-31T13:55:23Z"
-transition_spec_sha256 = "ef213ad3406aed6dda8d9b0065252f5b1c4dad2b6d147d62d7663f9c96aa8c9b"
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_spec_sha256 = "1e7cf6f740e37f98596a12560ad1c49e2c446cee9ae03fcaa51aa39d0e2fb8f7"
 successors = []
 
 [[transition]]
@@ -7522,8 +7522,8 @@ evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
 experiment_ids = []
 actor = "registry-review"
 reason = "Lower the status of a claim that no test shows."
-transition_timestamp = "2026-12-31T13:55:23Z"
-transition_spec_sha256 = "7c6e04abc20438fefc6e5ca397d4093abda26af5c3d469317a23bc2efa6c7b86"
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_spec_sha256 = "9c4f7200ce8a93437fa3cb9a339803375df6a0e0db0ac1adeba9d3eab2503898"
 successors = []
 
 [[transition]]
@@ -7541,8 +7541,8 @@ evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
 experiment_ids = []
 actor = "registry-review"
 reason = "Lower the status of a claim that no test shows."
-transition_timestamp = "2026-12-31T13:55:23Z"
-transition_spec_sha256 = "7c193c930d21ac02ba6a6ef9aeaac337be77bef2d7eaa49ffb0c41bfb466934a"
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_spec_sha256 = "4deddc0d8024d55c4296c9376a9a069a7000758156de3f0df8b7ec06b2b0408c"
 successors = []
 
 [[transition]]
@@ -7560,6 +7560,6 @@ evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
 experiment_ids = []
 actor = "registry-review"
 reason = "An exact formula refutes the statement."
-transition_timestamp = "2026-12-31T13:55:23Z"
-transition_spec_sha256 = "ca5ddc87321d48ad38999d404fe777e9d962b631ccc7de4106f16a26fcdf1100"
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_spec_sha256 = "b4aaf64b2b304c90e1fc2bbbfe2e3064c63c473ddd22d07b4746c143fb29716d"
 successors = []

@@ -2002,7 +2002,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-102"]
-evidence_refs = ["alternativity_exact.txt", "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt", "data/output/audit/cayley-dickson-algebra-claims/figures.json", "figures.json"]
+evidence_refs = ["alternativity_exact.txt", "claim_counts.rs", "crates/cd_kernel/src/cayley_dickson/claim_counts.rs", "data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt", "data/output/audit/cayley-dickson-algebra-claims/figures.json", "figures.json"]
 
 [[skeleton]]
 id = "PRS-00112"
@@ -6070,7 +6070,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-129"]
-evidence_refs = ["data/output/audit/cayley-dickson-algebra-claims/figures.json", "figures.json"]
+evidence_refs = ["claim_counts.rs", "crates/cd_kernel/src/cayley_dickson/claim_counts.rs", "data/output/audit/cayley-dickson-algebra-claims/figures.json", "figures.json"]
 
 [[skeleton]]
 id = "PRS-00338"
@@ -20099,7 +20099,7 @@ id = "PRS-01117"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-411"
 claim_id = "C-411"
-assumptions = ["In the model of sfwm.rs for a lithium niobate layer of 10 um, with the wave-vector mismatches of Son and Chekhova (arXiv:2601.23137), the rate of the cascaded process is below 0.15 of the rate of direct spontaneous four-wave mixing. The model rises with thickness below the coherence length for the direct process and oscillates for second-harmonic generation. No measured source is reproduced."]
+assumptions = ["In the model of sfwm.rs for a lithium niobate layer of 10 um, with the wave-vector mismatches of Son and Chekhova (arXiv:2601.23137), the rate of the cascaded process is below 0.15 of the rate of direct spontaneous four-wave mixing. The squared length factor rises with thickness up to 0.6 of the coherence length for the direct process and oscillates for second-harmonic generation. No measured source is reproduced."]
 obligations = ["Establish evidence-backed status for C-411."]
 derivation_steps = ["Evidence scope: the script and its test are held at the named blobs", "the paper is not in this repository"]
 decision_rule = "Evidence scope: the script and its test are held at the named blobs; the paper is not in this repository."

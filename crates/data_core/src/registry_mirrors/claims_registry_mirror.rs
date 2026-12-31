@@ -701,7 +701,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: For independent uniform unit vectors E|A(a,b,c)|^2 = 2 - 56/D^2 + 96/D^3, which tends to 2. It is computed exactly at D = 4 to 256; the count of non-associating basis triples that gives it is proved for every level. That (ab)c and a(bc) become independent is not needed and not shown.
-//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math at commit 6c45bbcada43696f2cd23e1dea2ba3ff21e13838, `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true, sha256 b45d1bcd47362b3e6be742f80fe95bb800f55f1a5d3eb96a027c1aaeefa15bdc)
 //! - What would verify/refute it:
 //!
 //! ## C-088
@@ -821,7 +821,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: The alternativity ratio E|A(x,x,y)|^2 / E|A(x,y,z)|^2 for independent uniform unit vectors tends to 1/2 from below: it is D(D-8) / (2(D+2)(D+6)), as C-122 states, 0.162 at D = 16 and 0.470 at 256.
-//! - Where stated: `data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt`, `data/output/audit/cayley-dickson-algebra-claims/figures.json`
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_alternativity_ratio_of_random_units), `data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt`, `data/output/audit/cayley-dickson-algebra-claims/figures.json`
 //! - What would verify/refute it:
 //!
 //! ## C-103
@@ -1037,7 +1037,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
 //! - Statement: The norm of the associator of random unit vectors concentrates as D grows: its coefficient of variation falls from 0.31 at D = 8 to 0.064 at 256 and 0.029 at 1024 in the samples, and its mean rises from 1.09 to 1.41. The sampled skewness and excess kurtosis stay below 0.6 and 0.9 in size and show no trend.
-//! - Where stated: `data/output/audit/cayley-dickson-algebra-claims/figures.json` (assoc, assoc_cv, skew, kurtosis)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_associator_norm_concentrates), `data/output/audit/cayley-dickson-algebra-claims/figures.json` (assoc, assoc_cv, skew, kurtosis)
 //! - What would verify/refute it:
 //!
 //! ## C-130
@@ -1045,7 +1045,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
 //! - Statement: The root mean square of |A(a,b,c)| for independent uniform unit vectors tends to sqrt(2), since E|A|^2 = 2 - 56/D^2 + 96/D^3. The sampled mean norm is 1.41 at D = 1024.
-//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true), `data/output/audit/cayley-dickson-algebra-claims/figures.json`
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math at commit 6c45bbcada43696f2cd23e1dea2ba3ff21e13838, `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true, sha256 b45d1bcd47362b3e6be742f80fe95bb800f55f1a5d3eb96a027c1aaeefa15bdc), `data/output/audit/cayley-dickson-algebra-claims/figures.json`
 //! - What would verify/refute it:
 //!
 //! ## C-131
@@ -3292,7 +3292,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: In the model of sfwm.rs for a lithium niobate layer of 10 um, with the wave-vector mismatches of Son and Chekhova (arXiv:2601.23137), the rate of the cascaded process is below 0.15 of the rate of direct spontaneous four-wave mixing. The model rises with thickness below the coherence length for the direct process and oscillates for second-harmonic generation. No measured source is reproduced.
+//! - Statement: In the model of sfwm.rs for a lithium niobate layer of 10 um, with the wave-vector mismatches of Son and Chekhova (arXiv:2601.23137), the rate of the cascaded process is below 0.15 of the rate of direct spontaneous four-wave mixing. The squared length factor rises with thickness up to 0.6 of the coherence length for the direct process and oscillates for second-harmonic generation. No measured source is reproduced.
 //! - Where stated: `crates/optics_core/src/sfwm.rs` (test_direct_dominates_cascaded_at_10um), `crates/optics_core/tests/test_sfwm_son_chekhova.rs` (test_paper_dominance_ratio_at_10um, test_maker_fringes_sfwm_monotonic_shg_oscillates)
 //! - What would verify/refute it:
 //!

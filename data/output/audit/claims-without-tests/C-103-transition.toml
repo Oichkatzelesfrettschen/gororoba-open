@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2026-12-31T13:55:23Z"
+transition_timestamp = "2026-12-31T14:38:18Z"
 transition_key = "c-103-no-test"
 source_claim_id = "C-103"
 expected_prior_status = "Verified"
