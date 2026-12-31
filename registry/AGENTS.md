@@ -14,7 +14,8 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
    between them it refreshes the compatibility lanes, rebuilds the knowledge
    atoms (through `registry-artifact-scrolls`) and regenerates
    `registry/conflict_markers.toml` and the `registry/lacunae.tsv` pair
-   (`registry-integrity`). Each run appends its record to
+   (`registry-integrity`), and last the three LaTeX appendices of the registry
+   under `docs/latex/`. Each run appends its record to
    `control_plane_runs`, so the database changes on every run. The hosted
    lane runs `knowledge-atoms verify` and the mirror freshness check, not
    this target, so a derived TOML that lags the database or the document tree

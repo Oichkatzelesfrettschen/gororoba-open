@@ -2251,6 +2251,7 @@ registry-export-markdown:
 # Rust data with proper error propagation. The Makefile delegates to
 # that typed command instead of carrying a shell heredoc.
 	$(CARGO_ENV) cargo run -p xtask -- registry-emit-all-mirrors
+	$(CARGO_ENV) cargo run --release -p gororoba_cli_data --bin generate-latex
 
 # Keep mirror freshness and governance checks on the LLVM-backed gate lane for the
 # same reason as registry-export-markdown above.
@@ -2259,9 +2260,14 @@ registry-verify-mirrors:
 	legacy_flag=""; \
 	claims_value="true"; \
 	if [ "$(MARKDOWN_EXPORT_LEGACY_CLAIMS_SYNC)" = "0" ]; then claims_value="false"; fi; \
-	$(CARGO_ENV) cargo build --profile validation -p gororoba_cli_data --bin verify-registry-mirror-freshness --bin governance-verify --bin registry-emit; \
+	$(CARGO_ENV) cargo build --profile validation -p gororoba_cli_data --bin verify-registry-mirror-freshness --bin governance-verify --bin registry-emit --bin generate-latex; \
 	$(REPO_CARGO_TARGET_DIR)/validation/verify-registry-mirror-freshness \
 		--out-dir "crates/data_core/src/registry_mirrors" $$legacy_flag --legacy-claims-sync $$claims_value
+	$(REPO_CARGO_TARGET_DIR)/validation/generate-latex --output-dir $(REPO_CARGO_TARGET_DIR)/latex-appendices
+	set -e; for name in claims insights experiments; do \
+		cmp docs/latex/$${name}_appendix.tex $(REPO_CARGO_TARGET_DIR)/latex-appendices/$${name}_appendix.tex || { \
+			echo "ERROR: docs/latex/$${name}_appendix.tex lags the registry; run make registry-export-markdown"; exit 1; }; \
+	done
 	$(MAKE) registry-verify-markdown-toml-first
 	$(REPO_CARGO_TARGET_DIR)/validation/governance-verify markdown-headers
 	$(REPO_CARGO_TARGET_DIR)/validation/governance-verify markdown-parity
