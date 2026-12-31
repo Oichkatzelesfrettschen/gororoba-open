@@ -28,19 +28,19 @@
 //! ## E-002: Multi-Dataset GPU Ultrametric Sweep
 //!
 //! - Binary: `multi-dataset-ultrametric`
-//! - Input: data/external/ (CHIME/FRB, ATNF, GWOSC, Pantheon+, Gaia DR3, SDSS DR18, Fermi GBM, Hipparcos, McGill)
-//! - Output: data/csv/c071g_multi_dataset_ultrametric.csv
+//! - Input: data/external/ (CHIME/FRB, ATNF, GWOSC, Pantheon+, Gaia DR3, SDSS DR18, Fermi GBM, Hipparcos, McGill, JWST and HST public metadata)
+//! - Output: data/csv/c071g_exploration.csv
 //! - Deterministic: `false`
 //! - Seed: `42`
 //! - GPU: `true`
 //! - Claims: C-071, C-436, C-437, C-438, C-439, C-440
 //!
 //! Method:
-//! For 9 catalogs: normalize, compute Euclidean distances, ultrametric fraction test with column-shuffled null. 10M triples x 1000 permutations. BH-FDR correction.
+//! For 11 catalogs: normalize, compute Euclidean distances, ultrametric fraction test with column-shuffled null over attribute subsets. 10M triples x 1000 permutations. BH-FDR correction. The table of one test for each catalog, data/csv/c071g_multi_dataset_ultrametric.csv, comes from the default mode: multi-dataset-ultrametric --no-gpu --n-triples 100000 --n-permutations 200. The tracked exploration table of 2026-02-07 holds 9 of the catalogs, without JWST and HST.
 //!
 //! Run command:
 //! ```bash
-//! cargo run --release --bin multi-dataset-ultrametric -- --explore --n-triples 10000000 --n-permutations 1000
+//! cargo run --release -p gororoba_cli_data --features gpu --bin multi-dataset-ultrametric -- --explore --n-triples 10000000 --n-permutations 1000
 //! ```
 //!
 //! ## E-003: Real Cosmological Fit (Pantheon+ / DESI BAO)

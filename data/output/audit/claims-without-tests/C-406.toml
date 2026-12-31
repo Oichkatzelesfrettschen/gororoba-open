@@ -1,0 +1,5 @@
+claim_id = "C-406"
+expected_statement = "TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else explicitly enumerate tested embeddings) to avoid \"picked the embedding that worked\"."
+expected_where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_tscp_alignment_offline.py`, `tests/test_tscp_embedding_sweep.py`"
+statement = "TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else explicitly enumerate tested embeddings) to avoid \"picked the embedding that worked\"."
+where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `crates/algebra_analysis/src/boxkites.rs`"

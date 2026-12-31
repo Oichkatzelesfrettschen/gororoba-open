@@ -1,0 +1,5 @@
+claim_id = "C-564"
+expected_statement = "Non-Associativity is Structural Property of Jordan Algebras: Jordan algebras A_2 (Sym_3(R), 3D) exhibit non-associativity: (a*b)*c != a*(b*c) in general. Unlike Cayley-Dickson algebras where non-associativity is dimension-dependent (emerges at dim>=8), Jordan non-associativity is a fundamental property of the construction mechanism itself, independent of dimension. A_1 (degenerate case) is associative; A_2 and A_3 are inherently non-associative."
+expected_where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_associativity, test_jordan_a2_non_associativity)"
+statement = "The Jordan algebra of real symmetric 3x3 matrices is not associative: with x = E12 + E21, (E11 o x) o x = (E11 + E22)/2 while E11 o (x o x) = E11. The one-dimensional case A_1 is associative."
+where_stated = "`CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_associates_and_a2_does_not)"

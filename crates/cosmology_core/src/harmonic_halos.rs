@@ -59,7 +59,7 @@ pub struct HarmonicHaloConfig {
     pub r_s_kpc: f64,
     /// Phase offsets per mode (from strut geometry / uniform distribution).
     pub phases: Vec<f64>,
-    /// Assessor fraction (0.5 for D=16, conjectured universal).
+    /// The flat-band fraction: 1/2 at D=16, 4/7 at D=32, 1854/3036 at D=64, and 1/2 taken above.
     pub assessor_fraction: f64,
     /// Cayley-Dickson dimension for this config (16, 32, 64...).
     pub cd_dim: usize,

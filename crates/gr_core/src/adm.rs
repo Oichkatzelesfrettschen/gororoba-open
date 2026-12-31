@@ -812,6 +812,23 @@ mod tests {
     // -- Hamiltonian constraint --
 
     #[test]
+    fn test_hamiltonian_constraint_vacuum_painleve() {
+        let pg = PainleveGullstrand::new(1.0);
+        for r in [4.0, 10.0, 30.0] {
+            let x = [0.0, r, 1.1, 0.4];
+            let k = extrinsic_curvature(&pg, &x).k_ij;
+            let inverse = decompose_metric(&pg.metric_components(&x)).spatial_metric_inv;
+            let k_squared = trace_symmetric(&inverse, &k).powi(2);
+            assert!((k_squared - 4.5 / r.powi(3)).abs() < 1e-6 * k_squared);
+            // The slices are flat, so K^2 = K_ij K^ij, and what is left is the error of the numerical R^(3).
+            // The bound on it is a measured one, 2 to 5 percent of K^2, and holds the scheme where it is.
+            let r3 = spatial_ricci_scalar(&pg, &x);
+            assert!((hamiltonian_constraint(&pg, &x, 0.0) - r3).abs() < 1e-8 * k_squared);
+            assert!(r3.abs() < 0.03 / (r * r), "R3 = {r3} at r = {r}");
+        }
+    }
+
+    #[test]
     fn test_hamiltonian_constraint_minkowski() {
         let mink = MinkowskiCartesian;
         let x = [0.0, 5.0, 3.0, 2.0];

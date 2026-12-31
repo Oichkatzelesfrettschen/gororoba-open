@@ -48,14 +48,13 @@ use std::f64::consts::PI;
 ///
 /// Encapsulates the algebraic constants that change with CD dimension:
 /// - `n_modes`: number of motif components = dim/2 - 1 (PG points)
-/// - `assessor_fraction`: ratio of primitive assessors to total ZDs
+/// - `assessor_fraction`: ratio of cross planes to their zero-divisor diagonals
 ///
-/// # Assessor fraction identity
+/// # Assessor fraction
 ///
-/// The assessor fraction is **identically 0.5** for all dim >= 16.
-/// Proof: each cross-assessor (i,j) generates exactly 2 zero-divisors
-/// (+ and - sign variants of diag(e_i +/- e_j)). Therefore
-/// `n_ZDs = 2 * n_assessors`, so `fraction = n_assessors / n_ZDs = 0.5`.
+/// A cross plane span(e_i, e_j) has i below dim/2, j above it and j - i different from dim/2. Where it divides zero,
+/// both diagonals e_i + e_j and e_i - e_j do, so the ratio is 1/2 by the way it counts; algebra_analysis counts the
+/// planes at 16, 32 and 64. From dim 32 on, planes inside one half divide zero too and are not in `n_ZDs`.
 ///
 /// # Algebraic statistics
 ///
@@ -81,8 +80,7 @@ pub struct CdDimensionParams {
     pub cd_dim: usize,
     /// Number of harmonic modes = motif components from PG(n-2,2).
     pub n_modes: usize,
-    /// Assessor fraction: primitive assessors / total ZDs.
-    /// Known to be 0.5 at D=16; conjectured constant for D >= 16.
+    /// Cross planes that divide zero over their zero-divisor diagonals.
     pub assessor_fraction: f64,
 }
 
@@ -90,7 +88,7 @@ impl CdDimensionParams {
     /// Create params for a given CD dimension.
     ///
     /// Uses the formula n_modes = dim/2 - 1 (from PG correspondence, C-444).
-    /// Assessor fraction defaults to 0.5 (verified at D=16, conjectured universal).
+    /// The assessor fraction is 0.5.
     pub fn new(cd_dim: usize) -> Self {
         assert!(
             cd_dim >= 16 && cd_dim.is_power_of_two(),

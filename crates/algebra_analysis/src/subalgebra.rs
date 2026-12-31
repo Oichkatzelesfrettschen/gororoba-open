@@ -902,53 +902,34 @@ mod tests {
 
     #[test]
     fn test_intersection_matrix() {
-        let enumeration = enumerate_octonion_subalgebras(16);
-        let matrix = intersection_matrix(&enumeration);
-        let n = enumeration.subalgebras.len();
-
-        // Diagonal should be 8
-        for (i, row) in matrix.iter().enumerate().take(n) {
-            assert_eq!(row[i], 8);
-        }
-
-        // Off-diagonal: report distribution of intersection sizes
-        let mut size_counts: HashMap<usize, usize> = HashMap::new();
-        for (i, row) in matrix.iter().enumerate().take(n) {
-            for &val in row.iter().skip(i + 1).take(n - i - 1) {
-                *size_counts.entry(val).or_insert(0) += 1;
+        let matrix = intersection_matrix(&enumerate_octonion_subalgebras(16));
+        assert_eq!(matrix.len(), 15);
+        for (i, row) in matrix.iter().enumerate() {
+            for (j, &shared) in row.iter().enumerate() {
+                assert_eq!(shared, if i == j { 8 } else { 4 });
             }
-        }
-
-        eprintln!("Intersection size distribution:");
-        let mut sizes: Vec<usize> = size_counts.keys().copied().collect();
-        sizes.sort_unstable();
-        for size in &sizes {
-            eprintln!("  size {}: {} pairs", size, size_counts[size]);
         }
     }
 
     #[test]
     fn test_cross_subalgebra_associator() {
-        let enumeration = enumerate_octonion_subalgebras(16);
-
-        // Standard octonion vs a non-standard subalgebra
-        let standard = &enumeration
-            .subalgebras
-            .iter()
-            .find(|s| s.indices == [0, 1, 2, 3, 4, 5, 6, 7])
-            .unwrap();
-
-        eprintln!("Cross-subalgebra associator norms vs standard octonion:");
-        for (idx, sub) in enumeration.subalgebras.iter().enumerate() {
-            if sub.indices == [0, 1, 2, 3, 4, 5, 6, 7] {
-                continue;
+        // The mean over the 48 triples of an ordered pair, times 48. It is 1 for each pair with the standard octonions
+        // and takes four further values, so the pairs are not alike.
+        let subalgebras = enumerate_octonion_subalgebras(16).subalgebras;
+        let mut totals = std::collections::BTreeMap::new();
+        for a in &subalgebras {
+            for b in subalgebras.iter().filter(|b| b.indices != a.indices) {
+                let (mean, _, _, count) = cross_subalgebra_associator(16, a, b);
+                let total = (mean * count as f64).round() as usize;
+                let standard = [a, b].iter().any(|s| s.indices[7] == 7);
+                assert!(count == 48 && (!standard || total == 48));
+                *totals.entry(total).or_insert(0) += 1;
             }
-            let (mean, min, max, count) = cross_subalgebra_associator(16, standard, sub);
-            eprintln!(
-                "  sub[{}] {:?}: mean={:.4}, min={:.4}, max={:.4}, n={}",
-                idx, sub.indices, mean, min, max, count
-            );
         }
+        assert_eq!(
+            totals,
+            [(48, 28), (64, 42), (72, 84), (80, 42), (96, 14)].into()
+        );
     }
 
     #[test]

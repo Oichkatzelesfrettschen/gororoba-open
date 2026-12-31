@@ -313,8 +313,7 @@ mod tests {
                     iso.r2
                 );
             }
-            (None, None) => {} // Both fail (acceptable)
-            _ => panic!("zero-coupling homotopy and isotropic should both succeed or both fail"),
+            _ => panic!("zero-coupling homotopy and isotropic should both succeed"),
         }
     }
 
@@ -375,6 +374,10 @@ mod tests {
             coupling_max: 0.005,
             n_steps: 10,
         });
+        assert!(
+            result.stable.contains(&true),
+            "the sweep holds a stable solution"
+        );
         for (i, (&is_stable, sol)) in result.stable.iter().zip(&result.solutions).enumerate() {
             if is_stable {
                 assert!(

@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_key = "c-120-refuted"
+source_claim_id = "C-120"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Compute the kernel of every diagonal zero divisor at dimension 32. Observed: dimension 8 for 84 planes, 12 for 126 and 4 for 84."
+proposed_claim_status = "Refuted"
+rationale = "dim/4 holds for the planes lifted from the sedenions and for the planes inside the upper half, and fails for the 210 planes across the halves."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+expected_source_state_sha256 = "3456d0541bf7d0ef7b8b9507b678fcf997103f7d5a96319152edccbb127762a1"
+expected_claim_id_max = 1835
+
+[[successor]]
+proposal_key = "c-120-successor"
+statement = "The kernel of a diagonal zero divisor e_i + e_j lifted from the sedenions has dimension dim/4 at 16, 32, 64 and 128. At dimension 32 there are 294 planes whose diagonals divide zero: 42 with both units below 16 and 42 with both at 16 or above, each with a kernel of dimension 8, and 210 across the halves, 84 with a kernel of dimension 4 and 126 with one of dimension 12."
+initial_status = "Verified"
+source_or_implementation_boundary = "Diagonals e_i + e_j of the standard doubling: the 42 sedenion planes at dimensions 16 to 128, and every plane at dimension 32."
+required_falsifier = "A lifted plane whose kernel is not dim/4, or another table at dimension 32."
+where_stated = ["`src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"
