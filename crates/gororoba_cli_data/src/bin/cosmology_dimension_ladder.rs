@@ -1186,6 +1186,7 @@ mod tests {
         assert_eq!(point(""), None);
         assert_eq!(point("NaN"), None);
         let dated = point("60000").expect("dated");
-        assert_eq!((dated[2], dated[4], dated[7]), (3.0, 2.0, 3.0));
+        // MJD 60000 is day 19413 since 1970.
+        assert_eq!((dated[2], dated[4], dated[7]), (0.97065, 2.0, 3.0));
     }
 }
