@@ -24,22 +24,19 @@ struct ExpectedSourceIdentity {
 const EXPECTED_SOURCE_IDENTITIES: [ExpectedSourceIdentity; 3] = [
     ExpectedSourceIdentity {
         source_id: "RIINFO-AU-JOHNSON",
-        source_path:
-            "data/output/audit/casimir-optics-discrimination/sources/au-Johnson.yml",
+        source_path: "data/output/audit/casimir-optics-discrimination/sources/au-Johnson.yml",
         source_sha256: "9f4bdab6bd49f7c6a1c48b5fb5482c7448caf4b6de39594a34ecd66dcf592774",
         underlying_doi: "10.1103/PhysRevB.6.4370",
     },
     ExpectedSourceIdentity {
         source_id: "RIINFO-AU-OLMON-EVAPORATED",
-        source_path:
-            "data/output/audit/casimir-optics-discrimination/sources/au-Olmon-ev.yml",
+        source_path: "data/output/audit/casimir-optics-discrimination/sources/au-Olmon-ev.yml",
         source_sha256: "be778621e6491fc4e2db6eee400fb329d44ada2b987f7bfd2e219c83fe32a338",
         underlying_doi: "10.1103/PhysRevB.86.235147",
     },
     ExpectedSourceIdentity {
         source_id: "RIINFO-AU-MCPEAK",
-        source_path:
-            "data/output/audit/casimir-optics-discrimination/sources/au-McPeak.yml",
+        source_path: "data/output/audit/casimir-optics-discrimination/sources/au-McPeak.yml",
         source_sha256: "d104232ae43a9b04f978552a7e3dbc448962163e48a023ecca38764eca55e82d",
         underlying_doi: "10.1021/ph5004237",
     },
@@ -49,8 +46,7 @@ const EXPECTED_FORMULA: &str = "Au";
 const EXPECTED_DATABASE_ID: &str = "refractiveindex-info";
 const EXPECTED_DATABASE_COMMIT: &str = "c5c2f188e848453def5970e347399d653df2ffc2";
 const EXPECTED_DATABASE_LICENSE: &str = "CC0-1.0";
-const EXPECTED_DATABASE_LICENSE_PATH: &str =
-    "data/output/audit/casimir-optics-discrimination/sources/refractiveindex-info-database-license.txt";
+const EXPECTED_DATABASE_LICENSE_PATH: &str = "data/output/audit/casimir-optics-discrimination/sources/refractiveindex-info-database-license.txt";
 const EXPECTED_DATABASE_LICENSE_SHA256: &str =
     "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673";
 
@@ -117,9 +113,17 @@ impl GoldOpticalCandidateCatalog {
             ));
         }
         for (field, observed, expected) in [
-            ("material_id", self.material_id.as_str(), EXPECTED_MATERIAL_ID),
+            (
+                "material_id",
+                self.material_id.as_str(),
+                EXPECTED_MATERIAL_ID,
+            ),
             ("formula", self.formula.as_str(), EXPECTED_FORMULA),
-            ("database_id", self.database_id.as_str(), EXPECTED_DATABASE_ID),
+            (
+                "database_id",
+                self.database_id.as_str(),
+                EXPECTED_DATABASE_ID,
+            ),
             (
                 "database_commit",
                 self.database_commit.as_str(),
@@ -239,19 +243,13 @@ impl GoldOpticalCandidate {
         if self.source_path != expected_source.source_path {
             return Err(format!(
                 "candidate {} source {} path mismatch: expected {}, observed {}",
-                self.dataset_id,
-                self.source_id,
-                expected_source.source_path,
-                self.source_path
+                self.dataset_id, self.source_id, expected_source.source_path, self.source_path
             ));
         }
         if self.source_sha256 != expected_source.source_sha256 {
             return Err(format!(
                 "candidate {} source {} SHA-256 identity mismatch: expected {}, observed {}",
-                self.dataset_id,
-                self.source_id,
-                expected_source.source_sha256,
-                self.source_sha256
+                self.dataset_id, self.source_id, expected_source.source_sha256, self.source_sha256
             ));
         }
         if self.underlying_doi != expected_source.underlying_doi {
@@ -755,11 +753,7 @@ mod tests {
                 "1111111111111111111111111111111111111111",
                 EXPECTED_DATABASE_COMMIT,
             ),
-            (
-                "database_license",
-                "MIT",
-                EXPECTED_DATABASE_LICENSE,
-            ),
+            ("database_license", "MIT", EXPECTED_DATABASE_LICENSE),
         ] {
             let mut catalog = GoldOpticalCandidateCatalog::load().unwrap();
             match field {
@@ -861,7 +855,9 @@ mod tests {
         let repository_root = repo_root::resolve!();
         let original_license = repository_root.join(EXPECTED_DATABASE_LICENSE_PATH);
         let temporary_repository = tempfile::tempdir().unwrap();
-        let linked_license = temporary_repository.path().join(EXPECTED_DATABASE_LICENSE_PATH);
+        let linked_license = temporary_repository
+            .path()
+            .join(EXPECTED_DATABASE_LICENSE_PATH);
         fs::create_dir_all(linked_license.parent().unwrap()).unwrap();
         symlink(&original_license, &linked_license).unwrap();
 

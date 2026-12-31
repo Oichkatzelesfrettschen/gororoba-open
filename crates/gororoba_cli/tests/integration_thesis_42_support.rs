@@ -45,7 +45,13 @@ fn repo_root() -> PathBuf {
 fn run_binary(output_dir: &str) -> Output {
     Command::new(binary_path())
         .current_dir(repo_root())
-        .args(["42-support", "--output-dir", output_dir, "--theta-steps", "8"])
+        .args([
+            "42-support",
+            "--output-dir",
+            output_dir,
+            "--theta-steps",
+            "8",
+        ])
         .output()
         .expect("failed to run thesis 42-support")
 }

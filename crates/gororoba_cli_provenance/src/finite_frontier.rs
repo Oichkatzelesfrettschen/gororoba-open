@@ -416,8 +416,7 @@ fn verify_document(document: &FrontierDocument) -> Result<FiniteFrontierReport> 
         } else {
             "closed"
         };
-        if expected_ids.contains(row.frontier_id.as_str())
-            && row.completion_state != expected_state
+        if expected_ids.contains(row.frontier_id.as_str()) && row.completion_state != expected_state
         {
             diagnostics.push(format!(
                 "row {} has state {:?}, expected {:?}",
@@ -486,7 +485,8 @@ fn verify_document(document: &FrontierDocument) -> Result<FiniteFrontierReport> 
                 }
                 match (expected_identity, row.next_action.as_deref()) {
                     (Some((_, expected_action_sha256, _)), Some(action))
-                        if sha256_hex(action) != *expected_action_sha256 => {
+                        if sha256_hex(action) != *expected_action_sha256 =>
+                    {
                         diagnostics.push(format!(
                             "open row {} next_action identity mismatch",
                             row.frontier_id
@@ -701,7 +701,10 @@ mod tests {
         );
         assert_eq!(report.open_count, EXPECTED_OPEN_FRONTIER_IDS.len());
         assert_eq!(report.declared_keys.len(), EXPECTED_FRONTIER_IDS.len());
-        assert_eq!(report.residual_actions.len(), EXPECTED_OPEN_FRONTIER_IDS.len());
+        assert_eq!(
+            report.residual_actions.len(),
+            EXPECTED_OPEN_FRONTIER_IDS.len()
+        );
     }
 
     #[test]
