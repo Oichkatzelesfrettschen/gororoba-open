@@ -49,7 +49,8 @@ impl ExpectationInterval {
     /// # Errors
     /// Returns `CompatibilityError::Interval` outside the stated domain.
     pub fn new(lower: f64, upper: f64) -> Result<Self, CompatibilityError> {
-        if !lower.is_finite() || !upper.is_finite() || lower < -1.0 || upper > 1.0 || lower > upper {
+        if !lower.is_finite() || !upper.is_finite() || lower < -1.0 || upper > 1.0 || lower > upper
+        {
             return Err(CompatibilityError::Interval);
         }
         Ok(Self { lower, upper })
@@ -170,7 +171,10 @@ pub fn constrained_xy(
     y_zeros: u64,
     y_shots: u64,
 ) -> Result<TransverseEstimate, CompatibilityError> {
-    let raw = [expectation(x_zeros, x_shots)?, expectation(y_zeros, y_shots)?];
+    let raw = [
+        expectation(x_zeros, x_shots)?,
+        expectation(y_zeros, y_shots)?,
+    ];
     if raw[0].hypot(raw[1]) <= 1.0 {
         return Ok(TransverseEstimate {
             raw,

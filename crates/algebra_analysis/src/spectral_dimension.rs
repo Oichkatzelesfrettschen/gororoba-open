@@ -82,19 +82,20 @@ pub fn evaluate_heat_trace(
     if !base.is_finite() {
         return Err(HeatTraceError::NumericalOverflow);
     }
-    let (sum, moment) = eigenvalues.iter().filter(keep).fold(
-        (0.0_f64, 0.0_f64),
-        |(sum, moment), &eigenvalue| {
-            let exponent = (eigenvalue - minimum) * t;
-            if exponent.is_infinite() {
-                // lim x exp(-x) = 0; never evaluate infinity times zero.
-                (sum, moment)
-            } else {
-                let weight = (-exponent).exp();
-                (sum + weight, moment + exponent * weight)
-            }
-        },
-    );
+    let (sum, moment) =
+        eigenvalues
+            .iter()
+            .filter(keep)
+            .fold((0.0_f64, 0.0_f64), |(sum, moment), &eigenvalue| {
+                let exponent = (eigenvalue - minimum) * t;
+                if exponent.is_infinite() {
+                    // lim x exp(-x) = 0; never evaluate infinity times zero.
+                    (sum, moment)
+                } else {
+                    let weight = (-exponent).exp();
+                    (sum + weight, moment + exponent * weight)
+                }
+            });
     let log_probability = -base + sum.ln() - (retained_modes as f64).ln();
     let spectral_dimension = 2.0 * (base + moment / sum);
     if !log_probability.is_finite() || !spectral_dimension.is_finite() {
@@ -182,7 +183,9 @@ pub fn build_graph_laplacian(graph: &UnGraph<(), ()>) -> DMatrix<f64> {
         .collect();
     let mut laplacian = DMatrix::zeros(indices.len(), indices.len());
     for edge in graph.edge_indices() {
-        let (u, v) = graph.edge_endpoints(edge).expect("existing edge has endpoints");
+        let (u, v) = graph
+            .edge_endpoints(edge)
+            .expect("existing edge has endpoints");
         let (i, j) = (indices[&u], indices[&v]);
         laplacian[(i, i)] += 1.0;
         laplacian[(j, j)] += 1.0;
@@ -215,7 +218,10 @@ pub fn build_laplacian_from_component(component: &MotifComponent) -> DMatrix<f64
 /// # Panics
 /// Panics if epsilon is negative/non-finite or an eigenvalue is non-finite.
 pub fn clamp_zero_eigenvalues(eigenvalues: &mut [f64], epsilon: f64) {
-    assert!(epsilon.is_finite() && epsilon >= 0.0, "invalid clamp tolerance");
+    assert!(
+        epsilon.is_finite() && epsilon >= 0.0,
+        "invalid clamp tolerance"
+    );
     for eigenvalue in eigenvalues {
         assert!(eigenvalue.is_finite(), "non-finite eigenvalue");
         if eigenvalue.abs() <= epsilon {
@@ -252,18 +258,23 @@ pub fn geom_linspace(t_min: f64, t_max: f64, n: usize) -> Vec<f64> {
 ///
 /// # Panics
 /// Panics on invalid window/order, non-finite values or nonuniform abscissae.
-pub fn savitzky_golay_smooth(
-    data: &[(f64, f64)],
-    window: usize,
-    order: usize,
-) -> Vec<(f64, f64)> {
-    assert!(window >= 3 && window % 2 == 1 && order < window, "invalid smoothing window");
-    assert!(data.iter().all(|(x, y)| x.is_finite() && y.is_finite()), "non-finite data");
+pub fn savitzky_golay_smooth(data: &[(f64, f64)], window: usize, order: usize) -> Vec<(f64, f64)> {
+    assert!(
+        window >= 3 && window % 2 == 1 && order < window,
+        "invalid smoothing window"
+    );
+    assert!(
+        data.iter().all(|(x, y)| x.is_finite() && y.is_finite()),
+        "non-finite data"
+    );
     if data.len() < window {
         return data.to_vec();
     }
     let spacing = data[1].0 - data[0].0;
-    assert!(spacing > 0.0 && spacing.is_finite(), "invalid abscissa spacing");
+    assert!(
+        spacing > 0.0 && spacing.is_finite(),
+        "invalid abscissa spacing"
+    );
     assert!(
         data.windows(2).all(|pair| {
             let actual = pair[1].0 - pair[0].0;
@@ -350,7 +361,10 @@ pub fn extract_plateau(curve: &[(f64, f64)], threshold: f64) -> Option<PlateauFi
         return None;
     }
     let selected = &curve[best_start..best_start + best_length];
-    let scale = selected.iter().map(|(_, y)| y.abs()).fold(0.0_f64, f64::max);
+    let scale = selected
+        .iter()
+        .map(|(_, y)| y.abs())
+        .fold(0.0_f64, f64::max);
     let (mean, score) = if scale == 0.0 {
         (0.0, 1.0)
     } else {
@@ -360,7 +374,11 @@ pub fn extract_plateau(curve: &[(f64, f64)], threshold: f64) -> Option<PlateauFi
             .map(|(_, y)| (y / scale - scaled_mean).powi(2))
             .sum::<f64>()
             / best_length as f64;
-        let score = if scaled_mean == 0.0 { 0.0 } else { (1.0 - variance.sqrt() / scaled_mean.abs()).max(0.0) };
+        let score = if scaled_mean == 0.0 {
+            0.0
+        } else {
+            (1.0 - variance.sqrt() / scaled_mean.abs()).max(0.0)
+        };
         (scale * scaled_mean, score)
     };
     Some(PlateauFit {
@@ -383,10 +401,17 @@ pub fn zd_laplacian_eigenvalues(dim: usize) -> Vec<f64> {
     eigenvalues
 }
 
-pub fn analyze_single_dimension(dim: usize, t_min: f64, t_max: f64, n_points: usize) -> DimensionResult {
+pub fn analyze_single_dimension(
+    dim: usize,
+    t_min: f64,
+    t_max: f64,
+    n_points: usize,
+) -> DimensionResult {
     let components = motif_components_for_cross_assessors(dim);
     let n_components = components.len();
-    let nodes_per_component = components.first().map_or(0, |component| component.nodes.len());
+    let nodes_per_component = components
+        .first()
+        .map_or(0, |component| component.nodes.len());
     let eigenvalues = zd_laplacian_eigenvalues(dim);
     let curve = if eigenvalues.is_empty() {
         Vec::new()
@@ -395,12 +420,27 @@ pub fn analyze_single_dimension(dim: usize, t_min: f64, t_max: f64, n_points: us
     };
     let threshold = if nodes_per_component <= 10 { 0.5 } else { 0.2 };
     let plateau = extract_plateau(&curve, threshold);
-    DimensionResult { cd_dim: dim, n_components, nodes_per_component, curve, plateau, eigenvalues }
+    DimensionResult {
+        cd_dim: dim,
+        n_components,
+        nodes_per_component,
+        curve,
+        plateau,
+        eigenvalues,
+    }
 }
 
-pub fn dimensional_flow_analysis(dims: &[usize], t_min: f64, t_max: f64, n_points: usize) -> DimensionalFlowResult {
+pub fn dimensional_flow_analysis(
+    dims: &[usize],
+    t_min: f64,
+    t_max: f64,
+    n_points: usize,
+) -> DimensionalFlowResult {
     DimensionalFlowResult {
-        dimensions: dims.iter().map(|&dim| analyze_single_dimension(dim, t_min, t_max, n_points)).collect(),
+        dimensions: dims
+            .iter()
+            .map(|&dim| analyze_single_dimension(dim, t_min, t_max, n_points))
+            .collect(),
     }
 }
 
@@ -419,29 +459,43 @@ pub struct SpectralGapResult {
 
 /// Smallest positive eigenvalue, independent of input ordering; zero if absent.
 pub fn spectral_gap(eigenvalues: &[f64]) -> f64 {
-    eigenvalues.iter().copied().filter(|&x| x > 0.0).min_by(f64::total_cmp).unwrap_or(0.0)
+    eigenvalues
+        .iter()
+        .copied()
+        .filter(|&x| x > 0.0)
+        .min_by(f64::total_cmp)
+        .unwrap_or(0.0)
 }
 
 pub fn spectral_gap_census(dims: &[usize]) -> Vec<SpectralGapResult> {
-    dims.iter().map(|&dim| {
-        let components = motif_components_for_cross_assessors(dim);
-        let nodes_per_component = components.first().map_or(0, |component| component.nodes.len());
-        let mut eigenvalues = zd_laplacian_eigenvalues(dim);
-        eigenvalues.retain(|&value| value > 0.0);
-        let lambda_2 = spectral_gap(&eigenvalues);
-        let lambda_max = eigenvalues.iter().copied().fold(0.0_f64, f64::max);
-        let gap_ratio = if lambda_max > 0.0 { lambda_2 / lambda_max } else { 0.0 };
-        SpectralGapResult {
-            cd_dim: dim,
-            n_components: components.len(),
-            nodes_per_component,
-            lambda_2,
-            lambda_max,
-            gap_ratio,
-            is_expander: nodes_per_component > 0 && gap_ratio > 1.0 / (2.0 * nodes_per_component as f64),
-            eigenvalues,
-        }
-    }).collect()
+    dims.iter()
+        .map(|&dim| {
+            let components = motif_components_for_cross_assessors(dim);
+            let nodes_per_component = components
+                .first()
+                .map_or(0, |component| component.nodes.len());
+            let mut eigenvalues = zd_laplacian_eigenvalues(dim);
+            eigenvalues.retain(|&value| value > 0.0);
+            let lambda_2 = spectral_gap(&eigenvalues);
+            let lambda_max = eigenvalues.iter().copied().fold(0.0_f64, f64::max);
+            let gap_ratio = if lambda_max > 0.0 {
+                lambda_2 / lambda_max
+            } else {
+                0.0
+            };
+            SpectralGapResult {
+                cd_dim: dim,
+                n_components: components.len(),
+                nodes_per_component,
+                lambda_2,
+                lambda_max,
+                gap_ratio,
+                is_expander: nodes_per_component > 0
+                    && gap_ratio > 1.0 / (2.0 * nodes_per_component as f64),
+                eigenvalues,
+            }
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -452,7 +506,9 @@ mod tests {
         let mut graph = UnGraph::new_undirected();
         let nodes: Vec<_> = (0..n).map(|_| graph.add_node(())).collect();
         for i in 0..n {
-            for j in i + 1..n { graph.add_edge(nodes[i], nodes[j], ()); }
+            for j in i + 1..n {
+                graph.add_edge(nodes[i], nodes[j], ());
+            }
         }
         graph
     }
@@ -463,7 +519,10 @@ mod tests {
             let result = evaluate_heat_trace(&[0.0, 2.0], t, HeatTraceConvention::Full).unwrap();
             let exponential = (-2.0 * t).exp();
             assert!((result.probability - (1.0 + exponential) / 2.0).abs() < 1e-14);
-            assert!((result.spectral_dimension - 4.0 * t * exponential / (1.0 + exponential)).abs() < 1e-14);
+            assert!(
+                (result.spectral_dimension - 4.0 * t * exponential / (1.0 + exponential)).abs()
+                    < 1e-14
+            );
             assert_eq!(result.zero_modes, 1);
         }
     }
@@ -479,32 +538,49 @@ mod tests {
 
     #[test]
     fn disconnected_limit_and_isolated_vertices() {
-        let result = evaluate_heat_trace(&[0.0, 0.0, 2.0, 3.0], 1e6, HeatTraceConvention::Full).unwrap();
+        let result =
+            evaluate_heat_trace(&[0.0, 0.0, 2.0, 3.0], 1e6, HeatTraceConvention::Full).unwrap();
         assert!((result.probability - 0.5).abs() < 1e-14);
         assert_eq!(result.spectral_dimension, 0.0);
         let isolated = evaluate_heat_trace(&[0.0, 0.0], 1e300, HeatTraceConvention::Full).unwrap();
         assert_eq!(isolated.probability, 1.0);
         assert_eq!(isolated.spectral_dimension, 0.0);
-        assert_eq!(positive_mode_relaxation_trace(&[0.0], 1.0), Err(HeatTraceError::NoPositiveModes));
+        assert_eq!(
+            positive_mode_relaxation_trace(&[0.0], 1.0),
+            Err(HeatTraceError::NoPositiveModes)
+        );
     }
 
     #[test]
     fn invalid_spectrum_and_time_are_refused() {
         for spectrum in [&[-1.0][..], &[f64::NAN][..], &[f64::INFINITY][..]] {
-            assert_eq!(evaluate_heat_trace(spectrum, 1.0, HeatTraceConvention::Full), Err(HeatTraceError::InvalidSpectrum));
+            assert_eq!(
+                evaluate_heat_trace(spectrum, 1.0, HeatTraceConvention::Full),
+                Err(HeatTraceError::InvalidSpectrum)
+            );
         }
-        assert_eq!(evaluate_heat_trace(&[], 1.0, HeatTraceConvention::Full), Err(HeatTraceError::EmptySpectrum));
+        assert_eq!(
+            evaluate_heat_trace(&[], 1.0, HeatTraceConvention::Full),
+            Err(HeatTraceError::EmptySpectrum)
+        );
         for t in [-1.0, f64::NAN, f64::INFINITY] {
-            assert_eq!(evaluate_heat_trace(&[0.0], t, HeatTraceConvention::Full), Err(HeatTraceError::InvalidTime));
+            assert_eq!(
+                evaluate_heat_trace(&[0.0], t, HeatTraceConvention::Full),
+                Err(HeatTraceError::InvalidTime)
+            );
         }
     }
 
     #[test]
     fn overflowing_positive_exponents_have_zero_weight() {
-        let result = evaluate_heat_trace(&[0.0, f64::MAX], f64::MAX, HeatTraceConvention::Full).unwrap();
+        let result =
+            evaluate_heat_trace(&[0.0, f64::MAX], f64::MAX, HeatTraceConvention::Full).unwrap();
         assert!((result.probability - 0.5).abs() < 1e-14);
         assert_eq!(result.spectral_dimension, 0.0);
-        assert_eq!(positive_mode_relaxation_trace(&[f64::MAX], f64::MAX), Err(HeatTraceError::NumericalOverflow));
+        assert_eq!(
+            positive_mode_relaxation_trace(&[f64::MAX], f64::MAX),
+            Err(HeatTraceError::NumericalOverflow)
+        );
     }
 
     #[test]
@@ -528,12 +604,21 @@ mod tests {
     #[test]
     fn cycle_has_intermediate_one_dimensional_window() {
         let n = 100;
-        let spectrum: Vec<_> = (0..n).map(|k| 2.0 - 2.0 * (std::f64::consts::TAU * k as f64 / n as f64).cos()).collect();
+        let spectrum: Vec<_> = (0..n)
+            .map(|k| 2.0 - 2.0 * (std::f64::consts::TAU * k as f64 / n as f64).cos())
+            .collect();
         for t in [20.0, 30.0, 50.0] {
-            let dimension = evaluate_heat_trace(&spectrum, t, HeatTraceConvention::Full).unwrap().spectral_dimension;
+            let dimension = evaluate_heat_trace(&spectrum, t, HeatTraceConvention::Full)
+                .unwrap()
+                .spectral_dimension;
             assert!((dimension - 1.0).abs() < 0.02);
         }
-        assert!(evaluate_heat_trace(&spectrum, 1e6, HeatTraceConvention::Full).unwrap().spectral_dimension < 1e-20);
+        assert!(
+            evaluate_heat_trace(&spectrum, 1e6, HeatTraceConvention::Full)
+                .unwrap()
+                .spectral_dimension
+                < 1e-20
+        );
     }
 
     #[test]
@@ -568,9 +653,13 @@ mod tests {
     #[test]
     fn smoothing_preserves_polynomials() {
         for degree in 0_i32..=3 {
-            let data: Vec<_> = (0..30).map(|i| (i as f64, (i as f64 / 30.0).powi(degree))).collect();
+            let data: Vec<_> = (0..30)
+                .map(|i| (i as f64, (i as f64 / 30.0).powi(degree)))
+                .collect();
             let smooth = savitzky_golay_smooth(&data, 7, 3);
-            for (a, b) in data.iter().zip(smooth) { assert!((a.1 - b.1).abs() < 1e-12); }
+            for (a, b) in data.iter().zip(smooth) {
+                assert!((a.1 - b.1).abs() < 1e-12);
+            }
         }
     }
 

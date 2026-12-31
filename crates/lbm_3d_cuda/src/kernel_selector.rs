@@ -404,7 +404,8 @@ mod tests {
             assert_eq!(selection.cells_per_thread, dispatch.cells_per_thread);
         }
 
-        let high_accuracy = select_optimal_kernel((128, 128, 128), PrecisionRequirement::HighAccuracy);
+        let high_accuracy =
+            select_optimal_kernel((128, 128, 128), PrecisionRequirement::HighAccuracy);
         assert!(!high_accuracy.dispatch.init_takes_tau);
         assert!(high_accuracy.dispatch.tau_is_inverse);
     }

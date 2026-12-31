@@ -93,8 +93,15 @@ fn workspace_scope_partitions_into_one_exact_package_set() {
     );
     let first = run_sharder(temp.path(), "--workspace");
     let second = run_sharder(temp.path(), "--workspace");
-    assert!(first.status.success(), "{}", String::from_utf8_lossy(&first.stderr));
-    assert_eq!(first.stdout, second.stdout, "shard assignment must be deterministic");
+    assert!(
+        first.status.success(),
+        "{}",
+        String::from_utf8_lossy(&first.stderr)
+    );
+    assert_eq!(
+        first.stdout, second.stdout,
+        "shard assignment must be deterministic"
+    );
 
     let matrix: Value = serde_json::from_slice(&first.stdout).unwrap();
     let entries = matrix["include"].as_array().unwrap();
@@ -124,20 +131,25 @@ fn target_shards_cover_every_declared_target_exactly_once() {
     let temp = tempfile::tempdir().unwrap();
     write_workspace(temp.path(), &[("crates/physics", "physics")]);
     std::fs::create_dir_all(temp.path().join("crates/physics/tests")).unwrap();
-    std::fs::create_dir_all(temp.path().join("crates/physics/examples/directory_example"))
-        .unwrap();
+    std::fs::create_dir_all(
+        temp.path()
+            .join("crates/physics/examples/directory_example"),
+    )
+    .unwrap();
     std::fs::write(
         temp.path().join("crates/physics/tests/automatic_test.rs"),
         "",
     )
     .unwrap();
     std::fs::write(
-        temp.path().join("crates/physics/examples/automatic_example.rs"),
+        temp.path()
+            .join("crates/physics/examples/automatic_example.rs"),
         "",
     )
     .unwrap();
     std::fs::write(
-        temp.path().join("crates/physics/examples/feature-example.rs"),
+        temp.path()
+            .join("crates/physics/examples/feature-example.rs"),
         "",
     )
     .unwrap();
@@ -287,7 +299,10 @@ fn multiple_target_shard_packages_cover_each_package_and_binary_once() {
     }
     assert_eq!(
         observed_libraries,
-        ["data", "physics"].into_iter().map(str::to_string).collect()
+        ["data", "physics"]
+            .into_iter()
+            .map(str::to_string)
+            .collect()
     );
     assert_eq!(
         observed_binaries,
@@ -478,11 +493,18 @@ fn missing_member_manifest_mutation_is_rejected() {
 fn bin_only_package_takes_a_row_without_lib() {
     let directory = tempfile::tempdir().unwrap();
     let root = directory.path();
-    write_workspace(root, &[("alpha", "alpha"), ("heavy", "heavy"), ("tool", "tool")]);
+    write_workspace(
+        root,
+        &[("alpha", "alpha"), ("heavy", "heavy"), ("tool", "tool")],
+    );
     std::fs::remove_file(root.join("tool/src/lib.rs")).unwrap();
     std::fs::write(root.join("tool/src/main.rs"), "fn main() {}\n").unwrap();
     let output = run_sharder(root, "-p alpha -p tool");
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     let matrix: Value = serde_json::from_slice(&output.stdout).unwrap();
     let rows = matrix["include"].as_array().unwrap();
     let row_for = |package: &str| {
@@ -490,7 +512,13 @@ fn bin_only_package_takes_a_row_without_lib() {
             .find(|row| packages_from_scope(row["rust_scope"].as_str().unwrap()).contains(&package))
             .unwrap_or_else(|| panic!("no row tests {package}"))
     };
-    assert_eq!(row_for("alpha")["cargo_target_args"], "--lib --bins --tests --examples");
-    assert_eq!(row_for("tool")["cargo_target_args"], "--bins --tests --examples");
+    assert_eq!(
+        row_for("alpha")["cargo_target_args"],
+        "--lib --bins --tests --examples"
+    );
+    assert_eq!(
+        row_for("tool")["cargo_target_args"],
+        "--bins --tests --examples"
+    );
     assert!(row_for("tool")["lane"].as_str().unwrap().ends_with("-bins"));
 }
