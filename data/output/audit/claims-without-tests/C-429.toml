@@ -1,0 +1,5 @@
+claim_id = "C-429"
+expected_statement = "Kerr black hole shadow asymmetry due to frame dragging (a=0.99) validated: analytic Bardeen shadow boundary shows D-shape with center offset > 0.1 from Schwarzschild symmetry, consistent with spin-induced frame dragging."
+expected_where_stated = "`crates/gr_core/src/kerr.rs`, `tests/test_kerr_shadow.py::test_high_spin_shadow_asymmetric`"
+statement = "The shadow of a Kerr black hole of spin 0.99, seen from the equator, has its center 2.3 to 2.4 M off the axis, on the retrograde side, and a half width below 0.9 of its half height, the D shape of Bardeen."
+where_stated = "`crates/gr_core/src/kerr.rs` (test_shadow_boundary_from_small_to_high_spin, test_impact_parameters_give_a_double_root, test_shadow_boundary_kerr_asymmetric)"

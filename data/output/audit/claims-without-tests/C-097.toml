@@ -1,0 +1,5 @@
+claim_id = "C-097"
+expected_statement = "Diagonal ZD interaction graph has exactly 3 distinct edge weights {0, 1, sqrt(2)} and decomposes into 14 connected components at threshold > 1."
+expected_where_stated = "`src/scripts/analysis/c097_zd_interaction_graph_audit.py`, `data/csv/c097_zd_interaction_graph_summary.csv`, `tests/test_c097_zd_interaction_graph_audit.py`, `data/csv/reggiani_standard_zero_divisors.csv`"
+statement = "The 84 zero divisors e_i + s e_j of the sedenions (1 <= i <= 7, 9 <= j <= 15, j - i other than 8, s = +1 or -1), scaled to norm 1, have products of norm 0, 1 or sqrt(2): 168, 3150 and 168 of the 3486 unordered pairs. The graph of the pairs with norm above 1 has 14 components of 6 elements."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_zero_divisor_product_graph_has_fourteen_parts), `data/csv/reggiani_standard_zero_divisors.csv`"

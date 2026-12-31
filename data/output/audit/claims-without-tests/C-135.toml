@@ -1,0 +1,5 @@
+claim_id = "C-135"
+expected_statement = "Power norms||x^n||= 1 EXACTLY (to machine precision) at ALL CD dimensions through 256 for ALL powers through x^16. Power-associativity perfectly preserves the norm."
+expected_where_stated = "`src/scripts/analysis/c135_power_norm_scaling_audit.py`, `data/csv/c135_power_norm_summary.csv`, `data/csv/c135_power_norm_by_dim_power.csv`, `tests/test_c135_power_norm_scaling_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BG_power_norm_scaling), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "|x^n| = |x|^n for right powers x^n with n up to 16 and for eight repeated squarings, at every Cayley-Dickson dimension from 2 to 256. The identity is checked in exact arithmetic modulo 2^61 - 1."
+where_stated = "`crates/cd_kernel/tests/cayley_dickson_identity_census.rs` (each_identity_holds_through_its_dimension_and_fails_beyond: power_norm)"

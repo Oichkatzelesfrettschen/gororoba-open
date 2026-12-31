@@ -1,0 +1,5 @@
+claim_id = "C-403"
+expected_statement = "Geometry from spectral data must be stated at spectral-triple strength (A,H,D_geom) or equivalent; eigenvalues alone are not sufficient in general due to isospectral non-uniqueness."
+expected_where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/SPECTRAL_TRIPLE_SCOPE.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `registry/bibliography.toml` (BIB-0338), `docs/physics/sedenion_standard_model.md`, `src/spectral/demo_pairs.py`, `tests/test_isospectral_nonisomorphic_pair.py`"
+statement = "The eigenvalues of an adjacency matrix do not fix the graph: the star with four rays and a square beside a lone vertex both have 2, 0, 0, 0, -2. A geometry read from spectral data therefore needs more than eigenvalues, such as the algebra and the operator of a spectral triple."
+where_stated = "`crates/algebra_analysis/src/spectrum_solvers.rs` (test_two_different_graphs_share_a_spectrum), `registry/bibliography.toml` (BIB-0338)"

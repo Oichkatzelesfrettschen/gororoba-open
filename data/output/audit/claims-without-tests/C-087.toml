@@ -1,0 +1,5 @@
+claim_id = "C-087"
+expected_statement = "A_inf=2 follows from statistical independence of (ab)c and a(bc)."
+expected_where_stated = "`src/scripts/analysis/c087_associator_independence_audit.py`, `data/csv/c087_associator_independence_summary.csv`, `tests/test_c087_associator_independence_audit.py`"
+statement = "For independent uniform unit vectors E|A(a,b,c)|^2 = 2 - 56/D^2 + 96/D^3 at D = 4 to 256, which tends to 2. The products (ab)c and a(bc) have mean square norm 1 each and mean inner product 28/D^2 - 48/D^3, so they become uncorrelated; independence is not needed and not shown."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), `data/csv/c087_associator_independence_summary.csv`"

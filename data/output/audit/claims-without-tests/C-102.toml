@@ -1,0 +1,5 @@
+claim_id = "C-102"
+expected_statement = "Alternativity ratio||A(x,x,y)||^2 /||A(x,y,z)||^2 converges to approximately 1/2 as dim -> infinity."
+expected_where_stated = "`src/scripts/analysis/c102_alt_ratio_convergence_audit.py`, `data/csv/c102_alt_ratio_summary.csv`, `data/csv/c102_alt_ratio_by_dim.csv`, `tests/test_c102_alt_ratio_convergence_audit.py`, legacy: v9 expZ, `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "The alternativity ratio E|A(x,x,y)|^2 / E|A(x,y,z)|^2 for independent uniform unit vectors tends to 1/2 from below: it is D(D-8) / (2(D+2)(D+6)), as C-122 states, 0.162 at D = 16 and 0.470 at 256."
+where_stated = "`data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt`, `data/output/audit/cayley-dickson-algebra-claims/figures.json`"

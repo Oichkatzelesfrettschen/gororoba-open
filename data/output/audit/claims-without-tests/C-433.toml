@@ -1,0 +1,5 @@
+claim_id = "C-433"
+expected_statement = "Hamiltonian Ray Equation solver (dT/ds = (grad_n - (T*grad_n)T)/n) implemented using 4th-order Runge-Kutta (RK4) for stable bending in high-gradient analogue-gravity media."
+expected_where_stated = "`crates/optics_core/src/grin.rs`, `tests/test_grin_solver.py`"
+statement = "The solver of the ray equation dT/ds = (grad n - (T . grad n) T)/n in grin.rs uses the fourth-order Runge-Kutta scheme. A ray in a homogeneous medium stays straight within 1e-6, a ray in a graded fiber bends toward the axis, and the direction keeps norm 1 within 1e-10. The order of convergence is not measured."
+where_stated = "`crates/optics_core/src/grin.rs` (test_homogeneous_straight_line, test_grin_fiber_bends_ray, test_direction_stays_normalized)"

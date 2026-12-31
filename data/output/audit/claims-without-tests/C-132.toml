@@ -1,0 +1,5 @@
+claim_id = "C-132"
+expected_statement = "The commutator norm||[a,b]||^2 -> 4.01 (||[a,b]||-> 2.0). Commutator is zero at dim=2 (commutative) and nonzero starting at dim=4. The limit satisfies||[a,b]||^2 = 2 *||A||^2 = 2 * 2 = 4."
+expected_where_stated = "`src/scripts/analysis/c132_commutator_norm_convergence_audit.py`, `data/csv/c132_commutator_norm_summary.csv`, `data/csv/c132_commutator_norm_by_dim.csv`, `tests/test_c132_commutator_norm_convergence_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BD_commutator_norm), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "For independent uniform unit vectors E|[a,b]|^2 = 4(D-1)(D-2)/D^2 at D = 2 to 256: 0 at 2, 1.5 at 4 and 3.95 at 256. It tends to 4 from below, so the root mean square of the commutator tends to 2 and its square to twice that of the associator."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_mean_square_commutator_from_basis_pairs), `data/output/audit/cayley-dickson-algebra-claims/figures.json`"
