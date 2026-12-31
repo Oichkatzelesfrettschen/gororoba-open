@@ -4708,7 +4708,7 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension.
+//! - Statement: Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension.
 //! - Where stated: `crates/algebra_analysis/src/boxkites/imbalance.rs` (compute_imbalance_ratio), `crates/algebra_analysis/src/boxkites/tests.rs` (test_compute_imbalance_ratio_dim32)
 //! - What would verify/refute it:
 //!
@@ -9621,7 +9621,7 @@
 //! - Status: `Verified`
 //! - Last verified:
 //! - Statement: The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each cross-assessor generates exactly 2 zero-divisors (+ and - sign variants), so n_ZDs = 2 * n_assessors, giving fraction = 0.5. This is an algebraic identity, not a coincidence.
-//! - Where stated: crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, test_cd_algebraic_statistics), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)
+//! - Where stated: crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, a constant), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)
 //! - What would verify/refute it:
 //!
 //! ## C-1342

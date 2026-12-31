@@ -23159,7 +23159,7 @@ id = "PRS-01287"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-588"
 claim_id = "C-588"
-assumptions = ["Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."]
+assumptions = ["Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."]
 obligations = ["Establish evidence-backed status for C-588."]
 derivation_steps = []
 decision_rule = ""

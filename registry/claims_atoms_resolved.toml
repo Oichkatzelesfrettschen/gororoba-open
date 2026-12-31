@@ -4658,7 +4658,7 @@ status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = ""
-where_stated = "crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, test_cd_algebraic_statistics), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)"
+where_stated = "crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, a constant), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)"
 verification_rule = ""
 where_stated_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/cosmology_core/src/harmonic_stacking.rs", "harmonic_stacking.rs"]
 verification_refs = []
@@ -15097,7 +15097,7 @@ cross_refs = []
 [[atom]]
 id = "CLA-1278"
 claim_id = "C-588"
-statement = "Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."
+statement = "Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
