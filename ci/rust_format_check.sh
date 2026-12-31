@@ -15,8 +15,8 @@ said=$(mktemp)
 trap 'rm -f "$said"' EXIT
 status=0
 listed=$(cargo fmt --all -- --check -l 2>"$said") || status=$?
-# rustfmt.toml sets two options for a nightly run, and the pinned toolchain warns of both for each crate.
-if grep -v "^Warning: can't set .*nightly channel[.]$" "$said" >&2 || { [ "$status" -ne 0 ] && [ -z "$listed" ]; }; then
+# The five pinned files are always listed, so an unreadable file shows only as an error line.
+if grep '^error' "$said" >&2 || { [ "$status" -ne 0 ] && [ -z "$listed" ]; }; then
     echo "ERROR: cargo fmt ended with status $status and did not read every file." >&2
     exit 1
 fi
