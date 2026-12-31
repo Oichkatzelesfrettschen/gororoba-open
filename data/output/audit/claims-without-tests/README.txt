@@ -37,9 +37,9 @@ Status Verified to Provisional:
 
 The 25 Verified claims whose Python tests left the repository
 
-Sixteen name a test, proof or figure that exists and say no more than it holds: C-027, C-030, C-031, C-039, C-043,
-C-087, C-090, C-102, C-128, C-129, C-130, C-135, C-411, C-425, C-432 and C-433. Five rest on a test added for them:
-C-097, C-123, C-132, C-403 and C-429. C-032, C-034 and C-103 are Provisional: no code of the repository reaches their
+Thirteen name a test that existed and say no more than it holds: C-030, C-031, C-039, C-043, C-087, C-090, C-128, C-130,
+C-135, C-411, C-425, C-432 and C-433. Seven rest on a test added for them: C-097, C-102, C-123, C-129, C-132, C-403 and
+C-429. C-027 names a proof alone; the zero and the critical mass follow from it by substitution. C-032, C-034 and C-103 are Provisional: no code of the repository reaches their
 statement. C-108 is Refuted: the ratio of the mean squares is D(D-8) / (2(D+2)(D+6)), below 1/2 at every dimension, and
 C-122 states it.
 

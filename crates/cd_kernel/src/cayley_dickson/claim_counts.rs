@@ -83,6 +83,49 @@ fn test_zero_divisor_product_graph_has_fourteen_parts() {
     assert_eq!(sizes, [6; 14]);
 }
 
+/// E|A(x,x,y)|^2 / E|A(x,y,z)|^2 for random unit vectors is near D(D-8) / (2(D+2)(D+6)).
+#[test]
+fn test_alternativity_ratio_of_random_units() {
+    let mut rng = ChaCha8Rng::seed_from_u64(7);
+    for dim in [8usize, 16, 128] {
+        let (mut twice, mut thrice) = (0.0, 0.0);
+        for _ in 0..1000 {
+            let [x, y, z] = std::array::from_fn(|_| random_unit_vec(dim, &mut rng));
+            twice += cd_norm_sq(&cd_associator(&x, &x, &y));
+            thrice += cd_norm_sq(&cd_associator(&x, &y, &z));
+        }
+        let d = dim as f64;
+        let expected = d * (d - 8.0) / (2.0 * (d + 2.0) * (d + 6.0));
+        let ratio = twice / thrice;
+        assert!(
+            (ratio - expected).abs() < 0.05 * expected + 1e-12,
+            "ratio {ratio}, not {expected} at {dim}"
+        );
+    }
+}
+
+/// The mean of |A(a,b,c)| for random unit vectors rises with D and its coefficient of variation falls.
+#[test]
+fn test_associator_norm_concentrates() {
+    let mut rng = ChaCha8Rng::seed_from_u64(11);
+    for (dim, mean, variation) in [(8usize, 1.09, 0.31), (64, 1.40, 0.12), (256, 1.41, 0.064)] {
+        let norms: Vec<f64> = (0..1000)
+            .map(|_| {
+                let [a, b, c] = std::array::from_fn(|_| random_unit_vec(dim, &mut rng));
+                cd_norm_sq(&cd_associator(&a, &b, &c)).sqrt()
+            })
+            .collect();
+        let average = norms.iter().sum::<f64>() / 1000.0;
+        let variance = norms.iter().map(|x| (x - average).powi(2)).sum::<f64>() / 999.0;
+        let spread = variance.sqrt() / average;
+        assert!((average - mean).abs() < 0.04, "mean {average} at {dim}");
+        assert!(
+            (spread / variation - 1.0).abs() < 0.15,
+            "variation {spread} at {dim}"
+        );
+    }
+}
+
 /// The mean of |[A, B]| / (|A| |B|) for two associators of random unit vectors, and their mean cosine.
 #[test]
 fn test_bracket_of_two_associators_nears_two() {
