@@ -421,7 +421,8 @@ fn algebra_features(
         .map(Some)
         .collect();
     if matches!(vector_mode, VectorMode::Default) {
-        let held = |text: &Option<String>| Some(f64::from(text.as_ref().is_some_and(|t| !t.is_empty())));
+        let held =
+            |text: &Option<String>| Some(f64::from(text.as_ref().is_some_and(|t| !t.is_empty())));
         let finite = row.features.iter().filter(|value| value.is_finite());
         out.resize(8, None);
         out.extend([

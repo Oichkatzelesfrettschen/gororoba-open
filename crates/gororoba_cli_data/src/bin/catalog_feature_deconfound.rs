@@ -415,7 +415,10 @@ mod tests {
         let (mut plain, mut mixed) = (cube(dated), cube(with_undated));
         residualize_cube(&mut plain, 1.0).expect("dated rows");
         let (_, reports) = residualize_cube(&mut mixed, 1.0).expect("mixed rows");
-        assert_eq!((reports[0].row_count, reports[0].incomplete_row_count), (8, 1));
+        assert_eq!(
+            (reports[0].row_count, reports[0].incomplete_row_count),
+            (8, 1)
+        );
         let undated = mixed.rows.pop().expect("undated row");
         let residuals = undated.residualized_features.expect("slot");
         assert!(residuals.iter().all(|value| value.is_nan()));

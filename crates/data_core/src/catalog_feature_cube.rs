@@ -227,7 +227,12 @@ mod tests {
 
     #[test]
     fn a_semicolon_separates_filters() {
-        for (text, count) in [("F290LP;G395M", 2.0), ("F200W", 1.0), ("A|B|C", 3.0), ("", 0.0)] {
+        for (text, count) in [
+            ("F290LP;G395M", 2.0),
+            ("F200W", 1.0),
+            ("A|B|C", 3.0),
+            ("", 0.0),
+        ] {
             assert_eq!(filter_count(text), count, "{text}");
         }
     }

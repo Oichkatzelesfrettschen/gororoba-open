@@ -1465,10 +1465,9 @@ fn load_catalog_cube_datasets(
             .map(|row| {
                 let selected = match feature_mode {
                     CatalogCubeFeatureMode::Raw => &row.features,
-                    CatalogCubeFeatureMode::Residualized => row
-                        .residualized_features
-                        .as_ref()
-                        .unwrap_or(&row.features),
+                    CatalogCubeFeatureMode::Residualized => {
+                        row.residualized_features.as_ref().unwrap_or(&row.features)
+                    }
                 };
                 let mut values: Vec<Option<f64>> = selected.iter().copied().map(Some).collect();
                 values.extend([
@@ -1561,7 +1560,12 @@ mod tests {
 
     #[test]
     fn equal_rows_count_once() {
-        let mut data = vec![vec![1.0, 2.0], vec![3.0, 4.0], vec![1.0, 2.0], vec![1.0, 4.0]];
+        let mut data = vec![
+            vec![1.0, 2.0],
+            vec![3.0, 4.0],
+            vec![1.0, 2.0],
+            vec![1.0, 4.0],
+        ];
         keep_distinct_rows(&mut data);
         assert_eq!(data, [[1.0, 2.0], [3.0, 4.0], [1.0, 4.0]]);
     }
