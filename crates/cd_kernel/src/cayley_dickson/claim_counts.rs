@@ -88,6 +88,13 @@ fn test_zero_divisor_product_graph_has_fourteen_parts() {
 fn test_bracket_of_two_associators_nears_two() {
     let mut rng = ChaCha8Rng::seed_from_u64(123);
     let mut last = 0.0;
+    // The associator is (ab)c - a(bc) in this order.
+    let [a, b, c] = std::array::from_fn(|_| random_unit_vec(16, &mut rng));
+    let left = cd_multiply(&cd_multiply(&a, &b), &c);
+    let right = cd_multiply(&a, &cd_multiply(&b, &c));
+    for (k, value) in cd_associator(&a, &b, &c).iter().enumerate() {
+        assert!((value - (left[k] - right[k])).abs() < 1e-12);
+    }
     for (dim, low, high) in [(8usize, 1.75, 1.9), (32, 1.9, 1.98), (128, 1.95, 2.0)] {
         let mut associator = || {
             let [a, b, c] = std::array::from_fn(|_| random_unit_vec(dim, &mut rng));

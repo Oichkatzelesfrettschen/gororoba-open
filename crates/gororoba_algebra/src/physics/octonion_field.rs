@@ -518,6 +518,9 @@ mod tests {
             let scale = result.charges_initial[i].abs().max(1e-10);
             assert!(drift / scale < 0.1, "Charge {} drift = {}", i, drift);
         }
+        // The packet fills the components 0 and 1 alone, so only the first charge is not zero.
+        assert!(result.charges_initial[0].abs() > 1.0);
+        assert!(result.charges_final[1..].iter().all(|q| *q == 0.0));
     }
 
     #[test]
