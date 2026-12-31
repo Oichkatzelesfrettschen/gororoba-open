@@ -983,6 +983,7 @@ mod tests {
             for step in 0..=10 {
                 let r = r_pro + (r_retro - r_pro) * f64::from(step) / 10.0;
                 let (xi, eta) = impact_parameters(r, a);
+                assert!(eta > -1e-9, "the orbit reaches the equator: eta {eta}");
                 let p = r * r + a * a - a * xi;
                 let k = eta + (xi - a).powi(2);
                 let delta = r * r - 2.0 * r + a * a;
@@ -995,6 +996,7 @@ mod tests {
                     "derivative at a={a}, r={r}"
                 );
             }
+            assert_relative_eq!(impact_parameters(3.0, a).1, 27.0, epsilon = 1e-9);
             assert!(
                 impact_parameters(r_pro, a).0 > 0.0,
                 "the prograde orbit has L > 0"
@@ -1017,6 +1019,11 @@ mod tests {
         assert_relative_eq!(center, 0.002, epsilon = 1e-6);
         assert_relative_eq!(width, radius, epsilon = 1e-5);
         assert_relative_eq!(height, radius, epsilon = 1e-5);
+        let (alpha, beta) = shadow_boundary(0.001, 2001, PI / 2.0);
+        for (x, y) in alpha.iter().zip(&beta) {
+            assert_relative_eq!((x - 0.002).hypot(*y), radius, epsilon = 1e-5);
+        }
+        assert!(beta.iter().any(|y| *y < -5.0) && beta.iter().any(|y| *y > 5.0));
         let (center, width, height) = extent(0.99);
         assert!(center > 2.3 && center < 2.4, "center {center}");
         assert!(width < 0.9 * height, "width {width}, height {height}");

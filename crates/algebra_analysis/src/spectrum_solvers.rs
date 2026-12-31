@@ -605,10 +605,9 @@ mod tests {
         let star = adjacency(&[(0, 1), (0, 2), (0, 3), (0, 4)]);
         let square = adjacency(&[(0, 1), (1, 2), (2, 3), (3, 0)]);
         for matrix in [&star, &square] {
-            for (value, expected) in symmetric_eigenvalues_sorted(matrix)
-                .iter()
-                .zip([2.0, -2.0, 0.0, 0.0, 0.0])
-            {
+            let spectrum = symmetric_eigenvalues_sorted(matrix);
+            assert_eq!(spectrum.len(), 5);
+            for (value, expected) in spectrum.iter().zip([2.0, -2.0, 0.0, 0.0, 0.0]) {
                 assert!((value - expected).abs() < 1e-12, "{value}, not {expected}");
             }
         }

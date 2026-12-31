@@ -19,6 +19,31 @@ fn test_mean_square_commutator_from_basis_pairs() {
             .count();
         assert_eq!(noncommuting, (dim - 1) * (dim - 2), "pairs at {dim}");
     }
+    // The same count from the products: two units that do not commute have a commutator of squared norm 4.
+    for dim in [2usize, 4, 8, 16, 32] {
+        let unit = |i: usize| {
+            let mut e = vec![0.0; dim];
+            e[i] = 1.0;
+            e
+        };
+        let mut sum = 0.0;
+        for (p, q) in (0..dim * dim).map(|k| (k / dim, k % dim)) {
+            let (ab, ba) = (
+                cd_multiply(&unit(p), &unit(q)),
+                cd_multiply(&unit(q), &unit(p)),
+            );
+            sum += ab
+                .iter()
+                .zip(&ba)
+                .map(|(x, y)| (x - y).powi(2))
+                .sum::<f64>();
+        }
+        assert_eq!(
+            sum,
+            4.0 * ((dim - 1) * (dim - 2)) as f64,
+            "commutators at {dim}"
+        );
+    }
 }
 
 /// The 84 zero divisors e_i + s e_j of the sedenions: norm ratios of their products, and the parts of the graph whose
@@ -62,6 +87,7 @@ fn test_zero_divisor_product_graph_has_fourteen_parts() {
 #[test]
 fn test_bracket_of_two_associators_nears_two() {
     let mut rng = ChaCha8Rng::seed_from_u64(123);
+    let mut last = 0.0;
     for (dim, low, high) in [(8usize, 1.75, 1.9), (32, 1.9, 1.98), (128, 1.95, 2.0)] {
         let mut associator = || {
             let [a, b, c] = std::array::from_fn(|_| random_unit_vec(dim, &mut rng));
@@ -79,6 +105,8 @@ fn test_bracket_of_two_associators_nears_two() {
             cosine += dot / scale / f64::from(samples);
         }
         assert!(ratio > low && ratio < high, "ratio {ratio} at {dim}");
+        assert!(ratio > last, "ratio {ratio} at {dim} after {last}");
+        last = ratio;
         assert!(cosine.abs() < 0.1, "cosine {cosine} at {dim}");
     }
 }

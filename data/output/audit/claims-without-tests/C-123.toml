@@ -1,5 +1,5 @@
 claim_id = "C-123"
 expected_statement = "The associator Lie bracket [A(a,b,c), A(d,e,f)] = A1*A2 - A2*A1 has relative norm stabilizing at ~1.97 and is uncorrelated with random associators (cos ~ 0)."
 expected_where_stated = "`src/scripts/analysis/c123_associator_lie_bracket_audit.py`, `data/csv/c123_assoc_lie_bracket_summary.csv`, `data/csv/c123_assoc_lie_bracket_by_dim.csv`, `tests/test_c123_associator_lie_bracket_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v12.json` (AU_assoc_lie_bracket), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
-statement = "For associators A1, A2 of independent random unit vectors the mean of |A1 A2 - A2 A1| / (|A1| |A2|) rises toward 2: between 1.75 and 1.9 at D = 8, 1.9 and 1.98 at 32, and 1.95 and 2.0 at 128 in samples of 200. The mean cosine of A1 and A2 is below 0.1 in size."
+statement = "For associators A1, A2 of independent random unit vectors the mean of |A1 A2 - A2 A1| / (|A1| |A2|) rises with D in samples of 200: between 1.75 and 1.9 at D = 8, 1.9 and 1.98 at 32, and 1.95 and 2.0 at 128. The mean cosine of A1 and A2 is below 0.1 in size."
 where_stated = "`crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_bracket_of_two_associators_nears_two)"
