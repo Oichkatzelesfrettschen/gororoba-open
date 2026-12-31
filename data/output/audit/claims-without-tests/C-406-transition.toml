@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T05:26:24Z"
+transition_key = "c-406-cited-test-absent"
+source_claim_id = "C-406"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Name the test that enumerates the embeddings of a TSCP or box-kite sky mapping. Observed: no crate computes such a mapping, and the two cited tests stand in no commit."
+proposed_claim_status = "Provisional"
+rationale = "The statement is a rule for an analysis that the repository does not hold, so no check can verify it. C-407, the companion rule, cites the same two tests and is Provisional."
+unresolved_assumptions = ["A sky-mapping analysis would have to list its embeddings before this rule applies to it."]
+actor = "registry-review"
+reason = "Lower the status of a claim whose cited test does not exist."
+expected_source_state_sha256 = "8022db7a246d3cf355c7fb21b9c2a1c31c9fda29146d2f9a43e28d3d8e245a5d"
+expected_claim_id_max = 1830

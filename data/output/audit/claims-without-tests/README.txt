@@ -31,5 +31,5 @@ Status Verified to Provisional:
   C-1315  names a test that no commit holds; the tests of x87_jacobi.rs measure no null-space precision
   C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
 
-Open: 25 Verified claims cite Python tests that left the repository with the Python code. They stay in
-registry/cited_tests_missing.tsv.
+Open: registry/cited_tests_missing.tsv keeps 67 pairs of claim and test name, over 55 claims. 26 of these claims are
+Verified and cite tests that left the repository with the Python code.

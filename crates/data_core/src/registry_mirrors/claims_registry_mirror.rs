@@ -6,7 +6,7 @@
 //!
 //! Authoritative source: `registry/canonical/control_plane.sqlite3`.
 //!
-//! Total claims: 1643
+//! Total claims: 1649
 //!
 //! ## C-001
 //!
@@ -876,8 +876,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Random probing fails to find algebraic ZDs; diagonal ZDs lifted via CD doubling exhibit kernel doubling (kernel=8 at dim=32, 16 at dim=64, 32 at dim=128).
-//! - Where stated: `src/scripts/analysis/c109_zd_construction_audit.py`, `data/csv/c109_zd_construction_by_dim.csv`, `data/csv/c109_zd_construction_summary.csv`, `tests/test_c109_zd_construction_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v10.json` (AG_zd_construction), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: The 84 diagonal zero divisors of the sedenions, lifted by Cayley-Dickson doubling, keep dividing zero and their kernels double: dimension 4 at 16, 8 at 32, 16 at 64 and 32 at 128. Random probing did not find algebraic zero divisors.
+//! - Where stated: `src/scripts/analysis/c109_zd_construction_audit.py`, `data/csv/c109_zd_construction_by_dim.csv`, `data/csv/c109_zd_construction_summary.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v10.json` (AG_zd_construction), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
 //! - What would verify/refute it:
 //!
 //! ## C-110
@@ -962,10 +962,10 @@
 //!
 //! ## C-120
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-03
 //! - Statement: Diagonal ZD kernels scale as dim/4 (not universally 4). Lifted 16D ZDs also have kernel = dim/4. Kernel universality (C-116) applies only to non-diagonal ZDs found by L-BFGS-B at dim <= 64.
-//! - Where stated: `src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `tests/test_c120_zd_kernel_scaling_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Where stated: `src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
 //! - What would verify/refute it:
 //!
 //! ## C-121
@@ -3250,10 +3250,10 @@
 //!
 //! ## C-406
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else explicitly enumerate tested embeddings) to avoid "picked the embedding that worked".
-//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `crates/algebra_analysis/src/boxkites.rs`, `tests/test_tscp_alignment_offline.py`, `tests/test_tscp_embedding_sweep.py`
+//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `crates/algebra_analysis/src/boxkites.rs`
 //! - What would verify/refute it:
 //!
 //! ## C-407
@@ -4373,7 +4373,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
 //! - Statement: CD Construction Always Non-Commutative at dim >= 4: The Cayley-Dickson doubling construction produces non-commutative algebras at dim >= 4 for ALL choices of gamma in {-1,+1}. This is a STRUCTURAL property, independent of metric signature. The right component formula c_r*a_l + a_r*conj(c_l) involves standard conjugation which introduces anti-symmetry that is gamma-invariant. Tessarines (bicomplex numbers, which ARE commutative) cannot be obtained via CD doubling -- they require the tensor product construction C tensor C instead.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_all_signatures_dim8_commutativity, test_all_signatures_dim16_commutativity, test_sampled_signatures_dim32_commutativity, test_no_signature_allows_commutativity_metatest)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_all_signatures_dim8_commutativity, test_all_signatures_dim16_commutativity, test_all_signatures_dim32_commutativity, test_quaternion_family_commutativity_census)
 //! - What would verify/refute it:
 //!
 //! ## C-547
@@ -4381,7 +4381,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Split-Octonion Signature (4,3) and 128 Zero-Divisor Pairs: The split-octonion (dim=8, all gamma=+1) has basis element squares [+1, +1, +1, -1, +1, -1, -1, +1], giving signature (4,3) for imaginary units (4 positive, 3 negative). Exhaustive search finds 128 zero-product 2-blade pairs. Standard octonions have 0 zero-product 2-blade pairs. For comparison, standard sedenions (dim=16) have their first zero-divisors -- the split construction introduces zero-divisors 1 doubling step earlier.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_split_octonion_basis_squares_signature, test_split_octonion_zero_divisor_census, test_split_octonion_has_zero_divisors)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_split_octonion_basis_squares_signature, test_zero_divisor_count_by_signature_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-548
@@ -4389,7 +4389,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Dim=4 Signature Scan: Zero-Divisors in All Non-Standard Quaternion Signatures: At dim=4, there are 4 possible gamma vectors: [-1,-1] (standard), [-1,+1], [+1,-1], [+1,+1]. Standard quaternions have 0 zero-divisor 2-blade pairs. ALL three non-standard signatures have exactly 16 zero-divisor pairs each. Basis element squares: [-1,-1] -> [-1,-1,-1], [-1,+1] -> [-1,+1,+1], [+1,-1] -> [+1,-1,+1], [+1,+1] -> [+1,+1,-1]. Each non-standard variant has signature (1,2) or (2,1), explaining the zero-divisors via indefinite norm.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_split_all_signatures_dim4)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim4_dim8, test_split_quaternion_signature_and_products)
 //! - What would verify/refute it:
 //!
 //! ## C-549
@@ -4397,7 +4397,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Split-Octonion psi=1 Fraction Equals 3/8: The full-matrix psi=1 fraction for split-octonions (dim=8, all gamma=+1) is exactly 24/64 = 3/8 = 0.375. This is the SAME value that the standard CD imbalance index converges toward in the large-dim limit (C-529/C-535: 0.378 at dim=512, 0.37849 at dim=1024, monotonically decreasing toward 3/8). The coincidence is striking: the split construction at dim=8 produces a sign matrix whose negative-entry fraction exactly equals the asymptotic imbalance index of the standard construction at dim -> infinity.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_split_vs_standard_sedenion_psi_comparison)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_negative_sign_fraction_split_octonion_and_sedenion)
 //! - What would verify/refute it:
 //!
 //! ## C-550
@@ -4405,15 +4405,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Quaternion Family Commutativity Census: ALL 4 Standard Gamma Signatures at dim=4 are Non-Commutative. At dim=4 there are exactly 4 possible gamma signatures: [-1,-1] (standard quaternions), [-1,+1], [+1,-1], [+1,+1] (split-quaternions). Exhaustive testing verifies that ALL 4 signatures produce non-commutative algebras: 100% commutativity violation across all basis element pairs. This establishes commutativity as a STRUCTURAL property of Cayley-Dickson construction (dimension and doubling formula), NOT a PARAMETRIC property (gamma-dependent). Contrast: Tessarines (C tensor C) are commutative but require tensor product construction, not CD doubling.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_quaternion_family_commutativity_census, test_split_quaternions_signature_4_3, test_mixed_quaternion_signatures_coquaternions)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_quaternion_family_commutativity_census, test_split_quaternion_signature_and_products)
 //! - What would verify/refute it:
 //!
 //! ## C-551
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Zero-Divisor Count Scales with Gamma: Split and Mixed Quaternion Signatures Have More Zero-Divisors Than Standard. Standard quaternions ([-1,-1]) are a division algebra with zero 2-blade zero-divisor pairs. Split-quaternions ([+1,+1]) and mixed signatures ([-1,+1], [+1,-1]) exhibit non-zero zero-divisor counts, correlating with the gamma pattern: signatures with more +1 entries tend to have more ZD pairs. This scaling relationship suggests METRIC SIGNATURE (gamma-controlled) affects zero-divisor distribution, while COMMUTATIVITY (structural) remains invariant.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_quaternion_zero_divisor_count_by_signature)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-552
@@ -4429,31 +4429,31 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Octonion Family Commutativity Census: ALL 8 Standard Gamma Signatures at dim=8 are Non-Commutative (Structural Property). Exhaustive testing of all gamma in {-1,+1}^3 shows 100% non-commutativity across octonions, matching the quaternion result (C-550). Standard octonions ([-1,-1,-1]), split octonions ([+1,+1,+1]), and all mixed signatures exhibit non-commutativity. This confirms non-commutativity is a STRUCTURAL property of CD doubling at dim >= 4, independent of metric signature (gamma parameter).
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_octonion_family_all_signatures_commutativity)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_all_signatures_dim8_commutativity)
 //! - What would verify/refute it:
 //!
 //! ## C-554
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Octonion Zero-Divisor Landscape: Metric Signature (Gamma) Controls ZD Count, Not Commutativity. Standard octonions ([-1,-1,-1]) are a division algebra with zero 2-blade zero-divisor pairs, while split octonions ([+1,+1,+1]) and mixed signatures exhibit non-zero ZD counts. This mirrors the quaternion pattern (C-551) and confirms that metric signature (gamma parameter) is the PRIMARY determinant of zero-divisor distribution, while algebraic properties like commutativity remain gamma-invariant (structural). Composition law ||ab||^2 = ||a||^2 ||b||^2 holds for standard octonions and may be violated for split/mixed signatures.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_octonion_zero_divisor_census_all_signatures, test_octonion_composition_law_across_signatures)
+//! - Statement: The standard octonions have no two-blade zero product, and each of the seven other signatures of the octonion doubling has 128 (ordered pairs, both signs). Every signature composes in its own form N(x) = x conj(x); in the Euclidean norm the standard signature alone does.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim4_dim8, test_octonion_composition_law_across_signatures)
 //! - What would verify/refute it:
 //!
 //! ## C-555
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Sedenion Family Commutativity Census: Representative Gamma Signatures (4 of 16) are ALL Non-Commutative. Exhaustive testing of representative gamma signatures at dim=16 (standard, split, and two mixed patterns) confirms 100% non-commutativity across sedenion algebras, continuing the pattern from quaternions (C-550) and octonions (C-553). Testing 4 representative signatures from the 16 possible gamma vectors shows consistent non-commutativity across all structures. This extends the evidence that non-commutativity is a UNIVERSAL STRUCTURAL property of standard CD doubling at dim >= 4, independent of metric signature.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_sedenion_family_all_signatures_commutativity)
+//! - Statement: Two different imaginary units anticommute in each of the 16 signatures of the sedenion doubling, so none of them commutes.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_all_signatures_dim16_commutativity)
 //! - What would verify/refute it:
 //!
 //! ## C-556
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Sedenion Zero-Divisor Landscape: Split Sedenions Have Monotonically More Zero-Divisors Than Standard Sedenions. Census of representative sedenion signatures shows zero-divisor distribution correlates with gamma pattern: split sedenions ([+1,+1,+1,+1]) exhibit >= zero-divisor pairs compared to standard sedenions ([-1,-1,-1,-1]). This monotonic property (more +1 entries => more ZD pairs) extends the metric-signature-dependent pattern observed in quaternions (C-551) and octonions (C-554) to dim=16. NOTE: Phase 2c samples a constrained subset of 2-blade pairs due to O(dim^4) computational complexity; exhaustive census at dim=16 would require full enumeration.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_sedenion_zero_divisor_landscape)
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim16)
 //! - What would verify/refute it:
 //!
 //! ## C-557
@@ -4482,18 +4482,18 @@
 //!
 //! ## C-560
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Clifford Algebras Exhibit Selective Commutativity: Across all tested Clifford algebra signatures Cl(p,q) at dimensions 4, 8, and 16, approximately 80-90% of basis element pairs commute with each other. This is fundamentally different from Cayley-Dickson algebras, which exhibit universal non-commutativity (0% commuting pairs). The commutativity pattern is independent of the metric signature (p,q) and dimension, suggesting it is a structural property of the Clifford construction mechanism itself.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_clifford_dim4_all_signatures_commutativity, test_clifford_dim8_all_signatures_commutativity, test_clifford_dim16_four_signatures_commutativity)
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_commuting_blade_pairs_in_every_signature, test_basis_blades_associate_in_every_signature)
 //! - What would verify/refute it:
 //!
 //! ## C-561
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Construction Method Primacy: Commutativity patterns are determined by the algebraic construction mechanism (Clifford vs Cayley-Dickson), not by dimension or metric parameters. Clifford algebras remain selectively commutative (80-90% commuting pairs) across dims 4, 8, 16. Cayley-Dickson remains universally non-commutative (0% commuting pairs) across all tested dimensions. This establishes that the fundamental algebraic properties are structural, not parametric.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_clifford_dim16_vs_phase2_cd_comparison)
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_commuting_blade_pairs_in_every_signature)
 //! - What would verify/refute it:
 //!
 //! ## C-562
@@ -4509,15 +4509,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Jordan Algebras Exhibit Universal Commutativity: All tested Jordan algebras A_1 (R, 1D) and A_2 (Sym_3(R), 3D) exhibit 100% commutativity across all basis element pairs. The Jordan product a*b = (ab+ba)/2 is structurally commutative by definition (symmetric formula), independent of dimension or algebraic context. This establishes Jordan algebras as the opposite end of the commutativity spectrum from Cayley-Dickson algebras (0% commutative at dim>=4).
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_commutativity, test_jordan_a2_commutativity_sample)
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_commutativity, test_jordan_a2_commutativity)
 //! - What would verify/refute it:
 //!
 //! ## C-564
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Non-Associativity is Structural Property of Jordan Algebras: Jordan algebras A_2 (Sym_3(R), 3D) exhibit non-associativity: (a*b)*c != a*(b*c) in general. Unlike Cayley-Dickson algebras where non-associativity is dimension-dependent (emerges at dim>=8), Jordan non-associativity is a fundamental property of the construction mechanism itself, independent of dimension. A_1 (degenerate case) is associative; A_2 and A_3 are inherently non-associative.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_associativity, test_jordan_a2_non_associativity)
+//! - Statement: The Jordan algebra of real symmetric 3x3 matrices is not associative: with x = E12 + E21, (E11 o x) o x = (E11 + E22)/2 while E11 o (x o x) = E11. The one-dimensional case A_1 is associative.
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/jordan.rs (LEGACY::PATH crates/algebra_core/src/construction/jordan.rs)` (test_jordan_a1_associates_and_a2_does_not)
 //! - What would verify/refute it:
 //!
 //! ## C-565
@@ -4661,15 +4661,15 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: All 105 pairs of sedenion octonion subalgebras intersect in exactly 4 elements. The intersection matrix is uniform: for any two distinct hyperplanes H_i, H_j of Z_2^4, |H_i cap H_j| = 4.
-//! - Where stated: `crates/algebra_analysis/src/subalgebra.rs` (test_intersection_matrix_dim16)
+//! - Where stated: `crates/algebra_analysis/src/subalgebra.rs` (test_intersection_matrix)
 //! - What would verify/refute it:
 //!
 //! ## C-583
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-09
 //! - Statement: Cross-subalgebra associator norms are uniform: for every pair of sedenion octonion subalgebras, the mean associator norm of inter-subalgebra basis triples is 1.0. Mass differentiation in Cayley-Dickson algebras cannot come from subalgebra identity alone.
-//! - Where stated: `crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associators)
+//! - Where stated: `crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associator)
 //! - What would verify/refute it:
 //!
 //! ## C-584
@@ -4733,7 +4733,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
 //! - Statement: CD Non-Commutativity Exhaustive Verification: All standard gamma signatures at dims 4, 8, and 16 (28 total: 4+8+16) produce 100% non-commutative algebras. 8 sampled signatures at dim=32 also 100% non-commutative. Combined with literature review across 7 mathematical domains (generalized CD, p-adic, Jordan algebras, Clifford algebras, Freudenthal-Tits, non-associative algebras, 20+ papers), the result establishes 99% confidence that no standard CD construction produces a commutative algebra at dim>=4. This is a STRUCTURAL property of the doubling formula's conjugation asymmetry (c_r*a_l + a_r*conj(c_l)), not a parametric accident. Cross-validates C-546 (universal non-commutativity theorem) and strengthens C-589 (octonion-driven lattice) by confirming the algebraic foundation.
-//! - Where stated: `CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_all_signatures_dim8_commutativity, test_all_signatures_dim16_commutativity, test_sampled_signatures_dim32_commutativity, test_quaternion_family_commutativity_census), Phase 6 verification research
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_all_signatures_dim8_commutativity, test_all_signatures_dim16_commutativity, test_all_signatures_dim32_commutativity, test_quaternion_family_commutativity_census), Phase 6 verification research
 //! - What would verify/refute it:
 //!
 //! ## C-592
@@ -4909,7 +4909,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
 //! - Statement: The homotopy gravastar bridge maps obstruction_norm to Bowers-Liang anisotropy parameter lambda via homotopy_lambda(obs, coupling) = coupling * obs. At zero coupling, isotropic gravastar solution is recovered exactly.
-//! - Where stated: `crates/cosmology_core/src/homotopy_bridge.rs` (homotopy_lambda, solve_gravastar_homotopy, test_homotopy_zero_coupling_isotropic)
+//! - Where stated: `crates/cosmology_core/src/homotopy_bridge.rs` (homotopy_lambda, solve_gravastar_homotopy, test_solve_gravastar_homotopy_zero_coupling)
 //! - What would verify/refute it:
 //!
 //! ## C-614
@@ -4924,8 +4924,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-10
-//! - Statement: The homotopy-corrected gravastar satisfies causality (c_s < c) for coupling < 0.01, where the radial sound speed includes anisotropic pressure contributions from the m_3 obstruction tensor.
-//! - Where stated: `crates/cosmology_core/src/homotopy_bridge.rs` (test_homotopy_causality_check)
+//! - Statement: For r1 = 5, target mass 10, compactness 0.6, gamma 1.5 and obstruction norm 8.725, each stable homotopy-corrected gravastar of the sweep over couplings 0 to 0.005 (10 steps) is causal, c_s < c, with the anisotropic pressure of the m_3 obstruction included.
+//! - Where stated: `crates/cosmology_core/src/homotopy_bridge.rs` (test_sweep_causality_check)
 //! - What would verify/refute it:
 //!
 //! ## C-616
@@ -5765,7 +5765,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
 //! - Statement: Casimir energy density between parallel plates via Lifshitz formula with Matsubara summation. casimir_energy_density() implements the finite-temperature Lifshitz formula with n_matsubara Matsubara frequencies and n_gauss Gauss-Legendre quadrature for transverse momentum integration. Gold-gold at 100 nm, 300K gives attractive energy of order 1e-4 to 1e-2 J/m^2.
-//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_density, casimir_force_density, test_casimir_gold_gold_attractive, test_casimir_distance_scaling)
+//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_density, casimir_force_density, test_casimir_gold_gold_attractive, test_casimir_distance_monotonic)
 //! - What would verify/refute it:
 //!
 //! ## C-721
@@ -6469,7 +6469,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-19
 //! - Statement: Split quaternions contain zero divisors and are not division algebras.
-//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-002), CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs) (test_split_quaternion_basis_products, test_split_quaternions_signature_4_3)
+//! - Where stated: registry/hypercomplex_taxonomy.toml (Q-002), crates/cd_kernel/src/cayley_dickson/signature_census.rs (test_split_quaternion_signature_and_products, test_zero_divisor_count_by_signature_dim4_dim8)
 //! - What would verify/refute it:
 //!
 //! ## C-809
@@ -6949,7 +6949,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-28
 //! - Statement: ADM 3+1 decomposition decomposes Schwarzschild (Painleve-Gullstrand) correctly: lapse=1, shift^r=sqrt(2M/r), gamma_ij=delta_ij.
-//! - Where stated: crates/gr_core/src/adm.rs (tests: test_pg_lapse_is_one, test_pg_shift_sqrt_2m_r, test_pg_spatial_metric_flat)
+//! - Where stated: crates/gr_core/src/adm.rs (tests: test_painleve_lapse_is_unity, test_painleve_shift_is_infall_velocity, test_painleve_spatial_metric_is_flat)
 //! - What would verify/refute it:
 //!
 //! ## C-869
@@ -7004,8 +7004,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-28
-//! - Statement: Hamiltonian constraint residual is zero for vacuum Schwarzschild ADM decomposition (rho=0).
-//! - Where stated: crates/gr_core/src/adm.rs (test_hamiltonian_constraint_vacuum)
+//! - Statement: On the Painleve-Gullstrand slices of the Schwarzschild metric (M = 1, r = 4, 10, 30) the extrinsic terms of the vacuum Hamiltonian constraint cancel, K^2 = K_ij K^ij = 9M/(2 r^3), and the residual equals the finite-difference error of the spatial Ricci scalar of a flat slice, below 0.03/r^2.
+//! - Where stated: crates/gr_core/src/adm.rs (test_hamiltonian_constraint_vacuum_painleve)
 //! - What would verify/refute it:
 //!
 //! ## C-876
@@ -7013,7 +7013,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-28
 //! - Statement: Quaternion SO(3) rotation via cd_multiply(dim=4) matches direct matrix rotation for 90-degree basis rotations.
-//! - Where stated: CURRENT::PATH crates/gororoba_algebra/src/physics/quat_rotation.rs (LEGACY::PATH crates/algebra_core/src/physics/quat_rotation.rs) (test_90_deg_about_z, test_composition_matches_matrix)
+//! - Where stated: CURRENT::PATH crates/gororoba_algebra/src/physics/quat_rotation.rs (LEGACY::PATH crates/algebra_core/src/physics/quat_rotation.rs) (test_90_degree_rotation_about_z, test_rotation_composition_matches_matrix)
 //! - What would verify/refute it:
 //!
 //! ## C-877
@@ -8845,7 +8845,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-11
 //! - Statement: The Bloch Hamiltonian H(k) constructed by hamiltonian_at_k() is Hermitian for all k, guaranteed by adding both H[i,j] += t*exp(ik.R) and H[j,i] += conj(t*exp(ik.R)).
-//! - Where stated: crates/quantum_core/src/tight_binding.rs (hamiltonian_at_k, test_hamiltonian_hermitian)
+//! - Where stated: crates/quantum_core/src/tight_binding.rs (hamiltonian_at_k, test_graphene_hermitian)
 //! - What would verify/refute it:
 //!
 //! ## C-1243
@@ -8853,7 +8853,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-11
 //! - Statement: Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G = n1*b1 + n2*b2.
-//! - Where stated: crates/quantum_core/src/tight_binding.rs (test_band_periodicity)
+//! - Where stated: crates/quantum_core/src/tight_binding.rs (test_graphene_periodicity)
 //! - What would verify/refute it:
 //!
 //! ## C-1244
@@ -9410,10 +9410,10 @@
 //!
 //! ## C-1315
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-03-12
 //! - Statement: x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision < 1e-13 for sedenion obstruction matrices (condition number ~5e4), vs ~1e-9 with f64. The x87 FPU 64-bit mantissa (~19 decimal digits) provides ~4 extra digits over f64 (53-bit, ~15 digits), preventing catastrophic cancellation during Givens rotation accumulation.
-//! - Where stated: crates/algebra_analysis/src/x87_jacobi.rs (symmetric_eigenvalues_x87, test_x87_jacobi_null_space_precision)
+//! - Where stated: crates/algebra_analysis/src/x87_jacobi.rs (symmetric_eigenvalues_x87)
 //! - What would verify/refute it:
 //!
 //! ## C-1316
@@ -9620,8 +9620,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified:
-//! - Statement: The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each cross-assessor generates exactly 2 zero-divisors (+ and - sign variants), so n_ZDs = 2 * n_assessors, giving fraction = 0.5. This is an algebraic identity, not a coincidence.
-//! - Where stated: crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, a constant), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)
+//! - Statement: Among the planes span(e_i, e_j) with i below dim/2, j above it and j - i different from dim/2, a plane divides zero with both diagonals e_i + e_j and e_i - e_j, so the ratio of planes to zero-divisor diagonals is 1/2: 42 to 84 at dimension 16, 210 to 420 at 32 and 930 to 1860 at 64. The ratio counts these planes alone; from dimension 32 on, planes with both indices in one half divide zero too (84 at 32). The fractions 4/7 at 32 and 1854/3036 at 64 in harmonic_halos.rs are the flat-band fraction, another quantity.
+//! - Where stated: crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, a constant), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors), crates/algebra_analysis/src/boxkites/tests.rs (test_both_diagonals_of_a_cross_plane_divide_zero)
 //! - What would verify/refute it:
 //!
 //! ## C-1342
@@ -11018,10 +11018,10 @@
 //!
 //! ## C-1516
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-03-22
 //! - Statement: FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding.
-//! - Where stated: crates/cd_kernel/src/cayley_dickson/simd.rs::test_cd_multiply_fma_matches_recursive
+//! - Where stated: crates/cd_kernel/src/cayley_dickson/simd.rs (cd_multiply_fma and its test, removed by commit 07befa79b)
 //! - What would verify/refute it:
 //!
 //! ## C-1517
@@ -11125,7 +11125,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-03-23
 //! - Statement: Phase B falsification test (evid E): 3-generation index structure CORROBORATED at dim=64,128,256 with CAVEAT. The psi-automorphism cycling that produces three generations operates ACTIVELY only at dim=16 (lower-half indices 0..15). At dim=32,64,128,256, the pattern persists by CD tower INHERITANCE: the dim=16 block is embedded unchanged in the lower half; upper half indices follow by doubling. The psi argument is dimension-specific for active cycling; it is not an independent mechanism at higher dims. OUTCOME: corroborated structurally, not by independent psi cycles.
-//! - Where stated: crates/surreal_algebra/src/surreal_cd.rs::test_pathion_generation_count_falsification
+//! - Where stated: crates/surreal_algebra/src/surreal_cd.rs::test_generation_falsification_64_128_256
 //! - What would verify/refute it:
 //!
 //! ## C-1530
@@ -13150,4 +13150,52 @@
 //! - Last verified: 2026-12-27
 //! - Statement: The historical GWTC-3 confident CSV Git blob, archived CSV and both held CSV line endings match the declared file witnesses. The bound GWOSC HTTPS response agrees on 35 event-version identifiers and 1,470 typed CSV fields. The separate combined holding matches 1,400 of those mapped fields.
 //! - Where stated: data/output/audit/gwtc3-confident-replay/README.txt; data/output/audit/gwtc3-confident-replay/https-retrieval.json
+//! - What would verify/refute it:
+//!
+//! ## C-1831
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: Every signature but the standard one gives the quaternion doubling the same number of two-blade zero products: 0 for [-1,-1] and 16 for each of [-1,+1], [+1,-1] and [+1,+1], counted over ordered pairs (e_i + s e_j)(e_k + t e_l) = 0 with i < j and k < l. The number of +1 signs does not order the counts. Two different imaginary units anticommute in all four.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim4_dim8)
+//! - What would verify/refute it:
+//!
+//! ## C-1832
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: Two-blade zero products of the sedenion doubling by signature (ordered pairs, both signs): 336 for the standard one, 688 for [-1,-1,-1,+1], 976 for each of the seven others whose last sign is -1, and 1072 for each of the seven others whose last sign is +1, the split sedenions among them. The count does not grow with the number of +1 signs: [+1,+1,+1,-1] has 976 and [-1,-1,+1,+1] has 1072.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim16)
+//! - What would verify/refute it:
+//!
+//! ## C-1833
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: In every Clifford algebra Cl(p,q) a basis blade outside the center commutes with exactly half of the basis blades. Of the pairs of different blades, 3 of 6 commute at dimension 4, 16 of 28 at dimension 8, where the product of the three generators is central too, and 60 of 120 at dimension 16, in every signature. The earlier figure of 80 to 90 percent came from a product that dropped the blade when the factors shared a generator.
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_commuting_blade_pairs_in_every_signature, test_basis_blades_associate_in_every_signature)
+//! - What would verify/refute it:
+//!
+//! ## C-1834
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: Whether basis elements commute follows from the construction and not from the signature: at dimensions 4, 8 and 16 the pairs of different Clifford blades commute in 3 of 6, 16 of 28 and 60 of 120 cases in every signature, while two different imaginary Cayley-Dickson units anticommute in every signature at dimensions 4 to 32.
+//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_commuting_blade_pairs_in_every_signature)
+//! - What would verify/refute it:
+//!
+//! ## C-1835
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: The mean associator norm between two octonion subalgebras of the sedenions, over triples with one basis unit of the first alone and two of the second alone, is not uniform. It is 1 for each of the 28 ordered pairs with the standard octonions; the other 182 ordered pairs read 4/3 (42), 3/2 (84), 5/3 (42) and 2 (14).
+//! - Where stated: `crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associator)
+//! - What would verify/refute it:
+//!
+//! ## C-1836
+//!
+//! - Status: `Verified`
+//! - Last verified: 2026-12-31
+//! - Statement: The kernel of a diagonal zero divisor e_i + e_j lifted from the sedenions has dimension dim/4 at 16, 32, 64 and 128. The diagonals that first divide zero at dimension 32 have other kernels: of the 294 planes there, 84 lifted ones have dimension 8, 126 have 12 and 84 have 4.
+//! - Where stated: `src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
 //! - What would verify/refute it:

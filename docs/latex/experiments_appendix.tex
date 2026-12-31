@@ -19,9 +19,9 @@ Total experiments: 286.\\[0.5em]
 
 \textbf{Binary:} \texttt{multi-dataset-ultrametric} \quad \textbf{Status:} active \quad \textbf{Deterministic:} no \quad \textbf{GPU:} yes
 
-\textbf{Method:} For 9 catalogs: normalize, compute Euclidean distances, ultrametric fraction test with column-shuffled null. 10M triples x 1000 permutations. BH-FDR correction.
+\textbf{Method:} For 11 catalogs: normalize, compute Euclidean distances, ultrametric fraction test with column-shuffled null over attribute subsets. 10M triples x 1000 permutations. BH-FDR correction. The table of one test for each catalog, data/csv/c071g\_multi\_dataset\_ultrametric.csv, comes from the default mode: multi-dataset-ultrametric --no-gpu --n-triples 100000 --n-permutations 200.
 
-\textbf{Run:} \texttt{cargo run --release --bin multi-dataset-ultrametric -- --explore --n-triples 10000000 --n-permutations 1000}
+\textbf{Run:} \texttt{cargo run --release -p gororoba\_cli\_data --features gpu --bin multi-dataset-ultrametric -- --explore --n-triples 10000000 --n-permutations 1000}
 
 \textbf{Claims:} C-071, C-436, C-437, C-438, C-439, C-440
 

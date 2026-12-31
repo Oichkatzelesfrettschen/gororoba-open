@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T05:26:24Z"
+transition_key = "c-1315-cited-test-absent"
+source_claim_id = "C-1315"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Run a test that compares the null-space eigenvalues of a sedenion obstruction matrix in x87 and in f64 arithmetic. Observed: the cited test stands in no commit, and the six tests of x87_jacobi.rs use other matrices."
+proposed_claim_status = "Provisional"
+rationale = "The solver exists and its tests pass; the stated precision of 1e-13 against 1e-9 has no retained measurement."
+unresolved_assumptions = ["The precision on an obstruction matrix of condition number 5e4 is unmeasured."]
+actor = "registry-review"
+reason = "Lower the status of a claim whose cited test does not exist."
+expected_source_state_sha256 = "35d586dd7f08609b7d19631f11b5acbc088fe7c562b620fd3f129a497cc7ca2a"
+expected_claim_id_max = 1830

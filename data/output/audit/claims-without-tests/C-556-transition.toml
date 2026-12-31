@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T05:26:24Z"
+transition_key = "c-556-exact-count"
+source_claim_id = "C-556"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Count the two-blade zero products of all 16 sedenion signatures. Observed: 336, 688, seven times 976 and seven times 1072."
+proposed_claim_status = "Refuted"
+rationale = "[+1,+1,+1,-1] has three +1 signs and 976 zero products while [-1,-1,+1,+1] has two and 1072, so the count is not monotone in the number of +1 signs. The earlier test sampled a subset of the pairs."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+expected_source_state_sha256 = "b422fc4e7e02ab9bcab7d97b20bc13e19a01be7e7d95a398a5fc18f6f6dc80d7"
+expected_claim_id_max = 1831
+
+[[successor]]
+proposal_key = "c-556-counted"
+statement = "Two-blade zero products of the sedenion doubling by signature (ordered pairs, both signs): 336 for the standard one, 688 for [-1,-1,-1,+1], 976 for each of the seven others whose last sign is -1, and 1072 for each of the seven others whose last sign is +1, the split sedenions among them. The count does not grow with the number of +1 signs: [+1,+1,+1,-1] has 976 and [-1,-1,+1,+1] has 1072."
+initial_status = "Verified"
+source_or_implementation_boundary = "Two-blade products with coefficients +1 and -1 in the doubling of CdSignature."
+required_falsifier = "A signature of dimension 16 whose count differs."
+where_stated = ["`crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim16)"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"
