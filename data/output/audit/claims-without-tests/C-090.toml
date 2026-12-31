@@ -1,0 +1,5 @@
+claim_id = "C-090"
+expected_statement = "ZD eigenvalue spectrum is NOT invariant under SO(7) rotation."
+expected_where_stated = "`src/scripts/analysis/c090_so7_rotation_drift_audit.py`, `data/csv/c090_so7_rotation_drift_summary.csv`, `tests/test_c090_so7_rotation_drift.py`"
+statement = "A rotation of the imaginary units e1 to e7 does not in general keep a product of sedenions zero. The pair e1 + e10, e4 - e15 has product 0, and more than half of 50 sampled SO(7) rotations, applied to e1 to e7 of both factors with e8 to e15 fixed, give a product other than 0."
+where_stated = "`crates/algebra_experimental/src/so7_drift.rs` (test_canonical_zd_pair_is_zero_divisor, test_full_rotation_breaks_zd, test_drift_increases_with_angle_scale), `data/csv/c090_so7_rotation_drift_summary.csv`"

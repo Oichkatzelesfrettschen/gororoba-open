@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_key = "c-032-no-test"
+source_claim_id = "C-032"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Predict the charged-lepton mass ratios from associator norms with the assignment of the preprint. Observed: test_octonion_gives_correct_order finds that the octonion basis triples have one common associator norm and so give ratios of 1; the other tests bound no ratio against the measured masses."
+proposed_claim_status = "Provisional"
+rationale = "The preprint is not reproduced: the repository searches its own assignments, and the proof cited shows only that one octonion associator is not zero."
+unresolved_assumptions = ["The assignment and the scale factors of the preprint are not implemented."]
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+expected_source_state_sha256 = "89510d3645a643b06508b090f0580434d0fd66f492f81ff1a5f602d0383e6b11"
+expected_claim_id_max = 1837

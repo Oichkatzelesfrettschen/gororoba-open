@@ -1,0 +1,5 @@
+claim_id = "C-129"
+expected_statement = "The associator norm distribution concentrates as dim grows (CV -> 0.01). The distribution has slight positive skew (+0.3) and excess kurtosis trending toward 0 (Gaussian). Mean norm stabilizes at ~1.4."
+expected_where_stated = "`src/scripts/analysis/c129_associator_distribution_concentration_audit.py`, `data/csv/c129_assoc_norm_dist_summary.csv`, `data/csv/c129_assoc_norm_dist_by_dim.csv`, `tests/test_c129_associator_distribution_concentration_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v13.json` (BA_assoc_distribution), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "The norm of the associator of random unit vectors concentrates as D grows: its coefficient of variation falls from 0.31 at D = 8 to 0.064 at 256 and 0.029 at 1024 in the samples, and its mean rises from 1.09 to 1.41. The sampled skewness and excess kurtosis stay below 0.6 and 0.9 in size and show no trend."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_associator_norm_concentrates), `data/output/audit/cayley-dickson-algebra-claims/figures.json` (assoc, assoc_cv, skew, kurtosis)"

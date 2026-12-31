@@ -1,0 +1,5 @@
+claim_id = "C-103"
+expected_statement = "ZD manifold topology shows sharp percolation transition at angular distance ~1.0-1.2 radians."
+expected_where_stated = "`src/scripts/analysis/c103_zd_topology_percolation_audit.py`, `data/csv/c103_zd_topology_by_eps.csv`, `data/csv/c103_zd_topology_summary.csv`, `tests/test_c103_zd_topology_percolation_audit.py`, legacy: v9 expAA, `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "ZD manifold topology shows sharp percolation transition at angular distance ~1.0-1.2 radians."
+where_stated = "`docs/external_sources/OPEN_CLAIMS_SOURCES.md`"

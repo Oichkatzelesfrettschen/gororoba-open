@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T14:38:18Z"
+transition_key = "c-034-no-test"
+source_claim_id = "C-034"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Derive the generalized Dirac-Maxwell equations from two octonion potentials. Observed: the test and the proof hold only that a sedenion product is the doubled octonion product."
+proposed_claim_status = "Provisional"
+rationale = "The statement reports the abstract of a paper; no equation of it is derived or checked here."
+unresolved_assumptions = ["The full text of the paper was not read for this record."]
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+expected_source_state_sha256 = "04b097dbd229d7d22e1d86559c92487a4cb5b27c2dd88a6deadeb82f0c0c1af2"
+expected_claim_id_max = 1837

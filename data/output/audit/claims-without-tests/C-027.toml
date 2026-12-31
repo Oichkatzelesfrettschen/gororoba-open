@@ -1,0 +1,5 @@
+claim_id = "C-027"
+expected_statement = "Toy model: define D_eff(rho) = 3 - k*log10(rho/rho_vac). With rho_h(M) = M/((4/3)*pi*r_s^3) at r_s = 2GM/c^2 (average density inside Schwarzschild radius), D_eff(rho_h(M)) crosses 0 at a critical mass M_crit (horizon \"phase transition\" proxy)."
+expected_where_stated = "`docs/stellar_cartography/theory/ONTOLOGICAL_AXIOMS.md`, `crates/algebra_analysis/src/grassmannian.rs`, `crates/stats_core/src/claims_gates.rs`, `docs/C027_DEFF_HORIZON_TEST.md`, `src/scripts/analysis/deff_horizon_mass_scaling.py`, `data/csv/deff_horizon_mass_scaling_summary.csv`, `tests/test_c027_deff_horizon_mass_scaling.py`, `proofs/verified/C027_DeffHorizonToy.v`"
+statement = "Toy model D_eff(rho) = 3 - k ln(rho/rho_vac): it is 3 at rho_vac and falls strictly with rho for k > 0; both are proved. By substitution it is zero at the one density rho_vac exp(3/k), and since the mean density inside the Schwarzschild radius goes as M^-2, at one mass. The form with log10 rescales k. The model derives neither k nor the law."
+where_stated = "`proofs/verified/C027_DeffHorizonToy.v` (C027_vacuum_value, C027_decreasing)"

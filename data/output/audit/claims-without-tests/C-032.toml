@@ -1,0 +1,5 @@
+claim_id = "C-032"
+expected_statement = "Tang (2025 preprint): non-associative (octonionic/sedenionic) QED uses associator norms to predict charged-lepton masses/ratios at percent level without a Higgs mechanism."
+expected_where_stated = "`docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `crates/materials_core/src/tang_mass.rs`, `docs/BIBLIOGRAPHY.md` (Tang 2025), `docs/SEDENION_FIELD_THEORY.md`, `src/scripts/analysis/c032_tang_2025_min_reproduction.py`, `data/csv/c032_tang_2025_table2_lepton_masses.csv`, `data/csv/c032_tang_2025_associator_subalgebra_summary.csv`, `data/csv/c032_tang_2025_associator_basis_triples.csv`, `tests/test_c032_tang_2025_min_reproduction.py`"
+statement = "Tang (2025 preprint): non-associative (octonionic/sedenionic) QED uses associator norms to predict charged-lepton masses/ratios at percent level without a Higgs mechanism."
+where_stated = "`crates/materials_core/src/tang_mass.rs` (test_octonion_gives_correct_order, test_find_best_assignment), `proofs/verified/C032_TangAssociatorAnchor.v`"

@@ -1,0 +1,5 @@
+claim_id = "C-128"
+expected_statement = "The conjugate inverse x^{-1} = conj(x)/||x||^2 gives x * x^{-1} = x^{-1} * x = 1 at ALL CD dimensions through 256, to machine precision. The ZD conjugate inverse also works because u*conj(u) =||u||^2 is a norm identity."
+expected_where_stated = "`src/scripts/analysis/c128_conjugate_inverse_audit.py`, `data/csv/c128_conjugate_inverse_summary.csv`, `data/csv/c128_conjugate_inverse_by_dim.csv`, `tests/test_c128_conjugate_inverse_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v13.json` (AZ_inverse_element), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "x conj(x) = conj(x) x = |x|^2 at every Cayley-Dickson dimension from 2 to 256, so conj(x)/|x|^2 is a two-sided inverse of each x other than 0, zero divisors among them. From dimension 16 on, x^-1 (x y) = y fails in general."
+where_stated = "`crates/cd_kernel/tests/cayley_dickson_identity_census.rs` (each_identity_holds_through_its_dimension_and_fails_beyond: norm_form, left_inverse)"

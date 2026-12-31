@@ -50,6 +50,34 @@ verification_refs = ["proofs/verified/C028_SedenionAutGroup.v"]
 cross_refs = []
 
 [[atom]]
+id = "CLA-0032"
+claim_id = "C-032"
+statement = "Tang (2025 preprint): non-associative (octonionic/sedenionic) QED uses associator norms to predict charged-lepton masses/ratios at percent level without a Higgs mechanism."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = "2026-02-04"
+where_stated = "`crates/materials_core/src/tang_mass.rs` (test_octonion_gives_correct_order, test_find_best_assignment), `proofs/verified/C032_TangAssociatorAnchor.v`"
+verification_rule = "Algebraic foundation kernel-checked via Rocq 9.1: proofs/verified/C032_TangAssociatorAnchor.v. Tang (2025) mass prediction framework depends on this algebraic fact. | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; physics claim; the cited theorems state that one octonion associator is nonzero with positive norm."
+where_stated_refs = ["crates/materials_core/src/tang_mass.rs", "proofs/verified/C032_TangAssociatorAnchor.v", "tang_mass.rs"]
+verification_refs = ["proofs/verified/C032_TangAssociatorAnchor.v"]
+cross_refs = []
+
+[[atom]]
+id = "CLA-0034"
+claim_id = "C-034"
+statement = "Chanyal (2014): a \"sedenion unified theory of gravi-electromagnetism\" expresses unified potentials/fields/currents of dyons and \"gravito-dyons\" using two 8D sectors (two eight-potentials), yielding compact generalized Dirac-Maxwell and related equations (abstract-level in repo)."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = "2026-02-04"
+where_stated = "`crates/dickson_1919/src/cd_process.rs` (test_cd_doubling_consistency_dim16), `proofs/verified/C034_CDDoublingIdentity.v`"
+verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C034_CDDoublingIdentity.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: no-proof-owed; physics claim from the literature; the cited theorem states that sedenion multiplication restricts to octonion multiplication on the low half."
+where_stated_refs = ["cd_process.rs", "crates/dickson_1919/src/cd_process.rs", "proofs/verified/C034_CDDoublingIdentity.v"]
+verification_refs = ["proofs/verified/C034_CDDoublingIdentity.v"]
+cross_refs = []
+
+[[atom]]
 id = "CLA-0045"
 claim_id = "C-045"
 statement = "64-Layer Strang Splitting achieves 2nd-order convergence given finite commutator budgets."
@@ -186,6 +214,20 @@ last_verified = "2026-01-31"
 where_stated = "`src/scripts/analysis/cd_algebraic_experiments_v5.py`, `data/csv/cd_algebraic_experiments_v5.json`"
 verification_rule = ""
 where_stated_refs = ["cd_algebraic_experiments_v5.json", "cd_algebraic_experiments_v5.py", "data/csv/cd_algebraic_experiments_v5.json", "src/scripts/analysis/cd_algebraic_experiments_v5.py"]
+verification_refs = []
+cross_refs = []
+
+[[atom]]
+id = "CLA-0105"
+claim_id = "C-103"
+statement = "ZD manifold topology shows sharp percolation transition at angular distance ~1.0-1.2 radians."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = "2026-02-04"
+where_stated = "`docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+verification_rule = ""
+where_stated_refs = ["OPEN_CLAIMS_SOURCES.md", "docs/external_sources/OPEN_CLAIMS_SOURCES.md"]
 verification_refs = []
 cross_refs = []
 

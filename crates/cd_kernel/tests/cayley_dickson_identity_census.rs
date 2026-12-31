@@ -350,7 +350,7 @@ const IDENTITIES: &[(&str, usize, Defect)] = &[
     }),
     ("power_norm", ALL, |t, v| {
         let (mut out, mut expected) = (Vec::new(), 1);
-        for power in t.powers(&v[0], 10) {
+        for power in t.powers(&v[0], 16) {
             out.push(sub(norm(&power), expected));
             expected = mul(expected, norm(&v[0]));
         }

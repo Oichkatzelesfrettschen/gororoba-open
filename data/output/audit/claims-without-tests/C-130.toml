@@ -1,0 +1,5 @@
+claim_id = "C-130"
+expected_statement = "The associator norm||A(a,b,c)||-> sqrt(2) because (ab)c and a(bc) become uncorrelated (cos -> 0) while both preserve unit norm (||product||-> 1).||A||^2 = 2 - 2*cos -> 2."
+expected_where_stated = "`src/scripts/analysis/c130_associator_norm_sqrt2_audit.py`, `data/csv/c130_associator_norm_sqrt2_summary.csv`, `data/csv/c130_associator_norm_sqrt2_by_dim.csv`, `tests/test_c130_associator_norm_sqrt2_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BB_assoc_norm_sqrt2), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "The root mean square of |A(a,b,c)| for independent uniform unit vectors tends to sqrt(2), since E|A|^2 = 2 - 56/D^2 + 96/D^3. The sampled mean norm is 1.41 at D = 1024."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math at commit 6c45bbcada43696f2cd23e1dea2ba3ff21e13838, `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true, sha256 b45d1bcd47362b3e6be742f80fe95bb800f55f1a5d3eb96a027c1aaeefa15bdc), `data/output/audit/cayley-dickson-algebra-claims/figures.json`"
