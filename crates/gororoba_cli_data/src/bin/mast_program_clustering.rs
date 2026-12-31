@@ -61,6 +61,8 @@ struct ClusterReport {
     missions: Vec<String>,
     cluster_count: usize,
     undated_observation_count: usize,
+    /// Records without an identifier or a finite sky position.
+    unplaced_observation_count: usize,
     source_paths: Vec<String>,
     notes: Vec<String>,
 }
@@ -83,12 +85,14 @@ fn main() -> Result<()> {
         .join("data/external/hst_public_observations.csv");
     let mut source_paths = Vec::new();
     let mut observations = Vec::new();
+    let mut record_count = 0;
 
     if jwst_path.exists() {
         source_paths.push(jwst_path.display().to_string());
         observations.extend(
             parse_jwst_public_metadata_csv(&jwst_path)?
                 .into_iter()
+                .inspect(|_| record_count += 1)
                 .filter_map(program_observation_from_jwst),
         );
     }
@@ -97,6 +101,7 @@ fn main() -> Result<()> {
         observations.extend(
             parse_hst_public_metadata_csv(&hst_path)?
                 .into_iter()
+                .inspect(|_| record_count += 1)
                 .filter_map(program_observation_from_hst),
         );
     }
@@ -127,6 +132,7 @@ fn main() -> Result<()> {
         cluster_count: clusters.len(),
         undated_observation_count: observations.len()
             - clusters.iter().map(|row| row.observation_count).sum::<usize>(),
+        unplaced_observation_count: record_count - observations.len(),
         source_paths,
         notes: vec![
             "Clusters are keyed by mission + proposal_id + instrument_name + release_year.".to_string(),

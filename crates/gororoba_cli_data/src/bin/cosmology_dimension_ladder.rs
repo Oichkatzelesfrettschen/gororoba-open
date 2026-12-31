@@ -181,11 +181,28 @@ fn load_datasets() -> Result<Vec<DatasetCloud>> {
     ];
 
     for dataset in &mut datasets {
+        leave_out_incomplete(dataset);
+        if dataset.points.is_empty() {
+            bail!("{} has no complete point", dataset.dataset_id);
+        }
         normalize_columns(&mut dataset.points);
         dataset.points = evenly_subsample(&dataset.points, MAX_SOURCE_POINTS);
     }
 
     Ok(datasets)
+}
+
+/// A coordinate that is not finite would become the column mean, so its point is left out and counted in the note.
+fn leave_out_incomplete(dataset: &mut DatasetCloud) {
+    let total = dataset.points.len();
+    dataset
+        .points
+        .retain(|point| point.iter().all(|value| value.is_finite()));
+    let left_out = total - dataset.points.len();
+    if left_out > 0 {
+        dataset.measured_vs_derived_note +=
+            &format!(" {left_out} of {total} points lack a coordinate and are left out.");
+    }
 }
 
 fn build_algebra_references() -> Vec<AlgebraReference> {
@@ -1103,7 +1120,7 @@ fn safe_log10(value: f64) -> f64 {
     if value.is_finite() && value.abs() > 1e-12 {
         value.abs().log10()
     } else {
-        0.0
+        f64::NAN
     }
 }
 
@@ -1164,7 +1181,32 @@ fn cmp_f64_desc(left: f64, right: f64) -> Ordering {
 
 #[cfg(test)]
 mod tests {
-    use super::{JwstPublicObservation, jwst_point};
+    use super::{
+        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, safe_log10,
+    };
+
+    #[test]
+    fn a_point_without_a_coordinate_is_left_out_and_counted() {
+        let mut dataset = DatasetCloud {
+            dataset_id: "d".to_string(),
+            family: "f".to_string(),
+            measured_surface: String::new(),
+            measured_vs_derived_note: "Note.".to_string(),
+            source_paths: Vec::new(),
+            feature_labels: Vec::new(),
+            points: vec![
+                vec![1.0, 2.0],
+                vec![1.0, safe_log10(0.0)],
+                vec![f64::NAN, 2.0],
+            ],
+        };
+        leave_out_incomplete(&mut dataset);
+        assert_eq!(dataset.points, [[1.0, 2.0]]);
+        assert_eq!(
+            dataset.measured_vs_derived_note,
+            "Note. 2 of 3 points lack a coordinate and are left out."
+        );
+    }
 
     #[test]
     fn an_observation_without_a_release_date_gives_no_point() {

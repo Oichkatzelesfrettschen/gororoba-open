@@ -545,7 +545,15 @@ fn load_gwtc3(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             continue;
         }
         // The parser writes 0 for an absent field, and no event has a redshift of 0.
-        if e.chirp_mass_source <= 0.0 || e.mass_1_source <= 0.0 || e.redshift <= 0.0 {
+        if [
+            e.chirp_mass_source,
+            e.mass_1_source,
+            e.mass_2_source,
+            e.redshift,
+        ]
+        .iter()
+        .any(|value| *value <= 0.0)
+        {
             continue;
         }
         let q = e.mass_2_source / e.mass_1_source;
@@ -599,11 +607,7 @@ fn load_gwosc_csv(path: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         let parse = |idx: Option<usize>| -> Option<f64> {
             idx.and_then(|i| fields.get(i)).and_then(|s| {
                 let s = s.trim();
-                if s.is_empty() || s == "None" {
-                    None
-                } else {
-                    s.parse().ok()
-                }
+                s.parse().ok().filter(|value: &f64| value.is_finite())
             })
         };
         let mc = parse(idx_mc);
@@ -996,7 +1000,7 @@ fn load_hipparcos(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         let parse = |s: &str| -> Option<f64> {
             let s = s.trim();
-            if s.is_empty() { None } else { s.parse().ok() }
+            s.parse().ok().filter(|value: &f64| value.is_finite())
         };
         let (Some(plx), Some(pmra), Some(pmdec), Some(vmag), Some(ra), Some(dec)) = (
             parse(fields[11]),
@@ -1530,6 +1534,7 @@ fn load_catalog_cube_datasets(
             );
         }
         if matrix.len() < 10 {
+            eprintln!("  {dataset} -- {} rows are too few to test", matrix.len());
             continue;
         }
 
@@ -1621,7 +1626,7 @@ mod tests {
         let mut text =
             String::from("mass_1_source,mass_2_source,chirp_mass_source,redshift,chi_eff\n");
         for id in 0..24 {
-            let spin = ["0.1", "", "None"][id % 3];
+            let spin = ["0.1", "NaN", "None"][id % 3];
             text += &format!("{}.0,20.0,25.0,0.2,{spin}\n", 30 + id);
         }
         let path = dir.path().join("gwosc_all_events.csv");
