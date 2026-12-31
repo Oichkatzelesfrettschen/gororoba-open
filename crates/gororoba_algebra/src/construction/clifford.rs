@@ -105,6 +105,47 @@ mod tests {
         assert_eq!(cl_1_1.basis_square(2), -1);
     }
 
+    /// Applies a blade to a basis state in the Jordan-Wigner representation: the new state and the power of i.
+    ///
+    /// Generator k is Z on every qubit below k and X on qubit k, times i when its square is -1.
+    fn apply_blade(p: usize, n: usize, blade: usize, state: usize) -> (usize, u32) {
+        (0..n)
+            .rev()
+            .filter(|k| blade >> k & 1 == 1)
+            .fold((state, 0), |(state, power), k| {
+                let minus = (state & ((1 << k) - 1)).count_ones();
+                (
+                    state ^ (1 << k),
+                    (power + 2 * minus + u32::from(k >= p)) % 4,
+                )
+            })
+    }
+
+    #[test]
+    fn test_basis_products_agree_with_a_matrix_representation() {
+        for n in 1..=5 {
+            for p in 0..=n {
+                for a in 0..1 << n {
+                    for b in 0..1 << n {
+                        let (sign, blade) = clifford_basis_product(p, n - p, a, b);
+                        let sign_power = if sign < 0.0 { 2 } else { 0 };
+                        for state in 0..1 << n {
+                            let (middle, first) = apply_blade(p, n, b, state);
+                            let (left, second) = apply_blade(p, n, a, middle);
+                            let (right, power) = apply_blade(p, n, blade, state);
+                            assert_eq!(
+                                (left, (first + second) % 4),
+                                (right, (power + sign_power) % 4),
+                                "Cl({p},{}) {a:b} * {b:b}",
+                                n - p
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     #[test]
     fn test_clifford_basis_anticommutation() {
         // e_1 * e_2 = -e_2 * e_1 in any Clifford algebra

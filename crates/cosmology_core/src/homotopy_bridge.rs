@@ -374,7 +374,10 @@ mod tests {
             coupling_max: 0.005,
             n_steps: 10,
         });
-        assert!(result.stable.contains(&true), "the sweep holds a stable solution");
+        assert!(
+            result.stable.contains(&true),
+            "the sweep holds a stable solution"
+        );
         for (i, (&is_stable, sol)) in result.stable.iter().zip(&result.solutions).enumerate() {
             if is_stable {
                 assert!(
