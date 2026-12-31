@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Products, sign tables, associators and zero divisors of the standard and the split doubling.
 
 use super::{arith::allclose, *};

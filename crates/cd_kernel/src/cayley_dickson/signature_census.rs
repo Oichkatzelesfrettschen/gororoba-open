@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Exact counts over the signatures of the Cayley-Dickson doubling, one sign of `CdSignature` for each level.
 
 use super::*;
