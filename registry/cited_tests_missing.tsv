@@ -52,7 +52,6 @@ C-129	test_c129_associator_distribution_concentration_audit
 C-130	test_c130_associator_norm_sqrt2_audit
 C-1315	test_x87_jacobi_null_space_precision
 C-132	test_c132_commutator_norm_convergence_audit
-C-1342	test_motif_component_count_formula
 C-135	test_c135_power_norm_scaling_audit
 C-1516	test_cd_multiply_fma_matches_recursive
 C-1529	test_pathion_generation_count_falsification
@@ -74,9 +73,6 @@ C-429	test_high_spin_shadow_asymmetric
 C-429	test_kerr_shadow
 C-432	test_kerr_shadow
 C-433	test_grin_solver
-C-529	test_imbalance_index_dim1024
-C-529	test_imbalance_index_dim256
-C-535	test_imbalance_index_dim1024
 C-545	test_split_complex_j_squared_plus_one
 C-545	test_split_complex_zero_divisors
 C-546	test_all_signatures_dim16_commutativity
@@ -104,7 +100,6 @@ C-564	test_jordan_a2_non_associativity
 C-581	test_all_subalgebras_are_alternative
 C-582	test_intersection_matrix_dim16
 C-583	test_cross_subalgebra_associators
-C-588	test_compute_imbalance_index_dim32
 C-591	test_all_signatures_dim16_commutativity
 C-591	test_all_signatures_dim8_commutativity
 C-591	test_quaternion_family_commutativity_census

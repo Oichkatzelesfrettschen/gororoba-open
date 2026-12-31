@@ -1,0 +1,5 @@
+claim_id = "C-1342"
+expected_statement = "The number of motif components (box-kite generalizations) at CD dimension D is n_components = D/2 - 1, each containing D/2 - 2 cross-assessor nodes. Total cross-assessors = (D/2-1)(D/2-2). Verified computationally at D=16 (7*6=42), D=32 (15*14=210), D=64 (31*30=930), and analytically to D=4096."
+expected_where_stated = "crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors, test_motif_component_count_formula)"
+statement = "The number of motif components (box-kite generalizations) at CD dimension D is n_components = D/2 - 1, each containing D/2 - 2 cross-assessor nodes. Total cross-assessors = (D/2-1)(D/2-2). Verified computationally at D=16 (7*6=42), D=32 (15*14=210), D=64 (31*30=930), and analytically to D=4096."
+where_stated = "crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors), crates/algebra_analysis/src/boxkites/tests.rs (test_motif_scaling_laws)"
