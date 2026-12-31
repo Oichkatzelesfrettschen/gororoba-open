@@ -3,7 +3,7 @@
 
 \section{Claims Evidence Matrix}\label{sec:claims-appendix}
 
-Total claims: 1649.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (207), Refuted (139), Superseded (58), Theoretical (1), Verified (1171).
+Total claims: 1643.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (204), Refuted (133), Superseded (58), Theoretical (1), Verified (1174).
 
 \begin{longtable}{|l|p{7cm}|l|l|l|}
 \hline
@@ -246,7 +246,7 @@ C-108 & Alternativity ratio converges to R\_inf = 0.514 +/- 0.003, consistently 
 \hline
 C-1080 & A scale-invariant fractal spacetime metric with Df \textasciitilde{} 2.7 provides a unified analytic explanation... & Refuted & -- & crates/gr\_core/src/fractal\_metric.r... \\
 \hline
-C-109 & The 84 diagonal zero divisors of the sedenions, lifted by Cayley-Dickson doubling, keep dividing... & Verified & -- & `src/scripts/analysis/c109\_zd\_const... \\
+C-109 & Random probing fails to find algebraic ZDs; diagonal ZDs lifted via CD doubling exhibit kernel... & Verified & -- & `src/scripts/analysis/c109\_zd\_const... \\
 \hline
 C-1090 & The CMB Axis of Evil alignment emerges from high-order non-associative torques induced by the 1024D... & Refuted & -- & crates/cosmology\_core/src/deka\_voud... \\
 \hline
@@ -470,7 +470,7 @@ C-1198 & JPL NAIF/SPICE kernels provide heliocentric ephemeris for Pioneer 10 (p
 \hline
 C-1199 & SOHO CELIAS/MTOF Proton Monitor data at University of Maryland (space.umd.edu/pm/, l1.umd.edu/)... & Verified & -- & data/external/SOURCES.toml... \\
 \hline
-C-120 & Diagonal ZD kernels scale as dim/4 (not universally 4). Lifted 16D ZDs also have kernel = dim/4.... & Refuted & -- & `src/scripts/analysis/c120\_zd\_kerne... \\
+C-120 & Diagonal ZD kernels scale as dim/4 (not universally 4). Lifted 16D ZDs also have kernel = dim/4.... & Verified & -- & `src/scripts/analysis/c120\_zd\_kerne... \\
 \hline
 C-1200 & ALL official NASA data discovery systems (catalog.data.gov CKAN, SPASE metadata, PDS Atmospheres... & Verified & -- & Playwright probes of... \\
 \hline
@@ -720,7 +720,7 @@ C-1313 & For an NFW halo with ZD topological forcing (alpha\_zd > 0), the circul
 \hline
 C-1314 & The galaxy pipeline's ZD topological forcing (alpha\_zd parameter in GalaxyPipelineConfig) modulates... & Verified & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
-C-1315 & x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision <... & Provisional & -- & crates/algebra\_analysis/src/x87\_jac... \\
+C-1315 & x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision <... & Verified & -- & crates/algebra\_analysis/src/x87\_jac... \\
 \hline
 C-1316 & Double-double (DD) arithmetic via Knuth TwoSum and Dekker TwoProduct (with FMA) provides \textasciitilde{}31... & Verified & -- & crates/algebra\_analysis/src/double\_... \\
 \hline
@@ -778,7 +778,7 @@ C-134 & Products of two-term zero divisors e\_i +- e\_j (i < j) at dim=16: over 
 \hline
 C-1340 & Harmonic halo stacking pipeline correctly detects the SPARC mass discrepancy (+13.3\% mean NFW... & Verified & -- & crates/gororoba\_cli\_physics/src/bin... \\
 \hline
-C-1341 & Among the planes span(e\_i, e\_j) with i below dim/2, j above it and j - i different from dim/2, a... & Verified & -- & crates/cosmology\_core/src/harmonic\_... \\
+C-1341 & The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each... & Verified & -- & crates/cosmology\_core/src/harmonic\_... \\
 \hline
 C-1342 & The number of motif components (box-kite generalizations) at CD dimension D is n\_components = D/2 -... & Superseded & -- & crates/algebra\_analysis/src/boxkite... \\
 \hline
@@ -1162,7 +1162,7 @@ C-1514 & x87 FTST exact zero-divisor detection without epsilon. Eliminates atol 
 \hline
 C-1515 & SignTableI8: i8 sign table, 256 bytes for dim=16, 1024 for dim=32. SIMD-ready layout. & Verified & -- & crates/cd\_kernel/src/avx2\_primitive... \\
 \hline
-C-1516 & FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding. & Provisional & -- & crates/cd\_kernel/src/cayley\_dickson... \\
+C-1516 & FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding. & Verified & -- & crates/cd\_kernel/src/cayley\_dickson... \\
 \hline
 C-1517 & CacheHierarchy: auto-detect L1d/L2/L3/L4 via CPUID leaf 4. CPU-agnostic. max\_dim\_bitpacked/i8... & Verified & -- & crates/verified\_core/src/topology.r... \\
 \hline
@@ -1760,18 +1760,6 @@ C-183 & Iterated commutator:||[[a,b],c]||/||[a,b]||-> 2.0 as dim increases (1.33
 \hline
 C-1830 & The historical GWTC-3 confident CSV Git blob, archived CSV and both held CSV line endings match the... & Verified & -- & data/output/audit/gwtc3-confident-r... \\
 \hline
-C-1831 & Every signature but the standard one gives the quaternion doubling the same number of two-blade... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
-\hline
-C-1832 & Two-blade zero products of the sedenion doubling by signature (ordered pairs, both signs): 336 for... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
-\hline
-C-1833 & In every Clifford algebra Cl(p,q) a basis blade outside the center commutes with exactly half of... & Verified & -- & `CURRENT::PATH... \\
-\hline
-C-1834 & Whether basis elements commute follows from the construction and not from the signature: at... & Verified & -- & `CURRENT::PATH... \\
-\hline
-C-1835 & The mean associator norm between two octonion subalgebras of the sedenions, over triples with one... & Verified & -- & `crates/algebra\_analysis/src/subalg... \\
-\hline
-C-1836 & The kernel of a diagonal zero divisor e\_i + e\_j lifted from the sedenions has dimension dim/4 at... & Verified & -- & `src/scripts/analysis/c120\_zd\_kerne... \\
-\hline
 C-184 & Malcev identity [J(a,b,c), a] = J(a, b, [a,c]) holds EXACTLY at dim=8. Trivially true at dim=4... & Verified & -- & crates/cd\_kernel/tests/cayley\_dicks... \\
 \hline
 C-185 & Product norm distribution for unit vectors:||ab||= 1.0 exactly at composition dims (<=8).... & Verified & -- & crates/cd\_kernel/tests/cayley\_dicks... \\
@@ -2216,7 +2204,7 @@ C-404 & Bulk locality can be organized by boundary modular data K\_A=-log rho\_A
 \hline
 C-405 & Observers can be modeled as (approximate) correctable record algebras selected by open-system... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
-C-406 & TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
+C-406 & TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else... & Verified & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
 C-407 & Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere)... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
@@ -2496,27 +2484,27 @@ C-544 & Psi=1 Fraction Exact Formula: For the full (dim-1)x(dim-1) psi matrix wh
 \hline
 C-545 & Split-Complex j\textasciicircum{}2 = +1 and Zero-Divisors: The split Cayley-Dickson construction at dim=2 (gamma=+1)... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-546 & CD Construction Always Non-Commutative at dim >= 4: The Cayley-Dickson doubling construction... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-546 & CD Construction Always Non-Commutative at dim >= 4: The Cayley-Dickson doubling construction... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-547 & Split-Octonion Signature (4,3) and 128 Zero-Divisor Pairs: The split-octonion (dim=8, all gamma=+1)... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-547 & Split-Octonion Signature (4,3) and 128 Zero-Divisor Pairs: The split-octonion (dim=8, all gamma=+1)... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-548 & Dim=4 Signature Scan: Zero-Divisors in All Non-Standard Quaternion Signatures: At dim=4, there are... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-548 & Dim=4 Signature Scan: Zero-Divisors in All Non-Standard Quaternion Signatures: At dim=4, there are... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-549 & Split-Octonion psi=1 Fraction Equals 3/8: The full-matrix psi=1 fraction for split-octonions... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-549 & Split-Octonion psi=1 Fraction Equals 3/8: The full-matrix psi=1 fraction for split-octonions... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-550 & Quaternion Family Commutativity Census: ALL 4 Standard Gamma Signatures at dim=4 are... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-550 & Quaternion Family Commutativity Census: ALL 4 Standard Gamma Signatures at dim=4 are... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-551 & Zero-Divisor Count Scales with Gamma: Split and Mixed Quaternion Signatures Have More Zero-Divisors... & Refuted & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-551 & Zero-Divisor Count Scales with Gamma: Split and Mixed Quaternion Signatures Have More Zero-Divisors... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-552 & Construction Method Determines Algebraic Properties, Not Dimension Alone: Multiple families of 4D... & Provisional & -- & `docs/ALGEBRA\_FAMILY\_TAXONOMY.md`... \\
 \hline
-C-553 & Octonion Family Commutativity Census: ALL 8 Standard Gamma Signatures at dim=8 are Non-Commutative... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-553 & Octonion Family Commutativity Census: ALL 8 Standard Gamma Signatures at dim=8 are Non-Commutative... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-554 & The standard octonions have no two-blade zero product, and each of the seven other signatures of... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-554 & Octonion Zero-Divisor Landscape: Metric Signature (Gamma) Controls ZD Count, Not Commutativity.... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-555 & Two different imaginary units anticommute in each of the 16 signatures of the sedenion doubling, so... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-555 & Sedenion Family Commutativity Census: Representative Gamma Signatures (4 of 16) are ALL... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-556 & Sedenion Zero-Divisor Landscape: Split Sedenions Have Monotonically More Zero-Divisors Than... & Refuted & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-556 & Sedenion Zero-Divisor Landscape: Split Sedenions Have Monotonically More Zero-Divisors Than... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-557 & Component Scaling Laws Verified at Practical Dimensions: The Cayley-Dickson zero-divisor motif... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
@@ -2524,15 +2512,15 @@ C-558 & Imbalance Index and Eta Balance Law Verified at dim=512: The imbalance i
 \hline
 C-559 & Anti-Diagonal Parity Theorem Mechanism Verified at dim=256 with Zero Mismatches: Triangle... & Verified & -- & `crates/algebra\_analysis/src/boxkit... \\
 \hline
-C-560 & Clifford Algebras Exhibit Selective Commutativity: Across all tested Clifford algebra signatures... & Refuted & -- & `CURRENT::PATH... \\
+C-560 & Clifford Algebras Exhibit Selective Commutativity: Across all tested Clifford algebra signatures... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-561 & Construction Method Primacy: Commutativity patterns are determined by the algebraic construction... & Refuted & -- & `CURRENT::PATH... \\
+C-561 & Construction Method Primacy: Commutativity patterns are determined by the algebraic construction... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-562 & Rust Algebra Crate Survey: Comprehensive evaluation of 71 Rust algebra crates identified 3 Tier-1... & Provisional & -- & `docs/ALGEBRA\_CRATES\_SURVEY.md`... \\
 \hline
 C-563 & Jordan Algebras Exhibit Universal Commutativity: All tested Jordan algebras A\_1 (R, 1D) and A\_2... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-564 & The Jordan algebra of real symmetric 3x3 matrices is not associative: with x = E12 + E21, (E11 o x)... & Verified & -- & `CURRENT::PATH... \\
+C-564 & Non-Associativity is Structural Property of Jordan Algebras: Jordan algebras A\_2 (Sym\_3(R), 3D)... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-565 & Jordan Algebra Architecture: Formal Jordan algebras have no zero-divisors by theorem. The symmetric... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -2570,7 +2558,7 @@ C-581 & All 15 hyperplanes of Z\_2\textasciicircum{}4 (sedenion index group) are
 \hline
 C-582 & All 105 pairs of sedenion octonion subalgebras intersect in exactly 4 elements. The intersection... & Verified & -- & `crates/algebra\_analysis/src/subalg... \\
 \hline
-C-583 & Cross-subalgebra associator norms are uniform: for every pair of sedenion octonion subalgebras, the... & Refuted & -- & `crates/algebra\_analysis/src/subalg... \\
+C-583 & Cross-subalgebra associator norms are uniform: for every pair of sedenion octonion subalgebras, the... & Verified & -- & `crates/algebra\_analysis/src/subalg... \\
 \hline
 C-584 & Albert algebra J\_3(O) implementation: trace, S\_2, determinant and Cardano eigenvalue solver. On a... & Verified & -- & `crates/gororoba\_algebra/src/constr... \\
 \hline
@@ -2586,7 +2574,7 @@ C-589 & The 8D lattice dimension in CD codebook is structurally driven by octoni
 \hline
 C-590 & The imbalance index of the standard Cayley-Dickson tower converges toward 3/8 in the... & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-591 & CD Non-Commutativity Exhaustive Verification: All standard gamma signatures at dims 4, 8, and 16... & Verified & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
+C-591 & CD Non-Commutativity Exhaustive Verification: All standard gamma signatures at dims 4, 8, and 16... & Verified & -- & `CURRENT::PATH... \\
 \hline
 C-592 & Split-complex numbers (dim=2, gamma=+1) have exactly 2 simple zero-divisor products among the 4... & Verified & -- & `CURRENT::PATH... \\
 \hline
@@ -2634,7 +2622,7 @@ C-613 & The homotopy gravastar bridge maps obstruction\_norm to Bowers-Liang ani
 \hline
 C-614 & The chosen gravastar model maps associator obstruction\_norm=8.725 linearly to Bowers-Liang... & Verified & -- & crates/cosmology\_core/src/homotopy\_... \\
 \hline
-C-615 & For r1 = 5, target mass 10, compactness 0.6, gamma 1.5 and obstruction norm 8.725, each stable... & Verified & -- & `crates/cosmology\_core/src/homotopy... \\
+C-615 & The homotopy-corrected gravastar satisfies causality (c\_s < c) for coupling < 0.01, where the... & Verified & -- & `crates/cosmology\_core/src/homotopy... \\
 \hline
 C-616 & A 7-channel multi-resonator TCMT system built from sedenion box-kite components has exactly zero... & Verified & -- & `crates/optics\_core/src/multi\_reson... \\
 \hline
@@ -3154,7 +3142,7 @@ C-873 & Sphere-in-cylinder Casimir geometry produces computable energy profile v
 \hline
 C-874 & At the center of the implemented nacelle shift, the shape function and the axial taper equal 1... & Partial & -- & crates/gr\_core/src/warp\_metric.rs... \\
 \hline
-C-875 & On the Painleve-Gullstrand slices of the Schwarzschild metric (M = 1, r = 4, 10, 30) the extrinsic... & Verified & -- & crates/gr\_core/src/adm.rs... \\
+C-875 & Hamiltonian constraint residual is zero for vacuum Schwarzschild ADM decomposition (rho=0). & Verified & -- & crates/gr\_core/src/adm.rs... \\
 \hline
 C-876 & Quaternion SO(3) rotation via cd\_multiply(dim=4) matches direct matrix rotation for 90-degree basis... & Verified & -- & CURRENT::PATH... \\
 \hline

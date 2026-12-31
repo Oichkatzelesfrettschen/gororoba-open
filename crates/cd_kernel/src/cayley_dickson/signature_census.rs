@@ -98,9 +98,12 @@ fn test_split_quaternion_signature_and_products() {
     let split = CdSignature::split(4);
     assert_eq!(basis_squares(&split), [1, 1, 1, -1]);
     assert_eq!((sign(&split, 1, 2), sign(&split, 2, 1)), (1, -1));
-    for gammas in [[1, -1], [-1, 1]] {
-        let squares = basis_squares(&CdSignature::from_gammas(&gammas));
-        assert_eq!(squares[1..].iter().filter(|&&s| s == 1).count(), 2);
+    for (gammas, squares) in [
+        ([-1, -1], [1, -1, -1, -1]),
+        ([-1, 1], [1, -1, 1, 1]),
+        ([1, -1], [1, 1, -1, 1]),
+    ] {
+        assert_eq!(basis_squares(&CdSignature::from_gammas(&gammas)), squares);
     }
 }
 
@@ -143,10 +146,14 @@ fn test_zero_divisor_count_by_signature_dim16() {
 
 /// N(x) = x conj(x) is the form with the signs of the doubling. Every octonion signature composes in it; in the
 /// Euclidean norm the standard one alone does.
+///
+/// N(xy) - N(x) N(y) is a quadratic form in x and in y, and its values on e_i and e_i + e_j determine such a form.
 #[test]
 fn test_octonion_composition_law_across_signatures() {
-    let a = [1.0, -2.0, 3.0, 1.0, -1.0, 2.0, 5.0, -3.0];
-    let b = [2.0, 1.0, -1.0, 4.0, 3.0, -2.0, 1.0, 1.0];
+    let vectors: Vec<[f64; 8]> = (0..8)
+        .flat_map(|i| (i..8).map(move |j| (i, j)))
+        .map(|(i, j)| std::array::from_fn(|k| f64::from(u8::from(k == i || k == j))))
+        .collect();
     let euclidean = |x: &[f64]| x.iter().map(|v| v * v).sum::<f64>();
     for sig in all_signatures(3) {
         let squares = basis_squares(&sig);
@@ -154,14 +161,19 @@ fn test_octonion_composition_law_across_signatures() {
             let imaginary: f64 = (1..8).map(|k| f64::from(squares[k]) * x[k] * x[k]).sum();
             x[0] * x[0] - imaginary
         };
-        let ab = cd_multiply_split(&a, &b, &sig);
-        assert_eq!(form(&ab), form(&a) * form(&b), "{sig:?}");
-        let composes = euclidean(&ab) == euclidean(&a) * euclidean(&b);
+        let mut composes = true;
+        for a in &vectors {
+            for b in &vectors {
+                let ab = cd_multiply_split(a, b, &sig);
+                assert_eq!(form(&ab), form(a) * form(b), "{sig:?}");
+                composes &= euclidean(&ab) == euclidean(a) * euclidean(b);
+            }
+        }
         assert_eq!(composes, sig.is_standard(), "{sig:?}");
     }
 }
 
-/// Dimension of the kernel of left multiplication by e_i + e_j.
+/// Dimension of the kernel of left multiplication by e_i + e_j; e_i - e_j has the same one, as both signs cancel.
 ///
 /// The product couples x_k with x_{k^i^j} alone, and each coupled pair has a kernel of dimension 1 or 0.
 fn diagonal_kernel_dimension(sig: &CdSignature, i: usize, j: usize) -> usize {
@@ -172,8 +184,8 @@ fn diagonal_kernel_dimension(sig: &CdSignature, i: usize, j: usize) -> usize {
         .count()
 }
 
-/// The 84 diagonal zero divisors of the sedenions have a kernel of dimension 4, and each doubling doubles it. The
-/// diagonals that first divide zero at dimension 32 have other kernels.
+/// The 42 planes of the sedenions whose diagonals divide zero have kernels of dimension 4, and each doubling doubles
+/// it. At dimension 32 the upper half repeats them, and the planes across the halves have kernels of dimension 4 and 12.
 #[test]
 fn test_diagonal_zero_divisor_kernels() {
     for dim in [16, 32, 64, 128] {
@@ -185,14 +197,19 @@ fn test_diagonal_zero_divisor_kernels() {
         }
     }
     let sig = CdSignature::standard(32);
-    let mut planes = std::collections::BTreeMap::new();
-    for i in 1..32 {
-        for j in i + 1..32 {
-            *planes
-                .entry(diagonal_kernel_dimension(&sig, i, j))
-                .or_insert(0) += 1;
+    let planes = |first: std::ops::Range<usize>, second: std::ops::Range<usize>| {
+        let mut count = std::collections::BTreeMap::new();
+        for i in first {
+            for j in second.clone().filter(|j| i < *j) {
+                *count
+                    .entry(diagonal_kernel_dimension(&sig, i, j))
+                    .or_insert(0) += 1;
+            }
         }
-    }
-    planes.remove(&0);
-    assert_eq!(planes, [(4, 84), (8, 84), (12, 126)].into());
+        count.remove(&0);
+        count
+    };
+    assert_eq!(planes(1..16, 1..16), [(8, 42)].into());
+    assert_eq!(planes(16..32, 16..32), [(8, 42)].into());
+    assert_eq!(planes(1..16, 16..32), [(4, 84), (12, 126)].into());
 }

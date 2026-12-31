@@ -128,6 +128,7 @@ mod tests {
                 for a in 0..1 << n {
                     for b in 0..1 << n {
                         let (sign, blade) = clifford_basis_product(p, n - p, a, b);
+                        assert!(sign.abs() == 1.0 && blade < 1 << n);
                         let sign_power = if sign < 0.0 { 2 } else { 0 };
                         for state in 0..1 << n {
                             let (middle, first) = apply_blade(p, n, b, state);
@@ -324,6 +325,15 @@ mod tests {
                     (commuting, pairs),
                     "Cl({p},{q})"
                 );
+                for a in 0..dim {
+                    let commuting = (0..dim)
+                        .filter(|&b| {
+                            clifford_basis_product(p, q, a, b) == clifford_basis_product(p, q, b, a)
+                        })
+                        .count();
+                    let central = a == 0 || (generators % 2 == 1 && a == dim - 1);
+                    assert_eq!(commuting, if central { dim } else { dim / 2 });
+                }
             }
         }
     }

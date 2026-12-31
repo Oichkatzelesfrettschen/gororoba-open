@@ -115,9 +115,14 @@ mod tests {
 
     #[test]
     fn test_jordan_a2_commutativity() {
-        let a = JordanA2::new(1.0, 2.0, 3.0, 0.5, 0.3, 0.7);
-        let b = JordanA2::new(2.0, 1.5, 2.5, 0.8, 0.4, 0.6);
-        assert!(a.is_commutative_with(b));
+        let unit = |k: usize| JordanA2 {
+            data: std::array::from_fn(|n| f64::from(u8::from(n == k))),
+        };
+        for i in 0..6 {
+            for j in 0..6 {
+                assert!(unit(i).is_commutative_with(unit(j)), "{i} {j}");
+            }
+        }
     }
 
     #[test]

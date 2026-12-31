@@ -821,6 +821,7 @@ mod tests {
             let k_squared = trace_symmetric(&inverse, &k).powi(2);
             assert!((k_squared - 4.5 / r.powi(3)).abs() < 1e-6 * k_squared);
             // The slices are flat, so K^2 = K_ij K^ij, and what is left is the error of the numerical R^(3).
+            // The bound on it is a measured one, 2 to 5 percent of K^2, and holds the scheme where it is.
             let r3 = spatial_ricci_scalar(&pg, &x);
             assert!((hamiltonian_constraint(&pg, &x, 0.0) - r3).abs() < 1e-8 * k_squared);
             assert!(r3.abs() < 0.03 / (r * r), "R3 = {r3} at r = {r}");

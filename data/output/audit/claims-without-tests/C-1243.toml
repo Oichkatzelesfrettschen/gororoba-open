@@ -1,5 +1,5 @@
 claim_id = "C-1243"
 expected_statement = "Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G = n1*b1 + n2*b2."
 expected_where_stated = "crates/quantum_core/src/tight_binding.rs (test_band_periodicity)"
-statement = "Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G = n1*b1 + n2*b2."
+statement = "The Bloch phases depend on k through k.R with R a lattice vector, so E(k + G) = E(k) for each reciprocal lattice vector G. The test confirms it for the graphene model at one k with G = b1 and G = b2."
 where_stated = "crates/quantum_core/src/tight_binding.rs (test_graphene_periodicity)"

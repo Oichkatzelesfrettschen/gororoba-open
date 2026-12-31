@@ -13,23 +13,27 @@ Statements the counts refute. Each keeps its text under the status Refuted, and 
   C-560  50 to 57 percent of the pairs of Clifford blades commute, not 80 to 90 percent;
   C-561  clifford_basis_product dropped the blade when its factors shared a generator
   C-583  the mean associator norm between octonion subalgebras is 1 only for pairs with the standard octonions
-  C-120  the diagonals that first divide zero at dimension 32 have kernels of dimension 4 and 12, not dim/4
+  C-120  at dimension 32 the 84 planes inside a half have kernels of dimension 8 = dim/4, and the 210 across the halves
+         have 4 (84 planes) or 12 (126)
+  C-720  the energy between gold plates at 100 nm is not 1e-4 to 1e-2 J/m^2: ideal mirrors reach 4.3e-7 J/m^2. The
+         function it names has a wrong reflection root and measure; the successor names casimir_lifshitz_energy
 
-Statements narrowed in place to what a test holds: C-109, C-554, C-564, C-615, C-875, C-1341. C-555 is widened to all 16
-signatures.
+Statements narrowed in place to what a test holds: C-109, C-546 to C-550, C-553, C-554, C-563, C-564, C-591, C-613,
+C-615, C-868, C-875, C-876, C-1242, C-1243, C-1341. C-555 is widened to all 16 signatures.
 
 C-1341. An independent count in integer arithmetic (dimensions 16, 32, 64, 128) finds 42, 210, 930 and 3906 cross
 planes, each of which divides zero with both of its diagonals. For planes with both indices in one half it finds 0, 84,
 588 and 3036 more, so 1/2 is the ratio of the cross planes alone.
 
-C-875. The slices are flat, so the whole residual is numerical error; the test bounds it by 0.03/r^2, a value read from
-the run (2 to 5 percent of K^2), and holds the extrinsic terms to 1e-8 of K^2.
+C-875. The slices are flat, so the whole residual is numerical error. The claim no longer states its size; the test bounds
+it by 0.03/r^2, a value read from the run (2 to 5 percent of K^2), and holds the extrinsic terms to 1e-8 of K^2.
 
 Status Verified to Provisional:
 
   C-406   names two Python tests that no commit holds; no crate computes a TSCP or box-kite sky mapping
   C-1315  names a test that no commit holds; the tests of x87_jacobi.rs measure no null-space precision
   C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
+  C-1529  its test counts index classes, prints a conclusion and asserts nothing
 
 Open: registry/cited_tests_missing.tsv keeps 67 pairs of claim and test name, over 55 claims. 26 of these claims are
 Verified and cite tests that left the repository with the Python code.
