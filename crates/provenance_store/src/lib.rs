@@ -42,8 +42,11 @@ pub use artifact_retrieval::{
     ArtifactRetrievalSpec, DocumentIdentityStatus, RetrievalEvidenceFile, RetrievalRequestEvidence,
 };
 mod claim_content;
+mod compat_alignment;
 mod entity_revisions;
+mod insight_content;
 pub use claim_content::ClaimContentSpec;
+pub use insight_content::InsightContentSpec;
 mod experiment_operations;
 mod exports;
 mod queries;

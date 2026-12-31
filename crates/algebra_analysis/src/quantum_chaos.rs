@@ -876,6 +876,24 @@ mod tests {
         assert!(q < 0.15, "Poisson sample should give q < 0.15, got {q}");
     }
 
+    /// N levels on two values have N - 2 zero spacings and one spacing of the full range, so the
+    /// normalized variance is N - 2 whatever the graph is, and q = 0 is the end of the fit's range.
+    #[test]
+    fn brody_fit_cannot_tell_wide_spacing_sets_apart() {
+        for levels in [4_usize, 61, 125] {
+            let mut spacings = vec![0.0; levels - 1];
+            spacings[levels / 2] = 1.0;
+            let mean = 1.0 / (levels - 1) as f64;
+            let variance = spacings
+                .iter()
+                .map(|s| (s / mean - 1.0).powi(2))
+                .sum::<f64>()
+                / (levels - 1) as f64;
+            assert!((variance - (levels - 2) as f64).abs() < 1e-9);
+            assert_eq!(fit_brody_parameter(&spacings), 0.0);
+        }
+    }
+
     #[test]
     fn fit_brody_goe_sample() {
         // Generate Wigner-distributed spacings via inverse CDF

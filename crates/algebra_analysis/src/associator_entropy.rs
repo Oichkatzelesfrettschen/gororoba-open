@@ -281,12 +281,11 @@ pub fn cross_dimensional_analysis(
     }
 }
 
-/// Analytic upper bound on associator entropy from ZD count.
+/// Slope k that writes `h_dim` as H(8) - k * ln(n_zd_components + 1), with that value.
 ///
-/// H(dim) <= H(8) - k * ln(n_zd_components + 1)
-///
-/// where k is estimated empirically from the dim=16 data point.
-/// Returns (k, bound_at_dim) pair.
+/// k is solved from `h_dim` itself, so the second value equals `h_dim` for every input with at
+/// least one component: it restates the measurement and bounds nothing.
+/// Returns (k, h_dim), or (0, h_8) without a component.
 pub fn entropy_upper_bound(h_8: f64, h_dim: f64, n_zd_components: usize) -> (f64, f64) {
     if n_zd_components == 0 {
         return (0.0, h_8);
@@ -399,6 +398,14 @@ mod tests {
             result.near_zd_fraction > 0.0,
             "should have some near-ZD samples at dim=16 with threshold 1.3"
         );
+    }
+
+    #[test]
+    fn entropy_bound_restates_its_input() {
+        for (h_8, h_dim, count) in [(4.24, 3.76, 7), (4.24, 9.5, 1), (-2.0, 0.125, 4096)] {
+            let (_, bound) = entropy_upper_bound(h_8, h_dim, count);
+            assert!((bound - h_dim).abs() < 1e-12);
+        }
     }
 
     #[test]

@@ -905,6 +905,7 @@ fn update_source_claim_status(
             spec.transition.proposed_claim_status
         ],
     )?;
+    compat_alignment::align_claim_compat(tx, &spec.transition.source_claim_id)?;
     tx.execute(
         "INSERT INTO claim_revisions (
             claim_id, field_name, prev_value_sha256, new_value_sha256,
