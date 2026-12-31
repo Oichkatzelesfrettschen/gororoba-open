@@ -1,0 +1,5 @@
+claim_id = "C-582"
+expected_statement = "All 105 pairs of sedenion octonion subalgebras intersect in exactly 4 elements. The intersection matrix is uniform: for any two distinct hyperplanes H_i, H_j of Z_2^4, |H_i cap H_j| = 4."
+expected_where_stated = "`crates/algebra_analysis/src/subalgebra.rs` (test_intersection_matrix_dim16)"
+statement = "All 105 pairs of sedenion octonion subalgebras intersect in exactly 4 elements. The intersection matrix is uniform: for any two distinct hyperplanes H_i, H_j of Z_2^4, |H_i cap H_j| = 4."
+where_stated = "`crates/algebra_analysis/src/subalgebra.rs` (test_intersection_matrix)"

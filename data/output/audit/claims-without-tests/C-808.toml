@@ -1,0 +1,5 @@
+claim_id = "C-808"
+expected_statement = "Split quaternions contain zero divisors and are not division algebras."
+expected_where_stated = "registry/hypercomplex_taxonomy.toml (Q-002), CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs) (test_split_quaternion_basis_products, test_split_quaternions_signature_4_3)"
+statement = "Split quaternions contain zero divisors and are not division algebras."
+where_stated = "registry/hypercomplex_taxonomy.toml (Q-002), crates/cd_kernel/src/cayley_dickson/signature_census.rs (test_split_quaternion_signature_and_products, test_zero_divisor_count_by_signature_dim4_dim8)"

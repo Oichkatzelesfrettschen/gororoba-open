@@ -1,0 +1,5 @@
+claim_id = "C-876"
+expected_statement = "Quaternion SO(3) rotation via cd_multiply(dim=4) matches direct matrix rotation for 90-degree basis rotations."
+expected_where_stated = "CURRENT::PATH crates/gororoba_algebra/src/physics/quat_rotation.rs (LEGACY::PATH crates/algebra_core/src/physics/quat_rotation.rs) (test_90_deg_about_z, test_composition_matches_matrix)"
+statement = "Quaternion SO(3) rotation via cd_multiply(dim=4) matches direct matrix rotation for 90-degree basis rotations."
+where_stated = "CURRENT::PATH crates/gororoba_algebra/src/physics/quat_rotation.rs (LEGACY::PATH crates/algebra_core/src/physics/quat_rotation.rs) (test_90_degree_rotation_about_z, test_rotation_composition_matches_matrix)"

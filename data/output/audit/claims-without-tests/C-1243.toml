@@ -1,0 +1,5 @@
+claim_id = "C-1243"
+expected_statement = "Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G = n1*b1 + n2*b2."
+expected_where_stated = "crates/quantum_core/src/tight_binding.rs (test_band_periodicity)"
+statement = "Band energies are periodic in reciprocal space: E(k + G) = E(k) for any reciprocal lattice vector G = n1*b1 + n2*b2."
+where_stated = "crates/quantum_core/src/tight_binding.rs (test_graphene_periodicity)"

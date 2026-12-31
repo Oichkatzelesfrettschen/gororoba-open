@@ -1,0 +1,5 @@
+claim_id = "C-720"
+expected_statement = "Casimir energy density between parallel plates via Lifshitz formula with Matsubara summation. casimir_energy_density() implements the finite-temperature Lifshitz formula with n_matsubara Matsubara frequencies and n_gauss Gauss-Legendre quadrature for transverse momentum integration. Gold-gold at 100 nm, 300K gives attractive energy of order 1e-4 to 1e-2 J/m^2."
+expected_where_stated = "`crates/materials_core/src/optical_database.rs` (casimir_energy_density, casimir_force_density, test_casimir_gold_gold_attractive, test_casimir_distance_scaling)"
+statement = "Casimir energy density between parallel plates via Lifshitz formula with Matsubara summation. casimir_energy_density() implements the finite-temperature Lifshitz formula with n_matsubara Matsubara frequencies and n_gauss Gauss-Legendre quadrature for transverse momentum integration. Gold-gold at 100 nm, 300K gives attractive energy of order 1e-4 to 1e-2 J/m^2."
+where_stated = "`crates/materials_core/src/optical_database.rs` (casimir_energy_density, casimir_force_density, test_casimir_gold_gold_attractive, test_casimir_distance_monotonic)"

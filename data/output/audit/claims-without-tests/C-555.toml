@@ -1,0 +1,5 @@
+claim_id = "C-555"
+expected_statement = "Sedenion Family Commutativity Census: Representative Gamma Signatures (4 of 16) are ALL Non-Commutative. Exhaustive testing of representative gamma signatures at dim=16 (standard, split, and two mixed patterns) confirms 100% non-commutativity across sedenion algebras, continuing the pattern from quaternions (C-550) and octonions (C-553). Testing 4 representative signatures from the 16 possible gamma vectors shows consistent non-commutativity across all structures. This extends the evidence that non-commutativity is a UNIVERSAL STRUCTURAL property of standard CD doubling at dim >= 4, independent of metric signature."
+expected_where_stated = "`CURRENT::PATH crates/cd_kernel/src/cayley_dickson/mod.rs (LEGACY::PATH crates/cd_kernel/src/cayley_dickson.rs)` (test_sedenion_family_all_signatures_commutativity)"
+statement = "Two different imaginary units anticommute in each of the 16 signatures of the sedenion doubling, so none of them commutes."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_all_signatures_dim16_commutativity)"

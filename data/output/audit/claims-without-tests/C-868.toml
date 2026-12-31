@@ -1,0 +1,5 @@
+claim_id = "C-868"
+expected_statement = "ADM 3+1 decomposition decomposes Schwarzschild (Painleve-Gullstrand) correctly: lapse=1, shift^r=sqrt(2M/r), gamma_ij=delta_ij."
+expected_where_stated = "crates/gr_core/src/adm.rs (tests: test_pg_lapse_is_one, test_pg_shift_sqrt_2m_r, test_pg_spatial_metric_flat)"
+statement = "ADM 3+1 decomposition decomposes Schwarzschild (Painleve-Gullstrand) correctly: lapse=1, shift^r=sqrt(2M/r), gamma_ij=delta_ij."
+where_stated = "crates/gr_core/src/adm.rs (tests: test_painleve_lapse_is_unity, test_painleve_shift_is_infall_velocity, test_painleve_spatial_metric_is_flat)"

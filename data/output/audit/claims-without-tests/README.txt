@@ -1,0 +1,32 @@
+Claims of status Verified whose cited tests stood in no crate
+
+Method. For each claim: git log -S on the test name, then the test that holds the statement now, then an exact count
+where the statement is finite. The .toml files beside this one are the specifications that gororoba-db applied.
+
+Cause. Commit 79eb882cf split cayley_dickson.rs of cd_kernel and kept 10 of its 92 tests. product_tests.rs restores
+those on products, sign tables and associators; signature_census.rs replaces those on signatures by exact counts.
+
+Statements the counts refute, corrected:
+
+  C-551  more +1 signs do not give more zero divisors at dimension 4: 0, 16, 16, 16
+  C-556  nor at dimension 16: 336, 688, seven times 976 and seven times 1072, ordered by the last sign
+  C-560  half of the Clifford blades commute with a blade outside the center, not 80 to 90 percent of the pairs;
+  C-561  clifford_basis_product dropped the blade when its factors shared a generator
+  C-583  the mean associator norm between octonion subalgebras is 1 only for pairs with the standard octonions
+  C-120  the diagonals that first divide zero at dimension 32 have kernels of dimension 4 and 12, not dim/4
+
+Statements narrowed to what a test holds: C-109, C-554, C-564, C-615, C-875, C-1341. C-555 is widened to all 16
+signatures.
+
+C-1341. An independent count in integer arithmetic (dimensions 16, 32, 64, 128) finds 42, 210, 930 and 3906 cross
+planes, each of which divides zero with both of its diagonals. For planes with both indices in one half it finds 0, 84,
+588 and 3036 more, so 1/2 is the ratio of the cross planes alone.
+
+Status Verified to Provisional:
+
+  C-406   names two Python tests that no commit holds; no crate computes a TSCP or box-kite sky mapping
+  C-1315  names a test that no commit holds; the tests of x87_jacobi.rs measure no null-space precision
+  C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
+
+Open: 25 Verified claims cite Python tests that left the repository with the Python code. They stay in
+registry/cited_tests_missing.tsv.

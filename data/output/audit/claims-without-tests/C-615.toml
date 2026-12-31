@@ -1,0 +1,5 @@
+claim_id = "C-615"
+expected_statement = "The homotopy-corrected gravastar satisfies causality (c_s < c) for coupling < 0.01, where the radial sound speed includes anisotropic pressure contributions from the m_3 obstruction tensor."
+expected_where_stated = "`crates/cosmology_core/src/homotopy_bridge.rs` (test_homotopy_causality_check)"
+statement = "For r1 = 5, target mass 10, compactness 0.6, gamma 1.5 and obstruction norm 8.725, each stable homotopy-corrected gravastar of the sweep over couplings 0 to 0.005 (10 steps) is causal, c_s < c, with the anisotropic pressure of the m_3 obstruction included."
+where_stated = "`crates/cosmology_core/src/homotopy_bridge.rs` (test_sweep_causality_check)"

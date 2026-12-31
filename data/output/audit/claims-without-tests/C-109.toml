@@ -1,0 +1,5 @@
+claim_id = "C-109"
+expected_statement = "Random probing fails to find algebraic ZDs; diagonal ZDs lifted via CD doubling exhibit kernel doubling (kernel=8 at dim=32, 16 at dim=64, 32 at dim=128)."
+expected_where_stated = "`src/scripts/analysis/c109_zd_construction_audit.py`, `data/csv/c109_zd_construction_by_dim.csv`, `data/csv/c109_zd_construction_summary.csv`, `tests/test_c109_zd_construction_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v10.json` (AG_zd_construction), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "The 84 diagonal zero divisors of the sedenions, lifted by Cayley-Dickson doubling, keep dividing zero and their kernels double: dimension 4 at 16, 8 at 32, 16 at 64 and 32 at 128. Random probing did not find algebraic zero divisors."
+where_stated = "`src/scripts/analysis/c109_zd_construction_audit.py`, `data/csv/c109_zd_construction_by_dim.csv`, `data/csv/c109_zd_construction_summary.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v10.json` (AG_zd_construction), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"

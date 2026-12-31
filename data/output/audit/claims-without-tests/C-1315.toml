@@ -1,0 +1,5 @@
+claim_id = "C-1315"
+expected_statement = "x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision < 1e-13 for sedenion obstruction matrices (condition number ~5e4), vs ~1e-9 with f64. The x87 FPU 64-bit mantissa (~19 decimal digits) provides ~4 extra digits over f64 (53-bit, ~15 digits), preventing catastrophic cancellation during Givens rotation accumulation."
+expected_where_stated = "crates/algebra_analysis/src/x87_jacobi.rs (symmetric_eigenvalues_x87, test_x87_jacobi_null_space_precision)"
+statement = "x87 80-bit extended precision Jacobi eigenvalue solver achieves null-space eigenvalue precision < 1e-13 for sedenion obstruction matrices (condition number ~5e4), vs ~1e-9 with f64. The x87 FPU 64-bit mantissa (~19 decimal digits) provides ~4 extra digits over f64 (53-bit, ~15 digits), preventing catastrophic cancellation during Givens rotation accumulation."
+where_stated = "crates/algebra_analysis/src/x87_jacobi.rs (symmetric_eigenvalues_x87)"

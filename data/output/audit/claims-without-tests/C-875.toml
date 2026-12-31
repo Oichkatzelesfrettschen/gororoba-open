@@ -1,0 +1,5 @@
+claim_id = "C-875"
+expected_statement = "Hamiltonian constraint residual is zero for vacuum Schwarzschild ADM decomposition (rho=0)."
+expected_where_stated = "crates/gr_core/src/adm.rs (test_hamiltonian_constraint_vacuum)"
+statement = "On the Painleve-Gullstrand slices of the Schwarzschild metric (M = 1, r = 4, 10, 30) the extrinsic terms of the vacuum Hamiltonian constraint cancel, K^2 = K_ij K^ij = 9M/(2 r^3), and the residual equals the finite-difference error of the spatial Ricci scalar of a flat slice, below 0.03/r^2."
+where_stated = "crates/gr_core/src/adm.rs (test_hamiltonian_constraint_vacuum_painleve)"
