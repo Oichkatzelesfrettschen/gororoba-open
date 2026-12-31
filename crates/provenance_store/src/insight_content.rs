@@ -187,10 +187,14 @@ mod tests {
     #[test]
     fn correction_refuses_an_insight_with_a_typed_admission() -> Result<()> {
         let (mut store, spec) = fixture()?;
-        store.conn.pragma_update(None, "ignore_check_constraints", "ON")?;
+        store
+            .conn
+            .pragma_update(None, "ignore_check_constraints", "ON")?;
         let columns: Vec<String> = store
             .conn
-            .prepare("SELECT name FROM pragma_table_info('insight_evidence') WHERE name<>'insight_id'")?
+            .prepare(
+                "SELECT name FROM pragma_table_info('insight_evidence') WHERE name<>'insight_id'",
+            )?
             .query_map([], |row| row.get(0))?
             .collect::<rusqlite::Result<_>>()?;
         store.conn.execute(

@@ -686,7 +686,11 @@ mod tests {
                 clamp_zero_eigenvalues(&mut spectrum, 1e-9);
                 let lambda_2 = spectral_gap(&spectrum);
                 let lambda_max = spectrum.iter().copied().fold(0.0_f64, f64::max);
-                let expected = if degree == n - 2.0 { degree } else { degree / 2.0 };
+                let expected = if degree == n - 2.0 {
+                    degree
+                } else {
+                    degree / 2.0
+                };
                 assert!((lambda_max - n).abs() < 1e-9);
                 assert!((lambda_2 - expected).abs() < 1e-9);
                 least = least.min(lambda_2 / lambda_max);

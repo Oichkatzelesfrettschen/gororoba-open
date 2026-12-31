@@ -12,8 +12,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use text_policy::ensure_clean_text;
 
 use crate::{
-    CLI_APPLICATION_ID, ProvenanceStore, migrations::CANONICAL_CLAIM_STATUSES, scalar_count,
-    sha256_hex,
+    CLI_APPLICATION_ID, ProvenanceStore, compat_alignment, migrations::CANONICAL_CLAIM_STATUSES,
+    scalar_count, sha256_hex,
 };
 
 pub const CLAIM_EXPERIMENT_VERDICTS: &[&str] = &[

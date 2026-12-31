@@ -142,7 +142,11 @@ mod tests {
         assert!(cached(&store, "C-4")?.is_empty());
         assert_eq!(store.render_control_plane_compat_outputs()?.claims, before);
         assert_eq!(store.table_row_count("claim_revisions")?, 2);
-        assert!(store.align_claim_compat_texts("worker", "again")?.is_empty());
+        assert!(
+            store
+                .align_claim_compat_texts("worker", "again")?
+                .is_empty()
+        );
         Ok(())
     }
 
@@ -166,10 +170,9 @@ mod tests {
              PRAGMA foreign_keys=ON;",
         )?;
         assert_eq!(store.restore_missing_links()?.len(), 1);
-        let host: Option<String> =
-            store
-                .conn
-                .query_row("SELECT host FROM links", [], |row| row.get(0))?;
+        let host: Option<String> = store
+            .conn
+            .query_row("SELECT host FROM links", [], |row| row.get(0))?;
         assert_eq!(host.as_deref(), Some("arxiv.org"));
         assert!(store.restore_missing_links()?.is_empty());
         Ok(())

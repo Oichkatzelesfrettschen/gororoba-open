@@ -1,6 +1,9 @@
 use super::*;
 
-pub(super) fn refuse_untyped_insight_update(connection: &Connection, insight_id: &str) -> Result<()> {
+pub(super) fn refuse_untyped_insight_update(
+    connection: &Connection,
+    insight_id: &str,
+) -> Result<()> {
     let admitted: bool = connection.query_row(
         "SELECT EXISTS(SELECT 1 FROM insight_evidence WHERE insight_id=?1)",
         [insight_id],
