@@ -14,4 +14,7 @@ Findings, each with its reader and disposition:
   tracked, and the mirror check in front of this one reads it.
 - agy: the target directory is not cleared. Kept: the three files are written whole on each run before they are
   compared, as the readers confirm.
+- Advisor: no defect found; the digest of the guide in registry/knowledge_sources.toml is read on the hosted check.
 - agy: the hosted lanes do not run the target. Stated as residual risk in the pull request.
+
+vibe (Mistral 5 Flash) was not run on this change.
