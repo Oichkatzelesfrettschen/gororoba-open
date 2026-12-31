@@ -7060,7 +7060,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1341"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/cosmology_core/src/harmonic_stacking.rs", "harmonic_stacking.rs"]
 
 [[skeleton]]
 id = "PRS-00393"
@@ -7078,7 +7078,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1342"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00394"
@@ -22108,7 +22108,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-529"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01229"
@@ -22216,7 +22216,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-535"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/tests.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01235"
@@ -23159,7 +23159,7 @@ id = "PRS-01287"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-588"
 claim_id = "C-588"
-assumptions = ["Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."]
+assumptions = ["Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."]
 obligations = ["Establish evidence-backed status for C-588."]
 derivation_steps = []
 decision_rule = ""
@@ -23170,7 +23170,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-588"]
-evidence_refs = ["boxkites.rs", "crates/algebra_analysis/src/boxkites.rs"]
+evidence_refs = ["crates/algebra_analysis/src/boxkites/imbalance.rs", "crates/algebra_analysis/src/boxkites/tests.rs", "imbalance.rs", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-01288"

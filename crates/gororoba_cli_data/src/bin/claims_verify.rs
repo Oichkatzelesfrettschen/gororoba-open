@@ -13,7 +13,7 @@
 //!   claims-verify --check providers         # dataset manifest vs source
 
 use clap::Parser;
-use std::{path::PathBuf, process};
+use std::{collections::BTreeSet, path::PathBuf, process};
 
 use gororoba_cli::claims::{
     schema::{is_toml_canonical_status, normalize_status},
@@ -118,6 +118,12 @@ fn main() {
                         where_stated.len()
                     ));
                     combined.extend(where_stated);
+                    let cited_tests = verify_cited_tests(&repo_root, &store);
+                    summaries.push(format!(
+                        "claim_cited_tests_sqlite: {} issues",
+                        cited_tests.len()
+                    ));
+                    combined.extend(cited_tests);
                     let evidence = verify_claim_evidence_links_from_db(
                         &repo_root,
                         proof_tree.as_ref(),
@@ -202,7 +208,11 @@ fn main() {
         }
         "where-stated" => {
             let f = match open_claim_store(&db_path) {
-                Ok(store) => verify_claim_where_stated_from_db(&store),
+                Ok(store) => {
+                    let mut failures = verify_claim_where_stated_from_db(&store);
+                    failures.extend(verify_cited_tests(&repo_root, &store));
+                    failures
+                }
                 Err(err) => vec![err],
             };
             if !run_check("where_stated", f) {
@@ -406,6 +416,138 @@ fn verify_claim_where_stated_from_db(store: &ProvenanceStore) -> Vec<String> {
     failures
 }
 
+/// The (claim, test name) pairs of the claims whose cited test no crate holds.
+const CITED_TESTS_MISSING: &str = "registry/cited_tests_missing.tsv";
+
+fn identifiers(text: &str) -> impl Iterator<Item = &str> {
+    text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .filter(|word| !word.is_empty())
+}
+
+/// The cited names that start with `test_` and that neither a function nor a
+/// Rust file carries. A name that ends in `_` cites every function it prefixes.
+fn missing_tests(
+    where_stated: &str,
+    functions: &BTreeSet<String>,
+    stems: &BTreeSet<String>,
+) -> BTreeSet<String> {
+    identifiers(where_stated)
+        .filter(|name| name.starts_with("test_"))
+        .filter(|name| {
+            let prefixes = name.ends_with('_')
+                && functions
+                    .range(name.to_string()..)
+                    .next()
+                    .is_some_and(|function| function.starts_with(name));
+            !(prefixes || functions.contains(*name) || stems.contains(*name))
+        })
+        .map(str::to_string)
+        .collect()
+}
+
+/// A missing test outside the retained list fails, and so does a listed pair
+/// that is not missing, so the list only shrinks.
+fn compare_missing_tests(
+    missing: &BTreeSet<(String, String)>,
+    retained: &BTreeSet<(String, String)>,
+) -> Vec<String> {
+    let new = missing
+        .difference(retained)
+        .map(|(claim, name)| format!("{claim}: where_stated cites {name}, which no crate holds"));
+    let stale = retained.difference(missing).map(|(claim, name)| {
+        format!("{claim}: {name} is not missing; remove its line from {CITED_TESTS_MISSING}")
+    });
+    new.chain(stale).collect()
+}
+
+/// The names of the functions that a Rust source declares and that start with
+/// `test_`.
+fn test_functions(text: &str) -> impl Iterator<Item = String> + '_ {
+    text.split("fn ")
+        .zip(text.split("fn ").skip(1))
+        .filter(|(before, _)| !before.ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_'))
+        .filter_map(|(_, after)| {
+            after
+                .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+                .next()
+        })
+        .filter(|name| name.len() > "test_".len() && name.starts_with("test_"))
+        .map(str::to_string)
+}
+
+/// The pairs of the retained list, one line each behind the header.
+fn retained_missing_tests(text: &str) -> Result<BTreeSet<(String, String)>, String> {
+    let mut lines = text.lines();
+    if lines.next() != Some("claim\ttest") {
+        return Err(format!(
+            "{CITED_TESTS_MISSING}: the header is not claim, test"
+        ));
+    }
+    let mut retained = BTreeSet::new();
+    for line in lines {
+        let (claim, name) = line
+            .split_once('\t')
+            .ok_or_else(|| format!("{CITED_TESTS_MISSING}: unread line {line:?}"))?;
+        if !retained.insert((claim.to_string(), name.to_string())) {
+            return Err(format!("{CITED_TESTS_MISSING}: {line:?} stands twice"));
+        }
+    }
+    Ok(retained)
+}
+
+fn verify_cited_tests(repo_root: &std::path::Path, store: &ProvenanceStore) -> Vec<String> {
+    cited_test_failures(repo_root, store).unwrap_or_else(|error| vec![error])
+}
+
+fn cited_test_failures(
+    repo_root: &std::path::Path,
+    store: &ProvenanceStore,
+) -> Result<Vec<String>, String> {
+    let listed = std::process::Command::new("git")
+        .args(["ls-files", "-z", "--", "crates/*.rs"])
+        .current_dir(repo_root)
+        .output()
+        .map_err(|error| format!("list the Rust files: {error}"))?;
+    if !listed.status.success() || listed.stdout.is_empty() {
+        return Err("git lists no Rust file".to_string());
+    }
+    let (mut functions, mut stems) = (BTreeSet::new(), BTreeSet::new());
+    for path in String::from_utf8_lossy(&listed.stdout).split_terminator('\0') {
+        let path = std::path::Path::new(path);
+        // The generated mirrors repeat the claims, so a cited name stands there too.
+        if path
+            .components()
+            .any(|part| part.as_os_str() == "registry_mirrors")
+        {
+            continue;
+        }
+        let text = std::fs::read_to_string(repo_root.join(path))
+            .map_err(|error| format!("read {}: {error}", path.display()))?;
+        functions.extend(test_functions(&text));
+        stems.extend(
+            path.file_stem()
+                .map(|stem| stem.to_string_lossy().into_owned()),
+        );
+    }
+    let claims = store
+        .list_claims()
+        .map_err(|error| format!("load claims from SQLite: {error}"))?;
+    let missing = claims
+        .iter()
+        .flat_map(|claim| {
+            missing_tests(&claim.where_stated, &functions, &stems)
+                .into_iter()
+                .map(|name| (claim.id.clone(), name))
+        })
+        .collect();
+    let text = std::fs::read_to_string(repo_root.join(CITED_TESTS_MISSING))
+        .map_err(|error| format!("read {CITED_TESTS_MISSING}: {error}"))?;
+    Ok(compare_missing_tests(
+        &missing,
+        &retained_missing_tests(&text)?,
+    ))
+}
+
 /// Returns true if `path` (relative to `repo_root`) is listed in .gitignore.
 ///
 /// WHY: This repo intentionally gitignores data/csv/ (runtime output) and most
@@ -576,6 +718,64 @@ mod tests {
             "T",
         );
         (failures, skipped)
+    }
+
+    #[test]
+    fn a_cited_test_that_no_crate_holds_fails_unless_it_is_retained() {
+        let names = |list: &[&str]| -> BTreeSet<String> {
+            list.iter().map(|name| name.to_string()).collect()
+        };
+        // "test_sail" sorts before "test_tail", so the lookup of a prefix meets a name it does not start.
+        let functions = names(&["test_delta_even", "test_kept", "test_tail"]);
+        let stems = names(&["test_census"]);
+        let cited =
+            "`a/tests.rs` (test_kept, test_gone, test_delta_, test_sail_), b/test_census.rs";
+        assert_eq!(
+            missing_tests(cited, &functions, &stems),
+            names(&["test_gone", "test_sail_"])
+        );
+        // A function that merely starts with a cited whole name is another test.
+        assert_eq!(
+            missing_tests("test_delta", &functions, &stems),
+            names(&["test_delta"])
+        );
+        let pair = |claim: &str, name: &str| (claim.to_string(), name.to_string());
+        let missing = BTreeSet::from([pair("C-1", "test_gone")]);
+        assert!(compare_missing_tests(&missing, &missing).is_empty());
+        let new = compare_missing_tests(&missing, &BTreeSet::new());
+        assert!(
+            new.len() == 1 && new[0].contains("no crate holds"),
+            "{new:?}"
+        );
+        let stale = compare_missing_tests(&BTreeSet::new(), &missing);
+        assert!(
+            stale.len() == 1 && stale[0].contains("remove its line"),
+            "{stale:?}"
+        );
+    }
+
+    #[test]
+    fn the_declared_test_names_and_the_retained_list_are_read_whole() {
+        let source = "pub async fn test_a() {}\n#[test] fn test_b<T>() {}\n// a fn here: fn test_c(\n\
+                      often test_d fn helper() \"fn test_\" myfn test_e";
+        assert_eq!(
+            test_functions(source).collect::<Vec<_>>(),
+            ["test_a", "test_b", "test_c"]
+        );
+        assert_eq!(
+            retained_missing_tests("claim\ttest\nC-1\ttest_x\n")
+                .unwrap()
+                .len(),
+            1
+        );
+        for text in [
+            "",
+            "C-1\ttest_x\n",
+            "claim\ttest\nC-1 test_x\n",
+            "claim\ttest\nC-1\ta\nC-1\ta\n",
+        ] {
+            assert!(retained_missing_tests(text).is_err(), "{text:?}");
+        }
     }
 
     #[test]

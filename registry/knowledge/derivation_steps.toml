@@ -82881,12 +82881,12 @@ claim_id = "C-588"
 claim_refs = ["C-588"]
 step_index = 1
 step_kind = "status_update"
-text = "Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."
-text_sha256 = "a54b7e6b263e748bae92a9133f4c24535336d977a390a929edd66e06b957c38c"
+text = "Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension."
+text_sha256 = "8dd5556bc4c4d3f8e902f7abaa4920d141a048eef33b3f0f2713733e4d4f9ad3"
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.307", "2048", "32", "529"]
-key_tokens = ["BFS", "Function", "Ready", "Reusable", "across", "all", "coboundary", "components", "compute_imbalance_index", "cycle_rank", "dim", "extension", "extracts", "function", "imbalance", "imbalanced_edges", "index", "matching", "motif", "sequence"]
+key_tokens = ["BFS", "Function", "Ready", "Reusable", "across", "all", "coboundary", "components", "compute_imbalance_ratio", "cycle_rank", "dim", "extension", "extracts", "function", "imbalance", "imbalanced_edges", "index", "matching", "motif", "sequence"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

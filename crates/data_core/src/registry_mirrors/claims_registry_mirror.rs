@@ -4237,7 +4237,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Imbalance Oscillation: the GF(2) cohomological imbalance index (imbalanced non-tree edges / b1) rises rapidly from 0 to 0.388 (dim=128 peak), then MONOTONICALLY DECREASES. Full sequence: 0.000 (dim=16), 0.307 (dim=32), 0.377 (dim=64), 0.388 (dim=128), 0.385 (dim=256), 0.381 (dim=512), 0.378 (dim=1024). The 4-step post-peak descent (0.388->0.385->0.381->0.378) strongly suggests convergence toward approximately 3/8=0.375 from above.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_mechanism_depth_analysis, test_imbalance_index_dim256, test_imbalance_index_dim1024)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_mechanism_depth_analysis, test_imbalance_ratio_dim256, test_imbalance_ratio_dim512, test_imbalance_ratio_dim1024)
 //! - What would verify/refute it:
 //!
 //! ## C-530
@@ -4285,7 +4285,7 @@
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
 //! - Statement: Imbalance index at dim=1024: 0.37849. The full imbalance oscillation sequence is now 0.000 (dim=16), 0.307 (dim=32), 0.377 (dim=64), 0.388 (dim=128), 0.385 (dim=256), 0.381 (dim=512), 0.378 (dim=1024). After the dim=128 maximum (0.388), the ratio MONOTONICALLY DECREASES through 4 consecutive dimensions, consistent with convergence toward approximately 3/8=0.375 from above. ZD graph at dim=1024: 511 components, 33,550,860 edges total, eta perfectly balanced (16,775,430 each), b1=33,290,761 non-tree edges, 12,600,240 imbalanced. Runtime: 873.75s (14.6 min).
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_imbalance_index_dim1024)
+//! - Where stated: `crates/algebra_analysis/src/boxkites/tests.rs` (test_imbalance_ratio_dim1024)
 //! - What would verify/refute it:
 //!
 //! ## C-536
@@ -4708,8 +4708,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-09
-//! - Statement: Reusable compute_imbalance_index() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension.
-//! - Where stated: `crates/algebra_analysis/src/boxkites.rs` (test_compute_imbalance_index_dim32)
+//! - Statement: Reusable compute_imbalance_ratio() function verified at dim=32: imbalance index = 0.307 (matching C-529 sequence). Function extracts BFS coboundary imbalance as imbalanced_edges/cycle_rank across all motif components. Ready for dim=2048 extension.
+//! - Where stated: `crates/algebra_analysis/src/boxkites/imbalance.rs` (compute_imbalance_ratio), `crates/algebra_analysis/src/boxkites/tests.rs` (test_compute_imbalance_ratio_dim32)
 //! - What would verify/refute it:
 //!
 //! ## C-589
@@ -9621,7 +9621,7 @@
 //! - Status: `Verified`
 //! - Last verified:
 //! - Statement: The assessor fraction is identically 0.5 for all Cayley-Dickson dimensions >= 16. Each cross-assessor generates exactly 2 zero-divisors (+ and - sign variants), so n_ZDs = 2 * n_assessors, giving fraction = 0.5. This is an algebraic identity, not a coincidence.
-//! - Where stated: crates/algebra_analysis/src/boxkites.rs (assessor_fraction field, motif_components_for_cross_assessors)
+//! - Where stated: crates/cosmology_core/src/harmonic_stacking.rs (CdDimensionParams::assessor_fraction, a constant), crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors)
 //! - What would verify/refute it:
 //!
 //! ## C-1342
@@ -9629,7 +9629,7 @@
 //! - Status: `Superseded`
 //! - Last verified:
 //! - Statement: The number of motif components (box-kite generalizations) at CD dimension D is n_components = D/2 - 1, each containing D/2 - 2 cross-assessor nodes. Total cross-assessors = (D/2-1)(D/2-2). Verified computationally at D=16 (7*6=42), D=32 (15*14=210), D=64 (31*30=930), and analytically to D=4096.
-//! - Where stated: crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors, test_motif_component_count_formula)
+//! - Where stated: crates/algebra_analysis/src/boxkites.rs (motif_components_for_cross_assessors), crates/algebra_analysis/src/boxkites/tests.rs (test_motif_scaling_laws)
 //! - What would verify/refute it:
 //!
 //! ## C-1343
