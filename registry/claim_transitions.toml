@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 341
+event_count = 352
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7250,3 +7250,240 @@ reason = "Refute the branch selection of C-925 (gororoba-open issue 308)."
 transition_timestamp = "2026-12-30T06:19:22Z"
 transition_spec_sha256 = "13313e09c8b769fd69037f4b84c739ba696dadb127a32195c6fa26693d4a03ab"
 successors = []
+
+[[transition]]
+event_id = 342
+transition_key = "c-406-no-test"
+source_claim_id = "C-406"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Name the test that enumerates the embeddings of a TSCP or box-kite sky mapping. Observed: no crate computes such a mapping, and the two cited tests stand in no commit."
+rationale = "The statement is a rule for an analysis that the repository does not hold, so no check can verify it. C-407, the companion rule, cites the same two tests and is Provisional."
+unresolved_assumptions = ["A sky-mapping analysis would have to list its embeddings before this rule applies to it."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "fb4ece970ed0e898a4f1d1b845df778ad95d78967669a79ee4b9f63e13b0b0df"
+successors = []
+
+[[transition]]
+event_id = 343
+transition_key = "c-1315-no-test"
+source_claim_id = "C-1315"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Run a test that compares the null-space eigenvalues of a sedenion obstruction matrix in x87 and in f64 arithmetic. Observed: the cited test stands in no commit, and the six tests of x87_jacobi.rs use other matrices. jacobi_backend_sweep compares x87 and f64 on the obstruction matrix over the whole spectrum and isolates no null-space eigenvalue."
+rationale = "The solver exists and its tests pass; the stated precision of 1e-13 against 1e-9 has no retained measurement."
+unresolved_assumptions = ["The precision on an obstruction matrix of condition number 5e4 is unmeasured."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "e9ba13d84daec3382004410ab30765f8928decebb9fabd3e1e33b3fd7d03fa62"
+successors = []
+
+[[transition]]
+event_id = 344
+transition_key = "c-1529-no-test"
+source_claim_id = "C-1529"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Run test_generation_falsification_64_128_256. Observed: it counts index classes modulo 4, prints its conclusion and asserts nothing, and calls no automorphism."
+rationale = "No test shows where the automorphism acts, so the statement on active and inherited cycling has no check."
+unresolved_assumptions = ["The automorphism gourlay_psi acts on 16 components by its type; what it implies for the higher doublings is open."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "adccb352e894ea01a8b9818b99ea53fc3226122d15dbb26319a150b9af50681c"
+successors = []
+
+[[transition]]
+event_id = 345
+transition_key = "c-1516-no-test"
+source_claim_id = "C-1516"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Run test_cd_multiply_fma_matches_recursive. Observed: commit 07befa79b removed the test and cd_multiply_fma."
+rationale = "The measured difference of 4.44e-16 belonged to code that the repository no longer holds."
+unresolved_assumptions = ["The current SIMD product may or may not round once per term."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "b20d0444303b8b0956ecbbdf56e79b8ab4bc4ef8e66250dd80e3dbce5435191c"
+successors = []
+
+[[transition]]
+event_id = 346
+transition_key = "c-551-refuted"
+source_claim_id = "C-551"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Count the two-blade zero products of the four quaternion signatures. Observed: 0, 16, 16, 16."
+rationale = "The two mixed signatures have as many zero products as the split one, which has one more +1 sign, so the count does not grow with the number of +1 signs."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "4517c6ee68c43afd7424538a7295c4ab41bd90f327311a81afa3c60648dba0b6"
+
+[[transition.successors]]
+proposal_key = "c-551-successor"
+canonical_claim_id = "C-1831"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 347
+transition_key = "c-556-refuted"
+source_claim_id = "C-556"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Count the two-blade zero products of all 16 sedenion signatures. Observed: 336, 688, seven times 976 and seven times 1072."
+rationale = "[+1,+1,+1,-1] has three +1 signs and 976 zero products while [-1,-1,+1,+1] has two and 1072, so the count is not monotone in the number of +1 signs. The earlier test sampled a subset of the pairs."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "d76dd6d423d3421a58f2c6847ce11fd3282dd891f5d129718f33be1321e96ef3"
+
+[[transition.successors]]
+proposal_key = "c-556-successor"
+canonical_claim_id = "C-1832"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 348
+transition_key = "c-560-refuted"
+source_claim_id = "C-560"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Count the commuting pairs of different basis blades with a product that associates. Observed: 3 of 6, 16 of 28 and 60 of 120."
+rationale = "clifford_basis_product returned the scalar blade for factors that share a generator, which made such pairs commute. With the blade kept, 50 to 57 percent of the pairs commute and not 80 to 90."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "dc248f4941e5ca84d73218c0fe1fd67d8431b6dc18110b1b941551c71b030416"
+
+[[transition.successors]]
+proposal_key = "c-560-successor"
+canonical_claim_id = "C-1833"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 349
+transition_key = "c-561-refuted"
+source_claim_id = "C-561"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Count the commuting pairs of different Clifford blades at dimensions 4, 8 and 16. Observed: 3 of 6, 16 of 28 and 60 of 120."
+rationale = "The stated 80 to 90 percent came from the defect that C-560 records. That the pattern follows from the construction holds and moves to the successor."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "736c1384ecbec82940cd48cfbf8f00115bb916ac80c82b3cfc3542481b79faca"
+
+[[transition.successors]]
+proposal_key = "c-561-successor"
+canonical_claim_id = "C-1834"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 350
+transition_key = "c-583-refuted"
+source_claim_id = "C-583"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Compute the mean associator norm for each of the 210 ordered pairs of octonion subalgebras. Observed: 1 for 28 pairs, 4/3 for 42, 3/2 for 84, 5/3 for 42 and 2 for 14."
+rationale = "The earlier test printed the pairs with the standard octonions alone and asserted nothing. The conclusion that subalgebra identity cannot separate masses loses its premise."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "f4f97fedb41d2362e9c32ff3ed1fbc1cff6cb0fd6325f6319011b838039d116b"
+
+[[transition.successors]]
+proposal_key = "c-583-successor"
+canonical_claim_id = "C-1835"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 351
+transition_key = "c-120-refuted"
+source_claim_id = "C-120"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Compute the kernel of every diagonal zero divisor at dimension 32. Observed: dimension 8 for 84 planes, 12 for 126 and 4 for 84."
+rationale = "dim/4 holds for the planes lifted from the sedenions and for the planes inside the upper half, and fails for the 210 planes across the halves."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "456d4457fff2096c8863f5bb9b6f98a2709711fd4f17213096193af5697063bd"
+
+[[transition.successors]]
+proposal_key = "c-120-successor"
+canonical_claim_id = "C-1836"
+relation_kind = "supersedes"
+
+[[transition]]
+event_id = 352
+transition_key = "c-720-refuted"
+source_claim_id = "C-720"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Compare the stated energy of 1e-4 to 1e-2 J/m^2 at 100 nm with the ideal-mirror value pi^2 hbar c/(720 d^3) = 4.3e-7 J/m^2 and with the ratio test_casimir_gold_gold_eta holds, 0.1 to 10. Then read casimir_energy_density: it takes s = sqrt(eps p^2 + eps - 1) and the measure p^2 dp on a midpoint grid."
+rationale = "The stated magnitude is at least 20 times the largest value the test admits, the reflection root and the measure are wrong, and the quadrature is not Gauss-Legendre. casimir_lifshitz_energy in the same file corrects all three."
+unresolved_assumptions = []
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "The stated energy exceeds the ideal-mirror value."
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_spec_sha256 = "cf974d0025c5ac9e42706b45050cef202371627b0027fa88f995c26b807c8e6f"
+
+[[transition.successors]]
+proposal_key = "c-720-successor"
+canonical_claim_id = "C-1837"
+relation_kind = "supersedes"

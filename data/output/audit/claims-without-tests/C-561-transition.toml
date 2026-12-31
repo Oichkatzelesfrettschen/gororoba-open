@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_key = "c-561-refuted"
+source_claim_id = "C-561"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Count the commuting pairs of different Clifford blades at dimensions 4, 8 and 16. Observed: 3 of 6, 16 of 28 and 60 of 120."
+proposed_claim_status = "Refuted"
+rationale = "The stated 80 to 90 percent came from the defect that C-560 records. That the pattern follows from the construction holds and moves to the successor."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+expected_source_state_sha256 = "5b505aa96f934c39aac6f7d97d366c22af844bfbdef18f08a7abe317311109f8"
+expected_claim_id_max = 1833
+
+[[successor]]
+proposal_key = "c-561-successor"
+statement = "Whether basis elements commute follows from the construction and not from the signature: at dimensions 4, 8 and 16 the pairs of different Clifford blades commute in 3 of 6, 16 of 28 and 60 of 120 cases in every signature, while two different imaginary Cayley-Dickson units anticommute in every signature at dimensions 4 to 32."
+initial_status = "Verified"
+source_or_implementation_boundary = "Clifford blades at dimensions 4, 8 and 16 and Cayley-Dickson units at dimensions 4 to 32 are counted."
+required_falsifier = "A signature at the counted dimensions with another count, or two different imaginary units that commute."
+where_stated = ["`CURRENT::PATH crates/gororoba_algebra/src/construction/clifford.rs (LEGACY::PATH crates/algebra_core/src/construction/clifford.rs)` (test_commuting_blade_pairs_in_every_signature), `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_quaternion_family_commutativity_census, test_all_signatures_dim8_commutativity, test_all_signatures_dim16_commutativity, test_all_signatures_dim32_commutativity)"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"

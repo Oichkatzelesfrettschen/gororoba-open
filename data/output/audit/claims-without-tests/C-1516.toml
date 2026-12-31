@@ -1,0 +1,5 @@
+claim_id = "C-1516"
+expected_statement = "FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding."
+expected_where_stated = "crates/cd_kernel/src/cayley_dickson/simd.rs::test_cd_multiply_fma_matches_recursive"
+statement = "FMA CD multiply via sign table: max diff vs recursive = 4.44e-16 (half ULP). Single-rounding."
+where_stated = "crates/cd_kernel/src/cayley_dickson/simd.rs (cd_multiply_fma and its test, removed by commit 07befa79b)"

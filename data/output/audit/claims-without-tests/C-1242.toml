@@ -1,0 +1,5 @@
+claim_id = "C-1242"
+expected_statement = "The Bloch Hamiltonian H(k) constructed by hamiltonian_at_k() is Hermitian for all k, guaranteed by adding both H[i,j] += t*exp(ik.R) and H[j,i] += conj(t*exp(ik.R))."
+expected_where_stated = "crates/quantum_core/src/tight_binding.rs (hamiltonian_at_k, test_hamiltonian_hermitian)"
+statement = "hamiltonian_at_k adds t exp(ik.R) to H[i,j] and its conjugate to H[j,i], so H(k) is Hermitian for each k. The test confirms it for the graphene model at one k."
+where_stated = "crates/quantum_core/src/tight_binding.rs (hamiltonian_at_k, test_graphene_hermitian)"

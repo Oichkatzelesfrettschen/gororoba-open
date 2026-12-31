@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T09:00:07Z"
+transition_key = "c-1529-no-test"
+source_claim_id = "C-1529"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Run test_generation_falsification_64_128_256. Observed: it counts index classes modulo 4, prints its conclusion and asserts nothing, and calls no automorphism."
+proposed_claim_status = "Provisional"
+rationale = "No test shows where the automorphism acts, so the statement on active and inherited cycling has no check."
+unresolved_assumptions = ["The automorphism gourlay_psi acts on 16 components by its type; what it implies for the higher doublings is open."]
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+expected_source_state_sha256 = "3b60c60d5122d17257c7bcba653fb928b6af6b6fb7d38c3021c247b8ca9fa6b7"
+expected_claim_id_max = 1830

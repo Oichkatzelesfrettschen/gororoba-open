@@ -115,9 +115,14 @@ mod tests {
 
     #[test]
     fn test_jordan_a2_commutativity() {
-        let a = JordanA2::new(1.0, 2.0, 3.0, 0.5, 0.3, 0.7);
-        let b = JordanA2::new(2.0, 1.5, 2.5, 0.8, 0.4, 0.6);
-        assert!(a.is_commutative_with(b));
+        let unit = |k: usize| JordanA2 {
+            data: std::array::from_fn(|n| f64::from(u8::from(n == k))),
+        };
+        for i in 0..6 {
+            for j in 0..6 {
+                assert!(unit(i).is_commutative_with(unit(j)), "{i} {j}");
+            }
+        }
     }
 
     #[test]
@@ -148,5 +153,20 @@ mod tests {
                 assert!(samples_a2[i].is_commutative_with(samples_a2[j]));
             }
         }
+    }
+
+    #[test]
+    fn test_jordan_a1_associates_and_a2_does_not() {
+        let (a, b, c) = (JordanA1::new(2.0), JordanA1::new(3.0), JordanA1::new(5.0));
+        let left = a.jordan_product(b).jordan_product(c);
+        assert_eq!(left.0, a.jordan_product(b.jordan_product(c)).0);
+
+        // With x = E12 + E21: (E11 o x) o x = (E11 + E22) / 2 and E11 o (x o x) = E11.
+        let e11 = JordanA2::new(1.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+        let x = JordanA2::new(0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
+        let left = e11.jordan_product(x).jordan_product(x);
+        let right = e11.jordan_product(x.jordan_product(x));
+        assert_eq!(left.data, [0.5, 0.5, 0.0, 0.0, 0.0, 0.0]);
+        assert_eq!(right.data, [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
     }
 }

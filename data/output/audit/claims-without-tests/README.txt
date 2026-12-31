@@ -1,0 +1,39 @@
+Claims of status Verified whose cited tests stood in no crate
+
+Method. For each claim: git log -S on the test name, then the test that holds the statement now, then an exact count
+where the statement is finite. The .toml files beside this one are the specifications that gororoba-db applied.
+
+Cause. Commit 79eb882cf split cayley_dickson.rs of cd_kernel and kept 10 of its 92 tests. product_tests.rs restores
+those on products, sign tables and associators; signature_census.rs replaces those on signatures by exact counts.
+
+Statements the counts refute. Each keeps its text under the status Refuted, and a successor states the count:
+
+  C-551  more +1 signs do not give more zero divisors at dimension 4: 0, 16, 16, 16
+  C-556  nor at dimension 16: 336, 688, seven times 976 and seven times 1072, ordered by the last sign
+  C-560  50 to 57 percent of the pairs of Clifford blades commute, not 80 to 90 percent;
+  C-561  clifford_basis_product dropped the blade when its factors shared a generator
+  C-583  the mean associator norm between octonion subalgebras is 1 only for pairs with the standard octonions
+  C-120  at dimension 32 the 84 planes inside a half have kernels of dimension 8 = dim/4, and the 210 across the halves
+         have 4 (84 planes) or 12 (126)
+  C-720  the energy between gold plates at 100 nm is not 1e-4 to 1e-2 J/m^2: ideal mirrors reach 4.3e-7 J/m^2. The
+         function it names has a wrong reflection root and measure; the successor names casimir_lifshitz_energy
+
+Statements narrowed in place to what a test holds: C-109, C-546 to C-550, C-553, C-554, C-563, C-564, C-591, C-613,
+C-615, C-868, C-875, C-876, C-1242, C-1243, C-1341. C-555 is widened to all 16 signatures.
+
+C-1341. An independent count in integer arithmetic (dimensions 16, 32, 64, 128) finds 42, 210, 930 and 3906 cross
+planes, each of which divides zero with both of its diagonals. For planes with both indices in one half it finds 0, 84,
+588 and 3036 more, so 1/2 is the ratio of the cross planes alone.
+
+C-875. The slices are flat, so the whole residual is numerical error. The claim no longer states its size; the test bounds
+it by 0.03/r^2, a value read from the run (2 to 5 percent of K^2), and holds the extrinsic terms to 1e-8 of K^2.
+
+Status Verified to Provisional:
+
+  C-406   names two Python tests that no commit holds; no crate computes a TSCP or box-kite sky mapping
+  C-1315  names a test that no commit holds; the tests of x87_jacobi.rs measure no null-space precision
+  C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
+  C-1529  its test counts index classes, prints a conclusion and asserts nothing
+
+Open: registry/cited_tests_missing.tsv keeps 66 pairs of claim and test name, over 54 claims. 25 of these claims are
+Verified and cite tests that left the repository with the Python code.

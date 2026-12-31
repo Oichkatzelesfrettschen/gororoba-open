@@ -1,0 +1,5 @@
+claim_id = "C-120"
+expected_statement = "Diagonal ZD kernels scale as dim/4 (not universally 4). Lifted 16D ZDs also have kernel = dim/4. Kernel universality (C-116) applies only to non-diagonal ZDs found by L-BFGS-B at dim <= 64."
+expected_where_stated = "`src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `tests/test_c120_zd_kernel_scaling_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"
+statement = "Diagonal ZD kernels scale as dim/4 (not universally 4). Lifted 16D ZDs also have kernel = dim/4. Kernel universality (C-116) applies only to non-diagonal ZDs found by L-BFGS-B at dim <= 64."
+where_stated = "`src/scripts/analysis/c120_zd_kernel_scaling_audit.py`, `data/csv/c120_zd_kernel_scaling_summary.csv`, `data/csv/c120_zd_kernel_scaling_by_dim.csv`, `crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_diagonal_zero_divisor_kernels), inputs: `data/csv/cd_algebraic_experiments_v12.json` (AR_zd_kernel_high_dim), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`"

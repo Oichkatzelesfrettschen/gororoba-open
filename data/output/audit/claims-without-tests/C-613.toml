@@ -1,0 +1,5 @@
+claim_id = "C-613"
+expected_statement = "The homotopy gravastar bridge maps obstruction_norm to Bowers-Liang anisotropy parameter lambda via homotopy_lambda(obs, coupling) = coupling * obs. At zero coupling, isotropic gravastar solution is recovered exactly."
+expected_where_stated = "`crates/cosmology_core/src/homotopy_bridge.rs` (homotopy_lambda, solve_gravastar_homotopy, test_homotopy_zero_coupling_isotropic)"
+statement = "The homotopy gravastar bridge maps the obstruction norm to the Bowers-Liang anisotropy by homotopy_lambda(obs, coupling) = coupling * obs. At zero coupling the homotopy and the isotropic solver both return a solution, and their mass and outer radius agree to 1e-8."
+where_stated = "`crates/cosmology_core/src/homotopy_bridge.rs` (homotopy_lambda, solve_gravastar_homotopy, test_solve_gravastar_homotopy_zero_coupling, test_homotopy_stress_energy_anisotropic)"
