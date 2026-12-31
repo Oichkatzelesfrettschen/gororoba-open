@@ -631,7 +631,7 @@ fn load_jwst_metadata_dataset() -> Result<DatasetCloud> {
         family: "jwst".to_string(),
         measured_surface: "public observation metadata rows from MAST".to_string(),
         measured_vs_derived_note: format!(
-            "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only. {} of {row_count} rows have no release date and are left out.",
+            "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only. {} of {row_count} rows lack a release date or a calibration level and are left out.",
             row_count - points.len()
         ),
         source_paths: vec![path.display().to_string()],

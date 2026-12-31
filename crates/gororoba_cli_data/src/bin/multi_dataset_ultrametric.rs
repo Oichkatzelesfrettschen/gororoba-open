@@ -107,7 +107,7 @@ struct Args {
 
     /// Test each distinct row of a dataset once: two equal rows make every triple isosceles, and the shuffle breaks
     /// the repeats.
-    #[arg(long)]
+    #[arg(long, conflicts_with = "explore")]
     distinct_rows: bool,
 
     /// Disable GPU acceleration (force CPU-only mode).
@@ -456,6 +456,16 @@ fn explore_dataset(
     }
 }
 
+/// Says how many records of a table lack an attribute or lie outside the range its loader accepts.
+fn report_left_out(name: &str, total: usize, kept: usize) {
+    if kept < total {
+        eprintln!(
+            "  {name} -- {} of {total} records are left out",
+            total - kept
+        );
+    }
+}
+
 fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let path = dir.join("chime_frb_cat2.csv");
     if !path.exists() {
@@ -472,6 +482,7 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![e.bonsai_dm.log10(), e.gl, e.gb]);
     }
+    report_left_out("CHIME/FRB Cat 2", events.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -490,7 +501,7 @@ fn load_atnf_pulsars(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> 
     }
     let pulsars = data_core::catalogs::atnf::parse_atnf_csv(&path).ok()?;
     let mut rows = Vec::new();
-    for pulsar in pulsars {
+    for pulsar in &pulsars {
         if pulsar.dm.is_finite()
             && pulsar.gl.is_finite()
             && pulsar.gb.is_finite()
@@ -499,6 +510,7 @@ fn load_atnf_pulsars(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> 
             rows.push(vec![pulsar.dm.log10(), pulsar.gl, pulsar.gb]);
         }
     }
+    report_left_out("ATNF Pulsars", pulsars.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -532,12 +544,14 @@ fn load_gwtc3(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         {
             continue;
         }
-        if e.chirp_mass_source <= 0.0 || e.mass_1_source <= 0.0 {
+        // The parser writes 0 for an absent field, and no event has a redshift of 0.
+        if e.chirp_mass_source <= 0.0 || e.mass_1_source <= 0.0 || e.redshift <= 0.0 {
             continue;
         }
         let q = e.mass_2_source / e.mass_1_source;
         rows.push(vec![e.chirp_mass_source.log10(), e.redshift, q]);
     }
+    report_left_out("GWTC-3", events.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -598,15 +612,19 @@ fn load_gwosc_csv(path: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         let m2 = parse(idx_m2);
         let chi = parse(idx_chi);
 
-        if let (Some(mc), Some(z), Some(m1), Some(m2)) = (mc, z, m1, m2)
+        if let (Some(mc), Some(z), Some(m1), Some(m2), Some(chi)) = (mc, z, m1, m2, chi)
             && mc > 0.0
             && m1 > 0.0
         {
             let q = m2 / m1;
-            let chi_val = chi.unwrap_or(0.0);
-            rows.push(vec![mc.log10(), z, q, chi_val]);
+            rows.push(vec![mc.log10(), z, q, chi]);
         }
     }
+    report_left_out(
+        "GWOSC GW Events",
+        content.lines().skip(1).count(),
+        rows.len(),
+    );
     if rows.len() < 10 {
         return None;
     }
@@ -635,6 +653,7 @@ fn load_pantheon(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![s.z_cmb, s.mu, s.x1, s.c]);
     }
+    report_left_out("Pantheon+ SN Ia", sne.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -673,6 +692,7 @@ fn load_gaia(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             s.bp_rp,
         ]);
     }
+    report_left_out("Gaia DR3 Stars", stars.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -715,6 +735,8 @@ fn load_jwst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
     }
+    rows.retain(|row: &Vec<f64>| row.iter().all(|value| value.is_finite()));
+    report_left_out("JWST Public Metadata", observations.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -753,6 +775,8 @@ fn load_hst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
     }
+    rows.retain(|row: &Vec<f64>| row.iter().all(|value| value.is_finite()));
+    report_left_out("HST Public Metadata", observations.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -776,7 +800,7 @@ fn parse_ra_sexa(s: &str) -> Option<f64> {
     let h: f64 = parts[0].parse().ok()?;
     let m: f64 = parts[1].parse().ok()?;
     let sec: f64 = if parts.len() >= 3 {
-        parts[2].parse().unwrap_or(0.0)
+        parts[2].parse().ok()?
     } else {
         0.0
     };
@@ -792,7 +816,7 @@ fn parse_dec_sexa(s: &str) -> Option<f64> {
     let d: f64 = parts[0].parse().ok()?;
     let m: f64 = parts[1].parse().ok()?;
     let sec: f64 = if parts.len() >= 3 {
-        parts[2].parse().unwrap_or(0.0)
+        parts[2].parse().ok()?
     } else {
         0.0
     };
@@ -865,6 +889,11 @@ fn load_fermi_gbm(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             rows.push(vec![t90.log10(), fluence.log10(), ra, dec]);
         }
     }
+    report_left_out(
+        "Fermi GBM GRBs",
+        content.lines().skip(1).count(),
+        rows.len(),
+    );
     if rows.len() < 10 {
         return None;
     }
@@ -884,7 +913,7 @@ fn load_mcgill(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     }
     let magnetars = data_core::catalogs::mcgill::parse_mcgill_csv(&path).ok()?;
     let mut rows = Vec::new();
-    for magnetar in magnetars {
+    for magnetar in &magnetars {
         if magnetar.ra.is_finite()
             && magnetar.dec.is_finite()
             && magnetar.period.is_finite()
@@ -900,6 +929,7 @@ fn load_mcgill(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             ]);
         }
     }
+    report_left_out("McGill Magnetars", magnetars.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -933,6 +963,7 @@ fn load_sdss(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![q.z, q.mag_u, q.mag_g, q.mag_r, q.mag_i]);
     }
+    report_left_out("SDSS DR18 Quasars", qsos.len(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -983,6 +1014,7 @@ fn load_hipparcos(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![plx, pmra, pmdec, vmag, ra, dec]);
     }
+    report_left_out("Hipparcos Stars", content.lines().count(), rows.len());
     if rows.len() < 10 {
         return None;
     }
@@ -1444,10 +1476,16 @@ fn write_csv(path: &Path, results: &[DatasetResult]) {
     eprintln!("Results written to {}", path.display());
 }
 
-/// Keep the first of each set of equal rows.
+/// Keep the first of each set of equal rows; adding 0 turns -0 into 0.
 fn keep_distinct_rows(data: &mut Vec<Vec<f64>>) {
     let mut seen = std::collections::HashSet::new();
-    data.retain(|row| seen.insert(row.iter().map(|value| value.to_bits()).collect::<Vec<_>>()));
+    data.retain(|row| {
+        seen.insert(
+            row.iter()
+                .map(|value| (value + 0.0).to_bits())
+                .collect::<Vec<_>>(),
+        )
+    });
 }
 
 fn load_catalog_cube_datasets(
@@ -1530,7 +1568,9 @@ fn load_catalog_cube_datasets(
 
 #[cfg(test)]
 mod tests {
-    use super::{keep_distinct_rows, load_hst, load_jwst};
+    use super::{
+        keep_distinct_rows, load_gwosc_csv, load_hst, load_jwst, parse_dec_sexa, parse_ra_sexa,
+    };
 
     #[test]
     fn an_observation_without_a_release_date_gives_no_row() {
@@ -1568,8 +1608,34 @@ mod tests {
             vec![3.0, 4.0],
             vec![1.0, 2.0],
             vec![1.0, 4.0],
+            vec![0.0, 4.0],
+            vec![-0.0, 4.0],
         ];
         keep_distinct_rows(&mut data);
-        assert_eq!(data, [[1.0, 2.0], [3.0, 4.0], [1.0, 4.0]]);
+        assert_eq!(data, [[1.0, 2.0], [3.0, 4.0], [1.0, 4.0], [0.0, 4.0]]);
+    }
+
+    #[test]
+    fn an_event_without_a_spin_gives_no_row() {
+        let dir = tempfile::tempdir().expect("temporary directory");
+        let mut text =
+            String::from("mass_1_source,mass_2_source,chirp_mass_source,redshift,chi_eff\n");
+        for id in 0..24 {
+            let spin = ["0.1", "", "None"][id % 3];
+            text += &format!("{}.0,20.0,25.0,0.2,{spin}\n", 30 + id);
+        }
+        let path = dir.path().join("gwosc_all_events.csv");
+        std::fs::write(&path, &text).expect("table");
+        assert!(load_gwosc_csv(&path).is_none());
+        std::fs::write(&path, text.replace("None", "0.0")).expect("table");
+        let (rows, _) = load_gwosc_csv(&path).expect("rows");
+        assert_eq!(rows.len(), 16);
+    }
+
+    #[test]
+    fn a_malformed_second_gives_no_angle() {
+        assert_eq!(parse_ra_sexa("12 30"), Some(187.5));
+        assert_eq!(parse_ra_sexa("12 30 x"), None);
+        assert_eq!(parse_dec_sexa("-10 30 x"), None);
     }
 }

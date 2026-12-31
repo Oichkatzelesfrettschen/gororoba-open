@@ -8,8 +8,8 @@ use data_core::{
         hst::parse_hst_public_metadata_csv, jwst::parse_jwst_public_metadata_csv,
         sdss::parse_sdss_quasar_csv,
     },
-    encode_dictionary_value, filter_count,
-    parse::parse_release_time,
+    complete_rows, encode_dictionary_value, filter_count,
+    parse::{parse_f64_or_nan, parse_release_time},
     stable_dictionary,
 };
 use std::{
@@ -383,15 +383,16 @@ fn build_survey_core_cube(repo_root: &Path, cube_name: &str) -> Result<CatalogFe
     dataset_names.dedup();
 
     for name in &dataset_names {
-        let members = rows.iter().filter(|row| &row.dataset == name);
-        let missing = members
-            .clone()
-            .filter(|row| row.features.iter().any(|value| !value.is_finite()))
-            .count();
+        let features: Vec<Vec<Option<f64>>> = rows
+            .iter()
+            .filter(|row| &row.dataset == name)
+            .map(|row| row.features.iter().copied().map(Some).collect())
+            .collect();
+        let missing = features.len() - complete_rows(&features).0.len();
         if missing > 0 {
             notes.push(format!(
-                "{name}: {missing} of {} rows lack a feature.",
-                members.count()
+                "{name}: {missing} of {} rows lack a feature that others hold.",
+                features.len()
             ));
         }
     }
@@ -419,7 +420,7 @@ fn normalized_release_time(value: &str) -> Option<String> {
 }
 
 fn parse_string_f64(value: &str) -> f64 {
-    value.trim().parse::<f64>().unwrap_or(f64::NAN)
+    parse_f64_or_nan(value)
 }
 
 fn non_empty_flag(value: &str) -> f64 {

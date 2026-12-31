@@ -129,11 +129,12 @@ pub fn encode_dictionary_value(dictionary: &[String], value: &str) -> f64 {
         .unwrap_or(-1.0)
 }
 
-/// The filters of one observation: MAST joins them with a semicolon.
+/// The filters of one observation: MAST joins them with a semicolon and writes "N/A" for an observation without one.
 pub fn filter_count(filters: &str) -> f64 {
     filters
         .split([';', '|'])
-        .filter(|name| !name.trim().is_empty())
+        .map(str::trim)
+        .filter(|name| !name.is_empty() && *name != "N/A")
         .count() as f64
 }
 
@@ -232,6 +233,7 @@ mod tests {
             ("F200W", 1.0),
             ("A|B|C", 3.0),
             ("", 0.0),
+            ("N/A", 0.0),
         ] {
             assert_eq!(filter_count(text), count, "{text}");
         }

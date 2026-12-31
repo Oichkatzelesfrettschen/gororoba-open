@@ -119,19 +119,24 @@ fn residualize_cube(
         if indices.is_empty() {
             continue;
         }
-        let encoders = build_encoders(cube, &indices);
         let nuisance_terms = nuisance_terms(&dataset);
-        let nuisance = indices
-            .iter()
-            .map(|idx| nuisance_vector(&cube.rows[*idx], &dataset, &encoders))
-            .collect::<Vec<_>>();
-        let (kept, design_rows) = complete_rows(&nuisance);
+        let nuisance = |members: &[usize]| {
+            let encoders = build_encoders(cube, members);
+            members
+                .iter()
+                .map(|idx| nuisance_vector(&cube.rows[*idx], &dataset, &encoders))
+                .collect::<Vec<_>>()
+        };
+        let (kept, _) = complete_rows(&nuisance(&indices));
+        // A code is a rank among the names, so the names of an incomplete row must not enter it.
+        let complete: Vec<usize> = kept.iter().map(|local_idx| indices[*local_idx]).collect();
+        let (_, design_rows) = complete_rows(&nuisance(&complete));
         let col_count = cube.rows[indices[0]].features.len();
         for idx in &indices {
             cube.rows[*idx].residualized_features = Some(vec![f64::NAN; col_count]);
         }
-        let incomplete_row_count = indices.len() - kept.len();
-        let indices: Vec<usize> = kept.iter().map(|local_idx| indices[*local_idx]).collect();
+        let incomplete_row_count = indices.len() - complete.len();
+        let indices = complete;
         let k = design_rows.first().map(Vec::len).unwrap_or(0);
         if k == 0 {
             bail!("nuisance design matrix for {dataset} is empty");
@@ -384,7 +389,7 @@ mod tests {
             time_utc: time_utc.map(str::to_string),
             redshift: None,
             distance_proxy: None,
-            program_id: Some("7".to_string()),
+            program_id: Some((id % 3 + 1).to_string()),
             instrument: Some("CAM".to_string()),
             features: vec![id as f64, 1.0, 7.0, 3.0, 1.0, 1.0, 0.0, 0.0],
             residualized_features: None,
@@ -411,7 +416,10 @@ mod tests {
         let date = Some("2022-08-09T12:00:00Z");
         let dated: Vec<_> = (0..8).map(|id| row(id, date)).collect();
         let mut with_undated = dated.clone();
-        with_undated.push(row(500, None));
+        let mut undated = row(500, None);
+        undated.program_id = Some("0".to_string());
+        undated.instrument = Some("A".to_string());
+        with_undated.push(undated);
         let (mut plain, mut mixed) = (cube(dated), cube(with_undated));
         residualize_cube(&mut plain, 1.0).expect("dated rows");
         let (_, reports) = residualize_cube(&mut mixed, 1.0).expect("mixed rows");
