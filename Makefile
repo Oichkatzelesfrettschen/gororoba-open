@@ -593,7 +593,7 @@ supply-chain-gate: validate-supply-chain
 # validate-static: lightweight hygiene and dependency checks.
 # Runs the cached emoji/terminology check and cargo-machete without compiling
 # the workspace Rust test closure. The pull-request job `format` holds the
-# Rust files (ci/rust_format_check.sh); `fmt-check` also reads TOML, JSON and Markdown.
+# Rust files (rust_format_check of repo_root); `fmt-check` also reads TOML, JSON and Markdown.
 validate-static:
 	@echo "=== validate-static: lightweight hygiene checks ==="
 	$(MAKE) check

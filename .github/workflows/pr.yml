@@ -66,7 +66,10 @@ jobs:
       - name: Install rustfmt of the pinned toolchain
         run: rustup toolchain install "$(awk -F'"' '$1 == "channel = " { print $2 }' rust-toolchain.toml)" --profile minimal --component rustfmt
       - name: Compare the Rust files with rustfmt
-        run: sh ci/rust_format_check.sh
+        run: |
+          rustc --edition 2024 -O -D warnings -o "$RUNNER_TEMP/rust_format_check" crates/repo_root/examples/rust_format_check.rs
+          "$RUNNER_TEMP/rust_format_check" --self-test
+          "$RUNNER_TEMP/rust_format_check"
 
   nightly-gate:
     name: nightly-gate
