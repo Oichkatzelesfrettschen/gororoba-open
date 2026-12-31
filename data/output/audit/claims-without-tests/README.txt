@@ -6,21 +6,24 @@ where the statement is finite. The .toml files beside this one are the specifica
 Cause. Commit 79eb882cf split cayley_dickson.rs of cd_kernel and kept 10 of its 92 tests. product_tests.rs restores
 those on products, sign tables and associators; signature_census.rs replaces those on signatures by exact counts.
 
-Statements the counts refute, corrected:
+Statements the counts refute. Each keeps its text under the status Refuted, and a successor states the count:
 
   C-551  more +1 signs do not give more zero divisors at dimension 4: 0, 16, 16, 16
   C-556  nor at dimension 16: 336, 688, seven times 976 and seven times 1072, ordered by the last sign
-  C-560  half of the Clifford blades commute with a blade outside the center, not 80 to 90 percent of the pairs;
+  C-560  50 to 57 percent of the pairs of Clifford blades commute, not 80 to 90 percent;
   C-561  clifford_basis_product dropped the blade when its factors shared a generator
   C-583  the mean associator norm between octonion subalgebras is 1 only for pairs with the standard octonions
   C-120  the diagonals that first divide zero at dimension 32 have kernels of dimension 4 and 12, not dim/4
 
-Statements narrowed to what a test holds: C-109, C-554, C-564, C-615, C-875, C-1341. C-555 is widened to all 16
+Statements narrowed in place to what a test holds: C-109, C-554, C-564, C-615, C-875, C-1341. C-555 is widened to all 16
 signatures.
 
 C-1341. An independent count in integer arithmetic (dimensions 16, 32, 64, 128) finds 42, 210, 930 and 3906 cross
 planes, each of which divides zero with both of its diagonals. For planes with both indices in one half it finds 0, 84,
 588 and 3036 more, so 1/2 is the ratio of the cross planes alone.
+
+C-875. The slices are flat, so the whole residual is numerical error; the test bounds it by 0.03/r^2, a value read from
+the run (2 to 5 percent of K^2), and holds the extrinsic terms to 1e-8 of K^2.
 
 Status Verified to Provisional:
 

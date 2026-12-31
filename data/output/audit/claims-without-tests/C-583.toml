@@ -1,5 +1,5 @@
 claim_id = "C-583"
 expected_statement = "Cross-subalgebra associator norms are uniform: for every pair of sedenion octonion subalgebras, the mean associator norm of inter-subalgebra basis triples is 1.0. Mass differentiation in Cayley-Dickson algebras cannot come from subalgebra identity alone."
 expected_where_stated = "`crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associators)"
-statement = "The mean associator norm between two octonion subalgebras of the sedenions, over triples with one basis unit of the first alone and two of the second alone, is not uniform. It is 1 for each of the 28 ordered pairs with the standard octonions; the other 182 ordered pairs read 4/3 (42), 3/2 (84), 5/3 (42) and 2 (14)."
+statement = "Cross-subalgebra associator norms are uniform: for every pair of sedenion octonion subalgebras, the mean associator norm of inter-subalgebra basis triples is 1.0. Mass differentiation in Cayley-Dickson algebras cannot come from subalgebra identity alone."
 where_stated = "`crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associator)"
