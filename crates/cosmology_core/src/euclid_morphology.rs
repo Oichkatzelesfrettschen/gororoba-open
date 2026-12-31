@@ -374,7 +374,7 @@ pub fn read_euclid_physical_measurements_audited(
 pub fn read_euclid_visual_morphology(
     parquet_path: &str,
 ) -> Result<Vec<EuclidMorphologyRecord>, String> {
-    use arrow_array::RecordBatch;
+    use arrow_array::{Array, RecordBatch};
     use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
     use std::{fs::File, path::Path};
 
@@ -430,14 +430,6 @@ pub fn read_euclid_visual_morphology(
         let bar_no = col_f32(&batch, "bar_no_fraction")?;
         let clumps_yes = col_f32(&batch, "clumps_yes_fraction")?;
 
-        // A null slot of an Arrow array holds 0, and the catalog leaves a question null that its volunteers skipped.
-        let fraction = |column: &arrow_array::Float32Array, i: usize| {
-            if column.is_null(i) {
-                f32::NAN
-            } else {
-                column.value(i)
-            }
-        };
         for i in 0..batch.num_rows() {
             let ra_deg = ra.value(i);
             let dec_deg = dec.value(i);
@@ -471,6 +463,18 @@ pub fn read_euclid_visual_morphology(
         })
     });
     Ok(result)
+}
+
+/// The value of a fraction column, NaN where the catalog holds null: a null slot of an Arrow array reads as 0.
+#[cfg(feature = "euclid-catalog")]
+fn fraction(column: &arrow_array::Float32Array, row: usize) -> f32 {
+    use arrow_array::Array;
+
+    if column.is_null(row) {
+        f32::NAN
+    } else {
+        column.value(row)
+    }
 }
 
 #[cfg(feature = "euclid-catalog")]
@@ -529,6 +533,14 @@ fn col_string<'a>(
 mod tests {
     use super::*;
     use approx::assert_relative_eq;
+
+    #[cfg(feature = "euclid-catalog")]
+    #[test]
+    fn a_null_fraction_is_not_zero() {
+        let column = arrow_array::Float32Array::from(vec![Some(0.0), None]);
+        assert_eq!(fraction(&column, 0), 0.0);
+        assert!(fraction(&column, 1).is_nan());
+    }
 
     #[test]
     fn test_arcsec_to_kpc_z03() {
