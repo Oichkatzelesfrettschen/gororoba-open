@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2026-12-31T07:45:25Z"
+transition_timestamp = "2026-12-31T09:00:07Z"
 transition_key = "c-720-refuted"
 source_claim_id = "C-720"
 expected_prior_status = "Verified"
@@ -16,7 +16,7 @@ expected_claim_id_max = 1836
 
 [[successor]]
 proposal_key = "c-720-successor"
-statement = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density has the wrong root and measure and stands in no comparison."
+statement = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure."
 initial_status = "Verified"
 source_or_implementation_boundary = "Silica as an oscillator model at 100 and 200 nm and 300 K; the zero mode for gold as a Drude metal at 200 nm."
 required_falsifier = "A positive silica energy, a magnitude that grows with the distance, a difference above 0.1 percent between 32 and 64 nodes, or another zero mode."

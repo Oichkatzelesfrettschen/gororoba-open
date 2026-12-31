@@ -60561,12 +60561,12 @@ claim_id = "C-1837"
 claim_refs = ["C-1837"]
 step_index = 1
 step_kind = "derivation_step"
-text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density has the wrong root and measure and stands in no comparison."
-text_sha256 = "c23cadaa2e65555494f8cb394f9ed6f30b8bcb36f6b323355024f2e7c0ee2cb7"
+text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure."
+text_sha256 = "690a79dc5e4eab09a9c0f6ef18ad6dc7f075ca8909d02fcaf87cffddd12a6b1e"
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["0.1", "1", "100", "16", "2", "200", "3", "300", "32", "64"]
-key_tokens = ["Gauss", "Legendre", "Lifshitz", "agree", "casimir_energy_density", "casimir_lifshitz_energy", "comparison", "dp", "energy", "eps", "equals", "falls", "formula", "frequency", "gold", "has", "its", "k_B", "magnitude", "measure"]
+key_tokens = ["Gauss", "Legendre", "Lifshitz", "agree", "another", "call", "casimir_energy_density", "casimir_eta", "casimir_force_density", "casimir_lifshitz_energy", "dp", "energy", "eps", "equals", "falls", "formula", "frequency", "gold", "has", "its"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

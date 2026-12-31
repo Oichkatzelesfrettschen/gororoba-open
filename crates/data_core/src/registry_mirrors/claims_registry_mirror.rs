@@ -13204,6 +13204,6 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-12-31
-//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density has the wrong root and measure and stands in no comparison.
+//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure.
 //! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor)
 //! - What would verify/refute it:
