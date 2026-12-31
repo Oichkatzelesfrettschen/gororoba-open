@@ -10,12 +10,14 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 1. Edit through `gororoba-db` (crate `crates/gororoba_db/`) against
    `registry/canonical/control_plane.sqlite3`.
 2. Regenerate the derived sets: `make registry-export-markdown`. It runs
-   `provenance export-control-plane` first and the Rust mirror emitter last;
-   between them it refreshes the compatibility lanes, rebuilds the knowledge
-   atoms (through `registry-artifact-scrolls`) and regenerates
-   `registry/conflict_markers.toml` and the `registry/lacunae.tsv` pair
-   (`registry-integrity`). Each run appends its record to
-   `control_plane_runs`, so the database changes on every run. The hosted
+   `provenance export-control-plane` first, and the Rust mirror emitter and then
+   `generate-latex` last; between them it refreshes the compatibility lanes,
+   rebuilds the knowledge atoms (through `registry-artifact-scrolls`) and
+   regenerates `registry/conflict_markers.toml` and the `registry/lacunae.tsv`
+   pair (`registry-integrity`). `generate-latex` writes the claims, insights and
+   experiments appendices of `docs/latex/`, and `make registry-verify-mirrors`
+   compares them, and the mirrors, with the registry. Each run appends its record
+   to `control_plane_runs`, so the database changes on every run. The hosted
    lane runs `knowledge-atoms verify` and the mirror freshness check, not
    this target, so a derived TOML that lags the database or the document tree
    can pass it.
