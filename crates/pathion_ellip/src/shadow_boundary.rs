@@ -142,6 +142,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn critical_photon_at_three_masses_has_eta_27() {
+        let mass = 2.0;
+        for point in pathion_shadow_boundary(mass, 0.9, 401) {
+            // At the equator beta^2 = eta, and the largest eta is 27 M^2, at r = 3 M.
+            assert!((point.beta.powi(2) - point.eta_0).abs() < 1e-9);
+            assert!(point.eta_0 < 27.0 * mass * mass + 1e-9);
+        }
+        let boundary = pathion_shadow_boundary(mass, 0.9, 401);
+        let top = boundary.iter().map(|p| p.beta).fold(0.0, f64::max);
+        assert!((top - 27.0_f64.sqrt() * mass).abs() < 1e-3, "top {top}");
+        let right = boundary.iter().map(|p| p.alpha).fold(0.0, f64::max);
+        assert!(
+            (right - 6.832 * mass).abs() < 1e-2,
+            "retrograde edge {right}"
+        );
+    }
+
+    #[test]
     fn schwarzschild_shadow_is_circle() {
         // For a=0, the shadow should be approximately circular with
         // radius = 3*sqrt(3)*M ~ 5.196*M

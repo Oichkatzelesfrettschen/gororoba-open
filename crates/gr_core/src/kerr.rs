@@ -1004,6 +1004,102 @@ mod tests {
         }
     }
 
+    /// The metric gives a photon the norm zero on its whole way, also off the equator.
+    #[test]
+    fn test_photon_off_the_equator_stays_null() {
+        let (a, r0, theta0) = (0.9, 20.0, PI / 4.0);
+        let (alpha, beta) = (3.0, 2.0);
+        let l = -alpha * theta0.sin();
+        let q = beta * beta + theta0.cos().powi(2) * (alpha * alpha - a * a);
+        let radial = (r0 * r0 + a * a - a * l).powi(2)
+            - kerr_metric_quantities(r0, theta0, a).1 * (q + (l - a).powi(2));
+        // For these constants of motion the polar speed at the start is beta.
+        let mut y = [0.0, r0, theta0, 0.0, -radial.sqrt(), beta];
+        let rhs = |y: &[f64; 6]| {
+            let state = GeodesicState {
+                t: y[0],
+                r: y[1],
+                theta: y[2],
+                phi: y[3],
+                v_r: y[4],
+                v_theta: y[5],
+            };
+            geodesic_rhs(state, a, 1.0, l, q)
+        };
+        let traced = trace_null_geodesic(a, 1.0, l, q, r0, theta0, 0.8, -1.0, 1.0, 40);
+        let kerr = Kerr::new(1.0, a);
+        let mut last = 0.0;
+        for (i, &lam) in traced.lam.iter().enumerate() {
+            let h = (lam - last) / 400.0;
+            last = lam;
+            for _ in 0..400 {
+                let step = |k: &[f64; 6], s: f64| std::array::from_fn(|j| y[j] + s * k[j]);
+                let k1 = rhs(&y);
+                let k2 = rhs(&step(&k1, h / 2.0));
+                let k3 = rhs(&step(&k2, h / 2.0));
+                let k4 = rhs(&step(&k3, h));
+                y = std::array::from_fn(|j| {
+                    y[j] + h / 6.0 * (k1[j] + 2.0 * k2[j] + 2.0 * k3[j] + k4[j])
+                });
+            }
+            if y[1] < event_horizon_radius(a) + 0.3 {
+                break;
+            }
+            assert_relative_eq!(traced.r[i], y[1], epsilon = 1e-5);
+            assert_relative_eq!(traced.theta[i], y[2], epsilon = 1e-6);
+            // The velocities belong to the Mino time, so they carry a factor Sigma.
+            let g = kerr.metric_components(&[y[0], y[1], y[2], y[3]]);
+            let d = rhs(&y);
+            let v = [d[0], d[1], d[2], d[3]];
+            let terms = (0..4).flat_map(|m| (0..4).map(move |n| (m, n)));
+            let (mut norm, mut size) = (0.0, 0.0);
+            for (m, n) in terms {
+                let term = g[m][n] * v[m] * v[n];
+                norm += term;
+                size += f64::abs(term);
+            }
+            assert!(
+                norm.abs() < 1e-7 * size,
+                "norm {norm} of {size} at r = {}",
+                y[1]
+            );
+        }
+        assert!((y[2] - theta0).abs() > 0.5, "the photon moves in theta");
+    }
+
+    /// The analytic curve and the traced rays give one shadow for an observer at 45 degrees.
+    #[test]
+    fn test_shadow_agrees_with_rays_at_45_degrees() {
+        let (a, n) = (0.9, 41);
+        let (alpha, beta) = shadow_boundary(a, 2000, PI / 4.0);
+        let traced = shadow_ray_traced(a, 500.0, PI / 4.0, n, n, (-8.0, 8.0), (-8.0, 8.0));
+        let pixel = 16.0 / 40.0;
+        let mut inside_count = 0;
+        for i in 0..n {
+            for j in 0..n {
+                let (x, y) = (traced.alpha[i], traced.beta[j]);
+                let mut inside = false;
+                let mut nearest = f64::INFINITY;
+                for k in 0..alpha.len() {
+                    let m = (k + 1) % alpha.len();
+                    nearest = nearest.min((alpha[k] - x).hypot(beta[k] - y));
+                    if (beta[k] > y) != (beta[m] > y) {
+                        let cut =
+                            alpha[k] + (y - beta[k]) / (beta[m] - beta[k]) * (alpha[m] - alpha[k]);
+                        inside ^= x < cut;
+                    }
+                }
+                inside_count += usize::from(inside);
+                if nearest > 0.25 * pixel {
+                    assert_eq!(traced.shadow_mask[i * n + j], inside, "at ({x}, {y})");
+                }
+            }
+        }
+        assert!(inside_count > 400, "{inside_count} pixels");
+        // The curve meets the axis at its two ends and nowhere else.
+        assert_eq!(beta.iter().filter(|b| b.abs() < 1e-3).count(), 4);
+    }
+
     /// For a small spin the curve is the circle of radius sqrt(27) moved by 2a, and for a = 0.99 a D shape.
     #[test]
     fn test_shadow_boundary_from_small_to_high_spin() {
