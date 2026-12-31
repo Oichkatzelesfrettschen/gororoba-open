@@ -1,4 +1,4 @@
-//! rustfmt of the pinned toolchain changes exactly the files of `PINNED`.
+//! Of the files that the workspace targets reach, rustfmt of the pinned toolchain changes exactly those of `PINNED`.
 //!
 //! Usage, from the repository root: `rust_format_check [--self-test]`
 

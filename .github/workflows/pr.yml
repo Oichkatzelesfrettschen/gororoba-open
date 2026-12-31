@@ -64,7 +64,10 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install rustfmt of the pinned toolchain
-        run: rustup toolchain install "$(awk -F'"' '$1 == "channel = " { print $2 }' rust-toolchain.toml)" --profile minimal --component rustfmt
+        run: |
+          channel="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "${channel:?}" --profile minimal --component rustfmt
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
       - name: Compare the Rust files with rustfmt
         run: |
           rustc --edition 2024 -O -D warnings -o "$RUNNER_TEMP/rust_format_check" crates/repo_root/examples/rust_format_check.rs
