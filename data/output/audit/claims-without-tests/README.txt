@@ -45,7 +45,18 @@ C-122 states it.
 
 C-429 and C-432. The impact parameter xi of kerr.rs had the opposite sign. The radial potential of the photon then had
 no double root at the orbit, and the curve of shadow_boundary was the mirror image of the ray-traced shadow. An earlier
-test asserted the mirrored side. Both claims are limited to an observer at the equator: the polar potential of kerr.rs
-takes a^2 (1 - E^2) where a photon needs -a^2 E^2, so other inclinations are wrong there and stay open.
+test asserted the mirrored side. Off the equator two more defects showed. The polar
+potential took a^2 (1 - E^2), the form of a massive particle, where a photon needs -a^2 E^2. And the radial equation of
+the ray tracer cancelled at large r: a ray from r = 500 turned at r = 1.93 although its radial potential is positive down
+to the horizon. The potential is a polynomial in 1/r, and its derivative drives the ray now. At spin 0.9 and 45 degrees
+the curve and the rays then agree on each pixel of a 41 by 41 grid that is farther than 0.1 M from the curve, and C-432
+states it. C-429 stays limited to the equator.
 
-Open: registry/cited_tests_missing.tsv keeps 40 pairs of claim and test name. None of these claims is Verified.
+The 11 Provisional claims that cited a lost test
+
+C-1244 and C-1532 name the test under its present name. C-024, C-056, C-066 and C-067 are narrowed to the part that a
+test holds. C-404 and C-405 name the nearest test, which holds one instance and not the claim. C-050, C-065 and C-407 have
+no test; they name the record that is left. All 11 stay Provisional.
+
+registry/cited_tests_missing.tsv keeps the names that Refuted, Superseded and Closed claims cite. These claims keep the text
+they were judged by, so the names stay as record.

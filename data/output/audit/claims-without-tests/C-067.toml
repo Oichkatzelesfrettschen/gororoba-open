@@ -1,0 +1,5 @@
+claim_id = "C-067"
+expected_statement = "AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated."
+expected_where_stated = "`src/scripts/data/fetch_aflow_materials.py`, `src/scripts/data/fetch_materials_nomad_subset.py`, `tests/test_aflow_materials.py`, `tests/test_materials_nomad.py`, `tests/test_materials_baseline_models.py`"
+statement = "data_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset, the absorber spectra and the baseline models of the claim have no test here."
+where_stated = "`crates/data_core/src/catalogs/aflow.rs` (test_parse_aflow_synthetic, test_parse_aflow_missing_fields), `docs/archive/reviews/recovered-claim-evidence/README.txt`"
