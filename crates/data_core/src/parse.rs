@@ -23,11 +23,11 @@ pub fn parse_f64_or_nan(s: &str) -> f64 {
     if NAN_SENTINELS.contains(&s) {
         return f64::NAN;
     }
-    match s.parse::<f64>() {
-        // Catalogs also write the fill values with decimals, as in "-99.00".
-        Ok(value) if value.is_finite() && value != -99.0 && value != -999.0 => value,
-        _ => f64::NAN,
-    }
+    // The fill values compare as text: the Voyager plasma table holds a measured velocity component of "-99.00".
+    s.parse::<f64>()
+        .ok()
+        .filter(|value| value.is_finite())
+        .unwrap_or(f64::NAN)
 }
 
 /// The instant of an ISO date, with or without an offset, or of a modified Julian date; None for any other text.
@@ -164,10 +164,8 @@ mod tests {
                 sentinel
             );
         }
-        for text in ["-99.00", "-999.0", "-9.99e2", "Infinity"] {
-            assert!(parse_f64_or_nan(text).is_nan(), "{text}");
-        }
-        assert_eq!(parse_f64_or_nan("-99.5"), -99.5);
+        assert!(parse_f64_or_nan("Infinity").is_nan());
+        assert_eq!(parse_f64_or_nan("-99.00"), -99.0);
         // Padded sentinels should also work via trim
         assert!(parse_f64_or_nan("  nan  ").is_nan());
         assert!(parse_f64_or_nan("  --  ").is_nan());

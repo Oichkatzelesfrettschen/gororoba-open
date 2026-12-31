@@ -126,8 +126,8 @@ struct CsvRow {
 struct EuclidLensRow {
     right_ascension: f64,
     declination: f64,
-    segmentation_area: f64,
-    flux_vis_1fwhm_aper: f64,
+    segmentation_area: Option<f64>,
+    flux_vis_1fwhm_aper: Option<f64>,
     expert_score: f64,
     grade: String,
     expert_total_votes: Option<f64>,
@@ -532,16 +532,25 @@ fn load_euclid_lens_dataset() -> Result<DatasetCloud> {
         .with_context(|| format!("open {path}"))?;
 
     let mut points = Vec::new();
+    let mut incomplete = 0;
     for row in reader.deserialize::<EuclidLensRow>() {
         let row = row.with_context(|| format!("parse lens row from {path}"))?;
+        let (Some(area), Some(flux), Some(votes)) = (
+            row.segmentation_area,
+            row.flux_vis_1fwhm_aper,
+            row.expert_total_votes,
+        ) else {
+            incomplete += 1;
+            continue;
+        };
         points.push(vec![
             wrap_ra(row.right_ascension),
             row.declination / 90.0,
-            safe_log10(row.segmentation_area),
-            safe_log10(row.flux_vis_1fwhm_aper),
+            safe_log10(area),
+            safe_log10(flux),
             row.expert_score,
             grade_scalar(&row.grade),
-            row.expert_total_votes.unwrap_or(0.0),
+            votes,
         ]);
     }
     if points.is_empty() {
@@ -552,7 +561,9 @@ fn load_euclid_lens_dataset() -> Result<DatasetCloud> {
         dataset_id: "euclid_q1_strong_lensing".to_string(),
         family: "euclid".to_string(),
         measured_surface: "strong-lensing candidate table rows".to_string(),
-        measured_vs_derived_note: "Measured candidate attributes; the ladder uses a deterministic lift of sky position plus expert/flux metadata.".to_string(),
+        measured_vs_derived_note: format!(
+            "Measured candidate attributes; the ladder uses a deterministic lift of sky position plus expert/flux metadata. {incomplete} rows lack an attribute and are left out."
+        ),
         source_paths: vec![path.to_string()],
         feature_labels: vec![
             "ra_wrap".to_string(),
@@ -612,13 +623,17 @@ fn load_jwst_metadata_dataset() -> Result<DatasetCloud> {
         bail!("JWST metadata yielded zero rows");
     }
 
-    let points = rows.into_iter().filter_map(jwst_point).collect();
+    let row_count = rows.len();
+    let points: Vec<_> = rows.into_iter().filter_map(jwst_point).collect();
 
     Ok(DatasetCloud {
         dataset_id: "jwst_public_metadata".to_string(),
         family: "jwst".to_string(),
         measured_surface: "public observation metadata rows from MAST".to_string(),
-        measured_vs_derived_note: "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only.".to_string(),
+        measured_vs_derived_note: format!(
+            "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only. {} of {row_count} rows have no release date and are left out.",
+            row_count - points.len()
+        ),
         source_paths: vec![path.display().to_string()],
         feature_labels: vec![
             "ra_wrap".to_string(),
@@ -1145,4 +1160,32 @@ fn cmp_f64_asc(left: f64, right: f64) -> Ordering {
 
 fn cmp_f64_desc(left: f64, right: f64) -> Ordering {
     cmp_f64_asc(right, left)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{JwstPublicObservation, jwst_point};
+
+    #[test]
+    fn an_observation_without_a_release_date_gives_no_point() {
+        let point = |date: &str| {
+            jwst_point(JwstPublicObservation {
+                obsid: "1".to_string(),
+                obs_collection: "JWST".to_string(),
+                target_name: "T".to_string(),
+                s_ra: 10.0,
+                s_dec: 45.0,
+                t_obs_release: date.to_string(),
+                proposal_id: "1".to_string(),
+                filters: "A;B".to_string(),
+                instrument_name: "CAM".to_string(),
+                dataproduct_type: "image".to_string(),
+                calib_level: "3".to_string(),
+            })
+        };
+        assert_eq!(point(""), None);
+        assert_eq!(point("NaN"), None);
+        let dated = point("60000").expect("dated");
+        assert_eq!((dated[2], dated[4], dated[7]), (3.0, 2.0, 3.0));
+    }
 }

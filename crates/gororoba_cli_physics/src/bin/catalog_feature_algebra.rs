@@ -705,7 +705,47 @@ fn signed_log1p(value: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{ALGEBRA_DIM, center_vectors, effective_rank};
+    use super::{
+        ALGEBRA_DIM, FeatureMode, VectorMode, center_vectors, effective_rank, summarize_dataset,
+    };
+    use data_core::CatalogFeatureRow;
+
+    #[test]
+    fn an_undated_row_changes_no_summary() {
+        let row = |id: u8, time_utc: Option<&str>| CatalogFeatureRow {
+            cube_name: "test".to_string(),
+            dataset: "D".to_string(),
+            record_id: id.to_string(),
+            modality: "m".to_string(),
+            ra_deg: Some(f64::from(id) * 20.0),
+            dec_deg: Some(f64::from(id * id)),
+            time_utc: time_utc.map(str::to_string),
+            redshift: None,
+            distance_proxy: None,
+            program_id: None,
+            instrument: None,
+            features: (0..8).map(|k| f64::from((id * (k + 3)) % 11)).collect(),
+            residualized_features: None,
+        };
+        let date = Some("2022-08-09T12:00:00Z");
+        let mut rows: Vec<_> = (1..7).map(|id| row(id, date)).collect();
+        let summary = |rows: &[CatalogFeatureRow]| {
+            summarize_dataset(
+                "D".to_string(),
+                rows.iter().collect(),
+                &vec![String::new(); ALGEBRA_DIM],
+                FeatureMode::Raw,
+                VectorMode::Default,
+                4,
+            )
+        };
+        let dated = summary(&rows);
+        rows.push(row(9, None));
+        let mixed = summary(&rows);
+        assert_eq!((mixed.row_count, mixed.incomplete_row_count), (6, 1));
+        assert_eq!(mixed.mean_associator_norm, dated.mean_associator_norm);
+        assert_eq!(mixed.null_p_value, dated.null_p_value);
+    }
 
     #[test]
     fn centering_removes_constant_bias() {

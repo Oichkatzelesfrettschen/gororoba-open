@@ -1196,9 +1196,12 @@ fn run_standard(
     if let Some(cube_json) = &args.catalog_cube_json {
         match load_catalog_cube_datasets(cube_json, catalog_feature_mode) {
             Ok(datasets) => {
-                for (name, data, specs) in datasets {
+                for (name, mut data, specs) in datasets {
                     if !dataset_selected(&name, &args.dataset_filter) {
                         continue;
+                    }
+                    if args.distinct_rows {
+                        keep_distinct_rows(&mut data);
                     }
                     let r = run_test(&name, &data, &specs, n_triples, args.n_permutations);
                     results.push(r);
