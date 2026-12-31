@@ -460,6 +460,41 @@ fn compare_missing_tests(
     new.chain(stale).collect()
 }
 
+/// The names of the functions that a Rust source declares and that start with
+/// `test_`.
+fn test_functions(text: &str) -> impl Iterator<Item = String> + '_ {
+    text.split("fn ")
+        .zip(text.split("fn ").skip(1))
+        .filter(|(before, _)| !before.ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_'))
+        .filter_map(|(_, after)| {
+            after
+                .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+                .next()
+        })
+        .filter(|name| name.len() > "test_".len() && name.starts_with("test_"))
+        .map(str::to_string)
+}
+
+/// The pairs of the retained list, one line each behind the header.
+fn retained_missing_tests(text: &str) -> Result<BTreeSet<(String, String)>, String> {
+    let mut lines = text.lines();
+    if lines.next() != Some("claim\ttest") {
+        return Err(format!(
+            "{CITED_TESTS_MISSING}: the header is not claim, test"
+        ));
+    }
+    let mut retained = BTreeSet::new();
+    for line in lines {
+        let (claim, name) = line
+            .split_once('\t')
+            .ok_or_else(|| format!("{CITED_TESTS_MISSING}: unread line {line:?}"))?;
+        if !retained.insert((claim.to_string(), name.to_string())) {
+            return Err(format!("{CITED_TESTS_MISSING}: {line:?} stands twice"));
+        }
+    }
+    Ok(retained)
+}
+
 fn verify_cited_tests(repo_root: &std::path::Path, store: &ProvenanceStore) -> Vec<String> {
     cited_test_failures(repo_root, store).unwrap_or_else(|error| vec![error])
 }
@@ -469,7 +504,7 @@ fn cited_test_failures(
     store: &ProvenanceStore,
 ) -> Result<Vec<String>, String> {
     let listed = std::process::Command::new("git")
-        .args(["ls-files", "-z", "--", "*.rs"])
+        .args(["ls-files", "-z", "--", "crates/*.rs"])
         .current_dir(repo_root)
         .output()
         .map_err(|error| format!("list the Rust files: {error}"))?;
@@ -488,12 +523,7 @@ fn cited_test_failures(
         }
         let text = std::fs::read_to_string(repo_root.join(path))
             .map_err(|error| format!("read {}: {error}", path.display()))?;
-        for line in text.lines().filter(|line| line.contains("fn test_")) {
-            let mut words = identifiers(line);
-            if words.any(|word| word == "fn") {
-                functions.extend(words.next().map(str::to_string));
-            }
-        }
+        functions.extend(test_functions(&text));
         stems.extend(
             path.file_stem()
                 .map(|stem| stem.to_string_lossy().into_owned()),
@@ -512,20 +542,10 @@ fn cited_test_failures(
         .collect();
     let text = std::fs::read_to_string(repo_root.join(CITED_TESTS_MISSING))
         .map_err(|error| format!("read {CITED_TESTS_MISSING}: {error}"))?;
-    let mut lines = text.lines();
-    if lines.next() != Some("claim\ttest") {
-        return Err(format!(
-            "{CITED_TESTS_MISSING}: the header is not claim, test"
-        ));
-    }
-    let retained = lines
-        .map(|line| {
-            line.split_once('\t')
-                .map(|(claim, name)| (claim.to_string(), name.to_string()))
-                .ok_or_else(|| format!("{CITED_TESTS_MISSING}: unread line {line:?}"))
-        })
-        .collect::<Result<_, _>>()?;
-    Ok(compare_missing_tests(&missing, &retained))
+    Ok(compare_missing_tests(
+        &missing,
+        &retained_missing_tests(&text)?,
+    ))
 }
 
 /// Returns true if `path` (relative to `repo_root`) is listed in .gitignore.
@@ -705,7 +725,8 @@ mod tests {
         let names = |list: &[&str]| -> BTreeSet<String> {
             list.iter().map(|name| name.to_string()).collect()
         };
-        let functions = names(&["test_delta_even", "test_kept"]);
+        // "test_sail" sorts before "test_tail", so the lookup of a prefix meets a name it does not start.
+        let functions = names(&["test_delta_even", "test_kept", "test_tail"]);
         let stems = names(&["test_census"]);
         let cited =
             "`a/tests.rs` (test_kept, test_gone, test_delta_, test_sail_), b/test_census.rs";
@@ -721,8 +742,40 @@ mod tests {
         let pair = |claim: &str, name: &str| (claim.to_string(), name.to_string());
         let missing = BTreeSet::from([pair("C-1", "test_gone")]);
         assert!(compare_missing_tests(&missing, &missing).is_empty());
-        assert_eq!(compare_missing_tests(&missing, &BTreeSet::new()).len(), 1);
-        assert_eq!(compare_missing_tests(&BTreeSet::new(), &missing).len(), 1);
+        let new = compare_missing_tests(&missing, &BTreeSet::new());
+        assert!(
+            new.len() == 1 && new[0].contains("no crate holds"),
+            "{new:?}"
+        );
+        let stale = compare_missing_tests(&BTreeSet::new(), &missing);
+        assert!(
+            stale.len() == 1 && stale[0].contains("remove its line"),
+            "{stale:?}"
+        );
+    }
+
+    #[test]
+    fn the_declared_test_names_and_the_retained_list_are_read_whole() {
+        let source = "pub async fn test_a() {}\n#[test] fn test_b<T>() {}\n// a fn here: fn test_c(\n\
+                      often test_d fn helper() \"fn test_\" myfn test_e";
+        assert_eq!(
+            test_functions(source).collect::<Vec<_>>(),
+            ["test_a", "test_b", "test_c"]
+        );
+        assert_eq!(
+            retained_missing_tests("claim\ttest\nC-1\ttest_x\n")
+                .unwrap()
+                .len(),
+            1
+        );
+        for text in [
+            "",
+            "C-1\ttest_x\n",
+            "claim\ttest\nC-1 test_x\n",
+            "claim\ttest\nC-1\ta\nC-1\ta\n",
+        ] {
+            assert!(retained_missing_tests(text).is_err(), "{text:?}");
+        }
     }
 
     #[test]
