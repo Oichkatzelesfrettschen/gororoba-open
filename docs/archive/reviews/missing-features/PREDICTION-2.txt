@@ -1,0 +1,14 @@
+Prediction for the rerun after the first review, written before it
+
+Four more places changed a value because of a missing one: a gravitational-wave event without an effective spin got the
+spin 0, "N/A" counted as one filter, the program codes of the nuisance fit were ranks among all rows, and a second that
+is not a number became 0.
+
+1. The gravitational-wave table falls from 176 to 173 events, and its verdict in the default table stays the same.
+2. JWST keeps 33245 rows. The filter count changes in at most 300 of them, its R2 stays between 0.55 and 0.65, and the
+   raw-cube difference stays within 0.02 of 0.0785.
+3. The HST and DESI reports keep each digit.
+4. Each class of the null classification and the 2411 program clusters stay the same.
+5. The exploration has the same 700 tests, and at least 670 verdicts agree with the first run.
+
+Against it: a value outside its range.

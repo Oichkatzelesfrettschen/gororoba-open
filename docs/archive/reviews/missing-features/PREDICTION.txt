@@ -1,0 +1,34 @@
+Prediction: missing catalog features leave the row out
+
+Written before the change and before any run of the changed programs.
+
+Inputs: the retained tables jwst_public_observations.csv (40000 rows, 6755
+without a release date), hst_public_observations.csv (4000, each dated),
+gaia_dr3_nearby.csv (50000, 8 without G, 519 without BP-RP),
+sdss_dr18_quasars.csv and chime_frb_cat2.csv. Baseline: the programs at the
+parent of this commit, on the same tables.
+
+Rule: a feature that no row of a dataset holds is absent from the dataset and
+stays a constant column. A row that lacks a feature other rows hold is left
+out and counted.
+
+1. mast-program-clustering: 2411 clusters against 3018. A count in Python
+   gives 2257 dated and 607 undated JWST clusters and 154 HST clusters.
+   Against: another number, or a changed HST cluster.
+2. catalog cube, JWST: 33245 of 40000 rows stay; HST 4000 of 4000.
+   Gaia: at least 519 and at most 527 rows are left out.
+   Against: another number.
+3. multi-dataset-ultrametric on the raw cube, 100000 triples and 200
+   permutations: the JWST difference (fraction less null mean) falls below
+   half of its baseline value. HST and DESI keep each digit.
+   Against: a difference at or above half, or a changed HST or DESI row.
+4. catalog-feature-deconfound: the HST and DESI reports keep each digit. For
+   JWST the R2 of the release year stays above 0.9, since the year is one of
+   its own nuisance terms.
+   Against: a changed HST or DESI report, or a lower R2.
+5. Each distinct row once, default loaders: the JWST difference lies between
+   -0.005 and 0.015 (0.034 with every dated row). A NumPy reading of
+   2026-12-30 gave 0.005.
+   Against: a value outside the band.
+6. The classification of the residualized cube keeps archive_structure_null
+   for JWST and HST. Against: another class.

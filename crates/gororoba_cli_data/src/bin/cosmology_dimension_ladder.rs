@@ -9,13 +9,16 @@ use algebra_analysis::{
 };
 use anyhow::{Context, Result, anyhow, bail};
 use cd_kernel::cayley_dickson::{cd_associator_norm, cd_basis_mul_sign, cd_norm_sq};
-use chrono::{DateTime, Duration, TimeZone, Utc};
 use clap::Parser;
 use cosmology_core::euclid_morphology::{
     read_euclid_physical_measurements, read_euclid_visual_morphology,
 };
 use csv::{ReaderBuilder, Writer};
-use data_core::catalogs::jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv};
+use data_core::{
+    catalogs::jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv},
+    filter_count,
+    parse::parse_release_time,
+};
 use fitsio::{FitsFile, hdu::HduInfo};
 use serde::{Deserialize, Serialize};
 use stats_core::ultrametric::local::local_ultrametricity_test_nd;
@@ -123,8 +126,8 @@ struct CsvRow {
 struct EuclidLensRow {
     right_ascension: f64,
     declination: f64,
-    segmentation_area: f64,
-    flux_vis_1fwhm_aper: f64,
+    segmentation_area: Option<f64>,
+    flux_vis_1fwhm_aper: Option<f64>,
     expert_score: f64,
     grade: String,
     expert_total_votes: Option<f64>,
@@ -178,11 +181,28 @@ fn load_datasets() -> Result<Vec<DatasetCloud>> {
     ];
 
     for dataset in &mut datasets {
+        leave_out_incomplete(dataset);
+        if dataset.points.is_empty() {
+            bail!("{} has no complete point", dataset.dataset_id);
+        }
         normalize_columns(&mut dataset.points);
         dataset.points = evenly_subsample(&dataset.points, MAX_SOURCE_POINTS);
     }
 
     Ok(datasets)
+}
+
+/// A coordinate that is not finite would become the column mean, so its point is left out and counted in the note.
+fn leave_out_incomplete(dataset: &mut DatasetCloud) {
+    let total = dataset.points.len();
+    dataset
+        .points
+        .retain(|point| point.iter().all(|value| value.is_finite()));
+    let left_out = total - dataset.points.len();
+    if left_out > 0 {
+        dataset.measured_vs_derived_note +=
+            &format!(" {left_out} of {total} points lack a coordinate and are left out.");
+    }
 }
 
 fn build_algebra_references() -> Vec<AlgebraReference> {
@@ -529,16 +549,25 @@ fn load_euclid_lens_dataset() -> Result<DatasetCloud> {
         .with_context(|| format!("open {path}"))?;
 
     let mut points = Vec::new();
+    let mut incomplete = 0;
     for row in reader.deserialize::<EuclidLensRow>() {
         let row = row.with_context(|| format!("parse lens row from {path}"))?;
+        let (Some(area), Some(flux), Some(votes)) = (
+            row.segmentation_area,
+            row.flux_vis_1fwhm_aper,
+            row.expert_total_votes,
+        ) else {
+            incomplete += 1;
+            continue;
+        };
         points.push(vec![
             wrap_ra(row.right_ascension),
             row.declination / 90.0,
-            safe_log10(row.segmentation_area),
-            safe_log10(row.flux_vis_1fwhm_aper),
+            safe_log10(area),
+            safe_log10(flux),
             row.expert_score,
             grade_scalar(&row.grade),
-            row.expert_total_votes.unwrap_or(0.0),
+            votes,
         ]);
     }
     if points.is_empty() {
@@ -549,7 +578,9 @@ fn load_euclid_lens_dataset() -> Result<DatasetCloud> {
         dataset_id: "euclid_q1_strong_lensing".to_string(),
         family: "euclid".to_string(),
         measured_surface: "strong-lensing candidate table rows".to_string(),
-        measured_vs_derived_note: "Measured candidate attributes; the ladder uses a deterministic lift of sky position plus expert/flux metadata.".to_string(),
+        measured_vs_derived_note: format!(
+            "Measured candidate attributes; the ladder uses a deterministic lift of sky position plus expert/flux metadata. {incomplete} rows lack an attribute and are left out."
+        ),
         source_paths: vec![path.to_string()],
         feature_labels: vec![
             "ra_wrap".to_string(),
@@ -578,7 +609,7 @@ fn load_euclid_merger_dataset() -> Result<DatasetCloud> {
             wrap_ra(row.right_ascension),
             row.declination / 90.0,
             row.cnn_pred,
-            row.cnn_classification as f64,
+            merger_class(row.cnn_classification),
         ]);
     }
     if points.is_empty() {
@@ -609,13 +640,17 @@ fn load_jwst_metadata_dataset() -> Result<DatasetCloud> {
         bail!("JWST metadata yielded zero rows");
     }
 
-    let points = rows.into_iter().map(jwst_point).collect();
+    let row_count = rows.len();
+    let points: Vec<_> = rows.into_iter().filter_map(jwst_point).collect();
 
     Ok(DatasetCloud {
         dataset_id: "jwst_public_metadata".to_string(),
         family: "jwst".to_string(),
         measured_surface: "public observation metadata rows from MAST".to_string(),
-        measured_vs_derived_note: "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only.".to_string(),
+        measured_vs_derived_note: format!(
+            "Measured archive metadata; release/instrument/filter fields are encoded deterministically for comparison only. {} of {row_count} rows lack a release date or a calibration level and are left out.",
+            row_count - points.len()
+        ),
         source_paths: vec![path.display().to_string()],
         feature_labels: vec![
             "ra_wrap".to_string(),
@@ -818,43 +853,19 @@ fn local_gradient(data: &[f32], nx: usize, ny: usize, x: usize, y: usize, x_axis
     (data[next_idx] as f64 - data[prev_idx] as f64) * 0.5
 }
 
-fn jwst_point(row: JwstPublicObservation) -> Vec<f64> {
-    vec![
+/// The features of one observation; None for a planned one, which has no release date.
+fn jwst_point(row: JwstPublicObservation) -> Option<Vec<f64>> {
+    let release = parse_release_time(&row.t_obs_release)?;
+    Some(vec![
         wrap_ra(row.s_ra),
         row.s_dec / 90.0,
-        release_scalar(&row.t_obs_release),
+        release.timestamp_millis() as f64 / 86_400_000.0 / 20_000.0,
         stable_token_value(&row.proposal_id),
         filter_count(&row.filters),
         stable_token_value(&row.instrument_name),
         stable_token_value(&row.dataproduct_type),
-        row.calib_level.parse::<f64>().unwrap_or(0.0),
-    ]
-}
-
-fn release_scalar(text: &str) -> f64 {
-    parse_release_time(text)
-        .map(|dt| dt.timestamp_millis() as f64 / 86_400_000.0 / 20_000.0)
-        .unwrap_or(0.0)
-}
-
-fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
-    if value.trim().is_empty() {
-        return None;
-    }
-    if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
-        return Some(dt.with_timezone(&Utc));
-    }
-    let mjd = value.trim().parse::<f64>().ok()?;
-    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
-    let millis = (mjd * 86_400_000.0).round() as i64;
-    Some(epoch + Duration::milliseconds(millis))
-}
-
-fn filter_count(filters: &str) -> f64 {
-    filters
-        .split('|')
-        .filter(|token| !token.trim().is_empty())
-        .count() as f64
+        row.calib_level.parse::<f64>().ok()?,
+    ])
 }
 
 fn stable_token_value(text: &str) -> f64 {
@@ -1109,11 +1120,23 @@ fn safe_log10(value: f64) -> f64 {
     if value.is_finite() && value.abs() > 1e-12 {
         value.abs().log10()
     } else {
-        0.0
+        f64::NAN
+    }
+}
+
+/// The catalog writes -99 where the network abstains.
+fn merger_class(class: i32) -> f64 {
+    if class == -99 {
+        f64::NAN
+    } else {
+        f64::from(class)
     }
 }
 
 fn wrap_ra(ra_deg: f64) -> f64 {
+    if !ra_deg.is_finite() {
+        return f64::NAN;
+    }
     ((ra_deg / 180.0) - 1.0).clamp(-1.0, 1.0)
 }
 
@@ -1166,4 +1189,61 @@ fn cmp_f64_asc(left: f64, right: f64) -> Ordering {
 
 fn cmp_f64_desc(left: f64, right: f64) -> Ordering {
     cmp_f64_asc(right, left)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, merger_class,
+        safe_log10, wrap_ra,
+    };
+
+    #[test]
+    fn a_point_without_a_coordinate_is_left_out_and_counted() {
+        let mut dataset = DatasetCloud {
+            dataset_id: "d".to_string(),
+            family: "f".to_string(),
+            measured_surface: String::new(),
+            measured_vs_derived_note: "Note.".to_string(),
+            source_paths: Vec::new(),
+            feature_labels: Vec::new(),
+            points: vec![
+                vec![1.0, 2.0],
+                vec![1.0, safe_log10(0.0)],
+                vec![f64::NAN, 2.0],
+            ],
+        };
+        assert!(merger_class(-99).is_nan() && merger_class(1) == 1.0);
+        assert!(wrap_ra(f64::INFINITY).is_nan());
+        leave_out_incomplete(&mut dataset);
+        assert_eq!(dataset.points, [[1.0, 2.0]]);
+        assert_eq!(
+            dataset.measured_vs_derived_note,
+            "Note. 2 of 3 points lack a coordinate and are left out."
+        );
+    }
+
+    #[test]
+    fn an_observation_without_a_release_date_gives_no_point() {
+        let point = |date: &str| {
+            jwst_point(JwstPublicObservation {
+                obsid: "1".to_string(),
+                obs_collection: "JWST".to_string(),
+                target_name: "T".to_string(),
+                s_ra: 10.0,
+                s_dec: 45.0,
+                t_obs_release: date.to_string(),
+                proposal_id: "1".to_string(),
+                filters: "A;B".to_string(),
+                instrument_name: "CAM".to_string(),
+                dataproduct_type: "image".to_string(),
+                calib_level: "3".to_string(),
+            })
+        };
+        assert_eq!(point(""), None);
+        assert_eq!(point("NaN"), None);
+        let dated = point("60000").expect("dated");
+        // MJD 60000 is day 19413 since 1970.
+        assert_eq!((dated[2], dated[4], dated[7]), (0.97065, 2.0, 3.0));
+    }
 }

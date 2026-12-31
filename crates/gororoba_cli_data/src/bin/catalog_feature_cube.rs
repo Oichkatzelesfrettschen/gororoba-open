@@ -1,5 +1,5 @@
 use anyhow::{Context, Result, bail};
-use chrono::{DateTime, Datelike, Duration, NaiveDateTime, TimeZone, Utc};
+use chrono::{Datelike, Utc};
 use clap::Parser;
 use data_core::{
     CatalogFeatureChannel, CatalogFeatureCube, CatalogFeatureCubeManifest, CatalogFeatureRow,
@@ -8,7 +8,9 @@ use data_core::{
         hst::parse_hst_public_metadata_csv, jwst::parse_jwst_public_metadata_csv,
         sdss::parse_sdss_quasar_csv,
     },
-    encode_dictionary_value, pipe_count, stable_dictionary,
+    complete_rows, encode_dictionary_value, filter_count,
+    parse::{parse_f64_or_nan, parse_release_time},
+    stable_dictionary,
 };
 use std::{
     fs,
@@ -198,7 +200,7 @@ fn build_survey_core_cube(repo_root: &Path, cube_name: &str) -> Result<CatalogFe
                 instrument: Some(row.instrument_name.clone()),
                 features: vec![
                     release_year(&row.t_obs_release),
-                    pipe_count(&row.filters),
+                    filter_count(&row.filters),
                     parse_string_f64(&row.proposal_id),
                     parse_string_f64(&row.calib_level),
                     non_empty_flag(&row.target_name),
@@ -228,7 +230,7 @@ fn build_survey_core_cube(repo_root: &Path, cube_name: &str) -> Result<CatalogFe
                 instrument: Some(row.instrument_name.clone()),
                 features: vec![
                     release_year(&row.t_obs_release),
-                    pipe_count(&row.filters),
+                    filter_count(&row.filters),
                     parse_string_f64(&row.proposal_id),
                     parse_string_f64(&row.calib_level),
                     non_empty_flag(&row.target_name),
@@ -380,6 +382,21 @@ fn build_survey_core_cube(repo_root: &Path, cube_name: &str) -> Result<CatalogFe
     dataset_names.sort();
     dataset_names.dedup();
 
+    for name in &dataset_names {
+        let features: Vec<Vec<Option<f64>>> = rows
+            .iter()
+            .filter(|row| &row.dataset == name)
+            .map(|row| row.features.iter().copied().map(Some).collect())
+            .collect();
+        let missing = features.len() - complete_rows(&features).0.len();
+        if missing > 0 {
+            notes.push(format!(
+                "{name}: {missing} of {} rows lack a feature that others hold.",
+                features.len()
+            ));
+        }
+    }
+
     Ok(CatalogFeatureCube {
         manifest: CatalogFeatureCubeManifest {
             cube_name: cube_name.to_string(),
@@ -395,23 +412,7 @@ fn build_survey_core_cube(repo_root: &Path, cube_name: &str) -> Result<CatalogFe
 }
 
 fn release_year(value: &str) -> f64 {
-    if let Some(date) = parse_release_time(value) {
-        return date.year() as f64;
-    }
-    if let Ok(date) = NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S") {
-        return date.year() as f64;
-    }
-    f64::NAN
-}
-
-fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
-    if let Ok(date) = DateTime::parse_from_rfc3339(value) {
-        return Some(date.with_timezone(&Utc));
-    }
-    let mjd = value.trim().parse::<f64>().ok()?;
-    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
-    let millis = (mjd * 86_400_000.0).round() as i64;
-    Some(epoch + Duration::milliseconds(millis))
+    parse_release_time(value).map_or(f64::NAN, |date| date.year() as f64)
 }
 
 fn normalized_release_time(value: &str) -> Option<String> {
@@ -419,7 +420,7 @@ fn normalized_release_time(value: &str) -> Option<String> {
 }
 
 fn parse_string_f64(value: &str) -> f64 {
-    value.trim().parse::<f64>().unwrap_or(f64::NAN)
+    parse_f64_or_nan(value)
 }
 
 fn non_empty_flag(value: &str) -> f64 {

@@ -4,7 +4,7 @@
 //! different sentinel set. This module consolidates them into two functions
 //! whose sentinel lists are the union of all per-catalog variants.
 
-use chrono::{DateTime, Datelike, Timelike, Utc};
+use chrono::{DateTime, Datelike, Duration, NaiveDateTime, TimeZone, Timelike, Utc};
 
 /// Sentinels that map to NAN across all catalogs.
 ///
@@ -23,7 +23,26 @@ pub fn parse_f64_or_nan(s: &str) -> f64 {
     if NAN_SENTINELS.contains(&s) {
         return f64::NAN;
     }
-    s.parse::<f64>().unwrap_or(f64::NAN)
+    // The fill values compare as text: the Voyager plasma table holds a measured velocity component of "-99.00".
+    s.parse::<f64>()
+        .ok()
+        .filter(|value| value.is_finite())
+        .unwrap_or(f64::NAN)
+}
+
+/// The instant of an ISO date, with or without an offset, or of a modified Julian date; None for any other text.
+pub fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
+    let value = value.trim();
+    if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
+        return Some(dt.with_timezone(&Utc));
+    }
+    if let Ok(dt) = NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S%.f") {
+        return Some(dt.and_utc());
+    }
+    let mjd = value.parse::<f64>().ok().filter(|day| day.is_finite())?;
+    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
+    let millis = (mjd * 86_400_000.0).round() as i64;
+    epoch.checked_add_signed(Duration::try_milliseconds(millis)?)
 }
 
 /// Parse a HAPI space-physics numeric field to `f64`, mapping transport fill
@@ -145,9 +164,21 @@ mod tests {
                 sentinel
             );
         }
+        assert!(parse_f64_or_nan("Infinity").is_nan());
+        assert_eq!(parse_f64_or_nan("-99.00"), -99.0);
         // Padded sentinels should also work via trim
         assert!(parse_f64_or_nan("  nan  ").is_nan());
         assert!(parse_f64_or_nan("  --  ").is_nan());
+    }
+
+    #[test]
+    fn a_release_time_is_a_date_or_nothing() {
+        for text in ["2024-01-01T00:00:00", " 2024-01-01T00:00:00Z ", "60310"] {
+            assert_eq!(parse_release_time(text).expect(text).year(), 2024, "{text}");
+        }
+        for text in ["", "NaN", "inf", "-inf", "1e300", "TBD"] {
+            assert_eq!(parse_release_time(text), None, "{text}");
+        }
     }
 
     #[test]

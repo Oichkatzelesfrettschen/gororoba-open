@@ -1,0 +1,13 @@
+Prediction for the third run, written before it
+
+Change: an Arrow null of the Euclid morphology table and the class -99 of the Euclid merger table count as missing, and
+each loader of multi-dataset-ultrametric drops a row that is not finite.
+Base: the tables of the second run (code of 4b120dec0). Seed and settings are the program defaults.
+Known beforehand from a reader's count of the inputs: 204082 of 563683 merger rows hold the class -99, and 289516 of
+380111 morphology rows hold a null spiral, bar or clump fraction.
+
+1. cosmology-dimension-ladder leaves 204082 merger rows out and at least 289516 morphology rows.
+   Falsifier: another merger count, or fewer morphology rows.
+2. The rows of the other seven datasets keep each digit. Falsifier: a changed row.
+3. The catalog table keeps each digit, with every row and with distinct rows alone. Falsifier: a changed row.
+4. The direction in which the merger and morphology rows move is not predicted.

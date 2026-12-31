@@ -1,9 +1,13 @@
 use anyhow::{Context, Result};
-use chrono::{DateTime, Datelike, Duration, TimeZone, Utc};
+use chrono::{DateTime, Datelike, Utc};
 use clap::Parser;
-use data_core::catalogs::{
-    hst::{HstPublicObservation, parse_hst_public_metadata_csv},
-    jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv},
+use data_core::{
+    catalogs::{
+        hst::{HstPublicObservation, parse_hst_public_metadata_csv},
+        jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv},
+    },
+    filter_count,
+    parse::parse_release_time,
 };
 use serde::Serialize;
 use std::{collections::BTreeMap, fs, path::PathBuf};
@@ -56,6 +60,9 @@ struct ClusterReport {
     generated_at_utc: String,
     missions: Vec<String>,
     cluster_count: usize,
+    undated_observation_count: usize,
+    /// Records without an identifier or a finite sky position.
+    unplaced_observation_count: usize,
     source_paths: Vec<String>,
     notes: Vec<String>,
 }
@@ -78,12 +85,14 @@ fn main() -> Result<()> {
         .join("data/external/hst_public_observations.csv");
     let mut source_paths = Vec::new();
     let mut observations = Vec::new();
+    let mut record_count = 0;
 
     if jwst_path.exists() {
         source_paths.push(jwst_path.display().to_string());
         observations.extend(
             parse_jwst_public_metadata_csv(&jwst_path)?
                 .into_iter()
+                .inspect(|_| record_count += 1)
                 .filter_map(program_observation_from_jwst),
         );
     }
@@ -92,6 +101,7 @@ fn main() -> Result<()> {
         observations.extend(
             parse_hst_public_metadata_csv(&hst_path)?
                 .into_iter()
+                .inspect(|_| record_count += 1)
                 .filter_map(program_observation_from_hst),
         );
     }
@@ -120,6 +130,9 @@ fn main() -> Result<()> {
         generated_at_utc: Utc::now().to_rfc3339(),
         missions,
         cluster_count: clusters.len(),
+        undated_observation_count: observations.len()
+            - clusters.iter().map(|row| row.observation_count).sum::<usize>(),
+        unplaced_observation_count: record_count - observations.len(),
         source_paths,
         notes: vec![
             "Clusters are keyed by mission + proposal_id + instrument_name + release_year.".to_string(),
@@ -139,9 +152,12 @@ fn cluster_programs(observations: &[ProgramObservation]) -> Vec<ClusterRow> {
     let mut groups: BTreeMap<(String, String, String, i32), Vec<&ProgramObservation>> =
         BTreeMap::new();
     for observation in observations {
-        let release_year = parse_release_time(&observation.release_time_utc)
-            .map(|dt| dt.year())
-            .unwrap_or(0);
+        // The archives give a planned observation no release date; it belongs to no release year.
+        let Some(release_year) =
+            parse_release_time(&observation.release_time_utc).map(|date| date.year())
+        else {
+            continue;
+        };
         groups
             .entry((
                 observation.mission.clone(),
@@ -166,12 +182,7 @@ fn cluster_programs(observations: &[ProgramObservation]) -> Vec<ClusterRow> {
                 targets.dedup();
                 let filter_token_count_mean = group
                     .iter()
-                    .map(|row| {
-                        row.filters
-                            .split('|')
-                            .filter(|token| !token.trim().is_empty())
-                            .count() as f64
-                    })
+                    .map(|row| filter_count(&row.filters))
                     .sum::<f64>()
                     / observation_count as f64;
                 let mean_ra_deg =
@@ -241,12 +252,29 @@ fn program_observation_from_hst(row: HstPublicObservation) -> Option<ProgramObse
     })
 }
 
-fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
-    if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
-        return Some(dt.with_timezone(&Utc));
+#[cfg(test)]
+mod tests {
+    use super::{ProgramObservation, cluster_programs};
+
+    #[test]
+    fn an_observation_without_a_release_date_joins_no_cluster() {
+        let observations: Vec<ProgramObservation> = ["59800.5", "", "2022-08-09T12:00:00", "TBD"]
+            .iter()
+            .map(|date| ProgramObservation {
+                mission: "JWST".to_string(),
+                proposal_id: "1".to_string(),
+                instrument_name: "CAM".to_string(),
+                target_name: "T".to_string(),
+                release_time_utc: date.to_string(),
+                ra_deg: 1.0,
+                dec_deg: 2.0,
+                filters: "A;B".to_string(),
+            })
+            .collect();
+        let clusters = cluster_programs(&observations);
+        assert_eq!(clusters.len(), 1);
+        assert_eq!(clusters[0].release_year, 2022);
+        assert_eq!(clusters[0].observation_count, 2);
+        assert_eq!(clusters[0].filter_token_count_mean, 2.0);
     }
-    let mjd = value.trim().parse::<f64>().ok()?;
-    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
-    let millis = (mjd * 86_400_000.0).round() as i64;
-    Some(epoch + Duration::milliseconds(millis))
 }

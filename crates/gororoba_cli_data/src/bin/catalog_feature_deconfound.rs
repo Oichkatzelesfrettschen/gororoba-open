@@ -1,9 +1,9 @@
 use anyhow::{Context, Result, bail};
-use chrono::{DateTime, Datelike, Utc};
+use chrono::{Datelike, Utc};
 use clap::Parser;
 use data_core::{
     CatalogFeatureCube, CatalogNuisanceModel, NuisanceEffectReport, ResidualizedCatalogFeatureCube,
-    parse_catalog_feature_cube_json,
+    complete_rows, parse::parse_release_time, parse_catalog_feature_cube_json,
 };
 use serde::Serialize;
 use stats_core::helpers::ridge_predictions;
@@ -70,7 +70,7 @@ fn main() -> Result<()> {
     .with_context(|| format!("parse {}", cli.cube_json.display()))?;
     let (models, reports) = residualize_cube(&mut cube, cli.ridge_lambda)?;
     cube.manifest.notes.push(
-        "Residualized features remove dataset-specific nuisance structure without dropping rows."
+        "Residualized features remove dataset-specific nuisance structure; a row without a nuisance term keeps undefined residuals."
             .to_string(),
     );
 
@@ -119,13 +119,24 @@ fn residualize_cube(
         if indices.is_empty() {
             continue;
         }
-        let encoders = build_encoders(cube, &indices);
         let nuisance_terms = nuisance_terms(&dataset);
-        let design_rows = indices
-            .iter()
-            .map(|idx| nuisance_vector(&cube.rows[*idx], &dataset, &encoders))
-            .collect::<Vec<_>>();
+        let nuisance = |members: &[usize]| {
+            let encoders = build_encoders(cube, members);
+            members
+                .iter()
+                .map(|idx| nuisance_vector(&cube.rows[*idx], &dataset, &encoders))
+                .collect::<Vec<_>>()
+        };
+        let (kept, _) = complete_rows(&nuisance(&indices));
+        // A code is a rank among the names, so the names of an incomplete row must not enter it.
+        let complete: Vec<usize> = kept.iter().map(|local_idx| indices[*local_idx]).collect();
+        let (_, design_rows) = complete_rows(&nuisance(&complete));
         let col_count = cube.rows[indices[0]].features.len();
+        for idx in &indices {
+            cube.rows[*idx].residualized_features = Some(vec![f64::NAN; col_count]);
+        }
+        let incomplete_row_count = indices.len() - complete.len();
+        let indices = complete;
         let k = design_rows.first().map(Vec::len).unwrap_or(0);
         if k == 0 {
             bail!("nuisance design matrix for {dataset} is empty");
@@ -197,6 +208,7 @@ fn residualize_cube(
         reports.push(NuisanceEffectReport {
             dataset,
             row_count: indices.len(),
+            incomplete_row_count,
             nuisance_term_count: k,
             feature_r2,
             mean_removed_energy: if valid_columns == 0 {
@@ -301,16 +313,14 @@ fn nuisance_vector(
     row: &data_core::CatalogFeatureRow,
     dataset: &str,
     encoders: &Encoders,
-) -> Vec<f64> {
-    let release_year = release_year(row.time_utc.as_deref());
-    let sky_ra_cell = row
-        .ra_deg
-        .map(|value| (value / 15.0).floor())
-        .unwrap_or(0.0);
-    let sky_dec_cell = row
-        .dec_deg
-        .map(|value| ((value + 90.0) / 15.0).floor())
-        .unwrap_or(0.0);
+) -> Vec<Option<f64>> {
+    let release_year = row
+        .time_utc
+        .as_deref()
+        .and_then(parse_release_time)
+        .map(|time| time.year() as f64);
+    let sky_ra_cell = row.ra_deg.map(|value| (value / 15.0).floor());
+    let sky_dec_cell = row.dec_deg.map(|value| ((value + 90.0) / 15.0).floor());
     let feature_completeness = row
         .features
         .iter()
@@ -319,67 +329,40 @@ fn nuisance_vector(
         / row.features.len().max(1) as f64;
     match dataset {
         "JWST Public Metadata" | "HST Public Metadata" => vec![
-            1.0,
+            Some(1.0),
             release_year,
             row.program_id
                 .as_deref()
-                .and_then(|value| value.parse::<f64>().ok())
-                .unwrap_or(0.0),
-            code(
-                encoders
-                    .program_codes
-                    .get(row.program_id.as_deref().unwrap_or_default()),
-            ),
-            code(
-                encoders
-                    .instrument_codes
-                    .get(row.instrument.as_deref().unwrap_or_default()),
-            ),
-            finite_feature(row, 7),
+                .and_then(|value| value.parse::<f64>().ok()),
+            code(&encoders.program_codes, row.program_id.as_deref()),
+            code(&encoders.instrument_codes, row.instrument.as_deref()),
+            row.features.get(7).copied(),
             sky_ra_cell,
             sky_dec_cell,
-            code(encoders.modality_codes.get(row.modality.as_str())),
-            feature_completeness,
+            code(&encoders.modality_codes, Some(&row.modality)),
+            Some(feature_completeness),
         ],
         "Gaia DR3 Nearby" => vec![
-            1.0,
-            finite_feature(row, 4),
-            signed_log1p(row.distance_proxy.unwrap_or(0.0)),
+            Some(1.0),
+            row.features.get(4).copied(),
+            row.distance_proxy.map(signed_log1p),
             sky_ra_cell,
             sky_dec_cell,
-            feature_completeness,
+            Some(feature_completeness),
         ],
         _ => vec![
-            1.0,
-            row.redshift
-                .or(row.distance_proxy)
-                .map(signed_log1p)
-                .unwrap_or(0.0),
+            Some(1.0),
+            row.redshift.or(row.distance_proxy).map(signed_log1p),
             sky_ra_cell,
             sky_dec_cell,
-            code(encoders.modality_codes.get(row.modality.as_str())),
-            feature_completeness,
+            code(&encoders.modality_codes, Some(&row.modality)),
+            Some(feature_completeness),
         ],
     }
 }
 
-fn finite_feature(row: &data_core::CatalogFeatureRow, idx: usize) -> f64 {
-    row.features
-        .get(idx)
-        .copied()
-        .filter(|value| value.is_finite())
-        .unwrap_or(0.0)
-}
-
-fn code(value: Option<&usize>) -> f64 {
-    value.map(|entry| *entry as f64).unwrap_or(0.0)
-}
-
-fn release_year(value: Option<&str>) -> f64 {
-    value
-        .and_then(|text| DateTime::parse_from_rfc3339(text).ok())
-        .map(|time| time.year() as f64)
-        .unwrap_or(0.0)
+fn code(codes: &BTreeMap<String, usize>, value: Option<&str>) -> Option<f64> {
+    codes.get(value?).map(|entry| *entry as f64)
 }
 
 fn signed_log1p(value: f64) -> f64 {
@@ -387,5 +370,68 @@ fn signed_log1p(value: f64) -> f64 {
         -(-value).ln_1p()
     } else {
         value.ln_1p()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::residualize_cube;
+    use data_core::{CatalogFeatureCube, CatalogFeatureCubeManifest, CatalogFeatureRow};
+
+    fn row(id: usize, time_utc: Option<&str>) -> CatalogFeatureRow {
+        CatalogFeatureRow {
+            cube_name: "test".to_string(),
+            dataset: "JWST Public Metadata".to_string(),
+            record_id: id.to_string(),
+            modality: "sky_point_metadata".to_string(),
+            ra_deg: Some(15.0 * id as f64),
+            dec_deg: Some(1.0),
+            time_utc: time_utc.map(str::to_string),
+            redshift: None,
+            distance_proxy: None,
+            program_id: Some((id % 3 + 1).to_string()),
+            instrument: Some("CAM".to_string()),
+            features: vec![id as f64, 1.0, 7.0, 3.0, 1.0, 1.0, 0.0, 0.0],
+            residualized_features: None,
+        }
+    }
+
+    fn cube(rows: Vec<CatalogFeatureRow>) -> CatalogFeatureCube {
+        CatalogFeatureCube {
+            manifest: CatalogFeatureCubeManifest {
+                cube_name: "test".to_string(),
+                generated_at_utc: String::new(),
+                row_count: rows.len(),
+                dataset_names: vec!["JWST Public Metadata".to_string()],
+                source_paths: Vec::new(),
+                notes: Vec::new(),
+                channels: Vec::new(),
+            },
+            rows,
+        }
+    }
+
+    #[test]
+    fn an_undated_row_shapes_no_residual_and_has_none() {
+        let date = Some("2022-08-09T12:00:00Z");
+        let dated: Vec<_> = (0..8).map(|id| row(id, date)).collect();
+        let mut with_undated = dated.clone();
+        let mut undated = row(500, None);
+        undated.program_id = Some("0".to_string());
+        undated.instrument = Some("A".to_string());
+        with_undated.push(undated);
+        let (mut plain, mut mixed) = (cube(dated), cube(with_undated));
+        residualize_cube(&mut plain, 1.0).expect("dated rows");
+        let (_, reports) = residualize_cube(&mut mixed, 1.0).expect("mixed rows");
+        assert_eq!(
+            (reports[0].row_count, reports[0].incomplete_row_count),
+            (8, 1)
+        );
+        let undated = mixed.rows.pop().expect("undated row");
+        let residuals = undated.residualized_features.expect("slot");
+        assert!(residuals.iter().all(|value| value.is_nan()));
+        for (left, right) in plain.rows.iter().zip(&mixed.rows) {
+            assert_eq!(left.residualized_features, right.residualized_features);
+        }
     }
 }

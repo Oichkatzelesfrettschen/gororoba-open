@@ -374,7 +374,7 @@ pub fn read_euclid_physical_measurements_audited(
 pub fn read_euclid_visual_morphology(
     parquet_path: &str,
 ) -> Result<Vec<EuclidMorphologyRecord>, String> {
-    use arrow_array::RecordBatch;
+    use arrow_array::{Array, RecordBatch};
     use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
     use std::{fs::File, path::Path};
 
@@ -433,20 +433,24 @@ pub fn read_euclid_visual_morphology(
         for i in 0..batch.num_rows() {
             let ra_deg = ra.value(i);
             let dec_deg = dec.value(i);
-            if !ra_deg.is_finite() || !dec_deg.is_finite() {
+            if ra.is_null(i) || dec.is_null(i) || !ra_deg.is_finite() || !dec_deg.is_finite() {
                 continue;
             }
             result.push(EuclidMorphologyRecord {
                 object_id: object_id.value(i).to_string(),
                 ra_deg,
                 dec_deg,
-                ellipticity: ellipticity.value(i),
-                featured_fraction: featured.value(i),
-                spiral_fraction: spiral.value(i),
-                face_on_fraction: face_on.value(i),
-                non_merging_fraction: non_merging.value(i),
-                bar_no_fraction: bar_no.value(i),
-                clumps_yes_fraction: clumps_yes.value(i),
+                ellipticity: if ellipticity.is_null(i) {
+                    f64::NAN
+                } else {
+                    ellipticity.value(i)
+                },
+                featured_fraction: fraction(featured, i),
+                spiral_fraction: fraction(spiral, i),
+                face_on_fraction: fraction(face_on, i),
+                non_merging_fraction: fraction(non_merging, i),
+                bar_no_fraction: fraction(bar_no, i),
+                clumps_yes_fraction: fraction(clumps_yes, i),
             });
         }
     }
@@ -459,6 +463,18 @@ pub fn read_euclid_visual_morphology(
         })
     });
     Ok(result)
+}
+
+/// The value of a fraction column, NaN where the catalog holds null: a null slot of an Arrow array reads as 0.
+#[cfg(feature = "euclid-catalog")]
+fn fraction(column: &arrow_array::Float32Array, row: usize) -> f32 {
+    use arrow_array::Array;
+
+    if column.is_null(row) {
+        f32::NAN
+    } else {
+        column.value(row)
+    }
 }
 
 #[cfg(feature = "euclid-catalog")]
@@ -517,6 +533,14 @@ fn col_string<'a>(
 mod tests {
     use super::*;
     use approx::assert_relative_eq;
+
+    #[cfg(feature = "euclid-catalog")]
+    #[test]
+    fn a_null_fraction_is_not_zero() {
+        let column = arrow_array::Float32Array::from(vec![Some(0.0), None]);
+        assert_eq!(fraction(&column, 0), 0.0);
+        assert!(fraction(&column, 1).is_nan());
+    }
 
     #[test]
     fn test_arcsec_to_kpc_z03() {

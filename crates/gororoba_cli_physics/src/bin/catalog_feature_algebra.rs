@@ -1,9 +1,12 @@
 use algebra_analysis::spectrum_solvers::symmetric_eigenvalues_sorted;
 use anyhow::{Context, Result};
 use cd_kernel::{cd_associator_norm, cd_norm_sq};
-use chrono::{DateTime, Datelike, Utc};
+use chrono::{Datelike, Utc};
 use clap::Parser;
-use data_core::{CatalogFeatureChannel, CatalogFeatureCube, parse_catalog_feature_cube_json};
+use data_core::{
+    CatalogFeatureChannel, CatalogFeatureCube, complete_rows, parse::parse_release_time,
+    parse_catalog_feature_cube_json,
+};
 use serde::Serialize;
 use std::{
     collections::BTreeMap,
@@ -51,6 +54,8 @@ struct Cli {
 struct DatasetSummary {
     dataset: String,
     row_count: usize,
+    /// Rows without a feature that other rows of the dataset hold; the summary leaves them out.
+    incomplete_row_count: usize,
     feature_channel_count: usize,
     modality_count: usize,
     mean_norm_sq: f64,
@@ -264,9 +269,20 @@ fn summarize_dataset(
     vector_mode: VectorMode,
     null_permutations: usize,
 ) -> DatasetSummary {
-    let raw_vectors = rows
+    let table = rows
         .iter()
-        .map(|row| algebra_vector(row, feature_mode, vector_mode))
+        .map(|row| algebra_features(row, feature_mode, vector_mode))
+        .collect::<Vec<_>>();
+    let (kept, complete) = complete_rows(&table);
+    let incomplete_row_count = rows.len() - kept.len();
+    let rows: Vec<_> = kept.iter().map(|index| rows[*index]).collect();
+    let raw_vectors = complete
+        .iter()
+        .map(|values| {
+            let mut vector = [0.0_f64; ALGEBRA_DIM];
+            vector[..values.len()].copy_from_slice(values);
+            vector
+        })
         .collect::<Vec<_>>();
     let centered_vectors = center_vectors(&raw_vectors);
     let norms = centered_vectors
@@ -314,6 +330,7 @@ fn summarize_dataset(
     DatasetSummary {
         dataset,
         row_count: rows.len(),
+        incomplete_row_count,
         feature_channel_count: rows
             .first()
             .map(|row| selected_features(row, feature_mode).len())
@@ -391,42 +408,36 @@ fn classify_null_results(
     })
 }
 
-fn algebra_vector(
+/// The features of one row by algebra channel; None where the row holds no value.
+fn algebra_features(
     row: &data_core::CatalogFeatureRow,
     feature_mode: FeatureMode,
     vector_mode: VectorMode,
-) -> [f64; ALGEBRA_DIM] {
-    let features = selected_features(row, feature_mode);
-    let mut out = [0.0_f64; ALGEBRA_DIM];
-    for (idx, value) in features.iter().take(8).enumerate() {
-        out[idx] = finite_or_zero(*value);
-    }
+) -> Vec<Option<f64>> {
+    let mut out: Vec<Option<f64>> = selected_features(row, feature_mode)
+        .iter()
+        .take(8)
+        .copied()
+        .map(Some)
+        .collect();
     if matches!(vector_mode, VectorMode::Default) {
-        out[8] = row.ra_deg.map(|value| value / 180.0).unwrap_or(0.0);
-        out[9] = row.dec_deg.map(|value| value / 90.0).unwrap_or(0.0);
-        out[10] = row
-            .time_utc
-            .as_deref()
-            .map(normalized_time_year)
-            .unwrap_or(0.0);
-        out[11] = finite_or_zero(row.redshift.unwrap_or(0.0));
-        out[12] = finite_or_zero(signed_log1p(row.distance_proxy.unwrap_or(0.0)));
-        out[13] = if row.program_id.as_deref().unwrap_or("").is_empty() {
-            0.0
-        } else {
-            1.0
-        };
-        out[14] = if row.instrument.as_deref().unwrap_or("").is_empty() {
-            0.0
-        } else {
-            1.0
-        };
-        out[15] = row
-            .features
-            .iter()
-            .filter(|value| value.is_finite())
-            .count() as f64
-            / row.features.len().max(1) as f64;
+        let held =
+            |text: &Option<String>| Some(f64::from(text.as_ref().is_some_and(|t| !t.is_empty())));
+        let finite = row.features.iter().filter(|value| value.is_finite());
+        out.resize(8, None);
+        out.extend([
+            row.ra_deg.map(|value| value / 180.0),
+            row.dec_deg.map(|value| value / 90.0),
+            row.time_utc
+                .as_deref()
+                .and_then(parse_release_time)
+                .map(|date| (f64::from(date.year()) - 2000.0) / 50.0),
+            row.redshift,
+            row.distance_proxy.map(signed_log1p),
+            held(&row.program_id),
+            held(&row.instrument),
+            Some(finite.count() as f64 / row.features.len().max(1) as f64),
+        ]);
     }
     out
 }
@@ -692,22 +703,49 @@ fn signed_log1p(value: f64) -> f64 {
     value.signum() * value.abs().ln_1p()
 }
 
-fn finite_or_zero(value: f64) -> f64 {
-    if value.is_finite() { value } else { 0.0 }
-}
-
-fn normalized_time_year(value: &str) -> f64 {
-    DateTime::parse_from_rfc3339(value)
-        .map(|dt| {
-            let year = dt.year() as f64;
-            (year - 2000.0) / 50.0
-        })
-        .unwrap_or(0.0)
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{ALGEBRA_DIM, center_vectors, effective_rank};
+    use super::{
+        ALGEBRA_DIM, FeatureMode, VectorMode, center_vectors, effective_rank, summarize_dataset,
+    };
+    use data_core::CatalogFeatureRow;
+
+    #[test]
+    fn an_undated_row_changes_no_summary() {
+        let row = |id: u8, time_utc: Option<&str>| CatalogFeatureRow {
+            cube_name: "test".to_string(),
+            dataset: "D".to_string(),
+            record_id: id.to_string(),
+            modality: "m".to_string(),
+            ra_deg: Some(f64::from(id) * 20.0),
+            dec_deg: Some(f64::from(id * id)),
+            time_utc: time_utc.map(str::to_string),
+            redshift: None,
+            distance_proxy: None,
+            program_id: None,
+            instrument: None,
+            features: (0..8).map(|k| f64::from((id * (k + 3)) % 11)).collect(),
+            residualized_features: None,
+        };
+        let date = Some("2022-08-09T12:00:00Z");
+        let mut rows: Vec<_> = (1..7).map(|id| row(id, date)).collect();
+        let summary = |rows: &[CatalogFeatureRow]| {
+            summarize_dataset(
+                "D".to_string(),
+                rows.iter().collect(),
+                &vec![String::new(); ALGEBRA_DIM],
+                FeatureMode::Raw,
+                VectorMode::Default,
+                4,
+            )
+        };
+        let dated = summary(&rows);
+        rows.push(row(9, None));
+        let mixed = summary(&rows);
+        assert_eq!((mixed.row_count, mixed.incomplete_row_count), (6, 1));
+        assert_eq!(mixed.mean_associator_norm, dated.mean_associator_norm);
+        assert_eq!(mixed.null_p_value, dated.null_p_value);
+    }
 
     #[test]
     fn centering_removes_constant_bias() {
