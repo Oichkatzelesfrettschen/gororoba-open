@@ -124,7 +124,7 @@ mod tests {
 
     fn fixture() -> Result<(ProvenanceStore, InsightContentSpec)> {
         let store = ProvenanceStore::open(Path::new(":memory:"))?;
-        store.conn.execute("INSERT INTO insights (id,title,status,claim_refs_json,compat_toml_text) VALUES ('I-1','old title','open','[]','description = \"old text\"\nextra = 42\ntitle = \"old title\"')", [])?;
+        store.conn.execute("INSERT INTO insights (id,title,status,claim_refs_json,compat_toml_text) VALUES ('I-1','old title','open','[]','description = \"old text\"\nid = \"I-1\"\nextra = 42\ntitle = \"old title\"')", [])?;
         Ok((
             store,
             InsightContentSpec {
