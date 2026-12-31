@@ -87,14 +87,14 @@ pub fn photon_orbit_radius(a: f64) -> (f64, f64) {
 /// These define the boundary of the black hole shadow as seen by a
 /// distant observer in the equatorial plane.
 ///
-///   xi = L/E = (r_ph^2(r_ph - 3) + a^2(r_ph + 1)) / (a(r_ph - 1))
+///   xi = L/E = -(r_ph^2(r_ph - 3) + a^2(r_ph + 1)) / (a(r_ph - 1))
 ///   eta = Q/E^2 = r_ph^3 * (-r_ph*(r_ph - 3)^2 + 4*a^2) / (a^2*(r_ph - 1)^2)
 ///
 /// # Returns
 /// (xi, eta) - Reduced impact parameters (L/E and Q/E^2)
 pub fn impact_parameters(r_ph: f64, a: f64) -> (f64, f64) {
     let r = r_ph;
-    let xi = (r * r * (r - 3.0) + a * a * (r + 1.0)) / (a * (r - 1.0));
+    let xi = -(r * r * (r - 3.0) + a * a * (r + 1.0)) / (a * (r - 1.0));
     let eta = r.powi(3) * (-r * (r - 3.0).powi(2) + 4.0 * a * a) / (a * a * (r - 1.0).powi(2));
     (xi, eta)
 }
@@ -971,8 +971,55 @@ mod tests {
         let alpha_min = alpha.iter().cloned().fold(f64::INFINITY, f64::min);
         let alpha_max = alpha.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
 
-        // Shadow should be shifted toward prograde side (negative alpha)
-        assert!(alpha_min.abs() > alpha_max.abs());
+        // alpha = -L/E at the equator, so the prograde edge is the near one at negative alpha.
+        assert!(alpha_max > alpha_min.abs());
+    }
+
+    /// The radial potential of the critical photon and its derivative vanish at the radius of its orbit.
+    #[test]
+    fn test_impact_parameters_give_a_double_root() {
+        for a in [0.1, 0.5, 0.9, 0.99] {
+            let (r_pro, r_retro) = photon_orbit_radius(a);
+            for step in 0..=10 {
+                let r = r_pro + (r_retro - r_pro) * f64::from(step) / 10.0;
+                let (xi, eta) = impact_parameters(r, a);
+                let p = r * r + a * a - a * xi;
+                let k = eta + (xi - a).powi(2);
+                let delta = r * r - 2.0 * r + a * a;
+                assert!(
+                    (p * p - delta * k).abs() < 1e-9,
+                    "potential at a={a}, r={r}"
+                );
+                assert!(
+                    (4.0 * r * p - (2.0 * r - 2.0) * k).abs() < 1e-9,
+                    "derivative at a={a}, r={r}"
+                );
+            }
+            assert!(
+                impact_parameters(r_pro, a).0 > 0.0,
+                "the prograde orbit has L > 0"
+            );
+        }
+    }
+
+    /// For a small spin the curve is the circle of radius sqrt(27) moved by 2a, and for a = 0.99 a D shape.
+    #[test]
+    fn test_shadow_boundary_from_small_to_high_spin() {
+        let extent = |a: f64| {
+            let (alpha, beta) = shadow_boundary(a, 2001, PI / 2.0);
+            let low = alpha.iter().copied().fold(f64::INFINITY, f64::min);
+            let high = alpha.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let top = beta.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            (f64::midpoint(low, high), (high - low) / 2.0, top)
+        };
+        let radius = 27.0_f64.sqrt();
+        let (center, width, height) = extent(0.001);
+        assert_relative_eq!(center, 0.002, epsilon = 1e-6);
+        assert_relative_eq!(width, radius, epsilon = 1e-5);
+        assert_relative_eq!(height, radius, epsilon = 1e-5);
+        let (center, width, height) = extent(0.99);
+        assert!(center > 2.3 && center < 2.4, "center {center}");
+        assert!(width < 0.9 * height, "width {width}, height {height}");
     }
 
     #[test]
@@ -1252,8 +1299,6 @@ mod tests {
             500,
         );
 
-        // The geodesic should terminate (either falls in or escapes).
-        // The key check is that no NaN appears in the trajectory.
         for &r in &result.r {
             assert!(r.is_finite(), "r should be finite, got NaN/Inf");
         }
@@ -1264,13 +1309,11 @@ mod tests {
             assert!(t.is_finite(), "t should be finite, got NaN/Inf");
         }
 
-        // Verify the photon reached near the horizon or escaped.
-        let r_final = *result.r.last().unwrap();
-        assert!(
-            r_final < r_horizon + 1.0 || r_final > 50.0,
-            "Near-extremal geodesic should fall in or escape, r_final={}",
-            r_final
-        );
+        // The photon turns close to the radius whose critical parameters it has, and escapes.
+        let r_min = result.r.iter().copied().fold(f64::INFINITY, f64::min);
+        assert_relative_eq!(r_min, r_pro + 0.01, epsilon = 5e-3);
+        assert!(r_min > r_horizon);
+        assert_eq!(result.termination_reason, "escaped");
     }
 
     /// Verify that a circular photon orbit (at the Schwarzschild photon sphere r=3M)
@@ -1362,7 +1405,7 @@ mod tests {
 
     #[test]
     fn test_shadow_ray_traced_kerr_asymmetric() {
-        // Kerr (a=0.9): shadow should be asymmetric (shifted prograde).
+        // Kerr (a=0.9): the retrograde edge at positive alpha lies farther out than the prograde one.
         let result = shadow_ray_traced(0.9, 500.0, PI / 2.0, 40, 40, (-8.0, 8.0), (-8.0, 8.0));
 
         // Count shadow pixels in left half vs right half
@@ -1380,12 +1423,10 @@ mod tests {
             }
         }
 
-        // For prograde observer at equator, shadow shifts to negative alpha
-        // (left half of alpha grid if range is symmetric).
-        // At minimum, both halves should have some shadow pixels.
+        // The analytic curve spans alpha = -2.84 to 6.83.
         assert!(
-            left_count > 0 || right_count > 0,
-            "Should have shadow pixels"
+            left_count > 0 && right_count > 2 * left_count,
+            "left {left_count}, right {right_count}"
         );
     }
 
