@@ -1194,7 +1194,8 @@ fn cmp_f64_desc(left: f64, right: f64) -> Ordering {
 #[cfg(test)]
 mod tests {
     use super::{
-        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, merger_class, safe_log10, wrap_ra,
+        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, merger_class,
+        safe_log10, wrap_ra,
     };
 
     #[test]

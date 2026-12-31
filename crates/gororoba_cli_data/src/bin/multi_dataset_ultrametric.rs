@@ -456,12 +456,14 @@ fn explore_dataset(
     }
 }
 
-/// Says how many records of a table lack an attribute or lie outside the range its loader accepts.
-fn report_left_out(name: &str, total: usize, kept: usize) {
-    if kept < total {
+/// Drops each row with a value that is not finite, and says how many records of a table lack an attribute or lie
+/// outside the range its loader accepts.
+fn keep_complete_rows(name: &str, total: usize, rows: &mut Vec<Vec<f64>>) {
+    rows.retain(|row| row.iter().all(|value| value.is_finite()));
+    if rows.len() < total {
         eprintln!(
             "  {name} -- {} of {total} records are left out",
-            total - kept
+            total - rows.len()
         );
     }
 }
@@ -482,7 +484,7 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![e.bonsai_dm.log10(), e.gl, e.gb]);
     }
-    report_left_out("CHIME/FRB Cat 2", events.len(), rows.len());
+    keep_complete_rows("CHIME/FRB Cat 2", events.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -510,7 +512,7 @@ fn load_atnf_pulsars(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> 
             rows.push(vec![pulsar.dm.log10(), pulsar.gl, pulsar.gb]);
         }
     }
-    report_left_out("ATNF Pulsars", pulsars.len(), rows.len());
+    keep_complete_rows("ATNF Pulsars", pulsars.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -559,7 +561,7 @@ fn load_gwtc3(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         let q = e.mass_2_source / e.mass_1_source;
         rows.push(vec![e.chirp_mass_source.log10(), e.redshift, q]);
     }
-    report_left_out("GWTC-3", events.len(), rows.len());
+    keep_complete_rows("GWTC-3", events.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -624,10 +626,10 @@ fn load_gwosc_csv(path: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             rows.push(vec![mc.log10(), z, q, chi]);
         }
     }
-    report_left_out(
+    keep_complete_rows(
         "GWOSC GW Events",
         content.lines().skip(1).count(),
-        rows.len(),
+        &mut rows,
     );
     if rows.len() < 10 {
         return None;
@@ -657,7 +659,7 @@ fn load_pantheon(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![s.z_cmb, s.mu, s.x1, s.c]);
     }
-    report_left_out("Pantheon+ SN Ia", sne.len(), rows.len());
+    keep_complete_rows("Pantheon+ SN Ia", sne.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -696,7 +698,7 @@ fn load_gaia(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             s.bp_rp,
         ]);
     }
-    report_left_out("Gaia DR3 Stars", stars.len(), rows.len());
+    keep_complete_rows("Gaia DR3 Stars", stars.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -739,8 +741,7 @@ fn load_jwst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
     }
-    rows.retain(|row: &Vec<f64>| row.iter().all(|value| value.is_finite()));
-    report_left_out("JWST Public Metadata", observations.len(), rows.len());
+    keep_complete_rows("JWST Public Metadata", observations.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -779,8 +780,7 @@ fn load_hst(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             row.calib_level.parse::<f64>().unwrap_or(f64::NAN),
         ]);
     }
-    rows.retain(|row: &Vec<f64>| row.iter().all(|value| value.is_finite()));
-    report_left_out("HST Public Metadata", observations.len(), rows.len());
+    keep_complete_rows("HST Public Metadata", observations.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -893,11 +893,7 @@ fn load_fermi_gbm(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             rows.push(vec![t90.log10(), fluence.log10(), ra, dec]);
         }
     }
-    report_left_out(
-        "Fermi GBM GRBs",
-        content.lines().skip(1).count(),
-        rows.len(),
-    );
+    keep_complete_rows("Fermi GBM GRBs", content.lines().skip(1).count(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -933,7 +929,7 @@ fn load_mcgill(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             ]);
         }
     }
-    report_left_out("McGill Magnetars", magnetars.len(), rows.len());
+    keep_complete_rows("McGill Magnetars", magnetars.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -967,7 +963,7 @@ fn load_sdss(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![q.z, q.mag_u, q.mag_g, q.mag_r, q.mag_i]);
     }
-    report_left_out("SDSS DR18 Quasars", qsos.len(), rows.len());
+    keep_complete_rows("SDSS DR18 Quasars", qsos.len(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -1018,7 +1014,7 @@ fn load_hipparcos(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         }
         rows.push(vec![plx, pmra, pmdec, vmag, ra, dec]);
     }
-    report_left_out("Hipparcos Stars", content.lines().count(), rows.len());
+    keep_complete_rows("Hipparcos Stars", content.lines().count(), &mut rows);
     if rows.len() < 10 {
         return None;
     }
@@ -1216,8 +1212,8 @@ fn run_standard(
             }
             match loader(dir) {
                 Some((mut data, specs)) => {
-                    if args.distinct_rows {
-                        keep_distinct_rows(&mut data);
+                    if args.distinct_rows && !reduce_to_distinct_rows(name, &mut data) {
+                        continue;
                     }
                     let r = run_test(name, &data, &specs, n_triples, args.n_permutations);
                     results.push(r);
@@ -1236,8 +1232,8 @@ fn run_standard(
                     if !dataset_selected(&name, &args.dataset_filter) {
                         continue;
                     }
-                    if args.distinct_rows {
-                        keep_distinct_rows(&mut data);
+                    if args.distinct_rows && !reduce_to_distinct_rows(&name, &mut data) {
+                        continue;
                     }
                     let r = run_test(&name, &data, &specs, n_triples, args.n_permutations);
                     results.push(r);
@@ -1480,6 +1476,15 @@ fn write_csv(path: &Path, results: &[DatasetResult]) {
     eprintln!("Results written to {}", path.display());
 }
 
+/// Keeps distinct rows and says how many went; false where fewer than 10 are left, too few to test.
+fn reduce_to_distinct_rows(name: &str, data: &mut Vec<Vec<f64>>) -> bool {
+    let total = data.len();
+    keep_distinct_rows(data);
+    let distinct = data.len();
+    eprintln!("  {name} -- {distinct} of {total} rows are distinct");
+    distinct >= 10
+}
+
 /// Keep the first of each set of equal rows; adding 0 turns -0 into 0.
 fn keep_distinct_rows(data: &mut Vec<Vec<f64>>) {
     let mut seen = std::collections::HashSet::new();
@@ -1574,7 +1579,8 @@ fn load_catalog_cube_datasets(
 #[cfg(test)]
 mod tests {
     use super::{
-        keep_distinct_rows, load_gwosc_csv, load_hst, load_jwst, parse_dec_sexa, parse_ra_sexa,
+        keep_complete_rows, keep_distinct_rows, load_gwosc_csv, load_hst, load_jwst,
+        parse_dec_sexa, parse_ra_sexa, reduce_to_distinct_rows,
     };
 
     #[test]
@@ -1604,6 +1610,14 @@ mod tests {
             assert_eq!(year.min, 2022.0);
             assert!(rows.iter().all(|row| row[3] == 2.0));
         }
+    }
+
+    #[test]
+    fn a_row_that_is_not_finite_is_dropped() {
+        let mut rows = vec![vec![1.0], vec![f64::INFINITY], vec![f64::NAN]];
+        keep_complete_rows("test", 3, &mut rows);
+        assert_eq!(rows, [[1.0]]);
+        assert!(!reduce_to_distinct_rows("test", &mut rows));
     }
 
     #[test]
