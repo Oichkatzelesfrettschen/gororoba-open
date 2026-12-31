@@ -231,9 +231,12 @@ pub fn geodesic_rhs(state: GeodesicState, a: f64, e: f64, l: f64, q: f64) -> [f6
 /// **Regularization**: `u = 1/r` compresses six orders of magnitude into an O(1)
 /// state vector. At r=500, u=0.002; at the horizon, u~0.5.
 ///
-/// The transformation from (r, v_r) to (u, v_u):
-///   v_u = du/dlam = -u^2 * v_r
-///   dv_u/dlam = 2*v_u^2/u - u^2 * (0.5 * dR/dr)
+/// The radial potential becomes a polynomial in u, with K = Q + (L - aE)^2:
+///   v_u^2 = U(u) = (E (1 + a^2 u^2) - a L u^2)^2 - K u^2 (1 - 2u + a^2 u^2)
+///   dv_u/dlam = U'(u) / 2
+/// This form does not cancel at large r. The transformed second-order equation
+/// 2 v_u^2/u - u^2 R'(r)/2 does: a relative error e at r shifts R by e r^4,
+/// which exceeds R near the horizon.
 struct KerrGeodesicReduced {
     a: f64,
     e: f64,
@@ -252,9 +255,6 @@ impl System<f64, State4> for KerrGeodesicReduced {
         let v_u = y[2]; // du/dlam
         let v_theta = y[3];
 
-        // Recover r from u for metric computation.
-        let r = if u.abs() > 1e-15 { 1.0 / u } else { 1e15 };
-
         let a = self.a;
         let e = self.e;
         let l = self.l;
@@ -263,20 +263,12 @@ impl System<f64, State4> for KerrGeodesicReduced {
         let cos_th = theta.cos();
         let sin3 = (sin_th.abs().powi(3)).max(1e-30);
 
-        let t_val = e * (r * r + a * a) - a * l;
-
-        // Radial acceleration in the original r-coordinate:
-        //   a_r = dv_r/dlam = 0.5 * dR/dr
-        let dr_dr = 4.0 * e * r * t_val - (2.0 * r - 2.0) * (q + (l - a * e).powi(2));
-        let a_r = 0.5 * dr_dr;
-
-        // Regularized acceleration:
-        //   dv_u/dlam = 2*v_u^2/u - u^2*a_r
-        let dv_u = if u.abs() > 1e-15 {
-            2.0 * v_u * v_u / u - u * u * a_r
-        } else {
-            0.0
-        };
+        let k = q + (l - a * e).powi(2);
+        let p = e * (1.0 + a * a * u * u) - a * l * u * u;
+        let half_dp = u * a * (e * a - l);
+        let d = 1.0 - 2.0 * u + a * a * u * u;
+        let half_dd = a * a * u - 1.0;
+        let dv_u = 2.0 * p * half_dp - k * u * (d + u * half_dd);
 
         // Polar acceleration (unchanged by radial regularization):
         //   dv_theta/dlam = 0.5 * dTheta/dtheta
@@ -393,7 +385,8 @@ pub fn trace_null_geodesic(
         .iter()
         .map(|y| {
             let u = y[0];
-            if u.abs() > 1e-15 { 1.0 / u } else { 1e15 }
+            // A step can pass infinity, u = 0, before the halt sees it.
+            if u > 1e-15 { 1.0 / u } else { 1e15 }
         })
         .collect();
     let theta_vec: Vec<f64> = y_out.iter().map(|y| y[1]).collect();
@@ -513,7 +506,9 @@ pub fn shadow_ray_traced(
     // With u=1/r regularization, we can integrate from arbitrarily large r_obs
     // without underflow. The Mino-time integration length scales with r_obs.
     let lam_max = 2.0 * r_obs;
-    let n_steps = 2000;
+    // The halt at the horizon looks at output points alone. A photon that crosses it may turn inside and come back out
+    // within a few tenths of Mino time, so the points stand 0.02 apart.
+    let n_steps = (lam_max / 0.02).ceil() as usize;
 
     // Build flat list of (i, j) pixel indices for parallel iteration.
     let pixels: Vec<(usize, usize)> = (0..n_alpha)
