@@ -8,6 +8,7 @@ repository.workspace = true
 [dependencies]
 algebra_experimental = { workspace = true }
 anyhow.workspace = true
+gr_core = { path = "../gr_core" }
 num-complex.workspace = true
 rayon.workspace = true
 

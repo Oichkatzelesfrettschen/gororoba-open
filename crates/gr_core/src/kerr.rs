@@ -99,10 +99,28 @@ pub fn impact_parameters(r_ph: f64, a: f64) -> (f64, f64) {
     (xi, eta)
 }
 
+/// The last point from `inside`, where `holds` is true, toward `outside` at which it still holds.
+fn bisect(inside: f64, outside: f64, holds: impl Fn(f64) -> bool) -> f64 {
+    if holds(outside) {
+        return outside;
+    }
+    let (mut good, mut bad) = (inside, outside);
+    for _ in 0..80 {
+        let middle = f64::midpoint(good, bad);
+        if holds(middle) {
+            good = middle;
+        } else {
+            bad = middle;
+        }
+    }
+    good
+}
+
 /// Compute the Kerr black hole shadow boundary (Bardeen curve).
 ///
 /// The shadow boundary is parametrized by the photon orbit radius r_ph
-/// ranging from the prograde to retrograde orbit. Each r_ph maps to
+/// over the orbits that the observer sees: all of them from the equator, and
+/// a part around the polar orbit from another inclination. Each r_ph maps to
 /// celestial coordinates (alpha, beta) via the critical impact parameters.
 ///
 /// # Arguments
@@ -133,33 +151,29 @@ pub fn shadow_boundary(a: f64, n_points: usize, theta_o: f64) -> (Vec<f64>, Vec<
     let sin_o = theta_o.sin();
     let cos_o = theta_o.cos();
 
-    let mut alpha = Vec::with_capacity(2 * n_points);
-    let mut beta = Vec::with_capacity(2 * n_points);
+    // beta^2 for the orbit at r; an inclined observer sees the orbits where it is not negative.
+    let beta_squared = |r: f64| {
+        let (xi, eta) = impact_parameters(r, a);
+        eta + cos_o * cos_o * (a * a - xi * xi / (sin_o * sin_o))
+    };
+    // The orbit through the poles has L = 0 and is seen from every inclination.
+    let prograde = impact_parameters(r_pro, a).0.signum();
+    let polar = bisect(r_pro, r_retro, |r| {
+        impact_parameters(r, a).0 * prograde > 0.0
+    });
+    let inner = bisect(polar, r_pro, |r| beta_squared(r) >= 0.0);
+    let outer = bisect(polar, r_retro, |r| beta_squared(r) >= 0.0);
 
-    // Upper half
-    for i in 0..n_points {
-        let r_ph = r_pro + (r_retro - r_pro) * (i as f64) / (n_points - 1) as f64;
-        let (xi, eta) = impact_parameters(r_ph, a);
-
-        let alpha_val = -xi / sin_o;
-        let beta_sq = eta + a * a * cos_o * cos_o - xi * xi * cos_o * cos_o / (sin_o * sin_o);
-        let beta_val = beta_sq.max(0.0).sqrt();
-
-        alpha.push(alpha_val);
-        beta.push(beta_val);
-    }
-
-    // Lower half (reversed for closed curve)
+    let upper = (0..n_points).map(|i| {
+        let r = inner + (outer - inner) * (i as f64) / (n_points - 1) as f64;
+        let alpha = -impact_parameters(r, a).0 / sin_o;
+        (alpha, beta_squared(r).max(0.0).sqrt())
+    });
+    let (mut alpha, mut beta): (Vec<f64>, Vec<f64>) = upper.unzip();
+    // The lower half runs back, so the points form a closed curve.
     for i in (0..n_points).rev() {
-        let r_ph = r_pro + (r_retro - r_pro) * (i as f64) / (n_points - 1) as f64;
-        let (xi, eta) = impact_parameters(r_ph, a);
-
-        let alpha_val = -xi / sin_o;
-        let beta_sq = eta + a * a * cos_o * cos_o - xi * xi * cos_o * cos_o / (sin_o * sin_o);
-        let beta_val = -beta_sq.max(0.0).sqrt();
-
-        alpha.push(alpha_val);
-        beta.push(beta_val);
+        alpha.push(alpha[i]);
+        beta.push(-beta[i]);
     }
 
     (alpha, beta)
@@ -199,9 +213,9 @@ pub fn geodesic_rhs(state: GeodesicState, a: f64, e: f64, l: f64, q: f64) -> [f6
     let dr_dr = 4.0 * e * r * t_val - (2.0 * r - 2.0) * (q + (l - a * e).powi(2));
 
     // Polar acceleration: dv_theta/dlambda = (1/2) dTheta/dtheta
-    // Theta = Q - cos^2(th)*(a^2*(1-E^2) + L^2/sin^2(th))
-    // dTheta/dtheta = sin(2th)*a^2*(1-E^2) + 2*L^2*cos(th)/sin^3(th)
-    let dtheta_dth = (2.0 * theta).sin() * a * a * (1.0 - e * e) + 2.0 * l * l * cos_th / sin3;
+    // Theta = Q + cos^2(th)*(a^2*E^2 - L^2/sin^2(th)) for a photon
+    // dTheta/dtheta = 2*L^2*cos(th)/sin^3(th) - sin(2th)*a^2*E^2
+    let dtheta_dth = 2.0 * l * l * cos_th / sin3 - (2.0 * theta).sin() * a * a * e * e;
 
     [dt, v_r, v_theta, dphi, 0.5 * dr_dr, 0.5 * dtheta_dth]
 }
@@ -266,7 +280,7 @@ impl System<f64, State4> for KerrGeodesicReduced {
 
         // Polar acceleration (unchanged by radial regularization):
         //   dv_theta/dlam = 0.5 * dTheta/dtheta
-        let dtheta_dth = (2.0 * theta).sin() * a * a * (1.0 - e * e) + 2.0 * l * l * cos_th / sin3;
+        let dtheta_dth = 2.0 * l * l * cos_th / sin3 - (2.0 * theta).sin() * a * a * e * e;
 
         dy[0] = v_u;
         dy[1] = v_theta;
@@ -339,7 +353,7 @@ pub fn trace_null_geodesic(
     let sin_th0 = theta0.sin();
     let cos_th0 = theta0.cos();
     let sin2_0 = (sin_th0 * sin_th0).max(1e-30);
-    let theta_pot = q - cos_th0 * cos_th0 * (a * a * (1.0 - e * e) + l * l / sin2_0);
+    let theta_pot = q + cos_th0 * cos_th0 * (a * a * e * e - l * l / sin2_0);
 
     let v_r0 = sgn_r * r_pot.max(0.0).sqrt();
     let v_theta0 = sgn_theta * theta_pot.max(0.0).sqrt();
@@ -516,12 +530,11 @@ pub fn shadow_ray_traced(
             let l = -a_val * sin_o;
             let q = b_val * b_val + cos_o * cos_o * (a_val * a_val - a * a);
 
-            if q < 0.0 {
-                return (i, j, false);
-            }
-
-            let result =
-                trace_null_geodesic(a, 1.0, l, q, r_obs, theta_obs, lam_max, -1.0, 0.0, n_steps);
+            // The polar potential at the observer is beta^2; a ray from above goes toward smaller theta.
+            let sgn_theta = -b_val.signum();
+            let result = trace_null_geodesic(
+                a, 1.0, l, q, r_obs, theta_obs, lam_max, -1.0, sgn_theta, n_steps,
+            );
 
             let r_final = *result.r.last().unwrap_or(&f64::INFINITY);
             let in_shadow = r_final < r_horizon + 0.5;
@@ -1289,7 +1302,7 @@ mod tests {
     /// either the ODE is wrong or the step-size control has failed.
     ///
     /// R(r) = T^2 - Delta*(Q + (L-aE)^2)  where T = E*(r^2+a^2) - aL
-    /// Theta(theta) = Q - cos^2(theta) * (a^2*(1-E^2) + L^2/sin^2(theta))
+    /// Theta(theta) = Q + cos^2(theta) * (a^2*E^2 - L^2/sin^2(theta))
     #[test]
     fn test_geodesic_potential_non_negativity() {
         // Use a moderately interesting orbit: a=0.7, L=2.5, Q=5.0, ingoing.
@@ -1322,7 +1335,7 @@ mod tests {
             let sin_th = thi.sin();
             let cos_th = thi.cos();
             let sin2 = (sin_th * sin_th).max(1e-30);
-            let theta_potential = q - cos_th * cos_th * (a * a * (1.0 - e * e) + l * l / sin2);
+            let theta_potential = q + cos_th * cos_th * (a * a * e * e - l * l / sin2);
 
             // Allow small negative values from numerical drift (1e-6 relative).
             let r_scale = t_val * t_val;
