@@ -1,0 +1,144 @@
+generated_at_utc = "2026-12-31T08:27:38.760177558+00:00"
+cube_json = "out/v2/cube.json"
+cube_name = "survey-core"
+feature_mode = "raw"
+vector_mode = "default"
+dataset_count = 6
+channel_names = [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "instrument_code",
+    "calib_level_code",
+    "ra_deg",
+    "dec_deg",
+    "time_year",
+    "redshift",
+    "distance_proxy_log1p",
+    "program_present",
+    "instrument_present",
+    "feature_completeness",
+]
+
+[[datasets]]
+dataset = "CHIME FRB"
+row_count = 4527
+incomplete_row_count = 518
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 162655.40929362856
+mean_associator_norm = 215.9616619982026
+max_associator_norm = 23210.744379746426
+null_mean_associator_norm = 348.6786302802606
+null_std_associator_norm = 26.305965093570723
+null_p_value = 1.0
+survives_residualized_null = false
+covariance_trace = 162655.40929362882
+effective_rank = 1.0279684747920526
+participation_ratio = 1.0076609183835803
+centered_feature_energy = 321.3132302611087
+dominant_channel = "f0"
+dominant_channel_mean_abs = 302.8678532397045
+
+[[datasets]]
+dataset = "DESI DR2 BAO"
+row_count = 7
+incomplete_row_count = 0
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 145.45737054732817
+mean_associator_norm = 30.921732974900646
+max_associator_norm = 90.92958117696173
+null_mean_associator_norm = 169.90138400851993
+null_std_associator_norm = 125.50711629263816
+null_p_value = 1.0
+survives_residualized_null = false
+covariance_trace = 145.4573705473282
+effective_rank = 1.8833082442271392
+participation_ratio = 1.7814894070111666
+centered_feature_energy = 15.13277551020408
+dominant_channel = "f1"
+dominant_channel_mean_abs = 8.450326530612244
+
+[[datasets]]
+dataset = "Gaia DR3 Nearby"
+row_count = 49481
+incomplete_row_count = 519
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 81763.80770777837
+mean_associator_norm = 352194.79366491287
+max_associator_norm = 561385362.3201202
+null_mean_associator_norm = 362311.73083706567
+null_std_associator_norm = 14232.968562102533
+null_p_value = 0.7878787878787878
+survives_residualized_null = false
+covariance_trace = 81763.80770777763
+effective_rank = 2.161763679869336
+participation_ratio = 2.051458636465068
+centered_feature_energy = 277.43722208698017
+dominant_channel = "f1"
+dominant_channel_mean_abs = 129.32721970919906
+
+[[datasets]]
+dataset = "HST Public Metadata"
+row_count = 4000
+incomplete_row_count = 0
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 119678.50851001205
+mean_associator_norm = 293.8949837574958
+max_associator_norm = 3652.3829940738233
+null_mean_associator_norm = 441.3249413939445
+null_std_associator_norm = 13.46679361798599
+null_p_value = 1.0
+survives_residualized_null = false
+covariance_trace = 119678.50851001126
+effective_rank = 1.0001882612550486
+participation_ratio = 1.0000282380852372
+centered_feature_energy = 283.4574828750045
+dominant_channel = "f2"
+dominant_channel_mean_abs = 282.13290724999666
+
+[[datasets]]
+dataset = "JWST Public Metadata"
+row_count = 33245
+incomplete_row_count = 6755
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 4713934.513704016
+mean_associator_norm = 46417.04062749693
+max_associator_norm = 527201.8943362992
+null_mean_associator_norm = 53605.620334055304
+null_std_associator_norm = 169.92986802053977
+null_p_value = 1.0
+survives_residualized_null = false
+covariance_trace = 4713934.513703913
+effective_rank = 1.0001161513664751
+participation_ratio = 1.0000181279176872
+centered_feature_energy = 1846.5136639263742
+dominant_channel = "f2"
+dominant_channel_mean_abs = 1839.0144698721763
+
+[[datasets]]
+dataset = "SDSS DR18 Quasars"
+row_count = 49997
+incomplete_row_count = 3
+feature_channel_count = 8
+modality_count = 1
+mean_norm_sq = 7.554607433922876
+mean_associator_norm = 3.7244988541629422
+max_associator_norm = 67.88001604020903
+null_mean_associator_norm = 16.275613790750242
+null_std_associator_norm = 0.5458465217437393
+null_p_value = 1.0
+survives_residualized_null = false
+covariance_trace = 7.55460743392289
+effective_rank = 1.6158546101599385
+participation_ratio = 1.2539634493050766
+centered_feature_energy = 4.476887190186886
+dominant_channel = "f1"
+dominant_channel_mean_abs = 1.3708795494637511

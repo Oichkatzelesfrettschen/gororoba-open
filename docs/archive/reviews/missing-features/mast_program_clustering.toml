@@ -1,0 +1,16 @@
+generated_at_utc = "2026-12-31T10:01:39.118152635+00:00"
+missions = [
+    "HST",
+    "JWST",
+]
+cluster_count = 2411
+undated_observation_count = 6755
+unplaced_observation_count = 0
+source_paths = [
+    "./data/external/jwst_public_observations.csv",
+    "./data/external/hst_public_observations.csv",
+]
+notes = [
+    "Clusters are keyed by mission + proposal_id + instrument_name + release_year.",
+    "This is a bounded program/time clustering lane over public MAST metadata, not a full archive workflow.",
+]

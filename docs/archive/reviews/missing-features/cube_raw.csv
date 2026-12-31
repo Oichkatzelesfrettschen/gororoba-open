@@ -1,0 +1,6 @@
+dataset,n_objects,attributes,um_fraction,null_mean,null_std,p_value,verdict
+CHIME FRB [Catalog Cube Raw],4527,cube:f0+cube:f1+cube:f2+cube:f3+cube:f4+cube:f5+cube:instrument_code+cube:calib_level_code+cube:ra_deg+cube:dec_deg+cube:time_year+cube:redshift+cube:distance_proxy,0.179410,0.175720,0.001305,0.0100,FAIL
+Gaia DR3 Nearby [Catalog Cube Raw],5000,cube:f0+cube:f1+cube:f2+cube:f3+cube:f4+cube:f5+cube:instrument_code+cube:calib_level_code+cube:ra_deg+cube:dec_deg+cube:time_year+cube:redshift+cube:distance_proxy,0.171250,0.184961,0.001252,1.0000,FAIL
+HST Public Metadata [Catalog Cube Raw],4000,cube:f0+cube:f1+cube:f2+cube:f3+cube:f4+cube:f5+cube:instrument_code+cube:calib_level_code+cube:ra_deg+cube:dec_deg+cube:time_year+cube:redshift+cube:distance_proxy,0.206290,0.191687,0.001424,0.0050,PASS
+JWST Public Metadata [Catalog Cube Raw],5000,cube:f0+cube:f1+cube:f2+cube:f3+cube:f4+cube:f5+cube:instrument_code+cube:calib_level_code+cube:ra_deg+cube:dec_deg+cube:time_year+cube:redshift+cube:distance_proxy,0.329520,0.251694,0.001440,0.0050,PASS
+SDSS DR18 Quasars [Catalog Cube Raw],5000,cube:f0+cube:f1+cube:f2+cube:f3+cube:f4+cube:f5+cube:instrument_code+cube:calib_level_code+cube:ra_deg+cube:dec_deg+cube:time_year+cube:redshift+cube:distance_proxy,0.160030,0.220066,0.001436,1.0000,FAIL

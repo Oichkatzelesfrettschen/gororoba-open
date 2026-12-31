@@ -1,0 +1,46 @@
+generated_at_utc = "2026-12-31T08:25:48.837978012+00:00"
+cube_json = "out/v2/decon.json"
+feature_mode = "residualized"
+vector_mode = "default"
+
+[[rows]]
+dataset = "CHIME FRB"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = false
+classification = "archive_structure_null"
+notes = []
+
+[[rows]]
+dataset = "DESI DR2 BAO"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = false
+classification = "inconclusive"
+notes = ["dataset_missing_from_ultrametric_report"]
+
+[[rows]]
+dataset = "Gaia DR3 Nearby"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = false
+classification = "archive_structure_null"
+notes = []
+
+[[rows]]
+dataset = "HST Public Metadata"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = true
+classification = "archive_structure_null"
+notes = []
+
+[[rows]]
+dataset = "JWST Public Metadata"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = false
+classification = "archive_structure_null"
+notes = []
+
+[[rows]]
+dataset = "SDSS DR18 Quasars"
+algebra_survives_residualized_null = false
+ultrametric_survives_residualized_null = false
+classification = "archive_structure_null"
+notes = []
