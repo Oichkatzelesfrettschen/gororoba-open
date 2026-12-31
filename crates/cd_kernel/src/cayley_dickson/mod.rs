@@ -115,6 +115,8 @@ pub(crate) fn assert_batch_sedenion_associator_matches_recursive() {
 }
 
 #[cfg(test)]
+mod claim_counts;
+#[cfg(test)]
 mod product_tests;
 #[cfg(test)]
 mod signature_census;

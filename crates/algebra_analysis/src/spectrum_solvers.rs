@@ -589,8 +589,35 @@ mod tests {
     use super::{
         classify_symmetric_matrix, deflate_isolated_zero_modes, exploratory_histogram_partition,
         histogram_adapted_basis_reduction, histogram_projected_reduction,
-        histogram_two_level_spectrum, validated_quotient_reduction,
+        histogram_two_level_spectrum, symmetric_eigenvalues_sorted, validated_quotient_reduction,
     };
+
+    /// The star with four rays and a square beside a lone vertex have the adjacency spectrum 2, 0, 0, 0, -2.
+    #[test]
+    fn test_two_different_graphs_share_a_spectrum() {
+        let adjacency = |edges: &[(usize, usize)]| {
+            let mut matrix = vec![vec![0.0; 5]; 5];
+            for &(i, j) in edges {
+                (matrix[i][j], matrix[j][i]) = (1.0, 1.0);
+            }
+            matrix
+        };
+        let star = adjacency(&[(0, 1), (0, 2), (0, 3), (0, 4)]);
+        let square = adjacency(&[(0, 1), (1, 2), (2, 3), (3, 0)]);
+        for matrix in [&star, &square] {
+            for (value, expected) in symmetric_eigenvalues_sorted(matrix)
+                .iter()
+                .zip([2.0, -2.0, 0.0, 0.0, 0.0])
+            {
+                assert!((value - expected).abs() < 1e-12, "{value}, not {expected}");
+            }
+        }
+        let largest_degree = |matrix: &[Vec<f64>]| {
+            let degrees = matrix.iter().map(|row| row.iter().sum::<f64>());
+            degrees.fold(0.0, f64::max)
+        };
+        assert_eq!((largest_degree(&star), largest_degree(&square)), (4.0, 2.0));
+    }
 
     #[test]
     fn classifier_detects_zero_modes_and_quantized_ladder() {
