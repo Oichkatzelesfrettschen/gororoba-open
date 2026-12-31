@@ -53,9 +53,9 @@ Third run, code of 74d617e71, prediction PREDICTION-3.txt (85c76db8f)
 
 The base version of cosmology-dimension-ladder stops at row 1486 of the lens catalog, whose flux is empty.
 
-The reports reports/euclid_manga_crossmatch*_2026-03-13.toml and the triple match of that date were made with the
-reader that gave a null fraction 0; they keep their bytes, and the runs without morphology cuts print such a fraction
-as 0.000000.
+The crossmatch tables that the reports/euclid_manga_*_2026-03-13.toml name were made with the reader that gave a null
+fraction 0. The reports keep their bytes and the tables are not in the repository; a table made without morphology cuts
+holds such a fraction as 0.000000.
 
 Fill values. A first version compared the fill values -99 and -999 as numbers. v1_pls_1977_1980.csv holds a velocity
 component of -99.00 in 13 rows, and 604.60, -99.00 and -7.70 have the magnitude 612.70 that the row states, so the
@@ -75,6 +75,8 @@ program codes ranked among all rows, a missing spin read as 0, "N/A" as a filter
 uncounted rows in each loader, -0 and 0 as different rows, a missing second mass, text such as NaN and inf, a
 non-finite coordinate of the ladder read as the column mean, null Euclid fractions read as 0, the merger class -99
 read as a class, and the silent reduction to distinct rows.
+
+Refuted: a missing second mass passes gw_merger_tree. NaN fails its test for a value above 0.
 
 Kept, with the reason:
 - A row that lacks one feature still enters the fit of the features it holds: each fit reads its own feature and the
@@ -100,8 +102,7 @@ Kept, with the reason:
   out.
 - A filter name such as F164N_F150W2 counts as one filter, as MAST lists it.
 - Parsers outside these programs that read a missing value as a number (frb_cascades, pantheon, things, mms, hic_raa
-  among them), the possible stop of the CHIME repeater sort on a missing date and the missing test for a second mass
-  that is not a number in gw_merger_tree are left for a change of their own.
+  among them) and the stop of the CHIME repeater sort on a date that is not a number are left for a change of their own.
 - parse_gwtc3_csv of data_core writes 0 for an absent field, which its caller here rejects.
 - The release-time test moved with its function and passed before this change. The clustering test and the
   nuisance-fit test were run against the old code and fail there: two clusters for one, and shifted residuals. That
