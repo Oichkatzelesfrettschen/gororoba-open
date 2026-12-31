@@ -430,23 +430,35 @@ pub fn read_euclid_visual_morphology(
         let bar_no = col_f32(&batch, "bar_no_fraction")?;
         let clumps_yes = col_f32(&batch, "clumps_yes_fraction")?;
 
+        // A null slot of an Arrow array holds 0, and the catalog leaves a question null that its volunteers skipped.
+        let fraction = |column: &arrow_array::Float32Array, i: usize| {
+            if column.is_null(i) {
+                f32::NAN
+            } else {
+                column.value(i)
+            }
+        };
         for i in 0..batch.num_rows() {
             let ra_deg = ra.value(i);
             let dec_deg = dec.value(i);
-            if !ra_deg.is_finite() || !dec_deg.is_finite() {
+            if ra.is_null(i) || dec.is_null(i) || !ra_deg.is_finite() || !dec_deg.is_finite() {
                 continue;
             }
             result.push(EuclidMorphologyRecord {
                 object_id: object_id.value(i).to_string(),
                 ra_deg,
                 dec_deg,
-                ellipticity: ellipticity.value(i),
-                featured_fraction: featured.value(i),
-                spiral_fraction: spiral.value(i),
-                face_on_fraction: face_on.value(i),
-                non_merging_fraction: non_merging.value(i),
-                bar_no_fraction: bar_no.value(i),
-                clumps_yes_fraction: clumps_yes.value(i),
+                ellipticity: if ellipticity.is_null(i) {
+                    f64::NAN
+                } else {
+                    ellipticity.value(i)
+                },
+                featured_fraction: fraction(featured, i),
+                spiral_fraction: fraction(spiral, i),
+                face_on_fraction: fraction(face_on, i),
+                non_merging_fraction: fraction(non_merging, i),
+                bar_no_fraction: fraction(bar_no, i),
+                clumps_yes_fraction: fraction(clumps_yes, i),
             });
         }
     }

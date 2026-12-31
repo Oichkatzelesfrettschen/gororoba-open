@@ -609,7 +609,7 @@ fn load_euclid_merger_dataset() -> Result<DatasetCloud> {
             wrap_ra(row.right_ascension),
             row.declination / 90.0,
             row.cnn_pred,
-            row.cnn_classification as f64,
+            merger_class(row.cnn_classification),
         ]);
     }
     if points.is_empty() {
@@ -1124,7 +1124,19 @@ fn safe_log10(value: f64) -> f64 {
     }
 }
 
+/// The catalog writes -99 where the network abstains.
+fn merger_class(class: i32) -> f64 {
+    if class == -99 {
+        f64::NAN
+    } else {
+        f64::from(class)
+    }
+}
+
 fn wrap_ra(ra_deg: f64) -> f64 {
+    if !ra_deg.is_finite() {
+        return f64::NAN;
+    }
     ((ra_deg / 180.0) - 1.0).clamp(-1.0, 1.0)
 }
 
@@ -1182,7 +1194,7 @@ fn cmp_f64_desc(left: f64, right: f64) -> Ordering {
 #[cfg(test)]
 mod tests {
     use super::{
-        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, safe_log10,
+        DatasetCloud, JwstPublicObservation, jwst_point, leave_out_incomplete, merger_class, safe_log10, wrap_ra,
     };
 
     #[test]
@@ -1200,6 +1212,8 @@ mod tests {
                 vec![f64::NAN, 2.0],
             ],
         };
+        assert!(merger_class(-99).is_nan() && merger_class(1) == 1.0);
+        assert!(wrap_ra(f64::INFINITY).is_nan());
         leave_out_incomplete(&mut dataset);
         assert_eq!(dataset.points, [[1.0, 2.0]]);
         assert_eq!(
