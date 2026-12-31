@@ -1579,9 +1579,41 @@ fn load_catalog_cube_datasets(
 #[cfg(test)]
 mod tests {
     use super::{
-        keep_complete_rows, keep_distinct_rows, load_gwosc_csv, load_hst, load_jwst,
-        parse_dec_sexa, parse_ra_sexa, reduce_to_distinct_rows,
+        CatalogCubeFeatureMode, keep_complete_rows, keep_distinct_rows, load_catalog_cube_datasets,
+        load_gwosc_csv, load_hst, load_jwst, parse_dec_sexa, parse_ra_sexa,
+        reduce_to_distinct_rows,
     };
+
+    #[test]
+    fn a_cube_row_without_a_date_or_a_feature_is_left_out() {
+        let row = |id: usize| {
+            let time = if id == 0 {
+                "null"
+            } else {
+                "\"2022-08-09T12:00:00Z\""
+            };
+            let feature = if id == 1 {
+                "null".to_string()
+            } else {
+                format!("{id}.5")
+            };
+            format!(
+                r#"{{"cube_name":"c","dataset":"D","record_id":"{id}","modality":"m","ra_deg":{id}.0,"dec_deg":1.0,"time_utc":{time},"redshift":null,"distance_proxy":null,"program_id":null,"instrument":null,"features":[{feature}]}}"#
+            )
+        };
+        let rows = (0..12).map(row).collect::<Vec<_>>().join(",");
+        let text = format!(
+            r#"{{"manifest":{{"cube_name":"c","generated_at_utc":"","row_count":12,"dataset_names":["D"],"source_paths":[],"notes":[],"channels":[{{"name":"f0","description":"","unit":null,"role":"r"}}]}},"rows":[{rows}]}}"#
+        );
+        let file = tempfile::NamedTempFile::new().expect("temporary file");
+        std::fs::write(file.path(), text).expect("cube");
+        let datasets =
+            load_catalog_cube_datasets(file.path(), CatalogCubeFeatureMode::Raw).expect("cube");
+        let (_, matrix, _) = &datasets[0];
+        assert_eq!(matrix.len(), 10);
+        assert_eq!((matrix[0][0], matrix[0][1]), (2.5, 2.0));
+        assert!(matrix.iter().all(|row| row[3] > 2000.0));
+    }
 
     #[test]
     fn an_observation_without_a_release_date_gives_no_row() {
