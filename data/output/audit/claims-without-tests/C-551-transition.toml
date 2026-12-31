@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T07:45:25Z"
+transition_key = "c-551-refuted"
+source_claim_id = "C-551"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Count the two-blade zero products of the four quaternion signatures. Observed: 0, 16, 16, 16."
+proposed_claim_status = "Refuted"
+rationale = "The two mixed signatures have as many zero products as the split one, which has one more +1 sign, so the count does not grow with the number of +1 signs."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+expected_source_state_sha256 = "2aad23d7d7296e077e8f79db221c831f9f11eec1452b349042075af4cdd75f9e"
+expected_claim_id_max = 1830
+
+[[successor]]
+proposal_key = "c-551-successor"
+statement = "Every signature but the standard one gives the quaternion doubling the same number of two-blade zero products: 0 for [-1,-1] and 16 for each of [-1,+1], [+1,-1] and [+1,+1], counted over ordered pairs (e_i + s e_j)(e_k + t e_l) = 0 with i < j and k < l. The number of +1 signs does not order the counts. Two different imaginary units anticommute in all four."
+initial_status = "Verified"
+source_or_implementation_boundary = "Two-blade products with coefficients +1 and -1 in the doubling of CdSignature."
+required_falsifier = "A signature of dimension 4 whose count differs."
+where_stated = ["`crates/cd_kernel/src/cayley_dickson/signature_census.rs` (test_zero_divisor_count_by_signature_dim4_dim8, test_quaternion_family_commutativity_census)"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"

@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T07:45:25Z"
+transition_key = "c-583-refuted"
+source_claim_id = "C-583"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Compute the mean associator norm for each of the 210 ordered pairs of octonion subalgebras. Observed: 1 for 28 pairs, 4/3 for 42, 3/2 for 84, 5/3 for 42 and 2 for 14."
+proposed_claim_status = "Refuted"
+rationale = "The earlier test printed the pairs with the standard octonions alone and asserted nothing. The conclusion that subalgebra identity cannot separate masses loses its premise."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "An exact count refutes the statement."
+expected_source_state_sha256 = "4fa5d58475bcfcffeb3f68b10f564fcb74ec493aedaef7fa286d94d14ac9157c"
+expected_claim_id_max = 1834
+
+[[successor]]
+proposal_key = "c-583-successor"
+statement = "The mean associator norm between two octonion subalgebras of the sedenions, over triples with one basis unit of the first alone and two different ones of the second alone, is not uniform. It is 1 for each of the 28 ordered pairs with the standard octonions; the other 182 ordered pairs read 4/3 (42), 3/2 (84), 5/3 (42) and 2 (14)."
+initial_status = "Verified"
+source_or_implementation_boundary = "Basis triples of the 15 octonion subalgebras spanned by basis units."
+required_falsifier = "An ordered pair whose mean lies outside the five values."
+where_stated = ["`crates/algebra_analysis/src/subalgebra.rs` (test_cross_subalgebra_associator)"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"

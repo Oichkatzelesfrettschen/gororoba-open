@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_relations
 [meta]
 surface = "typed predecessor and successor claim relations"
-relation_count = 176
+relation_count = 183
 relation_kinds = ["source_split", "implementation_split", "narrows", "refines", "supersedes"]
 
 [[relation]]
@@ -1238,3 +1238,52 @@ predecessor_claim_id = "C-1438"
 successor_claim_id = "C-1829"
 relation_kind = "supersedes"
 transition_event_id = 340
+
+[[relation]]
+relation_id = 177
+predecessor_claim_id = "C-551"
+successor_claim_id = "C-1831"
+relation_kind = "supersedes"
+transition_event_id = 346
+
+[[relation]]
+relation_id = 178
+predecessor_claim_id = "C-556"
+successor_claim_id = "C-1832"
+relation_kind = "supersedes"
+transition_event_id = 347
+
+[[relation]]
+relation_id = 179
+predecessor_claim_id = "C-560"
+successor_claim_id = "C-1833"
+relation_kind = "supersedes"
+transition_event_id = 348
+
+[[relation]]
+relation_id = 180
+predecessor_claim_id = "C-561"
+successor_claim_id = "C-1834"
+relation_kind = "supersedes"
+transition_event_id = 349
+
+[[relation]]
+relation_id = 181
+predecessor_claim_id = "C-583"
+successor_claim_id = "C-1835"
+relation_kind = "supersedes"
+transition_event_id = 350
+
+[[relation]]
+relation_id = 182
+predecessor_claim_id = "C-120"
+successor_claim_id = "C-1836"
+relation_kind = "supersedes"
+transition_event_id = 351
+
+[[relation]]
+relation_id = 183
+predecessor_claim_id = "C-720"
+successor_claim_id = "C-1837"
+relation_kind = "supersedes"
+transition_event_id = 352

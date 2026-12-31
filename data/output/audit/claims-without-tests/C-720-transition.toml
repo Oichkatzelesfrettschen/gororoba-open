@@ -1,0 +1,25 @@
+[transition]
+transition_timestamp = "2026-12-31T07:45:25Z"
+transition_key = "c-720-refuted"
+source_claim_id = "C-720"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Compare the stated energy of 1e-4 to 1e-2 J/m^2 at 100 nm with the ideal-mirror value pi^2 hbar c/(720 d^3) = 4.3e-7 J/m^2 and with the ratio test_casimir_gold_gold_eta holds, 0.1 to 10. Then read casimir_energy_density: it takes s = sqrt(eps p^2 + eps - 1) and the measure p^2 dp on a midpoint grid."
+proposed_claim_status = "Refuted"
+rationale = "The stated magnitude is at least 20 times the largest value the test admits, the reflection root and the measure are wrong, and the quadrature is not Gauss-Legendre. casimir_lifshitz_energy in the same file corrects all three."
+unresolved_assumptions = []
+actor = "registry-review"
+reason = "The stated energy exceeds the ideal-mirror value."
+expected_source_state_sha256 = "3ef2f4748d8d30119db4f6f2d5e5f5123031653ada09256d49cf564f248e8cd8"
+expected_claim_id_max = 1836
+
+[[successor]]
+proposal_key = "c-720-successor"
+statement = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density has the wrong root and measure and stands in no comparison."
+initial_status = "Verified"
+source_or_implementation_boundary = "Silica as an oscillator model at 100 and 200 nm and 300 K; the zero mode for gold as a Drude metal at 200 nm."
+required_falsifier = "A positive silica energy, a magnitude that grows with the distance, a difference above 0.1 percent between 32 and 64 nodes, or another zero mode."
+where_stated = ["`crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor)"]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+predecessor_relation_kind = "supersedes"
