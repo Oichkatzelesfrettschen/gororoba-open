@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_key = "c-108-refuted"
+source_claim_id = "C-108"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+exercised_falsifier = "Compute the ratio of the mean squares exactly. Observed: D(D-8) / (2(D+2)(D+6)) at D = 8 to 256, 0.470 at 256; the formula gives 0.498 at 4096."
+proposed_claim_status = "Refuted"
+rationale = "The ratio stays below 1/2 at each dimension and tends to 1/2, as C-122 states, so it is not 0.514 and not above 1/2."
+unresolved_assumptions = ["The claim may have meant another average; its data are not in the repository."]
+actor = "registry-review"
+reason = "An exact formula refutes the statement."
+expected_source_state_sha256 = "e6a3d3d65e94eef42a2bacb741362f532ef82005e8e8dfc68d5a875f04e1ca3f"
+expected_claim_id_max = 1837

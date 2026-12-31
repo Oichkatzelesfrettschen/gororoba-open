@@ -4,31 +4,14 @@
 [conflict_markers]
 updated = "deterministic"
 authoritative = true
-marker_count = 95
-high_severity_count = 84
+marker_count = 94
+high_severity_count = 83
 medium_severity_count = 11
 low_severity_count = 0
 kind_count = 2
 
 [[marker]]
 id = "CM-0001"
-marker_kind = "claim_status_statement_tension"
-severity = "high"
-status = "open"
-claim_refs = ["C-031"]
-source_registry = "registry/claims.toml"
-source_document = "C-031"
-section_label = "statement"
-line_start = 0
-line_end = 0
-positive_evidence = ["VERIFIED"]
-negative_evidence = ["By Hurwitz theorem, only dims 1/2/4/8 admit normed division algebras (R,C,H,O). In the CD tower at dim=16 (sedenions), norm composition fails and zero divisors exist; therefore any sedenion-valued field theory must specify an associative representation (or restrict to associative subalgebras) to define a unique action and a compatible Hilbert-space structure."]
-source_content_sha256 = "70a9a817dd24a4afc45f340a77930dbf18fc83498eaa5a82487abcd93d6eca75"
-jaccard_overlap = 0.000000
-notes = "Verified status conflicts with negative language in statement."
-
-[[marker]]
-id = "CM-0002"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -45,7 +28,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0003"
+id = "CM-0002"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -62,7 +45,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0004"
+id = "CM-0003"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -79,7 +62,7 @@ jaccard_overlap = 0.000000
 notes = "Refuted/negative status conflicts with positive language in statement."
 
 [[marker]]
-id = "CM-0005"
+id = "CM-0004"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -96,7 +79,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0006"
+id = "CM-0005"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -109,6 +92,23 @@ line_end = 0
 positive_evidence = ["VERIFIED"]
 negative_evidence = ["Multi-galaxy D_f sweep pipeline (prepare_galaxy) correctly filters invalid galaxies (NaN, r_e=0, z<=0) and returns None, with skip count tracked in DfSweepSummary."]
 source_content_sha256 = "5e720fb8817bc6658781325d02100f0c1b9386ad65938b1d1070918773b4c572"
+jaccard_overlap = 0.000000
+notes = "Verified status conflicts with negative language in statement."
+
+[[marker]]
+id = "CM-0006"
+marker_kind = "claim_status_statement_tension"
+severity = "high"
+status = "open"
+claim_refs = ["C-128"]
+source_registry = "registry/claims.toml"
+source_document = "C-128"
+section_label = "statement"
+line_start = 0
+line_end = 0
+positive_evidence = ["VERIFIED"]
+negative_evidence = ["x conj(x) = conj(x) x = |x|^2 at every Cayley-Dickson dimension from 2 to 256, so conj(x)/|x|^2 is a two-sided inverse of each x other than 0, zero divisors among them. From dimension 16 on, x^-1 (x y) = y fails in general."]
+source_content_sha256 = "44f1ba445819f550b502eaaff839d6bf23e5db256387e549d5592573a2aeb945"
 jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
@@ -1120,23 +1120,6 @@ id = "CM-0066"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
-claim_refs = ["C-425"]
-source_registry = "registry/claims.toml"
-source_document = "C-425"
-section_label = "statement"
-line_start = 0
-line_end = 0
-positive_evidence = ["VERIFIED"]
-negative_evidence = ["Octonion-valued (8D) scalar field Hamiltonian with Stormer-Verlet symplectic integrator, 7 Noether charges from octonionic U(1) rotations, and free-field dispersion relation omega^2 = k^2 + m^2. Restricts to octonionic subalgebra to bypass C-030 non-associativity obstruction."]
-source_content_sha256 = "c199bcb6886f001f63b70e0ea0c2356eef0fd863da6f06bc526d15a77ba71ed7"
-jaccard_overlap = 0.000000
-notes = "Verified status conflicts with negative language in statement."
-
-[[marker]]
-id = "CM-0067"
-marker_kind = "claim_status_statement_tension"
-severity = "high"
-status = "open"
 claim_refs = ["C-448"]
 source_registry = "registry/claims.toml"
 source_document = "C-448"
@@ -1150,7 +1133,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0068"
+id = "CM-0067"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1167,7 +1150,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0069"
+id = "CM-0068"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1184,7 +1167,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0070"
+id = "CM-0069"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1201,7 +1184,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0071"
+id = "CM-0070"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1218,7 +1201,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0072"
+id = "CM-0071"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1235,7 +1218,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0073"
+id = "CM-0072"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1252,7 +1235,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0074"
+id = "CM-0073"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1269,7 +1252,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0075"
+id = "CM-0074"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1286,7 +1269,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0076"
+id = "CM-0075"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1303,7 +1286,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0077"
+id = "CM-0076"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1320,7 +1303,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0078"
+id = "CM-0077"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1337,7 +1320,7 @@ jaccard_overlap = 0.000000
 notes = "Refuted/negative status conflicts with positive language in statement."
 
 [[marker]]
-id = "CM-0079"
+id = "CM-0078"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1354,7 +1337,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0080"
+id = "CM-0079"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1371,7 +1354,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0081"
+id = "CM-0080"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1388,7 +1371,7 @@ jaccard_overlap = 0.000000
 notes = "Refuted/negative status conflicts with positive language in statement."
 
 [[marker]]
-id = "CM-0082"
+id = "CM-0081"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1405,7 +1388,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0083"
+id = "CM-0082"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1422,7 +1405,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0084"
+id = "CM-0083"
 marker_kind = "claim_status_statement_tension"
 severity = "high"
 status = "open"
@@ -1439,7 +1422,7 @@ jaccard_overlap = 0.000000
 notes = "Verified status conflicts with negative language in statement."
 
 [[marker]]
-id = "CM-0085"
+id = "CM-0084"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1456,7 +1439,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0086"
+id = "CM-0085"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1473,7 +1456,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0087"
+id = "CM-0086"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1490,7 +1473,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0088"
+id = "CM-0087"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1507,7 +1490,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0089"
+id = "CM-0088"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1524,7 +1507,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0090"
+id = "CM-0089"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1541,7 +1524,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0091"
+id = "CM-0090"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1558,7 +1541,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0092"
+id = "CM-0091"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1575,7 +1558,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0093"
+id = "CM-0092"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1592,7 +1575,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0094"
+id = "CM-0093"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1609,7 +1592,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0095"
+id = "CM-0094"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"

@@ -35,5 +35,17 @@ Status Verified to Provisional:
   C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
   C-1529  its test counts index classes, prints a conclusion and asserts nothing
 
-Open: registry/cited_tests_missing.tsv keeps 66 pairs of claim and test name, over 54 claims. 25 of these claims are
-Verified and cite tests that left the repository with the Python code.
+The 25 Verified claims whose Python tests left the repository
+
+Sixteen name a test, proof or figure that exists and say no more than it holds: C-027, C-030, C-031, C-039, C-043,
+C-087, C-090, C-102, C-128, C-129, C-130, C-135, C-411, C-425, C-432 and C-433. Five rest on a test added for them:
+C-097, C-123, C-132, C-403 and C-429. C-032, C-034 and C-103 are Provisional: no code of the repository reaches their
+statement. C-108 is Refuted: the ratio of the mean squares is D(D-8) / (2(D+2)(D+6)), below 1/2 at every dimension, and
+C-122 states it.
+
+C-429 and C-432. The impact parameter xi of kerr.rs had the opposite sign. The radial potential of the photon then had
+no double root at the orbit, and the curve of shadow_boundary was the mirror image of the ray-traced shadow. An earlier
+test asserted the mirrored side. Both claims are limited to an observer at the equator: the polar potential of kerr.rs
+takes a^2 (1 - E^2) where a photon needs -a^2 E^2, so other inclinations are wrong there and stay open.
+
+Open: registry/cited_tests_missing.tsv keeps 40 pairs of claim and test name. None of these claims is Verified.

@@ -220,8 +220,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: Toy model: define D_eff(rho) = 3 - k*log10(rho/rho_vac). With rho_h(M) = M/((4/3)*pi*r_s^3) at r_s = 2GM/c^2 (average density inside Schwarzschild radius), D_eff(rho_h(M)) crosses 0 at a critical mass M_crit (horizon "phase transition" proxy).
-//! - Where stated: `docs/stellar_cartography/theory/ONTOLOGICAL_AXIOMS.md`, `crates/algebra_analysis/src/grassmannian.rs`, `crates/stats_core/src/claims_gates.rs`, `docs/C027_DEFF_HORIZON_TEST.md`, `src/scripts/analysis/deff_horizon_mass_scaling.py`, `data/csv/deff_horizon_mass_scaling_summary.csv`, `tests/test_c027_deff_horizon_mass_scaling.py`, `proofs/verified/C027_DeffHorizonToy.v`
+//! - Statement: Toy model D_eff(rho) = 3 - k ln(rho/rho_vac): it is 3 at rho_vac and falls strictly with rho for k > 0; both are proved. By substitution it is zero at the one density rho_vac exp(3/k), and since the mean density inside the Schwarzschild radius goes as M^-2, at one mass. The form with log10 rescales k. The model derives neither k nor the law.
+//! - Where stated: `proofs/verified/C027_DeffHorizonToy.v` (C027_vacuum_value, C027_decreasing)
 //! - What would verify/refute it:
 //!
 //! ## C-028
@@ -244,24 +244,24 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: Any sedenion-valued action/Lagrangian with products of 3+ fields must specify a bypass mechanism (explicit parenthesization, associative surrogate product, or restriction to associative subalgebras) to be uniquely defined; otherwise parenthesizations differ by the associator A(a,b,c)=(ab)c-a(bc).
-//! - Where stated: `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `crates/gororoba_algebra/src/physics/octonion_field.rs`, `crates/gororoba_algebra/src/physics/sedenion_field.rs`, `docs/C030_SEDENION_LAGRANGIAN_BYPASS.md`, `src/scripts/analysis/c030_sedenion_lagrangian_bypass_checks.py`, `data/csv/c030_sedenion_lagrangian_bypass_checks.csv`, `tests/test_c030_sedenion_lagrangian_bypass_checks.py`, `docs/SEDENION_FIELD_THEORY.md`
+//! - Statement: A product of three or more sedenion-valued fields depends on its parentheses, by the associator A(a,b,c) = (ab)c - a(bc), which is not zero for e1, e2, e4. An action with such products is therefore not defined until it fixes the parentheses, uses an associative product instead or stays in an associative subalgebra.
+//! - Where stated: `proofs/verified/C030_AssociatorNonzero.v` (C030_sed_assoc_nonzero), `crates/cd_kernel/src/cayley_dickson/product_tests.rs` (test_sedenion_non_associative), `crates/materials_core/src/tang_mass.rs` (test_basis_associator)
 //! - What would verify/refute it:
 //!
 //! ## C-031
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: By Hurwitz theorem, only dims 1/2/4/8 admit normed division algebras (R,C,H,O). In the CD tower at dim=16 (sedenions), norm composition fails and zero divisors exist; therefore any sedenion-valued field theory must specify an associative representation (or restrict to associative subalgebras) to define a unique action and a compatible Hilbert-space structure.
-//! - Where stated: `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `crates/hurwitz_1898/src/composition.rs`, `src/scripts/analysis/c031_hurwitz_norm_composition_checks.py`, `data/csv/c031_hurwitz_norm_composition_checks.csv`, `tests/test_c031_hurwitz_norm_composition_checks.py`, `docs/C030_SEDENION_LAGRANGIAN_BYPASS.md`, `docs/SEDENION_FIELD_THEORY.md`
+//! - Statement: In the Cayley-Dickson tower over the reals the norm is multiplicative at dimensions 2, 4 and 8, and from 16 on it is not: two sedenions of squared norm 2 each have the product 0. That no other dimension admits a real normed division algebra is the theorem of Hurwitz (1898), cited and not proved here.
+//! - Where stated: `crates/cd_kernel/tests/cayley_dickson_identity_census.rs` (each_identity_holds_through_its_dimension_and_fails_beyond: composition), `crates/hurwitz_1898/src/composition.rs` (test_dim16_fails, test_sedenion_zd_witness)
 //! - What would verify/refute it:
 //!
 //! ## C-032
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-04
 //! - Statement: Tang (2025 preprint): non-associative (octonionic/sedenionic) QED uses associator norms to predict charged-lepton masses/ratios at percent level without a Higgs mechanism.
-//! - Where stated: `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `crates/materials_core/src/tang_mass.rs`, `docs/BIBLIOGRAPHY.md` (Tang 2025), `docs/SEDENION_FIELD_THEORY.md`, `src/scripts/analysis/c032_tang_2025_min_reproduction.py`, `data/csv/c032_tang_2025_table2_lepton_masses.csv`, `data/csv/c032_tang_2025_associator_subalgebra_summary.csv`, `data/csv/c032_tang_2025_associator_basis_triples.csv`, `tests/test_c032_tang_2025_min_reproduction.py`
+//! - Where stated: `crates/materials_core/src/tang_mass.rs` (test_octonion_gives_correct_order, test_find_best_assignment), `proofs/verified/C032_TangAssociatorAnchor.v`
 //! - What would verify/refute it:
 //!
 //! ## C-033
@@ -274,10 +274,10 @@
 //!
 //! ## C-034
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-04
 //! - Statement: Chanyal (2014): a "sedenion unified theory of gravi-electromagnetism" expresses unified potentials/fields/currents of dyons and "gravito-dyons" using two 8D sectors (two eight-potentials), yielding compact generalized Dirac-Maxwell and related equations (abstract-level in repo).
-//! - Where stated: `docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `proofs/verified/C034_CDDoublingIdentity.v`, `docs/BIBLIOGRAPHY.md` (Chanyal 2014), `docs/SEDENION_FIELD_THEORY.md`, `docs/C034_CHANYAL_2014_REPRODUCTION.md`, `src/scripts/analysis/c034_chanyal_2014_structural_reproduction.py`, `data/csv/c034_sedenion_doubling_identity_check.csv`, `tests/test_c034_sedenion_doubling_identity.py`, `data/papers/intake/traces/chanyal_2014_springer_abstract.txt`
+//! - Where stated: `crates/dickson_1919/src/cd_process.rs` (test_cd_doubling_consistency_dim16), `proofs/verified/C034_CDDoublingIdentity.v`
 //! - What would verify/refute it:
 //!
 //! ## C-035
@@ -316,8 +316,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: In CDT and asymptotic safety literature, spectral dimension D_s runs from ~4 (large scales) to ~2 (short scales); the repo implements a finite-graph toy D_s(t) computation for qualitative comparison.
-//! - Where stated: `docs/convos/pdf_extract_2b693d92f57d_exceptional_cosmological_framework_synthesis.md`, `docs/external_sources/EXCEPTIONAL_COSMOLOGY_SOURCES.md`, `crates/cosmology_core/src/spectral.rs`, `tests/test_spectral_dimension.py` (17 tests), `src/scripts/analysis/c039_spectral_dimension_bigraph_sweep.py`, `data/csv/c039_spectral_dimension_bigraph_curve.csv`, `data/csv/c039_spectral_dimension_bigraph_summary.csv`, `tests/test_c039_spectral_dimension_bigraph_artifacts.py`
+//! - Statement: The formula of Calcagni for the spectral dimension, 2 < d_S(s) < 4, rises strictly with the scale s; the implementation gives less than 2.5 at the wave number 1000 and more than 3.5 at 0.001. The finite-graph code of the repository is a separate toy: on a 10 by 10 grid its mean over 0 < ln t < 2 is held only between 1.0 and 3.5.
+//! - Where stated: `proofs/verified/C039_SpectralDimensionRunning.v` (C039_range, C039_monotone), `crates/cosmology_core/src/spectral.rs` (test_calcagni_uv_limit, test_calcagni_ir_limit), `crates/algebra_analysis/tests/spectral_dimension_tests.rs` (grid_2d_spectral_dimension_approaches_two)
 //! - What would verify/refute it:
 //!
 //! ## C-040
@@ -348,8 +348,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: "Compact Object" populations (Pulsars, Magnetars, FRBs) can be integrated into the unified framework for multi-messenger testing.
-//! - Where stated: `docs/ROADMAP_DETAILED.md`, `docs/external_sources/OPEN_CLAIMS_SOURCES.md` (XS-016), `crates/data_core/src/lib.rs`, `src/scripts/data/fetch_chime_frb.py`, `src/scripts/data/fetch_atnf_pulsars_full.py`, `src/scripts/data/fetch_mcgill_magnetars.py`, `src/scripts/data/fetch_compact_objects.py`, `data/csv/compact_objects_catalog.csv`, `data/csv/compact_objects_catalog.PROVENANCE.json`, `tests/test_c043_compact_objects_catalog_artifact.py`
+//! - Statement: data_core reads the ATNF pulsar, McGill magnetar and CHIME fast-radio-burst catalogs into typed records, with a missing number kept as NaN. The claim covers the readers; no joint analysis of the three populations is held by it.
+//! - Where stated: `crates/data_core/src/catalogs/atnf.rs` (test_parse_synthetic_atnf, test_parse_atnf_missing_fields), `crates/data_core/src/catalogs/mcgill.rs` (test_parse_synthetic_mcgill, test_mcgill_dash_sentinel), `crates/data_core/src/catalogs/chime.rs` (test_parse_chime_synthetic_basic, test_parse_chime_handles_nan_fields)
 //! - What would verify/refute it:
 //!
 //! ## C-044
@@ -700,8 +700,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: A_inf=2 follows from statistical independence of (ab)c and a(bc).
-//! - Where stated: `src/scripts/analysis/c087_associator_independence_audit.py`, `data/csv/c087_associator_independence_summary.csv`, `tests/test_c087_associator_independence_audit.py`
+//! - Statement: For independent uniform unit vectors E|A(a,b,c)|^2 = 2 - 56/D^2 + 96/D^3, which tends to 2. It is computed exactly at D = 4 to 256; the count of non-associating basis triples that gives it is proved for every level. That (ab)c and a(bc) become independent is not needed and not shown.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true)
 //! - What would verify/refute it:
 //!
 //! ## C-088
@@ -724,8 +724,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: ZD eigenvalue spectrum is NOT invariant under SO(7) rotation.
-//! - Where stated: `src/scripts/analysis/c090_so7_rotation_drift_audit.py`, `data/csv/c090_so7_rotation_drift_summary.csv`, `tests/test_c090_so7_rotation_drift.py`
+//! - Statement: A rotation of the imaginary units e1 to e7 does not in general keep a product of sedenions zero. The pair e1 + e10, e4 - e15 has product 0, and more than half of 50 sampled SO(7) rotations, applied to e1 to e7 of both factors with e8 to e15 fixed, give a product other than 0.
+//! - Where stated: `crates/algebra_experimental/src/so7_drift.rs` (test_canonical_zd_pair_is_zero_divisor, test_full_rotation_breaks_zd, test_drift_increases_with_angle_scale), `data/csv/c090_so7_rotation_drift_summary.csv`
 //! - What would verify/refute it:
 //!
 //! ## C-091
@@ -780,8 +780,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: Diagonal ZD interaction graph has exactly 3 distinct edge weights {0, 1, sqrt(2)} and decomposes into 14 connected components at threshold > 1.
-//! - Where stated: `src/scripts/analysis/c097_zd_interaction_graph_audit.py`, `data/csv/c097_zd_interaction_graph_summary.csv`, `tests/test_c097_zd_interaction_graph_audit.py`, `data/csv/reggiani_standard_zero_divisors.csv`
+//! - Statement: The 84 zero divisors e_i + s e_j of the sedenions (1 <= i <= 7, 9 <= j <= 15, j - i other than 8, s = +1 or -1), scaled to norm 1, have products of norm 0, 1 or sqrt(2): 168, 3150 and 168 of the 3486 unordered pairs. The graph of the pairs with norm above 1 has 14 components of 6 elements.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_zero_divisor_product_graph_has_fourteen_parts), `data/csv/reggiani_standard_zero_divisors.csv`
 //! - What would verify/refute it:
 //!
 //! ## C-098
@@ -820,16 +820,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Alternativity ratio||A(x,x,y)||^2 /||A(x,y,z)||^2 converges to approximately 1/2 as dim -> infinity.
-//! - Where stated: `src/scripts/analysis/c102_alt_ratio_convergence_audit.py`, `data/csv/c102_alt_ratio_summary.csv`, `data/csv/c102_alt_ratio_by_dim.csv`, `tests/test_c102_alt_ratio_convergence_audit.py`, legacy: v9 expZ, `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: The alternativity ratio E|A(x,x,y)|^2 / E|A(x,y,z)|^2 for independent uniform unit vectors tends to 1/2 from below: it is D(D-8) / (2(D+2)(D+6)), as C-122 states, 0.162 at D = 16 and 0.470 at 256.
+//! - Where stated: `data/output/audit/cayley-dickson-algebra-claims/alternativity_exact.txt`, `data/output/audit/cayley-dickson-algebra-claims/figures.json`
 //! - What would verify/refute it:
 //!
 //! ## C-103
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-04
 //! - Statement: ZD manifold topology shows sharp percolation transition at angular distance ~1.0-1.2 radians.
-//! - Where stated: `src/scripts/analysis/c103_zd_topology_percolation_audit.py`, `data/csv/c103_zd_topology_by_eps.csv`, `data/csv/c103_zd_topology_summary.csv`, `tests/test_c103_zd_topology_percolation_audit.py`, legacy: v9 expAA, `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Where stated: `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
 //! - What would verify/refute it:
 //!
 //! ## C-104
@@ -866,7 +866,7 @@
 //!
 //! ## C-108
 //!
-//! - Status: `Verified`
+//! - Status: `Refuted`
 //! - Last verified: 2026-02-03
 //! - Statement: Alternativity ratio converges to R_inf = 0.514 +/- 0.003, consistently above 1/2 at 4.0 sigma, through dim=4096.
 //! - Where stated: `src/scripts/analysis/c108_alt_ratio_convergence_audit.py`, `data/csv/c108_alt_ratio_summary.csv`, `data/csv/c108_alt_ratio_by_dim.csv`, `tests/test_c108_alt_ratio_convergence_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v10.json` (AF_alt_ratio), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
@@ -988,8 +988,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: The associator Lie bracket [A(a,b,c), A(d,e,f)] = A1*A2 - A2*A1 has relative norm stabilizing at ~1.97 and is uncorrelated with random associators (cos ~ 0).
-//! - Where stated: `src/scripts/analysis/c123_associator_lie_bracket_audit.py`, `data/csv/c123_assoc_lie_bracket_summary.csv`, `data/csv/c123_assoc_lie_bracket_by_dim.csv`, `tests/test_c123_associator_lie_bracket_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v12.json` (AU_assoc_lie_bracket), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: For associators A1, A2 of independent random unit vectors the mean of |A1 A2 - A2 A1| / (|A1| |A2|) rises with D in samples of 200: between 1.75 and 1.9 at D = 8, 1.9 and 1.98 at 32, and 1.95 and 2.0 at 128. The mean cosine of A1 and A2 is below 0.1 in size.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_bracket_of_two_associators_nears_two)
 //! - What would verify/refute it:
 //!
 //! ## C-124
@@ -1028,24 +1028,24 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: The conjugate inverse x^{-1} = conj(x)/||x||^2 gives x * x^{-1} = x^{-1} * x = 1 at ALL CD dimensions through 256, to machine precision. The ZD conjugate inverse also works because u*conj(u) =||u||^2 is a norm identity.
-//! - Where stated: `src/scripts/analysis/c128_conjugate_inverse_audit.py`, `data/csv/c128_conjugate_inverse_summary.csv`, `data/csv/c128_conjugate_inverse_by_dim.csv`, `tests/test_c128_conjugate_inverse_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v13.json` (AZ_inverse_element), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: x conj(x) = conj(x) x = |x|^2 at every Cayley-Dickson dimension from 2 to 256, so conj(x)/|x|^2 is a two-sided inverse of each x other than 0, zero divisors among them. From dimension 16 on, x^-1 (x y) = y fails in general.
+//! - Where stated: `crates/cd_kernel/tests/cayley_dickson_identity_census.rs` (each_identity_holds_through_its_dimension_and_fails_beyond: norm_form, left_inverse)
 //! - What would verify/refute it:
 //!
 //! ## C-129
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: The associator norm distribution concentrates as dim grows (CV -> 0.01). The distribution has slight positive skew (+0.3) and excess kurtosis trending toward 0 (Gaussian). Mean norm stabilizes at ~1.4.
-//! - Where stated: `src/scripts/analysis/c129_associator_distribution_concentration_audit.py`, `data/csv/c129_assoc_norm_dist_summary.csv`, `data/csv/c129_assoc_norm_dist_by_dim.csv`, `tests/test_c129_associator_distribution_concentration_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v13.json` (BA_assoc_distribution), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: The norm of the associator of random unit vectors concentrates as D grows: its coefficient of variation falls from 0.31 at D = 8 to 0.064 at 256 and 0.029 at 1024 in the samples, and its mean rises from 1.09 to 1.41. The sampled skewness and excess kurtosis stay below 0.6 and 0.9 in size and show no trend.
+//! - Where stated: `data/output/audit/cayley-dickson-algebra-claims/figures.json` (assoc, assoc_cv, skew, kurtosis)
 //! - What would verify/refute it:
 //!
 //! ## C-130
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: The associator norm||A(a,b,c)||-> sqrt(2) because (ab)c and a(bc) become uncorrelated (cos -> 0) while both preserve unit norm (||product||-> 1).||A||^2 = 2 - 2*cos -> 2.
-//! - Where stated: `src/scripts/analysis/c130_associator_norm_sqrt2_audit.py`, `data/csv/c130_associator_norm_sqrt2_summary.csv`, `data/csv/c130_associator_norm_sqrt2_by_dim.csv`, `tests/test_c130_associator_norm_sqrt2_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BB_assoc_norm_sqrt2), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: The root mean square of |A(a,b,c)| for independent uniform unit vectors tends to sqrt(2), since E|A|^2 = 2 - 56/D^2 + 96/D^3. The sampled mean norm is 1.41 at D = 1024.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two), gororoba-math `lean/GororobaMath/CayleyDickson/AssociatorCensus.lean` (card_assocPhase_true), `data/output/audit/cayley-dickson-algebra-claims/figures.json`
 //! - What would verify/refute it:
 //!
 //! ## C-131
@@ -1060,8 +1060,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: The commutator norm||[a,b]||^2 -> 4.01 (||[a,b]||-> 2.0). Commutator is zero at dim=2 (commutative) and nonzero starting at dim=4. The limit satisfies||[a,b]||^2 = 2 *||A||^2 = 2 * 2 = 4.
-//! - Where stated: `src/scripts/analysis/c132_commutator_norm_convergence_audit.py`, `data/csv/c132_commutator_norm_summary.csv`, `data/csv/c132_commutator_norm_by_dim.csv`, `tests/test_c132_commutator_norm_convergence_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BD_commutator_norm), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: For independent uniform unit vectors E|[a,b]|^2 = 4(D-1)(D-2)/D^2 at D = 2 to 256: 0 at 2, 1.5 at 4 and 3.95 at 256. The formula tends to 4 from below, twice the limit 2 of E|A(a,b,c)|^2.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/claim_counts.rs` (test_mean_square_commutator_from_basis_pairs), `data/output/audit/cayley-dickson-algebra-claims/figures.json`, `crates/cd_kernel/src/cayley_dickson/twisted_tower.rs` (mean_associator_norm_saturates_at_two)
 //! - What would verify/refute it:
 //!
 //! ## C-133
@@ -1084,8 +1084,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Power norms||x^n||= 1 EXACTLY (to machine precision) at ALL CD dimensions through 256 for ALL powers through x^16. Power-associativity perfectly preserves the norm.
-//! - Where stated: `src/scripts/analysis/c135_power_norm_scaling_audit.py`, `data/csv/c135_power_norm_summary.csv`, `data/csv/c135_power_norm_by_dim_power.csv`, `tests/test_c135_power_norm_scaling_audit.py`, inputs: `data/csv/cd_algebraic_experiments_v14.json` (BG_power_norm_scaling), `docs/external_sources/OPEN_CLAIMS_SOURCES.md`
+//! - Statement: |x^n| = |x|^n for right powers x^n with n up to 16 and for eight repeated squarings, at every Cayley-Dickson dimension from 2 to 256. The identity is checked in exact arithmetic modulo 2^61 - 1.
+//! - Where stated: `crates/cd_kernel/tests/cayley_dickson_identity_census.rs` (each_identity_holds_through_its_dimension_and_fails_beyond: power_norm)
 //! - What would verify/refute it:
 //!
 //! ## C-136
@@ -3228,8 +3228,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-06
-//! - Statement: Geometry from spectral data must be stated at spectral-triple strength (A,H,D_geom) or equivalent; eigenvalues alone are not sufficient in general due to isospectral non-uniqueness.
-//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/SPECTRAL_TRIPLE_SCOPE.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `registry/bibliography.toml` (BIB-0338), `docs/physics/sedenion_standard_model.md`, `src/spectral/demo_pairs.py`, `tests/test_isospectral_nonisomorphic_pair.py`
+//! - Statement: The eigenvalues of an adjacency matrix do not fix the graph: the star with four rays and a square beside a lone vertex both have 2, 0, 0, 0, -2. A geometry read from spectral data therefore needs more than eigenvalues, such as the algebra and the operator of a spectral triple.
+//! - Where stated: `crates/algebra_analysis/src/spectrum_solvers.rs` (test_two_different_graphs_share_a_spectrum), `registry/bibliography.toml` (BIB-0338)
 //! - What would verify/refute it:
 //!
 //! ## C-404
@@ -3292,8 +3292,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Spontaneous four-wave mixing (SFWM) dominates in thin LN layers due to relaxed phase matching, enabling flat entangled photon sources.
-//! - Where stated: `docs/BIBLIOGRAPHY.md` (Son & Chekhova 2026), `data/papers/corpus/arxiv_2601.23137v1_son_chekhova_2026_sfwm_thin_layer.pdf`, `src/scripts/analysis/c411_sfwm_thin_layer_check.py`, `tests/test_c411_sfwm_thin_layer.py`; docs/BIBLIOGRAPHY.md is git blob ac6dba43893f79f8a2a6756476ac27c0431b09a8; src/scripts/analysis/c411_sfwm_thin_layer_check.py is git blob 2168e65776ec8f572069ae5f79020f237d690b26; tests/test_c411_sfwm_thin_layer.py is git blob 7d2f642bef9f3f39ececdcbdbeee8e379c36bfa9
+//! - Statement: In the model of sfwm.rs for a lithium niobate layer of 10 um, with the wave-vector mismatches of Son and Chekhova (arXiv:2601.23137), the rate of the cascaded process is below 0.15 of the rate of direct spontaneous four-wave mixing. The model rises with thickness below the coherence length for the direct process and oscillates for second-harmonic generation. No measured source is reproduced.
+//! - Where stated: `crates/optics_core/src/sfwm.rs` (test_direct_dominates_cascaded_at_10um), `crates/optics_core/tests/test_sfwm_son_chekhova.rs` (test_paper_dominance_ratio_at_10um, test_maker_fringes_sfwm_monotonic_shg_oscillates)
 //! - What would verify/refute it:
 //!
 //! ## C-412
@@ -3404,8 +3404,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Octonion-valued (8D) scalar field Hamiltonian with Stormer-Verlet symplectic integrator, 7 Noether charges from octonionic U(1) rotations, and free-field dispersion relation omega^2 = k^2 + m^2. Restricts to octonionic subalgebra to bypass C-030 non-associativity obstruction.
-//! - Where stated: `CURRENT::PATH crates/gororoba_algebra/src/physics/octonion_field.rs (LEGACY::PATH crates/algebra_core/src/physics/octonion_field.rs)`, `tests/test_octonion_field.py`
+//! - Statement: The octonion-valued scalar field on a line, integrated by the Stormer-Verlet scheme without coupling, keeps the energy of a packet within 1 percent and its one charge that is not zero within 10 percent over 100 steps; the other six charges stay zero. The measured frequency of the two lowest modes follows omega = sqrt(k^2 + m^2) within 5 percent.
+//! - Where stated: `crates/gororoba_algebra/src/physics/octonion_field.rs` (test_energy_conservation_free, test_noether_charges_conserved, test_dispersion_relation)
 //! - What would verify/refute it:
 //!
 //! ## C-426
@@ -3436,8 +3436,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Kerr black hole shadow asymmetry due to frame dragging (a=0.99) validated: analytic Bardeen shadow boundary shows D-shape with center offset > 0.1 from Schwarzschild symmetry, consistent with spin-induced frame dragging.
-//! - Where stated: `crates/gr_core/src/kerr.rs`, `tests/test_kerr_shadow.py::test_high_spin_shadow_asymmetric`
+//! - Statement: The shadow of a Kerr black hole of spin 0.99, seen from the equator, has its center 2.3 to 2.4 M off the axis, on the retrograde side, and a half width below 0.9 of its half height, the D shape of Bardeen.
+//! - Where stated: `crates/gr_core/src/kerr.rs` (test_shadow_boundary_from_small_to_high_spin, test_impact_parameters_give_a_double_root, test_shadow_boundary_kerr_asymmetric)
 //! - What would verify/refute it:
 //!
 //! ## C-430
@@ -3460,16 +3460,16 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: Kerr geodesic trajectories validated against analytic Bardeen (1973) shadow boundary: Schwarzschild (a=0) shadow radius sqrt(27)M within 0.1%, photon orbit radii exact, impact parameters xi^2+eta=27, high-spin D-shape asymmetry verified.
-//! - Where stated: `crates/gr_core/src/kerr.rs`, `tests/test_kerr_shadow.py`
+//! - Statement: The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for spins 0.1 to 0.99. Seen from the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a. The ray-traced shadow at spin 0 has the area pi 27 M^2 within 15 percent, and at spin 0.9 more than two thirds of it lie on the retrograde side. Other inclinations are not covered.
+//! - Where stated: `crates/gr_core/src/kerr.rs` (test_impact_parameters_give_a_double_root, test_shadow_boundary_from_small_to_high_spin, test_photon_orbit_schwarzschild, test_shadow_ray_traced_schwarzschild, test_shadow_ray_traced_kerr_asymmetric)
 //! - What would verify/refute it:
 //!
 //! ## C-433
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-03
-//! - Statement: Hamiltonian Ray Equation solver (dT/ds = (grad_n - (T*grad_n)T)/n) implemented using 4th-order Runge-Kutta (RK4) for stable bending in high-gradient analogue-gravity media.
-//! - Where stated: `crates/optics_core/src/grin.rs`, `tests/test_grin_solver.py`
+//! - Statement: The solver of the ray equation dT/ds = (grad n - (T . grad n) T)/n in grin.rs uses the fourth-order Runge-Kutta scheme. A ray in a homogeneous medium stays straight within 1e-6, a ray in a graded fiber bends toward the axis, and the direction keeps norm 1 within 1e-10. The order of convergence is not measured.
+//! - Where stated: `crates/optics_core/src/grin.rs` (test_homogeneous_straight_line, test_grin_fiber_bends_ray, test_direction_stays_normalized)
 //! - What would verify/refute it:
 //!
 //! ## C-434

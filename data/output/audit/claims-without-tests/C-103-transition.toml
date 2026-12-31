@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_key = "c-103-no-test"
+source_claim_id = "C-103"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Count the components of a graph on zero divisors as the angle grows. Observed: no program, sample or table of the repository holds the graph, and the text does not say which zero divisors it samples."
+proposed_claim_status = "Provisional"
+rationale = "The two scripts, the test and the tables that the claim names left the repository with the Python code."
+unresolved_assumptions = ["The sample and the definition of the transition are unknown."]
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+expected_source_state_sha256 = "a03fc4cbf92cf8376d3cc66d75e5f81dade50e2b83f7ffd0b10aa59c51c68be0"
+expected_claim_id_max = 1837

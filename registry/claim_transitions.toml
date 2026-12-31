@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 352
+event_count = 356
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7487,3 +7487,79 @@ transition_spec_sha256 = "cf974d0025c5ac9e42706b45050cef202371627b0027fa88f995c2
 proposal_key = "c-720-successor"
 canonical_claim_id = "C-1837"
 relation_kind = "supersedes"
+
+[[transition]]
+event_id = 353
+transition_key = "c-032-no-test"
+source_claim_id = "C-032"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Predict the charged-lepton mass ratios from associator norms with the assignment of the preprint. Observed: test_octonion_gives_correct_order finds that the octonion basis triples have one common associator norm and so give ratios of 1; the other tests bound no ratio against the measured masses."
+rationale = "The preprint is not reproduced: the repository searches its own assignments, and the proof cited shows only that one octonion associator is not zero."
+unresolved_assumptions = ["The assignment and the scale factors of the preprint are not implemented."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_spec_sha256 = "ef213ad3406aed6dda8d9b0065252f5b1c4dad2b6d147d62d7663f9c96aa8c9b"
+successors = []
+
+[[transition]]
+event_id = 354
+transition_key = "c-034-no-test"
+source_claim_id = "C-034"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Derive the generalized Dirac-Maxwell equations from two octonion potentials. Observed: the test and the proof hold only that a sedenion product is the doubled octonion product."
+rationale = "The statement reports the abstract of a paper; no equation of it is derived or checked here."
+unresolved_assumptions = ["The full text of the paper was not read for this record."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_spec_sha256 = "7c6e04abc20438fefc6e5ca397d4093abda26af5c3d469317a23bc2efa6c7b86"
+successors = []
+
+[[transition]]
+event_id = 355
+transition_key = "c-103-no-test"
+source_claim_id = "C-103"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Count the components of a graph on zero divisors as the angle grows. Observed: no program, sample or table of the repository holds the graph, and the text does not say which zero divisors it samples."
+rationale = "The two scripts, the test and the tables that the claim names left the repository with the Python code."
+unresolved_assumptions = ["The sample and the definition of the transition are unknown."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Lower the status of a claim that no test shows."
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_spec_sha256 = "7c193c930d21ac02ba6a6ef9aeaac337be77bef2d7eaa49ffb0c41bfb466934a"
+successors = []
+
+[[transition]]
+event_id = 356
+transition_key = "c-108-refuted"
+source_claim_id = "C-108"
+expected_prior_status = "Verified"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Compute the ratio of the mean squares exactly. Observed: D(D-8) / (2(D+2)(D+6)) at D = 8 to 256, 0.470 at 256; the formula gives 0.498 at 4096."
+rationale = "The ratio stays below 1/2 at each dimension and tends to 1/2, as C-122 states, so it is not 0.514 and not above 1/2."
+unresolved_assumptions = ["The claim may have meant another average; its data are not in the repository."]
+evidence_artifact_ids = ["LOCAL-CD-ALGEBRA-RECOMPUTATION"]
+experiment_ids = []
+actor = "registry-review"
+reason = "An exact formula refutes the statement."
+transition_timestamp = "2026-12-31T13:55:23Z"
+transition_spec_sha256 = "ca5ddc87321d48ad38999d404fe777e9d962b631ccc7de4106f16a26fcdf1100"
+successors = []
