@@ -57,6 +57,17 @@ jobs:
         if: always()
         run: make casimir-optics-discrimination-input-check
 
+  format:
+    name: format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install rustfmt of the pinned toolchain
+        run: rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)" --profile minimal --component rustfmt
+      - name: Compare the Rust files with rustfmt
+        run: sh ci/rust_format_check.sh
+
   nightly-gate:
     name: nightly-gate
     if: github.event_name == 'pull_request'
