@@ -47,9 +47,7 @@ const BASELINE_FEATURE_INDICES: [usize; 19] = [
 ///
 /// The observation mask remains authoritative: an absent selected value rejects
 /// the sample instead of converting missingness to a numerical sentinel.
-fn select_baseline_features(
-    masked_features: &featurizer::MaskedFeatureVector,
-) -> Option<Vec<f64>> {
+fn select_baseline_features(masked_features: &featurizer::MaskedFeatureVector) -> Option<Vec<f64>> {
     BASELINE_FEATURE_INDICES
         .iter()
         .map(|&feature_index| {

@@ -89,7 +89,7 @@ mod tests {
     /// Relative to gororoba-open workspace root (two levels up from this crate).
     fn events_path() -> PathBuf {
         // Locate the file relative to the workspace Cargo.toml.
-        // gororoba-open lives at 
+        // gororoba-open lives at
         // QCD lives at ~/Playground/QCD/
         // schema/events.ndjson is at ~/Playground/QCD/schema/events.ndjson
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))

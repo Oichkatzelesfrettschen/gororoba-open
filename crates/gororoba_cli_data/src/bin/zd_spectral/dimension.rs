@@ -51,17 +51,20 @@ fn dimensions(minimum: usize, maximum: usize) -> anyhow::Result<Vec<usize>> {
 
 pub fn run(cli: Cli) -> anyhow::Result<()> {
     let dims = dimensions(cli.min_dim, cli.max_dim)?;
-    anyhow::ensure!(cli.t_points >= 3, "at least three diffusion-time points are required");
     anyhow::ensure!(
-        cli.t_min.is_finite()
-            && cli.t_max.is_finite()
-            && cli.t_min > 0.0
-            && cli.t_max > cli.t_min,
+        cli.t_points >= 3,
+        "at least three diffusion-time points are required"
+    );
+    anyhow::ensure!(
+        cli.t_min.is_finite() && cli.t_max.is_finite() && cli.t_min > 0.0 && cli.t_max > cli.t_min,
         "diffusion times must satisfy finite 0 < t_min < t_max",
     );
     eprintln!("ZD spectral census: full trace v2, first component per algebra dimension");
     eprintln!("Dimensions: {dims:?}");
-    eprintln!("Time range [{}, {}], {} samples", cli.t_min, cli.t_max, cli.t_points);
+    eprintln!(
+        "Time range [{}, {}], {} samples",
+        cli.t_min, cli.t_max, cli.t_points
+    );
     let result = dimensional_flow_analysis(&dims, cli.t_min, cli.t_max, cli.t_points);
     eprintln!(
         "{:<8} {:>6} {:>8} {:>12} {:>10}",
@@ -69,7 +72,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     );
     for value in &result.dimensions {
         let (dimension, flatness) = match &value.plateau {
-            Some(window) => (format!("{:.4}", window.d_s), format!("{:.4}", window.flatness_score)),
+            Some(window) => (
+                format!("{:.4}", window.d_s),
+                format!("{:.4}", window.flatness_score),
+            ),
             None => ("N/A".to_string(), "N/A".to_string()),
         };
         eprintln!(
@@ -79,7 +85,8 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     }
     std::fs::create_dir_all(&cli.output_dir)?;
     std::fs::write(
-        cli.output_dir.join("zd_spectral_full_trace_v2_convention.txt"),
+        cli.output_dir
+            .join("zd_spectral_full_trace_v2_convention.txt"),
         "schema: finite-graph-full-heat-trace-v2\n\
          P(t): sum_i exp(-lambda_i*t)/N, including zero modes\n\
          d_s(t): 2*t*sum_i lambda_i*exp(-lambda_i*t)/sum_i exp(-lambda_i*t)\n\
@@ -104,11 +111,18 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     }
     writer.flush()?;
 
-    let window_path = cli.output_dir.join("zd_spectral_full_trace_v2_flat_windows.csv");
+    let window_path = cli
+        .output_dir
+        .join("zd_spectral_full_trace_v2_flat_windows.csv");
     let mut writer = csv::Writer::from_path(&window_path)?;
     writer.write_record([
-        "cd_dim", "n_components", "first_component_nodes", "d_s_mean",
-        "ln_t_min", "ln_t_max", "flatness_score",
+        "cd_dim",
+        "n_components",
+        "first_component_nodes",
+        "d_s_mean",
+        "ln_t_min",
+        "ln_t_max",
+        "flatness_score",
     ])?;
     for value in &result.dimensions {
         if let Some(window) = &value.plateau {
@@ -125,23 +139,34 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     }
     writer.flush()?;
 
-    let eigen_path = cli.output_dir.join("zd_spectral_full_trace_v2_eigenvalues.csv");
+    let eigen_path = cli
+        .output_dir
+        .join("zd_spectral_full_trace_v2_eigenvalues.csv");
     let mut writer = csv::Writer::from_path(&eigen_path)?;
     writer.write_record(["cd_dim", "eigenvalue_index", "eigenvalue"])?;
     for value in &result.dimensions {
         for (index, eigenvalue) in value.eigenvalues.iter().enumerate() {
             writer.write_record([
-                value.cd_dim.to_string(), index.to_string(), format!("{eigenvalue:.17e}"),
+                value.cd_dim.to_string(),
+                index.to_string(),
+                format!("{eigenvalue:.17e}"),
             ])?;
         }
     }
     writer.flush()?;
 
-    let gap_path = cli.output_dir.join("zd_spectral_first_component_v2_gap.csv");
+    let gap_path = cli
+        .output_dir
+        .join("zd_spectral_first_component_v2_gap.csv");
     let mut writer = csv::Writer::from_path(&gap_path)?;
     writer.write_record([
-        "cd_dim", "n_components", "first_component_nodes", "lambda_2",
-        "lambda_max", "gap_ratio", "finite_gap_heuristic",
+        "cd_dim",
+        "n_components",
+        "first_component_nodes",
+        "lambda_2",
+        "lambda_max",
+        "gap_ratio",
+        "finite_gap_heuristic",
     ])?;
     for value in spectral_gap_census(&dims) {
         writer.write_record([
@@ -155,7 +180,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         ])?;
     }
     writer.flush()?;
-    eprintln!("Versioned full-trace files written to {}", cli.output_dir.display());
+    eprintln!(
+        "Versioned full-trace files written to {}",
+        cli.output_dir.display()
+    );
     Ok(())
 }
 
