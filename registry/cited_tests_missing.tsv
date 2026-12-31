@@ -65,4 +65,3 @@ C-433	test_grin_solver
 C-581	test_all_subalgebras_are_alternative
 C-611	test_sedenion_a_infinity_relation_n3
 C-730	test_thermal_broadening_drude_bloch_gruneisen
-C-875	test_hamiltonian_constraint_vacuum

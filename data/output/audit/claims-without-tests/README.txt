@@ -35,5 +35,5 @@ Status Verified to Provisional:
   C-1516  its function and test were removed by commit 07befa79b, so no code holds the measured difference
   C-1529  its test counts index classes, prints a conclusion and asserts nothing
 
-Open: registry/cited_tests_missing.tsv keeps 67 pairs of claim and test name, over 55 claims. 26 of these claims are
+Open: registry/cited_tests_missing.tsv keeps 66 pairs of claim and test name, over 54 claims. 25 of these claims are
 Verified and cite tests that left the repository with the Python code.
