@@ -887,6 +887,31 @@ fn test_motif_census_256d_summary() {
 // Cross-dimensional scaling law tests
 // ---------------------------------------------------------------
 
+/// In every cross plane that divides zero both diagonals e_i + e_j and e_i - e_j do, so half as many planes as diagonals
+/// divide zero. At dimension 32 the planes inside one half of the index range add 84 to the 210 cross planes.
+#[test]
+fn test_both_diagonals_of_a_cross_plane_divide_zero() {
+    for (dim, planes) in [(16, 42), (32, 210), (64, 930)] {
+        let mut diagonals = HashSet::new();
+        for component in motif_components_for_cross_assessors(dim) {
+            for &a in &component.nodes {
+                for &b in &component.nodes {
+                    for (s, _) in diagonal_zero_products_exact(dim, a, b) {
+                        diagonals.insert((a, s));
+                    }
+                }
+            }
+        }
+        let members: HashSet<_> = diagonals.iter().map(|(plane, _)| *plane).collect();
+        assert_eq!((members.len(), diagonals.len()), (planes, 2 * planes));
+    }
+    let all: usize = motif_components_for_all_planes(32)
+        .iter()
+        .map(|component| component.nodes.len())
+        .sum();
+    assert_eq!(all, 210 + 84);
+}
+
 #[test]
 #[ignore = "heavy research lane: multi-dim scaling law verification"]
 fn test_motif_scaling_laws() {
