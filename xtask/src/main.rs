@@ -429,11 +429,9 @@ fn main() -> Result<()> {
         "ci-route" => run_ci_route(CiRouteCli::try_parse_from(
             std::iter::once("ci-route".to_string()).chain(args),
         )?),
-        "ci-rust-shard-matrix" => run_ci_rust_shard_matrix(
-            CiRustShardMatrixCli::try_parse_from(
-                std::iter::once("ci-rust-shard-matrix".to_string()).chain(args),
-            )?,
-        ),
+        "ci-rust-shard-matrix" => run_ci_rust_shard_matrix(CiRustShardMatrixCli::try_parse_from(
+            std::iter::once("ci-rust-shard-matrix".to_string()).chain(args),
+        )?),
         "convos-chunk" => {
             let path = args.next().expect("convos-chunk requires path");
             let lines = args.next().and_then(|s| s.parse().ok()).unwrap_or(800);
@@ -699,11 +697,9 @@ fn normalize_shard_targets(
         target.required_features.dedup();
         for feature in &target.required_features {
             if feature.is_empty()
-                || !feature
-                    .chars()
-                    .all(|character| {
-                        character.is_ascii_alphanumeric() || matches!(character, '-' | '_')
-                    })
+                || !feature.chars().all(|character| {
+                    character.is_ascii_alphanumeric() || matches!(character, '-' | '_')
+                })
             {
                 bail!(
                     "{target_kind} target {} in package {} has an invalid required feature: {}",
@@ -741,8 +737,7 @@ fn discover_automatic_targets(
             "read automatic {target_kind} targets in {}",
             targets_root.display()
         )
-    })?
-    {
+    })? {
         let entry = entry.with_context(|| {
             format!(
                 "read automatic {target_kind} target entry in {}",
@@ -796,12 +791,13 @@ fn workspace_package_inventory(
             bail!("workspace member glob is unsupported for CI sharding: {member}");
         }
         let member_manifest_path = workspace_root.join(&member).join("Cargo.toml");
-        let member_manifest_text = fs::read_to_string(&member_manifest_path).with_context(|| {
-            format!(
-                "workspace member {member} has no readable manifest at {}",
-                member_manifest_path.display()
-            )
-        })?;
+        let member_manifest_text =
+            fs::read_to_string(&member_manifest_path).with_context(|| {
+                format!(
+                    "workspace member {member} has no readable manifest at {}",
+                    member_manifest_path.display()
+                )
+            })?;
         let member_manifest: ShardPackageManifest = toml::from_str(&member_manifest_text)
             .with_context(|| format!("parse member manifest {}", member_manifest_path.display()))?;
         let package_name = member_manifest.package.name;
@@ -867,7 +863,10 @@ fn parse_routed_package_scope(scope: &str, workspace_packages: &[String]) -> Res
             bail!("Rust scope requires --workspace or explicit -p package pairs");
         }
         if !workspace_set.contains(pair[1]) {
-            bail!("Rust scope names package absent from the workspace: {}", pair[1]);
+            bail!(
+                "Rust scope names package absent from the workspace: {}",
+                pair[1]
+            );
         }
         if !selected.insert(pair[1].to_string()) {
             bail!("Rust scope names package more than once: {}", pair[1]);
@@ -877,9 +876,11 @@ fn parse_routed_package_scope(scope: &str, workspace_packages: &[String]) -> Res
 }
 
 fn stable_shard_index(package_name: &str, shard_count: usize) -> usize {
-    let hash = package_name.bytes().fold(0xcbf29ce484222325_u64, |hash, byte| {
-        (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3)
-    });
+    let hash = package_name
+        .bytes()
+        .fold(0xcbf29ce484222325_u64, |hash, byte| {
+            (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3)
+        });
     (hash % shard_count as u64) as usize
 }
 
@@ -986,10 +987,12 @@ fn append_package_shards(
     package_names: &[String],
     inventory: &BTreeMap<String, ShardPackageInventory>,
 ) {
-    let (with_library, bin_only): (Vec<String>, Vec<String>) = package_names
-        .iter()
-        .cloned()
-        .partition(|name| inventory.get(name).is_none_or(|package| package.has_library));
+    let (with_library, bin_only): (Vec<String>, Vec<String>) =
+        package_names.iter().cloned().partition(|name| {
+            inventory
+                .get(name)
+                .is_none_or(|package| package.has_library)
+        });
     for (suffix, names, args) in [
         ("", with_library, PACKAGE_TARGET_ARGS),
         ("-bins", bin_only, BIN_ONLY_PACKAGE_TARGET_ARGS),
@@ -1039,9 +1042,7 @@ fn build_rust_shard_matrix(cli: &CiRustShardMatrixCli) -> Result<RustShardMatrix
             bail!("target-shard package is absent from the workspace: {target_shard_package}");
         }
         if heavy_set.contains(target_shard_package) {
-            bail!(
-                "package cannot be both heavy and target-sharded: {target_shard_package}"
-            );
+            bail!("package cannot be both heavy and target-sharded: {target_shard_package}");
         }
     }
 
@@ -1120,14 +1121,11 @@ fn build_rust_shard_matrix(cli: &CiRustShardMatrixCli) -> Result<RustShardMatrix
         );
     }
     let mut emitted_packages = std::collections::BTreeSet::new();
-    for shard in include
-        .iter()
-        .filter(|shard| {
-            shard.target != "clippy"
-                && (shard.cargo_target_args == PACKAGE_TARGET_ARGS
-                    || shard.cargo_target_args == BIN_ONLY_PACKAGE_TARGET_ARGS)
-        })
-    {
+    for shard in include.iter().filter(|shard| {
+        shard.target != "clippy"
+            && (shard.cargo_target_args == PACKAGE_TARGET_ARGS
+                || shard.cargo_target_args == BIN_ONLY_PACKAGE_TARGET_ARGS)
+    }) {
         for package_name in parse_routed_package_scope(&shard.rust_scope, &workspace_packages)? {
             if !emitted_packages.insert(package_name) {
                 bail!("CI shard matrix emits one package more than once");
@@ -1180,7 +1178,11 @@ fn build_rust_shard_matrix(cli: &CiRustShardMatrixCli) -> Result<RustShardMatrix
             let required_features = if shard.cargo_features.is_empty() {
                 Vec::new()
             } else {
-                shard.cargo_features.split(',').map(str::to_string).collect()
+                shard
+                    .cargo_features
+                    .split(',')
+                    .map(str::to_string)
+                    .collect()
             };
             let target_option = target_tokens[0];
             if !target_tokens
@@ -1238,7 +1240,10 @@ fn build_rust_shard_matrix(cli: &CiRustShardMatrixCli) -> Result<RustShardMatrix
 }
 
 fn run_ci_rust_shard_matrix(cli: CiRustShardMatrixCli) -> Result<()> {
-    println!("{}", serde_json::to_string(&build_rust_shard_matrix(&cli)?)?);
+    println!(
+        "{}",
+        serde_json::to_string(&build_rust_shard_matrix(&cli)?)?
+    );
     Ok(())
 }
 

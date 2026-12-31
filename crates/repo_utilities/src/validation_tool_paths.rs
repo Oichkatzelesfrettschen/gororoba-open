@@ -180,7 +180,11 @@ mod tests {
         let bare = format!("{}/build-share-primary-cache", root.display());
         assert_eq!(
             shallowest_missing_directory(&bare, root),
-            Some(root.join("build-share-primary-cache").to_string_lossy().into_owned())
+            Some(
+                root.join("build-share-primary-cache")
+                    .to_string_lossy()
+                    .into_owned()
+            )
         );
     }
 

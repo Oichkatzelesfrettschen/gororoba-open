@@ -50,7 +50,10 @@ pub(super) fn normalize_doi(doi: &str) -> String {
         break;
     }
     // Prefix 10.13039 is the Crossref Funder Registry: it names a funding body, never a work.
-    if normalized.to_ascii_lowercase().starts_with(FUNDER_REGISTRY_PREFIX) {
+    if normalized
+        .to_ascii_lowercase()
+        .starts_with(FUNDER_REGISTRY_PREFIX)
+    {
         return String::new();
     }
     if doi_re().is_match(&normalized)
@@ -116,7 +119,11 @@ mod tests {
     fn funder_registry_identifiers_are_not_works() {
         assert_eq!(normalize_doi("10.13039/501100011033"), "");
         assert_eq!(normalize_doi("https://doi.org/10.13039/501100000780"), "");
-        let text = Value::String("MCIN/AEI/10.13039/501100011033 and 10.1103/PhysRevD.54.5103".into());
-        assert_eq!(extract_dois(&text), vec!["10.1103/PhysRevD.54.5103".to_string()]);
+        let text =
+            Value::String("MCIN/AEI/10.13039/501100011033 and 10.1103/PhysRevD.54.5103".into());
+        assert_eq!(
+            extract_dois(&text),
+            vec!["10.1103/PhysRevD.54.5103".to_string()]
+        );
     }
 }

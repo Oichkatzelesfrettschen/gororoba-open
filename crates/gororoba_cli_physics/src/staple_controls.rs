@@ -461,8 +461,11 @@ impl SparseCubicTensor {
     /// scramble has T(x, s, s) != 0 and is first order.
     pub fn sign_scrambled_flexible(&self, seed: u64) -> anyhow::Result<Self> {
         let mut rng = ChaCha8Rng::seed_from_u64(seed);
-        let magnitude: std::collections::HashMap<(u8, u8, u8), i8> =
-            self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c.abs())).collect();
+        let magnitude: std::collections::HashMap<(u8, u8, u8), i8> = self
+            .terms
+            .iter()
+            .map(|&(i, j, k, c)| ((i, j, k), c.abs()))
+            .collect();
         let mut drawn = std::collections::HashMap::with_capacity(self.terms.len() / 2);
         for &(i, j, k, c) in &self.terms {
             anyhow::ensure!(i != k, "term ({i}, {j}, {i}) breaks the flexible law");
@@ -518,7 +521,10 @@ impl SparseCubicTensor {
         lag_index: usize,
         class_index: usize,
     ) -> anyhow::Result<Self> {
-        anyhow::ensure!(lag_index < LAG_ORDER_COUNT, "lag index {lag_index} is outside 0..24");
+        anyhow::ensure!(
+            lag_index < LAG_ORDER_COUNT,
+            "lag index {lag_index} is outside 0..24"
+        );
         anyhow::ensure!(
             class_index < CHANNEL_CLASS_COUNT,
             "channel class {class_index} is outside 0..8"
@@ -532,8 +538,11 @@ impl SparseCubicTensor {
     }
 
     fn relabeled_by(&self, target: &[usize; STAPLE_DIM], sign: &[i8; STAPLE_DIM]) -> Self {
-        let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
-            self.terms.iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
+        let coefficient: std::collections::HashMap<(u8, u8, u8), i8> = self
+            .terms
+            .iter()
+            .map(|&(i, j, k, c)| ((i, j, k), c))
+            .collect();
         let mut terms = Vec::with_capacity(self.terms.len());
         for i in 0..STAPLE_DIM {
             for j in 0..STAPLE_DIM {
@@ -681,7 +690,9 @@ fn permutations_of_four() -> Vec<[usize; 4]> {
 
 /// The 24 orders of the four lag blocks, lexicographic from 0123 to 3210.
 pub fn lag_orders() -> [[usize; 4]; LAG_ORDER_COUNT] {
-    permutations_of_four().try_into().expect("four elements have 24 orders")
+    permutations_of_four()
+        .try_into()
+        .expect("four elements have 24 orders")
 }
 
 /// `order[0] - order[1] - order[2] + order[3]`: the parity character of Z2 x Z2 on the
@@ -731,7 +742,11 @@ fn channel_classes() -> &'static [Vec<[usize; 4]>] {
                 None => classes.push((terms, vec![channels])),
             }
         }
-        assert_eq!(classes.len(), CHANNEL_CLASS_COUNT, "channel classes of the canonical tensor");
+        assert_eq!(
+            classes.len(),
+            CHANNEL_CLASS_COUNT,
+            "channel classes of the canonical tensor"
+        );
         classes.into_iter().map(|(_, members)| members).collect()
     })
 }
@@ -921,8 +936,11 @@ mod tests {
         assert_eq!(flexible.term_count(), canonical.term_count());
         assert_ne!(flexible.terms(), canonical.terms());
         for tensor in [&canonical, &flexible] {
-            let coefficient: std::collections::HashMap<(u8, u8, u8), i8> =
-                tensor.terms().iter().map(|&(i, j, k, c)| ((i, j, k), c)).collect();
+            let coefficient: std::collections::HashMap<(u8, u8, u8), i8> = tensor
+                .terms()
+                .iter()
+                .map(|&(i, j, k, c)| ((i, j, k), c))
+                .collect();
             for (&(i, j, k), &c) in &coefficient {
                 assert_ne!(i, k);
                 assert_eq!(coefficient.get(&(k, j, i)), Some(&-c));
@@ -958,9 +976,7 @@ mod tests {
         let table = CdMultTable::generate(STAPLE_DIM);
         let canonical = SparseCubicTensor::from_associator(&table);
         let vector = |shift: usize| -> [f64; STAPLE_DIM] {
-            std::array::from_fn(|n| {
-                1.0 - 0.07 * (((n + shift) * (n + 3 * shift + 1)) % 11) as f64
-            })
+            std::array::from_fn(|n| 1.0 - 0.07 * (((n + shift) * (n + 3 * shift + 1)) % 11) as f64)
         };
         let (a, b, c) = (vector(0), vector(2), vector(5));
         let steady = staple_embedding(&[[3.1, -4.2, 5.3]; 4])[0];
@@ -978,7 +994,10 @@ mod tests {
             };
             let score = relabeled.normalized_score(&a, &b, &c);
             let direct = canonical.normalized_score(&apply(&a), &apply(&b), &apply(&c));
-            assert!((score - direct).abs() < 1e-12, "seed {seed}: {score} vs {direct}");
+            assert!(
+                (score - direct).abs() < 1e-12,
+                "seed {seed}: {score} vs {direct}"
+            );
             assert!(relabeled.normalized_score(&a, &b, &a) < 1e-12);
             assert!(relabeled.normalized_score(&a, &steady, &steady) < 1e-12);
             assert!(relabeled.normalized_score(&steady, &steady, &a) < 1e-12);
@@ -986,7 +1005,10 @@ mod tests {
                 distinct += 1;
             }
         }
-        assert!(distinct >= 2, "{distinct} of 4 relabelings change the score");
+        assert!(
+            distinct >= 2,
+            "{distinct} of 4 relabelings change the score"
+        );
     }
 
     #[test]
@@ -998,7 +1020,10 @@ mod tests {
                 (0.37 * (n * n + 3 * shift * n + shift + 1) as f64).sin() + 0.1 * shift as f64
             })
         };
-        let probes = [[vector(1), vector(2), vector(3)], [vector(4), vector(5), vector(6)]];
+        let probes = [
+            [vector(1), vector(2), vector(3)],
+            [vector(4), vector(5), vector(6)],
+        ];
         let mut permutations = Vec::new();
         for a in 0..4_usize {
             for b in (0..4).filter(|&b| b != a) {
@@ -1045,18 +1070,26 @@ mod tests {
             }
             out
         };
-        let stored = canonical.relabeled_by(&target, &sign).normalized_score(a, b, c);
+        let stored = canonical
+            .relabeled_by(&target, &sign)
+            .normalized_score(a, b, c);
         let direct = canonical.normalized_score(&apply(a), &apply(b), &apply(c));
         assert!((stored - direct).abs() < 1e-12, "{stored} vs {direct}");
     }
 
     #[test]
     fn flexible_scramble_rejects_a_support_without_equal_outer_swap_partners() {
-        let unpaired = SparseCubicTensor { terms: vec![(0, 1, 2, 2)] };
+        let unpaired = SparseCubicTensor {
+            terms: vec![(0, 1, 2, 2)],
+        };
         assert!(unpaired.sign_scrambled_flexible(1).is_err());
-        let unequal = SparseCubicTensor { terms: vec![(0, 1, 2, 2), (2, 1, 0, -1)] };
+        let unequal = SparseCubicTensor {
+            terms: vec![(0, 1, 2, 2), (2, 1, 0, -1)],
+        };
         assert!(unequal.sign_scrambled_flexible(1).is_err());
-        let repeated = SparseCubicTensor { terms: vec![(3, 1, 3, 2)] };
+        let repeated = SparseCubicTensor {
+            terms: vec![(3, 1, 3, 2)],
+        };
         assert!(repeated.sign_scrambled_flexible(1).is_err());
     }
 
@@ -1431,7 +1464,10 @@ mod tests {
                 (0.37 * (n * n + 3 * shift * n + shift + 1) as f64).sin() + 0.1 * shift as f64
             })
         };
-        [[vector(1), vector(2), vector(3)], [vector(4), vector(5), vector(6)]]
+        [
+            [vector(1), vector(2), vector(3)],
+            [vector(4), vector(5), vector(6)],
+        ]
     }
 
     #[test]
@@ -1447,7 +1483,10 @@ mod tests {
                 (0..CHANNEL_CLASS_COUNT)
                     .map(|class| {
                         let member = canonical.relabeled_enumerated(lag, class).unwrap();
-                        probes.iter().map(|[a, b, c]| member.normalized_score(a, b, c)).collect()
+                        probes
+                            .iter()
+                            .map(|[a, b, c]| member.normalized_score(a, b, c))
+                            .collect()
                     })
                     .collect()
             })
@@ -1455,7 +1494,13 @@ mod tests {
         let keys: std::collections::BTreeSet<String> = member_scores
             .iter()
             .flatten()
-            .map(|scores| scores.iter().map(|score| format!("{score:.9e}")).collect::<Vec<_>>().join(" "))
+            .map(|scores| {
+                scores
+                    .iter()
+                    .map(|score| format!("{score:.9e}"))
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            })
             .collect();
         assert_eq!(keys.len(), 192);
         let mut partner: [Option<usize>; CHANNEL_CLASS_COUNT] = [None; CHANNEL_CLASS_COUNT];
@@ -1476,13 +1521,16 @@ mod tests {
                         };
                         let direct: Vec<f64> = probes
                             .iter()
-                            .map(|[a, b, c]| canonical.normalized_score(&apply(a), &apply(b), &apply(c)))
+                            .map(|[a, b, c]| {
+                                canonical.normalized_score(&apply(a), &apply(b), &apply(c))
+                            })
                             .collect();
                         let matching: Vec<usize> = (0..CHANNEL_CLASS_COUNT)
                             .filter(|&other| {
-                                direct.iter().zip(&member_scores[lag][other]).all(|(d, m)| {
-                                    (d - m).abs() <= 1e-12 * d.abs().max(1.0)
-                                })
+                                direct
+                                    .iter()
+                                    .zip(&member_scores[lag][other])
+                                    .all(|(d, m)| (d - m).abs() <= 1e-12 * d.abs().max(1.0))
                             })
                             .collect();
                         assert_eq!(
@@ -1491,7 +1539,10 @@ mod tests {
                             "lags {lags:?} channels {channels:?} mask {mask}: members {matching:?}"
                         );
                         if mask.count_ones() % 2 == 0 {
-                            assert_eq!(matching[0], class, "lags {lags:?} channels {channels:?} mask {mask}");
+                            assert_eq!(
+                                matching[0], class,
+                                "lags {lags:?} channels {channels:?} mask {mask}"
+                            );
                         } else {
                             assert_ne!(matching[0], class, "lags {lags:?} channels {channels:?}");
                             assert_eq!(*partner[class].get_or_insert(matching[0]), matching[0]);
@@ -1504,7 +1555,11 @@ mod tests {
         assert_eq!(checked, 24 * 24 * 16);
         for (class, entry) in partner.iter().enumerate() {
             let other = entry.expect("an odd sign mask moves every class");
-            assert_eq!(partner[other], Some(class), "class {class} pairs with {other}");
+            assert_eq!(
+                partner[other],
+                Some(class),
+                "class {class} pairs with {other}"
+            );
         }
     }
 
@@ -1525,7 +1580,11 @@ mod tests {
         assert_eq!(as_map(&member), as_map(&canonical));
         assert_eq!(member.term_count(), 1848);
         assert!(canonical.relabeled_enumerated(LAG_ORDER_COUNT, 0).is_err());
-        assert!(canonical.relabeled_enumerated(0, CHANNEL_CLASS_COUNT).is_err());
+        assert!(
+            canonical
+                .relabeled_enumerated(0, CHANNEL_CLASS_COUNT)
+                .is_err()
+        );
         let orders = lag_orders();
         assert_eq!(orders[23], [3, 2, 1, 0]);
         assert!(orders.windows(2).all(|pair| pair[0] < pair[1]));
@@ -1551,16 +1610,25 @@ mod tests {
             let representative = class[0];
             for h in &subgroup {
                 let member: [usize; 4] = std::array::from_fn(|n| h[representative[n]]);
-                assert!(class.contains(&member), "{member:?} missing from the class of {representative:?}");
+                assert!(
+                    class.contains(&member),
+                    "{member:?} missing from the class of {representative:?}"
+                );
             }
             let terms = terms_of(&representative);
             assert!(class.iter().all(|member| terms_of(member) == terms));
             assert!(seen.insert(terms), "two classes hold one tensor");
         }
         assert_eq!(seen.len(), CHANNEL_CLASS_COUNT);
-        let outside = permutations_of_four().into_iter().filter(|p| !subgroup.contains(p));
+        let outside = permutations_of_four()
+            .into_iter()
+            .filter(|p| !subgroup.contains(p));
         for channels in outside {
-            assert_ne!(terms_of(&channels), canonical.terms, "{channels:?} acts trivially");
+            assert_ne!(
+                terms_of(&channels),
+                canonical.terms,
+                "{channels:?} acts trivially"
+            );
         }
     }
 
@@ -1575,7 +1643,10 @@ mod tests {
         let unsampled: std::collections::BTreeSet<[usize; 4]> =
             UNSAMPLED_LAG_ORDERS.iter().copied().collect();
         assert_eq!(unsampled.len(), 9);
-        assert!(sampled.is_disjoint(&unsampled), "sampled orders {sampled:?}");
+        assert!(
+            sampled.is_disjoint(&unsampled),
+            "sampled orders {sampled:?}"
+        );
         for order in lag_orders() {
             if !unsampled.contains(&order) {
                 assert!(
@@ -1622,7 +1693,11 @@ mod tests {
             contraction(tensor, &staples[0], &staples[1], &staples[2])
         };
         let (up, down) = (contract(1.0), contract(-1.0));
-        let squares: f64 = up.iter().zip(&down).map(|(u, d)| (0.5 * (u + d)).powi(2)).sum();
+        let squares: f64 = up
+            .iter()
+            .zip(&down)
+            .map(|(u, d)| (0.5 * (u + d)).powi(2))
+            .sum();
         squares.sqrt() / (amplitude * amplitude)
     }
 
@@ -1630,7 +1705,10 @@ mod tests {
     fn trend_response_is_set_by_the_parity_of_the_inverse_lag_order() {
         let table = CdMultTable::generate(STAPLE_DIM);
         let canonical = SparseCubicTensor::from_associator(&table);
-        assert_ne!(lag_parity(&[0, 3, 1, 2]).abs(), trend_parity(&[0, 3, 1, 2]).abs());
+        assert_ne!(
+            lag_parity(&[0, 3, 1, 2]).abs(),
+            trend_parity(&[0, 3, 1, 2]).abs()
+        );
         let orders = lag_orders();
         let (amplitude, half) = (2e-4, 1e-4);
         let fields = [
@@ -1642,7 +1720,9 @@ mod tests {
                 let tensor = canonical.relabeled_enumerated(lag, class).unwrap();
                 trend_response(&tensor, field, ramp, step)
             };
-            let full: Vec<f64> = (0..LAG_ORDER_COUNT).map(|lag| response(lag, 0, amplitude)).collect();
+            let full: Vec<f64> = (0..LAG_ORDER_COUNT)
+                .map(|lag| response(lag, 0, amplitude))
+                .collect();
             let largest = full.iter().copied().fold(0.0, f64::max);
             assert!(largest > 1.0, "largest scaled response {largest}");
             let mut census = [0_usize; 3];
@@ -1655,7 +1735,10 @@ mod tests {
                 );
                 match trend_parity(order).abs() {
                     0 => {
-                        assert!(value < 1e-6 * largest, "order {order:?}: {value} of {largest}");
+                        assert!(
+                            value < 1e-6 * largest,
+                            "order {order:?}: {value} of {largest}"
+                        );
                         census[0] += 1;
                     }
                     2 => {
@@ -1677,8 +1760,9 @@ mod tests {
             }
             assert_eq!(census, [8, 8, 8]);
             for class in 0..CHANNEL_CLASS_COUNT {
-                let in_class: Vec<f64> =
-                    (0..LAG_ORDER_COUNT).map(|lag| response(lag, class, amplitude)).collect();
+                let in_class: Vec<f64> = (0..LAG_ORDER_COUNT)
+                    .map(|lag| response(lag, class, amplitude))
+                    .collect();
                 let top = in_class.iter().copied().fold(0.0, f64::max);
                 assert!(top > 1.0, "class {class}: largest scaled response {top}");
                 for (order, &value) in orders.iter().zip(&in_class) {
@@ -1687,7 +1771,10 @@ mod tests {
                     if parity == 0 {
                         assert!(value < 1e-6 * top, "{label}");
                     } else {
-                        assert!((value / top - f64::from(parity) / 4.0).abs() < 1e-3, "{label}");
+                        assert!(
+                            (value / top - f64::from(parity) / 4.0).abs() < 1e-3,
+                            "{label}"
+                        );
                     }
                 }
             }
@@ -1712,7 +1799,9 @@ mod tests {
     }
 
     fn sum_of(terms: &[Vec<i64>]) -> Vec<i64> {
-        (0..terms[0].len()).map(|n| terms.iter().map(|term| term[n]).sum()).collect()
+        (0..terms[0].len())
+            .map(|n| terms.iter().map(|term| term[n]).sum())
+            .collect()
     }
 
     fn is_zero(vector: &[i64]) -> bool {
@@ -1721,7 +1810,10 @@ mod tests {
 
     /// The element with coordinate 4 l + a equal to profile[l] quaternion[a].
     fn profile_times(profile: &[i64], quaternion: &[i64; 4]) -> Vec<i64> {
-        profile.iter().flat_map(|&p| quaternion.iter().map(move |&q| p * q)).collect()
+        profile
+            .iter()
+            .flat_map(|&p| quaternion.iter().map(move |&q| p * q))
+            .collect()
     }
 
     fn quaternion_unit(a: usize) -> [i64; 4] {
@@ -1766,7 +1858,10 @@ mod tests {
                     assert!(nonzero, "n {n} m {m}: the symmetrized sum vanishes");
                 }
             }
-            assert!(unsymmetrized_nonzero, "n {n}: the first two brackets vanish alone");
+            assert!(
+                unsymmetrized_nonzero,
+                "n {n}: the first two brackets vanish alone"
+            );
         }
     }
 
@@ -1833,7 +1928,11 @@ mod tests {
                 })
                 .collect();
             assert!(parity_stencil_vanishes(&single_channel));
-            assert_eq!(is_zero(&bracket_of(&single_channel)), channel == 0, "channel {channel}");
+            assert_eq!(
+                is_zero(&bracket_of(&single_channel)),
+                channel == 0,
+                "channel {channel}"
+            );
         }
     }
 
@@ -1851,7 +1950,9 @@ mod tests {
             let steady = profile_times(&ones, &x);
             let ramp: Vec<i64> = (0..lags as i64).collect();
             let affine: Vec<i64> = (0..lags)
-                .map(|l| 3 + 2 * (l & 1) as i64 - 5 * ((l >> 1) & 1) as i64 + 4 * ((l >> 2) & 1) as i64)
+                .map(|l| {
+                    3 + 2 * (l & 1) as i64 - 5 * ((l >> 1) & 1) as i64 + 4 * ((l >> 2) & 1) as i64
+                })
                 .collect();
             for profile in [&ramp, &affine] {
                 let staple: Vec<i64> = steady

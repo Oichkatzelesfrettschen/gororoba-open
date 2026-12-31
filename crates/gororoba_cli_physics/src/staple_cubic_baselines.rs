@@ -112,7 +112,10 @@ pub fn bispectrum_window(window: &[[f64; 3]], table: &DftTable) -> [f32; BISPECT
 pub fn random_cubic_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
     let table = CdMultTable::generate(STAPLE_DIM);
     let canonical = SparseCubicTensor::from_associator(&table);
-    seeds.iter().map(|&seed| canonical.sign_scrambled(seed)).collect()
+    seeds
+        .iter()
+        .map(|&seed| canonical.sign_scrambled(seed))
+        .collect()
 }
 
 /// Sign scrambles of the canonical tensor that keep the flexible law: the
@@ -121,7 +124,10 @@ pub fn random_cubic_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
 pub fn flexible_cubic_tensors(seeds: &[u64]) -> Result<Vec<SparseCubicTensor>> {
     let table = CdMultTable::generate(STAPLE_DIM);
     let canonical = SparseCubicTensor::from_associator(&table);
-    seeds.iter().map(|&seed| canonical.sign_scrambled_flexible(seed)).collect()
+    seeds
+        .iter()
+        .map(|&seed| canonical.sign_scrambled_flexible(seed))
+        .collect()
 }
 
 /// The canonical associator read through packing-admitted relabelings of the staple
@@ -130,7 +136,10 @@ pub fn flexible_cubic_tensors(seeds: &[u64]) -> Result<Vec<SparseCubicTensor>> {
 pub fn relabeled_cubic_tensors(seeds: &[u64]) -> Vec<SparseCubicTensor> {
     let table = CdMultTable::generate(STAPLE_DIM);
     let canonical = SparseCubicTensor::from_associator(&table);
-    seeds.iter().map(|&seed| canonical.relabeled(seed)).collect()
+    seeds
+        .iter()
+        .map(|&seed| canonical.relabeled(seed))
+        .collect()
 }
 
 /// Associators of random basis-alternative twists, one per seed: algebras on the same
@@ -205,7 +214,10 @@ pub fn trend_blind_columns(order: SecondOrder, seeds: &[u64]) -> Result<Vec<Cont
     let family = CubicFormFamily::trend_blind(order)?;
     Ok(seeds
         .iter()
-        .map(|&seed| ControlColumn::Form { tensor: family.member(seed), order })
+        .map(|&seed| ControlColumn::Form {
+            tensor: family.member(seed),
+            order,
+        })
         .collect())
 }
 
@@ -234,7 +246,9 @@ fn stencil_energy(
                     let response: f64 = stencil
                         .iter()
                         .enumerate()
-                        .map(|(offset, weight)| weight * channels[start + position + offset][channel])
+                        .map(|(offset, weight)| {
+                            weight * channels[start + position + offset][channel]
+                        })
                         .sum();
                     response * response
                 })
@@ -358,8 +372,10 @@ pub fn file_columns(
     let windows = rows.len().saturating_sub(WINDOW - 1);
     let skip = warmup.min(windows);
     let staples = staple_embedding(rows);
-    let scores: Vec<Vec<f64>> =
-        columns.iter().map(|column| column.scores(rows, &staples)).collect();
+    let scores: Vec<Vec<f64>> = columns
+        .iter()
+        .map(|column| column.scores(rows, &staples))
+        .collect();
     let magnitude: Vec<f64> = rows
         .iter()
         .map(|row| (row[0] * row[0] + row[1] * row[1] + row[2] * row[2]).sqrt())
@@ -419,40 +435,45 @@ pub fn extra_columns(
         offset += file.retained_rows;
     }
     let table = DftTable::default();
-    jobs.into_par_iter().try_for_each(|(file, offset, bis, rnd)| {
-        let rows = read_rows(&input_root.join(&file.path))?;
-        ensure!(
-            rows.len() == file.finite_samples,
-            "file {} finite rows {} differ from admitted {}",
-            file.id,
-            rows.len(),
-            file.finite_samples
-        );
-        let windows = rows.len().saturating_sub(WINDOW - 1);
-        ensure!(
-            windows == file.scored_rows && windows - warmup.min(windows) == file.retained_rows,
-            "file {} window count {windows} differs from scored {} and retained {}",
-            file.id,
-            file.scored_rows,
-            file.retained_rows
-        );
-        let columns = file_columns(&rows, warmup, controls, &table);
-        for (position, &value) in columns.dbdt.iter().enumerate() {
+    jobs.into_par_iter()
+        .try_for_each(|(file, offset, bis, rnd)| {
+            let rows = read_rows(&input_root.join(&file.path))?;
             ensure!(
-                value == data.dbdt[offset + position],
-                "file {} row {position} dbdt misaligned with the prepared dataset",
+                rows.len() == file.finite_samples,
+                "file {} finite rows {} differ from admitted {}",
+                file.id,
+                rows.len(),
+                file.finite_samples
+            );
+            let windows = rows.len().saturating_sub(WINDOW - 1);
+            ensure!(
+                windows == file.scored_rows && windows - warmup.min(windows) == file.retained_rows,
+                "file {} window count {windows} differs from scored {} and retained {}",
+                file.id,
+                file.scored_rows,
+                file.retained_rows
+            );
+            let columns = file_columns(&rows, warmup, controls, &table);
+            for (position, &value) in columns.dbdt.iter().enumerate() {
+                ensure!(
+                    value == data.dbdt[offset + position],
+                    "file {} row {position} dbdt misaligned with the prepared dataset",
+                    file.id
+                );
+            }
+            ensure!(
+                columns
+                    .bispectrum
+                    .iter()
+                    .chain(&columns.random)
+                    .all(|value| value.is_finite()),
+                "file {} produced a nonfinite extra feature",
                 file.id
             );
-        }
-        ensure!(
-            columns.bispectrum.iter().chain(&columns.random).all(|value| value.is_finite()),
-            "file {} produced a nonfinite extra feature",
-            file.id
-        );
-        bis.copy_from_slice(&columns.bispectrum);
-        rnd.copy_from_slice(&columns.random);
-        Ok(())
-    })?;
+            bis.copy_from_slice(&columns.bispectrum);
+            rnd.copy_from_slice(&columns.random);
+            Ok(())
+        })?;
     Ok(ExtraColumns { bispectrum, random })
 }
 
@@ -514,9 +535,7 @@ mod tests {
                 b12.1,
             ]);
         }
-        out.into_iter()
-            .map(|v| f64::from(signed_log(v)))
-            .collect()
+        out.into_iter().map(|v| f64::from(signed_log(v))).collect()
     }
 
     #[test]
@@ -543,7 +562,10 @@ mod tests {
             for entry in 0..BISPECTRUM_PER_CHANNEL {
                 let index = channel * BISPECTRUM_PER_CHANNEL + entry;
                 // The mean-power terms are shift invariant too; every entry matches.
-                assert!((a[index] - b[index]).abs() < 1e-3, "channel {channel} entry {entry}");
+                assert!(
+                    (a[index] - b[index]).abs() < 1e-3,
+                    "channel {channel} entry {entry}"
+                );
             }
         }
     }
@@ -569,10 +591,16 @@ mod tests {
     fn relabeled_and_twist_controls_are_seeded_and_differ_by_seed() {
         let relabeled = relabeled_cubic_tensors(&[1000, 1001, 1002]);
         assert!(relabeled.iter().all(|tensor| tensor.term_count() == 1848));
-        assert_eq!(relabeled[0].terms(), relabeled_cubic_tensors(&[1000])[0].terms());
+        assert_eq!(
+            relabeled[0].terms(),
+            relabeled_cubic_tensors(&[1000])[0].terms()
+        );
         let twists = alternative_twist_tensors(&[1000, 1001]);
         assert_ne!(twists[0].terms(), twists[1].terms());
-        assert_eq!(twists[1].terms(), alternative_twist_tensors(&[1001])[0].terms());
+        assert_eq!(
+            twists[1].terms(),
+            alternative_twist_tensors(&[1001])[0].terms()
+        );
     }
 
     #[test]
@@ -593,7 +621,8 @@ mod tests {
         let direct = bispectrum_window(&rows[12..12 + WINDOW], &table);
         let position = 12 - 10;
         assert_eq!(
-            &columns.bispectrum[position * BISPECTRUM_FEATURES..(position + 1) * BISPECTRUM_FEATURES],
+            &columns.bispectrum
+                [position * BISPECTRUM_FEATURES..(position + 1) * BISPECTRUM_FEATURES],
             &direct
         );
         let staples = staple_embedding(&rows);
@@ -618,28 +647,54 @@ mod tests {
     #[test]
     fn curvature_statistics_vanish_on_windows_linear_in_every_channel() {
         let rows = radial_rows(12, 2.0);
-        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
+        for column in [
+            ControlColumn::ParityCurvature,
+            ControlColumn::SecondDifferenceEnergy,
+        ] {
             let scores = statistics_of(&column, &rows);
             assert_eq!(scores.len(), rows.len() - 5);
-            assert!(scores.iter().all(|&score| score.abs() < 1e-20), "{scores:?}");
+            assert!(
+                scores.iter().all(|&score| score.abs() < 1e-20),
+                "{scores:?}"
+            );
         }
         let bent: Vec<[f64; 3]> = (0..12)
             .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
             .collect();
-        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
-            assert!(statistics_of(&column, &bent).iter().all(|&score| score > 1e-6));
+        for column in [
+            ControlColumn::ParityCurvature,
+            ControlColumn::SecondDifferenceEnergy,
+        ] {
+            assert!(
+                statistics_of(&column, &bent)
+                    .iter()
+                    .all(|&score| score > 1e-6)
+            );
         }
     }
 
     #[test]
     fn curvature_statistics_are_invariant_under_scaling_the_rows() {
         let rows = window(5);
-        let scaled: Vec<[f64; 3]> =
-            rows.iter().map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5]).collect();
-        for column in [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy] {
-            let (base, large) = (statistics_of(&column, &rows), statistics_of(&column, &scaled));
+        let scaled: Vec<[f64; 3]> = rows
+            .iter()
+            .map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5])
+            .collect();
+        for column in [
+            ControlColumn::ParityCurvature,
+            ControlColumn::SecondDifferenceEnergy,
+        ] {
+            let (base, large) = (
+                statistics_of(&column, &rows),
+                statistics_of(&column, &scaled),
+            );
             assert_eq!(base.len(), 1);
-            assert!((base[0] - large[0]).abs() <= 1e-12 * base[0], "{} vs {}", base[0], large[0]);
+            assert!(
+                (base[0] - large[0]).abs() <= 1e-12 * base[0],
+                "{} vs {}",
+                base[0],
+                large[0]
+            );
         }
     }
 
@@ -680,7 +735,10 @@ mod tests {
         assert_eq!(stencil_energy(&channels, 0, &PARITY_STENCIL, 3), 0.0);
         // A second difference of the alternation is 4 (1, 4, -6, 2) up to sign, of squared
         // norm 16 * 57, at each of the four placements.
-        assert_eq!(stencil_energy(&channels, 0, &SECOND_DIFFERENCE_STENCIL, 4), 4.0 * 912.0);
+        assert_eq!(
+            stencil_energy(&channels, 0, &SECOND_DIFFERENCE_STENCIL, 4),
+            4.0 * 912.0
+        );
     }
 
     #[test]
@@ -695,7 +753,10 @@ mod tests {
         for rows in [&straight, &accelerating] {
             let scores = statistics_of(&ControlColumn::IncrementWedge, rows);
             assert_eq!(scores.len(), rows.len() - 5);
-            assert!(scores.iter().all(|&score| score.abs() < 1e-12), "{scores:?}");
+            assert!(
+                scores.iter().all(|&score| score.abs() < 1e-12),
+                "{scores:?}"
+            );
         }
         let bent: Vec<[f64; 3]> = (0..12)
             .map(|t| [1.0 + 0.5 * (t * t) as f64, 2.0, -1.0 + 0.25 * t as f64])
@@ -718,15 +779,29 @@ mod tests {
         // (2, 0, -2, 0), (-2, 3, 4, 3), (0, -3, 1, 0) and (12, 0, 0, 8). Consecutive pairs span
         // the squared areas 38 * 8 - 100 = 204, 8 * 38 - 144 = 160, 38 * 10 - 25 = 355 and
         // 10 * 208 - 0 = 2080. The mean squared staple norm is 226.
-        let areas: f64 = [204.0_f64, 160.0, 355.0, 2080.0].iter().map(|area| area.sqrt()).sum();
+        let areas: f64 = [204.0_f64, 160.0, 355.0, 2080.0]
+            .iter()
+            .map(|area| area.sqrt())
+            .sum();
         let expected = areas / 226.0;
         let wedge = statistics_of(&ControlColumn::IncrementWedge, &rows);
         assert_eq!(wedge.len(), 1);
-        assert!((wedge[0] - expected).abs() < 1e-12, "{} vs {expected}", wedge[0]);
-        let scaled: Vec<[f64; 3]> =
-            rows.iter().map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5]).collect();
+        assert!(
+            (wedge[0] - expected).abs() < 1e-12,
+            "{} vs {expected}",
+            wedge[0]
+        );
+        let scaled: Vec<[f64; 3]> = rows
+            .iter()
+            .map(|row| [row[0] * 7.5, row[1] * 7.5, row[2] * 7.5])
+            .collect();
         let large = statistics_of(&ControlColumn::IncrementWedge, &scaled);
-        assert!((large[0] - wedge[0]).abs() <= 1e-12 * wedge[0], "{} vs {}", large[0], wedge[0]);
+        assert!(
+            (large[0] - wedge[0]).abs() <= 1e-12 * wedge[0],
+            "{} vs {}",
+            large[0],
+            wedge[0]
+        );
     }
 
     #[test]
@@ -737,7 +812,10 @@ mod tests {
                 [3.0 + (0.3 * t).sin(), 1.0 + (0.7 * t).cos(), 0.5 + 0.01 * t]
             })
             .collect();
-        let controls = [ControlColumn::ParityCurvature, ControlColumn::SecondDifferenceEnergy];
+        let controls = [
+            ControlColumn::ParityCurvature,
+            ControlColumn::SecondDifferenceEnergy,
+        ];
         let table = DftTable::default();
         let columns = file_columns(&rows, 10, &controls, &table);
         let retained = rows.len() - 5 - 10;
@@ -762,7 +840,11 @@ mod tests {
                 let scores = statistics_of(column, &ramp);
                 assert_eq!(scores.len(), ramp.len() - 5);
                 assert!(scores.iter().all(|&score| score < 1e-12), "{scores:?}");
-                assert!(statistics_of(column, &bent).iter().all(|&score| score > 1e-6));
+                assert!(
+                    statistics_of(column, &bent)
+                        .iter()
+                        .all(|&score| score > 1e-6)
+                );
             }
         }
     }

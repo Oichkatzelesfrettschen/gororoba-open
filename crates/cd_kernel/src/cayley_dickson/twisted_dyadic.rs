@@ -170,7 +170,11 @@ impl TwistedDyadicSchedule {
     /// Precomputes left multiplication by `y` for repeated application.
     pub fn left_operator(&self, y: &[f64]) -> TwistedLeftOperator<'_> {
         let n = self.dim;
-        assert_eq!(y.len(), n, "operand length must equal the schedule dimension");
+        assert_eq!(
+            y.len(),
+            n,
+            "operand length must equal the schedule dimension"
+        );
         // The 1/dim scale is applied after the second transform, as in `mul_into`:
         // scaling the cached transform first underflows a subnormal coefficient
         // that the product with x would bring back into the normal range.
@@ -384,7 +388,9 @@ pub fn search_twist(dim: usize, restarts: usize, seed: u64) -> (usize, u64, u64,
         c
     };
     let alternate = |eta: &[i32], rng: &mut dyn FnMut() -> u64, iters: usize| {
-        let mut delta: Vec<i32> = (0..dim).map(|_| if rng() & 1 == 1 { -1 } else { 1 }).collect();
+        let mut delta: Vec<i32> = (0..dim)
+            .map(|_| if rng() & 1 == 1 { -1 } else { 1 })
+            .collect();
         let mut best: Option<(usize, Vec<i32>, Vec<i32>)> = None;
         for _ in 0..iters {
             let eps: Vec<i32> = (0..dim)
@@ -415,7 +421,9 @@ pub fn search_twist(dim: usize, restarts: usize, seed: u64) -> (usize, u64, u64,
         let mut eta: Vec<i32> = if r == 0 {
             vec![1; dim]
         } else {
-            (0..dim).map(|_| if next() & 1 == 1 { -1 } else { 1 }).collect()
+            (0..dim)
+                .map(|_| if next() & 1 == 1 { -1 } else { 1 })
+                .collect()
         };
         let mut cur = alternate(&eta, &mut next, 60);
         let mut improved = true;
@@ -478,8 +486,12 @@ mod tests {
         for schedule in [sedenion_schedule(), trigintaduonion_schedule()] {
             let n = schedule.dim();
             for _ in 0..128 {
-                let a: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
-                let b: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+                let a: Vec<f64> = (0..n)
+                    .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                    .collect();
+                let b: Vec<f64> = (0..n)
+                    .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                    .collect();
                 assert_eq!(schedule.mul(&a, &b), cd_multiply(&a, &b));
             }
         }
@@ -575,7 +587,10 @@ mod tests {
         // corrections can leave different.
         for k in 0..n {
             for v in [got[k], lanes[k]] {
-                assert!(v.to_bits() == want[k].to_bits() || (v == 0.0 && want[k] == 0.0), "row {k}");
+                assert!(
+                    v.to_bits() == want[k].to_bits() || (v == 0.0 && want[k] == 0.0),
+                    "row {k}"
+                );
             }
         }
     }
@@ -604,13 +619,23 @@ mod tests {
             for (j, v) in vecs.iter().enumerate() {
                 let want = op.apply(v);
                 for (k, w) in want.iter().enumerate() {
-                    assert_eq!(out[k * lanes + j].to_bits(), w.to_bits(), "lane {j}, row {k}, {n}D");
+                    assert_eq!(
+                        out[k * lanes + j].to_bits(),
+                        w.to_bits(),
+                        "lane {j}, row {k}, {n}D"
+                    );
                 }
             }
-            let yi: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
-            let xi: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+            let yi: Vec<f64> = (0..n)
+                .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                .collect();
+            let xi: Vec<f64> = (0..n)
+                .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                .collect();
             let mut out1 = vec![0.0; n];
-            schedule.left_operator(&yi).apply_lanes_into(&xi, 1, &mut out1);
+            schedule
+                .left_operator(&yi)
+                .apply_lanes_into(&xi, 1, &mut out1);
             assert_eq!(out1, cd_multiply(&yi, &xi));
         }
     }
@@ -636,7 +661,9 @@ mod tests {
         for schedule in schedules_16_32_64() {
             let n = schedule.dim();
             for _ in 0..16 {
-                let y: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-8i32..=8))).collect();
+                let y: Vec<f64> = (0..n)
+                    .map(|_| f64::from(rng.random_range(-8i32..=8)))
+                    .collect();
                 let rows = 8;
                 let xs: Vec<f64> = (0..n * rows)
                     .map(|_| f64::from(rng.random_range(-8i32..=8)))
@@ -662,7 +689,9 @@ mod tests {
         for schedule in schedules_16_32_64() {
             let n = schedule.dim();
             for _ in 0..3 {
-                let mut y: Vec<f64> = (0..n).map(|_| f64::from(rng.random_range(-4i32..=4))).collect();
+                let mut y: Vec<f64> = (0..n)
+                    .map(|_| f64::from(rng.random_range(-4i32..=4)))
+                    .collect();
                 y[0] = 0.0;
                 let norm: f64 = y.iter().map(|v| v * v).sum();
                 let l = schedule.left_operator(&y).matrix();
@@ -709,7 +738,10 @@ mod tests {
         }
         let mut rng = StdRng::seed_from_u64(0x612);
         for _ in 0..4 {
-            let xs: Vec<f64> = slice.iter().map(|_| f64::from(rng.random_range(-3i32..=3))).collect();
+            let xs: Vec<f64> = slice
+                .iter()
+                .map(|_| f64::from(rng.random_range(-3i32..=3)))
+                .collect();
             let t = f64::from(rng.random_range(-3i32..=3));
             let r2: f64 = xs.iter().map(|v| v * v).sum();
             let mut y = vec![0.0; n];
@@ -728,7 +760,11 @@ mod tests {
             for i in 0..n {
                 for jj in 0..n {
                     let id = if i == jj { r2 + t * t } else { 0.0 };
-                    assert_eq!(gram[i * n + jj], id + 2.0 * t * k[i * n + jj], "Gram ({i}, {jj})");
+                    assert_eq!(
+                        gram[i * n + jj],
+                        id + 2.0 * t * k[i * n + jj],
+                        "Gram ({i}, {jj})"
+                    );
                 }
             }
             let k3 = matmul(&matmul(&k, &k, n), &k, n);

@@ -178,9 +178,21 @@ mod tests {
     #[test]
     fn conjugation_matches_exact_matrices_modulo_phase() {
         for frame in FRAMES {
-            assert!(equal_mod_phase(product(product(H, matrix(frame)), H), matrix(frame.through_h()), 2));
-            assert!(equal_mod_phase(product(product(S, matrix(frame)), SD), matrix(frame.through_s()), 1));
-            assert!(equal_mod_phase(product(product(SD, matrix(frame)), S), matrix(frame.through_s_dagger()), 1));
+            assert!(equal_mod_phase(
+                product(product(H, matrix(frame)), H),
+                matrix(frame.through_h()),
+                2
+            ));
+            assert!(equal_mod_phase(
+                product(product(S, matrix(frame)), SD),
+                matrix(frame.through_s()),
+                1
+            ));
+            assert!(equal_mod_phase(
+                product(product(SD, matrix(frame)), S),
+                matrix(frame.through_s_dagger()),
+                1
+            ));
         }
     }
 
@@ -188,7 +200,11 @@ mod tests {
     fn composition_matches_matrix_product_modulo_phase() {
         for before in FRAMES {
             for after in FRAMES {
-                assert!(equal_mod_phase(product(matrix(after), matrix(before)), matrix(before.then(after)), 1));
+                assert!(equal_mod_phase(
+                    product(matrix(after), matrix(before)),
+                    matrix(before.then(after)),
+                    1
+                ));
             }
             assert_eq!(before.then(before), PauliFrame::default());
         }
