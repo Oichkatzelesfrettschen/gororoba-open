@@ -70,6 +70,9 @@ pub struct CatalogNuisanceModel {
 pub struct NuisanceEffectReport {
     pub dataset: String,
     pub row_count: usize,
+    /// Rows without a nuisance term that other rows of the dataset hold; their residuals stay undefined.
+    #[serde(default)]
+    pub incomplete_row_count: usize,
     pub nuisance_term_count: usize,
     pub feature_r2: Vec<f64>,
     pub mean_removed_energy: f64,
@@ -126,13 +129,36 @@ pub fn encode_dictionary_value(dictionary: &[String], value: &str) -> f64 {
         .unwrap_or(-1.0)
 }
 
-/// Count pipe-separated tokens such as MAST filter lists.
-pub fn pipe_count(value: &str) -> f64 {
-    let count = value
-        .split('|')
-        .filter(|token| !token.trim().is_empty())
-        .count();
-    count as f64
+/// The filters of one observation: MAST joins them with a semicolon.
+pub fn filter_count(filters: &str) -> f64 {
+    filters
+        .split([';', '|'])
+        .filter(|name| !name.trim().is_empty())
+        .count() as f64
+}
+
+/// The rows of a dataset that hold each feature the dataset has, with their positions in the input.
+///
+/// A feature that no row holds is absent from the dataset and becomes a constant 0. A row that lacks a feature other
+/// rows hold is left out: any value in its place would set a bound of the column and split the rows by completeness.
+pub fn complete_rows(table: &[Vec<Option<f64>>]) -> (Vec<usize>, Vec<Vec<f64>>) {
+    let held = |value: &Option<f64>| value.is_some_and(f64::is_finite);
+    let width = table.iter().map(Vec::len).max().unwrap_or(0);
+    let present: Vec<bool> = (0..width)
+        .map(|column| table.iter().any(|row| row.get(column).is_some_and(held)))
+        .collect();
+    table
+        .iter()
+        .enumerate()
+        .filter(|(_, row)| (0..width).all(|c| !present[c] || row.get(c).is_some_and(held)))
+        .map(|(index, row)| {
+            let values = (0..width)
+                .map(|c| row.get(c).copied().flatten().filter(|v| v.is_finite()))
+                .map(|value| value.unwrap_or(0.0))
+                .collect();
+            (index, values)
+        })
+        .unzip()
 }
 
 fn parse_catalog_feature_row_value(value: Value) -> Result<CatalogFeatureRow, serde_json::Error> {
@@ -179,4 +205,30 @@ fn parse_catalog_feature_row_value(value: Value) -> Result<CatalogFeatureRow, se
                 .collect()
         }),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{complete_rows, filter_count};
+
+    #[test]
+    fn a_row_without_a_feature_of_its_dataset_is_left_out() {
+        let table = vec![
+            vec![Some(1.0), None, Some(2022.0)],
+            vec![Some(2.0), None, None],
+            vec![Some(f64::NAN), None, Some(2023.0)],
+            vec![Some(4.0), None, Some(2024.0)],
+        ];
+        let (kept, rows) = complete_rows(&table);
+        assert_eq!(kept, [0, 3]);
+        assert_eq!(rows, [[1.0, 0.0, 2022.0], [4.0, 0.0, 2024.0]]);
+        assert_eq!(complete_rows(&[]), (Vec::new(), Vec::new()));
+    }
+
+    #[test]
+    fn a_semicolon_separates_filters() {
+        for (text, count) in [("F290LP;G395M", 2.0), ("F200W", 1.0), ("A|B|C", 3.0), ("", 0.0)] {
+            assert_eq!(filter_count(text), count, "{text}");
+        }
+    }
 }

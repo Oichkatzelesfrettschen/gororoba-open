@@ -20,9 +20,12 @@
 //!   multi-dataset-ultrametric --data-dir /path    # Custom data directory
 //!   multi-dataset-ultrametric --json              # JSON output
 
-use chrono::{DateTime, Datelike, Duration, NaiveDateTime, TimeZone, Utc};
+use chrono::Datelike;
 use clap::Parser;
-use data_core::{CatalogFeatureCube, parse_catalog_feature_cube_json};
+use data_core::{
+    CatalogFeatureCube, complete_rows, filter_count, parse::parse_release_time,
+    parse_catalog_feature_cube_json,
+};
 use rand::{SeedableRng, prelude::*};
 use rayon::prelude::*;
 use std::{
@@ -101,6 +104,11 @@ struct Args {
     /// BH-FDR adjusted p-values.
     #[arg(long)]
     explore: bool,
+
+    /// Test each distinct row of a dataset once: two equal rows make every triple isosceles, and the shuffle breaks
+    /// the repeats.
+    #[arg(long)]
+    distinct_rows: bool,
 
     /// Disable GPU acceleration (force CPU-only mode).
     #[arg(long)]
@@ -679,29 +687,6 @@ fn load_gaia(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     Some((rows, specs))
 }
 
-/// The instant of an ISO date, with or without an offset, or of a modified Julian date; None for any other text.
-fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
-    let value = value.trim();
-    if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
-        return Some(dt.with_timezone(&Utc));
-    }
-    if let Ok(dt) = NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S%.f") {
-        return Some(dt.and_utc());
-    }
-    let mjd = value.parse::<f64>().ok().filter(|day| day.is_finite())?;
-    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
-    let millis = (mjd * 86_400_000.0).round() as i64;
-    epoch.checked_add_signed(Duration::try_milliseconds(millis)?)
-}
-
-/// The filters of one observation: MAST joins them with a semicolon.
-fn filter_count(filters: &str) -> f64 {
-    filters
-        .split([';', '|'])
-        .filter(|name| !name.trim().is_empty())
-        .count() as f64
-}
-
 fn release_year_feature(value: &str) -> Option<f64> {
     parse_release_time(value).map(|dt| dt.year() as f64)
 }
@@ -1194,7 +1179,10 @@ fn run_standard(
                 continue;
             }
             match loader(dir) {
-                Some((data, specs)) => {
+                Some((mut data, specs)) => {
+                    if args.distinct_rows {
+                        keep_distinct_rows(&mut data);
+                    }
                     let r = run_test(name, &data, &specs, n_triples, args.n_permutations);
                     results.push(r);
                 }
@@ -1453,6 +1441,12 @@ fn write_csv(path: &Path, results: &[DatasetResult]) {
     eprintln!("Results written to {}", path.display());
 }
 
+/// Keep the first of each set of equal rows.
+fn keep_distinct_rows(data: &mut Vec<Vec<f64>>) {
+    let mut seen = std::collections::HashSet::new();
+    data.retain(|row| seen.insert(row.iter().map(|value| value.to_bits()).collect::<Vec<_>>()));
+}
+
 fn load_catalog_cube_datasets(
     cube_json: &Path,
     feature_mode: CatalogCubeFeatureMode,
@@ -1466,33 +1460,34 @@ fn load_catalog_cube_datasets(
 
     let mut datasets = Vec::new();
     for (dataset, rows) in grouped {
-        let mut matrix = Vec::new();
-        for row in rows {
-            let selected = match feature_mode {
-                CatalogCubeFeatureMode::Raw => &row.features,
-                CatalogCubeFeatureMode::Residualized => row
-                    .residualized_features
-                    .as_deref()
-                    .unwrap_or(&row.features),
-            };
-            if selected.is_empty() {
-                continue;
-            }
-            let mut values = selected
-                .iter()
-                .map(|value| finite_or_zero(*value))
-                .collect::<Vec<_>>();
-            values.push(finite_or_zero(row.ra_deg.unwrap_or(0.0)));
-            values.push(finite_or_zero(row.dec_deg.unwrap_or(0.0)));
-            values.push(
-                row.time_utc
-                    .as_deref()
-                    .and_then(release_year_feature)
-                    .unwrap_or(0.0),
+        let table: Vec<Vec<Option<f64>>> = rows
+            .iter()
+            .map(|row| {
+                let selected = match feature_mode {
+                    CatalogCubeFeatureMode::Raw => &row.features,
+                    CatalogCubeFeatureMode::Residualized => row
+                        .residualized_features
+                        .as_ref()
+                        .unwrap_or(&row.features),
+                };
+                let mut values: Vec<Option<f64>> = selected.iter().copied().map(Some).collect();
+                values.extend([
+                    row.ra_deg,
+                    row.dec_deg,
+                    row.time_utc.as_deref().and_then(release_year_feature),
+                    row.redshift,
+                    row.distance_proxy,
+                ]);
+                values
+            })
+            .collect();
+        let (kept, matrix) = complete_rows(&table);
+        if kept.len() < table.len() {
+            eprintln!(
+                "  {dataset} -- {} of {} rows lack a feature and are left out",
+                table.len() - kept.len(),
+                table.len()
             );
-            values.push(finite_or_zero(row.redshift.unwrap_or(0.0)));
-            values.push(finite_or_zero(row.distance_proxy.unwrap_or(0.0)));
-            matrix.push(values);
         }
         if matrix.len() < 10 {
             continue;
@@ -1531,14 +1526,9 @@ fn load_catalog_cube_datasets(
     Ok(datasets)
 }
 
-fn finite_or_zero(value: f64) -> f64 {
-    if value.is_finite() { value } else { 0.0 }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{filter_count, load_hst, load_jwst, parse_release_time};
-    use chrono::Datelike;
+    use super::{keep_distinct_rows, load_hst, load_jwst};
 
     #[test]
     fn an_observation_without_a_release_date_gives_no_row() {
@@ -1570,24 +1560,9 @@ mod tests {
     }
 
     #[test]
-    fn a_release_time_is_a_date_or_nothing() {
-        for text in ["2024-01-01T00:00:00", " 2024-01-01T00:00:00Z ", "60310"] {
-            assert_eq!(parse_release_time(text).expect(text).year(), 2024, "{text}");
-        }
-        for text in ["", "NaN", "inf", "-inf", "1e300", "TBD"] {
-            assert_eq!(parse_release_time(text), None, "{text}");
-        }
-    }
-
-    #[test]
-    fn a_semicolon_separates_filters() {
-        for (text, count) in [
-            ("F290LP;G395M", 2.0),
-            ("F200W", 1.0),
-            ("A|B|C", 3.0),
-            ("", 0.0),
-        ] {
-            assert_eq!(filter_count(text), count, "{text}");
-        }
+    fn equal_rows_count_once() {
+        let mut data = vec![vec![1.0, 2.0], vec![3.0, 4.0], vec![1.0, 2.0], vec![1.0, 4.0]];
+        keep_distinct_rows(&mut data);
+        assert_eq!(data, [[1.0, 2.0], [3.0, 4.0], [1.0, 4.0]]);
     }
 }

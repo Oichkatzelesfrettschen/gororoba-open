@@ -62,7 +62,8 @@ pub mod time_bounds;
 pub use catalog_feature_cube::{
     CatalogFeatureChannel, CatalogFeatureCube, CatalogFeatureCubeManifest, CatalogFeatureRow,
     CatalogNuisanceModel, NuisanceEffectReport, ResidualizedCatalogFeatureCube,
-    encode_dictionary_value, parse_catalog_feature_cube_json, pipe_count, stable_dictionary,
+    complete_rows, encode_dictionary_value, filter_count, parse_catalog_feature_cube_json,
+    stable_dictionary,
 };
 #[cfg(feature = "fetch")]
 pub use download_stack::{

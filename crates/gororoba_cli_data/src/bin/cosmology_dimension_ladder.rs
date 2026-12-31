@@ -9,13 +9,16 @@ use algebra_analysis::{
 };
 use anyhow::{Context, Result, anyhow, bail};
 use cd_kernel::cayley_dickson::{cd_associator_norm, cd_basis_mul_sign, cd_norm_sq};
-use chrono::{DateTime, Duration, TimeZone, Utc};
 use clap::Parser;
 use cosmology_core::euclid_morphology::{
     read_euclid_physical_measurements, read_euclid_visual_morphology,
 };
 use csv::{ReaderBuilder, Writer};
-use data_core::catalogs::jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv};
+use data_core::{
+    catalogs::jwst::{JwstPublicObservation, parse_jwst_public_metadata_csv},
+    filter_count,
+    parse::parse_release_time,
+};
 use fitsio::{FitsFile, hdu::HduInfo};
 use serde::{Deserialize, Serialize};
 use stats_core::ultrametric::local::local_ultrametricity_test_nd;
@@ -609,7 +612,7 @@ fn load_jwst_metadata_dataset() -> Result<DatasetCloud> {
         bail!("JWST metadata yielded zero rows");
     }
 
-    let points = rows.into_iter().map(jwst_point).collect();
+    let points = rows.into_iter().filter_map(jwst_point).collect();
 
     Ok(DatasetCloud {
         dataset_id: "jwst_public_metadata".to_string(),
@@ -818,43 +821,19 @@ fn local_gradient(data: &[f32], nx: usize, ny: usize, x: usize, y: usize, x_axis
     (data[next_idx] as f64 - data[prev_idx] as f64) * 0.5
 }
 
-fn jwst_point(row: JwstPublicObservation) -> Vec<f64> {
-    vec![
+/// The features of one observation; None for a planned one, which has no release date.
+fn jwst_point(row: JwstPublicObservation) -> Option<Vec<f64>> {
+    let release = parse_release_time(&row.t_obs_release)?;
+    Some(vec![
         wrap_ra(row.s_ra),
         row.s_dec / 90.0,
-        release_scalar(&row.t_obs_release),
+        release.timestamp_millis() as f64 / 86_400_000.0 / 20_000.0,
         stable_token_value(&row.proposal_id),
         filter_count(&row.filters),
         stable_token_value(&row.instrument_name),
         stable_token_value(&row.dataproduct_type),
-        row.calib_level.parse::<f64>().unwrap_or(0.0),
-    ]
-}
-
-fn release_scalar(text: &str) -> f64 {
-    parse_release_time(text)
-        .map(|dt| dt.timestamp_millis() as f64 / 86_400_000.0 / 20_000.0)
-        .unwrap_or(0.0)
-}
-
-fn parse_release_time(value: &str) -> Option<DateTime<Utc>> {
-    if value.trim().is_empty() {
-        return None;
-    }
-    if let Ok(dt) = DateTime::parse_from_rfc3339(value) {
-        return Some(dt.with_timezone(&Utc));
-    }
-    let mjd = value.trim().parse::<f64>().ok()?;
-    let epoch = Utc.with_ymd_and_hms(1858, 11, 17, 0, 0, 0).single()?;
-    let millis = (mjd * 86_400_000.0).round() as i64;
-    Some(epoch + Duration::milliseconds(millis))
-}
-
-fn filter_count(filters: &str) -> f64 {
-    filters
-        .split('|')
-        .filter(|token| !token.trim().is_empty())
-        .count() as f64
+        row.calib_level.parse::<f64>().ok()?,
+    ])
 }
 
 fn stable_token_value(text: &str) -> f64 {
