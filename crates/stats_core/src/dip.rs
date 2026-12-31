@@ -22,7 +22,7 @@
 //! - Hartigan, P. M. (1985). Algorithm AS 217: Computation of the dip statistic.
 //!   Journal of the Royal Statistical Society C, 34(3), 320-325.
 //! - The envelope scan follows the corrected AS 217 reference used by
-//!   Maechler, Lu, Urlus and Kolyvakis in https://github.com/RUrlus/diptest.
+//!   Maechler, Lu, Urlus and Kolyvakis in <https://github.com/RUrlus/diptest>.
 
 use rand::RngExt;
 use rand_chacha::ChaCha8Rng;
