@@ -25,7 +25,7 @@ use clap::Parser;
 use std::path::PathBuf;
 
 use cosmology_core::distances::{comoving_distance, planck2018, radec_to_cartesian};
-use data_core::catalogs::{chime::parse_chime_csv, gwtc::parse_gwtc3_csv};
+use data_core::catalogs::{chime::parse_chime_csv_with_required_columns, gwtc::parse_gwtc3_csv};
 use gororoba_cli_physics::frb_distances::{DmExcessColumn, load_frb_distances};
 use rand::{RngExt, SeedableRng, seq::SliceRandom};
 use rand_chacha::ChaCha8Rng;
@@ -113,7 +113,7 @@ fn sample_by_catalog(catalogs: &[Vec<Place>], max: usize, rng: &mut ChaCha8Rng) 
         .collect();
     // The places that the division leaves go to the largest remainders.
     let mut order: Vec<usize> = (0..catalogs.len())
-        .filter(|&i| quotas[i] < catalogs[i].len())
+        .filter(|&i| quotas[i] == max * catalogs[i].len() / total)
         .collect();
     order.sort_by_key(|&i| std::cmp::Reverse(max * catalogs[i].len() % total));
     let left = max.saturating_sub(quotas.iter().sum());
@@ -214,14 +214,15 @@ fn main() -> anyhow::Result<()> {
         sample.invalid_sky_position,
         sample.nonpositive_cosmic_dm
     );
-    let repeaters: HashMap<String, String> = parse_chime_csv(&cli.frbs)?
-        .into_iter()
-        .filter(|e| !matches!(e.repeater_name.trim(), "" | "-9999"))
-        .map(|e| (e.tns_name, e.repeater_name))
-        .collect();
+    let repeaters: HashMap<String, String> =
+        parse_chime_csv_with_required_columns(&cli.frbs, &["tns_name", "repeater_name"])?
+            .into_iter()
+            .filter(|e| !matches!(e.repeater_name.trim(), "" | "-9999"))
+            .map(|e| (e.tns_name, e.repeater_name))
+            .collect();
     anyhow::ensure!(
-        cli.every_burst || sample.distances.iter().any(|p| !p.name.trim().is_empty()),
-        "the burst table names no source"
+        cli.every_burst || sample.distances.iter().all(|p| !p.name.trim().is_empty()),
+        "a burst without a name"
     );
     let mut seen = HashSet::new();
     let mut redshifts = Vec::new();
@@ -335,6 +336,20 @@ mod tests {
         assert_eq!(counts(300, &mut rng), (297, 3));
         assert_eq!(counts(20, &mut rng), (19, 1));
         assert_eq!(counts(5000, &mut rng), (3000, 35));
+        // A catalog raised to one place takes no second one from its remainder.
+        let sizes = |lengths: &[usize], max| {
+            let catalogs: Vec<_> = lengths.iter().map(|&n| places(n, 5, |_, _| 1.0)).collect();
+            let drawn = sample_by_catalog(&catalogs, max, &mut ChaCha8Rng::seed_from_u64(6));
+            drawn.iter().map(Vec::len).collect::<Vec<_>>()
+        };
+        assert_eq!(sizes(&[100, 100, 2, 2], 101), [50, 49, 1, 1]);
+        assert_eq!(sizes(&[33, 27, 18], 4), [2, 1, 1]);
+    }
+
+    #[test]
+    fn a_name_is_a_seed() {
+        assert_eq!(seed_of("GW150914").unwrap()[..9], *b"GW150914 ");
+        assert!(seed_of("").is_err() && seed_of(&"x".repeat(33)).is_err());
     }
 
     #[test]

@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn tied_scores_are_centered() {
-        // Nine zeros in ten leave the scores of the ranks a mean of about 0.1.
+        // Nine zeros in ten leave the scores of the ranks a mean of about 0.05.
         let cols = table(2, |rng| [0, 1].map(|_| f64::from(rng.random_bool(0.1))));
         let null = CopulaNull::new(&cols, N, 2, None);
         for scores in null.scores.chunks_exact(N) {
@@ -271,7 +271,7 @@ mod tests {
         });
         assert!(blurred >= 50);
         // Two groups of two groups that overlap.
-        let [shuffled, _, blurred] = rejected("overlapping hierarchy", |seed| {
+        let [shuffled, copula, blurred] = rejected("overlapping hierarchy", |seed| {
             table(seed, |rng| {
                 let sign = |rng: &mut ChaCha8Rng| if rng.random_bool(0.5) { 1.0 } else { -1.0 };
                 let (outer, inner) = (sign(rng), 0.5 * sign(rng));
@@ -281,7 +281,8 @@ mod tests {
                 ]
             })
         });
-        assert!(shuffled >= 50 && blurred <= 20);
+        // The copula is rejected too, so the correlation of the columns does not explain the excess.
+        assert!(shuffled >= 50 && copula >= 50 && blurred <= 20);
     }
 
     #[test]
@@ -301,6 +302,26 @@ mod tests {
             })
         });
         assert!(copula <= 9 && blurred <= 9);
+        // A correlation lowers the fraction, which the one-sided test passes over, so the draws are read as well.
+        let cols = table(3, |rng| {
+            let x = normal(rng);
+            [x, 0.8 * x + 0.6 * normal(rng)]
+        });
+        let correlation = |cols: &[f64]| {
+            let null = CopulaNull::new(cols, N, 2, None);
+            null.factor[2]
+        };
+        let expected = correlation(&cols);
+        assert!((expected - 0.8).abs() < 0.06, "{expected}");
+        for bandwidth in [None, Some(0.25 * reference_bandwidth(N, 2))] {
+            let null = CopulaNull::new(&cols, N, 2, bandwidth);
+            let mut rng = ChaCha8Rng::seed_from_u64(6);
+            let mean = (0..50)
+                .map(|_| correlation(&null.sample(&mut rng)))
+                .sum::<f64>()
+                / 50.0;
+            assert!((mean - expected).abs() < 0.02, "{mean} for {expected}");
+        }
     }
 
     #[test]

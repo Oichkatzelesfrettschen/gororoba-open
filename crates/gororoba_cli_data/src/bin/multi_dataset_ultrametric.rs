@@ -110,8 +110,8 @@ struct Args {
     distinct_rows: bool,
 
     /// Compare every attribute subset with three nulls on the CPU: shuffled columns, a Gaussian copula, and the normal
-    /// scores of the data blurred at a quarter of the reference bandwidth. The last one keeps smooth dependence of any
-    /// shape, so an excess over it comes from groups narrower than the blur.
+    /// scores of the data blurred at a quarter of the reference bandwidth. The last one keeps structure wider
+    /// than the blur: narrow groups and thin curves exceed it, and a hierarchy of overlapping groups seldom does.
     #[arg(long, conflicts_with_all = ["explore", "json", "distinct_rows", "catalog_cube_json"])]
     dependence_nulls: bool,
 
@@ -478,13 +478,17 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     if !path.exists() {
         return None;
     }
-    let events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
+    let events = data_core::catalogs::chime::parse_chime_csv_with_required_columns(
+        &path,
+        &["tns_name", "repeater_name"],
+    )
+    .expect("a burst table with the names of its sources");
     // The bursts of a repeater share its position and nearly its dispersion measure, and the sub-bursts of an event share
     // both, so each source gives its first complete row. Repeated rows alone raise the fraction above that of shuffled
     // columns.
     assert!(
-        events.is_empty() || events.iter().any(|e| !e.tns_name.trim().is_empty()),
-        "the burst table names no source"
+        events.iter().all(|e| !e.tns_name.trim().is_empty()),
+        "a burst without a name"
     );
     let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
@@ -668,6 +672,7 @@ fn load_pantheon(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         if ![s.z_cmb, s.mu, s.x1, s.c].iter().all(|v| v.is_finite()) {
             continue;
         }
+        assert!(!s.cid.trim().is_empty(), "a supernova without a name");
         if s.z_cmb < 0.01 || !seen.insert(s.cid.trim()) {
             continue;
         }

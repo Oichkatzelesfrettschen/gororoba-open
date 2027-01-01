@@ -57,7 +57,7 @@ fn tree(case: Case, rng: &mut ChaCha8Rng) -> Vec<f64> {
 /// Excess over shuffled columns and over the blurred scores.
 fn excess(case: Case, seed: u64) -> [f64; 2] {
     let Case { n, d, .. } = case;
-    let cols = tree(case, &mut ChaCha8Rng::seed_from_u64(seed));
+    let cols = tree(case, &mut ChaCha8Rng::seed_from_u64((1 << 40) + seed));
     let blurred = CopulaNull::new(&cols, n, d, Some(0.25 * reference_bandwidth(n, d)));
     let over = |draw: &mut dyn FnMut(&mut ChaCha8Rng) -> Vec<f64>| {
         let c = compare_with_null(&cols, (n, d), TRIPLES, DRAWS, seed, draw);
