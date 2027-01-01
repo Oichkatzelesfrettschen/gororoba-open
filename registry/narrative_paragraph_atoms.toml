@@ -20204,13 +20204,13 @@ paragraph_index = 6
 line_start = 19
 line_end = 26
 paragraph_kind = "prose"
-text = "1. The densest component is K_{2,2,...,2}, with an exact heat kernel (C-931). 2. The spectral dimension d_s(t) of the densest component rises to one peak and falls to 0 without a plateau (C-922), so the 2 -> 4 flow of Calcagni does not come from that component (C-923 refuted). The sparser components are unmeasured. 3. The binary entropy bridge has the ceiling ln(2)/(pi*sqrt(3)) for every input (C-928) and selects no Immirzi branch (C-925 refuted). 4. The least gap ratio over the components of one N is 2/n for every N >= 32 (proof in Section 4), so the sparse components form no expander family."
-text_sha256 = "52118a245b2c11f4f52fa76324065a98a3c080124a4920eceaa1fef4a7b4c647"
+text = "1. The densest component is K_{2,2,...,2}, with an exact heat kernel (C-931). 2. The spectral dimension d_s(t) of the densest component rises to one peak and falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2 -> 4 flow of Calcagni does not come from that component (C-923 refuted). The sparser components are unmeasured. 3. The binary entropy bridge has the ceiling ln(2)/(pi*sqrt(3)) for every input (C-928) and selects no Immirzi branch (C-925 refuted). 4. The least gap ratio over the components of one N is 2/n for every N >= 32 (proof in Section 4), so the sparse components form no expander family."
+text_sha256 = "a19fb4c5eda63c5b949660906e5783740981761d510201b3d47c0d7f9cba60b7"
 claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "1", "2", "3", "32", "4", "922", "923", "925", "928", "931"]
-key_tokens = ["Calcagni", "Immirzi", "K_", "Section", "are", "binary", "branch", "bridge", "ceiling", "come", "component", "components", "d_s", "densest", "dimension", "does", "entropy", "every", "exact", "expander", "falls", "family", "flow", "form"]
+numeric_constants = ["0", "1", "2", "3", "32", "4", "512", "922", "923", "925", "928", "931"]
+key_tokens = ["Calcagni", "Immirzi", "K_", "Partial", "Section", "are", "binary", "branch", "bridge", "ceiling", "come", "component", "components", "d_s", "densest", "dimension", "does", "entropy", "every", "exact", "expander", "falls", "family", "flow"]
 
 [[paragraph]]
 id = "NPA-001189"
@@ -21938,13 +21938,13 @@ paragraph_index = 108
 line_start = 392
 line_end = 392
 paragraph_kind = "heading"
-text = "### 11.2 Thawing EOS Verification (C-932)"
-text_sha256 = "c6ac1a9836071febbccdb2417bc2ca38b80b9885d2a1e9d54fa7c9aba29a19aa"
+text = "### 11.2 Properties of the Thawing Formula (C-932, refuted as a model)"
+text_sha256 = "c9644e9cb7652d90c6b81430062f07fb6b78d4869fffbbc8b9ce6e222e5ab292"
 claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["11.2", "932"]
-key_tokens = ["EOS", "Thawing", "Verification"]
+key_tokens = ["Formula", "Properties", "Thawing", "model", "refuted"]
 
 [[paragraph]]
 id = "NPA-001291"
@@ -21955,13 +21955,13 @@ paragraph_index = 109
 line_start = 394
 line_end = 396
 paragraph_kind = "prose"
-text = "The dark energy equation of state w(z) = -1 + beta * d_s(t(z)) has been formally verified in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v` (theory: `proofs/theories/DarkEnergyEOS.v`). Five theorems are kernel-checked:"
-text_sha256 = "08eae0bf8ccae8c6fd31c171d7bc57683ca0cacf0ad4fb424c10b021a3006fb0"
+text = "Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are checked in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v` (theory: `proofs/theories/DarkEnergyEOS.v`). Five theorems are kernel-checked:"
+text_sha256 = "8e71a5fd30df8b296541cbc1f60de75fd04278a677cb72e0014c54c22c988cdc"
 claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["1", "9.1"]
-key_tokens = ["C932_OrthoplexThawing", "DarkEnergyEOS", "Five", "Rocq", "are", "been", "beta", "checked", "d_s", "dark", "energy", "equation", "formally", "has", "kernel", "proofs", "state", "theorems", "theories", "theory", "verified", "via"]
+key_tokens = ["C932_OrthoplexThawing", "DarkEnergyEOS", "Five", "Rocq", "are", "beta", "checked", "d_s", "formula", "kernel", "proofs", "properties", "theorems", "theories", "theory", "verified", "via"]
 
 [[paragraph]]
 id = "NPA-001292"

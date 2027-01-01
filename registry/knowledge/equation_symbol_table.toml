@@ -4,7 +4,7 @@
 [equation_symbol_table]
 updated = "deterministic"
 authoritative = true
-symbol_count = 935
+symbol_count = 938
 
 [[symbol]]
 id = "SYM-0001"
@@ -35,21 +35,21 @@ example_equation_ids = ["EQA2-00005", "EQA2-00010", "EQA2-00013", "EQA2-00017", 
 
 [[symbol]]
 id = "SYM-0004"
+symbol = "N"
+normalized_symbol = "n"
+category = "scalar_variable"
+usage_count = 34
+source_uids = ["ART-005", "DRN-004", "RN-026", "RN-032", "RN-036"]
+example_equation_ids = ["EQA2-00074", "EQA2-00075", "EQA2-00076", "EQA2-00077", "EQA2-00078", "EQA2-00166", "EQA2-00167", "EQA2-00169", "EQA2-00170", "EQA2-00256", "EQA2-00259", "EQA2-00307"]
+
+[[symbol]]
+id = "SYM-0005"
 symbol = "of"
 normalized_symbol = "of"
 category = "identifier"
 usage_count = 34
 source_uids = ["ART-001", "ART-005", "DRN-001", "DRN-016", "DRN-017", "DRN-019", "RN-026", "RN-034", "RN-035", "RN-036"]
 example_equation_ids = ["EQA2-00003", "EQA2-00004", "EQA2-00005", "EQA2-00010", "EQA2-00025", "EQA2-00044", "EQA2-00076", "EQA2-00105", "EQA2-00199", "EQA2-00231", "EQA2-00250", "EQA2-00255"]
-
-[[symbol]]
-id = "SYM-0005"
-symbol = "N"
-normalized_symbol = "n"
-category = "scalar_variable"
-usage_count = 33
-source_uids = ["ART-005", "DRN-004", "RN-026", "RN-032", "RN-036"]
-example_equation_ids = ["EQA2-00074", "EQA2-00075", "EQA2-00076", "EQA2-00077", "EQA2-00078", "EQA2-00166", "EQA2-00167", "EQA2-00169", "EQA2-00170", "EQA2-00256", "EQA2-00259", "EQA2-00307"]
 
 [[symbol]]
 id = "SYM-0006"
@@ -440,15 +440,6 @@ example_equation_ids = ["EQA2-00282", "EQA2-00283", "EQA2-00284", "EQA2-00313", 
 
 [[symbol]]
 id = "SYM-0049"
-symbol = "has"
-normalized_symbol = "has"
-category = "identifier"
-usage_count = 10
-source_uids = ["RN-036", "RN-038"]
-example_equation_ids = ["EQA2-00407", "EQA2-00412", "EQA2-00413", "EQA2-00414", "EQA2-00429", "EQA2-00431", "EQA2-00443", "EQA2-00455", "EQA2-00460", "EQA2-00469"]
-
-[[symbol]]
-id = "SYM-0050"
 symbol = "m_3"
 normalized_symbol = "m_3"
 category = "indexed_symbol"
@@ -457,7 +448,7 @@ source_uids = ["ART-001", "ART-003", "ART-007"]
 example_equation_ids = ["EQA2-00020", "EQA2-00021", "EQA2-00022", "EQA2-00025", "EQA2-00026", "EQA2-00027", "EQA2-00034", "EQA2-00040", "EQA2-00059", "EQA2-00086"]
 
 [[symbol]]
-id = "SYM-0051"
+id = "SYM-0050"
 symbol = "O"
 normalized_symbol = "o"
 category = "scalar_variable"
@@ -466,7 +457,7 @@ source_uids = ["ART-001", "ART-007", "DRN-006", "RN-029", "RN-032"]
 example_equation_ids = ["EQA2-00007", "EQA2-00014", "EQA2-00016", "EQA2-00081", "EQA2-00083", "EQA2-00173", "EQA2-00174", "EQA2-00278", "EQA2-00306", "EQA2-00307"]
 
 [[symbol]]
-id = "SYM-0052"
+id = "SYM-0051"
 symbol = "Omega"
 normalized_symbol = "omega"
 category = "identifier"
@@ -475,13 +466,22 @@ source_uids = ["RN-030", "RN-034", "RN-035"]
 example_equation_ids = ["EQA2-00296", "EQA2-00298", "EQA2-00300", "EQA2-00363", "EQA2-00364", "EQA2-00365", "EQA2-00376", "EQA2-00377", "EQA2-00378", "EQA2-00379"]
 
 [[symbol]]
-id = "SYM-0053"
+id = "SYM-0052"
 symbol = "text"
 normalized_symbol = "text"
 category = "identifier"
 usage_count = 10
 source_uids = ["DRN-017", "RN-029", "RN-030", "RN-033"]
 example_equation_ids = ["EQA2-00224", "EQA2-00271", "EQA2-00272", "EQA2-00284", "EQA2-00331", "EQA2-00332", "EQA2-00333", "EQA2-00335", "EQA2-00336", "EQA2-00337"]
+
+[[symbol]]
+id = "SYM-0053"
+symbol = "has"
+normalized_symbol = "has"
+category = "identifier"
+usage_count = 9
+source_uids = ["RN-036", "RN-038"]
+example_equation_ids = ["EQA2-00407", "EQA2-00412", "EQA2-00413", "EQA2-00414", "EQA2-00429", "EQA2-00431", "EQA2-00443", "EQA2-00455", "EQA2-00469"]
 
 [[symbol]]
 id = "SYM-0054"
@@ -737,6 +737,15 @@ example_equation_ids = ["EQA2-00021", "EQA2-00022", "EQA2-00190", "EQA2-00193", 
 
 [[symbol]]
 id = "SYM-0082"
+symbol = "are"
+normalized_symbol = "are"
+category = "identifier"
+usage_count = 6
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00417", "EQA2-00433", "EQA2-00436", "EQA2-00448", "EQA2-00453", "EQA2-00460"]
+
+[[symbol]]
+id = "SYM-0083"
 symbol = "class"
 normalized_symbol = "class"
 category = "identifier"
@@ -745,7 +754,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00407", "EQA2-00412", "EQA2-00413", "EQA2-00414", "EQA2-00431", "EQA2-00432"]
 
 [[symbol]]
-id = "SYM-0083"
+id = "SYM-0084"
 symbol = "E7"
 normalized_symbol = "e7"
 category = "identifier"
@@ -754,7 +763,7 @@ source_uids = ["RN-030", "RN-034"]
 example_equation_ids = ["EQA2-00284", "EQA2-00285", "EQA2-00303", "EQA2-00354", "EQA2-00356", "EQA2-00357"]
 
 [[symbol]]
-id = "SYM-0084"
+id = "SYM-0085"
 symbol = "e_j"
 normalized_symbol = "e_j"
 category = "indexed_symbol"
@@ -763,7 +772,7 @@ source_uids = ["ART-001", "DRN-006"]
 example_equation_ids = ["EQA2-00023", "EQA2-00025", "EQA2-00026", "EQA2-00030", "EQA2-00038", "EQA2-00173"]
 
 [[symbol]]
-id = "SYM-0085"
+id = "SYM-0086"
 symbol = "e_k"
 normalized_symbol = "e_k"
 category = "indexed_symbol"
@@ -772,7 +781,7 @@ source_uids = ["ART-001", "DRN-006"]
 example_equation_ids = ["EQA2-00023", "EQA2-00025", "EQA2-00026", "EQA2-00030", "EQA2-00038", "EQA2-00173"]
 
 [[symbol]]
-id = "SYM-0086"
+id = "SYM-0087"
 symbol = "epsilon"
 normalized_symbol = "epsilon"
 category = "identifier"
@@ -781,7 +790,7 @@ source_uids = ["ART-003", "DRN-017", "RN-036"]
 example_equation_ids = ["EQA2-00049", "EQA2-00233", "EQA2-00234", "EQA2-00236", "EQA2-00238", "EQA2-00399"]
 
 [[symbol]]
-id = "SYM-0087"
+id = "SYM-0088"
 symbol = "f_i"
 normalized_symbol = "f_i"
 category = "indexed_symbol"
@@ -790,7 +799,7 @@ source_uids = ["DRN-004", "DRN-015", "RN-029"]
 example_equation_ids = ["EQA2-00139", "EQA2-00140", "EQA2-00142", "EQA2-00191", "EQA2-00192", "EQA2-00273"]
 
 [[symbol]]
-id = "SYM-0088"
+id = "SYM-0089"
 symbol = "G"
 normalized_symbol = "g"
 category = "scalar_variable"
@@ -799,7 +808,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00309", "EQA2-00310", "EQA2-00313", "EQA2-00314", "EQA2-00327", "EQA2-00328"]
 
 [[symbol]]
-id = "SYM-0089"
+id = "SYM-0090"
 symbol = "int"
 normalized_symbol = "int"
 category = "operator_or_function"
@@ -808,7 +817,7 @@ source_uids = ["RN-033", "RN-035"]
 example_equation_ids = ["EQA2-00309", "EQA2-00310", "EQA2-00313", "EQA2-00314", "EQA2-00376", "EQA2-00378"]
 
 [[symbol]]
-id = "SYM-0090"
+id = "SYM-0091"
 symbol = "mathcal"
 normalized_symbol = "mathcal"
 category = "identifier"
@@ -817,7 +826,7 @@ source_uids = ["ART-002", "ART-009", "RN-033"]
 example_equation_ids = ["EQA2-00048", "EQA2-00090", "EQA2-00313", "EQA2-00314", "EQA2-00316", "EQA2-00317"]
 
 [[symbol]]
-id = "SYM-0091"
+id = "SYM-0092"
 symbol = "on"
 normalized_symbol = "on"
 category = "identifier"
@@ -826,7 +835,16 @@ source_uids = ["DRN-003", "DRN-015", "RN-036"]
 example_equation_ids = ["EQA2-00132", "EQA2-00192", "EQA2-00407", "EQA2-00425", "EQA2-00436", "EQA2-00466"]
 
 [[symbol]]
-id = "SYM-0092"
+id = "SYM-0093"
+symbol = "one"
+normalized_symbol = "one"
+category = "identifier"
+usage_count = 6
+source_uids = ["DRN-003", "RN-036"]
+example_equation_ids = ["EQA2-00137", "EQA2-00391", "EQA2-00392", "EQA2-00426", "EQA2-00429", "EQA2-00457"]
+
+[[symbol]]
+id = "SYM-0094"
 symbol = "P_"
 normalized_symbol = "p_"
 category = "indexed_symbol"
@@ -835,7 +853,7 @@ source_uids = ["DRN-017", "RN-030", "RN-034"]
 example_equation_ids = ["EQA2-00239", "EQA2-00284", "EQA2-00303", "EQA2-00354", "EQA2-00356", "EQA2-00357"]
 
 [[symbol]]
-id = "SYM-0093"
+id = "SYM-0095"
 symbol = "S_"
 normalized_symbol = "s_"
 category = "indexed_symbol"
@@ -844,7 +862,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00309", "EQA2-00310", "EQA2-00311", "EQA2-00313", "EQA2-00314", "EQA2-00320"]
 
 [[symbol]]
-id = "SYM-0094"
+id = "SYM-0096"
 symbol = "sum"
 normalized_symbol = "sum"
 category = "operator_or_function"
@@ -853,7 +871,7 @@ source_uids = ["ART-004", "DRN-015", "RN-030", "RN-036"]
 example_equation_ids = ["EQA2-00063", "EQA2-00196", "EQA2-00197", "EQA2-00284", "EQA2-00435", "EQA2-00447"]
 
 [[symbol]]
-id = "SYM-0095"
+id = "SYM-0097"
 symbol = "alpha_"
 normalized_symbol = "alpha_"
 category = "indexed_symbol"
@@ -862,16 +880,7 @@ source_uids = ["ART-001", "RN-034"]
 example_equation_ids = ["EQA2-00036", "EQA2-00038", "EQA2-00039", "EQA2-00358", "EQA2-00359"]
 
 [[symbol]]
-id = "SYM-0096"
-symbol = "are"
-normalized_symbol = "are"
-category = "identifier"
-usage_count = 5
-source_uids = ["RN-036"]
-example_equation_ids = ["EQA2-00417", "EQA2-00433", "EQA2-00436", "EQA2-00448", "EQA2-00453"]
-
-[[symbol]]
-id = "SYM-0097"
+id = "SYM-0098"
 symbol = "At"
 normalized_symbol = "at"
 category = "identifier"
@@ -880,7 +889,7 @@ source_uids = ["DRN-018", "RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00251", "EQA2-00447", "EQA2-00452", "EQA2-00475", "EQA2-00476"]
 
 [[symbol]]
-id = "SYM-0098"
+id = "SYM-0099"
 symbol = "b_1"
 normalized_symbol = "b_1"
 category = "indexed_symbol"
@@ -889,7 +898,7 @@ source_uids = ["RN-030", "RN-035"]
 example_equation_ids = ["EQA2-00297", "EQA2-00299", "EQA2-00380", "EQA2-00381", "EQA2-00386"]
 
 [[symbol]]
-id = "SYM-0099"
+id = "SYM-0100"
 symbol = "beta_1"
 normalized_symbol = "beta_1"
 category = "indexed_symbol"
@@ -898,7 +907,7 @@ source_uids = ["ART-003", "ART-009"]
 example_equation_ids = ["EQA2-00052", "EQA2-00055", "EQA2-00058", "EQA2-00093", "EQA2-00096"]
 
 [[symbol]]
-id = "SYM-0100"
+id = "SYM-0101"
 symbol = "E"
 normalized_symbol = "e"
 category = "scalar_variable"
@@ -907,7 +916,7 @@ source_uids = ["DRN-001", "DRN-003", "DRN-015", "RN-030", "RN-034"]
 example_equation_ids = ["EQA2-00113", "EQA2-00137", "EQA2-00193", "EQA2-00301", "EQA2-00372"]
 
 [[symbol]]
-id = "SYM-0101"
+id = "SYM-0102"
 symbol = "F0"
 normalized_symbol = "f0"
 category = "identifier"
@@ -916,7 +925,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00145", "EQA2-00147", "EQA2-00151", "EQA2-00154", "EQA2-00158"]
 
 [[symbol]]
-id = "SYM-0102"
+id = "SYM-0103"
 symbol = "g_"
 normalized_symbol = "g_"
 category = "indexed_symbol"
@@ -925,7 +934,7 @@ source_uids = ["RN-033", "RN-034"]
 example_equation_ids = ["EQA2-00327", "EQA2-00328", "EQA2-00346", "EQA2-00364", "EQA2-00365"]
 
 [[symbol]]
-id = "SYM-0103"
+id = "SYM-0104"
 symbol = "gives"
 normalized_symbol = "gives"
 category = "identifier"
@@ -934,7 +943,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00427", "EQA2-00433", "EQA2-00435", "EQA2-00465", "EQA2-00466"]
 
 [[symbol]]
-id = "SYM-0104"
+id = "SYM-0105"
 symbol = "imbalance"
 normalized_symbol = "imbalance"
 category = "identifier"
@@ -943,7 +952,7 @@ source_uids = ["DRN-001", "DRN-002", "DRN-003", "RN-036"]
 example_equation_ids = ["EQA2-00104", "EQA2-00120", "EQA2-00121", "EQA2-00128", "EQA2-00403"]
 
 [[symbol]]
-id = "SYM-0105"
+id = "SYM-0106"
 symbol = "j"
 normalized_symbol = "j"
 category = "scalar_variable"
@@ -952,7 +961,7 @@ source_uids = ["ART-004", "DRN-006", "RN-027", "RN-034"]
 example_equation_ids = ["EQA2-00068", "EQA2-00173", "EQA2-00268", "EQA2-00269", "EQA2-00362"]
 
 [[symbol]]
-id = "SYM-0106"
+id = "SYM-0107"
 symbol = "L"
 normalized_symbol = "l"
 category = "scalar_variable"
@@ -961,7 +970,7 @@ source_uids = ["RN-033", "RN-036"]
 example_equation_ids = ["EQA2-00313", "EQA2-00314", "EQA2-00441", "EQA2-00442", "EQA2-00455"]
 
 [[symbol]]
-id = "SYM-0107"
+id = "SYM-0108"
 symbol = "least"
 normalized_symbol = "least"
 category = "identifier"
@@ -970,7 +979,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00392", "EQA2-00413", "EQA2-00434", "EQA2-00435", "EQA2-00436"]
 
 [[symbol]]
-id = "SYM-0108"
+id = "SYM-0109"
 symbol = "Matter"
 normalized_symbol = "matter"
 category = "identifier"
@@ -979,7 +988,7 @@ source_uids = ["DRN-017", "RN-033"]
 example_equation_ids = ["EQA2-00233", "EQA2-00327", "EQA2-00328", "EQA2-00335", "EQA2-00336"]
 
 [[symbol]]
-id = "SYM-0109"
+id = "SYM-0110"
 symbol = "model"
 normalized_symbol = "model"
 category = "identifier"
@@ -988,22 +997,13 @@ source_uids = ["DRN-003", "DRN-016", "DRN-018", "DRN-019", "RN-036"]
 example_equation_ids = ["EQA2-00131", "EQA2-00218", "EQA2-00251", "EQA2-00255", "EQA2-00464"]
 
 [[symbol]]
-id = "SYM-0110"
+id = "SYM-0111"
 symbol = "Ny"
 normalized_symbol = "ny"
 category = "identifier"
 usage_count = 5
 source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00148", "EQA2-00154", "EQA2-00156", "EQA2-00157", "EQA2-00158"]
-
-[[symbol]]
-id = "SYM-0111"
-symbol = "one"
-normalized_symbol = "one"
-category = "identifier"
-usage_count = 5
-source_uids = ["DRN-003", "RN-036"]
-example_equation_ids = ["EQA2-00137", "EQA2-00392", "EQA2-00426", "EQA2-00429", "EQA2-00457"]
 
 [[symbol]]
 id = "SYM-0112"
@@ -1556,15 +1556,6 @@ example_equation_ids = ["EQA2-00449", "EQA2-00450", "EQA2-00451"]
 
 [[symbol]]
 id = "SYM-0173"
-symbol = "energy"
-normalized_symbol = "energy"
-category = "identifier"
-usage_count = 3
-source_uids = ["ART-009", "DRN-001", "RN-036"]
-example_equation_ids = ["EQA2-00099", "EQA2-00102", "EQA2-00460"]
-
-[[symbol]]
-id = "SYM-0174"
 symbol = "exact"
 normalized_symbol = "exact"
 category = "identifier"
@@ -1573,7 +1564,7 @@ source_uids = ["DRN-018", "DRN-019"]
 example_equation_ids = ["EQA2-00253", "EQA2-00254", "EQA2-00255"]
 
 [[symbol]]
-id = "SYM-0175"
+id = "SYM-0174"
 symbol = "F_4"
 normalized_symbol = "f_4"
 category = "indexed_symbol"
@@ -1582,7 +1573,7 @@ source_uids = ["ART-004"]
 example_equation_ids = ["EQA2-00062", "EQA2-00066", "EQA2-00067"]
 
 [[symbol]]
-id = "SYM-0176"
+id = "SYM-0175"
 symbol = "free"
 normalized_symbol = "free"
 category = "identifier"
@@ -1591,7 +1582,7 @@ source_uids = ["DRN-015", "RN-036"]
 example_equation_ids = ["EQA2-00197", "EQA2-00461", "EQA2-00462"]
 
 [[symbol]]
-id = "SYM-0177"
+id = "SYM-0176"
 symbol = "gave"
 normalized_symbol = "gave"
 category = "identifier"
@@ -1600,7 +1591,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00462", "EQA2-00463", "EQA2-00464"]
 
 [[symbol]]
-id = "SYM-0178"
+id = "SYM-0177"
 symbol = "group"
 normalized_symbol = "group"
 category = "identifier"
@@ -1609,7 +1600,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00004", "EQA2-00005", "EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0179"
+id = "SYM-0178"
 symbol = "hat"
 normalized_symbol = "hat"
 category = "identifier"
@@ -1618,7 +1609,7 @@ source_uids = ["RN-030", "RN-034"]
 example_equation_ids = ["EQA2-00284", "EQA2-00356", "EQA2-00357"]
 
 [[symbol]]
-id = "SYM-0180"
+id = "SYM-0179"
 symbol = "have"
 normalized_symbol = "have"
 category = "identifier"
@@ -1627,7 +1618,7 @@ source_uids = ["ART-001", "RN-036"]
 example_equation_ids = ["EQA2-00044", "EQA2-00437", "EQA2-00446"]
 
 [[symbol]]
-id = "SYM-0181"
+id = "SYM-0180"
 symbol = "ijk"
 normalized_symbol = "ijk"
 category = "identifier"
@@ -1636,7 +1627,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00036", "EQA2-00038", "EQA2-00039"]
 
 [[symbol]]
-id = "SYM-0182"
+id = "SYM-0181"
 symbol = "In"
 normalized_symbol = "in"
 category = "identifier"
@@ -1645,7 +1636,7 @@ source_uids = ["DRN-016", "RN-035"]
 example_equation_ids = ["EQA2-00211", "EQA2-00218", "EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0183"
+id = "SYM-0182"
 symbol = "integral"
 normalized_symbol = "integral"
 category = "identifier"
@@ -1654,7 +1645,7 @@ source_uids = ["DRN-001", "DRN-015", "RN-035"]
 example_equation_ids = ["EQA2-00105", "EQA2-00193", "EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0184"
+id = "SYM-0183"
 symbol = "K_2"
 normalized_symbol = "k_2"
 category = "indexed_symbol"
@@ -1663,7 +1654,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00419", "EQA2-00420", "EQA2-00434"]
 
 [[symbol]]
-id = "SYM-0185"
+id = "SYM-0184"
 symbol = "k_n"
 normalized_symbol = "k_n"
 category = "indexed_symbol"
@@ -1672,7 +1663,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470", "EQA2-00471", "EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0186"
+id = "SYM-0185"
 symbol = "label"
 normalized_symbol = "label"
 category = "identifier"
@@ -1681,7 +1672,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00414", "EQA2-00432", "EQA2-00433"]
 
 [[symbol]]
-id = "SYM-0187"
+id = "SYM-0186"
 symbol = "law"
 normalized_symbol = "law"
 category = "identifier"
@@ -1690,7 +1681,7 @@ source_uids = ["DRN-018", "DRN-019", "RN-035"]
 example_equation_ids = ["EQA2-00252", "EQA2-00255", "EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0188"
+id = "SYM-0187"
 symbol = "left"
 normalized_symbol = "left"
 category = "identifier"
@@ -1699,7 +1690,7 @@ source_uids = ["RN-030", "RN-033"]
 example_equation_ids = ["EQA2-00284", "EQA2-00313", "EQA2-00314"]
 
 [[symbol]]
-id = "SYM-0189"
+id = "SYM-0188"
 symbol = "low"
 normalized_symbol = "low"
 category = "identifier"
@@ -1708,7 +1699,7 @@ source_uids = ["DRN-002", "RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00121", "EQA2-00429", "EQA2-00468"]
 
 [[symbol]]
-id = "SYM-0190"
+id = "SYM-0189"
 symbol = "NFW"
 normalized_symbol = "nfw"
 category = "constant_or_group"
@@ -1717,7 +1708,7 @@ source_uids = ["DRN-018", "RN-038"]
 example_equation_ids = ["EQA2-00251", "EQA2-00474", "EQA2-00475"]
 
 [[symbol]]
-id = "SYM-0191"
+id = "SYM-0190"
 symbol = "no"
 normalized_symbol = "no"
 category = "identifier"
@@ -1726,7 +1717,7 @@ source_uids = ["RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00403", "EQA2-00454", "EQA2-00469"]
 
 [[symbol]]
-id = "SYM-0192"
+id = "SYM-0191"
 symbol = "nodes"
 normalized_symbol = "nodes"
 category = "identifier"
@@ -1735,7 +1726,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00389", "EQA2-00408", "EQA2-00417"]
 
 [[symbol]]
-id = "SYM-0193"
+id = "SYM-0192"
 symbol = "other"
 normalized_symbol = "other"
 category = "identifier"
@@ -1744,7 +1735,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00413", "EQA2-00427", "EQA2-00433"]
 
 [[symbol]]
-id = "SYM-0194"
+id = "SYM-0193"
 symbol = "P"
 normalized_symbol = "p"
 category = "scalar_variable"
@@ -1753,7 +1744,7 @@ source_uids = ["ART-007", "RN-036"]
 example_equation_ids = ["EQA2-00083", "EQA2-00416", "EQA2-00465"]
 
 [[symbol]]
-id = "SYM-0195"
+id = "SYM-0194"
 symbol = "pair"
 normalized_symbol = "pair"
 category = "identifier"
@@ -1762,7 +1753,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00426", "EQA2-00427", "EQA2-00429"]
 
 [[symbol]]
-id = "SYM-0196"
+id = "SYM-0195"
 symbol = "partial_t"
 normalized_symbol = "partial_t"
 category = "indexed_symbol"
@@ -1771,7 +1762,7 @@ source_uids = ["RN-034", "RN-035"]
 example_equation_ids = ["EQA2-00352", "EQA2-00353", "EQA2-00374"]
 
 [[symbol]]
-id = "SYM-0197"
+id = "SYM-0196"
 symbol = "parts"
 normalized_symbol = "parts"
 category = "identifier"
@@ -1780,7 +1771,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00435", "EQA2-00446", "EQA2-00455"]
 
 [[symbol]]
-id = "SYM-0198"
+id = "SYM-0197"
 symbol = "r_s"
 normalized_symbol = "r_s"
 category = "indexed_symbol"
@@ -1789,7 +1780,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470", "EQA2-00471", "EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0199"
+id = "SYM-0198"
 symbol = "ratio"
 normalized_symbol = "ratio"
 category = "identifier"
@@ -1798,7 +1789,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00392", "EQA2-00406", "EQA2-00437"]
 
 [[symbol]]
-id = "SYM-0200"
+id = "SYM-0199"
 symbol = "Re"
 normalized_symbol = "re"
 category = "identifier"
@@ -1807,7 +1798,7 @@ source_uids = ["DRN-002", "DRN-010", "RN-030"]
 example_equation_ids = ["EQA2-00118", "EQA2-00186", "EQA2-00291"]
 
 [[symbol]]
-id = "SYM-0201"
+id = "SYM-0200"
 symbol = "recovery"
 normalized_symbol = "recovery"
 category = "identifier"
@@ -1816,7 +1807,7 @@ source_uids = ["DRN-018", "DRN-019"]
 example_equation_ids = ["EQA2-00253", "EQA2-00254", "EQA2-00255"]
 
 [[symbol]]
-id = "SYM-0202"
+id = "SYM-0201"
 symbol = "right"
 normalized_symbol = "right"
 category = "identifier"
@@ -1825,7 +1816,7 @@ source_uids = ["RN-030", "RN-033"]
 example_equation_ids = ["EQA2-00284", "EQA2-00313", "EQA2-00314"]
 
 [[symbol]]
-id = "SYM-0203"
+id = "SYM-0202"
 symbol = "scale"
 normalized_symbol = "scale"
 category = "identifier"
@@ -1834,7 +1825,7 @@ source_uids = ["DRN-002", "DRN-004"]
 example_equation_ids = ["EQA2-00114", "EQA2-00115", "EQA2-00167"]
 
 [[symbol]]
-id = "SYM-0204"
+id = "SYM-0203"
 symbol = "Sedenion"
 normalized_symbol = "sedenion"
 category = "identifier"
@@ -1843,7 +1834,7 @@ source_uids = ["ART-001", "DRN-016", "DRN-017"]
 example_equation_ids = ["EQA2-00044", "EQA2-00211", "EQA2-00224"]
 
 [[symbol]]
-id = "SYM-0205"
+id = "SYM-0204"
 symbol = "standard"
 normalized_symbol = "standard"
 category = "identifier"
@@ -1852,7 +1843,7 @@ source_uids = ["DRN-016", "RN-038"]
 example_equation_ids = ["EQA2-00211", "EQA2-00474", "EQA2-00475"]
 
 [[symbol]]
-id = "SYM-0206"
+id = "SYM-0205"
 symbol = "steps"
 normalized_symbol = "steps"
 category = "identifier"
@@ -1861,7 +1852,7 @@ source_uids = ["DRN-003", "RN-036"]
 example_equation_ids = ["EQA2-00134", "EQA2-00135", "EQA2-00434"]
 
 [[symbol]]
-id = "SYM-0207"
+id = "SYM-0206"
 symbol = "table"
 normalized_symbol = "table"
 category = "identifier"
@@ -1870,7 +1861,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00415", "EQA2-00422", "EQA2-00439"]
 
 [[symbol]]
-id = "SYM-0208"
+id = "SYM-0207"
 symbol = "test"
 normalized_symbol = "test"
 category = "identifier"
@@ -1879,7 +1870,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00438", "EQA2-00463", "EQA2-00464"]
 
 [[symbol]]
-id = "SYM-0209"
+id = "SYM-0208"
 symbol = "toy"
 normalized_symbol = "toy"
 category = "identifier"
@@ -1888,7 +1879,7 @@ source_uids = ["DRN-016", "DRN-017"]
 example_equation_ids = ["EQA2-00199", "EQA2-00218", "EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0210"
+id = "SYM-0209"
 symbol = "uses"
 normalized_symbol = "uses"
 category = "identifier"
@@ -1897,7 +1888,7 @@ source_uids = ["ART-007", "DRN-015", "RN-038"]
 example_equation_ids = ["EQA2-00082", "EQA2-00191", "EQA2-00469"]
 
 [[symbol]]
-id = "SYM-0211"
+id = "SYM-0210"
 symbol = "values"
 normalized_symbol = "values"
 category = "identifier"
@@ -1906,7 +1897,7 @@ source_uids = ["DRN-001", "RN-036"]
 example_equation_ids = ["EQA2-00113", "EQA2-00441", "EQA2-00447"]
 
 [[symbol]]
-id = "SYM-0212"
+id = "SYM-0211"
 symbol = "vertices"
 normalized_symbol = "vertices"
 category = "identifier"
@@ -1915,7 +1906,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00449", "EQA2-00450", "EQA2-00451"]
 
 [[symbol]]
-id = "SYM-0213"
+id = "SYM-0212"
 symbol = "viscosity"
 normalized_symbol = "viscosity"
 category = "identifier"
@@ -1924,7 +1915,7 @@ source_uids = ["DRN-002", "DRN-010"]
 example_equation_ids = ["EQA2-00116", "EQA2-00119", "EQA2-00183"]
 
 [[symbol]]
-id = "SYM-0214"
+id = "SYM-0213"
 symbol = "w_i"
 normalized_symbol = "w_i"
 category = "indexed_symbol"
@@ -1933,7 +1924,7 @@ source_uids = ["DRN-003", "DRN-004", "DRN-015"]
 example_equation_ids = ["EQA2-00125", "EQA2-00141", "EQA2-00191"]
 
 [[symbol]]
-id = "SYM-0215"
+id = "SYM-0214"
 symbol = "warp"
 normalized_symbol = "warp"
 category = "identifier"
@@ -1942,7 +1933,7 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00282", "EQA2-00283", "EQA2-00284"]
 
 [[symbol]]
-id = "SYM-0216"
+id = "SYM-0215"
 symbol = "we"
 normalized_symbol = "we"
 category = "identifier"
@@ -1951,7 +1942,7 @@ source_uids = ["ART-001", "DRN-016"]
 example_equation_ids = ["EQA2-00005", "EQA2-00202", "EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0217"
+id = "SYM-0216"
 symbol = "zero"
 normalized_symbol = "zero"
 category = "identifier"
@@ -1960,7 +1951,7 @@ source_uids = ["RN-026", "RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00260", "EQA2-00394", "EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0218"
+id = "SYM-0217"
 symbol = "τ"
 normalized_symbol = "τ"
 category = "scalar_variable"
@@ -1969,7 +1960,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00123", "EQA2-00124", "EQA2-00133"]
 
 [[symbol]]
-id = "SYM-0219"
+id = "SYM-0218"
 symbol = "a_n"
 normalized_symbol = "a_n"
 category = "indexed_symbol"
@@ -1978,7 +1969,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470", "EQA2-00472"]
 
 [[symbol]]
-id = "SYM-0220"
+id = "SYM-0219"
 symbol = "ab"
 normalized_symbol = "ab"
 category = "identifier"
@@ -1987,7 +1978,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00318", "EQA2-00319"]
 
 [[symbol]]
-id = "SYM-0221"
+id = "SYM-0220"
 symbol = "alternative"
 normalized_symbol = "alternative"
 category = "identifier"
@@ -1996,7 +1987,7 @@ source_uids = ["DRN-007", "RN-036"]
 example_equation_ids = ["EQA2-00181", "EQA2-00424"]
 
 [[symbol]]
-id = "SYM-0222"
+id = "SYM-0221"
 symbol = "attractor"
 normalized_symbol = "attractor"
 category = "identifier"
@@ -2005,7 +1996,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00122", "EQA2-00128"]
 
 [[symbol]]
-id = "SYM-0223"
+id = "SYM-0222"
 symbol = "bar"
 normalized_symbol = "bar"
 category = "identifier"
@@ -2014,7 +2005,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00364", "EQA2-00365"]
 
 [[symbol]]
-id = "SYM-0224"
+id = "SYM-0223"
 symbol = "baseline"
 normalized_symbol = "baseline"
 category = "identifier"
@@ -2023,7 +2014,7 @@ source_uids = ["DRN-008", "DRN-018"]
 example_equation_ids = ["EQA2-00182", "EQA2-00251"]
 
 [[symbol]]
-id = "SYM-0225"
+id = "SYM-0224"
 symbol = "basis"
 normalized_symbol = "basis"
 category = "identifier"
@@ -2032,7 +2023,7 @@ source_uids = ["ART-001", "RN-036"]
 example_equation_ids = ["EQA2-00025", "EQA2-00425"]
 
 [[symbol]]
-id = "SYM-0226"
+id = "SYM-0225"
 symbol = "bc"
 normalized_symbol = "bc"
 category = "identifier"
@@ -2041,7 +2032,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00318", "EQA2-00319"]
 
 [[symbol]]
-id = "SYM-0227"
+id = "SYM-0226"
 symbol = "behavior"
 normalized_symbol = "behavior"
 category = "identifier"
@@ -2050,7 +2041,7 @@ source_uids = ["DRN-016", "DRN-017"]
 example_equation_ids = ["EQA2-00218", "EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0228"
+id = "SYM-0227"
 symbol = "bound"
 normalized_symbol = "bound"
 category = "identifier"
@@ -2059,7 +2050,7 @@ source_uids = ["DRN-010", "RN-036"]
 example_equation_ids = ["EQA2-00185", "EQA2-00397"]
 
 [[symbol]]
-id = "SYM-0229"
+id = "SYM-0228"
 symbol = "c_i"
 normalized_symbol = "c_i"
 category = "indexed_symbol"
@@ -2068,7 +2059,7 @@ source_uids = ["DRN-003", "DRN-004"]
 example_equation_ids = ["EQA2-00125", "EQA2-00140"]
 
 [[symbol]]
-id = "SYM-0230"
+id = "SYM-0229"
 symbol = "Calcagni"
 normalized_symbol = "calcagni"
 category = "identifier"
@@ -2077,7 +2068,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391", "EQA2-00393"]
 
 [[symbol]]
-id = "SYM-0231"
+id = "SYM-0230"
 symbol = "CD"
 normalized_symbol = "cd"
 category = "constant_or_group"
@@ -2086,7 +2077,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00403", "EQA2-00452"]
 
 [[symbol]]
-id = "SYM-0232"
+id = "SYM-0231"
 symbol = "ceiling"
 normalized_symbol = "ceiling"
 category = "identifier"
@@ -2095,7 +2086,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00454", "EQA2-00458"]
 
 [[symbol]]
-id = "SYM-0233"
+id = "SYM-0232"
 symbol = "Chapman"
 normalized_symbol = "chapman"
 category = "identifier"
@@ -2104,7 +2095,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00124", "EQA2-00133"]
 
 [[symbol]]
-id = "SYM-0234"
+id = "SYM-0233"
 symbol = "chi2"
 normalized_symbol = "chi2"
 category = "identifier"
@@ -2113,7 +2104,7 @@ source_uids = ["DRN-015", "RN-036"]
 example_equation_ids = ["EQA2-00195", "EQA2-00462"]
 
 [[symbol]]
-id = "SYM-0235"
+id = "SYM-0234"
 symbol = "circ"
 normalized_symbol = "circ"
 category = "identifier"
@@ -2122,7 +2113,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00021", "EQA2-00022"]
 
 [[symbol]]
-id = "SYM-0236"
+id = "SYM-0235"
 symbol = "Claim"
 normalized_symbol = "claim"
 category = "identifier"
@@ -2131,7 +2122,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00111", "EQA2-00112"]
 
 [[symbol]]
-id = "SYM-0237"
+id = "SYM-0236"
 symbol = "claims_tasks"
 normalized_symbol = "claims_tasks"
 category = "indexed_symbol"
@@ -2140,7 +2131,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00187", "EQA2-00188"]
 
 [[symbol]]
-id = "SYM-0238"
+id = "SYM-0237"
 symbol = "complete"
 normalized_symbol = "complete"
 category = "identifier"
@@ -2149,7 +2140,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00432", "EQA2-00453"]
 
 [[symbol]]
-id = "SYM-0239"
+id = "SYM-0238"
 symbol = "complex"
 normalized_symbol = "complex"
 category = "identifier"
@@ -2158,7 +2149,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00161", "EQA2-00168"]
 
 [[symbol]]
-id = "SYM-0240"
+id = "SYM-0239"
 symbol = "component"
 normalized_symbol = "component"
 category = "identifier"
@@ -2167,7 +2158,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00405", "EQA2-00412"]
 
 [[symbol]]
-id = "SYM-0241"
+id = "SYM-0240"
 symbol = "computed"
 normalized_symbol = "computed"
 category = "identifier"
@@ -2176,7 +2167,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00411", "EQA2-00438"]
 
 [[symbol]]
-id = "SYM-0242"
+id = "SYM-0241"
 symbol = "Configuration"
 normalized_symbol = "configuration"
 category = "identifier"
@@ -2185,7 +2176,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00134", "EQA2-00135"]
 
 [[symbol]]
-id = "SYM-0243"
+id = "SYM-0242"
 symbol = "Correlation"
 normalized_symbol = "correlation"
 category = "identifier"
@@ -2194,7 +2185,7 @@ source_uids = ["DRN-001", "DRN-003"]
 example_equation_ids = ["EQA2-00105", "EQA2-00130"]
 
 [[symbol]]
-id = "SYM-0244"
+id = "SYM-0243"
 symbol = "cross"
 normalized_symbol = "cross"
 category = "identifier"
@@ -2203,7 +2194,7 @@ source_uids = ["RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00390", "EQA2-00467"]
 
 [[symbol]]
-id = "SYM-0245"
+id = "SYM-0244"
 symbol = "CTASK"
 normalized_symbol = "ctask"
 category = "constant_or_group"
@@ -2212,7 +2203,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00187", "EQA2-00188"]
 
 [[symbol]]
-id = "SYM-0246"
+id = "SYM-0245"
 symbol = "damping"
 normalized_symbol = "damping"
 category = "identifier"
@@ -2221,16 +2212,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00163", "EQA2-00165"]
 
 [[symbol]]
-id = "SYM-0247"
-symbol = "dark"
-normalized_symbol = "dark"
-category = "identifier"
-usage_count = 2
-source_uids = ["RN-036"]
-example_equation_ids = ["EQA2-00460", "EQA2-00466"]
-
-[[symbol]]
-id = "SYM-0248"
+id = "SYM-0246"
 symbol = "Delta"
 normalized_symbol = "delta"
 category = "operator_or_function"
@@ -2239,7 +2221,7 @@ source_uids = ["DRN-004", "DRN-016"]
 example_equation_ids = ["EQA2-00160", "EQA2-00216"]
 
 [[symbol]]
-id = "SYM-0249"
+id = "SYM-0247"
 symbol = "direction"
 normalized_symbol = "direction"
 category = "identifier"
@@ -2248,7 +2230,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268", "EQA2-00269"]
 
 [[symbol]]
-id = "SYM-0250"
+id = "SYM-0248"
 symbol = "discrete"
 normalized_symbol = "discrete"
 category = "identifier"
@@ -2257,7 +2239,7 @@ source_uids = ["ART-009", "DRN-016"]
 example_equation_ids = ["EQA2-00099", "EQA2-00199"]
 
 [[symbol]]
-id = "SYM-0251"
+id = "SYM-0249"
 symbol = "distinct"
 normalized_symbol = "distinct"
 category = "identifier"
@@ -2266,7 +2248,7 @@ source_uids = ["ART-001", "RN-036"]
 example_equation_ids = ["EQA2-00005", "EQA2-00424"]
 
 [[symbol]]
-id = "SYM-0252"
+id = "SYM-0250"
 symbol = "distribution"
 normalized_symbol = "distribution"
 category = "identifier"
@@ -2275,7 +2257,7 @@ source_uids = ["ART-001", "DRN-003"]
 example_equation_ids = ["EQA2-00005", "EQA2-00125"]
 
 [[symbol]]
-id = "SYM-0253"
+id = "SYM-0251"
 symbol = "divisor"
 normalized_symbol = "divisor"
 category = "identifier"
@@ -2284,7 +2266,7 @@ source_uids = ["RN-036", "RN-038"]
 example_equation_ids = ["EQA2-00394", "EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0254"
+id = "SYM-0252"
 symbol = "does"
 normalized_symbol = "does"
 category = "identifier"
@@ -2293,7 +2275,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391", "EQA2-00393"]
 
 [[symbol]]
-id = "SYM-0255"
+id = "SYM-0253"
 symbol = "ds"
 normalized_symbol = "ds"
 category = "identifier"
@@ -2302,7 +2284,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00368", "EQA2-00369"]
 
 [[symbol]]
-id = "SYM-0256"
+id = "SYM-0254"
 symbol = "du"
 normalized_symbol = "du"
 category = "identifier"
@@ -2311,7 +2293,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00358", "EQA2-00359"]
 
 [[symbol]]
-id = "SYM-0257"
+id = "SYM-0255"
 symbol = "dV"
 normalized_symbol = "dv"
 category = "identifier"
@@ -2320,7 +2302,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376", "EQA2-00378"]
 
 [[symbol]]
-id = "SYM-0258"
+id = "SYM-0256"
 symbol = "dx"
 normalized_symbol = "dx"
 category = "identifier"
@@ -2329,7 +2311,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00114", "EQA2-00116"]
 
 [[symbol]]
-id = "SYM-0259"
+id = "SYM-0257"
 symbol = "dynamics"
 normalized_symbol = "dynamics"
 category = "identifier"
@@ -2338,7 +2320,7 @@ source_uids = ["ART-009", "DRN-016"]
 example_equation_ids = ["EQA2-00099", "EQA2-00218"]
 
 [[symbol]]
-id = "SYM-0260"
+id = "SYM-0258"
 symbol = "eff"
 normalized_symbol = "eff"
 category = "identifier"
@@ -2347,7 +2329,7 @@ source_uids = ["DRN-017", "RN-034"]
 example_equation_ids = ["EQA2-00225", "EQA2-00360"]
 
 [[symbol]]
-id = "SYM-0261"
+id = "SYM-0259"
 symbol = "effects"
 normalized_symbol = "effects"
 category = "identifier"
@@ -2356,7 +2338,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00120", "EQA2-00121"]
 
 [[symbol]]
-id = "SYM-0262"
+id = "SYM-0260"
 symbol = "EH"
 normalized_symbol = "eh"
 category = "constant_or_group"
@@ -2365,7 +2347,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00309", "EQA2-00310"]
 
 [[symbol]]
-id = "SYM-0263"
+id = "SYM-0261"
 symbol = "eigenvalues"
 normalized_symbol = "eigenvalues"
 category = "identifier"
@@ -2374,7 +2356,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00441", "EQA2-00446"]
 
 [[symbol]]
-id = "SYM-0264"
+id = "SYM-0262"
 symbol = "end"
 normalized_symbol = "end"
 category = "identifier"
@@ -2383,7 +2365,16 @@ source_uids = ["RN-034", "RN-036"]
 example_equation_ids = ["EQA2-00346", "EQA2-00444"]
 
 [[symbol]]
-id = "SYM-0265"
+id = "SYM-0263"
+symbol = "energy"
+normalized_symbol = "energy"
+category = "identifier"
+usage_count = 2
+source_uids = ["ART-009", "DRN-001"]
+example_equation_ids = ["EQA2-00099", "EQA2-00102"]
+
+[[symbol]]
+id = "SYM-0264"
 symbol = "Enskog"
 normalized_symbol = "enskog"
 category = "identifier"
@@ -2392,7 +2383,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00124", "EQA2-00133"]
 
 [[symbol]]
-id = "SYM-0266"
+id = "SYM-0265"
 symbol = "eq"
 normalized_symbol = "eq"
 category = "identifier"
@@ -2401,7 +2392,7 @@ source_uids = ["DRN-003", "RN-029"]
 example_equation_ids = ["EQA2-00125", "EQA2-00279"]
 
 [[symbol]]
-id = "SYM-0267"
+id = "SYM-0266"
 symbol = "equal"
 normalized_symbol = "equal"
 category = "identifier"
@@ -2410,7 +2401,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00413", "EQA2-00421"]
 
 [[symbol]]
-id = "SYM-0268"
+id = "SYM-0267"
 symbol = "Established"
 normalized_symbol = "established"
 category = "identifier"
@@ -2419,7 +2410,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00184", "EQA2-00185"]
 
 [[symbol]]
-id = "SYM-0269"
+id = "SYM-0268"
 symbol = "Every"
 normalized_symbol = "every"
 category = "identifier"
@@ -2428,7 +2419,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00412", "EQA2-00431"]
 
 [[symbol]]
-id = "SYM-0270"
+id = "SYM-0269"
 symbol = "everywhere"
 normalized_symbol = "everywhere"
 category = "identifier"
@@ -2437,7 +2428,7 @@ source_uids = ["RN-033", "RN-038"]
 example_equation_ids = ["EQA2-00323", "EQA2-00477"]
 
 [[symbol]]
-id = "SYM-0271"
+id = "SYM-0270"
 symbol = "f_eq"
 normalized_symbol = "f_eq"
 category = "indexed_symbol"
@@ -2446,7 +2437,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00159", "EQA2-00160"]
 
 [[symbol]]
-id = "SYM-0272"
+id = "SYM-0271"
 symbol = "f_i_eq"
 normalized_symbol = "f_i_eq"
 category = "indexed_symbol"
@@ -2455,7 +2446,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00141", "EQA2-00142"]
 
 [[symbol]]
-id = "SYM-0273"
+id = "SYM-0272"
 symbol = "f_x"
 normalized_symbol = "f_x"
 category = "indexed_symbol"
@@ -2464,7 +2455,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00145", "EQA2-00154"]
 
 [[symbol]]
-id = "SYM-0274"
+id = "SYM-0273"
 symbol = "FAILED"
 normalized_symbol = "failed"
 category = "constant_or_group"
@@ -2473,7 +2464,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00136", "EQA2-00137"]
 
 [[symbol]]
-id = "SYM-0275"
+id = "SYM-0274"
 symbol = "FFT"
 normalized_symbol = "fft"
 category = "constant_or_group"
@@ -2482,7 +2473,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00162", "EQA2-00166"]
 
 [[symbol]]
-id = "SYM-0276"
+id = "SYM-0275"
 symbol = "fit"
 normalized_symbol = "fit"
 category = "identifier"
@@ -2491,7 +2482,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00443", "EQA2-00461"]
 
 [[symbol]]
-id = "SYM-0277"
+id = "SYM-0276"
 symbol = "fixed"
 normalized_symbol = "fixed"
 category = "identifier"
@@ -2500,13 +2491,22 @@ source_uids = ["DRN-004", "RN-036"]
 example_equation_ids = ["EQA2-00155", "EQA2-00463"]
 
 [[symbol]]
-id = "SYM-0278"
+id = "SYM-0277"
 symbol = "flow"
 normalized_symbol = "flow"
 category = "identifier"
 usage_count = 2
 source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391", "EQA2-00393"]
+
+[[symbol]]
+id = "SYM-0278"
+symbol = "formula"
+normalized_symbol = "formula"
+category = "identifier"
+usage_count = 2
+source_uids = ["ART-001", "RN-036"]
+example_equation_ids = ["EQA2-00005", "EQA2-00460"]
 
 [[symbol]]
 id = "SYM-0279"
@@ -3131,15 +3131,6 @@ example_equation_ids = ["EQA2-00025", "EQA2-00182"]
 
 [[symbol]]
 id = "SYM-0348"
-symbol = "state"
-normalized_symbol = "state"
-category = "identifier"
-usage_count = 2
-source_uids = ["RN-036"]
-example_equation_ids = ["EQA2-00460", "EQA2-00466"]
-
-[[symbol]]
-id = "SYM-0349"
 symbol = "stated"
 normalized_symbol = "stated"
 category = "identifier"
@@ -3148,7 +3139,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00394", "EQA2-00405"]
 
 [[symbol]]
-id = "SYM-0350"
+id = "SYM-0349"
 symbol = "status_token"
 normalized_symbol = "status_token"
 category = "indexed_symbol"
@@ -3157,7 +3148,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00187", "EQA2-00188"]
 
 [[symbol]]
-id = "SYM-0351"
+id = "SYM-0350"
 symbol = "step"
 normalized_symbol = "step"
 category = "identifier"
@@ -3166,7 +3157,7 @@ source_uids = ["DRN-015", "RN-029"]
 example_equation_ids = ["EQA2-00191", "EQA2-00271"]
 
 [[symbol]]
-id = "SYM-0352"
+id = "SYM-0351"
 symbol = "still"
 normalized_symbol = "still"
 category = "identifier"
@@ -3175,7 +3166,7 @@ source_uids = ["DRN-007", "DRN-008"]
 example_equation_ids = ["EQA2-00180", "EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0353"
+id = "SYM-0352"
 symbol = "strength"
 normalized_symbol = "strength"
 category = "identifier"
@@ -3184,7 +3175,7 @@ source_uids = ["DRN-003", "RN-038"]
 example_equation_ids = ["EQA2-00127", "EQA2-00474"]
 
 [[symbol]]
-id = "SYM-0354"
+id = "SYM-0353"
 symbol = "Strong"
 normalized_symbol = "strong"
 category = "identifier"
@@ -3193,7 +3184,7 @@ source_uids = ["DRN-001", "DRN-003"]
 example_equation_ids = ["EQA2-00111", "EQA2-00138"]
 
 [[symbol]]
-id = "SYM-0355"
+id = "SYM-0354"
 symbol = "structure"
 normalized_symbol = "structure"
 category = "identifier"
@@ -3202,7 +3193,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00003", "EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0356"
+id = "SYM-0355"
 symbol = "sum_"
 normalized_symbol = "sum_"
 category = "indexed_symbol"
@@ -3211,7 +3202,7 @@ source_uids = ["ART-004", "RN-030"]
 example_equation_ids = ["EQA2-00063", "EQA2-00284"]
 
 [[symbol]]
-id = "SYM-0357"
+id = "SYM-0356"
 symbol = "sum_i"
 normalized_symbol = "sum_i"
 category = "indexed_symbol"
@@ -3220,7 +3211,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00139", "EQA2-00140"]
 
 [[symbol]]
-id = "SYM-0358"
+id = "SYM-0357"
 symbol = "t0"
 normalized_symbol = "t0"
 category = "identifier"
@@ -3229,7 +3220,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00171", "EQA2-00172"]
 
 [[symbol]]
-id = "SYM-0359"
+id = "SYM-0358"
 symbol = "temperatures"
 normalized_symbol = "temperatures"
 category = "identifier"
@@ -3238,7 +3229,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00120", "EQA2-00121"]
 
 [[symbol]]
-id = "SYM-0360"
+id = "SYM-0359"
 symbol = "theorem"
 normalized_symbol = "theorem"
 category = "identifier"
@@ -3247,13 +3238,22 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00455", "EQA2-00456"]
 
 [[symbol]]
-id = "SYM-0361"
+id = "SYM-0360"
 symbol = "these"
 normalized_symbol = "these"
 category = "identifier"
 usage_count = 2
 source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00433", "EQA2-00446"]
+
+[[symbol]]
+id = "SYM-0361"
+symbol = "time"
+normalized_symbol = "time"
+category = "identifier"
+usage_count = 2
+source_uids = ["DRN-002", "RN-036"]
+example_equation_ids = ["EQA2-00117", "EQA2-00391"]
 
 [[symbol]]
 id = "SYM-0362"
@@ -3680,15 +3680,6 @@ example_equation_ids = ["EQA2-00422"]
 
 [[symbol]]
 id = "SYM-0409"
-symbol = "been"
-normalized_symbol = "been"
-category = "identifier"
-usage_count = 1
-source_uids = ["RN-036"]
-example_equation_ids = ["EQA2-00460"]
-
-[[symbol]]
-id = "SYM-0410"
 symbol = "begin"
 normalized_symbol = "begin"
 category = "identifier"
@@ -3697,7 +3688,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00346"]
 
 [[symbol]]
-id = "SYM-0411"
+id = "SYM-0410"
 symbol = "belong"
 normalized_symbol = "belong"
 category = "identifier"
@@ -3706,7 +3697,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00407"]
 
 [[symbol]]
-id = "SYM-0412"
+id = "SYM-0411"
 symbol = "beta_2"
 normalized_symbol = "beta_2"
 category = "indexed_symbol"
@@ -3715,7 +3706,7 @@ source_uids = ["ART-003"]
 example_equation_ids = ["EQA2-00053"]
 
 [[symbol]]
-id = "SYM-0413"
+id = "SYM-0412"
 symbol = "BH"
 normalized_symbol = "bh"
 category = "constant_or_group"
@@ -3724,7 +3715,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00341"]
 
 [[symbol]]
-id = "SYM-0414"
+id = "SYM-0413"
 symbol = "bin"
 normalized_symbol = "bin"
 category = "identifier"
@@ -3733,7 +3724,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0415"
+id = "SYM-0414"
 symbol = "Black"
 normalized_symbol = "black"
 category = "identifier"
@@ -3742,7 +3733,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00224"]
 
 [[symbol]]
-id = "SYM-0416"
+id = "SYM-0415"
 symbol = "BLOCKED"
 normalized_symbol = "blocked"
 category = "constant_or_group"
@@ -3751,7 +3742,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00138"]
 
 [[symbol]]
-id = "SYM-0417"
+id = "SYM-0416"
 symbol = "borosilicate"
 normalized_symbol = "borosilicate"
 category = "identifier"
@@ -3760,7 +3751,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00119"]
 
 [[symbol]]
-id = "SYM-0418"
+id = "SYM-0417"
 symbol = "Both"
 normalized_symbol = "both"
 category = "identifier"
@@ -3769,7 +3760,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00440"]
 
 [[symbol]]
-id = "SYM-0419"
+id = "SYM-0418"
 symbol = "bounded"
 normalized_symbol = "bounded"
 category = "identifier"
@@ -3778,7 +3769,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00267"]
 
 [[symbol]]
-id = "SYM-0420"
+id = "SYM-0419"
 symbol = "box"
 normalized_symbol = "box"
 category = "identifier"
@@ -3787,7 +3778,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00471"]
 
 [[symbol]]
-id = "SYM-0421"
+id = "SYM-0420"
 symbol = "branch"
 normalized_symbol = "branch"
 category = "identifier"
@@ -3796,7 +3787,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00454"]
 
 [[symbol]]
-id = "SYM-0422"
+id = "SYM-0421"
 symbol = "breaking"
 normalized_symbol = "breaking"
 category = "identifier"
@@ -3805,7 +3796,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0423"
+id = "SYM-0422"
 symbol = "bridge"
 normalized_symbol = "bridge"
 category = "identifier"
@@ -3814,7 +3805,7 @@ source_uids = ["DRN-018"]
 example_equation_ids = ["EQA2-00252"]
 
 [[symbol]]
-id = "SYM-0424"
+id = "SYM-0423"
 symbol = "Brody"
 normalized_symbol = "brody"
 category = "identifier"
@@ -3823,7 +3814,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00443"]
 
 [[symbol]]
-id = "SYM-0425"
+id = "SYM-0424"
 symbol = "builds"
 normalized_symbol = "builds"
 category = "identifier"
@@ -3832,7 +3823,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00439"]
 
 [[symbol]]
-id = "SYM-0426"
+id = "SYM-0425"
 symbol = "bulk"
 normalized_symbol = "bulk"
 category = "identifier"
@@ -3841,7 +3832,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00045"]
 
 [[symbol]]
-id = "SYM-0427"
+id = "SYM-0426"
 symbol = "By"
 normalized_symbol = "by"
 category = "identifier"
@@ -3850,7 +3841,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00002"]
 
 [[symbol]]
-id = "SYM-0428"
+id = "SYM-0427"
 symbol = "bytes"
 normalized_symbol = "bytes"
 category = "identifier"
@@ -3859,7 +3850,7 @@ source_uids = ["RN-029"]
 example_equation_ids = ["EQA2-00271"]
 
 [[symbol]]
-id = "SYM-0429"
+id = "SYM-0428"
 symbol = "C1137_MissingEdgeQuantizedGap"
 normalized_symbol = "c1137_missingedgequantizedgap"
 category = "indexed_symbol"
@@ -3868,7 +3859,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00265"]
 
 [[symbol]]
-id = "SYM-0430"
+id = "SYM-0429"
 symbol = "C1140_PathionQuantizedGap"
 normalized_symbol = "c1140_pathionquantizedgap"
 category = "indexed_symbol"
@@ -3877,7 +3868,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00266"]
 
 [[symbol]]
-id = "SYM-0431"
+id = "SYM-0430"
 symbol = "C1140a"
 normalized_symbol = "c1140a"
 category = "identifier"
@@ -3886,7 +3877,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00266"]
 
 [[symbol]]
-id = "SYM-0432"
+id = "SYM-0431"
 symbol = "C1363_HarmonicHaloExactRecovery"
 normalized_symbol = "c1363_harmonichaloexactrecovery"
 category = "indexed_symbol"
@@ -3895,7 +3886,7 @@ source_uids = ["DRN-018"]
 example_equation_ids = ["EQA2-00253"]
 
 [[symbol]]
-id = "SYM-0433"
+id = "SYM-0432"
 symbol = "C_6"
 normalized_symbol = "c_6"
 category = "indexed_symbol"
@@ -3904,7 +3895,7 @@ source_uids = ["RN-026"]
 example_equation_ids = ["EQA2-00262"]
 
 [[symbol]]
-id = "SYM-0434"
+id = "SYM-0433"
 symbol = "calculus"
 normalized_symbol = "calculus"
 category = "identifier"
@@ -3913,7 +3904,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00458"]
 
 [[symbol]]
-id = "SYM-0435"
+id = "SYM-0434"
 symbol = "Calibrating"
 normalized_symbol = "calibrating"
 category = "identifier"
@@ -3922,7 +3913,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00202"]
 
 [[symbol]]
-id = "SYM-0436"
+id = "SYM-0435"
 symbol = "cannot"
 normalized_symbol = "cannot"
 category = "identifier"
@@ -3931,7 +3922,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0437"
+id = "SYM-0436"
 symbol = "canonical"
 normalized_symbol = "canonical"
 category = "identifier"
@@ -3940,7 +3931,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0438"
+id = "SYM-0437"
 symbol = "cap"
 normalized_symbol = "cap"
 category = "identifier"
@@ -3949,7 +3940,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00155"]
 
 [[symbol]]
-id = "SYM-0439"
+id = "SYM-0438"
 symbol = "cargo"
 normalized_symbol = "cargo"
 category = "identifier"
@@ -3958,7 +3949,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0440"
+id = "SYM-0439"
 symbol = "caused"
 normalized_symbol = "caused"
 category = "identifier"
@@ -3967,7 +3958,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0441"
+id = "SYM-0440"
 symbol = "Cayley"
 normalized_symbol = "cayley"
 category = "identifier"
@@ -3976,7 +3967,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00003"]
 
 [[symbol]]
-id = "SYM-0442"
+id = "SYM-0441"
 symbol = "cd_hpl_example"
 normalized_symbol = "cd_hpl_example"
 category = "indexed_symbol"
@@ -3985,7 +3976,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00025"]
 
 [[symbol]]
-id = "SYM-0443"
+id = "SYM-0442"
 symbol = "cell"
 normalized_symbol = "cell"
 category = "identifier"
@@ -3994,7 +3985,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00450"]
 
 [[symbol]]
-id = "SYM-0444"
+id = "SYM-0443"
 symbol = "cells"
 normalized_symbol = "cells"
 category = "identifier"
@@ -4003,7 +3994,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00178"]
 
 [[symbol]]
-id = "SYM-0445"
+id = "SYM-0444"
 symbol = "ChaCha8Rng"
 normalized_symbol = "chacha8rng"
 category = "identifier"
@@ -4012,7 +4003,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00468"]
 
 [[symbol]]
-id = "SYM-0446"
+id = "SYM-0445"
 symbol = "change"
 normalized_symbol = "change"
 category = "identifier"
@@ -4021,7 +4012,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0447"
+id = "SYM-0446"
 symbol = "characteristic"
 normalized_symbol = "characteristic"
 category = "identifier"
@@ -4030,7 +4021,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00102"]
 
 [[symbol]]
-id = "SYM-0448"
+id = "SYM-0447"
 symbol = "chosen"
 normalized_symbol = "chosen"
 category = "identifier"
@@ -4039,7 +4030,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00218"]
 
 [[symbol]]
-id = "SYM-0449"
+id = "SYM-0448"
 symbol = "Cl"
 normalized_symbol = "cl"
 category = "identifier"
@@ -4048,7 +4039,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00263"]
 
 [[symbol]]
-id = "SYM-0450"
+id = "SYM-0449"
 symbol = "claims"
 normalized_symbol = "claims"
 category = "identifier"
@@ -4057,7 +4048,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0451"
+id = "SYM-0450"
 symbol = "classified"
 normalized_symbol = "classified"
 category = "identifier"
@@ -4066,7 +4057,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00025"]
 
 [[symbol]]
-id = "SYM-0452"
+id = "SYM-0451"
 symbol = "closed"
 normalized_symbol = "closed"
 category = "identifier"
@@ -4075,7 +4066,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00438"]
 
 [[symbol]]
-id = "SYM-0453"
+id = "SYM-0452"
 symbol = "Cloud"
 normalized_symbol = "cloud"
 category = "identifier"
@@ -4084,7 +4075,7 @@ source_uids = ["RN-026"]
 example_equation_ids = ["EQA2-00260"]
 
 [[symbol]]
-id = "SYM-0454"
+id = "SYM-0453"
 symbol = "cm"
 normalized_symbol = "cm"
 category = "identifier"
@@ -4093,7 +4084,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00467"]
 
 [[symbol]]
-id = "SYM-0455"
+id = "SYM-0454"
 symbol = "collision"
 normalized_symbol = "collision"
 category = "identifier"
@@ -4102,7 +4093,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00191"]
 
 [[symbol]]
-id = "SYM-0456"
+id = "SYM-0455"
 symbol = "comoving"
 normalized_symbol = "comoving"
 category = "identifier"
@@ -4111,7 +4102,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00193"]
 
 [[symbol]]
-id = "SYM-0457"
+id = "SYM-0456"
 symbol = "compared"
 normalized_symbol = "compared"
 category = "identifier"
@@ -4120,7 +4111,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00076"]
 
 [[symbol]]
-id = "SYM-0458"
+id = "SYM-0457"
 symbol = "compares"
 normalized_symbol = "compares"
 category = "identifier"
@@ -4129,7 +4120,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00438"]
 
 [[symbol]]
-id = "SYM-0459"
+id = "SYM-0458"
 symbol = "Complex"
 normalized_symbol = "complex"
 category = "identifier"
@@ -4138,7 +4129,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00119"]
 
 [[symbol]]
-id = "SYM-0460"
+id = "SYM-0459"
 symbol = "Composite"
 normalized_symbol = "composite"
 category = "identifier"
@@ -4147,7 +4138,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00076"]
 
 [[symbol]]
-id = "SYM-0461"
+id = "SYM-0460"
 symbol = "computational"
 normalized_symbol = "computational"
 category = "identifier"
@@ -4156,7 +4147,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0462"
+id = "SYM-0461"
 symbol = "Compute"
 normalized_symbol = "compute"
 category = "identifier"
@@ -4165,7 +4156,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00162"]
 
 [[symbol]]
-id = "SYM-0463"
+id = "SYM-0462"
 symbol = "computing"
 normalized_symbol = "computing"
 category = "identifier"
@@ -4174,7 +4165,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00002"]
 
 [[symbol]]
-id = "SYM-0464"
+id = "SYM-0463"
 symbol = "concentration"
 normalized_symbol = "concentration"
 category = "identifier"
@@ -4183,7 +4174,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00218"]
 
 [[symbol]]
-id = "SYM-0465"
+id = "SYM-0464"
 symbol = "concept"
 normalized_symbol = "concept"
 category = "identifier"
@@ -4192,7 +4183,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00191"]
 
 [[symbol]]
-id = "SYM-0466"
+id = "SYM-0465"
 symbol = "config"
 normalized_symbol = "config"
 category = "identifier"
@@ -4201,7 +4192,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00137"]
 
 [[symbol]]
-id = "SYM-0467"
+id = "SYM-0466"
 symbol = "confirm"
 normalized_symbol = "confirm"
 category = "identifier"
@@ -4210,7 +4201,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0468"
+id = "SYM-0467"
 symbol = "Connecting"
 normalized_symbol = "connecting"
 category = "identifier"
@@ -4219,7 +4210,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0469"
+id = "SYM-0468"
 symbol = "consolidate"
 normalized_symbol = "consolidate"
 category = "identifier"
@@ -4228,7 +4219,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0470"
+id = "SYM-0469"
 symbol = "const"
 normalized_symbol = "const"
 category = "identifier"
@@ -4237,7 +4228,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00331"]
 
 [[symbol]]
-id = "SYM-0471"
+id = "SYM-0470"
 symbol = "contains"
 normalized_symbol = "contains"
 category = "identifier"
@@ -4246,7 +4237,7 @@ source_uids = ["RN-026"]
 example_equation_ids = ["EQA2-00260"]
 
 [[symbol]]
-id = "SYM-0472"
+id = "SYM-0471"
 symbol = "continued"
 normalized_symbol = "continued"
 category = "identifier"
@@ -4255,7 +4246,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00199"]
 
 [[symbol]]
-id = "SYM-0473"
+id = "SYM-0472"
 symbol = "contraction"
 normalized_symbol = "contraction"
 category = "identifier"
@@ -4264,7 +4255,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00003"]
 
 [[symbol]]
-id = "SYM-0474"
+id = "SYM-0473"
 symbol = "Convert"
 normalized_symbol = "convert"
 category = "identifier"
@@ -4273,7 +4264,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00161"]
 
 [[symbol]]
-id = "SYM-0475"
+id = "SYM-0474"
 symbol = "copy"
 normalized_symbol = "copy"
 category = "identifier"
@@ -4282,7 +4273,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00426"]
 
 [[symbol]]
-id = "SYM-0476"
+id = "SYM-0475"
 symbol = "Core"
 normalized_symbol = "core"
 category = "identifier"
@@ -4291,7 +4282,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00231"]
 
 [[symbol]]
-id = "SYM-0477"
+id = "SYM-0476"
 symbol = "cores"
 normalized_symbol = "cores"
 category = "identifier"
@@ -4300,7 +4291,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0478"
+id = "SYM-0477"
 symbol = "correspond"
 normalized_symbol = "correspond"
 category = "identifier"
@@ -4309,7 +4300,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00218"]
 
 [[symbol]]
-id = "SYM-0479"
+id = "SYM-0478"
 symbol = "cos"
 normalized_symbol = "cos"
 category = "operator_or_function"
@@ -4318,7 +4309,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470"]
 
 [[symbol]]
-id = "SYM-0480"
+id = "SYM-0479"
 symbol = "could"
 normalized_symbol = "could"
 category = "identifier"
@@ -4327,7 +4318,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0481"
+id = "SYM-0480"
 symbol = "count"
 normalized_symbol = "count"
 category = "identifier"
@@ -4336,7 +4327,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00394"]
 
 [[symbol]]
-id = "SYM-0482"
+id = "SYM-0481"
 symbol = "counting"
 normalized_symbol = "counting"
 category = "identifier"
@@ -4345,7 +4336,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00404"]
 
 [[symbol]]
-id = "SYM-0483"
+id = "SYM-0482"
 symbol = "counts"
 normalized_symbol = "counts"
 category = "identifier"
@@ -4354,7 +4345,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00463"]
 
 [[symbol]]
-id = "SYM-0484"
+id = "SYM-0483"
 symbol = "Coupling"
 normalized_symbol = "coupling"
 category = "identifier"
@@ -4363,7 +4354,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00181"]
 
 [[symbol]]
-id = "SYM-0485"
+id = "SYM-0484"
 symbol = "CPU"
 normalized_symbol = "cpu"
 category = "constant_or_group"
@@ -4372,7 +4363,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268"]
 
 [[symbol]]
-id = "SYM-0486"
+id = "SYM-0485"
 symbol = "crit"
 normalized_symbol = "crit"
 category = "identifier"
@@ -4381,7 +4372,7 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00296"]
 
 [[symbol]]
-id = "SYM-0487"
+id = "SYM-0486"
 symbol = "crossing"
 normalized_symbol = "crossing"
 category = "identifier"
@@ -4390,7 +4381,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00186"]
 
 [[symbol]]
-id = "SYM-0488"
+id = "SYM-0487"
 symbol = "crosstalk"
 normalized_symbol = "crosstalk"
 category = "identifier"
@@ -4399,7 +4390,7 @@ source_uids = ["DRN-006"]
 example_equation_ids = ["EQA2-00176"]
 
 [[symbol]]
-id = "SYM-0489"
+id = "SYM-0488"
 symbol = "CZ"
 normalized_symbol = "cz"
 category = "constant_or_group"
@@ -4408,7 +4399,7 @@ source_uids = ["ART-004"]
 example_equation_ids = ["EQA2-00065"]
 
 [[symbol]]
-id = "SYM-0490"
+id = "SYM-0489"
 symbol = "D_"
 normalized_symbol = "d_"
 category = "indexed_symbol"
@@ -4417,7 +4408,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00225"]
 
 [[symbol]]
-id = "SYM-0491"
+id = "SYM-0490"
 symbol = "d_C"
 normalized_symbol = "d_c"
 category = "indexed_symbol"
@@ -4426,13 +4417,22 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00193"]
 
 [[symbol]]
-id = "SYM-0492"
+id = "SYM-0491"
 symbol = "d_t"
 normalized_symbol = "d_t"
 category = "indexed_symbol"
 usage_count = 1
 source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00144"]
+
+[[symbol]]
+id = "SYM-0492"
+symbol = "dark"
+normalized_symbol = "dark"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00466"]
 
 [[symbol]]
 id = "SYM-0493"
@@ -4904,15 +4904,6 @@ example_equation_ids = ["EQA2-00231"]
 
 [[symbol]]
 id = "SYM-0545"
-symbol = "equation"
-normalized_symbol = "equation"
-category = "identifier"
-usage_count = 1
-source_uids = ["RN-036"]
-example_equation_ids = ["EQA2-00460"]
-
-[[symbol]]
-id = "SYM-0546"
 symbol = "Equilibrium"
 normalized_symbol = "equilibrium"
 category = "identifier"
@@ -4921,7 +4912,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00125"]
 
 [[symbol]]
-id = "SYM-0547"
+id = "SYM-0546"
 symbol = "equilibrium"
 normalized_symbol = "equilibrium"
 category = "identifier"
@@ -4930,7 +4921,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00128"]
 
 [[symbol]]
-id = "SYM-0548"
+id = "SYM-0547"
 symbol = "equiv"
 normalized_symbol = "equiv"
 category = "identifier"
@@ -4939,7 +4930,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00224"]
 
 [[symbol]]
-id = "SYM-0549"
+id = "SYM-0548"
 symbol = "error"
 normalized_symbol = "error"
 category = "identifier"
@@ -4948,7 +4939,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0550"
+id = "SYM-0549"
 symbol = "escalate"
 normalized_symbol = "escalate"
 category = "identifier"
@@ -4957,7 +4948,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00180"]
 
 [[symbol]]
-id = "SYM-0551"
+id = "SYM-0550"
 symbol = "evaluated"
 normalized_symbol = "evaluated"
 category = "identifier"
@@ -4966,7 +4957,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00397"]
 
 [[symbol]]
-id = "SYM-0552"
+id = "SYM-0551"
 symbol = "evidence"
 normalized_symbol = "evidence"
 category = "identifier"
@@ -4975,7 +4966,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0553"
+id = "SYM-0552"
 symbol = "exceeds"
 normalized_symbol = "exceeds"
 category = "identifier"
@@ -4984,7 +4975,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00435"]
 
 [[symbol]]
-id = "SYM-0554"
+id = "SYM-0553"
 symbol = "exceptional"
 normalized_symbol = "exceptional"
 category = "identifier"
@@ -4993,7 +4984,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0555"
+id = "SYM-0554"
 symbol = "executed"
 normalized_symbol = "executed"
 category = "identifier"
@@ -5002,7 +4993,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00188"]
 
 [[symbol]]
-id = "SYM-0556"
+id = "SYM-0555"
 symbol = "expensive"
 normalized_symbol = "expensive"
 category = "identifier"
@@ -5011,7 +5002,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00193"]
 
 [[symbol]]
-id = "SYM-0557"
+id = "SYM-0556"
 symbol = "explicitly"
 normalized_symbol = "explicitly"
 category = "identifier"
@@ -5020,7 +5011,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00002"]
 
 [[symbol]]
-id = "SYM-0558"
+id = "SYM-0557"
 symbol = "exponential"
 normalized_symbol = "exponential"
 category = "identifier"
@@ -5029,7 +5020,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00106"]
 
 [[symbol]]
-id = "SYM-0559"
+id = "SYM-0558"
 symbol = "Exterior"
 normalized_symbol = "exterior"
 category = "identifier"
@@ -5038,7 +5029,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00236"]
 
 [[symbol]]
-id = "SYM-0560"
+id = "SYM-0559"
 symbol = "Extreme"
 normalized_symbol = "extreme"
 category = "identifier"
@@ -5047,7 +5038,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00112"]
 
 [[symbol]]
-id = "SYM-0561"
+id = "SYM-0560"
 symbol = "f_"
 normalized_symbol = "f_"
 category = "indexed_symbol"
@@ -5056,7 +5047,7 @@ source_uids = ["RN-029"]
 example_equation_ids = ["EQA2-00279"]
 
 [[symbol]]
-id = "SYM-0562"
+id = "SYM-0561"
 symbol = "F_c"
 normalized_symbol = "f_c"
 category = "indexed_symbol"
@@ -5065,7 +5056,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00109"]
 
 [[symbol]]
-id = "SYM-0563"
+id = "SYM-0562"
 symbol = "f_eq_i"
 normalized_symbol = "f_eq_i"
 category = "indexed_symbol"
@@ -5074,7 +5065,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00192"]
 
 [[symbol]]
-id = "SYM-0564"
+id = "SYM-0563"
 symbol = "f_i_new"
 normalized_symbol = "f_i_new"
 category = "indexed_symbol"
@@ -5083,7 +5074,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00192"]
 
 [[symbol]]
-id = "SYM-0565"
+id = "SYM-0564"
 symbol = "f_i_post"
 normalized_symbol = "f_i_post"
 category = "indexed_symbol"
@@ -5092,7 +5083,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00142"]
 
 [[symbol]]
-id = "SYM-0566"
+id = "SYM-0565"
 symbol = "factor"
 normalized_symbol = "factor"
 category = "identifier"
@@ -5101,7 +5092,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00477"]
 
 [[symbol]]
-id = "SYM-0567"
+id = "SYM-0566"
 symbol = "fallback"
 normalized_symbol = "fallback"
 category = "identifier"
@@ -5110,7 +5101,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268"]
 
 [[symbol]]
-id = "SYM-0568"
+id = "SYM-0567"
 symbol = "falloff"
 normalized_symbol = "falloff"
 category = "identifier"
@@ -5119,7 +5110,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00472"]
 
 [[symbol]]
-id = "SYM-0569"
+id = "SYM-0568"
 symbol = "falls"
 normalized_symbol = "falls"
 category = "identifier"
@@ -5128,7 +5119,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391"]
 
 [[symbol]]
-id = "SYM-0570"
+id = "SYM-0569"
 symbol = "family"
 normalized_symbol = "family"
 category = "identifier"
@@ -5137,7 +5128,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00443"]
 
 [[symbol]]
-id = "SYM-0571"
+id = "SYM-0570"
 symbol = "Fano"
 normalized_symbol = "fano"
 category = "identifier"
@@ -5146,13 +5137,22 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00004"]
 
 [[symbol]]
-id = "SYM-0572"
+id = "SYM-0571"
 symbol = "finds"
 normalized_symbol = "finds"
 category = "identifier"
 usage_count = 1
 source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00439"]
+
+[[symbol]]
+id = "SYM-0572"
+symbol = "Five"
+normalized_symbol = "five"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00460"]
 
 [[symbol]]
 id = "SYM-0573"
@@ -5237,15 +5237,6 @@ example_equation_ids = ["EQA2-00253"]
 
 [[symbol]]
 id = "SYM-0582"
-symbol = "formula"
-normalized_symbol = "formula"
-category = "identifier"
-usage_count = 1
-source_uids = ["ART-001"]
-example_equation_ids = ["EQA2-00005"]
-
-[[symbol]]
-id = "SYM-0583"
 symbol = "formulas"
 normalized_symbol = "formulas"
 category = "identifier"
@@ -5254,7 +5245,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00465"]
 
 [[symbol]]
-id = "SYM-0584"
+id = "SYM-0583"
 symbol = "four"
 normalized_symbol = "four"
 category = "identifier"
@@ -5263,7 +5254,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00461"]
 
 [[symbol]]
-id = "SYM-0585"
+id = "SYM-0584"
 symbol = "fraction"
 normalized_symbol = "fraction"
 category = "identifier"
@@ -5272,7 +5263,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00472"]
 
 [[symbol]]
-id = "SYM-0586"
+id = "SYM-0585"
 symbol = "frustration"
 normalized_symbol = "frustration"
 category = "identifier"
@@ -5281,7 +5272,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00183"]
 
 [[symbol]]
-id = "SYM-0587"
+id = "SYM-0586"
 symbol = "full"
 normalized_symbol = "full"
 category = "identifier"
@@ -5290,7 +5281,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00192"]
 
 [[symbol]]
-id = "SYM-0588"
+id = "SYM-0587"
 symbol = "Function"
 normalized_symbol = "function"
 category = "identifier"
@@ -5299,7 +5290,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00104"]
 
 [[symbol]]
-id = "SYM-0589"
+id = "SYM-0588"
 symbol = "fundamental"
 normalized_symbol = "fundamental"
 category = "identifier"
@@ -5308,7 +5299,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00202"]
 
 [[symbol]]
-id = "SYM-0590"
+id = "SYM-0589"
 symbol = "G_16"
 normalized_symbol = "g_16"
 category = "indexed_symbol"
@@ -5317,7 +5308,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00421"]
 
 [[symbol]]
-id = "SYM-0591"
+id = "SYM-0590"
 symbol = "G_8"
 normalized_symbol = "g_8"
 category = "indexed_symbol"
@@ -5326,7 +5317,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00421"]
 
 [[symbol]]
-id = "SYM-0592"
+id = "SYM-0591"
 symbol = "gains"
 normalized_symbol = "gains"
 category = "identifier"
@@ -5335,7 +5326,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00476"]
 
 [[symbol]]
-id = "SYM-0593"
+id = "SYM-0592"
 symbol = "Gamma_"
 normalized_symbol = "gamma_"
 category = "indexed_symbol"
@@ -5344,7 +5335,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00360"]
 
 [[symbol]]
-id = "SYM-0594"
+id = "SYM-0593"
 symbol = "gamma_BG"
 normalized_symbol = "gamma_bg"
 category = "indexed_symbol"
@@ -5353,7 +5344,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00403"]
 
 [[symbol]]
-id = "SYM-0595"
+id = "SYM-0594"
 symbol = "Gather"
 normalized_symbol = "gather"
 category = "identifier"
@@ -5362,7 +5353,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268"]
 
 [[symbol]]
-id = "SYM-0596"
+id = "SYM-0595"
 symbol = "GB"
 normalized_symbol = "gb"
 category = "constant_or_group"
@@ -5371,7 +5362,7 @@ source_uids = ["RN-029"]
 example_equation_ids = ["EQA2-00272"]
 
 [[symbol]]
-id = "SYM-0597"
+id = "SYM-0596"
 symbol = "ge"
 normalized_symbol = "ge"
 category = "identifier"
@@ -5380,7 +5371,7 @@ source_uids = ["RN-026"]
 example_equation_ids = ["EQA2-00259"]
 
 [[symbol]]
-id = "SYM-0598"
+id = "SYM-0597"
 symbol = "gets"
 normalized_symbol = "gets"
 category = "identifier"
@@ -5389,13 +5380,22 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0599"
+id = "SYM-0598"
 symbol = "grad"
 normalized_symbol = "grad"
 category = "identifier"
 usage_count = 1
 source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00144"]
+
+[[symbol]]
+id = "SYM-0599"
+symbol = "grid"
+normalized_symbol = "grid"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00391"]
 
 [[symbol]]
 id = "SYM-0600"
@@ -6731,6 +6731,15 @@ example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
 id = "SYM-0748"
+symbol = "Partial"
+normalized_symbol = "partial"
+category = "operator_or_function"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00391"]
+
+[[symbol]]
+id = "SYM-0749"
 symbol = "partner"
 normalized_symbol = "partner"
 category = "identifier"
@@ -6739,7 +6748,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00429"]
 
 [[symbol]]
-id = "SYM-0749"
+id = "SYM-0750"
 symbol = "Perturbation"
 normalized_symbol = "perturbation"
 category = "identifier"
@@ -6748,7 +6757,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0750"
+id = "SYM-0751"
 symbol = "phase"
 normalized_symbol = "phase"
 category = "identifier"
@@ -6757,7 +6766,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00473"]
 
 [[symbol]]
-id = "SYM-0751"
+id = "SYM-0752"
 symbol = "Phi_x"
 normalized_symbol = "phi_x"
 category = "indexed_symbol"
@@ -6766,7 +6775,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00072"]
 
 [[symbol]]
-id = "SYM-0752"
+id = "SYM-0753"
 symbol = "Phi_y"
 normalized_symbol = "phi_y"
 category = "indexed_symbol"
@@ -6775,7 +6784,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00072"]
 
 [[symbol]]
-id = "SYM-0753"
+id = "SYM-0754"
 symbol = "Phi_z"
 normalized_symbol = "phi_z"
 category = "indexed_symbol"
@@ -6784,7 +6793,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00072"]
 
 [[symbol]]
-id = "SYM-0754"
+id = "SYM-0755"
 symbol = "photon"
 normalized_symbol = "photon"
 category = "identifier"
@@ -6793,7 +6802,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0755"
+id = "SYM-0756"
 symbol = "physical"
 normalized_symbol = "physical"
 category = "identifier"
@@ -6802,7 +6811,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0756"
+id = "SYM-0757"
 symbol = "physics"
 normalized_symbol = "physics"
 category = "identifier"
@@ -6811,7 +6820,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00469"]
 
 [[symbol]]
-id = "SYM-0757"
+id = "SYM-0758"
 symbol = "Piecewise"
 normalized_symbol = "piecewise"
 category = "identifier"
@@ -6820,7 +6829,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00110"]
 
 [[symbol]]
-id = "SYM-0758"
+id = "SYM-0759"
 symbol = "pinned"
 normalized_symbol = "pinned"
 category = "identifier"
@@ -6829,7 +6838,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0759"
+id = "SYM-0760"
 symbol = "PIVOT"
 normalized_symbol = "pivot"
 category = "constant_or_group"
@@ -6838,7 +6847,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00181"]
 
 [[symbol]]
-id = "SYM-0760"
+id = "SYM-0761"
 symbol = "plane"
 normalized_symbol = "plane"
 category = "identifier"
@@ -6847,7 +6856,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00004"]
 
 [[symbol]]
-id = "SYM-0761"
+id = "SYM-0762"
 symbol = "plateau"
 normalized_symbol = "plateau"
 category = "identifier"
@@ -6856,7 +6865,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391"]
 
 [[symbol]]
-id = "SYM-0762"
+id = "SYM-0763"
 symbol = "pmatrix"
 normalized_symbol = "pmatrix"
 category = "identifier"
@@ -6865,7 +6874,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00346"]
 
 [[symbol]]
-id = "SYM-0763"
+id = "SYM-0764"
 symbol = "points"
 normalized_symbol = "points"
 category = "identifier"
@@ -6874,7 +6883,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00462"]
 
 [[symbol]]
-id = "SYM-0764"
+id = "SYM-0765"
 symbol = "polymerization"
 normalized_symbol = "polymerization"
 category = "identifier"
@@ -6883,7 +6892,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00119"]
 
 [[symbol]]
-id = "SYM-0765"
+id = "SYM-0766"
 symbol = "polytope"
 normalized_symbol = "polytope"
 category = "identifier"
@@ -6892,7 +6901,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00390"]
 
 [[symbol]]
-id = "SYM-0766"
+id = "SYM-0767"
 symbol = "positive"
 normalized_symbol = "positive"
 category = "identifier"
@@ -6901,7 +6910,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00441"]
 
 [[symbol]]
-id = "SYM-0767"
+id = "SYM-0768"
 symbol = "power"
 normalized_symbol = "power"
 category = "identifier"
@@ -6910,7 +6919,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0768"
+id = "SYM-0769"
 symbol = "Prime"
 normalized_symbol = "prime"
 category = "identifier"
@@ -6919,7 +6928,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00076"]
 
 [[symbol]]
-id = "SYM-0769"
+id = "SYM-0770"
 symbol = "prod"
 normalized_symbol = "prod"
 category = "operator_or_function"
@@ -6928,7 +6937,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00339"]
 
 [[symbol]]
-id = "SYM-0770"
+id = "SYM-0771"
 symbol = "produces"
 normalized_symbol = "produces"
 category = "identifier"
@@ -6937,7 +6946,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00468"]
 
 [[symbol]]
-id = "SYM-0771"
+id = "SYM-0772"
 symbol = "program"
 normalized_symbol = "program"
 category = "identifier"
@@ -6946,7 +6955,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00439"]
 
 [[symbol]]
-id = "SYM-0772"
+id = "SYM-0773"
 symbol = "Projector"
 normalized_symbol = "projector"
 category = "identifier"
@@ -6955,7 +6964,16 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00284"]
 
 [[symbol]]
-id = "SYM-0773"
+id = "SYM-0774"
+symbol = "properties"
+normalized_symbol = "properties"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00460"]
+
+[[symbol]]
+id = "SYM-0775"
 symbol = "Psi_0"
 normalized_symbol = "psi_0"
 category = "indexed_symbol"
@@ -6964,7 +6982,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00321"]
 
 [[symbol]]
-id = "SYM-0774"
+id = "SYM-0776"
 symbol = "purely"
 normalized_symbol = "purely"
 category = "identifier"
@@ -6973,7 +6991,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0775"
+id = "SYM-0777"
 symbol = "PYTHONWARNINGS"
 normalized_symbol = "pythonwarnings"
 category = "constant_or_group"
@@ -6982,7 +7000,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0776"
+id = "SYM-0778"
 symbol = "QFT"
 normalized_symbol = "qft"
 category = "constant_or_group"
@@ -6991,7 +7009,7 @@ source_uids = ["ART-007"]
 example_equation_ids = ["EQA2-00082"]
 
 [[symbol]]
-id = "SYM-0777"
+id = "SYM-0779"
 symbol = "quantum"
 normalized_symbol = "quantum"
 category = "identifier"
@@ -7000,7 +7018,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00202"]
 
 [[symbol]]
-id = "SYM-0778"
+id = "SYM-0780"
 symbol = "R_bf16"
 normalized_symbol = "r_bf16"
 category = "indexed_symbol"
@@ -7009,7 +7027,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00160"]
 
 [[symbol]]
-id = "SYM-0779"
+id = "SYM-0781"
 symbol = "rangle"
 normalized_symbol = "rangle"
 category = "identifier"
@@ -7018,7 +7036,7 @@ source_uids = ["ART-004"]
 example_equation_ids = ["EQA2-00064"]
 
 [[symbol]]
-id = "SYM-0780"
+id = "SYM-0782"
 symbol = "raw"
 normalized_symbol = "raw"
 category = "identifier"
@@ -7027,7 +7045,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0781"
+id = "SYM-0783"
 symbol = "re"
 normalized_symbol = "re"
 category = "identifier"
@@ -7036,7 +7054,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0782"
+id = "SYM-0784"
 symbol = "Re_effective"
 normalized_symbol = "re_effective"
 category = "indexed_symbol"
@@ -7045,7 +7063,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00157"]
 
 [[symbol]]
-id = "SYM-0783"
+id = "SYM-0785"
 symbol = "read"
 normalized_symbol = "read"
 category = "identifier"
@@ -7054,7 +7072,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00445"]
 
 [[symbol]]
-id = "SYM-0784"
+id = "SYM-0786"
 symbol = "recovered"
 normalized_symbol = "recovered"
 category = "identifier"
@@ -7063,7 +7081,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00475"]
 
 [[symbol]]
-id = "SYM-0785"
+id = "SYM-0787"
 symbol = "recovers"
 normalized_symbol = "recovers"
 category = "identifier"
@@ -7072,7 +7090,7 @@ source_uids = ["DRN-018"]
 example_equation_ids = ["EQA2-00251"]
 
 [[symbol]]
-id = "SYM-0786"
+id = "SYM-0788"
 symbol = "recursion"
 normalized_symbol = "recursion"
 category = "identifier"
@@ -7081,7 +7099,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00457"]
 
 [[symbol]]
-id = "SYM-0787"
+id = "SYM-0789"
 symbol = "redshifts"
 normalized_symbol = "redshifts"
 category = "identifier"
@@ -7090,7 +7108,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00194"]
 
 [[symbol]]
-id = "SYM-0788"
+id = "SYM-0790"
 symbol = "refutation"
 normalized_symbol = "refutation"
 category = "identifier"
@@ -7099,7 +7117,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00188"]
 
 [[symbol]]
-id = "SYM-0789"
+id = "SYM-0791"
 symbol = "REFUTED"
 normalized_symbol = "refuted"
 category = "constant_or_group"
@@ -7108,7 +7126,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00187"]
 
 [[symbol]]
-id = "SYM-0790"
+id = "SYM-0792"
 symbol = "REGIME"
 normalized_symbol = "regime"
 category = "constant_or_group"
@@ -7117,7 +7135,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00118"]
 
 [[symbol]]
-id = "SYM-0791"
+id = "SYM-0793"
 symbol = "relation"
 normalized_symbol = "relation"
 category = "identifier"
@@ -7126,7 +7144,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00124"]
 
 [[symbol]]
-id = "SYM-0792"
+id = "SYM-0794"
 symbol = "relax"
 normalized_symbol = "relax"
 category = "identifier"
@@ -7135,7 +7153,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0793"
+id = "SYM-0795"
 symbol = "Relaxation"
 normalized_symbol = "relaxation"
 category = "identifier"
@@ -7144,7 +7162,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00117"]
 
 [[symbol]]
-id = "SYM-0794"
+id = "SYM-0796"
 symbol = "relaxation"
 normalized_symbol = "relaxation"
 category = "identifier"
@@ -7153,7 +7171,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00123"]
 
 [[symbol]]
-id = "SYM-0795"
+id = "SYM-0797"
 symbol = "release"
 normalized_symbol = "release"
 category = "identifier"
@@ -7162,7 +7180,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0796"
+id = "SYM-0798"
 symbol = "remaining"
 normalized_symbol = "remaining"
 category = "identifier"
@@ -7171,7 +7189,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00453"]
 
 [[symbol]]
-id = "SYM-0797"
+id = "SYM-0799"
 symbol = "replaced"
 normalized_symbol = "replaced"
 category = "identifier"
@@ -7180,7 +7198,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00010"]
 
 [[symbol]]
-id = "SYM-0798"
+id = "SYM-0800"
 symbol = "requires"
 normalized_symbol = "requires"
 category = "identifier"
@@ -7189,7 +7207,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00447"]
 
 [[symbol]]
-id = "SYM-0799"
+id = "SYM-0801"
 symbol = "respond"
 normalized_symbol = "respond"
 category = "identifier"
@@ -7198,7 +7216,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0800"
+id = "SYM-0802"
 symbol = "result"
 normalized_symbol = "result"
 category = "identifier"
@@ -7207,7 +7225,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00269"]
 
 [[symbol]]
-id = "SYM-0801"
+id = "SYM-0803"
 symbol = "results"
 normalized_symbol = "results"
 category = "identifier"
@@ -7216,7 +7234,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00132"]
 
 [[symbol]]
-id = "SYM-0802"
+id = "SYM-0804"
 symbol = "returns"
 normalized_symbol = "returns"
 category = "identifier"
@@ -7225,7 +7243,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00443"]
 
 [[symbol]]
-id = "SYM-0803"
+id = "SYM-0805"
 symbol = "reversed"
 normalized_symbol = "reversed"
 category = "identifier"
@@ -7234,7 +7252,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00430"]
 
 [[symbol]]
-id = "SYM-0804"
+id = "SYM-0806"
 symbol = "Reynolds"
 normalized_symbol = "reynolds"
 category = "identifier"
@@ -7243,7 +7261,7 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00290"]
 
 [[symbol]]
-id = "SYM-0805"
+id = "SYM-0807"
 symbol = "rho0"
 normalized_symbol = "rho0"
 category = "identifier"
@@ -7252,7 +7270,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00159"]
 
 [[symbol]]
-id = "SYM-0806"
+id = "SYM-0808"
 symbol = "rho_mean"
 normalized_symbol = "rho_mean"
 category = "indexed_symbol"
@@ -7261,7 +7279,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00169"]
 
 [[symbol]]
-id = "SYM-0807"
+id = "SYM-0809"
 symbol = "Rocq"
 normalized_symbol = "rocq"
 category = "identifier"
@@ -7270,7 +7288,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00465"]
 
 [[symbol]]
-id = "SYM-0808"
+id = "SYM-0810"
 symbol = "RSD"
 normalized_symbol = "rsd"
 category = "constant_or_group"
@@ -7279,7 +7297,7 @@ source_uids = ["DRN-015"]
 example_equation_ids = ["EQA2-00194"]
 
 [[symbol]]
-id = "SYM-0809"
+id = "SYM-0811"
 symbol = "rules"
 normalized_symbol = "rules"
 category = "identifier"
@@ -7288,7 +7306,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00422"]
 
 [[symbol]]
-id = "SYM-0810"
+id = "SYM-0812"
 symbol = "Run"
 normalized_symbol = "run"
 category = "identifier"
@@ -7297,7 +7315,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0811"
+id = "SYM-0813"
 symbol = "rVert"
 normalized_symbol = "rvert"
 category = "identifier"
@@ -7306,7 +7324,7 @@ source_uids = ["ART-005"]
 example_equation_ids = ["EQA2-00072"]
 
 [[symbol]]
-id = "SYM-0812"
+id = "SYM-0814"
 symbol = "RW"
 normalized_symbol = "rw"
 category = "constant_or_group"
@@ -7315,7 +7333,7 @@ source_uids = ["RN-029"]
 example_equation_ids = ["EQA2-00271"]
 
 [[symbol]]
-id = "SYM-0813"
+id = "SYM-0815"
 symbol = "same"
 normalized_symbol = "same"
 category = "identifier"
@@ -7324,7 +7342,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00412"]
 
 [[symbol]]
-id = "SYM-0814"
+id = "SYM-0816"
 symbol = "sample"
 normalized_symbol = "sample"
 category = "identifier"
@@ -7333,7 +7351,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00180"]
 
 [[symbol]]
-id = "SYM-0815"
+id = "SYM-0817"
 symbol = "Scale"
 normalized_symbol = "scale"
 category = "identifier"
@@ -7342,7 +7360,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00102"]
 
 [[symbol]]
-id = "SYM-0816"
+id = "SYM-0818"
 symbol = "scan"
 normalized_symbol = "scan"
 category = "identifier"
@@ -7351,7 +7369,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268"]
 
 [[symbol]]
-id = "SYM-0817"
+id = "SYM-0819"
 symbol = "Scatter"
 normalized_symbol = "scatter"
 category = "identifier"
@@ -7360,7 +7378,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00269"]
 
 [[symbol]]
-id = "SYM-0818"
+id = "SYM-0820"
 symbol = "Schwarzschild"
 normalized_symbol = "schwarzschild"
 category = "identifier"
@@ -7369,7 +7387,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00236"]
 
 [[symbol]]
-id = "SYM-0819"
+id = "SYM-0821"
 symbol = "scope"
 normalized_symbol = "scope"
 category = "identifier"
@@ -7378,7 +7396,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00199"]
 
 [[symbol]]
-id = "SYM-0820"
+id = "SYM-0822"
 symbol = "screened_plasma_ev"
 normalized_symbol = "screened_plasma_ev"
 category = "indexed_symbol"
@@ -7387,7 +7405,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00186"]
 
 [[symbol]]
-id = "SYM-0821"
+id = "SYM-0823"
 symbol = "section"
 normalized_symbol = "section"
 category = "identifier"
@@ -7396,7 +7414,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00467"]
 
 [[symbol]]
-id = "SYM-0822"
+id = "SYM-0824"
 symbol = "Sedenions"
 normalized_symbol = "sedenions"
 category = "identifier"
@@ -7405,7 +7423,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00003"]
 
 [[symbol]]
-id = "SYM-0823"
+id = "SYM-0825"
 symbol = "selects"
 normalized_symbol = "selects"
 category = "identifier"
@@ -7414,7 +7432,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00454"]
 
 [[symbol]]
-id = "SYM-0824"
+id = "SYM-0826"
 symbol = "separate"
 normalized_symbol = "separate"
 category = "identifier"
@@ -7423,7 +7441,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00438"]
 
 [[symbol]]
-id = "SYM-0825"
+id = "SYM-0827"
 symbol = "servers"
 normalized_symbol = "servers"
 category = "identifier"
@@ -7432,7 +7450,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0826"
+id = "SYM-0828"
 symbol = "set"
 normalized_symbol = "set"
 category = "identifier"
@@ -7441,7 +7459,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0827"
+id = "SYM-0829"
 symbol = "Shell"
 normalized_symbol = "shell"
 category = "identifier"
@@ -7450,7 +7468,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00233"]
 
 [[symbol]]
-id = "SYM-0828"
+id = "SYM-0830"
 symbol = "show"
 normalized_symbol = "show"
 category = "identifier"
@@ -7459,7 +7477,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00411"]
 
 [[symbol]]
-id = "SYM-0829"
+id = "SYM-0831"
 symbol = "shown"
 normalized_symbol = "shown"
 category = "identifier"
@@ -7468,7 +7486,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0830"
+id = "SYM-0832"
 symbol = "sigma_chi_b"
 normalized_symbol = "sigma_chi_b"
 category = "indexed_symbol"
@@ -7477,7 +7495,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00467"]
 
 [[symbol]]
-id = "SYM-0831"
+id = "SYM-0833"
 symbol = "Sigmoid"
 normalized_symbol = "sigmoid"
 category = "identifier"
@@ -7486,7 +7504,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00109"]
 
 [[symbol]]
-id = "SYM-0832"
+id = "SYM-0834"
 symbol = "significance"
 normalized_symbol = "significance"
 category = "identifier"
@@ -7495,7 +7513,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00469"]
 
 [[symbol]]
-id = "SYM-0833"
+id = "SYM-0835"
 symbol = "simulated"
 normalized_symbol = "simulated"
 category = "identifier"
@@ -7504,7 +7522,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00218"]
 
 [[symbol]]
-id = "SYM-0834"
+id = "SYM-0836"
 symbol = "Since"
 normalized_symbol = "since"
 category = "identifier"
@@ -7513,7 +7531,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00403"]
 
 [[symbol]]
-id = "SYM-0835"
+id = "SYM-0837"
 symbol = "Six"
 normalized_symbol = "six"
 category = "identifier"
@@ -7522,7 +7540,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00183"]
 
 [[symbol]]
-id = "SYM-0836"
+id = "SYM-0838"
 symbol = "skeleton"
 normalized_symbol = "skeleton"
 category = "identifier"
@@ -7531,7 +7549,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00390"]
 
 [[symbol]]
-id = "SYM-0837"
+id = "SYM-0839"
 symbol = "smoke"
 normalized_symbol = "smoke"
 category = "identifier"
@@ -7540,7 +7558,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0838"
+id = "SYM-0840"
 symbol = "So"
 normalized_symbol = "so"
 category = "identifier"
@@ -7549,7 +7567,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00417"]
 
 [[symbol]]
-id = "SYM-0839"
+id = "SYM-0841"
 symbol = "Soliton"
 normalized_symbol = "soliton"
 category = "identifier"
@@ -7558,7 +7576,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00224"]
 
 [[symbol]]
-id = "SYM-0840"
+id = "SYM-0842"
 symbol = "space"
 normalized_symbol = "space"
 category = "identifier"
@@ -7567,7 +7585,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00162"]
 
 [[symbol]]
-id = "SYM-0841"
+id = "SYM-0843"
 symbol = "spacetime"
 normalized_symbol = "spacetime"
 category = "identifier"
@@ -7576,7 +7594,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00349"]
 
 [[symbol]]
-id = "SYM-0842"
+id = "SYM-0844"
 symbol = "spacings"
 normalized_symbol = "spacings"
 category = "identifier"
@@ -7585,7 +7603,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00441"]
 
 [[symbol]]
-id = "SYM-0843"
+id = "SYM-0845"
 symbol = "span"
 normalized_symbol = "span"
 category = "identifier"
@@ -7594,7 +7612,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0844"
+id = "SYM-0846"
 symbol = "sparser"
 normalized_symbol = "sparser"
 category = "identifier"
@@ -7603,7 +7621,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00407"]
 
 [[symbol]]
-id = "SYM-0845"
+id = "SYM-0847"
 symbol = "sparsest"
 normalized_symbol = "sparsest"
 category = "identifier"
@@ -7612,7 +7630,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00407"]
 
 [[symbol]]
-id = "SYM-0846"
+id = "SYM-0848"
 symbol = "Split"
 normalized_symbol = "split"
 category = "identifier"
@@ -7621,7 +7639,7 @@ source_uids = ["RN-026"]
 example_equation_ids = ["EQA2-00260"]
 
 [[symbol]]
-id = "SYM-0847"
+id = "SYM-0849"
 symbol = "split"
 normalized_symbol = "split"
 category = "identifier"
@@ -7630,7 +7648,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00389"]
 
 [[symbol]]
-id = "SYM-0848"
+id = "SYM-0850"
 symbol = "splitting"
 normalized_symbol = "splitting"
 category = "identifier"
@@ -7639,7 +7657,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0849"
+id = "SYM-0851"
 symbol = "squared"
 normalized_symbol = "squared"
 category = "identifier"
@@ -7648,7 +7666,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0850"
+id = "SYM-0852"
 symbol = "State"
 normalized_symbol = "state"
 category = "identifier"
@@ -7657,7 +7675,16 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00231"]
 
 [[symbol]]
-id = "SYM-0851"
+id = "SYM-0853"
+symbol = "state"
+normalized_symbol = "state"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00466"]
+
+[[symbol]]
+id = "SYM-0854"
 symbol = "Status"
 normalized_symbol = "status"
 category = "identifier"
@@ -7666,7 +7693,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0852"
+id = "SYM-0855"
 symbol = "stellar"
 normalized_symbol = "stellar"
 category = "identifier"
@@ -7675,7 +7702,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0853"
+id = "SYM-0856"
 symbol = "steps_per_sec"
 normalized_symbol = "steps_per_sec"
 category = "indexed_symbol"
@@ -7684,7 +7711,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00170"]
 
 [[symbol]]
-id = "SYM-0854"
+id = "SYM-0857"
 symbol = "Stiff"
 normalized_symbol = "stiff"
 category = "identifier"
@@ -7693,7 +7720,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00233"]
 
 [[symbol]]
-id = "SYM-0855"
+id = "SYM-0858"
 symbol = "strong"
 normalized_symbol = "strong"
 category = "identifier"
@@ -7702,7 +7729,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00120"]
 
 [[symbol]]
-id = "SYM-0856"
+id = "SYM-0859"
 symbol = "structural"
 normalized_symbol = "structural"
 category = "identifier"
@@ -7711,7 +7738,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0857"
+id = "SYM-0860"
 symbol = "strut"
 normalized_symbol = "strut"
 category = "identifier"
@@ -7720,7 +7747,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00473"]
 
 [[symbol]]
-id = "SYM-0858"
+id = "SYM-0861"
 symbol = "successfully"
 normalized_symbol = "successfully"
 category = "identifier"
@@ -7729,7 +7756,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0859"
+id = "SYM-0862"
 symbol = "such"
 normalized_symbol = "such"
 category = "identifier"
@@ -7738,7 +7765,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00434"]
 
 [[symbol]]
-id = "SYM-0860"
+id = "SYM-0863"
 symbol = "suggests"
 normalized_symbol = "suggests"
 category = "identifier"
@@ -7747,7 +7774,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0861"
+id = "SYM-0864"
 symbol = "SUM_"
 normalized_symbol = "sum_"
 category = "indexed_symbol"
@@ -7756,7 +7783,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470"]
 
 [[symbol]]
-id = "SYM-0862"
+id = "SYM-0865"
 symbol = "sum_j"
 normalized_symbol = "sum_j"
 category = "indexed_symbol"
@@ -7765,7 +7792,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00268"]
 
 [[symbol]]
-id = "SYM-0863"
+id = "SYM-0866"
 symbol = "sum_k"
 normalized_symbol = "sum_k"
 category = "indexed_symbol"
@@ -7774,7 +7801,7 @@ source_uids = ["DRN-006"]
 example_equation_ids = ["EQA2-00173"]
 
 [[symbol]]
-id = "SYM-0864"
+id = "SYM-0867"
 symbol = "sum_x"
 normalized_symbol = "sum_x"
 category = "indexed_symbol"
@@ -7783,7 +7810,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00169"]
 
 [[symbol]]
-id = "SYM-0865"
+id = "SYM-0868"
 symbol = "sweep"
 normalized_symbol = "sweep"
 category = "identifier"
@@ -7792,7 +7819,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00127"]
 
 [[symbol]]
-id = "SYM-0866"
+id = "SYM-0869"
 symbol = "symmetries"
 normalized_symbol = "symmetries"
 category = "identifier"
@@ -7801,7 +7828,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0867"
+id = "SYM-0870"
 symbol = "t_0"
 normalized_symbol = "t_0"
 category = "indexed_symbol"
@@ -7810,7 +7837,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00461"]
 
 [[symbol]]
-id = "SYM-0868"
+id = "SYM-0871"
 symbol = "take"
 normalized_symbol = "take"
 category = "identifier"
@@ -7819,7 +7846,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00441"]
 
 [[symbol]]
-id = "SYM-0869"
+id = "SYM-0872"
 symbol = "takes"
 normalized_symbol = "takes"
 category = "identifier"
@@ -7828,7 +7855,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00432"]
 
 [[symbol]]
-id = "SYM-0870"
+id = "SYM-0873"
 symbol = "tanh"
 normalized_symbol = "tanh"
 category = "identifier"
@@ -7837,7 +7864,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00164"]
 
 [[symbol]]
-id = "SYM-0871"
+id = "SYM-0874"
 symbol = "Target"
 normalized_symbol = "target"
 category = "identifier"
@@ -7846,7 +7873,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00269"]
 
 [[symbol]]
-id = "SYM-0872"
+id = "SYM-0875"
 symbol = "tau_"
 normalized_symbol = "tau_"
 category = "indexed_symbol"
@@ -7855,7 +7882,7 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00300"]
 
 [[symbol]]
-id = "SYM-0873"
+id = "SYM-0876"
 symbol = "theorems"
 normalized_symbol = "theorems"
 category = "identifier"
@@ -7864,7 +7891,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00465"]
 
 [[symbol]]
-id = "SYM-0874"
+id = "SYM-0877"
 symbol = "theory"
 normalized_symbol = "theory"
 category = "identifier"
@@ -7873,7 +7900,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00211"]
 
 [[symbol]]
-id = "SYM-0875"
+id = "SYM-0878"
 symbol = "There"
 normalized_symbol = "there"
 category = "identifier"
@@ -7882,7 +7909,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00406"]
 
 [[symbol]]
-id = "SYM-0876"
+id = "SYM-0879"
 symbol = "THESIS"
 normalized_symbol = "thesis"
 category = "constant_or_group"
@@ -7891,7 +7918,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00179"]
 
 [[symbol]]
-id = "SYM-0877"
+id = "SYM-0880"
 symbol = "theta"
 normalized_symbol = "theta"
 category = "identifier"
@@ -7900,7 +7927,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00267"]
 
 [[symbol]]
-id = "SYM-0878"
+id = "SYM-0881"
 symbol = "They"
 normalized_symbol = "they"
 category = "identifier"
@@ -7909,7 +7936,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00466"]
 
 [[symbol]]
-id = "SYM-0879"
+id = "SYM-0882"
 symbol = "they"
 normalized_symbol = "they"
 category = "identifier"
@@ -7918,7 +7945,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00448"]
 
 [[symbol]]
-id = "SYM-0880"
+id = "SYM-0883"
 symbol = "third"
 normalized_symbol = "third"
 category = "identifier"
@@ -7927,7 +7954,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00002"]
 
 [[symbol]]
-id = "SYM-0881"
+id = "SYM-0884"
 symbol = "threshold"
 normalized_symbol = "threshold"
 category = "identifier"
@@ -7936,7 +7963,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00398"]
 
 [[symbol]]
-id = "SYM-0882"
+id = "SYM-0885"
 symbol = "through"
 normalized_symbol = "through"
 category = "identifier"
@@ -7945,7 +7972,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0883"
+id = "SYM-0886"
 symbol = "Time"
 normalized_symbol = "time"
 category = "identifier"
@@ -7954,16 +7981,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00115"]
 
 [[symbol]]
-id = "SYM-0884"
-symbol = "time"
-normalized_symbol = "time"
-category = "identifier"
-usage_count = 1
-source_uids = ["DRN-002"]
-example_equation_ids = ["EQA2-00117"]
-
-[[symbol]]
-id = "SYM-0885"
+id = "SYM-0887"
 symbol = "tokens"
 normalized_symbol = "tokens"
 category = "identifier"
@@ -7972,7 +7990,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0886"
+id = "SYM-0888"
 symbol = "tomography"
 normalized_symbol = "tomography"
 category = "identifier"
@@ -7981,7 +7999,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00468"]
 
 [[symbol]]
-id = "SYM-0887"
+id = "SYM-0889"
 symbol = "too"
 normalized_symbol = "too"
 category = "identifier"
@@ -7990,7 +8008,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00181"]
 
 [[symbol]]
-id = "SYM-0888"
+id = "SYM-0890"
 symbol = "Topological"
 normalized_symbol = "topological"
 category = "identifier"
@@ -7999,7 +8017,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0889"
+id = "SYM-0891"
 symbol = "topologically"
 normalized_symbol = "topologically"
 category = "identifier"
@@ -8008,7 +8026,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0890"
+id = "SYM-0892"
 symbol = "Total"
 normalized_symbol = "total"
 category = "identifier"
@@ -8017,7 +8035,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00341"]
 
 [[symbol]]
-id = "SYM-0891"
+id = "SYM-0893"
 symbol = "trace"
 normalized_symbol = "trace"
 category = "identifier"
@@ -8026,7 +8044,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00447"]
 
 [[symbol]]
-id = "SYM-0892"
+id = "SYM-0894"
 symbol = "transfer"
 normalized_symbol = "transfer"
 category = "identifier"
@@ -8035,7 +8053,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00044"]
 
 [[symbol]]
-id = "SYM-0893"
+id = "SYM-0895"
 symbol = "transition"
 normalized_symbol = "transition"
 category = "identifier"
@@ -8044,7 +8062,7 @@ source_uids = ["ART-009"]
 example_equation_ids = ["EQA2-00099"]
 
 [[symbol]]
-id = "SYM-0894"
+id = "SYM-0896"
 symbol = "tree"
 normalized_symbol = "tree"
 category = "identifier"
@@ -8053,7 +8071,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0895"
+id = "SYM-0897"
 symbol = "trivial"
 normalized_symbol = "trivial"
 category = "identifier"
@@ -8062,7 +8080,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0896"
+id = "SYM-0898"
 symbol = "turbulence"
 normalized_symbol = "turbulence"
 category = "identifier"
@@ -8071,7 +8089,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0897"
+id = "SYM-0899"
 symbol = "typically"
 normalized_symbol = "typically"
 category = "identifier"
@@ -8080,7 +8098,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0898"
+id = "SYM-0900"
 symbol = "u_x"
 normalized_symbol = "u_x"
 category = "indexed_symbol"
@@ -8089,7 +8107,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00146"]
 
 [[symbol]]
-id = "SYM-0899"
+id = "SYM-0901"
 symbol = "ulp_bf16"
 normalized_symbol = "ulp_bf16"
 category = "indexed_symbol"
@@ -8098,7 +8116,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00160"]
 
 [[symbol]]
-id = "SYM-0900"
+id = "SYM-0902"
 symbol = "um"
 normalized_symbol = "um"
 category = "identifier"
@@ -8107,7 +8125,7 @@ source_uids = ["DRN-002"]
 example_equation_ids = ["EQA2-00114"]
 
 [[symbol]]
-id = "SYM-0901"
+id = "SYM-0903"
 symbol = "underbrace"
 normalized_symbol = "underbrace"
 category = "identifier"
@@ -8116,7 +8134,7 @@ source_uids = ["RN-030"]
 example_equation_ids = ["EQA2-00284"]
 
 [[symbol]]
-id = "SYM-0902"
+id = "SYM-0904"
 symbol = "universal"
 normalized_symbol = "universal"
 category = "identifier"
@@ -8125,7 +8143,16 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00445"]
 
 [[symbol]]
-id = "SYM-0903"
+id = "SYM-0905"
+symbol = "up"
+normalized_symbol = "up"
+category = "identifier"
+usage_count = 1
+source_uids = ["RN-036"]
+example_equation_ids = ["EQA2-00391"]
+
+[[symbol]]
+id = "SYM-0906"
 symbol = "update"
 normalized_symbol = "update"
 category = "identifier"
@@ -8134,7 +8161,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00132"]
 
 [[symbol]]
-id = "SYM-0904"
+id = "SYM-0907"
 symbol = "upper"
 normalized_symbol = "upper"
 category = "identifier"
@@ -8143,7 +8170,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00185"]
 
 [[symbol]]
-id = "SYM-0905"
+id = "SYM-0908"
 symbol = "using"
 normalized_symbol = "using"
 category = "identifier"
@@ -8152,7 +8179,7 @@ source_uids = ["ART-001"]
 example_equation_ids = ["EQA2-00005"]
 
 [[symbol]]
-id = "SYM-0906"
+id = "SYM-0909"
 symbol = "v_circ"
 normalized_symbol = "v_circ"
 category = "indexed_symbol"
@@ -8161,7 +8188,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470"]
 
 [[symbol]]
-id = "SYM-0907"
+id = "SYM-0910"
 symbol = "v_nfw"
 normalized_symbol = "v_nfw"
 category = "indexed_symbol"
@@ -8170,7 +8197,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00470"]
 
 [[symbol]]
-id = "SYM-0908"
+id = "SYM-0911"
 symbol = "vac"
 normalized_symbol = "vac"
 category = "identifier"
@@ -8179,7 +8206,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00239"]
 
 [[symbol]]
-id = "SYM-0909"
+id = "SYM-0912"
 symbol = "Vacuum"
 normalized_symbol = "vacuum"
 category = "identifier"
@@ -8188,7 +8215,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00236"]
 
 [[symbol]]
-id = "SYM-0910"
+id = "SYM-0913"
 symbol = "VALIDATED"
 normalized_symbol = "validated"
 category = "constant_or_group"
@@ -8197,7 +8224,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00179"]
 
 [[symbol]]
-id = "SYM-0911"
+id = "SYM-0914"
 symbol = "variances"
 normalized_symbol = "variances"
 category = "identifier"
@@ -8206,7 +8233,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00443"]
 
 [[symbol]]
-id = "SYM-0912"
+id = "SYM-0915"
 symbol = "verification"
 normalized_symbol = "verification"
 category = "identifier"
@@ -8215,7 +8242,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0913"
+id = "SYM-0916"
 symbol = "Verified"
 normalized_symbol = "verified"
 category = "identifier"
@@ -8224,7 +8251,7 @@ source_uids = ["DRN-007"]
 example_equation_ids = ["EQA2-00179"]
 
 [[symbol]]
-id = "SYM-0914"
+id = "SYM-0917"
 symbol = "Verify"
 normalized_symbol = "verify"
 category = "identifier"
@@ -8233,7 +8260,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00133"]
 
 [[symbol]]
-id = "SYM-0915"
+id = "SYM-0918"
 symbol = "verify_mcp_smoke"
 normalized_symbol = "verify_mcp_smoke"
 category = "indexed_symbol"
@@ -8242,7 +8269,7 @@ source_uids = ["DRN-008"]
 example_equation_ids = ["EQA2-00182"]
 
 [[symbol]]
-id = "SYM-0916"
+id = "SYM-0919"
 symbol = "via"
 normalized_symbol = "via"
 category = "identifier"
@@ -8251,7 +8278,7 @@ source_uids = ["DRN-010"]
 example_equation_ids = ["EQA2-00189"]
 
 [[symbol]]
-id = "SYM-0917"
+id = "SYM-0920"
 symbol = "volume"
 normalized_symbol = "volume"
 category = "identifier"
@@ -8260,7 +8287,7 @@ source_uids = ["RN-034"]
 example_equation_ids = ["EQA2-00349"]
 
 [[symbol]]
-id = "SYM-0918"
+id = "SYM-0921"
 symbol = "vorticity"
 normalized_symbol = "vorticity"
 category = "identifier"
@@ -8269,7 +8296,7 @@ source_uids = ["RN-035"]
 example_equation_ids = ["EQA2-00376"]
 
 [[symbol]]
-id = "SYM-0919"
+id = "SYM-0922"
 symbol = "W"
 normalized_symbol = "w"
 category = "scalar_variable"
@@ -8278,7 +8305,7 @@ source_uids = ["DRN-006"]
 example_equation_ids = ["EQA2-00174"]
 
 [[symbol]]
-id = "SYM-0920"
+id = "SYM-0923"
 symbol = "w_axis"
 normalized_symbol = "w_axis"
 category = "indexed_symbol"
@@ -8287,7 +8314,7 @@ source_uids = ["DRN-004"]
 example_equation_ids = ["EQA2-00159"]
 
 [[symbol]]
-id = "SYM-0921"
+id = "SYM-0924"
 symbol = "wavenumber"
 normalized_symbol = "wavenumber"
 category = "identifier"
@@ -8296,7 +8323,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00471"]
 
 [[symbol]]
-id = "SYM-0922"
+id = "SYM-0925"
 symbol = "wavenumbers"
 normalized_symbol = "wavenumbers"
 category = "identifier"
@@ -8305,7 +8332,7 @@ source_uids = ["RN-038"]
 example_equation_ids = ["EQA2-00478"]
 
 [[symbol]]
-id = "SYM-0923"
+id = "SYM-0926"
 symbol = "well"
 normalized_symbol = "well"
 category = "identifier"
@@ -8314,7 +8341,7 @@ source_uids = ["DRN-017"]
 example_equation_ids = ["EQA2-00250"]
 
 [[symbol]]
-id = "SYM-0924"
+id = "SYM-0927"
 symbol = "whether"
 normalized_symbol = "whether"
 category = "identifier"
@@ -8323,7 +8350,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00466"]
 
 [[symbol]]
-id = "SYM-0925"
+id = "SYM-0928"
 symbol = "which"
 normalized_symbol = "which"
 category = "identifier"
@@ -8332,7 +8359,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00421"]
 
 [[symbol]]
-id = "SYM-0926"
+id = "SYM-0929"
 symbol = "whose"
 normalized_symbol = "whose"
 category = "identifier"
@@ -8341,7 +8368,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00432"]
 
 [[symbol]]
-id = "SYM-0927"
+id = "SYM-0930"
 symbol = "wick_evolution_bounded"
 normalized_symbol = "wick_evolution_bounded"
 category = "indexed_symbol"
@@ -8350,7 +8377,7 @@ source_uids = ["RN-027"]
 example_equation_ids = ["EQA2-00267"]
 
 [[symbol]]
-id = "SYM-0928"
+id = "SYM-0931"
 symbol = "will"
 normalized_symbol = "will"
 category = "identifier"
@@ -8359,7 +8386,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00132"]
 
 [[symbol]]
-id = "SYM-0929"
+id = "SYM-0932"
 symbol = "without"
 normalized_symbol = "without"
 category = "identifier"
@@ -8368,7 +8395,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00391"]
 
 [[symbol]]
-id = "SYM-0930"
+id = "SYM-0933"
 symbol = "Write"
 normalized_symbol = "write"
 category = "identifier"
@@ -8377,7 +8404,7 @@ source_uids = ["RN-036"]
 example_equation_ids = ["EQA2-00414"]
 
 [[symbol]]
-id = "SYM-0931"
+id = "SYM-0934"
 symbol = "xi"
 normalized_symbol = "xi"
 category = "identifier"
@@ -8386,7 +8413,7 @@ source_uids = ["DRN-001"]
 example_equation_ids = ["EQA2-00105"]
 
 [[symbol]]
-id = "SYM-0932"
+id = "SYM-0935"
 symbol = "yields"
 normalized_symbol = "yields"
 category = "identifier"
@@ -8395,7 +8422,7 @@ source_uids = ["DRN-016"]
 example_equation_ids = ["EQA2-00199"]
 
 [[symbol]]
-id = "SYM-0933"
+id = "SYM-0936"
 symbol = "Zero"
 normalized_symbol = "zero"
 category = "identifier"
@@ -8404,7 +8431,7 @@ source_uids = ["RN-033"]
 example_equation_ids = ["EQA2-00323"]
 
 [[symbol]]
-id = "SYM-0934"
+id = "SYM-0937"
 symbol = "ρ"
 normalized_symbol = "ρ"
 category = "scalar_variable"
@@ -8413,7 +8440,7 @@ source_uids = ["DRN-003"]
 example_equation_ids = ["EQA2-00125"]
 
 [[symbol]]
-id = "SYM-0935"
+id = "SYM-0938"
 symbol = "ω"
 normalized_symbol = "ω"
 category = "scalar_variable"

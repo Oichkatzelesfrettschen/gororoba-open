@@ -1536,7 +1536,7 @@ line_start = 3
 line_end = 27
 positive_evidence = ["holds"]
 negative_evidence = ["refuted"]
-source_content_sha256 = "da13fd88fd2bfa396c5ef48bdc37e1adaab2a35e97a3597ddf273235152b6f2c"
+source_content_sha256 = "4b151da32a93cf3c206ce2f82ed59b40c8ed220373df0efcae085f1be78c6ed4"
 jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 

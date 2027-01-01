@@ -182,5 +182,5 @@
 //! - Status token: `NARRATIVE`
 //! - Content kind: `research_note`
 //! - Verification level: `theoretical`
-//! - Line count: 416
+//! - Line count: 437
 //! - Claim refs (11): C-922, C-923, C-924, C-925, C-926, C-927, C-928, C-929, C-930, C-931, C-932

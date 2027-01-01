@@ -4454,14 +4454,14 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0235"
-expression = "falls to 0 without a plateau (C-922), so the 2 -> 4 flow of Calcagni does not"
+expression = "falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2 -> 4 flow of Calcagni does not"
 relation_operator = "->"
-lhs_expression = "falls to 0 without a plateau (C-922), so the 2"
+lhs_expression = "falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2"
 rhs_expression = "4 flow of Calcagni does not"
 equation_kind = "mapping_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["C", "Calcagni", "a", "does", "falls", "flow", "not", "of", "plateau", "so", "the", "to", "without"]
-numeric_constants = ["0", "2", "4", "922"]
+symbol_names = ["C", "Calcagni", "N", "Partial", "a", "does", "falls", "flow", "grid", "not", "of", "one", "plateau", "so", "the", "time", "to", "up", "without"]
+numeric_constants = ["0", "2", "4", "512", "922"]
 domain_hint = "general_relativity"
 section_title = "Abstract"
 source_uid = "RN-036"
@@ -5613,16 +5613,16 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0296"
-expression = "The dark energy equation of state w(z) = -1 + beta * d_s(t(z)) has been"
+expression = "Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are"
 relation_operator = "="
-lhs_expression = "The dark energy equation of state w(z)"
-rhs_expression = "-1 + beta * d_s(t(z)) has been"
+lhs_expression = "Five properties of the formula w(z)"
+rhs_expression = "-1 + beta * d_s(t(z)) are"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["The", "been", "beta", "d_s", "dark", "energy", "equation", "has", "of", "state", "t", "w", "z"]
+symbol_names = ["Five", "are", "beta", "d_s", "formula", "of", "properties", "t", "the", "w", "z"]
 numeric_constants = ["1"]
 domain_hint = "general_relativity"
-section_title = "11.2 Thawing EOS Verification (C-932)"
+section_title = "11.2 Properties of the Thawing Formula (C-932, refuted as a model)"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
