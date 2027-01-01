@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Tests of the sedenion basis convention and of Brown's order-3 automorphism.
 //!
 //! The tower convention of gororoba-math (`lean/GororobaMath/CayleyDickson/Tower.lean`) doubles by

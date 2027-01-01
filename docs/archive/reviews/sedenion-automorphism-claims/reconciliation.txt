@@ -15,6 +15,8 @@ Changed after a finding
 - vibe: A = 0 holds exactly at associating arguments above the cut 1e-12 alone; spelling of the actor; signed angles
   without a stated orientation are gone.
 
+- Codex on 5f45f24b0: the new Rust file lacked the SPDX line.
+
 Kept
 - andorra: the tested map is the inverse of the one in gororoba-math. Refuted: orderThree sends e_1 to
   (-e_1 - sqrt(3) e_9)/2 there and here.

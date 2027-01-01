@@ -6,7 +6,7 @@ cd_multiply and the Cayley-Dickson tower of gororoba-math share the doubling
 
 Computation in this repository
 crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs
-sha256 4d6d9ee5d35cd051b18eee4d3b7678b82899c783c92fac59d10e5c55b1b50a59
+sha256 6facc0edde904caf91473f539a8ff9721937843f5bb32a62d3087c6fbd3c6215
 The tests check the basis map on all 256 basis pairs and that Brown's order-3 map
 psi (Brown 1967, Section 2, p. 417, beta = sqrt 3) is an automorphism of
 cd_multiply of order three that fixes e_0 and e_8. Reversing the rotation of one
