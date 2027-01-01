@@ -259,12 +259,12 @@ adjusted one 0.64. One strong subset among 192 cannot reach an adjusted 0.05 wit
 The condition of the rule is met, and the rule is wrong: it takes the blur for a null of smooth dependence. A second
 rule, written before its run, asks whether a hierarchy can have an excess of 0.004 over shuffled columns and less than
 0.002 over the blur. Each of 90 cases averages three random trees of 3 to 8 levels with 2 or 3 branches in 2 or 3
-columns. Each level steps by 0.3, 0.5 or 0.7 of the level above, and the tree is filled to 4000 or 50000 points. 18
-cases are hidden in this way, among them 8 of the 9 whose excess over shuffled columns is 0.004 to 0.011, as in
-Hipparcos, Gaia and ATNF (C-437-blur-trees.csv, written by the example blur_trees of gororoba_cli_data; a first version
-outside the repository gave 15 and 7 of 8). Most of them have the ratio 0.7, where the groups overlap. So the run
-excludes narrow nested groups in the large catalogs and no hierarchy of overlapping groups. C-437 stays Provisional: the
-excess over shuffled columns is there, and neither null tells such a hierarchy from a smooth dependence.
+columns. Each level steps by 0.3, 0.5 or 0.7 of the level above, and the tree is filled to 4000 or 50000 points. 17
+cases are hidden in this way, among them 7 of the 7 whose excess over shuffled columns is 0.004 to 0.011, as in
+Hipparcos, Gaia and ATNF (C-437-blur-trees.csv, written by the example blur_trees of gororoba_cli_data; with other seeds
+it gave 18 and 8 of 9). Most of them have the ratio 0.7, where the groups overlap. So the run excludes narrow nested
+groups in the large catalogs and no hierarchy of overlapping groups. C-437 stays Provisional: the excess over shuffled
+columns is there, and neither null tells such a hierarchy from a smooth dependence.
 
 A program in Python outside this repository, with its own loaders and random numbers, repeats Hipparcos, Gaia, ATNF and
 Pantheon+ (129 subsets, 40 draws, the observed fraction from ten samples of triples; C-437-python-recomputation.csv).
