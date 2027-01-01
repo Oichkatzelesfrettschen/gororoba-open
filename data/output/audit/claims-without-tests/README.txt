@@ -218,4 +218,5 @@ C-437-chime-one-row-per-source.csv holds the last three columns.
 The data and the nulls of the CPU tests drew separate samples of triples. Under the null that rotates the points every null
 equals the data, and the test then rejected 102 of 200 random sets at 0.05. Both use one sample now
 (test_an_isometry_as_null_never_rejects). Under shuffled columns, the null of this sweep, both forms hold their level at 60
-rows and 200 triples, so the tables above stand.
+rows and 200 triples. The table was made with separate samples; a rerun of the column "first" with the shared one gives the
+same fractions and nulls that differ by at most 0.0001.

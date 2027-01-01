@@ -1224,6 +1224,9 @@ fn class_path_eccentricity(
     Ok((eccentricity / collisions, collisions * step))
 }
 
+/// Label, R_AA table, and the v2 tables with their places among the centrality bins.
+type MatchedClass = (&'static str, usize, &'static [(usize, usize)]);
+
 /// Fit v2/e = (beta/2) d(ln R_AA)/d(ln pT) to CMS Pb-Pb data at 5.02 TeV.
 ///
 /// The R_AA classes 10-30% and 30-50% each hold two v2 classes, which are averaged with the number of collisions as
@@ -1236,8 +1239,7 @@ fn run_v2_matched(data_dir: &str, pt_min: f64, degree: usize) -> Result<(), Stri
         return Err("a centrality class has no impact parameter".into());
     }
     let directory = PathBuf::from(data_dir).join("hic_raa");
-    // Label, R_AA table, and the v2 tables with their places in the edges above.
-    let classes: [(&str, usize, &[(usize, usize)]); 3] = [
+    let classes: [MatchedClass; 3] = [
         ("5-10%", 9, &[(2, 0)]),
         ("10-30%", 10, &[(3, 1), (4, 2)]),
         ("30-50%", 11, &[(5, 3), (6, 4)]),
