@@ -18,5 +18,5 @@ Repaired:
 
 Kept:
 - the bound 0.03/r^2 in test_hamiltonian_constraint_vacuum_painleve is a measured one; C-875 no longer states it
-- casimir_energy_density stays in optical_database.rs, whose bytes are bound by
-  data/output/audit/vacuum-composition/model-input-SHA256SUMS
+- casimir_energy_density stayed in optical_database.rs at that commit. It is removed since; the digest of the file in
+  data/output/audit/vacuum-composition/model-input-SHA256SUMS belongs to an older state
