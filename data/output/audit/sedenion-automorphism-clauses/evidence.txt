@@ -6,11 +6,15 @@ cd_multiply and the Cayley-Dickson tower of gororoba-math share the doubling
 
 Computation in this repository
 crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs
-sha256 c6988c6d7e0c8f158ef7ccaab07eedd86f861a0e06197292c57828260043e8a4
-The tests check the basis map on all 256 basis pairs, that Brown's order-3 map
+sha256 7476367c4df035418baf2b027afa897a103a2435c116e7c24d3c68f6770e721c
+The tests check the basis map on all 256 basis pairs and that Brown's order-3 map
 psi (Brown 1967, Section 2, p. 417, beta = sqrt 3) is an automorphism of
-cd_multiply of order three that fixes e_0 and e_8, and that the reflection
-e_8 -> -e_8 swaps psi(O) with psi^2(O), where O is the span of e_0, ..., e_7.
+cd_multiply of order three that fixes e_0 and e_8. Reversing the rotation of one
+plane breaks multiplicativity. The map epsilon, a + b e_8 -> a - b e_8, is
+multiplicative on all 256 basis pairs and satisfies epsilon psi = psi^2 epsilon
+on all 16 basis elements. O, psi(O) and psi^2(O) are distinct, where O is the
+span of e_0, ..., e_7. psi and epsilon agree with gourlay_psi and
+gourlay_epsilon of cd_kernel on all 16 basis elements.
 Command: cargo nextest run -p gororoba_algebra --lib --cargo-profile validation
 
 Proof, cited and not run in this repository
@@ -24,8 +28,14 @@ Schafer (1954), Amer. J. Math. 76, Theorem 4, p. 445: derivation algebras.
 Wilmot, arXiv 2512.07210v1: p. 11 (the three maps), p. 12 (105 and 420
 invariants of a calibration), pp. 11-17 (cyclic sign variations).
 
+Related claim
+C-1466 calls Aut(S) = G2 x S3 "not universally settled". The Lean theorem settles
+the S3 factor and the Aut(O) factor; the identification of Aut(O) with G2 stays
+classical and not formalized. C-1466 is not changed here.
+
 Clauses of C-1471
-1. Full group is G2: refuted, given Aut(O) = G2.
+1. Full group is G2: refuted by the S3 factor alone, since G2 is connected.
+   Aut(O) = G2 is needed for C-028 and for clause 2.
 2. Identity component is G2: holds, inferred from the decomposition.
 3. Brown's sigma' is no automorphism: refuted as worded.
 4. Only cyclic sign variations give connected automorphisms: not established,

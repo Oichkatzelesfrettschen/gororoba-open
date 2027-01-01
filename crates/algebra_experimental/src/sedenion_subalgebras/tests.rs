@@ -1811,7 +1811,8 @@ fn test_wilmot_252_decomposition_8o_plus_7p4() {
 /// The product 105 * 4 = 420 of arXiv 2512.07210v1 p. 12.
 ///
 /// The count 105 is taken from the paper and is not recomputed here. Claim C-028 of the
-/// registry holds the full automorphism group of the sedenions.
+/// registry holds the full automorphism group of the sedenions. The function name is the locator of
+/// claim C-1471; the test checks the product alone.
 #[test]
 fn test_wilmot_aut_s_equals_g2() {
     // Invariant counts of arXiv 2512.07210v1 p. 12: 105 primary, four sign variations each.

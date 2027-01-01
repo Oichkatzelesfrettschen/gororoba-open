@@ -4,7 +4,7 @@
 //! (a, b)(c, d) = (a c - d* b, d a + b c*), with the top bit of a basis index selecting the
 //! second half. The basis map to `cd_multiply` is e_p -> e_p for every index p.
 
-use crate::construction::cayley_dickson::cd_multiply;
+use crate::construction::cayley_dickson::{cd_multiply, gourlay_epsilon, gourlay_psi};
 
 const DIM: usize = 16;
 
@@ -94,55 +94,105 @@ fn twice_psi(p: usize) -> Surd {
     Surd(r, s)
 }
 
-/// Four times psi(psi(psi(e_p))) is eight times e_p, applied one column at a time.
-fn twice_psi_of(x: &Surd) -> Surd {
+/// Applies the linear map whose value on e_p is `column(p)`. With `column` twice psi, the result is
+/// 2 psi(x).
+fn apply(column: &dyn Fn(usize) -> Surd, x: &Surd) -> Surd {
     let mut out = Surd(vec![0.0; DIM], vec![0.0; DIM]);
     for p in 0..DIM {
-        let Surd(r, s) = twice_psi(p);
+        let Surd(r, s) = column(p);
         out.0 = add(&add(&out.0, &r, x.0[p]), &s, 3.0 * x.1[p]);
         out.1 = add(&add(&out.1, &s, x.0[p]), &r, x.1[p]);
     }
     out
 }
 
+fn integral(x: Vec<f64>) -> Surd {
+    Surd(x, vec![0.0; DIM])
+}
+
+fn scaled(x: &[f64], scale: f64) -> Vec<f64> {
+    x.iter().map(|c| scale * c).collect()
+}
+
+/// Whether f(e_p) f(e_q) = f(e_p e_q) on all 256 basis pairs, for the map f with 2 f(e_p) equal to
+/// `column(p)`.
+fn is_multiplicative(column: &dyn Fn(usize) -> Surd) -> bool {
+    (0..DIM).all(|p| {
+        (0..DIM).all(|q| {
+            // 4 f(e_p) f(e_q) = 2 (2 f(e_p e_q)), read from the whole product.
+            let product = cd_multiply(&basis(p), &basis(q));
+            surd_mul(&column(p), &column(q)) == apply(column, &integral(scaled(&product, 2.0)))
+        })
+    })
+}
+
+/// epsilon(a + b e_8) = a - b e_8.
+fn epsilon(x: &[f64]) -> Vec<f64> {
+    let mut out = x.to_vec();
+    out[8..].iter_mut().for_each(|c| *c = -*c);
+    out
+}
+
 #[test]
 fn brown_order_three_map_is_an_automorphism_of_order_three() {
+    assert!(is_multiplicative(&twice_psi));
     for p in 0..DIM {
-        for q in 0..DIM {
-            // e_p e_q = sign e_k, so 4 psi(e_p) psi(e_q) = 2 sign (2 psi(e_k)).
-            let product = cd_multiply(&basis(p), &basis(q));
-            let k = p ^ q;
-            let scale = 2.0 * product[k];
-            let Surd(r, s) = twice_psi(k);
-            let expected = Surd(
-                r.iter().map(|c| scale * c).collect(),
-                s.iter().map(|c| scale * c).collect(),
-            );
-            assert_eq!(surd_mul(&twice_psi(p), &twice_psi(q)), expected);
-        }
-        let cube = twice_psi_of(&twice_psi_of(&twice_psi(p)));
-        let eight = basis(p).iter().map(|c| 8.0 * c).collect();
-        assert_eq!(cube, Surd(eight, vec![0.0; DIM]));
-        let fixed = Surd(basis(p).iter().map(|c| 2.0 * c).collect(), vec![0.0; DIM]);
+        let cube = apply(&twice_psi, &apply(&twice_psi, &twice_psi(p)));
+        assert_eq!(cube, integral(scaled(&basis(p), 8.0)));
+        let fixed = integral(scaled(&basis(p), 2.0));
         assert_eq!(twice_psi(p) == fixed, p == 0 || p == 8);
     }
 }
 
 #[test]
-fn the_doubling_reflection_swaps_the_two_rotated_octonion_copies() {
-    // epsilon(a + b e_8) = a - b e_8 fixes the span O of e_0, ..., e_7. It sends psi(e_p) to
-    // psi^2(e_p) for p < 8, so it swaps psi(O) and psi^2(O).
-    let epsilon = |x: &[f64]| -> Vec<f64> {
-        let mut out = x.to_vec();
-        out[8..].iter_mut().for_each(|c| *c = -*c);
-        out
-    };
-    for p in 0..8 {
+fn reversing_the_rotation_of_one_plane_breaks_multiplicativity() {
+    // The plane (e_1, e_9) turns by -120 degrees and the other six keep their sense.
+    let reversed = |p: usize| {
         let Surd(r, s) = twice_psi(p);
-        let reflected = Surd(
-            epsilon(&r).iter().map(|c| 2.0 * c).collect(),
-            epsilon(&s).iter().map(|c| 2.0 * c).collect(),
-        );
-        assert_eq!(twice_psi_of(&twice_psi(p)), reflected);
+        let s = if p == 1 || p == 9 {
+            scaled(&s, -1.0)
+        } else {
+            s
+        };
+        Surd(r, s)
+    };
+    assert!(!is_multiplicative(&reversed));
+}
+
+#[test]
+fn the_doubling_reflection_swaps_the_two_rotated_octonion_copies() {
+    for p in 0..DIM {
+        for q in 0..DIM {
+            assert_eq!(
+                cd_multiply(&epsilon(&basis(p)), &epsilon(&basis(q))),
+                epsilon(&cd_multiply(&basis(p), &basis(q)))
+            );
+        }
+        // epsilon psi = psi^2 epsilon, both sides times four.
+        let Surd(r, s) = twice_psi(p);
+        let left = Surd(scaled(&epsilon(&r), 2.0), scaled(&epsilon(&s), 2.0));
+        let reflected = integral(epsilon(&basis(p)));
+        assert_eq!(apply(&twice_psi, &apply(&twice_psi, &reflected)), left);
+    }
+    // O is the span of e_0, ..., e_7. psi(e_1) and psi^2(e_1) have a part outside O, so the
+    // images of O under the three powers of psi are three distinct subspaces.
+    let once = twice_psi(1);
+    let twice = apply(&twice_psi, &once);
+    for image in [once, twice] {
+        assert!(image.0[8..].iter().chain(&image.1[8..]).any(|c| *c != 0.0));
+    }
+}
+
+#[test]
+fn twice_psi_and_epsilon_agree_with_the_gourlay_maps_of_cd_kernel() {
+    for p in 0..DIM {
+        let mut v = [0.0; DIM];
+        v[p] = 1.0;
+        let Surd(r, s) = twice_psi(p);
+        let image = gourlay_psi(&v);
+        for i in 0..DIM {
+            assert!((image[i] - (r[i] + 3.0_f64.sqrt() * s[i]) / 2.0).abs() < 1e-12);
+        }
+        assert_eq!(gourlay_epsilon(&v).to_vec(), epsilon(&v));
     }
 }
