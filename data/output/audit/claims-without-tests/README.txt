@@ -45,7 +45,51 @@ C-122 states it.
 
 C-429 and C-432. The impact parameter xi of kerr.rs had the opposite sign. The radial potential of the photon then had
 no double root at the orbit, and the curve of shadow_boundary was the mirror image of the ray-traced shadow. An earlier
-test asserted the mirrored side. Both claims are limited to an observer at the equator: the polar potential of kerr.rs
-takes a^2 (1 - E^2) where a photon needs -a^2 E^2, so other inclinations are wrong there and stay open.
+test asserted the mirrored side. Off the equator two more defects showed. The polar
+potential took a^2 (1 - E^2), the form of a massive particle, where a photon needs -a^2 E^2. And the radial equation of
+the ray tracer cancelled at large r: a ray from r = 500 turned at r = 1.93 although its radial potential is positive down
+to the horizon. The potential is a polynomial in 1/r, and its derivative drives the ray now. The polar motion has
+the same form in cos(theta), which removes the singularity that stopped rays close to the axis. At spin 0.9 and 45 degrees
+the curve and the rays then agree on each pixel of a 41 by 41 grid that is farther than 0.1 M from the curve, and C-432
+states it. C-429 stays limited to the equator.
 
-Open: registry/cited_tests_missing.tsv keeps 40 pairs of claim and test name. None of these claims is Verified.
+The 11 Provisional claims that cited a lost test
+
+C-1244 and C-1532 name the test that holds the statement; the names they cited stood in no Rust file. C-024, C-056, C-066
+and C-067 are narrowed to the part that a test holds. C-404 and C-405 name the nearest test, which holds one instance and
+not the claim. C-407 has no test; it names the ledger of trial factors, which counts the box-kite embeddings and defers the
+smoothing scale and the catalog cuts. These nine stay Provisional. C-050 and C-065 become Closed/Source-Insufficient: the
+record that is left holds their number and no evidence.
+
+registry/cited_tests_missing.tsv keeps the names that Refuted, Superseded and Closed claims cite. These claims keep the text
+they were judged by, so the names stay as record.
+
+The Casimir claims C-721 and C-1837
+
+casimir_energy_density, casimir_force_density and casimir_eta took s = sqrt(eps p^2 + eps - 1), the measure p^2 dp, a
+prefactor without a factor 2 pi, and a regularized term at 1e6 rad/s for the zero frequency.
+No program called them, only tests of their own file. They are removed, and their tests call the Lifshitz functions.
+lifshitz_integrand_te, which nothing called, let an evanescent wave oscillate; it is removed too.
+
+eta = E / E_ideal for gold_drude_lorentz at 300 K; "apart" is an adaptive quadrature written apart from the crate:
+
+  d in nm    removed   casimir_lifshitz_eta   apart
+      50       0.957                0.34759   0.34759
+     100       1.487                0.49670   0.49670
+     500       5.807                0.73703   0.73703
+    1000      11.301                0.72432   0.72432
+   10000     111.663                2.28558   2.28558
+
+Published values for gold at T = 0. Lambrecht and Reynaud, Eur. Phys. J. D 8, 309 (2000): eta_E 0.55, 0.85 and 0.97 at 0.1,
+0.5 and 3 um; the Drude term alone (9.0 eV, 35 meV) gives 0.517, 0.834 and 0.958. Their later table, Pirozhenko, Lambrecht and
+Svetovoy, New J. Phys. 8, 238 (2006), table 2, lists the force by Drude parameters: 0.85, 0.88, 0.87, 0.84 and 0.88 at 1 um,
+where the quadrature at T = 0 gives 0.847, 0.876, 0.873, 0.845 and 0.878, and the function at 5 K 0.001 less. At 0.1 um the Drude term alone lies 0.03 to 0.05 below the
+table, which holds the interband part.
+
+A tolerance of 0.015 set before the run failed on the energy of 2000 at 0.5 um by 0.0015 (0.8335 for 0.85). The table of 2006, taken after that
+with its own prediction, holds 0.79 for the force there where the one of 2000 holds 0.81; the quadrature gives 0.791.
+
+casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a second copy of the sum with the same missing
+factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
+C-756 states the sign of that energy and a ratio of two of them, which the factor leaves. C-749 named a bound of 1 percent of
+the ideal energy that no test held; it states the value now.

@@ -1,7 +1,7 @@
 schema_version = 1
 producer = "crates/gororoba_cli_physics/src/bin/casimir_optics_discrimination_audit.rs"
 producer_sha256 = "91cb5fcae807fc8c2ddc4d9aad4985dd80597e40d8385ae0ae4396735c4af69d"
-source_model_identity = "sha256:5345a5bf5e9abd90aff958d8598ca40b7ab81cf60a1961531ccd340b6195b036"
+source_model_identity = "sha256:c21960cf3fcbcc7552d19fb4cce766d8939b5fab38496ea6a09e0841c0abe29a"
 source_model_identity_algorithm = "SHA-256 over path UTF-8, NUL, file bytes, NUL for source_model_input entries in manifest order"
 command = "cargo run -p gororoba_cli_physics --bin casimir-optics-discrimination-audit --profile validation"
 scope = "native model outputs; no laboratory observations"
@@ -12,7 +12,7 @@ sha256 = "c672d0072044600f2cb06fff9de47e3fedd7163ac905d2e2483739cc6f90b5a6"
 
 [[source_model_input]]
 path = "Cargo.lock"
-sha256 = "c0837c1cce36ba7750eaaef8f25419dbd65990bf7298807310ff2a2dc9dc1429"
+sha256 = "252aa4f56afd712bc826462dad8afd928f0aa3357b401be6b4c1af6f4c99e1e5"
 
 [[source_model_input]]
 path = "rust-toolchain.toml"
@@ -36,7 +36,7 @@ sha256 = "7ff25c137ef5c4757b7dd00c6041feb541923451b1b3252a8cbcfaed33f817d5"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database.rs"
-sha256 = "aeac03577a30ca78d3c68407c4489e2ff772363ecf7cd9b6ce5d2bf7bbdf97d2"
+sha256 = "83a1ff59c700e1ffd75c1164fb21bd87b3fb0859b7ba297e8c10be3a59b6bf7c"
 
 [[source_model_input]]
 path = "crates/materials_core/src/optical_database/metals_dl.rs"

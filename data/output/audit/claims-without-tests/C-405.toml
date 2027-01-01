@@ -1,0 +1,5 @@
+claim_id = "C-405"
+expected_statement = "Observers can be modeled as (approximate) correctable record algebras selected by open-system dynamics L_open (GKSL/Lindblad); redundancy in the environment yields classical records (pointer observables) resembling repetition-code robustness."
+expected_where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/quantum/open_systems/lindblad.py`, `tests/test_open_systems_lindblad.py`, `src/quantum/open_systems/redundancy.py`, `tests/test_open_systems_redundancy.py`"
+statement = "Observers can be modeled as (approximate) correctable record algebras selected by open-system dynamics L_open (GKSL/Lindblad); redundancy in the environment yields classical records (pointer observables) resembling repetition-code robustness."
+where_stated = "`crates/quantum_core/src/measurement_formalism.rs` (test_lindblad_dissipator)"

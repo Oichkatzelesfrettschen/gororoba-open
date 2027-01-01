@@ -1,0 +1,5 @@
+claim_id = "C-404"
+expected_statement = "Bulk locality can be organized by boundary modular data K_A=-log rho_A and entanglement wedge reconstruction; robustness is naturally described by operator-algebra QEC (code subspace)."
+expected_where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/holography/maxflow.py`, `tests/test_holography_bit_threads.py`"
+statement = "Bulk locality can be organized by boundary modular data K_A=-log rho_A and entanglement wedge reconstruction; robustness is naturally described by operator-algebra QEC (code subspace)."
+where_stated = "`docs/latex/claims_appendix.tex`, `crates/quantum_core/src/holographic.rs` (test_min_cut_symmetry)"

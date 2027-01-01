@@ -196,8 +196,8 @@
 //!
 //! - Status: `Provisional`
 //! - Last verified: 2026-01-28
-//! - Statement: C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance).
-//! - Where stated: `cpp/`, `cpp/tests/test_cd_algebra.cpp`, `cpp/benchmarks/bench_cd_multiply.cpp`
+//! - Statement: The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the repository, and no output of that comparison is retained. The Rust product of cd_kernel holds the same comparison between its scalar and its vector path.
+//! - Where stated: `crates/cd_kernel/src/cayley_dickson/tests.rs` (test_simd_matches_scalar), `proofs/verified/C024_NormMultiplicativeAnchor.v`
 //! - What would verify/refute it:
 //!
 //! ## C-025
@@ -402,10 +402,10 @@
 //!
 //! ## C-050
 //!
-//! - Status: `Provisional`
+//! - Status: `Closed/Source-Insufficient`
 //! - Last verified: 2026-02-04
 //! - Statement: Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence).
-//! - Where stated: `docs/theory/WARP_FLOW_ALLOCATION.md`, `docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md`, `src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py`, `data/csv/c050_spaceplate_flow_isomorphism_toy.csv`, `tests/test_c050_spaceplate_flow_isomorphism_toy.py`
+//! - Where stated: `docs/archive/reviews/recovered-claim-evidence/README.txt`
 //! - What would verify/refute it:
 //!
 //! ## C-051
@@ -452,8 +452,8 @@
 //!
 //! - Status: `Provisional`
 //! - Last verified: 2026-01-31
-//! - Statement: PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs).
-//! - Where stated: `src/scripts/data/fetch_pdg_particle_data.py`, `tests/test_pdg_particle_data.py`, `tests/test_pdg_coupling_constants.py`, `docs/BIBLIOGRAPHY.md`
+//! - Statement: The electron, muon and tau masses of lepton_ratio.rs are constants after the Particle Data Group, and their ratios agree with the constants within 1e-6. The masses of the Z, W and Higgs bosons are compared with no table here.
+//! - Where stated: `crates/lattice_filtration/src/lepton_ratio.rs` (test_pdg_constants_positive, test_pdg_ratios_consistent)
 //! - What would verify/refute it:
 //!
 //! ## C-057
@@ -522,26 +522,26 @@
 //!
 //! ## C-065
 //!
-//! - Status: `Provisional`
+//! - Status: `Closed/Source-Insufficient`
 //! - Last verified: 2026-01-31
 //! - Statement: CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated.
-//! - Where stated: `src/scripts/data/fetch_cms_dimuon.py`, `src/scripts/data/fetch_cms_higgs_diphoton.py`, `tests/test_cms_dimuon.py`, `tests/test_cms_higgs_diphoton.py`
+//! - Where stated: `reports/claims_falsification_campaign.toml`
 //! - What would verify/refute it:
 //!
 //! ## C-066
 //!
 //! - Status: `Provisional`
 //! - Last verified: 2026-01-31
-//! - Statement: Neutrino oscillation params + KATRIN upper limit integrated.
-//! - Where stated: `src/scripts/data/fetch_neutrino_params.py`, `tests/test_neutrino_params.py`
+//! - Statement: The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published tables for normal ordering. A test compares the effective electron-neutrino mass of one model with the KATRIN limit of 0.45 eV; the limit is a constant of that test, not a retained data set.
+//! - Where stated: `crates/algebra_experimental/tests/nufit_reference_identity.rs` (complete_nufit60_source_rows_cp_targets_and_mass_ratio), `crates/algebra_experimental/src/neutrino_sector/tests/cp.rs` (test_effective_electron_neutrino_mass)
 //! - What would verify/refute it:
 //!
 //! ## C-067
 //!
 //! - Status: `Provisional`
 //! - Last verified: 2026-01-31
-//! - Statement: AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated.
-//! - Where stated: `src/scripts/data/fetch_aflow_materials.py`, `src/scripts/data/fetch_materials_nomad_subset.py`, `tests/test_aflow_materials.py`, `tests/test_materials_nomad.py`, `tests/test_materials_baseline_models.py`
+//! - Statement: data_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset, the absorber spectra and the baseline models of the claim have no test here.
+//! - Where stated: `crates/data_core/src/catalogs/aflow.rs` (test_parse_aflow_synthetic, test_parse_aflow_missing_fields), `docs/archive/reviews/recovered-claim-evidence/README.txt`
 //! - What would verify/refute it:
 //!
 //! ## C-068
@@ -3237,7 +3237,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: Bulk locality can be organized by boundary modular data K_A=-log rho_A and entanglement wedge reconstruction; robustness is naturally described by operator-algebra QEC (code subspace).
-//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/holography/maxflow.py`, `tests/test_holography_bit_threads.py`
+//! - Where stated: `docs/latex/claims_appendix.tex`, `crates/quantum_core/src/holographic.rs` (test_min_cut_symmetry)
 //! - What would verify/refute it:
 //!
 //! ## C-405
@@ -3245,7 +3245,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: Observers can be modeled as (approximate) correctable record algebras selected by open-system dynamics L_open (GKSL/Lindblad); redundancy in the environment yields classical records (pointer observables) resembling repetition-code robustness.
-//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/quantum/open_systems/lindblad.py`, `tests/test_open_systems_lindblad.py`, `src/quantum/open_systems/redundancy.py`, `tests/test_open_systems_redundancy.py`
+//! - Where stated: `crates/quantum_core/src/measurement_formalism.rs` (test_lindblad_dissipator)
 //! - What would verify/refute it:
 //!
 //! ## C-406
@@ -3261,7 +3261,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere) across tuned degrees of freedom (e.g., box-kite choice, smoothing scale, catalog cuts).
-//! - Where stated: `docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `reports/tscp_trial_factor_ledger.md`, `tests/test_tscp_alignment_offline.py`, `tests/test_tscp_embedding_sweep.py`, `src/verification/verify_tscp_prereg_trial_factors.py`
+//! - Where stated: `registry/reports_narratives.toml`
 //! - What would verify/refute it:
 //!
 //! ## C-408
@@ -3460,8 +3460,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-04
-//! - Statement: The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for spins 0.1 to 0.99. Seen from the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a. The ray-traced shadow at spin 0 has the area pi 27 M^2 within 15 percent, and at spin 0.9 more than two thirds of it lie on the retrograde side. Other inclinations are not covered.
-//! - Where stated: `crates/gr_core/src/kerr.rs` (test_impact_parameters_give_a_double_root, test_shadow_boundary_from_small_to_high_spin, test_photon_orbit_schwarzschild, test_shadow_ray_traced_schwarzschild, test_shadow_ray_traced_kerr_asymmetric)
+//! - Statement: The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for four spins from 0.1 to 0.99. The metric keeps a traced photon null off the equator at energies 1 and 2. The curve and the traced rays give one shadow at spin 0.9 and 45 degrees, within a quarter of a pixel of 0.4 M. From the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a.
+//! - Where stated: `crates/gr_core/src/kerr.rs` (test_impact_parameters_give_a_double_root, test_photon_off_the_equator_stays_null, test_shadow_agrees_with_rays_at_45_degrees, test_rays_and_shadow_at_the_axis, test_shadow_boundary_from_small_to_high_spin, test_shadow_ray_traced_schwarzschild)
 //! - What would verify/refute it:
 //!
 //! ## C-433
@@ -5772,8 +5772,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
-//! - Statement: Casimir ideal energy E_ideal = -pi^2*hbar*c/(720*d^3) gives 4.33e-7 J/m^2 at d=100 nm (T=0 perfect conductors). The material correction factor eta = E_actual/E_ideal captures finite conductivity and temperature effects. At T=300K with gold plates, eta can exceed 1.0 due to thermal contributions from low-n Matsubara terms.
-//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_ideal, casimir_eta, test_casimir_energy_ideal, test_casimir_gold_gold_eta)
+//! - Statement: The ideal-mirror Casimir energy -pi^2*hbar*c/(720*d^3) is -4.33e-7 J/m^2 at d = 100 nm and T = 0. For two gold plates of the Drude-Lorentz model at 300 K the ratio eta of the Lifshitz energy to it is 0.497 at 100 nm. At 10 um eta is 2.29, since the zero-frequency term -k_B T zeta(3)/(16 pi d^2) falls more slowly than the ideal energy. The former text let eta exceed 1 at 100 nm; that came from a function with a wrong integrand, which is removed.
+//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_ideal, casimir_lifshitz_eta, test_casimir_energy_ideal, test_casimir_gold_gold_eta)
 //! - What would verify/refute it:
 //!
 //! ## C-722
@@ -5996,8 +5996,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
-//! - Statement: Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() verified negative (attractive) at 100 nm and bounded above 1% of ideal. 9 unit tests pass. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials.
-//! - Where stated: `crates/materials_core/src/tabulated_nk.rs` (TabulatedNK, epsilon_imaginary_kk, casimir_lifshitz_energy_tabulated, get_physical_properties, gold_jc_nk, silver_jc_nk, copper_jc_nk, 9 tests)
+//! - Statement: Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() gives for gold at 100 nm and 300 K a ratio to the ideal-mirror energy within 0.06 of 0.55, the value of Lambrecht and Reynaud (Eur. Phys. J. D 8, 309, 2000) at T = 0. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials.
+//! - Where stated: `crates/materials_core/src/tabulated_nk.rs` (TabulatedNK, epsilon_imaginary_kk, casimir_lifshitz_energy_tabulated, get_physical_properties, gold_jc_nk, silver_jc_nk, copper_jc_nk, test_casimir_jc_au_negative_and_finite, test_casimir_spliced_au_attractive)
 //! - What would verify/refute it:
 //!
 //! ## C-750
@@ -8861,7 +8861,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-03-11
 //! - Statement: Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero InversionBreakingParams).
-//! - Where stated: crates/quantum_core/src/tight_binding.rs (test_time_reversal_symmetry)
+//! - Where stated: `crates/quantum_core/src/magnonic_crystal.rs` (test_9band_time_reversal)
 //! - What would verify/refute it:
 //!
 //! ## C-1245
@@ -11149,7 +11149,7 @@
 //! - Status: `Provisional`
 //! - Last verified: 2026-03-23
 //! - Statement: Phase C JUNO overlay (evid H): JUNO r_nu observable from the project scorecard is within 3% of NuFit 6.0 baseline. JUNO sensitivity covers mass ordering and precision oscillation inputs (theta_12, Delta_m_21^2); it does NOT directly constrain delta_CP. JUNO began data taking 2025-08-26. r_nu is not a directly measured JUNO quantity; the overlay uses the JUNO-accessible parameter space as context only.
-//! - Where stated: crates/algebra_experimental/src/experimental_predictions.rs::test_juno_r_nu_within_3pct
+//! - Where stated: `crates/algebra_experimental/src/experimental_predictions.rs` (test_juno_r_nu_within_three_percent)
 //! - What would verify/refute it:
 //!
 //! ## C-1533
@@ -13204,6 +13204,6 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-12-31
-//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure.
-//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor)
+//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). At 1 um and 5 K the force of five Drude golds lies within 0.01 of the reduction factors of Pirozhenko, Lambrecht and Svetovoy (New J. Phys. 8, 238, 2006, table 2).
+//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, casimir_lifshitz_force, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor, test_casimir_force_matches_published_gold)
 //! - What would verify/refute it:

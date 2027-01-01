@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 357
+event_count = 358
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -6273,7 +6273,7 @@ source_claim_id = "C-065"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Closed/Source-Insufficient"
 exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
 rationale = "None of the 4 cited files is in the tree or the history of the repository."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -6919,7 +6919,7 @@ source_claim_id = "C-050"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Closed/Source-Insufficient"
 exercised_falsifier = "The recovered script was run."
 rationale = "None of the five cited files is in the tree or the history. A copy of the script from the log of an earlier working session (sha256 196577fe45b0dd53a08c6a0ffa33ce849254417516c18f79d74b802b5bd258a3, not retained here) compares an optimum with the same optimum under new variable names, so its check cannot fail and does not test the statement."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -7566,19 +7566,38 @@ successors = []
 
 [[transition]]
 event_id = 357
-transition_key = "sedenion-automorphism-clause-reconciliation"
-source_claim_id = "C-1471"
+transition_key = "c-050-no-source"
+source_claim_id = "C-050"
 expected_prior_status = "Provisional"
-experiment_verdict = "Falsifies"
-proposed_claim_status = "Provisional"
-current_status = "Provisional"
-exercised_falsifier = "Compare the full-group assertion with gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, and test Brown's order-3 map on all 256 sedenion basis pairs of cd_multiply in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs."
-rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and the basis map from cd_multiply to the tower is e_p to e_p. With the classical theorem that Aut(O) is the compact group G2, which is not formalized, the full-group clause Aut(S) = G2 is false. Brown (1967) Section 2 p. 417 gives the order-3 map, and it is an automorphism of cd_multiply. The identity-component clause survives, so the row stays Provisional."
-unresolved_assumptions = ["Aut(O) is isomorphic to the Lie group G2 (classical, not formalized).", "The calibration invariant counts of Wilmot arXiv 2512.07210v1 Theorem 3 are not recomputed.", "Successor claims for the surviving and unchecked clauses are not allocated."]
-evidence_artifact_ids = ["LOCAL-BOOLEAN-PERMUTATION-EVIDENCE"]
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Closed/Source-Insufficient"
+current_status = "Closed/Source-Insufficient"
+exercised_falsifier = "Open what the claim cites. Observed: its number in a list or a note, and no statement, table or test."
+rationale = "The script, the table and the two documents that the claim names left the repository; the record of the recovered evidence notes the removal and holds no equivalence."
+unresolved_assumptions = ["The removed files may have held the evidence; they were not restored."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
 experiment_ids = []
-actor = "claude"
-reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
-transition_timestamp = "2027-01-01T00:36:00Z"
-transition_spec_sha256 = "cc14845180fd299103e0da641d8ff971325e84b5227fa62797027bd06e72958a"
+actor = "registry-review"
+reason = "Close a claim whose sources left the repository."
+transition_timestamp = "2027-01-01T01:51:56Z"
+transition_spec_sha256 = "d6537dee312a05d2e929eb1f96a4310d342d8fee296c8fac4a8c9dc99ee501c8"
+successors = []
+
+[[transition]]
+event_id = 358
+transition_key = "c-065-no-source"
+source_claim_id = "C-065"
+expected_prior_status = "Provisional"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Closed/Source-Insufficient"
+current_status = "Closed/Source-Insufficient"
+exercised_falsifier = "Open what the claim cites. Observed: its number in a list or a note, and no statement, table or test."
+rationale = "The two fetch scripts and their tests left the repository; no spectrum and no reader for one is in it."
+unresolved_assumptions = ["The removed files may have held the evidence; they were not restored."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Close a claim whose sources left the repository."
+transition_timestamp = "2027-01-01T01:51:56Z"
+transition_spec_sha256 = "a43f52dc13fe732eb3fdaf2366371a4bc5808bd5925d3d576b161e0a896030eb"
 successors = []

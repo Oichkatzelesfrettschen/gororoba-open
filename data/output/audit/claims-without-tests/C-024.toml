@@ -1,0 +1,5 @@
+claim_id = "C-024"
+expected_statement = "C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance)."
+expected_where_stated = "`cpp/`, `cpp/tests/test_cd_algebra.cpp`, `cpp/benchmarks/bench_cd_multiply.cpp`"
+statement = "The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the repository, and no output of that comparison is retained. The Rust product of cd_kernel holds the same comparison between its scalar and its vector path."
+where_stated = "`crates/cd_kernel/src/cayley_dickson/tests.rs` (test_simd_matches_scalar), `proofs/verified/C024_NormMultiplicativeAnchor.v`"

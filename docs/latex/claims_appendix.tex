@@ -3,7 +3,7 @@
 
 \section{Claims Evidence Matrix}\label{sec:claims-appendix}
 
-Total claims: 1650.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (2), Closed/Toy (2), Established (39), Partial (3), Provisional (211), Refuted (141), Superseded (58), Theoretical (1), Verified (1166).
+Total claims: 1650.  Statuses: Closed/Analogy (2), Closed/Methodology-Insufficient (8), Closed/Negative-Result (6), Closed/Obstructed (1), Closed/Refuted (3), Closed/Research-Program (7), Closed/Source-Insufficient (4), Closed/Toy (2), Established (39), Partial (3), Provisional (209), Refuted (141), Superseded (58), Theoretical (1), Verified (1166).
 
 \begin{longtable}{|l|p{7cm}|l|l|l|}
 \hline
@@ -60,7 +60,7 @@ C-022 & Toy model: map Cayley-Dickson doubling level n to surreal birthday n and
 \hline
 C-023 & Toy model: interpret the CD associator as a discrete connection/holonomy signal over triples. & Closed/Toy & -- & `docs/theory/unified\_tensor\_wheel\_c... \\
 \hline
-C-024 & C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64... & Provisional & -- & `cpp/`,... \\
+C-024 & The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the... & Provisional & -- & `crates/cd\_kernel/src/cayley\_dickso... \\
 \hline
 C-025 & GWTC-3 black hole sky positions cluster around projected sedenion zero-divisor coordinates... & Refuted & -- & `crates/stats\_core/src/ultrametric/... \\
 \hline
@@ -112,7 +112,7 @@ C-048 & Analogy: "depth stratification" is used as a terminology/structure analo
 \hline
 C-049 & Lightspace and Gravitytime are distinct geometric structures (Conformal vs Scale/Dynamics). & Established & -- & `docs/theory/PHASE\_IV\_0\_2\_LEDGER.md... \\
 \hline
-C-050 & Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under... & Provisional & -- & `docs/theory/WARP\_FLOW\_ALLOCATION.m... \\
+C-050 & Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under... & Closed/Source-Insufficient & -- & `docs/archive/reviews/recovered-cla... \\
 \hline
 C-051 & A Pareto frontier exists for Spaceplates trading Compression (R) vs Bandwidth (B) vs Angle. & Verified & -- & `crates/optics\_core/src/tcmt.rs` \\
 \hline
@@ -124,7 +124,7 @@ C-054 & Carlstrom's Wheel Algebra formally models information loss in non-associ
 \hline
 C-055 & Non-associativity is the generic (bulk) state of 16D/32D CD algebras (100\% prevalence). & Verified & -- & `CURRENT::PATH... \\
 \hline
-C-056 & PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs). & Provisional & -- & `src/scripts/data/fetch\_pdg\_particl... \\
+C-056 & The electron, muon and tau masses of lepton\_ratio.rs are constants after the Particle Data Group,... & Provisional & -- & `crates/lattice\_filtration/src/lept... \\
 \hline
 C-057 & DESI Y1 BAO 7-bin measurements integrated into multi-probe pipeline. & Verified & -- & `crates/data\_core/src/catalogs/desi... \\
 \hline
@@ -142,11 +142,11 @@ C-063 & ATNF 3500 pulsars + McGill 28 magnetars integrated. & Verified & -- & `c
 \hline
 C-064 & Fermi GBM 3500 GRBs integrated. & Verified & -- & `crates/data\_core/src/catalogs/ferm... \\
 \hline
-C-065 & CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated. & Provisional & -- & `src/scripts/data/fetch\_cms\_dimuon.... \\
+C-065 & CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated. & Closed/Source-Insufficient & -- & `reports/claims\_falsification\_campa... \\
 \hline
-C-066 & Neutrino oscillation params + KATRIN upper limit integrated. & Provisional & -- & `src/scripts/data/fetch\_neutrino\_pa... \\
+C-066 & The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published... & Provisional & -- & `crates/algebra\_experimental/tests/... \\
 \hline
-C-067 & AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated. & Provisional & -- & `src/scripts/data/fetch\_aflow\_mater... \\
+C-067 & data\_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset,... & Provisional & -- & `crates/data\_core/src/catalogs/aflo... \\
 \hline
 C-068 & Sedenion 84-ZD interaction matrix eigenvalue spectrum matches PDG particle masses. & Refuted & -- & `src/scripts/analysis/c068\_zd\_inter... \\
 \hline
@@ -568,7 +568,7 @@ C-1242 & hamiltonian\_at\_k adds t exp(ik.R) to H[i,j] and its conjugate to H[j,
 \hline
 C-1243 & The Bloch phases depend on k through k.R with R a lattice vector, so E(k + G) = E(k) for each... & Verified & -- & crates/quantum\_core/src/tight\_bindi... \\
 \hline
-C-1244 & Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero... & Provisional & -- & crates/quantum\_core/src/tight\_bindi... \\
+C-1244 & Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero... & Provisional & -- & `crates/quantum\_core/src/magnonic\_c... \\
 \hline
 C-1245 & The 9-band orbital basis decomposes into s-type (indices 0,3,6,7,8) and p-type (indices 1,2,4,5)... & Verified & -- & crates/quantum\_core/src/magnonic\_cr... \\
 \hline
@@ -1198,7 +1198,7 @@ C-1530 & Phase C experimental overlay (evid H): All three PMNS mixing angles fro
 \hline
 C-1531 & Phase C CP-phase overlay (evid H): CP-A (\textasciitilde{}165 deg, Gram-derived) lies within NuFit 6.0 1-sigma for... & Refuted & -- & crates/algebra\_experimental/src/exp... \\
 \hline
-C-1532 & Phase C JUNO overlay (evid H): JUNO r\_nu observable from the project scorecard is within 3\% of... & Provisional & -- & crates/algebra\_experimental/src/exp... \\
+C-1532 & Phase C JUNO overlay (evid H): JUNO r\_nu observable from the project scorecard is within 3\% of... & Provisional & -- & `crates/algebra\_experimental/src/ex... \\
 \hline
 C-1533 & Phase D flux quantization scaling (evid E): CD associator flux quantization levels \{0, 1, sqrt(2)\}... & Verified & -- & crates/algebra\_experimental/src/top... \\
 \hline
@@ -2214,13 +2214,13 @@ C-402 & Metamaterial Gravitational Coupling can reduce warp drive energy require
 \hline
 C-403 & The eigenvalues of an adjacency matrix do not fix the graph: the star with four rays and a square... & Verified & -- & `crates/algebra\_analysis/src/spectr... \\
 \hline
-C-404 & Bulk locality can be organized by boundary modular data K\_A=-log rho\_A and entanglement wedge... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
+C-404 & Bulk locality can be organized by boundary modular data K\_A=-log rho\_A and entanglement wedge... & Provisional & -- & `docs/latex/claims\_appendix.tex`,... \\
 \hline
-C-405 & Observers can be modeled as (approximate) correctable record algebras selected by open-system... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
+C-405 & Observers can be modeled as (approximate) correctable record algebras selected by open-system... & Provisional & -- & `crates/quantum\_core/src/measuremen... \\
 \hline
 C-406 & TSCP/box-kite sky mapping must be invariant under the relevant algebraic symmetries (or else... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
-C-407 & Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere)... & Provisional & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
+C-407 & Reported sky-alignment p-values must include explicit trial-factor accounting (look-elsewhere)... & Provisional & -- & `registry/reports\_narratives.toml` \\
 \hline
 C-408 & Every thesis-level hypothesis must have symmetric falsification boundaries: a disconfirmation... & Verified & -- & `docs/convos/CONVOS\_CLAIMS\_INBOX.md... \\
 \hline
@@ -2848,7 +2848,7 @@ C-719 & Hagen-Rubens reflectivity R \textasciitilde{} 1 - 2*sqrt(2*omega*eps\_0/
 \hline
 C-720 & Casimir energy density between parallel plates via Lifshitz formula with Matsubara summation.... & Refuted & -- & `crates/materials\_core/src/optical\_... \\
 \hline
-C-721 & Casimir ideal energy E\_ideal = -pi\textasciicircum{}2*hbar*c/(720*d\textasciicircum{}3) gives 4.33e-7 J/m\textasciicircum{}2 at d=100 nm (T=0 perfect... & Verified & -- & `crates/materials\_core/src/optical\_... \\
+C-721 & The ideal-mirror Casimir energy -pi\textasciicircum{}2*hbar*c/(720*d\textasciicircum{}3) is -4.33e-7 J/m\textasciicircum{}2 at d = 100 nm and T = 0.... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline
 C-722 & Two-pass optical gap finder: optical\_gap\_ev() uses a minimum-finding first pass followed by upward... & Verified & -- & `crates/materials\_core/src/optical\_... \\
 \hline

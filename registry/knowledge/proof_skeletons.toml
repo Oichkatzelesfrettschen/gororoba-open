@@ -551,7 +551,7 @@ id = "PRS-00031"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-024"
 claim_id = "C-024"
-assumptions = ["C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance)."]
+assumptions = ["The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the repository, and no output of that comparison is retained. The Rust product of cd_kernel holds the same comparison between its scalar and its vector path."]
 obligations = ["Establish evidence-backed status for C-024."]
 derivation_steps = ["gororoba-math claims ledger a62384f64 records no proof owed for empirical parity", "The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8", "See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds"]
 decision_rule = "gororoba-math claims ledger a62384f64 records no proof owed for empirical parity. The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8. See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds."
@@ -562,7 +562,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-024"]
-evidence_refs = ["c-024-parity-provenance.txt", "cpp/", "cpp/benchmarks/bench_cd_multiply.cpp", "cpp/tests/test_cd_algebra.cpp", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v"]
+evidence_refs = ["c-024-parity-provenance.txt", "crates/cd_kernel/src/cayley_dickson/tests.rs", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00032"
@@ -625,8 +625,8 @@ theorem_label = "C-028"
 claim_id = "C-028"
 assumptions = ["Aut(S) = G2 x S3; no continuous symmetry beyond G2 emerges from sedenions. The S3 factor permutes three octonionic subalgebras."]
 obligations = ["Establish evidence-backed status for C-028."]
-derivation_steps = ["Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v", "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial", "C028 proves octonion embedding closure", "Full group: gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, gives Aut(S) isomorphic to Aut(O) x S3", "The basis map from cd_multiply to the tower is e_p to e_p, tested on all 256 basis pairs in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs", "The same file tests that Brown's order-3 map psi is an automorphism and that the reflection e_8 -> -e_8 fixes the octonion span O and swaps psi(O) with psi^2(O), so S3 permutes O, psi(O) and psi^2(O)", "Open: Aut(O) as the Lie group G2", "Disagrees with the full-group clause of C-1471"]
-decision_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; C028 proves octonion embedding closure. Full group: gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, gives Aut(S) isomorphic to Aut(O) x S3. The basis map from cd_multiply to the tower is e_p to e_p, tested on all 256 basis pairs in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs. The same file tests that Brown's order-3 map psi is an automorphism and that the reflection e_8 -> -e_8 fixes the octonion span O and swaps psi(O) with psi^2(O), so S3 permutes O, psi(O) and psi^2(O). Open: Aut(O) as the Lie group G2. Disagrees with the full-group clause of C-1471."
+derivation_steps = ["Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v", "Proof scope per the gororoba-math claims ledger at commit a62384f64: partial", "C028 proves octonion embedding closure", "Lean proves Aut(S) isomorphic to Aut(O) x S3 for the real tower", "open: Aut(O) as the Lie group G2 and the S3 action on the three octonion subalgebras"]
+decision_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; C028 proves octonion embedding closure; Lean proves Aut(S) isomorphic to Aut(O) x S3 for the real tower; open: Aut(O) as the Lie group G2 and the S3 action on the three octonion subalgebras."
 conclusion = "PROVISIONAL: Provisional"
 source_uid = "C-028"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -634,7 +634,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-028"]
-evidence_refs = ["SEDENION_FIELD_THEORY.md", "crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs", "docs/SEDENION_FIELD_THEORY.md", "docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md", "lean/GororobaMath/CayleyDickson/EakinSathaye.lean", "pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md", "proofs/verified/C028_SedenionAutGroup.v", "sedenion_automorphisms.rs"]
+evidence_refs = ["SEDENION_FIELD_THEORY.md", "docs/SEDENION_FIELD_THEORY.md", "docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md", "pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md", "proofs/verified/C028_SedenionAutGroup.v"]
 
 [[skeleton]]
 id = "PRS-00036"
@@ -1041,14 +1041,14 @@ assumptions = ["Toy equivalence: spaceplate delay allocation can be cast as mult
 obligations = ["Establish evidence-backed status for C-050."]
 derivation_steps = []
 decision_rule = ""
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "CLOSED_SOURCE_INSUFFICIENT: Closed/Source-Insufficient"
 source_uid = "C-050"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-050"]
-evidence_refs = ["C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "WARP_FLOW_ALLOCATION.md", "c050_spaceplate_flow_isomorphism_toy.csv", "c050_spaceplate_flow_isomorphism_toy.py", "data/csv/c050_spaceplate_flow_isomorphism_toy.csv", "docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "docs/theory/WARP_FLOW_ALLOCATION.md", "src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py", "test_c050_spaceplate_flow_isomorphism_toy.py", "tests/test_c050_spaceplate_flow_isomorphism_toy.py"]
+evidence_refs = ["README.txt", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
 
 [[skeleton]]
 id = "PRS-00059"
@@ -1145,7 +1145,7 @@ id = "PRS-00064"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-056"
 claim_id = "C-056"
-assumptions = ["PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs)."]
+assumptions = ["The electron, muon and tau masses of lepton_ratio.rs are constants after the Particle Data Group, and their ratios agree with the constants within 1e-6. The masses of the Z, W and Higgs bosons are compared with no table here."]
 obligations = ["Establish evidence-backed status for C-056."]
 derivation_steps = []
 decision_rule = ""
@@ -1156,7 +1156,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-056"]
-evidence_refs = ["BIBLIOGRAPHY.md", "docs/BIBLIOGRAPHY.md", "fetch_pdg_particle_data.py", "src/scripts/data/fetch_pdg_particle_data.py", "test_pdg_coupling_constants.py", "test_pdg_particle_data.py", "tests/test_pdg_coupling_constants.py", "tests/test_pdg_particle_data.py"]
+evidence_refs = ["crates/lattice_filtration/src/lepton_ratio.rs", "lepton_ratio.rs"]
 
 [[skeleton]]
 id = "PRS-00065"
@@ -1311,21 +1311,21 @@ assumptions = ["CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integra
 obligations = ["Establish evidence-backed status for C-065."]
 derivation_steps = []
 decision_rule = ""
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "CLOSED_SOURCE_INSUFFICIENT: Closed/Source-Insufficient"
 source_uid = "C-065"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-065"]
-evidence_refs = ["fetch_cms_dimuon.py", "fetch_cms_higgs_diphoton.py", "src/scripts/data/fetch_cms_dimuon.py", "src/scripts/data/fetch_cms_higgs_diphoton.py", "test_cms_dimuon.py", "test_cms_higgs_diphoton.py", "tests/test_cms_dimuon.py", "tests/test_cms_higgs_diphoton.py"]
+evidence_refs = ["claims_falsification_campaign.toml", "reports/claims_falsification_campaign.toml"]
 
 [[skeleton]]
 id = "PRS-00074"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-066"
 claim_id = "C-066"
-assumptions = ["Neutrino oscillation params + KATRIN upper limit integrated."]
+assumptions = ["The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published tables for normal ordering. A test compares the effective electron-neutrino mass of one model with the KATRIN limit of 0.45 eV; the limit is a constant of that test, not a retained data set."]
 obligations = ["Establish evidence-backed status for C-066."]
 derivation_steps = []
 decision_rule = ""
@@ -1336,14 +1336,14 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-066"]
-evidence_refs = ["fetch_neutrino_params.py", "src/scripts/data/fetch_neutrino_params.py", "test_neutrino_params.py", "tests/test_neutrino_params.py"]
+evidence_refs = ["cp.rs", "crates/algebra_experimental/src/neutrino_sector/tests/cp.rs", "crates/algebra_experimental/tests/nufit_reference_identity.rs", "nufit_reference_identity.rs"]
 
 [[skeleton]]
 id = "PRS-00075"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-067"
 claim_id = "C-067"
-assumptions = ["AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated."]
+assumptions = ["data_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset, the absorber spectra and the baseline models of the claim have no test here."]
 obligations = ["Establish evidence-backed status for C-067."]
 derivation_steps = []
 decision_rule = ""
@@ -1354,7 +1354,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-067"]
-evidence_refs = ["fetch_aflow_materials.py", "fetch_materials_nomad_subset.py", "src/scripts/data/fetch_aflow_materials.py", "src/scripts/data/fetch_materials_nomad_subset.py", "test_aflow_materials.py", "test_materials_baseline_models.py", "test_materials_nomad.py", "tests/test_aflow_materials.py", "tests/test_materials_baseline_models.py", "tests/test_materials_nomad.py"]
+evidence_refs = ["README.txt", "aflow.rs", "crates/data_core/src/catalogs/aflow.rs", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
 
 [[skeleton]]
 id = "PRS-00076"
@@ -5170,7 +5170,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1244"]
-evidence_refs = ["claim-falsification-fleet-d-magnon.toml", "crates/quantum_core/src/tight_binding.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml", "tight_binding.rs"]
+evidence_refs = ["claim-falsification-fleet-d-magnon.toml", "crates/quantum_core/src/magnonic_crystal.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml", "magnonic_crystal.rs"]
 
 [[skeleton]]
 id = "PRS-00288"
@@ -9625,16 +9625,16 @@ theorem_label = "C-1471"
 claim_id = "C-1471"
 assumptions = ["Wilmot (2512.07210) Aut(S) = G_2 (Schafer confirmed). Brown's sigma' transformation changes e_{1234567} of Phi_O, invalidating it as automorphism. Only Phi_O^{C(1)} (cyclic sign variations) provides connected G_2 automorphisms in 15 dimensions. 105 primary invariants x 4 sign variations = 420 total."]
 obligations = ["Establish evidence-backed status for C-1471."]
-derivation_steps = ["Clause reconciliation", "C-028 carries the full group", "(1) Aut(S) = G2 as the full group: refuted, computed in Lean by gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, which gives Aut(O) x S3, with Aut(O) = G2 classical and not formalized", "Schafer (1954) Theorem 4 p", "445 is a derivation-algebra result and states no automorphism group", "(2) The identity component is G2: holds by the same decomposition with Aut(O) = G2, since S3 is finite", "derived, not machine-checked", "(3) Brown's sigma' is no automorphism: refuted as worded"]
-decision_rule = "Clause reconciliation; C-028 carries the full group. (1) Aut(S) = G2 as the full group: refuted, computed in Lean by gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, which gives Aut(O) x S3, with Aut(O) = G2 classical and not formalized. Schafer (1954) Theorem 4 p. 445 is a derivation-algebra result and states no automorphism group. (2) The identity component is G2: holds by the same decomposition with Aut(O) = G2, since S3 is finite; derived, not machine-checked. (3) Brown's sigma' is no automorphism: refuted as worded. Wilmot arXiv 2512.07210v1 p. 11 accepts sigma' (the diagonal lift) and rejects the order-3 map; that map (Brown 1967 p. 417, beta = sqrt 3) is an automorphism of cd_multiply on all 256 basis pairs, has order 3 and fixes e_0 and e_8 (crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs). (4) Only cyclic sign variations give connected automorphisms: Wilmot v1 pp. 11-17 read, not computed, not established; v4 of the paper states a different sedenion theorem. (5) 105 x 4 = 420: Wilmot v1 p. 12 counts invariants of a calibration; the count is not recomputed, and test_wilmot_aut_s_equals_g2 asserts the product 105 * 4 alone."
+derivation_steps = ["Source-claim review: C1471_HigherCDTrilinearity.v proves first-slot scalar homogeneity and does not certify full Aut(S)=G2", "Schafer1954 Theorem4 (p445) concerns derivation algebras of type g2", "Brown1967 Section2/Theorem1 (p417) includes discrete automorphisms, while Wilmot2025 Section4 disputes that classification through a calibration-stabilizer restriction", "The full-group assertion remains Provisional pending explicit reconciliation of the full group, its identity component and the repository multiplication convention", "C-301 retains the independently computed dimension-14 sedenion derivation result", "Primary-source pages, PDF identities and an explicit fixed-unit/discrete-sign falsifier are recorded in data/output/audit/boolean-permutation-evidence/provenance-port.txt"]
+decision_rule = "Source-claim review: C1471_HigherCDTrilinearity.v proves first-slot scalar homogeneity and does not certify full Aut(S)=G2. Schafer1954 Theorem4 (p445) concerns derivation algebras of type g2. Brown1967 Section2/Theorem1 (p417) includes discrete automorphisms, while Wilmot2025 Section4 disputes that classification through a calibration-stabilizer restriction. The full-group assertion remains Provisional pending explicit reconciliation of the full group, its identity component and the repository multiplication convention. C-301 retains the independently computed dimension-14 sedenion derivation result. Primary-source pages, PDF identities and an explicit fixed-unit/discrete-sign falsifier are recorded in data/output/audit/boolean-permutation-evidence/provenance-port.txt."
 conclusion = "PROVISIONAL: Provisional"
 source_uid = "C-1471"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
-claim_refs = ["C-028", "C-1471"]
-evidence_refs = ["C-028", "crates/algebra_experimental/src/sedenion_subalgebras.rs", "crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs", "lean/GororobaMath/CayleyDickson/EakinSathaye.lean", "sedenion_automorphisms.rs", "sedenion_subalgebras.rs"]
+claim_refs = ["C-1471", "C-301"]
+evidence_refs = ["C-301", "Section2/Theorem1", "crates/algebra_experimental/src/sedenion_subalgebras.rs", "data/output/audit/boolean-permutation-evidence/provenance-port.txt", "fixed-unit/discrete-sign", "provenance-port.txt", "sedenion_subalgebras.rs"]
 
 [[skeleton]]
 id = "PRS-00536"
@@ -15995,7 +15995,7 @@ id = "PRS-00889"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-1837"
 claim_id = "C-1837"
-assumptions = ["casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure."]
+assumptions = ["casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). At 1 um and 5 K the force of five Drude golds lies within 0.01 of the reduction factors of Pirozhenko, Lambrecht and Svetovoy (New J. Phys. 8, 238, 2006, table 2)."]
 obligations = ["Establish evidence-backed status for C-1837."]
 derivation_steps = []
 decision_rule = ""
@@ -19984,7 +19984,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-404"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "maxflow.py", "src/holography/maxflow.py", "test_holography_bit_threads.py", "tests/test_holography_bit_threads.py"]
+evidence_refs = ["crates/quantum_core/src/holographic.rs", "docs/latex/claims_appendix.tex", "holographic.rs"]
 
 [[skeleton]]
 id = "PRS-01111"
@@ -20002,7 +20002,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-405"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "lindblad.py", "redundancy.py", "src/quantum/open_systems/lindblad.py", "src/quantum/open_systems/redundancy.py", "test_open_systems_lindblad.py", "test_open_systems_redundancy.py", "tests/test_open_systems_lindblad.py", "tests/test_open_systems_redundancy.py"]
+evidence_refs = ["crates/quantum_core/src/measurement_formalism.rs", "measurement_formalism.rs"]
 
 [[skeleton]]
 id = "PRS-01112"
@@ -20038,7 +20038,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-407"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "TSCP_SKY_ALIGNMENT.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/preregistered/TSCP_SKY_ALIGNMENT.md", "reports/tscp_trial_factor_ledger.md", "src/verification/verify_tscp_prereg_trial_factors.py", "test_tscp_alignment_offline.py", "test_tscp_embedding_sweep.py", "tests/test_tscp_alignment_offline.py", "tests/test_tscp_embedding_sweep.py", "tscp_trial_factor_ledger.md", "verify_tscp_prereg_trial_factors.py"]
+evidence_refs = ["registry/reports_narratives.toml", "reports_narratives.toml"]
 
 [[skeleton]]
 id = "PRS-01114"
@@ -20477,7 +20477,7 @@ id = "PRS-01138"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-432"
 claim_id = "C-432"
-assumptions = ["The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for spins 0.1 to 0.99. Seen from the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a. The ray-traced shadow at spin 0 has the area pi 27 M^2 within 15 percent, and at spin 0.9 more than two thirds of it lie on the retrograde side. Other inclinations are not covered."]
+assumptions = ["The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for four spins from 0.1 to 0.99. The metric keeps a traced photon null off the equator at energies 1 and 2. The curve and the traced rays give one shadow at spin 0.9 and 45 degrees, within a quarter of a pixel of 0.4 M. From the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a."]
 obligations = ["Establish evidence-backed status for C-432."]
 derivation_steps = []
 decision_rule = ""
@@ -25679,7 +25679,7 @@ id = "PRS-01427"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-721"
 claim_id = "C-721"
-assumptions = ["Casimir ideal energy E_ideal = -pi^2*hbar*c/(720*d^3) gives 4.33e-7 J/m^2 at d=100 nm (T=0 perfect conductors). The material correction factor eta = E_actual/E_ideal captures finite conductivity and temperature effects. At T=300K with gold plates, eta can exceed 1.0 due to thermal contributions from low-n Matsubara terms."]
+assumptions = ["The ideal-mirror Casimir energy -pi^2*hbar*c/(720*d^3) is -4.33e-7 J/m^2 at d = 100 nm and T = 0. For two gold plates of the Drude-Lorentz model at 300 K the ratio eta of the Lifshitz energy to it is 0.497 at 100 nm. At 10 um eta is 2.29, since the zero-frequency term -k_B T zeta(3)/(16 pi d^2) falls more slowly than the ideal energy. The former text let eta exceed 1 at 100 nm; that came from a function with a wrong integrand, which is removed."]
 obligations = ["Establish evidence-backed status for C-721."]
 derivation_steps = []
 decision_rule = ""
@@ -26183,7 +26183,7 @@ id = "PRS-01455"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-749"
 claim_id = "C-749"
-assumptions = ["Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() verified negative (attractive) at 100 nm and bounded above 1% of ideal. 9 unit tests pass. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."]
+assumptions = ["Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() gives for gold at 100 nm and 300 K a ratio to the ideal-mirror energy within 0.06 of 0.55, the value of Lambrecht and Reynaud (Eur. Phys. J. D 8, 309, 2000) at T = 0. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."]
 obligations = ["Establish evidence-backed status for C-749."]
 derivation_steps = []
 decision_rule = ""

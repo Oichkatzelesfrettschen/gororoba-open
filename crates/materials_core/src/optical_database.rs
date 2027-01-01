@@ -1344,173 +1344,6 @@ pub fn reflection_tm(eps: Complex64, omega: f64, k_parallel: f64) -> Complex64 {
     (eps * k_z - k_z_prime) / (eps * k_z + k_z_prime)
 }
 
-/// Compute the Lifshitz formula integrand for Casimir energy.
-///
-/// This is the log of the denominator in the Casimir energy density.
-pub fn lifshitz_integrand_te(
-    eps1: Complex64,
-    eps2: Complex64,
-    omega: f64,
-    k_parallel: f64,
-    separation: f64,
-) -> Complex64 {
-    let r1 = reflection_te(eps1, omega, k_parallel);
-    let r2 = reflection_te(eps2, omega, k_parallel);
-
-    let k0 = omega / C;
-    let kappa = (k_parallel * k_parallel - k0 * k0).sqrt();
-
-    let phase = Complex64::new(0.0, 2.0 * kappa * separation).exp();
-    (Complex64::new(1.0, 0.0) - r1 * r2 * phase).ln()
-}
-
-/// Casimir energy per unit area between two parallel plates (Lifshitz formula).
-///
-/// Uses Matsubara summation at temperature T with Gauss-Legendre quadrature
-/// over the transverse momentum p = c*kappa/xi_n.
-///
-/// Returns energy in J/m^2 (negative = attractive).
-///
-/// # Parameters
-/// - `mat1`, `mat2`: Drude-Lorentz parameters for the two plates
-/// - `separation_m`: plate separation in meters
-/// - `temperature_k`: temperature in Kelvin
-/// - `n_matsubara`: number of Matsubara terms (typically 500-2000)
-/// - `n_gauss`: number of Gauss-Legendre quadrature points (typically 32-64)
-pub fn casimir_energy_density(
-    mat1: &DrudeLorentzParams,
-    mat2: &DrudeLorentzParams,
-    separation_m: f64,
-    temperature_k: f64,
-    n_matsubara: usize,
-    n_gauss: usize,
-) -> f64 {
-    let xi_1 = 2.0 * PI * K_B_EV * temperature_k * EV_TO_RADS;
-    let d = separation_m;
-
-    // Gauss-Legendre nodes/weights on [0, 1] (we map to [1, inf) via p = 1 + t/(1-t))
-    // For simplicity, use the trapezoidal rule with exponential change of variables
-    // p = 1 + u, integrating u from 0 to u_max where e^{-2*xi*d*u_max/c} ~ eps
-    let mut energy = 0.0_f64;
-
-    for n in 0..n_matsubara {
-        let xi_n = n as f64 * xi_1;
-        let weight_n = if n == 0 { 0.5 } else { 1.0 }; // n=0 has half weight
-
-        if xi_n < 1e6 && n == 0 {
-            // n=0 term: use small xi limit
-            // For Drude metals, this is the controversial term
-            // We use the Drude prescription (eps -> infinity as xi -> 0)
-            let xi_small = 1e6; // regularized small frequency
-            let eps1 = mat1.epsilon_imaginary(xi_small);
-            let eps2 = mat2.epsilon_imaginary(xi_small);
-            let eps1_c = Complex64::new(eps1, 0.0);
-            let eps2_c = Complex64::new(eps2, 0.0);
-
-            // k-integration via trapezoidal rule with substitution
-            let u_max = 20.0 * C / (2.0 * xi_small * d).max(1e-20);
-            let du = u_max / n_gauss as f64;
-            let mut integral_n = 0.0_f64;
-
-            for j in 0..n_gauss {
-                let u = (j as f64 + 0.5) * du;
-                let p = 1.0 + u;
-                let kappa = xi_small * p / C;
-                let k_perp = (kappa * kappa - xi_small * xi_small / (C * C)).sqrt();
-
-                let r1_te = reflection_te(eps1_c, xi_small, k_perp);
-                let r2_te = reflection_te(eps2_c, xi_small, k_perp);
-                let r1_tm = reflection_tm(eps1_c, xi_small, k_perp);
-                let r2_tm = reflection_tm(eps2_c, xi_small, k_perp);
-
-                let decay = (-2.0 * kappa * d).exp();
-                let denom_te = 1.0 - (r1_te * r2_te).re * decay;
-                let denom_tm = 1.0 - (r1_tm * r2_tm).re * decay;
-
-                let f_te = if denom_te > 0.0 { denom_te.ln() } else { 0.0 };
-                let f_tm = if denom_tm > 0.0 { denom_tm.ln() } else { 0.0 };
-
-                integral_n += kappa * (f_te + f_tm) * du;
-            }
-            energy += weight_n * integral_n;
-            continue;
-        }
-
-        let eps1 = mat1.epsilon_imaginary(xi_n);
-        let eps2 = mat2.epsilon_imaginary(xi_n);
-
-        // p-integration: p in [1, inf), kappa = xi_n * p / c
-        // Integrand decays as exp(-2*xi_n*p*d/c), so truncate when exponent > 40
-        let p_max = 1.0 + 40.0 * C / (2.0 * xi_n * d).max(1e-20);
-        let p_max = p_max.min(1e6); // safety cap
-        let dp = (p_max - 1.0) / n_gauss as f64;
-
-        let mut integral_n = 0.0_f64;
-
-        for j in 0..n_gauss {
-            let p = 1.0 + (j as f64 + 0.5) * dp;
-
-            // Fresnel coefficients at imaginary frequency (all real-valued)
-            let s1 = (eps1 * p * p + (eps1 - 1.0)).sqrt();
-            let s2 = (eps2 * p * p + (eps2 - 1.0)).sqrt();
-
-            let r_te_1 = (p - s1) / (p + s1);
-            let r_te_2 = (p - s2) / (p + s2);
-            let r_tm_1 = (eps1 * p - s1) / (eps1 * p + s1);
-            let r_tm_2 = (eps2 * p - s2) / (eps2 * p + s2);
-
-            let decay = (-2.0 * xi_n * p * d / C).exp();
-
-            let g_te = 1.0 - r_te_1 * r_te_2 * decay;
-            let g_tm = 1.0 - r_tm_1 * r_tm_2 * decay;
-
-            let f_te = if g_te > 0.0 { g_te.ln() } else { 0.0 };
-            let f_tm = if g_tm > 0.0 { g_tm.ln() } else { 0.0 };
-
-            integral_n += p * p * (f_te + f_tm) * dp;
-        }
-        // Factor: (xi_n/c)^2 from the substitution
-        integral_n *= xi_n * xi_n / (C * C);
-        energy += weight_n * integral_n;
-    }
-
-    // Prefactor: k_B*T / (4*pi^2)
-    let k_b_t_si = K_B_EV * temperature_k * E_CHARGE; // convert eV to Joules
-    energy * k_b_t_si / (4.0 * PI * PI)
-}
-
-/// Casimir force per unit area (pressure) between two parallel plates.
-///
-/// F = -dE/dd, computed by finite differences.
-/// Returns force in N/m^2 (negative = attractive).
-pub fn casimir_force_density(
-    mat1: &DrudeLorentzParams,
-    mat2: &DrudeLorentzParams,
-    separation_m: f64,
-    temperature_k: f64,
-    n_matsubara: usize,
-    n_gauss: usize,
-) -> f64 {
-    let delta = separation_m * 1e-4;
-    let e_plus = casimir_energy_density(
-        mat1,
-        mat2,
-        separation_m + delta,
-        temperature_k,
-        n_matsubara,
-        n_gauss,
-    );
-    let e_minus = casimir_energy_density(
-        mat1,
-        mat2,
-        separation_m - delta,
-        temperature_k,
-        n_matsubara,
-        n_gauss,
-    );
-    -(e_plus - e_minus) / (2.0 * delta)
-}
-
 /// Ideal (perfect conductor) Casimir energy per unit area.
 ///
 /// E_ideal = -pi^2 * hbar * c / (720 * d^3) in J/m^2.
@@ -1519,48 +1352,21 @@ pub fn casimir_energy_ideal(separation_m: f64) -> f64 {
     -PI * PI * hbar_si * C / (720.0 * separation_m.powi(3))
 }
 
-/// Ratio of actual Casimir energy to ideal perfect-conductor Casimir energy.
-///
-/// eta = E_actual / E_ideal. For real metals, 0 < eta < 1 (reduced by finite conductivity).
-/// For dielectrics, eta << 1.
-pub fn casimir_eta(
-    mat1: &DrudeLorentzParams,
-    mat2: &DrudeLorentzParams,
-    separation_m: f64,
-    temperature_k: f64,
-    n_matsubara: usize,
-    n_gauss: usize,
-) -> f64 {
-    let e_actual = casimir_energy_density(
-        mat1,
-        mat2,
-        separation_m,
-        temperature_k,
-        n_matsubara,
-        n_gauss,
-    );
-    let e_ideal = casimir_energy_ideal(separation_m);
-    e_actual / e_ideal
-}
-
 // ============================================================================
-// Correct Lifshitz formula (Sprint 45)
+// Lifshitz formula
 // ============================================================================
 
-/// Lifshitz TE reflection coefficient at imaginary frequency (correct formula).
+/// Lifshitz TE reflection coefficient at imaginary frequency.
 ///
 /// In the dimensionless variable p = kappa*c/xi_n:
 ///   s = sqrt(p^2 + eps - 1),  r_TE = (p - s) / (p + s).
-///
-/// The erroneous form used in casimir_energy_density was s = sqrt(eps*p^2 + eps - 1),
-/// which inflates eps by a factor of eps on the p^2 term.  This function fixes that.
 #[inline]
 fn lf_r_te(p: f64, eps: f64) -> f64 {
     let s = (p * p + eps - 1.0).max(0.0).sqrt();
     (p - s) / (p + s)
 }
 
-/// Lifshitz TM reflection coefficient at imaginary frequency (correct formula).
+/// Lifshitz TM reflection coefficient at imaginary frequency.
 ///
 /// r_TM = (eps*p - s) / (eps*p + s)  with s = sqrt(p^2 + eps - 1).
 #[inline]
@@ -1594,15 +1400,8 @@ fn static_tm_zero_mode_integral(reflection_product: f64) -> f64 {
     -trilogarithm
 }
 
-/// Casimir energy per unit area from the correct Lifshitz formula with
+/// Casimir energy per unit area from the Lifshitz formula with
 /// Gauss-Legendre quadrature.
-///
-/// Two systematic errors in `casimir_energy_density` are corrected:
-///
-/// 1. **Wrong s**: previous code used `s = sqrt(eps*p^2 + eps - 1)` instead of
-///    the correct `s = sqrt(p^2 + eps - 1)`.
-/// 2. **Wrong measure**: previous code integrated `p^2 dp`; the correct measure
-///    is `p dp` (the factor `(xi_n/c)^2` comes from the k-perp substitution).
 ///
 /// Formula (Lifshitz 1956; Dzyaloshinskii et al. 1961):
 /// ```text
@@ -1634,6 +1433,39 @@ pub fn casimir_lifshitz_energy(
     n_matsubara: usize,
     n_gauss: usize,
 ) -> f64 {
+    let static_tm_reflection = |material: &DrudeLorentzParams| {
+        match material.static_permittivity() {
+            StaticPermittivity::Finite(permittivity) => {
+                ((permittivity - 1.0) / (permittivity + 1.0)).clamp(-1.0, 1.0)
+            }
+            // A local Drude conductor has an infinite static permittivity,
+            // so its electrostatic TM reflection amplitude is exactly one.
+            StaticPermittivity::Conductor => 1.0,
+        }
+    };
+    lifshitz_energy(
+        separation_m,
+        temperature_k,
+        (n_matsubara, n_gauss),
+        static_tm_reflection(mat1) * static_tm_reflection(mat2),
+        |xi| (mat1.epsilon_imaginary(xi), mat2.epsilon_imaginary(xi)),
+    )
+}
+
+/// Lifshitz energy per unit area for any two permittivities at imaginary frequency.
+///
+/// `orders` holds the number of Matsubara terms and of Gauss-Legendre nodes, `static_tm` the product of the two static
+/// TM amplitudes, and `epsilon` gives both permittivities at the angular frequency xi.
+pub(crate) fn lifshitz_energy(
+    separation_m: f64,
+    temperature_k: f64,
+    orders: (usize, usize),
+    static_tm: f64,
+    epsilon: impl Fn(f64) -> (f64, f64),
+) -> f64 {
+    assert!(temperature_k > 0.0, "the Matsubara sum needs T > 0");
+    assert!(separation_m > 0.0, "the plates need a gap");
+    let (n_matsubara, n_gauss) = orders;
     let k_b_t_si = K_B_EV * temperature_k * E_CHARGE; // J
     let global_pref = k_b_t_si / (2.0 * PI);
     let xi_unit = 2.0 * PI * K_B_EV * temperature_k * EV_TO_RADS; // xi_1 in rad/s
@@ -1649,20 +1481,7 @@ pub fn casimir_lifshitz_energy(
     // Substitution: u = 2*k_perp*d, so k_perp dk_perp = u/(4d^2) du.
     // ------------------------------------------------------------------
     {
-        let static_tm_reflection = |material: &DrudeLorentzParams| {
-            match material.static_permittivity() {
-                StaticPermittivity::Finite(permittivity) => {
-                    ((permittivity - 1.0) / (permittivity + 1.0)).clamp(-1.0, 1.0)
-                }
-                // A local Drude conductor has an infinite static permittivity,
-                // so its electrostatic TM reflection amplitude is exactly one.
-                StaticPermittivity::Conductor => 1.0,
-            }
-        };
-        let r_tm1 = static_tm_reflection(mat1);
-        let r_tm2 = static_tm_reflection(mat2);
-        let r_prod = r_tm1 * r_tm2;
-        let n0_int = static_tm_zero_mode_integral(r_prod);
+        let n0_int = static_tm_zero_mode_integral(static_tm);
         // Factor: global_pref * (1/2) from n=0 half-weight * (1/(4d^2)) from substitution.
         energy += global_pref * 0.5 * n0_int / (4.0 * d * d);
     }
@@ -1678,10 +1497,10 @@ pub fn casimir_lifshitz_energy(
         if decay_1 > 100.0 {
             break;
         }
-        let eps1 = mat1.epsilon_imaginary(xi_n).max(1.0);
-        let eps2 = mat2.epsilon_imaginary(xi_n).max(1.0);
+        let (eps1, eps2) = epsilon(xi_n);
+        let (eps1, eps2) = (eps1.max(1.0), eps2.max(1.0));
         // Truncation: integrand exp(-decay_1*p) is < e^{-40} when p > 1 + 40/decay_1.
-        let p_max = (1.0 + 40.0 / decay_1.max(1e-10)).min(1.0e4_f64);
+        let p_max = 1.0 + 40.0 / decay_1;
         let pref_n = (xi_n / C) * (xi_n / C);
         let int_n = quad.integrate(1.0, p_max, |p| {
             let r_te1 = lf_r_te(p, eps1);
@@ -1693,7 +1512,7 @@ pub fn casimir_lifshitz_energy(
             let g_tm = 1.0 - r_tm1 * r_tm2 * decay;
             let f_te = if g_te > 0.0 { g_te.ln() } else { 0.0 };
             let f_tm = if g_tm > 0.0 { g_tm.ln() } else { 0.0 };
-            p * (f_te + f_tm) // correct p dp measure
+            p * (f_te + f_tm)
         });
         energy += global_pref * pref_n * int_n;
     }
@@ -1701,7 +1520,7 @@ pub fn casimir_lifshitz_energy(
     energy
 }
 
-/// Casimir force per unit area from the correct Lifshitz formula.
+/// Casimir force per unit area from the Lifshitz formula.
 ///
 /// F = -dE/dd, computed by central finite difference (relative step 1e-4).
 /// Returns force in N/m^2 (attractive = negative).
@@ -1735,8 +1554,9 @@ pub fn casimir_lifshitz_force(
 
 /// Ratio of Lifshitz Casimir energy to the ideal perfect-conductor Casimir energy.
 ///
-/// eta = E_Lifshitz / E_ideal.  For perfect conductors eta -> 1; for dielectrics
-/// eta << 1; for real metals 0 < eta < 1.
+/// eta = E_Lifshitz / E_ideal, with E_ideal at T = 0. At small separation finite
+/// conductivity keeps eta of a metal below 1. Beyond a few micrometers at 300 K the
+/// zero-frequency term, which falls as 1/d^2, lifts eta above 1.
 pub fn casimir_lifshitz_eta(
     mat1: &DrudeLorentzParams,
     mat2: &DrudeLorentzParams,
@@ -4136,17 +3956,7 @@ mod tests {
             e_ideal < 0.0,
             "Casimir energy should be negative (attractive)"
         );
-        // At 100 nm: E = -pi^2*hbar*c/(720*d^3) ~ -4.33e-7 J/m^2
-        assert!(
-            e_ideal.abs() > 1e-8,
-            "E_ideal at 100nm should be > 1e-8 J/m^2, got {}",
-            e_ideal
-        );
-        assert!(
-            e_ideal.abs() < 1e-5,
-            "E_ideal at 100nm should be < 1e-5 J/m^2, got {}",
-            e_ideal
-        );
+        assert!((e_ideal + 4.334e-7).abs() < 1e-10, "{e_ideal} J/m^2");
     }
 
     #[test]
@@ -4167,7 +3977,7 @@ mod tests {
     fn test_casimir_gold_gold_attractive() {
         let gold = gold_drude_lorentz();
         let d = 100e-9;
-        let energy = casimir_energy_density(&gold, &gold, d, 300.0, 200, 32);
+        let energy = casimir_lifshitz_energy(&gold, &gold, d, 300.0, 200, 32);
         // Casimir energy should be negative (attractive)
         assert!(
             energy < 0.0,
@@ -4180,16 +3990,61 @@ mod tests {
     fn test_casimir_gold_gold_eta() {
         let gold = gold_drude_lorentz();
         let d = 100e-9;
-        let eta = casimir_eta(&gold, &gold, d, 300.0, 200, 32);
-        // For gold at 100 nm, eta should be positive and of order 1.
-        // At finite T, eta can exceed 1.0 because the ideal formula is T=0
-        // while Lifshitz includes thermal corrections (n=0 Matsubara term).
-        assert!(eta > 0.1, "Gold-gold eta should be > 0.1, got {}", eta);
+        let eta = casimir_lifshitz_eta(&gold, &gold, d, 300.0, 200, 32);
+        // The same permittivity in an adaptive quadrature written apart gives 0.49670.
         assert!(
-            eta < 10.0,
-            "Gold-gold eta should be < 10 (reasonable magnitude), got {}",
-            eta
+            (eta - 0.4967).abs() < 1e-3,
+            "eta of gold at 100 nm is {eta}"
         );
+        // k_B T zeta(3) / (16 pi d^2) over E_ideal is 2.2856 at 10 um.
+        let far = casimir_lifshitz_eta(&gold, &gold, 10e-6, 300.0, 200, 32);
+        assert!((far - 2.2856).abs() < 1e-3, "eta of gold at 10 um is {far}");
+    }
+
+    /// Force reduction factors of Pirozhenko, Lambrecht and Svetovoy, New J. Phys. 8, 238 (2006), table 2, at T = 0.
+    /// At 1 um the interband part of gold is negligible, so the Drude term alone gives them; 5 K leaves 0.2 percent.
+    #[test]
+    fn test_casimir_force_matches_published_gold() {
+        let hbar_si = HBAR_EV_S * E_CHARGE;
+        let d: f64 = 1e-6;
+        let ideal = -PI * PI * hbar_si * C / (240.0 * d.powi(4));
+        for (omega_p_ev, gamma_ev, published) in [
+            (7.50, 0.061, 0.85),
+            (8.41, 0.02, 0.88),
+            (8.84, 0.0422, 0.87),
+            (6.85, 0.0357, 0.84),
+            (9.00, 0.035, 0.88),
+        ] {
+            let mut gold = gold_drude_lorentz();
+            gold.oscillators.clear();
+            gold.drude = Some(DrudeParams {
+                omega_p_ev,
+                gamma_ev,
+                eps_inf: 1.0,
+            });
+            let eta = casimir_lifshitz_force(&gold, &gold, d, 5.0, 3000, 64) / ideal;
+            assert!(
+                (eta - published).abs() < 0.01,
+                "omega_p {omega_p_ev}: {eta} against {published}"
+            );
+        }
+    }
+
+    /// The series of a finite static permittivity against Li_3(1/2).
+    #[test]
+    fn test_casimir_zero_mode_of_a_dielectric() {
+        let trilogarithm = 0.537_213_193_608_040_2;
+        assert!((static_tm_zero_mode_integral(0.5) + trilogarithm).abs() < 1e-14);
+    }
+
+    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Gold is static there for TM, and TE adds 3e-4,
+    /// so this term is twice the zero-frequency one with its weight of one half.
+    #[test]
+    fn test_casimir_energy_at_low_temperature() {
+        let gold = gold_drude_lorentz();
+        let with_terms = |n| casimir_lifshitz_energy(&gold, &gold, 10e-9, 1.0, n, 64);
+        let ratio = with_terms(1) / with_terms(0);
+        assert!((ratio - 3.0).abs() < 0.03, "{ratio}");
     }
 
     #[test]
@@ -4198,8 +4053,8 @@ mod tests {
         let silica = silica_optical();
         let gold = gold_drude_lorentz();
         let d = 100e-9;
-        let eta_sio2 = casimir_eta(&silica, &silica, d, 300.0, 200, 32);
-        let eta_au = casimir_eta(&gold, &gold, d, 300.0, 200, 32);
+        let eta_sio2 = casimir_lifshitz_eta(&silica, &silica, d, 300.0, 200, 32);
+        let eta_au = casimir_lifshitz_eta(&gold, &gold, d, 300.0, 200, 32);
         assert!(
             eta_sio2 < eta_au,
             "Dielectric eta={} should be < metal eta={}",
@@ -4212,9 +4067,8 @@ mod tests {
     fn test_casimir_force_gold() {
         let gold = gold_drude_lorentz();
         let d = 100e-9;
-        let force = casimir_force_density(&gold, &gold, d, 300.0, 200, 32);
+        let force = casimir_lifshitz_force(&gold, &gold, d, 300.0, 200, 32);
         // Force should be negative (attractive, pulling plates together)
-        // For gold at 100 nm: F ~ -1.3e4 N/m^2 range (order of magnitude)
         assert!(
             force < 0.0,
             "Gold-gold Casimir force should be attractive, got {} N/m^2",
@@ -4228,8 +4082,8 @@ mod tests {
         let gold = gold_drude_lorentz();
         let silica = silica_optical();
         let d = 100e-9;
-        let e_au_au = casimir_energy_density(&gold, &gold, d, 300.0, 200, 32);
-        let e_au_sio2 = casimir_energy_density(&gold, &silica, d, 300.0, 200, 32);
+        let e_au_au = casimir_lifshitz_energy(&gold, &gold, d, 300.0, 200, 32);
+        let e_au_sio2 = casimir_lifshitz_energy(&gold, &silica, d, 300.0, 200, 32);
         assert!(e_au_sio2 < 0.0, "Au-SiO2 should be attractive");
         assert!(
             e_au_sio2.abs() < e_au_au.abs(),
@@ -4242,9 +4096,9 @@ mod tests {
     #[test]
     fn test_casimir_distance_monotonic() {
         let gold = gold_drude_lorentz();
-        let e_50 = casimir_energy_density(&gold, &gold, 50e-9, 300.0, 200, 32);
-        let e_100 = casimir_energy_density(&gold, &gold, 100e-9, 300.0, 200, 32);
-        let e_200 = casimir_energy_density(&gold, &gold, 200e-9, 300.0, 200, 32);
+        let e_50 = casimir_lifshitz_energy(&gold, &gold, 50e-9, 300.0, 200, 32);
+        let e_100 = casimir_lifshitz_energy(&gold, &gold, 100e-9, 300.0, 200, 32);
+        let e_200 = casimir_lifshitz_energy(&gold, &gold, 200e-9, 300.0, 200, 32);
         // |E| should decrease with distance (less negative)
         assert!(
             e_50.abs() > e_100.abs(),

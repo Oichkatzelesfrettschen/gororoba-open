@@ -1,0 +1,5 @@
+claim_id = "C-1244"
+expected_statement = "Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero InversionBreakingParams)."
+expected_where_stated = "crates/quantum_core/src/tight_binding.rs (test_time_reversal_symmetry)"
+statement = "Time-reversal symmetry E(k) = E(-k) holds when inversion symmetry is preserved (zero InversionBreakingParams)."
+where_stated = "`crates/quantum_core/src/magnonic_crystal.rs` (test_9band_time_reversal)"
