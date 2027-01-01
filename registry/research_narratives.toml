@@ -1142,7 +1142,7 @@ What stands:
 
 1. The densest component is K_{2,2,...,2}, with an exact heat kernel (C-931).
 2. The spectral dimension d_s(t) of the densest component rises to one peak and
-   falls to 0 without a plateau (C-922), so the 2 -> 4 flow of Calcagni does not
+   falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2 -> 4 flow of Calcagni does not
    come from that component (C-923 refuted). The sparser components are unmeasured.
 3. The binary entropy bridge has the ceiling ln(2)/(pi*sqrt(3)) for every input
    (C-928) and selects no Immirzi branch (C-925 refuted).
@@ -1513,10 +1513,10 @@ with zero Admitted:
 The proofs take P and d_s as the closed formulas. Their derivation from the graph
 Laplacian, the limits and the positive peak are open in Rocq.
 
-### 11.2 Thawing EOS Verification (C-932)
+### 11.2 Properties of the Thawing Formula (C-932, refuted as a model)
 
-The dark energy equation of state w(z) = -1 + beta * d_s(t(z)) has been
-formally verified in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v`
+Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are
+checked in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v`
 (theory: `proofs/theories/DarkEnergyEOS.v`). Five theorems are kernel-checked:
 
 - **LCDM limit (beta = 0)**: when beta = 0, w = -1 identically, recovering the

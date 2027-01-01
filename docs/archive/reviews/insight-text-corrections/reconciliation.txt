@@ -16,6 +16,11 @@ Fixed
   orthoplex_diffusion.rs, associator_entropy.rs, insight I-103, and in
   verified_core axiomatic_gates.rs and the monograph files theses.rs,
   immirzi_derivation_deep.rs, mathematics.rs and tensor_holography.rs.
+- Three docstrings of quantum_chaos.rs and the constants table of conclusion.rs
+  still read the spectra as a diagnosis of chaos and the bridge as the Immirzi
+  parameter. They now state the refutations.
+- The narrative cited C-922 without its Partial status, and a heading called
+  C-932 verified. Both state the scope.
 - The half-degree rule was called open. One reader gave a proof from the
   doubling rule; the narrative now holds it for every N = 2^m >= 32.
 - The first text of the proof stated the recursion without its derivation and
@@ -27,6 +32,12 @@ Accepted
 - expected_title and expected_description are not checked for unclean text,
   since they must equal stored text, which may predate the rule.
 - control_plane_runs gains one row for each export, a record of the run.
+- imbalance_derivation.rs says that the bridge maps 3/8 to a value 1.7% below
+  the spin-1 value, which holds and claims no derivation.
+- The least ratio is 2/n for N >= 32; at N = 16 every component is the
+  octahedron, with 2/3. The narrative states the range.
+- The Brody fit returns q = 0 from four levels on; for two levels the variance
+  is 0. The test states N >= 4.
 - C-932 keeps its proof file, which proves properties of the formula and not
   its fit to data; the narrative says so.
 - A mutant that aligns only restored claims in the reindex passes the tests.
@@ -37,6 +48,9 @@ Left as they are
 - registry/project.toml (sprint log), docs/latex/arxiv (submitted copy),
   registry/markdown_export, reports/ and data/output/audit (dated records), and
   docs_theory_cayley_dickson_integrable_expanders.rs (static snapshot).
+- RN-036 names docs/theory/cayley_dickson_integrable_expanders.md as its source
+  file, which the repository does not hold. The record is the text itself, and
+  whether to keep the name is a decision for the owner.
 - The statement of a refuted claim stays as written; its row carries REFUTED.
 
 Independent recomputations
@@ -44,4 +58,5 @@ Independent recomputations
 - Andorra: the 243 rows of cd_motif_components_*d.csv, the three recursion
   rules at h = 32 to 256, and the table comparison of the two databases.
 - The author: the three rules with their node correspondence for all 498
-  labels, on a sign table built from the doubling formulas of the proof.
+  labels, on a sign table built from the doubling formulas of the proof, which
+  equals cd_basis_mul_sign at N = 2 to 64.

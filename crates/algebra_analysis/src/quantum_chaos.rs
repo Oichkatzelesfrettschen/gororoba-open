@@ -1,7 +1,9 @@
 //! Nearest-Neighbor Spacing Distribution (NNSD) analysis of ZD graph Laplacian spectra.
 //!
-//! Diagnoses quantum chaos vs integrability in the zero-divisor graph Laplacian
-//! eigenvalue spectra using Random Matrix Theory (RMT) statistics.
+//! Computes the spacing statistics of Random Matrix Theory (RMT) for the Laplacian spectra
+//! of the zero-divisor graphs. The densest component has two positive levels, so the
+//! statistics are undefined there and diagnose neither chaos nor integrability (C-929 and
+//! C-930, refuted).
 //!
 //! # Background
 //!
@@ -47,8 +49,7 @@ pub enum SpacingVerdict {
     GoeWigner,
 }
 
-/// Threshold above which spacing variance indicates super-Poisson statistics
-/// from exact algebraic degeneracies rather than generic integrability.
+/// Spacing variance above which repeated eigenvalues dominate; Poisson spacings have 1.
 const SUPER_POISSON_VARIANCE_THRESHOLD: f64 = 1.5;
 
 impl std::fmt::Display for SpacingVerdict {
