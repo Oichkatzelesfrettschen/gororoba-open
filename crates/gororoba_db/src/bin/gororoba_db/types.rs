@@ -451,7 +451,7 @@ pub(crate) struct InsightMutationArgs {
 
 #[derive(Subcommand, Debug)]
 pub(crate) enum InsightMutationAction {
-    /// Correct title and description against exact prior values, with retained full prestate.
+    /// Correct title, description and body against exact prior values, with retained full prestate.
     CorrectContent {
         #[arg(long)]
         spec: PathBuf,

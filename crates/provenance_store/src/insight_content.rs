@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-//! Optimistic correction of an insight's title and description, retaining the complete prestate.
+//! Optimistic correction of an insight's title, description and body, retaining the complete prestate.
 use super::entity_revisions::refuse_untyped_insight_update;
 use super::*;
 use serde::{Deserialize, Serialize};
@@ -15,6 +15,10 @@ pub struct InsightContentSpec {
     pub title: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_body: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
 }
 
 impl ProvenanceStore {
@@ -22,8 +26,9 @@ impl ProvenanceStore {
         toml::from_str(text).context("parse insight content correction")
     }
 
-    /// Correct the title column, its compatibility key and the description, which has no column,
-    /// in one transaction. The reason envelope retains the expected and the new values.
+    /// Correct the title column, its compatibility key, and the description and body, which have no column, in one
+    /// transaction. A specification without a body leaves the stored one as it is. The reason envelope retains the
+    /// expected and the new values.
     pub fn correct_insight_content(
         &mut self,
         spec: &InsightContentSpec,
@@ -35,6 +40,7 @@ impl ProvenanceStore {
             ("insight_id", spec.insight_id.as_str()),
             ("title", spec.title.as_str()),
             ("description", description.unwrap_or("absent")),
+            ("body", spec.body.as_deref().unwrap_or("absent")),
             ("actor", actor),
             ("reason", reason),
         ] {
@@ -44,6 +50,11 @@ impl ProvenanceStore {
         anyhow::ensure!(
             description.is_some() || spec.expected_description.is_none(),
             "a correction keeps the description of {}; state its text",
+            spec.insight_id
+        );
+        anyhow::ensure!(
+            spec.body.is_some() == spec.expected_body.is_some(),
+            "a correction of the body of {} states the old and the new text",
             spec.insight_id
         );
         let transaction = self
@@ -68,6 +79,15 @@ impl ProvenanceStore {
             "stale insight content prestate for {}",
             spec.insight_id
         );
+        let stored_body = document
+            .get("body")
+            .and_then(|value| value.as_str())
+            .map(str::to_string);
+        anyhow::ensure!(
+            spec.body.is_none() || stored_body == spec.expected_body,
+            "stale insight body prestate for {}",
+            spec.insight_id
+        );
         let cached_title = document.get("title").and_then(|value| value.as_str());
         anyhow::ensure!(
             cached_title.is_none_or(|cached| cached == title),
@@ -85,6 +105,9 @@ impl ProvenanceStore {
             );
             document["description"] = toml_edit::value(text);
         }
+        if let Some(text) = spec.body.as_deref() {
+            document["body"] = toml_edit::value(text);
+        }
         let envelope = serde_json::to_string(&serde_json::json!({
             "schema": "insight_content_correction_v1", "reason": reason, "spec": spec
         }))?;
@@ -95,6 +118,9 @@ impl ProvenanceStore {
         let mut fields = vec![("title", Some(title.as_str()), spec.title.as_str())];
         if let Some(text) = description {
             fields.push(("description", stored.as_deref(), text));
+        }
+        if let Some(text) = spec.body.as_deref() {
+            fields.push(("body", stored_body.as_deref(), text));
         }
         let mut revisions = Vec::new();
         for (field_name, previous, next) in fields {
@@ -135,6 +161,8 @@ mod tests {
                 expected_description: Some("old text".into()),
                 title: "bounded title".into(),
                 description: Some("bounded text".into()),
+                expected_body: None,
+                body: None,
             },
         ))
     }
@@ -264,6 +292,36 @@ mod tests {
             .correct_insight_content(&spec, "investigator", "untyped edit")
             .unwrap_err();
         assert!(refused.to_string().contains("typed admission"));
+        Ok(())
+    }
+
+    #[test]
+    fn a_body_changes_only_against_its_stored_text() -> Result<()> {
+        let (mut store, mut spec) = fixture()?;
+        store.conn.execute(
+            "UPDATE insights SET compat_toml_text='body = \"old body\"\n'||compat_toml_text",
+            [],
+        )?;
+        for (expected, body) in [
+            (None, Some("new body")),
+            (Some("old body"), None),
+            (Some("another body"), Some("new body")),
+        ] {
+            spec.expected_body = expected.map(str::to_string);
+            spec.body = body.map(str::to_string);
+            assert!(
+                store
+                    .correct_insight_content(&spec, "investigator", "refused body")
+                    .is_err()
+            );
+        }
+        assert_eq!(store.table_row_count("insight_revisions")?, 0);
+        spec.expected_body = Some("old body".into());
+        let revisions = store.correct_insight_content(&spec, "investigator", "corrected body")?;
+        assert_eq!(revisions[2].field_name, "body");
+        let exported: toml::Value =
+            toml::from_str(&store.render_control_plane_compat_outputs()?.insights)?;
+        assert_eq!(exported["insight"][0]["body"].as_str(), Some("new body"));
         Ok(())
     }
 }
