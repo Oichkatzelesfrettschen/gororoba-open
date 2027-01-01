@@ -28910,11 +28910,11 @@ source_line = 1452
 [[atom]]
 id = "CLA-1446"
 claim_id = "C-749"
-statement = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() verified negative (attractive) at 100 nm and bounded above 1% of ideal. 9 unit tests pass. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
+statement = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() gives for gold at 100 nm and 300 K a ratio to the ideal-mirror energy within 0.06 of 0.55, the value of Lambrecht and Reynaud (Eur. Phys. J. D 8, 309, 2000) at T = 0. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
 status_token = "VERIFIED"
 status_detail = "**Verified**"
 last_verified = "2026-02-17"
-where_stated = "`crates/materials_core/src/tabulated_nk.rs` (TabulatedNK, epsilon_imaginary_kk, casimir_lifshitz_energy_tabulated, get_physical_properties, gold_jc_nk, silver_jc_nk, copper_jc_nk, 9 tests)"
+where_stated = "`crates/materials_core/src/tabulated_nk.rs` (TabulatedNK, epsilon_imaginary_kk, casimir_lifshitz_energy_tabulated, get_physical_properties, gold_jc_nk, silver_jc_nk, copper_jc_nk, test_casimir_jc_au_negative_and_finite, test_casimir_spliced_au_attractive)"
 verification_rule = ""
 h0 = ""
 h1 = ""

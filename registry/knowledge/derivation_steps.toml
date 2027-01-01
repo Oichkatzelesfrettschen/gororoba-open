@@ -92841,12 +92841,12 @@ claim_id = "C-749"
 claim_refs = ["C-749"]
 step_index = 1
 step_kind = "status_update"
-text = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() verified negative (attractive) at 100 nm and bounded above 1% of ideal. 9 unit tests pass. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
-text_sha256 = "bf5f1b7488c940a8866aaffc60a1a230199f48f7d6763a768f1ab19384468710"
+text = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() gives for gold at 100 nm and 300 K a ratio to the ideal-mirror energy within 0.06 of 0.55, the value of Lambrecht and Reynaud (Eur. Phys. J. D 8, 309, 2000) at T = 0. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
+text_sha256 = "c57a4d33c51e4f801bf0a8a6e66c1be3868d2cb6e461a58b9da9fca7c683e4ad"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.021", "0.072", "0.64", "1", "100", "1972", "2", "22", "3", "4370", "50", "500", "6", "6.60", "9"]
-key_tokens = ["Ag", "Au", "Christy", "Cu", "Debye", "Drude", "Full", "IR", "Johnson", "Kramers", "Kronig", "Kuhn", "Lifshitz", "Mohs", "PRB", "Physical", "Reiche", "Tabulated", "Thomas", "UV"]
+numeric_constants = ["0", "0.021", "0.06", "0.072", "0.55", "0.64", "1", "100", "1972", "2", "2000", "22", "3", "300", "309", "4370", "50", "500", "6", "6.60", "8"]
+key_tokens = ["Ag", "Au", "Christy", "Cu", "Debye", "Drude", "Eur", "Full", "IR", "Johnson", "Kramers", "Kronig", "Kuhn", "Lambrecht", "Lifshitz", "Mohs", "PRB", "Phys", "Physical", "Reiche"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
