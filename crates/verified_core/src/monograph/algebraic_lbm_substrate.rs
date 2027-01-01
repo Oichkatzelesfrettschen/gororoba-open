@@ -1,40 +1,29 @@
-//! # The Algebraic LBM Substrate
+//! # The D3Q19 Lattice Boltzmann Solver
 //!
-//! This section details the numerical execution of the Viscous Vacuum model using
-//! Lattice Boltzmann Methods (LBM).
+//! ## Method
 //!
-//! ## 1. The D3Q19 Lattice Geometry
+//! The `lbm_3d` crate advances nineteen discrete populations per cell (D3Q19) with a
+//! BGK or MRT collision. At low Mach number the scheme recovers the Navier-Stokes
+//! equations with the kinematic viscosity
 //!
-//! The project employs a 3D LBM solver with a 19-velocity discrete lattice (D3Q19).
-//! In standard fluid dynamics, D3Q19 provides sufficient symmetry to recover the
-//! Navier-Stokes equations at the macroscopic limit.
+//! $$\nu = c_s^2 (\tau - 1/2), \qquad c_s^2 = 1/3,$$
 //!
-//! ## 2. Mapping Algebra to the Lattice
+//! in lattice units (Kruger et al., *The Lattice Boltzmann Method*, 2017).
+//! `lbm_3d::dm_force` adds a body force for heliosphere runs. A relaxation time
+//! $\tau$ may vary in space; that is a modeling input, and the scheme gives it no
+//! algebraic meaning.
 //!
-//! To simulate the topological friction of the Sedenion vacuum, the LBM collision
-//! operator (BGK) is modified.
+//! ## Registry claims
 //!
-//! The scalar imbalance field ($\phi$) acts as a spatially varying relaxation time
-//! ($\tau$). Regions with high non-associativity (approaching $\phi = 3/8$) exhibit
-//! higher effective kinematic viscosity $\nu$:
+//! - C-1746 (Verified): the open-boundary transport instrument passes its packet and
+//!   face-sum tests.
+//! - C-1165 (Refuted): a sedenion zero-divisor coupling suppresses a lattice ghost
+//!   resonance.
 //!
-//! $$\nu = c_s^2 (\tau - 0.5)$$
+//! ## Withdrawn
 //!
-//! In the Sedenion fluid model, $\tau$ is bounded below by the fundamental
-//! topological friction, preventing the system from ever reaching the inviscid
-//! limit ($\nu \to 0$).
-//!
-//! ## 3. Solar Wind / DM Force Injection
-//!
-//! As implemented in `lbm_3d::dm_force`, the lattice handles macroscopic body
-//! forces. When modeling the Heliosphere, the solar wind acts against the
-//! structured vacuum. The "delta-associator" feature profile used in the machine
-//! learning models is physically realized here as the stress tensor of the D3Q19
-//! lattice responding to algebraic defects.
-//!
-//! ## 4. Falsifiability
-//!
-//! The macroscopic emergence of Navier-Stokes from D3Q19 guarantees that if the
-//! algebraic defects are real, they must produce macroscopic fluid turbulence.
-//! This justifies the use of the Kraichnan 2D enstrophy cascade ($k^{-3}$) as the
-//! target power spectrum for the vacuum energy density.
+//! - A lower bound on $\tau$ set by non-associativity. The solver has no such bound,
+//!   and no derivation gives one.
+//! - The Kraichnan $k^{-3}$ spectrum as a target for the vacuum energy density. The
+//!   spectrum belongs to forced two-dimensional turbulence (Kraichnan 1967), and the
+//!   recovery of Navier-Stokes on a lattice says nothing about the vacuum.

@@ -1,44 +1,24 @@
-//! # The Viscous Vacuum and Dimensional Reduction
+//! # Two-Dimensional Turbulence and Dimensional Reduction
 //!
-//! This section synthesizes the project's fluid-dynamic vacuum model with the
-//! Parisi-Sourlas (PS) dimensional reduction and Kraichnan enstrophy cascade.
+//! ## Standard results
 //!
-//! ## 1. The Fluid Ansatz: $k^{-3}$ Power Spectrum
+//! - Forced two-dimensional turbulence has a direct enstrophy cascade with the energy
+//!   spectrum $E(k) \propto k^{-3}$, up to a logarithmic correction (Kraichnan 1967).
+//! - A random field lowers the effective dimension of a scalar theory by 2 in perturbation
+//!   theory (Parisi and Sourlas 1979). The relation fails for the random-field Ising model in
+//!   three dimensions, which orders at low temperature (Imbrie 1984).
 //!
-//! The project assumes a vacuum energy density power spectrum:
-//! $$P(k) \propto k^{-3}$$
+//! ## Registry claims
 //!
-//! This is the exact spectrum predicted by Kraichnan (1967) for the
-//! **enstrophy cascade in 2D turbulence**.
+//! - C-422 (Verified): a simulated field with a $k^{-3}$ kernel and an attractive
+//!   self-interaction forms stable solitons from random fluctuations. The claim calls them
+//!   gravastar candidates, and its status covers the simulation.
+//! - C-012 (Refuted): dark energy as diffusion in negative dimension is a physical
+//!   interpretation.
+//! - C-071 (Refuted): dispersion measures have ultrametric structure.
 //!
-//! ## 2. Parisi-Sourlas Dimensional Reduction ($D=4 \to D_{eff}=2$)
+//! ## Withdrawn
 //!
-//! In presence of quenched random disorder (algebraic imbalance), a $D$-dimensional
-//! system behaves effectively as a $(D-2)$-dimensional theory.
-//!
-//! For physical 4D spacetime:
-//! $$D_{eff} = 4 - 2 = 2$$
-//!
-//! This reduction implies that at high energies (unification scale), the 4D vacuum
-//! behaves as a **2D turbulent fluid**.
-//!
-//! ## 3. Algebraic Viscosity and Imbalance
-//!
-//! The non-associative imbalance $\phi = 3/8$ in the Sedenion vacuum acts as a
-//! source of internal friction, defining the effective viscosity $\eta$ of
-//! the spacetime fluid.
-//!
-//! | Algebraic State | Physical Interpretation | Dimensionality |
-//! | :--- | :--- | :--- |
-//! | Octonions ($\phi=0$) | Inviscid Superfluid | $D=4$ |
-//! | Sedenions ($\phi=3/8$) | Viscous Turbulent Fluid | $D_{eff}=2$ |
-//!
-//! ## 4. Falsifiable Synthesis: Ultrametric Turbulence
-//!
-//! The enstrophy cascade in 2D is characterized by hierarchical vortex structures.
-//! This hierarchy is captured by the **ultrametric fingerprint** observed in
-//! galactic distribution catalogs ( Hipparcos / CHIME ).
-//!
-//! A statistically significant ultrametric signal ($p < 0.05$) in high-dimensional
-//! sweeps confirms that the observed hierarchy is a consequence of the $D \to 2$
-//! dimensional reduction driven by Sedenion imbalance.
+//! - The vacuum as a viscous fluid of effective dimension 2 with a viscosity set by 3/8. A
+//!   fixed multiplication table is no random field, and the ultrametric signal that was to
+//!   confirm the model is refuted.

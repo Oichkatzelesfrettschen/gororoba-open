@@ -1,50 +1,29 @@
-//! # The 512D Resonance and Algebraic Unification
+//! # The 512-Dimensional Feature in Pulsar Timing Data
 //!
-//! Status note (2026-03-19):
-//! The current repo evidence only supports a heuristic AVT-derived pairwise
-//! objective over released post-fit products. It does not yet support a
-//! physical detection claim. See
-//! `docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md`.
+//! ## Registry claims
 //!
-//! This section should therefore be read as a working hypothesis surface about
-//! the possible significance of the 512-dimensional Cayley-Dickson algebra
-//! ($2^9$), not as a settled interpretation of the NANOGrav 15-year data.
+//! - C-1136 (Verified): a 512-dimensional Cayley-Dickson feature reduces the spatial
+//!   variance of NANOGrav 15-year residuals by 10.32% in sample and by 5.73% under
+//!   cross-validation.
+//! - C-070 (Closed/Methodology-Insufficient): the associator power spectrum matches the
+//!   shape of the gravitational-wave background.
 //!
-//! ## 1. The Octonionic Chain and E8
-//!
-//! Research by Lasenby and Furey identifies a 512-dimensional space of
-//! **octonionic chain states**. This dimensionality is the minimal space required to
-//! embed:
-//! - The **Exceptional Group $E_8$** (248 generators).
-//! - Three generations of Standard Model fermions.
-//! - The gauge symmetries $SU(3) \times SU(2) \times U(1)$.
-//!
-//! ## 2. NANOGrav Falsification Result
-//!
-//! The current heuristic report `nanograv_falsification_report.toml`
-//! (2026-03-18) reports its largest pair-objective reduction at
-//! **$dim=512$**.
-//!
-//! | Dimension | Spatial Cross-Correlation Variance Drop ($\Delta Var$) |
+//! | Dimension | Reduction of the pair objective |
 //! | :--- | :---: |
-//! | 16 (Sedenion) | 9.27% |
-//! | 512 (Ennea-nion) | **10.32%** |
-//! | 1024 (Deca-nion) | 9.35% |
+//! | 16 | 9.27% |
+//! | 512 | 10.32% |
+//! | 1024 | 9.35% |
 //!
-//! This peak is presently only a hypothesis-generating observation inside the
-//! repo's current heuristic objective. It does not yet demonstrate that the
-//! stochastic gravitational wave background (SGWB) is interacting with a
-//! 512-dimensional vacuum manifold.
+//! ## Reading
 //!
-//! ## 3. Associativity Violation Tensor (AVT)
+//! The objective is a heuristic over released post-fit products. Dimensions 16 and 1024
+//! give reductions within about one percent of the largest, so the table shows a feature
+//! family that fits at every size and no resonance at 512.
+//! `docs/research/nanograv_15yr_cayley_dickson_synthesis_2026.md` describes the method. A
+//! detection claim would need the pulsar noise model, the Hellings-Downs comparison, and a
+//! control that replaces the algebra by a random sign table.
 //!
-//! The current heuristic is driven by the **Associativity Violation Tensor (AVT)**,
-//! $R^{\mu\nu\rho} \sim [x^\mu, x^\nu, x^\rho]$, which measures the non-associativity
-//! of the 512D vacuum.
+//! ## Withdrawn
 //!
-//! **Mechanism: Topological Vacuum Friction**
-//! As gravitational waves propagate through the non-associative background, the
-//! AVT induces a frequency-dependent dispersion and polarization mixing (birefringence).
-//! In the current repo this remains a conjectural mechanism. The reported
-//! 10.32% objective drop does not yet confirm that "topological friction"
-//! explains the residual structure observed away from the Hellings-Downs curve.
+//! - A dispersion or a polarization mixing of gravitational waves by a non-associative
+//!   background, and a link of the value 512 to $E_8$.

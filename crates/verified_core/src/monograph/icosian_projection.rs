@@ -1,43 +1,26 @@
-//! # The Icosian Projection and Quasicrystalline Space
+//! # Icosians, E8 and Quasicrystals
 //!
-//! This section details the projection of the 8D $E_8$ lattice into 4D and 3D
-//! spaces, creating the structural foundation for quasicrystalline spacetimes.
+//! ## Standard results
 //!
-//! ## 1. The Binary Icosahedral Group ($2I$)
+//! - The 120 unit icosians form the binary icosahedral group and the vertices of the
+//!   600-cell.
+//! - The icosian ring has rank 8 over the integers. With a suitable rational norm it is the
+//!   $E_8$ lattice, and the 240 minimal vectors are the 120 unit icosians and their
+//!   multiples by the conjugate golden ratio (Conway and Sloane, *Sphere Packings, Lattices
+//!   and Groups*, chapter 8).
+//! - A projection of $E_8$ to four dimensions gives the Elser-Sloane quasicrystal (1987).
+//!   Cut-and-project constructions from other lattices give the Penrose tilings.
 //!
-//! The icosians are a set of 120 unit quaternions that form the vertices of a
-//! 600-cell in 4D. These form the group $2I$, the double cover of the
-//! icosahedral symmetry group.
+//! The roots of $E_8$ are 240 single icosians. They are not the pairs of icosians, whose
+//! number is $120^2$.
 //!
-//! ## 2. Construction: $E_8$ from Icosians
+//! ## Registry claims
 //!
-//! The 240 roots of the $E_8$ lattice can be identified with the icosians via
-//! the golden ratio field $\mathbb{Z}[\phi]$.
+//! - C-1606 (Established): the repository enumerates the 240 roots.
+//! - C-455 (Refuted): differences of zero-divisor lattice points include $E_8$ roots.
 //!
-//! $$E_8 \cong \{ (a, b) : a, b \in \text{Icosians} \}$$
+//! ## Withdrawn
 //!
-//! This identifies the $E_8$ lattice as a quaternionic structure over the
-//! golden ratio, bridging the octonionic vacuum to 4D quaternionic spacetime.
-//!
-//! ## 3. The Penrose Tiling Link
-//!
-//! Projecting the $E_8$ lattice (or its icosian components) into 3D and 2D
-//! generates perfect aperiodic structures, such as the Penrose tiling and
-//! the Danzer tiling.
-//!
-//! | Level | Space | Lattice | Symmetry |
-//! | :--- | :--- | :--- | :--- |
-//! | 8D | Octonion | $E_8$ | Weyl Group $E_8$ |
-//! | 4D | Quaternion | $H_4$ (600-cell) | Icosahedral |
-//! | 3D | Euclidean | Quasicrystal | Five-fold / Aperiodic |
-//!
-//! ## 4. Physical Manifestation: Quasicrystalline Vacuum
-//!
-//! In the project's **Postulate: Macquart Hierarchical Scaling**, the large-scale
-//! distribution of matter follows an aperiodic, tree-like structure. The
-//! Icosian projection provides the mathematical blueprint for this: the
-//! vacuum is not a continuous background, but a projected $E_8$ quasicrystal.
-//!
-//! The "forbidden" five-fold symmetries of quasicrystals in 3D are actually
-//! the physical signatures of the underlying 8D $E_8$ symmetry "bleeding" into
-//! lower dimensions.
+//! - Space as a projected $E_8$ quasicrystal, and five-fold symmetry of real quasicrystals
+//!   as its trace. Quasicrystals are ordered alloys, and their symmetry follows from the
+//!   arrangement of atoms.

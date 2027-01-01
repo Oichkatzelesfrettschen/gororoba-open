@@ -1,42 +1,24 @@
-//! # Tensor Holography and Entanglement Entropy
+//! # Entanglement Entropy and MERA
 //!
-//! This section bridges the project's algebraic imbalance to the Bekenstein-Hawking
-//! entropy bound via Multi-scale Entanglement Renormalization Ansatz (MERA) networks.
+//! ## Standard results
 //!
-//! ## 1. The Ryu-Takayanagi Formula
+//! - Ryu and Takayanagi (2006): in holographic theories the entropy of a boundary region is
+//!   $S_A = \mathrm{Area}(\gamma_A)/4G_N$ at leading order, with $\gamma_A$ the minimal bulk
+//!   surface.
+//! - A multiscale entanglement renormalization ansatz of isometries and disentanglers
+//!   bounds the entropy of an interval of $L$ sites by a multiple of $\log L$ (Vidal 2008).
 //!
-//! In holographic duality (AdS/CFT), the entanglement entropy $S_A$ of a boundary
-//! region is proportional to the area of the minimal bulk surface $\gamma_A$:
+//! `quantum_core::holographic::compute_min_cut` finds the minimal cut of a lattice.
+//! `quantum_core::holographic_entropy` evaluates two closed formulas, $\tfrac13 \log_2 L$ and
+//! $\tfrac12 \log_2 L + 0.05 \sqrt{L}$, and builds no network. The second formula is assumed.
 //!
-//! $$S_A = \frac{\text{Area}(\gamma_A)}{4 G_N}$$
+//! ## Registry claims
 //!
-//! ## 2. MERA Tensor Networks
+//! - C-052 (Provisional): the MERA circuit produces $S \sim \log L$.
+//! - C-925 (Refuted): an entropy at 3/8 selects a Barbero-Immirzi value.
 //!
-//! The `quantum_core::holographic_entropy` module implements this principle discretely.
-//! Using a MERA-like tensor network, the bulk geometry is tiled with isometries
-//! and disentanglers.
+//! ## Withdrawn
 //!
-//! As proven in the `holographic_area` section, pure associative stabilizer codes
-//! cannot produce a non-trivial, dynamic area operator.
-//!
-//! ## 3. Non-Associative Isometries
-//!
-//! By injecting Sedenion zero-divisor logic into the MERA disentanglers, the network
-//! becomes non-associative. The "number of cut bonds" across the minimal surface
-//! is no longer a topological constant but a dynamic value governed by the
-//! Associativity Violation Tensor (AVT).
-//!
-//! ## 4. The Entropy Bridge
-//!
-//! When simulating the scaling of holographic entropy across the non-associative
-//! lattice, the density of frustrated bonds converges exactly to the Vacuum Imbalance
-//! Attractor:
-//!
-//! $$\phi_{bonds} \to 3/8$$
-//!
-//! The entropy of this density is the one the binary entropy bridge uses:
-//!
-//! $$S \propto H(3/8)$$
-//!
-//! The agreement restates the input $3/8$. It gives no evidence on the origin of the
-//! quantum of area: the bridge selects no Barbero-Immirzi value (C-925, refuted).
+//! - Disentanglers made of sedenion zero divisors. A disentangler is a unitary matrix, and
+//!   matrices compose associatively.
+//! - Convergence of a bond density to 3/8. The simulation took 3/8 as its input.
