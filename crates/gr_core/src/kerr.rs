@@ -1014,13 +1014,13 @@ mod tests {
     /// The metric gives a photon the norm zero on its whole way, also off the equator.
     #[test]
     fn test_photon_off_the_equator_stays_null() {
-        // With alpha = 0.3 the ray passes within 0.2 rad of the axis.
-        for (e, alpha) in [(1.0, 3.0), (2.0, 3.0), (1.0, 0.3)] {
-            check_null_norm(e, alpha);
+        // With alpha = 0.3 and a start toward the axis the ray passes within 0.2 rad of it.
+        for (e, alpha, sign) in [(1.0, 3.0, 1.0), (2.0, 3.0, 1.0), (1.0, 0.3, -1.0)] {
+            check_null_norm(e, alpha, sign);
         }
     }
 
-    fn check_null_norm(e: f64, alpha: f64) {
+    fn check_null_norm(e: f64, alpha: f64, sign: f64) {
         let (a, r0, theta0) = (0.9, 20.0, PI / 4.0);
         let beta = 2.0;
         let l = -alpha * theta0.sin() * e;
@@ -1028,7 +1028,7 @@ mod tests {
         let radial = (e * (r0 * r0 + a * a) - a * l).powi(2)
             - kerr_metric_quantities(r0, theta0, a).1 * (q + (l - a * e).powi(2));
         // For these constants of motion the polar speed at the start is beta E.
-        let mut y = [0.0, r0, theta0, 0.0, -radial.sqrt(), beta * e];
+        let mut y = [0.0, r0, theta0, 0.0, -radial.sqrt(), sign * beta * e];
         let rhs = |y: &[f64; 6]| {
             let state = GeodesicState {
                 t: y[0],
@@ -1040,9 +1040,9 @@ mod tests {
             };
             geodesic_rhs(state, a, e, l, q)
         };
-        let traced = trace_null_geodesic(a, e, l, q, r0, theta0, 0.8 / e, -1.0, 1.0, 40);
+        let traced = trace_null_geodesic(a, e, l, q, r0, theta0, 0.8 / e, -1.0, sign, 40);
         let kerr = Kerr::new(1.0, a);
-        let (mut last, mut nearest_axis) = (0.0, f64::INFINITY);
+        let (mut last, mut nearest_axis, mut farthest) = (0.0, f64::INFINITY, 0.0_f64);
         for (i, &lam) in traced.lam.iter().enumerate() {
             let h = (lam - last) / 400.0;
             last = lam;
@@ -1060,6 +1060,7 @@ mod tests {
                 break;
             }
             nearest_axis = nearest_axis.min(y[2].sin().abs());
+            farthest = farthest.max((y[2] - theta0).abs());
             assert_relative_eq!(traced.r[i], y[1], epsilon = 1e-5);
             assert_relative_eq!(traced.theta[i], y[2], epsilon = 1e-6);
             // The velocities belong to the Mino time, so they carry a factor Sigma.
@@ -1079,7 +1080,7 @@ mod tests {
                 y[1]
             );
         }
-        assert!((y[2] - theta0).abs() > 0.5, "the photon moves in theta");
+        assert!(farthest > 0.5, "the photon moves by {farthest} in theta");
         assert!(
             alpha > 1.0 || nearest_axis < 0.2,
             "sin(theta) stays above {nearest_axis}"
