@@ -48,10 +48,11 @@
 //!
 //! ## Key insight
 //!
-//! The test separates attribute tables from their column-shuffled versions. C-437
-//! (Provisional) finds the excess in catalogs with spatial or kinematic hierarchy
-//! (I-011, I-013). Repeated sources make the excess of the CHIME bursts. The sweep
-//! measures no cause of the others: dispersion measures
+//! The test separates attribute tables from their column-shuffled versions (I-011),
+//! which any dependence between two columns does. Repeated sources make the excess of
+//! the CHIME bursts. Against a null that keeps smooth dependence and removes narrow
+//! groups no catalog has a significant excess, so the excess marks no hierarchy
+//! (C-437, Refuted). Dispersion measures
 //! alone show no ultrametric structure (C-071, Refuted), and neither do comoving
 //! positions (C-436, Refuted).
 //!

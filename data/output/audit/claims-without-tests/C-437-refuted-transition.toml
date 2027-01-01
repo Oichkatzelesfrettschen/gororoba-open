@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "@T@"
+transition_key = "c-437-smooth-dependence"
+source_claim_id = "C-437"
+expected_prior_status = "Provisional"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Compare nine catalogs with a null that keeps smooth dependence between attributes and removes narrow groups. Observed: the largest excess of Hipparcos, Gaia and ATNF is 0.0010, 0.0008 and 0.0007, and none of 192 subsets is significant, where nested groups in the synthetic control are rejected in 63 of 64 trials."
+proposed_claim_status = "Refuted"
+rationale = "The excess over shuffled columns, 0.004 to 0.010 in these catalogs, is that of smooth dependence between two attributes. y = |x| + noise has the same excess and no hierarchy."
+unresolved_assumptions = ["Groups that hold a small share of a catalog can stay below the test.", "The catalogs of 25 magnetars and 173 events exclude little."]
+actor = "registry-review"
+reason = "The rule written before the run refutes the claim."
+expected_source_state_sha256 = "@F@"
+expected_claim_id_max = @M@

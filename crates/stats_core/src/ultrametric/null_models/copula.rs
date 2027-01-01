@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Nulls that keep each column and part of the dependence between columns.
 //!
 //! Shuffled columns are independent, so a test against them rejects any dependence. Both nulls here draw normal scores and
