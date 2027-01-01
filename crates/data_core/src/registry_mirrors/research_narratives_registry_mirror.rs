@@ -175,12 +175,12 @@
 //! - Verification level: `theoretical`
 //! - Line count: 52
 //!
-//! ### RN-036: Cayley-Dickson Integrable Expanders
+//! ### RN-036: Spectra of the Cayley-Dickson Zero-Divisor Graphs
 //!
 //! - Source markdown: `docs/theory/cayley_dickson_integrable_expanders.md`
 //! - Domain: `theory`
 //! - Status token: `NARRATIVE`
 //! - Content kind: `research_note`
 //! - Verification level: `theoretical`
-//! - Line count: 447
+//! - Line count: 416
 //! - Claim refs (11): C-922, C-923, C-924, C-925, C-926, C-927, C-928, C-929, C-930, C-931, C-932

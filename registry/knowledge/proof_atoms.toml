@@ -4,7 +4,7 @@
 [knowledge_proof_atoms]
 updated = "deterministic"
 authoritative = true
-atom_count = 9
+atom_count = 13
 
 [[atom]]
 id = "PRF-0001"
@@ -147,10 +147,79 @@ source_path = "docs/theory/WARP_COMPRESSIBILITY_DERIVATION.md"
 [[atom]]
 id = "PRF-0007"
 proof_kind = "argument_section"
+section_title = "The Sparse Classes"
+section_level = 3
+line_start = 138
+line_end = 164
+step_count = 20
+supports_claim = false
+assumption_lines = []
+decision_lines = []
+conclusion_lines = ["eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and"]
+inference_markers = ["disjoint 4-cycles: m octahedra that share one axis. Its Laplacian spectrum follows", "eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and"]
+assumption_text = ""
+decision_rule_text = ""
+conclusion_text = "eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and"
+excerpt = "From N = 32 on, most components belong to sparser classes. The sparsest class has || two nonadjacent nodes joined to all others, and the others form m = (n - 2)/4 || disjoint 4-cycles: m octahedra that share one axis. Its Laplacian spectrum follows || from the join of the two parts. The eigenvalue n belongs to the vector that || separates the parts; a vector constant on each 4-cycle with sum 0 has the || eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and"
+claim_refs = []
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+
+[[atom]]
+id = "PRF-0008"
+proof_kind = "proof"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+section_level = 3
+line_start = 165
+line_end = 203
+step_count = 29
+supports_claim = false
+assumption_lines = []
+decision_lines = []
+conclusion_lines = []
+inference_markers = []
+assumption_text = ""
+decision_rule_text = ""
+conclusion_text = ""
+excerpt = "Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its || nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let S be || the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal || zero-product condition of i and k, pushed through one doubling, reads || S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}. || It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes"
+claim_refs = []
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+
+[[atom]]
+id = "PRF-0009"
+proof_kind = "argument_section"
+section_title = "7. Synthesis"
+section_level = 2
+line_start = 274
+line_end = 284
+step_count = 7
+supports_claim = false
+assumption_lines = []
+decision_lines = []
+conclusion_lines = ["degree is n - 2, and a complete graph does as well. The property therefore measures"]
+inference_markers = ["degree is n - 2, and a complete graph does as well. The property therefore measures"]
+assumption_text = ""
+decision_rule_text = ""
+conclusion_text = "degree is n - 2, and a complete graph does as well. The property therefore measures"
+excerpt = "One graph per N, the orthoplex, has a gap ratio that tends to 1. It is dense: its || degree is n - 2, and a complete graph does as well. The property therefore measures || density. The other classes keep hub nodes of degree n - 2, which hold the diameter at || 2 while the gap ratio falls as 1/n. Diameter and spectral gap part ways here: the || hubs give short paths, and the parts behind them stay weakly joined. || The comparison with Ramanujan graphs does not apply, since the Alon-Boppana bound"
+claim_refs = []
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+
+[[atom]]
+id = "PRF-0010"
+proof_kind = "argument_section"
 section_title = "For Loop Quantum Gravity"
 section_level = 3
-line_start = 293
-line_end = 298
+line_start = 292
+line_end = 297
 step_count = 3
 supports_claim = false
 assumption_lines = []
@@ -168,7 +237,30 @@ source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 
 [[atom]]
-id = "PRF-0008"
+id = "PRF-0011"
+proof_kind = "proof"
+section_title = "11.4 What the Proofs Carry"
+section_level = 3
+line_start = 395
+line_end = 400
+step_count = 3
+supports_claim = false
+assumption_lines = []
+decision_lines = []
+conclusion_lines = []
+inference_markers = ["energy follows the heat kernel of a graph, and the data reject that step."]
+assumption_text = ""
+decision_rule_text = ""
+conclusion_text = ""
+excerpt = "The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s >= 0 gives || w >= -1, and beta = 0 or d_s = 0 gives w = -1. They state nothing on whether dark || energy follows the heat kernel of a graph, and the data reject that step."
+claim_refs = []
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+
+[[atom]]
+id = "PRF-0012"
 proof_kind = "argument_section"
 section_title = "Obstruction 1: Non-Hilbert-space Structure"
 section_level = 3
@@ -191,7 +283,7 @@ source_registry = "registry/research_narratives.toml"
 source_path = "docs/SEDENION_GRAVASTAR_EQUIVALENCE.md"
 
 [[atom]]
-id = "PRF-0009"
+id = "PRF-0013"
 proof_kind = "argument_section"
 section_title = "Obstruction 3: Non-Associativity and Causality"
 section_level = 3
