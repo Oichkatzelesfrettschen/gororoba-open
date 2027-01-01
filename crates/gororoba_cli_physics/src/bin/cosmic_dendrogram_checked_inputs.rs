@@ -348,7 +348,7 @@ mod tests {
 
     #[test]
     fn a_name_is_a_seed() {
-        assert_eq!(seed_of("GW150914").unwrap()[..9], *b"GW150914 ");
+        assert_eq!(seed_of("GW150914").unwrap()[..9], *b"GW150914\0");
         assert!(seed_of("").is_err() && seed_of(&"x".repeat(33)).is_err());
     }
 
