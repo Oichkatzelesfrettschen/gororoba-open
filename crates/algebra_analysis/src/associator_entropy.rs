@@ -9,9 +9,9 @@
 //!
 //! H(4) = 0, H(8) = 4.24 (max), H(16) = 3.76 (DECREASE despite more dimensions)
 //!
-//! # Mechanism hypothesis
+//! # Mechanism hypothesis (untested)
 //!
-//! At dim >= 16, zero divisors constrain the associator-norm distribution:
+//! At dim >= 16, zero divisors may constrain the associator-norm distribution:
 //! certain norm values become forbidden (or suppressed) because the ZD structure
 //! creates algebraic dependencies among basis products. This reduces the
 //! effective support of the distribution, lowering entropy.

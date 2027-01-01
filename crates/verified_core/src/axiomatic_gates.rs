@@ -16,7 +16,8 @@ pub fn binary_entropy(p: f64) -> f64 {
     -(p * p.ln() + (1.0 - p) * (1.0 - p).ln())
 }
 
-/// Algebraic derivation of the Barbero-Immirzi parameter.
+/// The binary entropy bridge H(3/8) / (pi sqrt(3)). It lies 1.7% below the spin-1 value of the
+/// Barbero-Immirzi parameter; no derivation relates the two, and the bridge selects no value (C-925).
 pub fn derive_immirzi_parameter() -> f64 {
     binary_entropy(VACUUM_PHI) / (PI * 3.0f64.sqrt())
 }

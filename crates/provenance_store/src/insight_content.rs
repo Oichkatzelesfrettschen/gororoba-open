@@ -38,13 +38,6 @@ impl ProvenanceStore {
             ("reason", reason),
         ] {
             anyhow::ensure!(!value.trim().is_empty(), "{name} must contain text");
-            anyhow::ensure!(
-                !value
-                    .chars()
-                    .any(|character| character.is_control()
-                        && !matches!(character, '\n' | '\r' | '\t')),
-                "{name} contains a prohibited control character"
-            );
             ensure_clean_text(value, name)?;
         }
         anyhow::ensure!(
@@ -185,6 +178,15 @@ mod tests {
         spec.title = spec.expected_title.clone();
         let mut stale = spec.clone();
         stale.expected_description = Some("text of another day".into());
+        // text_policy alone refuses an emoji and a bidirectional override
+        for character in ['\u{1F600}', '\u{202E}'] {
+            let mut unclean = spec.clone();
+            unclean.description = Some(format!("new text {character}"));
+            let refused = store
+                .correct_insight_content(&unclean, "investigator", "unclean text")
+                .unwrap_err();
+            assert!(format!("{refused:#}").contains("emoji or control character"));
+        }
         for refused in [
             store.correct_insight_content(&stale, "investigator", "stale description"),
             store.correct_insight_content(&spec, " ", "no actor"),

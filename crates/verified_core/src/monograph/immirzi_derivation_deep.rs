@@ -1,7 +1,7 @@
-//! # Detailed Derivation of the Algebraic Barbero-Immirzi Parameter
+//! # The Binary Entropy Bridge and the Barbero-Immirzi Parameter
 //!
-//! This section provides a rigorous, step-by-step derivation of the Barbero-Immirzi
-//! parameter $\gamma$ from the structural imbalance of the Sedenion vacuum.
+//! The steps below compute the value of the bridge at $\phi = 3/8$. They derive no
+//! Barbero-Immirzi parameter: the claim that the bridge selects one is refuted (C-925).
 //!
 //! ## 1. Prerequisites
 //!
@@ -37,10 +37,10 @@
 //! 2. For the 40 triples in the unified manifold, exactly 15 fail the associativity test.
 //! 3. $\phi = 15 / 40 = 3/8 = 0.375$.
 //!
-//! ## 5. Theorem: The Entropy-Area Bridge
+//! ## 5. Ansatz: The Entropy-Area Bridge
 //!
-//! **Statement:** The Barbero-Immirzi parameter is given by the ratio of algebraic
-//! entropy to the area geometric factor.
+//! **Ansatz:** The binary entropy of $\phi$ takes the place of the logarithm of the state
+//! count in the spin-1/2 formula.
 //!
 //! $$\gamma = \frac{H(\phi)}{\pi \sqrt{3}}$$
 //!
@@ -61,8 +61,7 @@
 //! The quantum of area in any spacetime manifold is bounded by the minimum
 //! information entropy of its non-associative components.
 //!
-//! ## 8. Applications
+//! ## 8. Scope
 //!
-//! - **LQG Simulations:** Fixing the spectrum of the Area Operator.
-//! - **Black Hole Thermodynamics:** Calculating the Hawking-Bekenstein entropy
-//!   directly from zero-divisor counts.
+//! The bridge fixes no spectrum of the area operator and gives no black hole entropy:
+//! $H(\phi) \le \ln 2$ bounds it by the spin-1/2 value for every $\phi$.

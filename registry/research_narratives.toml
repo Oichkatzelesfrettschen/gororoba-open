@@ -1120,7 +1120,7 @@ path_refs = [
     "proofs/verified/C931_OrthoplexHeatKernel.v",
     "proofs/verified/C932_OrthoplexThawing.v",
 ]
-line_count = 416
+line_count = 437
 body_markdown = '''
 # Spectra of the Cayley-Dickson Zero-Divisor Graphs
 
@@ -1293,33 +1293,54 @@ nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let 
 the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal
 zero-product condition of i and k, pushed through one doubling, reads
 
-    S(i,k) S(i',k') S(i,k') S(i',k) = -1,    k not in {i, i'}.
+    P(i,k) = S(i,k) S(i',k') S(i,k') S(i',k) = -1,    k not in {i, i'}.
 
 It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes
 with equal neighbors, and the class is a reduced graph G_N(s) on q - 1 pairs {i, i'}
-with each pair replaced by two nonadjacent nodes.
+with each pair replaced by two nonadjacent nodes. Write + for the join, K_r for the
+complete graph on r nodes, H^c for the complement, and H[K_2] for H with each node
+replaced by two adjacent ones. Then
 
-Push the condition through one more doubling, from h to q, with S(s,k) S(s,s XOR k) = -1
-(left alternativity on basis elements). With + for the join, K_r for the complete
-graph on r nodes, and H[K_2] for H with each node replaced by two adjacent ones:
+- (a) G_N(q) = K_{q-1};
+- (b) G_N(s) = K_1 + G_{N/2}(s)[K_2] for s < q;
+- (c) G_N(q + r) = K_1 + (G_{N/2}(r)^c)[K_2] for 1 <= r < q,
 
-- G_16(s) = K_3, and G_N(q) = K_{q-1};
-- G_N(s) = K_1 + G_{N/2}(s)[K_2] for s < q;
-- G_N(q + r) = K_1 + (complement of G_{N/2}(r))[K_2] for 1 <= r < q.
+and G_8(s) = K_1, which makes every G_16(s) equal to K_3.
+
+Proof of the rules. Let T be the sign table of dimension q, and c(0) = 1, c(b) = -1 for
+b > 0. Doubling gives, for a, b < q,
+
+    S(a,b) = T(a,b),   S(a,q+b) = T(b,a),   S(q+a,b) = c(b) T(a,b),   S(q+a,q+b) = -c(b) T(b,a).
+
+T(a,b) = -T(b,a) for distinct nonzero a, b, T(a,a) = -1 for a > 0, and the alternative
+laws on basis elements give T(s,a) T(s,a XOR s) = -1 and T(a,s) T(a XOR s,s) = -1.
+
+- (b) The halves of i and i' agree. In each of the four placements of i and k the factors c
+  cancel, and P is the same product over T. So two pairs keep their old adjacency. The low
+  and the high copy of one pair give T(a,a) T(a',a') T(a,a') T(a',a) = -1, adjacent. The new
+  pair {q, q+s} gives T(s,a) T(s,a') = -1 with every other pair, adjacent.
+- (a) With i' = q + i the product is -(T(a,b) T(b,a) c(b))^2 = -1 for all a, b.
+- (c) Each pair has one low node a in 1..q-1, and its partner is q + a' with a' = a XOR r. For
+  a, b other than r the product is minus that of T, so the adjacency of G_{N/2}(r) is
+  reversed. For b = a' it is -1, adjacent. For b = r it is T(a,r) T(a',r) = -1, adjacent, so the
+  pair of r is the node K_1.
 
 Every G_N(s) has a node joined to all others, so the class is a join and lambda_max = n.
-A class whose label never takes the third rule at a level N >= 32 is complete
-multipartite: these are s <= 8 and the powers of two. For any other label, the third rule
-gives K_u + D with u = 1, where D is disconnected, has least degree 1 and q - 2 >= 6
-nodes. The second rule sends K_u + D to K_{2u+1} + D[K_2], which keeps D disconnected,
-its least degree equal to the new u and its size above it. After t such steps u = 2^(t+1) - 1, with t the count of
-leading zeros of s written in m - 1 bits.
+A class whose label never takes rule (c) at a level N >= 32 is complete multipartite:
+these are s <= 8 and the powers of two. For any other label, rule (c) gives K_1 + D, where
+each component of D holds an edge, D is disconnected and its least degree is 1. Indeed
+G_{N/2}(r) is a join K_1 + H, so its complement has an isolated node and at least one more.
+Rule (b) sends K_u + D, with D disconnected of least degree u, to K_{2u+1} + D[K_2], and
+D[K_2] is disconnected of least degree 2u + 1. After t such steps u = 2^(t+1) - 1, with t
+the count of leading zeros of s written in m - 1 bits.
 
-With each pair split, the class is the join of a cocktail-party graph on 2u nodes and a
-disconnected graph R of least degree 2u on more than 2u nodes. In a join, a vector that is
-constant on the parts of R and sums to zero has the eigenvalue 2u, and no positive
-eigenvalue is smaller. So lambda_2 = 2u, while the least degree is 2u + 2u. The labels
-s > q that are not powers of two have u = 1 and the ratio 2/n.
+With each pair split, the class is the join of a cocktail-party graph A on 2u nodes and a
+disconnected graph R of least degree 2u. A disconnected graph of least degree d has at least
+2d + 2 nodes, so R has at least 4u + 2. The positive eigenvalues of a join are |R| plus those
+of A on vectors of sum 0, |A| plus those of R on vectors of sum 0, and n. A vector constant on
+the parts of R with sum 0 gives |A| = 2u, and |R| exceeds it, so lambda_2 = 2u. The least
+degree is 2u + 2u on R, against at least 2u - 2 + 4u + 2 = 6u on A. The labels s > q that are
+not powers of two have u = 1 and the ratio 2/n.
 
 A test compares the closed form with the computed spectra for N = 32 to 128, and a separate
 program that builds the sign table by doubling finds it in all 498 classes of N = 16 to 512.

@@ -5,10 +5,11 @@
 //!
 //! ## Postulate 1: The Algebraic-Immirzi Bridge
 //!
-//! **Claim:** The Barbero-Immirzi parameter $\gamma$ is a structural constant derived
-//! from Sedenion non-associativity imbalance.
+//! **Claim (refuted, C-925):** The Barbero-Immirzi parameter $\gamma$ is a structural
+//! constant derived from Sedenion non-associativity imbalance. The bridge has the ceiling
+//! $\ln 2 / (\pi \sqrt{3})$ for every $\phi$, so it selects no value.
 //!
-//! **Prediction:** $\gamma = H(3/8) / (\pi \sqrt{3}) \approx 0.1216$.
+//! **Value of the bridge:** $H(3/8) / (\pi \sqrt{3}) \approx 0.1216$.
 //!
 //! **Verification Gate:** `verified_core::axiomatic_gates::tests::test_immirzi_derivation`.
 //! Lies 1.7% below the spin-1 counting value ($\gamma \approx 0.1236$, Dreyer 2003).
