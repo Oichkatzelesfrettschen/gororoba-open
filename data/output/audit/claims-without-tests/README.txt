@@ -158,3 +158,65 @@ data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml records 0.021 
 power-law form of R_AA. It lists the pairing of classes, the errors of the fit and the class 0-5 percent as well. It
 stays as written. The fit that gives 0.021 takes no power law, and the wrong column is the cause of that value; the
 points it lists hold for the corrected values too.
+
+C-846, second run: matched classes
+
+arleo-falmagne-scaling v2-matched takes R_AA and v2 from CMS at 5.02 TeV. The R_AA classes 10-30 and 30-50 percent each
+hold two v2 classes, averaged with the number of collisions as weight, as the source does; 0-5 percent is left out. The
+slope comes from a polynomial in ln pT fitted to ln R_AA, the eccentricity from directional optical paths, and the fit
+through the origin holds the errors of both variables, with the systematic errors of v2 in quadrature.
+
+  pT above   degree   beta              chi2/ndf
+  8 GeV      2        1.473 +- 0.020    97.4 / 29
+  10 GeV     2        1.358 +- 0.027    47.8 / 26
+  10 GeV     3        1.362 +- 0.029    81.8 / 26
+  15 GeV     2        1.167 +- 0.043    12.6 / 20
+
+Prediction, written before the run: beta between 0.6 and 1.3 at 10 GeV and a change below 0.3 between 8 and 15 GeV. Both
+failed. The relation holds to first order at large pT, and the fit at 10 GeV is poor. Above 15 GeV, where the source
+draws its v2 points, the fit is good; moving all v2 by their systematic errors there gives 1.02 to 1.32, so 0.94 lies
+about 1.5 errors away. The nine slopes of a class come from one curve, with the
+statistical errors of R_AA alone, and the fit takes them as independent, so its errors are too small. The run has one energy
+and no class 50-60 percent; the source also fits 2.76 TeV. C-846 stays
+Provisional. C-846-v2-matched.csv holds the 27 points above 10 GeV.
+
+C-438, second test: the order of the gaps
+
+On a line the merge heights of single linkage are the gaps between neighbors. A random order of the same gaps therefore
+reads the order alone (gap_order_test, 999 orders). Renewal gaps hold the level. A binary cascade of gap scales is seen,
+and one change of the burst rate is seen at least as often, so a small p-value would not name a hierarchy. Prediction,
+written before the run: 0 to 4 sources at or below 0.05, 6 or more as the falsifier.
+
+Observed: 3 of 34 (chance: 1.7). The smallest is 0.003 for FRB20220912A, 373 bursts, about 0.10 after a correction for 34
+sources. No order beyond chance shows. Most sources have under 20 bursts. With 17 bursts the test
+sees 17 of 100 simulated cascades, so the short sources exclude little. C-438 stays Provisional. C-438-gap-order.csv holds the sources.
+
+C-437, the CHIME rows
+
+The sweep took each row of the CHIME catalog as an object. 5045 rows are 4539 events of 3641 sources, and the bursts of a
+repeater share their position. Equal points make every triple they enter isosceles, and the shuffle of the columns
+separates them. The sweep also leaves out rows without a position or a positive dispersion measure, so its tables hold 5008,
+4509, 3615 and 3614 rows. Fraction minus null:
+
+  attributes        all rows   one per event   one per source (first)   one per source (last)
+  log DM, l         0.0206     0.0162          -0.0004                   0.0003
+  log DM, b         0.0160     0.0122          -0.0001                   0.0001
+  l, b              0.0172     0.0136           0.0007                   0.0011
+  log DM, l, b      0.0193     0.0140          -0.0004                  -0.0013
+
+The first column is the retained run (10 million triples, 1000 shuffles), the others have 1 million and 199. The column
+"first" was exploratory; the prediction for "last", each within 0.002 and no adjusted p below 0.01, was written before it
+and held. The position alone keeps an excess of 0.001 (adjusted p 0.02) there. So the CHIME rows of
+data/csv/c071g_exploration_gpu_10M_1000perm.csv come from repeated sources. The sweep keeps one row for each source now. A random
+choice of 3615 of the 4509 events keeps the excess (0.012 to 0.017), so the smaller number of rows is not the cause.
+
+C-437 goes from Verified to Provisional. CHIME held its largest excess. The rows of the other catalogs were not tested for
+repeated objects, and the 1701 rows of Pantheon+ name 1543 supernovae. The shuffle of the columns also rejects any dependence
+between two attributes, such as pulsars that crowd to the Galactic plane, and that is not a hierarchy by itself.
+C-437-chime-one-row-per-source.csv holds the last three columns. The column "first" is
+the output of the sweep as it stands now; the other two were made with separate samples of triples (below).
+
+The data and the nulls of the CPU tests drew separate samples of triples, and all nulls shared theirs. Under the null that
+rotates the points every null equals the data, and the test then rejected 92 of 200 random sets at 0.05. Both use one sample
+now (test_an_isometry_as_null_never_rejects). The GPU test behind the retained sweep draws a new sample for the data and for
+each shuffle. The draws then stay exchangeable when the rows are independent, so its p-values keep their level.

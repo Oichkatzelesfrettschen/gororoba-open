@@ -474,12 +474,23 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         return None;
     }
     let events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
+    // The bursts of a repeater share its position and nearly its dispersion measure, and the sub-bursts of an event share
+    // both, so each source gives its first complete row. Repeated rows alone raise the fraction above that of shuffled
+    // columns.
+    let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for e in &events {
         if e.bonsai_dm.is_nan() || e.gl.is_nan() || e.gb.is_nan() {
             continue;
         }
         if e.bonsai_dm <= 0.0 {
+            continue;
+        }
+        let source = match e.repeater_name.trim() {
+            "" | "-9999" => e.tns_name.trim(),
+            repeater => repeater,
+        };
+        if !source.is_empty() && !seen.insert(source) {
             continue;
         }
         rows.push(vec![e.bonsai_dm.log10(), e.gl, e.gb]);

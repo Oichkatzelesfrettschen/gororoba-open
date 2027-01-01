@@ -2175,14 +2175,14 @@ Surface plasmon polaritons (SPPs) and localized surface plasmon resonances (LSPR
 
 3. EVANESCENT FIELDS IN CASIMIR PHYSICS: The evanescent decay length delta = c/(omega*sqrt(-Re[eps])) determines how deeply fluctuation-induced fields penetrate each plate. For the Lifshitz formula, this sets the effective separation-dependent cutoff: at separation d, only modes with evanescent decay length > d contribute significantly. For gold at 1 eV, delta ~ 20 nm, meaning the Casimir force is dominated by near-surface modes at d < 20 nm separations.
 
-4. FRESNEL-LIFSHITZ CONNECTION: The Fresnel reflection coefficients r_s and r_p are exactly what enter the Lifshitz formula. The casimir_energy_density() function already uses reflection_te/reflection_tm, but the new Fresnel methods allow independent validation at real frequencies, and extend to oblique incidence (relevant for Casimir-Polder forces on tilted surfaces).
+4. FRESNEL-LIFSHITZ CONNECTION: The Fresnel reflection coefficients r_s and r_p are exactly what enter the Lifshitz formula. casimir_lifshitz_energy() holds them at imaginary frequencies, inside its Matsubara sum. reflection_te and reflection_tm give them at real frequencies and at oblique incidence (relevant for Casimir-Polder forces on tilted surfaces). No test compares the two.
 
 Practical takeaway: for SPP propagation lengths and Casimir forces, the existing 2-oscillator gold model is adequate (errors < 30%). For LSPR predictions, a 6-oscillator Brendel-Bormann model (Rakic 1998 Table II) would give quantitative accuracy at ~2.5 eV."""
 date = "2026-02-17"
 id = "I-081"
 related_claims = ["C-736", "C-737", "C-738"]
 sprint = 44
-status_note = "Item 4 names casimir_energy_density(), which is removed. casimir_lifshitz_energy() holds the Fresnel coefficients in its sum over imaginary frequencies; reflection_te and reflection_tm give them at real frequencies, and no test compares the two."
+status_note = "Item 4 named casimir_energy_density(), which is removed; its text names casimir_lifshitz_energy() since 2027-01-01."
 title = "Surface plasmon physics from Drude-Lorentz models: parameterization vs reality"
 
 [[insight]]

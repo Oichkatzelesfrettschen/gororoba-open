@@ -334,7 +334,7 @@ The redesign is accepted only when all of these statements remain true:
 | Statement | Falsifier |
 | --- | --- |
 | A Rust-only change receives a bounded, scoped CI closure. | `workspace-routing` reports the wrong scope, routing failure expands without an explicit full-CI decision, or a Rust-only change runs unrelated checks. |
-| Repository validation runs only in GitHub Actions. | A validation Make target starts with either `CI` or `GITHUB_ACTIONS` absent, or a workstation override exists. |
+| Repository validation runs in GitHub Actions or on a gate host. | A validation Make target starts with either `CI` or `GITHUB_ACTIONS` absent and without `GOROROBA_GATE_HOST=1`. |
 | Retired local entry points are absent. | Make resolves any retired local validation name to a declared target. |
 | A registry-only change uses the cached validation tools without a Rust workspace regression. | `validate-repository-fast` invokes `rust-regression`, or a cached binary is older than its source dependency. |
 | CI registry and Rust lanes share one target root and do not duplicate either validation bundle. | Two Cargo builds occur for the 11-binary registry bundle in one `validate-ci` invocation, or CI cache paths differ from Make paths. |

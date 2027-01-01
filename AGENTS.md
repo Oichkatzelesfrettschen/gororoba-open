@@ -40,8 +40,8 @@ governs where the two differ.
 - No hosted run holds a merge (owner, 2027-01-01): the checks of the changed
   paths run on the compute workstation, or on a cloud machine that is stopped or
   deleted after the run. GitHub Actions keeps the nightly validation, whose targets require
-  `require-ci-validation-authority` and refuse to run locally; the repository
-  installs no Git hooks. Push a branch to validate.
+  `require-ci-validation-authority`, which a compute host meets with
+  `GOROROBA_GATE_HOST=1`, and refuse to run elsewhere; the repository installs no Git hooks.
 - A local Cargo command is diagnosis evidence for its named surface only.
   Leave `CARGO_BUILD_JOBS`, `RAYON_NUM_THREADS` and similar worker variables
   unset so each tool detects its own count.

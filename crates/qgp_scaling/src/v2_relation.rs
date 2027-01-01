@@ -134,6 +134,141 @@ fn fit_through_origin(data: &[V2SlopePoint]) -> V2RelationResult {
     }
 }
 
+/// Polynomial in ln pT fitted to ln R_AA, which gives the logarithmic slope and its error.
+#[derive(Debug, Clone)]
+pub struct LogRaaFit {
+    center: f64,
+    coefficients: Vec<f64>,
+    covariance: Vec<Vec<f64>>,
+    /// Chi2 per degree of freedom; a value above 1 scales the covariance.
+    pub chi2_per_ndf: f64,
+}
+
+impl LogRaaFit {
+    /// Fit by weighted least squares. None with too few points, a nonpositive value or a singular system.
+    #[must_use]
+    pub fn new(pt: &[f64], raa: &[f64], raa_err: &[f64], degree: usize) -> Option<Self> {
+        let size = degree + 1;
+        let usable = pt.len() == raa.len()
+            && pt.len() == raa_err.len()
+            && pt.len() > size
+            && [pt, raa, raa_err]
+                .iter()
+                .all(|column| column.iter().all(|v| v.is_finite() && *v > 0.0));
+        if !usable {
+            return None;
+        }
+        let center = pt.iter().map(|p| p.ln()).sum::<f64>() / pt.len() as f64;
+        let basis = |p: f64| -> Vec<f64> {
+            (0..size)
+                .map(|k| (p.ln() - center).powi(k as i32))
+                .collect()
+        };
+        // Normal matrix beside the identity, reduced in place to its inverse.
+        let mut system = vec![vec![0.0; 2 * size]; size];
+        let mut right = vec![0.0; size];
+        for ((&p, &r), &e) in pt.iter().zip(raa).zip(raa_err) {
+            let (x, weight) = (basis(p), (r / e).powi(2));
+            for i in 0..size {
+                right[i] += weight * x[i] * r.ln();
+                for j in 0..size {
+                    system[i][j] += weight * x[i] * x[j];
+                }
+            }
+        }
+        for (i, row) in system.iter_mut().enumerate() {
+            row[size + i] = 1.0;
+        }
+        for i in 0..size {
+            let pivot =
+                (i..size).max_by(|&a, &b| system[a][i].abs().total_cmp(&system[b][i].abs()))?;
+            system.swap(i, pivot);
+            let scale = system[i][i];
+            if scale == 0.0 || !scale.is_finite() {
+                return None;
+            }
+            system[i].iter_mut().for_each(|v| *v /= scale);
+            let pivot_row = system[i].clone();
+            for (k, row) in system.iter_mut().enumerate() {
+                let factor = row[i];
+                if k != i {
+                    row.iter_mut()
+                        .zip(&pivot_row)
+                        .for_each(|(v, p)| *v -= factor * p);
+                }
+            }
+        }
+        let mut covariance: Vec<Vec<f64>> = system.iter().map(|row| row[size..].to_vec()).collect();
+        let dot = |a: &[f64], b: &[f64]| a.iter().zip(b).map(|(x, y)| x * y).sum::<f64>();
+        let coefficients: Vec<f64> = covariance.iter().map(|row| dot(row, &right)).collect();
+        let chi2: f64 = pt
+            .iter()
+            .zip(raa)
+            .zip(raa_err)
+            .map(|((&p, &r), &e)| ((r.ln() - dot(&basis(p), &coefficients)) * r / e).powi(2))
+            .sum();
+        let chi2_per_ndf = chi2 / (pt.len() - size) as f64;
+        let scale = chi2_per_ndf.max(1.0);
+        covariance.iter_mut().flatten().for_each(|v| *v *= scale);
+        Some(Self {
+            center,
+            coefficients,
+            covariance,
+            chi2_per_ndf,
+        })
+    }
+
+    /// d(ln R_AA)/d(ln pT) and its error at one pT.
+    #[must_use]
+    pub fn slope(&self, pt: f64) -> (f64, f64) {
+        let x = pt.ln() - self.center;
+        let gradient: Vec<f64> = (0..self.coefficients.len())
+            .map(|k| {
+                if k == 0 {
+                    0.0
+                } else {
+                    k as f64 * x.powi(k as i32 - 1)
+                }
+            })
+            .collect();
+        let value = gradient
+            .iter()
+            .zip(&self.coefficients)
+            .map(|(g, c)| g * c)
+            .sum();
+        let variance: f64 = self
+            .covariance
+            .iter()
+            .zip(&gradient)
+            .map(|(row, gi)| gi * row.iter().zip(&gradient).map(|(c, gj)| c * gj).sum::<f64>())
+            .sum();
+        (value, variance.max(0.0).sqrt())
+    }
+}
+
+/// Fit v2/e = (beta/2) * slope through the origin with errors in both variables.
+///
+/// The weight of a point is the inverse of err_y^2 + a^2 err_x^2, iterated with the slope a up to 100 times.
+#[must_use]
+pub fn fit_v2_effective_variance(data: &[V2SlopePoint]) -> V2RelationResult {
+    let mut result = fit_through_origin(data);
+    for _ in 0..100 {
+        let a = result.beta / 2.0;
+        let widened: Vec<V2SlopePoint> = data
+            .iter()
+            .map(|d| V2SlopePoint {
+                v2_over_ecc_err: d.v2_over_ecc_err.hypot(a * d.slope_err),
+                ..d.clone()
+            })
+            .collect();
+        result = fit_through_origin(&widened);
+        if (result.beta / 2.0 - a).abs() < 1e-12 {
+            break;
+        }
+    }
+    result
+}
+
 /// Weighted linear regression with intercept: y = a*x + b.
 fn fit_with_intercept(data: &[V2SlopePoint]) -> V2RelationResult {
     let mut sum_w = 0.0;
@@ -285,5 +420,42 @@ mod tests {
             "chi2/ndf = {} (expected ~0 for perfect data)",
             result.chi2 / (result.ndf as f64)
         );
+    }
+
+    #[test]
+    fn test_log_raa_fit_recovers_slope_and_error() {
+        let pt: Vec<f64> = (0..12).map(|i| 10.0 * 1.3_f64.powi(i)).collect();
+        let curve = |p: f64| (-1.5 + 0.4 * p.ln() - 0.03 * p.ln().powi(2)).exp();
+        let raa: Vec<f64> = pt.iter().map(|&p| curve(p)).collect();
+        let err: Vec<f64> = raa.iter().map(|r| 0.01 * r).collect();
+        let fit = LogRaaFit::new(&pt, &raa, &err, 2).unwrap();
+        for p in [12.0, 40.0, 90.0] {
+            let (slope, error) = fit.slope(p);
+            assert!((slope - (0.4 - 0.06 * f64::ln(p))).abs() < 1e-9);
+            assert!(error > 0.0 && error < 0.05);
+        }
+        assert!(LogRaaFit::new(&pt[..3], &raa[..3], &err[..3], 2).is_none());
+    }
+
+    /// A weak fit of a noisy slope reads beta too low; the effective variance keeps it inside its error.
+    #[test]
+    fn test_effective_variance_keeps_beta_with_equal_errors() {
+        let data: Vec<V2SlopePoint> = (0..20)
+            .map(|i| {
+                let x = 0.1 + 0.02 * f64::from(i);
+                let wiggle = if i % 2 == 0 { 0.01 } else { -0.01 };
+                V2SlopePoint {
+                    pt: 20.0,
+                    v2_over_ecc: 0.5 * (x - wiggle),
+                    v2_over_ecc_err: 0.005,
+                    dln_raa_dln_pt: x,
+                    slope_err: 0.01,
+                    centrality: String::new(),
+                }
+            })
+            .collect();
+        let result = fit_v2_effective_variance(&data);
+        assert!((result.beta - 1.0).abs() < 2.0 * result.beta_err);
+        assert!(result.beta_err > fit_v2_relation(&data, true).beta_err);
     }
 }

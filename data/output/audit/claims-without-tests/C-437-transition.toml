@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2027-01-01T18:25:56Z"
+transition_key = "c-437-repeated-sources"
+source_claim_id = "C-437"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Keep one row for each CHIME source. Observed: the four excesses of the fraction over its null fall from 0.016 to 0.021 down to 0.0013 or less, while a random choice of as many events keeps 0.012 to 0.017."
+proposed_claim_status = "Provisional"
+rationale = "Repeated sources make the CHIME rows, the largest excess of the retained sweep. The null shuffles each attribute by itself, so it rejects any dependence between two attributes and does not single out a hierarchy."
+unresolved_assumptions = ["The other catalogs were not tested for repeated objects.", "No run here compares them with a null that keeps the dependence between attributes."]
+actor = "registry-review"
+reason = "The largest excess behind the claim comes from repeated sources."
+expected_source_state_sha256 = "911656c9e8a37eab4d6d0a37eef4357a8a94a4423215fa3a5627b0d153dfaf7e"
+expected_claim_id_max = 1837

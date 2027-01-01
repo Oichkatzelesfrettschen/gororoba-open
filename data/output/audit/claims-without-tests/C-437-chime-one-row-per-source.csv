@@ -1,0 +1,25 @@
+rows_kept,dataset,subset,metric,n_objects,value,null_mean,effect_size,raw_p,adj_p,significant
+one_per_event,CHIME/FRB Cat 2,log_DM+gl,um_fraction_eps05,4509,0.137437,0.121243,0.016194,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,log_DM+gl,tolerance_auc,4509,0.002563,0.000000,0.002563,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,log_DM+gb,um_fraction_eps05,4509,0.129901,0.117664,0.012237,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,log_DM+gb,tolerance_auc,4509,0.001306,0.000000,0.001306,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,gl+gb,um_fraction_eps05,4509,0.131935,0.118373,0.013562,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,gl+gb,tolerance_auc,4509,0.001602,0.000000,0.001602,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,log_DM+gl+gb,um_fraction_eps05,4509,0.149240,0.135228,0.014012,0.005000,0.005000,true
+one_per_event,CHIME/FRB Cat 2,log_DM+gl+gb,tolerance_auc,4509,0.001471,0.000000,0.001471,0.005000,0.005000,true
+one_per_source_first,CHIME/FRB Cat 2,gl+gb,um_fraction_eps05,3615,0.116466,0.115748,0.000718,0.020000,0.080000,false
+one_per_source_first,CHIME/FRB Cat 2,gl+gb,tolerance_auc,3615,0.000045,0.000000,0.000045,0.020000,0.080000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gl,um_fraction_eps05,3615,0.115994,0.116427,-0.000433,0.900000,1.000000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gl,tolerance_auc,3615,0.000002,0.000000,0.000002,0.900000,1.000000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gb,um_fraction_eps05,3615,0.112464,0.112532,-0.000068,0.555000,1.000000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gb,tolerance_auc,3615,-0.000019,0.000000,-0.000019,1.000000,1.000000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gl+gb,um_fraction_eps05,3615,0.133085,0.133446,-0.000361,0.795000,1.000000,false
+one_per_source_first,CHIME/FRB Cat 2,log_DM+gl+gb,tolerance_auc,3615,-0.000340,0.000000,-0.000340,1.000000,1.000000,false
+one_per_source_last,CHIME/FRB Cat 2,gl+gb,um_fraction_eps05,3614,0.116843,0.115693,0.001150,0.005000,0.020000,true
+one_per_source_last,CHIME/FRB Cat 2,gl+gb,tolerance_auc,3614,0.000041,0.000000,0.000041,0.005000,0.020000,true
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gl,um_fraction_eps05,3614,0.116620,0.116365,0.000255,0.240000,0.446667,false
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gl,tolerance_auc,3614,0.000096,0.000000,0.000096,0.240000,0.446667,false
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gb,um_fraction_eps05,3614,0.112711,0.112571,0.000140,0.335000,0.446667,false
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gb,tolerance_auc,3614,0.000007,0.000000,0.000007,0.335000,0.446667,false
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gl+gb,um_fraction_eps05,3614,0.132143,0.133459,-0.001316,1.000000,1.000000,false
+one_per_source_last,CHIME/FRB Cat 2,log_DM+gl+gb,tolerance_auc,3614,-0.000558,0.000000,-0.000558,1.000000,1.000000,false
