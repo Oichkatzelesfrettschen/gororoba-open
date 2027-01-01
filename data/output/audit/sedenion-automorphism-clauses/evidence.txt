@@ -1,0 +1,33 @@
+Automorphism group of the 16D (sedenions) algebra: evidence for C-1471 and C-028
+
+Basis map
+cd_multiply and the Cayley-Dickson tower of gororoba-math share the doubling
+(a, b)(c, d) = (a c - d* b, d a + b c*), so e_p maps to e_p.
+
+Computation in this repository
+crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs
+sha256 c6988c6d7e0c8f158ef7ccaab07eedd86f861a0e06197292c57828260043e8a4
+The tests check the basis map on all 256 basis pairs, that Brown's order-3 map
+psi (Brown 1967, Section 2, p. 417, beta = sqrt 3) is an automorphism of
+cd_multiply of order three that fixes e_0 and e_8, and that the reflection
+e_8 -> -e_8 swaps psi(O) with psi^2(O), where O is the span of e_0, ..., e_7.
+Command: cargo nextest run -p gororoba_algebra --lib --cargo-profile validation
+
+Proof, cited and not run in this repository
+gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms
+gives Aut(S) isomorphic to Aut(O) x S3 for the real tower. The identification of
+Aut(O) with the Lie group G2 is classical and not formalized.
+
+Sources
+Brown (1967), Pacific J. Math. 20, Section 2, p. 417.
+Schafer (1954), Amer. J. Math. 76, Theorem 4, p. 445: derivation algebras.
+Wilmot, arXiv 2512.07210v1: p. 11 (the three maps), p. 12 (105 and 420
+invariants of a calibration), pp. 11-17 (cyclic sign variations).
+
+Clauses of C-1471
+1. Full group is G2: refuted, given Aut(O) = G2.
+2. Identity component is G2: holds, inferred from the decomposition.
+3. Brown's sigma' is no automorphism: refuted as worded.
+4. Only cyclic sign variations give connected automorphisms: not established,
+   not computed.
+5. 105 x 4 = 420 invariants: not recomputed.
