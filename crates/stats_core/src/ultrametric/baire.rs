@@ -260,7 +260,8 @@ pub fn euclidean_ultrametric_test(
         }
 
         let null_dists = euclidean_distance_matrix(encoder, &shuffled_data);
-        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
+        let null_frac =
+            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
         null_fracs.push(null_frac);
     }
 
@@ -329,7 +330,8 @@ pub fn baire_ultrametric_test(
         }
 
         let null_dists = baire_distance_matrix(encoder, &shuffled_data);
-        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
+        let null_frac =
+            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
         null_fracs.push(null_frac);
     }
 
@@ -541,7 +543,8 @@ pub fn matrix_free_ultrametric_test_with_null(
     for _ in 0..n_permutations {
         shuffled_cols.copy_from_slice(&cols);
         apply_null_column_major(&mut shuffled_cols, n, d, null_model, &mut rng);
-        let null_frac = matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed, 0.05);
+        let null_frac =
+            matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed + 2_000_000, 0.05);
         null_fracs.push(null_frac);
     }
 
@@ -633,7 +636,8 @@ pub fn matrix_free_tolerance_curve_with_null(
         shuffled_cols.copy_from_slice(&cols);
         apply_null_column_major(&mut shuffled_cols, n, d, null_model, &mut rng);
         for (ei, &eps) in epsilons.iter().enumerate() {
-            let null_frac = matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed, eps);
+            let null_frac =
+                matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed + 2_000_000, eps);
             null_means[ei] += null_frac;
         }
     }
@@ -1028,7 +1032,7 @@ mod tests {
         );
     }
 
-    /// Independent columns: the p-value holds its level only when the data and the nulls share one sample of triples.
+    /// Independent columns are exchangeable with their shuffles, so the p-value holds its level for any triples.
     #[test]
     fn test_p_value_is_calibrated_on_independent_columns() {
         let spec = |name: &str| AttributeSpec {
