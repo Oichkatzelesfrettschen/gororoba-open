@@ -1032,7 +1032,8 @@ mod tests {
         );
     }
 
-    /// Independent columns are exchangeable with their shuffles, so the p-value holds its level for any triples.
+    /// Shuffled columns have the distribution of independent ones, so separate samples of triples keep the level up to the
+    /// small difference in how the triples of two samples overlap.
     #[test]
     fn test_p_value_is_calibrated_on_independent_columns() {
         let spec = |name: &str| AttributeSpec {

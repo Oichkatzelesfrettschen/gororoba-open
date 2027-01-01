@@ -193,7 +193,8 @@ C-437, the CHIME rows
 
 The sweep took each row of the CHIME catalog as an object. 5045 rows are 4539 events of 3641 sources, and the bursts of a
 repeater share their position. Equal points make every triple they enter isosceles, and the shuffle of the columns
-separates them. Fraction minus null:
+separates them. The sweep also leaves out rows without a position or a positive dispersion measure, so its tables hold 5008,
+4509, 3615 and 3614 rows. Fraction minus null:
 
   attributes        all rows   one per event   one per source (first)   one per source (last)
   log DM, l         0.0206     0.0162          -0.0004                   0.0003
@@ -208,5 +209,6 @@ data/csv/c071g_exploration_gpu_10M_1000perm.csv come from repeated sources. The 
 The rows of the other catalogs were not tested for this, and C-437 keeps its status on them.
 C-437-chime-one-row-per-source.csv holds the last three columns.
 
-The data and the nulls draw separate samples of triples in this sweep. That is no fault: shuffled rows are exchangeable, and the
-p-value holds its level on independent columns (test_p_value_is_calibrated_on_independent_columns).
+The data and the nulls draw separate samples of triples in this sweep. Shuffled columns have
+the distribution of independent ones, so the p-value holds its level up to the small difference in how the triples of two
+samples overlap (test_p_value_is_calibrated_on_independent_columns).

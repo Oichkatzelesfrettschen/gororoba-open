@@ -248,11 +248,12 @@ impl LogRaaFit {
 
 /// Fit v2/e = (beta/2) * slope through the origin with errors in both variables.
 ///
-/// The weight of a point is the inverse of err_y^2 + a^2 err_x^2, iterated with the slope a.
+/// The weight of a point is the inverse of err_y^2 + a^2 err_x^2, iterated with the slope a up to 100 times.
 #[must_use]
 pub fn fit_v2_effective_variance(data: &[V2SlopePoint]) -> V2RelationResult {
-    let mut a = fit_through_origin(data).beta / 2.0;
+    let mut result = fit_through_origin(data);
     for _ in 0..100 {
+        let a = result.beta / 2.0;
         let widened: Vec<V2SlopePoint> = data
             .iter()
             .map(|d| V2SlopePoint {
@@ -260,14 +261,12 @@ pub fn fit_v2_effective_variance(data: &[V2SlopePoint]) -> V2RelationResult {
                 ..d.clone()
             })
             .collect();
-        let result = fit_through_origin(&widened);
-        let moved = (result.beta / 2.0 - a).abs();
-        a = result.beta / 2.0;
-        if moved < 1e-12 {
-            return result;
+        result = fit_through_origin(&widened);
+        if (result.beta / 2.0 - a).abs() < 1e-12 {
+            break;
         }
     }
-    fit_through_origin(data)
+    result
 }
 
 /// Weighted linear regression with intercept: y = a*x + b.

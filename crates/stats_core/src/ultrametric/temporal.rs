@@ -450,7 +450,7 @@ mod tests {
                 for gap in gaps(&mut rng) {
                     times.push(times[times.len() - 1] + gap);
                 }
-                gap_order_test(&times, 1_000, 99, seed).p_value <= 0.05
+                gap_order_test(&times, 1_000, 99, 10_000 + seed).p_value <= 0.05
             })
             .count()
     }

@@ -85,7 +85,7 @@ impl ProvenanceStore {
             .map(str::to_string);
         anyhow::ensure!(
             spec.body.is_none() || stored_body == spec.expected_body,
-            "stale insight body prestate for {}",
+            "the stored body of {} is absent or differs from the expected text",
             spec.insight_id
         );
         let cached_title = document.get("title").and_then(|value| value.as_str());
