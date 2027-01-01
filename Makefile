@@ -527,6 +527,8 @@ casimir-optics-discrimination-input-refresh:
 	    { print }' - $(CASIMIR_NATIVE_MANIFEST))"; \
 	printf '%s\n' "$$manifest" > $(CASIMIR_NATIVE_MANIFEST)
 
+# The retained bytes follow the math library of Ubuntu 24.04 (glibc 2.39); glibc 2.44 changes a last digit of
+# derivative_step_study.tsv, so another host runs this target in a container of that release.
 casimir-optics-discrimination-output-check: require-ci-validation-authority
 	$(CARGO_ENV) cargo run --locked --profile validation -p gororoba_cli_physics \
 	    --bin casimir-optics-discrimination-audit -- \
@@ -2463,7 +2465,8 @@ docs-site: docs-rustdoc docs-book-source
 	@touch "$(DOCS_SITE_DIR)/.nojekyll"
 	@echo "OK: docs site staged to $(DOCS_SITE_DIR)."
 
-docs-freshness: docs-gate docs-redirect-check
+docs-freshness: docs-gate $(REPO_UTILITIES_BIN)
+	$(REPO_UTILITIES_BIN) docs-redirect-check $(DOCS_SITE_DIR)
 	@echo "OK: docs-freshness checks passed."
 
 docs-gate: docs-site
