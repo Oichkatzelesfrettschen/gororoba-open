@@ -65,7 +65,9 @@ fn main() {
                 );
             }
             SpacingVerdict::DegenerateIntegrable => {
-                println!("  dim=128: repeated eigenvalues; the spacing statistics are undefined here.");
+                println!(
+                    "  dim=128: repeated eigenvalues; the spacing statistics are undefined here."
+                );
             }
         }
     }
