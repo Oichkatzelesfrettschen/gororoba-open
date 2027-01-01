@@ -409,6 +409,12 @@ pub fn trace_null_geodesic(
             // Trapezoidal rule
             t_vec[i] = t_vec[i - 1] + 0.5 * (prev_dt + dt_i) * dlam;
             phi_vec[i] = phi_vec[i - 1] + 0.5 * (prev_dphi + dphi_i) * dlam;
+            // A ray with L = 0 runs through the axis: theta folds back and phi jumps by pi. v_mu changes its sign there;
+            // for Q < 0 it does so at the inner turning point of mu as well, which is no crossing.
+            let (before, after) = (y_out[i - 1][3], y_out[i][3]);
+            if l == 0.0 && before * after < 0.0 && (q >= 0.0 || y_out[i][1] * before > 0.0) {
+                phi_vec[i] += PI;
+            }
 
             prev_dt = dt_i;
             prev_dphi = dphi_i;
@@ -1085,6 +1091,24 @@ mod tests {
             alpha > 1.0 || nearest_axis < 0.2,
             "sin(theta) stays above {nearest_axis}"
         );
+    }
+
+    /// In a plane through the axis of a Schwarzschild hole the angle runs on uniformly: theta0 - 2 lambda for Q = 4.
+    #[test]
+    fn test_ray_runs_through_the_axis() {
+        let traced = trace_null_geodesic(0.0, 1.0, 0.0, 4.0, 20.0, 0.2, 0.6, -1.0, -1.0, 60);
+        assert!(*traced.lam.last().unwrap() > 0.5);
+        for (i, lam) in traced.lam.iter().enumerate() {
+            let (theta, phi) = (traced.theta[i], traced.phi[i]);
+            let angle: f64 = 0.2 - 2.0 * lam;
+            assert_relative_eq!(theta.cos(), angle.cos(), epsilon = 1e-8);
+            assert_relative_eq!(theta.sin() * phi.cos(), angle.sin(), epsilon = 1e-6);
+        }
+        // For Q < 0 the ray turns between the axis and the equator: one crossing of the axis in each period.
+        let (a, q) = (0.9, -0.4);
+        let traced = trace_null_geodesic(a, 1.0, 0.0, q, 20.0, 0.3, 0.8, -1.0, -1.0, 80);
+        let steps = traced.phi.windows(2).filter(|w| w[1] - w[0] > 3.0).count();
+        assert_eq!(steps, 1);
     }
 
     /// A ray that grazes the axis falls in, and an observer on the axis sees a circle.
