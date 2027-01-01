@@ -10,7 +10,7 @@
 //!   correlations of the data. Structure wider than h stays in the null and structure narrower than h is lost. So the test
 //!   rejects narrow groups and also a thin smooth curve, and it does not see a hierarchy whose levels are all wider than h.
 
-use super::super::baire::matrix_free_fraction;
+use super::baire::matrix_free_fraction;
 use rand::prelude::*;
 use rand_chacha::ChaCha8Rng;
 use rand_distr::StandardNormal;
@@ -128,16 +128,13 @@ fn correlation_factor(scores: &[f64], n: usize, d: usize) -> Vec<f64> {
     let mut factor = vec![0.0; d * d];
     for i in 0..d {
         for j in 0..=i {
-            let target = if i == j {
-                1.0
-            } else {
-                column(i)
-                    .iter()
-                    .zip(column(j))
-                    .map(|(a, b)| a * b)
-                    .sum::<f64>()
-                    / n as f64
-            };
+            // One on the diagonal, or zero for a constant column.
+            let target = column(i)
+                .iter()
+                .zip(column(j))
+                .map(|(a, b)| a * b)
+                .sum::<f64>()
+                / n as f64;
             let rest: f64 = (0..j).map(|k| factor[i * d + k] * factor[j * d + k]).sum();
             factor[i * d + j] = if i == j {
                 (target - rest).max(0.0).sqrt()
@@ -249,6 +246,42 @@ mod tests {
                 assert_eq!(sorted(a), sorted(b));
             }
         }
+    }
+
+    #[test]
+    fn tied_scores_are_centered() {
+        // Nine zeros in ten leave the scores of the ranks a mean of about 0.1.
+        let cols = table(2, |rng| [0, 1].map(|_| f64::from(rng.random_bool(0.1))));
+        let null = CopulaNull::new(&cols, N, 2, None);
+        for scores in null.scores.chunks_exact(N) {
+            assert!(scores.iter().sum::<f64>().abs() / (N as f64) < 1e-12);
+        }
+        let constant = CopulaNull::new(&[vec![1.0; N], cols[..N].to_vec()].concat(), N, 2, None);
+        assert_eq!(constant.factor[..3], [0.0; 3]);
+        assert!((constant.factor[3] - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_blur_rejects_a_thin_ring_and_keeps_a_wide_hierarchy() {
+        let [_, _, blurred] = rejected("ring", |seed| {
+            table(seed, |rng| {
+                let (sine, cosine) = rng.random_range(0.0..std::f64::consts::TAU).sin_cos();
+                [cosine + 0.01 * normal(rng), sine + 0.01 * normal(rng)]
+            })
+        });
+        assert!(blurred >= 50);
+        // Two groups of two groups on a diagonal.
+        let [shuffled, _, blurred] = rejected("wide hierarchy", |seed| {
+            table(seed, |rng| {
+                let sign = |rng: &mut ChaCha8Rng| if rng.random_bool(0.5) { 1.0 } else { -1.0 };
+                let (outer, inner) = (2.0 * sign(rng), 0.9 * sign(rng));
+                [
+                    outer + inner + 0.45 * normal(rng),
+                    outer - inner + 0.45 * normal(rng),
+                ]
+            })
+        });
+        assert!(shuffled >= 50 && blurred <= 15);
     }
 
     #[test]

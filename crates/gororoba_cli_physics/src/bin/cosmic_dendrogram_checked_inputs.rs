@@ -33,10 +33,7 @@ use rayon::prelude::*;
 use stats_core::ultrametric::dendrogram::{
     euclidean_distance_matrix_3d, hierarchical_ultrametric_test,
 };
-use std::{
-    collections::{HashMap, HashSet, hash_map::DefaultHasher},
-    hash::{Hash, Hasher},
-};
+use std::collections::{HashMap, HashSet};
 
 #[derive(Parser)]
 #[command(name = "cosmic-dendrogram-checked-inputs")]
@@ -83,6 +80,17 @@ struct Cli {
 struct Place {
     direction: [f64; 3],
     distance: f64,
+}
+
+/// The bytes of a name as a seed, so that an event keeps its direction under every toolchain.
+fn seed_of(name: &str) -> anyhow::Result<[u8; 32]> {
+    let mut seed = [0; 32];
+    anyhow::ensure!(
+        !name.is_empty() && name.len() <= 32,
+        "an event name of 1 to 32 bytes: {name:?}"
+    );
+    seed[..name.len()].copy_from_slice(name.as_bytes());
+    Ok(seed)
 }
 
 /// Uniform point on the celestial sphere in degrees: equal steps of the sine of the declination hold equal areas.
@@ -211,6 +219,10 @@ fn main() -> anyhow::Result<()> {
         .filter(|e| !matches!(e.repeater_name.trim(), "" | "-9999"))
         .map(|e| (e.tns_name, e.repeater_name))
         .collect();
+    anyhow::ensure!(
+        cli.every_burst || sample.distances.iter().any(|p| !p.name.trim().is_empty()),
+        "the burst table names no source"
+    );
     let mut seen = HashSet::new();
     let mut redshifts = Vec::new();
     let mut frbs = Vec::new();
@@ -236,9 +248,7 @@ fn main() -> anyhow::Result<()> {
         if !event.redshift.is_finite() || event.redshift <= 0.0 {
             continue;
         }
-        let mut hasher = DefaultHasher::new();
-        event.common_name.hash(&mut hasher);
-        let (ra, dec) = random_direction(&mut ChaCha8Rng::seed_from_u64(hasher.finish()));
+        let (ra, dec) = random_direction(&mut ChaCha8Rng::from_seed(seed_of(&event.common_name)?));
         let (x, y, z) = radec_to_cartesian(ra, dec, 1.0);
         redshifts.push(event.redshift);
         gws.push(Place {

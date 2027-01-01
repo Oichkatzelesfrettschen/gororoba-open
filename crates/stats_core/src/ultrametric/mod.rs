@@ -46,6 +46,7 @@ pub mod adaptive;
 pub mod baire;
 pub mod baire_codebook;
 pub mod codebook_null;
+pub mod copula;
 pub mod dendrogram;
 #[cfg(feature = "gpu")]
 pub mod gpu;

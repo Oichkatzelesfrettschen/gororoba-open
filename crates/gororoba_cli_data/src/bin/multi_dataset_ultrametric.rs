@@ -41,8 +41,8 @@ use stats_core::ultrametric::{
         normalize_data_column_major,
     },
     benjamini_hochberg,
+    copula::{CopulaNull, NullComparison, compare_with_null, reference_bandwidth},
     dendrogram::multi_linkage_test,
-    null_models::copula::{CopulaNull, NullComparison, compare_with_null, reference_bandwidth},
 };
 // GPU types are only available when the `gpu` feature (and therefore stats_core/gpu) is compiled in.
 #[cfg(feature = "gpu")]
@@ -482,6 +482,10 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     // The bursts of a repeater share its position and nearly its dispersion measure, and the sub-bursts of an event share
     // both, so each source gives its first complete row. Repeated rows alone raise the fraction above that of shuffled
     // columns.
+    assert!(
+        events.is_empty() || events.iter().any(|e| !e.tns_name.trim().is_empty()),
+        "the burst table names no source"
+    );
     let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for e in &events {
@@ -1271,7 +1275,7 @@ fn run_standard(
     write_csv(&args.output, &results);
 }
 
-/// Share of the reference bandwidth. The null keeps structure wider than the blur (stats_core, null_models::copula).
+/// Share of the reference bandwidth. The null keeps structure wider than the blur (stats_core, copula).
 const BLUR: f64 = 0.25;
 const DEPENDENCE_NULLS: [&str; 3] = ["shuffled", "copula", "blurred"];
 
@@ -1334,6 +1338,9 @@ fn run_dependence_nulls(args: &Args, n_triples: usize, dir: &Path, loaders: &[(&
             );
         }
         text.push('\n');
+    }
+    if let Some(parent) = args.output.parent() {
+        fs::create_dir_all(parent).expect("create the directory of the output");
     }
     fs::write(&args.output, text).expect("write the table of the three nulls");
     eprintln!("Results written to {}", args.output.display());
