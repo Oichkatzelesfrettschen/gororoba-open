@@ -15,7 +15,8 @@
 //! - C-727 (Verified): the Kramers-Kronig check reconstructs $\epsilon_1$ from
 //!   $\epsilon_2$.
 //! - C-010 (Closed/Negative-Result): a metamaterial with sedenion zero-divisor couplings
-//!   realizes a mode-selective absorber.
+//!   could realize a mode-selective absorber. The graph has 7 separate components, so a
+//!   connected absorber needs explicit nonlocal couplings.
 //!
 //! ## Withdrawn
 //!

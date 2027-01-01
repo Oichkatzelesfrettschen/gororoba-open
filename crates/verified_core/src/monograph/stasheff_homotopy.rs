@@ -29,8 +29,8 @@
 //!   octonions.
 //! - C-612 (Verified): the sedenion associator tensor of the repository has Frobenius norm
 //!   8.725 in its normalization.
-//! - C-1358 (Closed/Refuted): that norm drives dark energy. It changes by a factor of 63
-//!   with the normalization.
+//! - C-1358 (Closed/Refuted): the value 8.725 has no standing as a physical driver of dark
+//!   energy. It changes by a factor of 63 with the normalization.
 //!
 //! ## Withdrawn
 //!

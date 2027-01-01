@@ -8,7 +8,7 @@
 //!   canonical ensemble.
 //! - A scalar theory in a random field in $D$ dimensions has the leading infrared
 //!   behavior of the pure theory in $D - 2$ dimensions (Parisi and Sourlas 1979). The
-//!   argument uses a superspace with two commuting and two anticommuting coordinates.
+//!   argument uses a superspace with $D$ commuting and two anticommuting coordinates.
 //!
 //! ## Registry claims
 //!

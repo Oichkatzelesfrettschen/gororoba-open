@@ -8,7 +8,9 @@
 //! - A multiscale entanglement renormalization ansatz of isometries and disentanglers
 //!   bounds the entropy of an interval of $L$ sites by a multiple of $\log L$ (Vidal 2008).
 //!
-//! `quantum_core::holographic_entropy` counts cut bonds in such a network.
+//! `quantum_core::holographic::compute_min_cut` finds the minimal cut of a lattice.
+//! `quantum_core::holographic_entropy` evaluates two closed formulas, $\tfrac13 \log_2 L$ and
+//! $\tfrac12 \log_2 L + 0.05 \sqrt{L}$, and builds no network. The second formula is assumed.
 //!
 //! ## Registry claims
 //!

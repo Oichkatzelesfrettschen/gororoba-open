@@ -11,7 +11,8 @@
 //! ## Registry claims
 //!
 //! - C-422 (Verified): a simulated field with a $k^{-3}$ kernel and an attractive
-//!   self-interaction forms stable solitons. The status covers the simulation.
+//!   self-interaction forms stable solitons from random fluctuations. The claim calls them
+//!   gravastar candidates, and its status covers the simulation.
 //! - C-012 (Refuted): dark energy as diffusion in negative dimension is a physical
 //!   interpretation.
 //! - C-071 (Refuted): dispersion measures have ultrametric structure.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The monograph cites every registry claim as `C-123 (Status)`. These tests compare the
 //! status with the registry, and recompute the finite counts that two chapters state.
 
@@ -52,6 +53,11 @@ fn citations(text: &str) -> Vec<(String, Option<String>)> {
     found
 }
 
+/// A citation agrees when it names a registered claim and carries its status.
+fn agrees((claim, cited): &(String, Option<String>), statuses: &BTreeMap<String, String>) -> bool {
+    matches!((cited, statuses.get(claim)), (Some(cited), Some(status)) if cited == status)
+}
+
 fn chapters(root: &Path) -> Vec<PathBuf> {
     let directory = root.join("crates/verified_core/src/monograph");
     std::fs::read_dir(directory)
@@ -69,17 +75,32 @@ fn every_cited_claim_carries_its_registry_status() {
     let mut total = 0;
     for chapter in chapters(&root) {
         let text = std::fs::read_to_string(&chapter).expect("readable chapter");
-        for (claim, cited) in citations(&text) {
+        for citation in citations(&text) {
             total += 1;
-            assert_eq!(
-                cited.as_ref(),
-                statuses.get(&claim),
-                "{}: {claim}",
-                chapter.display()
+            assert!(
+                agrees(&citation, &statuses),
+                "{}: {citation:?}, registry {:?}",
+                chapter.display(),
+                statuses.get(&citation.0)
             );
         }
     }
     assert!(total > 80, "the scan found {total} citations");
+}
+
+#[test]
+fn unknown_claims_and_missing_or_wrong_statuses_disagree() {
+    let statuses = BTreeMap::from([("C-925".to_owned(), "Refuted".to_owned())]);
+    let agree = |text: &str| {
+        citations(text)
+            .iter()
+            .all(|citation| agrees(citation, &statuses))
+    };
+    assert!(agree("//! C-925 (Refuted)"));
+    assert!(!agree("//! C-925 (Verified)"));
+    assert!(!agree("//! C-925"));
+    assert!(!agree("//! C-999999 (Refuted)"));
+    assert!(!agree("//! C-999999"));
 }
 
 #[test]

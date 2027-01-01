@@ -8,7 +8,8 @@
 //!
 //! $$F = -\frac{\pi^3 \hbar c R}{360\, d^3}.$$
 //!
-//! `casimir_force_with_corrections` adds finite conductivity, temperature and size.
+//! `casimir_force_with_corrections` multiplies it by a factor for finite
+//! conductivity and one for temperature.
 //!
 //! ## Registry claims
 //!

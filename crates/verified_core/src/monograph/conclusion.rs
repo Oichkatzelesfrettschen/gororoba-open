@@ -21,7 +21,8 @@
 //! - C-925 (Refuted): a Barbero-Immirzi value selected by the algebra.
 //! - C-950 (Refuted): box-kite graphs as an exact parity-check matrix.
 //! - C-071 (Refuted): ultrametric dispersion measures of fast radio bursts.
-//! - C-1358 (Closed/Refuted): an obstruction norm that drives dark energy.
+//! - C-1358 (Closed/Refuted): the obstruction norm 8.725 has no standing as a driver of dark
+//!   energy.
 //!
 //! ## Withdrawn
 //!

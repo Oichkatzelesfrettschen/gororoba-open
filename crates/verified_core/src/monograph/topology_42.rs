@@ -19,7 +19,7 @@
 //!
 //! - C-950 (Refuted): the graphs are an exact parity-check matrix.
 //! - C-004 (Refuted): a group of 168 elements permutes the box-kites as labeled subgraphs.
-//! - C-1331 (Provisional): the number 42 has several independent origins in the tower.
+//! - C-1331 (Provisional): the number 42 appears in five algebraic contexts of the tower.
 //!
 //! ## Withdrawn
 //!

@@ -2,10 +2,11 @@
 //!
 //! ## Method
 //!
-//! `manifold_grand_synthesis.rs` collects sources from CHIME/FRB, ATNF, Fermi GBM, GWOSC
-//! and SDSS into vectors of twelve catalog attributes and compares their distributions.
-//! Attributes of different catalogs refer to different objects. A joint statistic
-//! therefore needs a null that keeps each catalog's marginals and selection.
+//! The example `manifold_grand_synthesis.rs` of `quantum_core` reads the ultrametric
+//! effect sizes of an exploration table, averages them for each catalog by the number of
+//! attributes, and estimates one logarithmic slope per catalog from the two end points.
+//! Attributes of different catalogs refer to different objects, so equal slopes need a
+//! null that keeps each catalog's marginals and selection.
 //!
 //! ## Registry claims
 //!

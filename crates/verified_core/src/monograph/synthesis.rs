@@ -13,7 +13,7 @@
 //!
 //! ## Withdrawn
 //!
-//! - A duality between the 7 PPN parameters that vanish in general relativity and the 7
-//!   box-kites. The sets share their size, and no map from a graph to a conservation law was
-//!   given.
+//! - A duality between the PPN parameters that vanish in general relativity and the 7
+//!   box-kites. Eight of the ten parameters vanish there ($\xi$, three $\alpha$ and four
+//!   $\zeta$), and no map from a graph to a conservation law was given.
 //! - The roadmap table. Open work lives in the registry of next actions.

@@ -24,5 +24,6 @@
 //! - C-855 (Verified): a two-layer stack exceeds 0.999 at resonance.
 //! - C-856 (Established): the effective-medium model gives no field distribution, angular
 //!   dependence or geometry dependence.
-//! - C-010 (Closed/Negative-Result): couplings after the sedenion zero-divisor graph give a
-//!   mode-selective absorber.
+//! - C-010 (Closed/Negative-Result): couplings after the sedenion zero-divisor graph could
+//!   give a mode-selective absorber. The graph has 7 separate components, so local
+//!   couplings do not suffice.

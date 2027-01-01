@@ -2,11 +2,9 @@
 //!
 //! ## Method
 //!
-//! `gororoba_optix` and the OpenGL pipeline trace light in black hole metrics. The reference
-//! grid has logarithmic radial spacing, which places more lines near the horizon radius
-//! $r_s = 2GM/c^2$. The smallest radius is at least $1.01\, r_s$, so that the coordinates stay
-//! regular. Chromatic aberration, vignette and film grain are artistic filters applied to the
-//! finished image.
+//! `gr_core::kerr::trace_null_geodesic` integrates light rays in the Kerr metric, and
+//! `shadow_boundary` and `shadow_ray_traced` give the edge of the shadow. `gororoba_optix`
+//! is a general interface to the OptiX runtime and holds no metric.
 //!
 //! ## Registry claims
 //!
@@ -18,5 +16,6 @@
 //!
 //! ## Withdrawn
 //!
-//! - The aberration filter as a picture of non-associativity. The traced rays contain no
+//! - Chromatic aberration as a picture of non-associativity. The traced rays contain no
 //!   associator, and general relativity is achromatic for light.
+//! - An OpenGL pipeline with a logarithmic radial grid. The repository holds none.

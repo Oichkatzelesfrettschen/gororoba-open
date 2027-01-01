@@ -4,7 +4,7 @@
 //!
 //! T-duality chains of string compactifications with $H$-flux end in a background with
 //! $R$-flux, whose closed-string coordinates obey a relation with a nonzero Jacobiator
-//! proportional to $\ell_s^4 R^{ijk}$ (Blumenhagen and Plauschinn 2010; Lust 2010).
+//! proportional to $R^{ijk}$ (Blumenhagen and Plauschinn 2010; Lust 2010).
 //! Non-geometric fluxes add terms to the scalar potential of the effective theory.
 //! Whether they give a controlled de Sitter vacuum is an open question of that field.
 //!

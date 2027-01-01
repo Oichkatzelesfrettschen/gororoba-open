@@ -2,9 +2,11 @@
 //!
 //! ## Method
 //!
-//! `neural_homotopy` trains a small network (built with `burn`) on a family of products that
-//! deforms an associative table into the sedenion table. Homotopy continuation follows
-//! solutions along such a family. `train_homotopy_surrogate` writes the loss curve.
+//! `neural_homotopy::train_burn_correction` trains a small network (built with `burn`) on
+//! targets derived from the sedenion associator and measures the pentagon residual of the
+//! tensor it predicts. `train_homotopy_surrogate` counts products of the sedenion table and
+//! returns a loss trace computed from a decay formula. Neither follows solutions along a
+//! homotopy.
 //!
 //! ## Registry claims
 //!

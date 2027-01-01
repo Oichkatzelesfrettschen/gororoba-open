@@ -15,8 +15,8 @@
 //!
 //! ## Registry claims
 //!
-//! - C-1331 (Provisional): the number 42 appears in several places of the Cayley-Dickson
-//!   tower. Equal counts alone give no common cause.
+//! - C-1331 (Provisional): the number 42 appears in five algebraic contexts of the
+//!   Cayley-Dickson tower. The claim concerns algebra and states no area law.
 //! - C-925 (Refuted): the algebra selects a value of $\gamma$.
 //!
 //! ## Withdrawn
