@@ -592,15 +592,18 @@ fn run_pt_sweep(data_dir: &str, n_gl: usize) {
         let mut data = Vec::new();
         for &t in tables {
             let path = alice_dir.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    data.push(RaaDataPoint {
-                        pt: p.pt,
-                        raa: p.raa,
-                        stat_err: p.stat_err,
-                        syst_err: p.syst_err_up,
-                    });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        data.push(RaaDataPoint {
+                            pt: p.pt,
+                            raa: p.raa,
+                            stat_err: p.stat_err,
+                            syst_err: p.syst_err_up,
+                        });
+                    }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         all_raa.push((*c_lo, *c_hi, data));
@@ -894,17 +897,20 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let mut all_data = Vec::new();
         for &t in tables {
             let path = alice_dir.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    if p.pt >= pt_min {
-                        all_data.push(RaaDataPoint {
-                            pt: p.pt,
-                            raa: p.raa,
-                            stat_err: p.stat_err,
-                            syst_err: p.syst_err_up,
-                        });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        if p.pt >= pt_min {
+                            all_data.push(RaaDataPoint {
+                                pt: p.pt,
+                                raa: p.raa,
+                                stat_err: p.stat_err,
+                                syst_err: p.syst_err_up,
+                            });
+                        }
                     }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         if all_data.is_empty() {
@@ -1331,17 +1337,20 @@ fn run_full(
         let mut all_data = Vec::new();
         for &t in tables {
             let path = alice_dir_ms.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    if p.pt >= pt_min {
-                        all_data.push(RaaDataPoint {
-                            pt: p.pt,
-                            raa: p.raa,
-                            stat_err: p.stat_err,
-                            syst_err: p.syst_err_up,
-                        });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        if p.pt >= pt_min {
+                            all_data.push(RaaDataPoint {
+                                pt: p.pt,
+                                raa: p.raa,
+                                stat_err: p.stat_err,
+                                syst_err: p.syst_err_up,
+                            });
+                        }
                     }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         if all_data.is_empty() {
