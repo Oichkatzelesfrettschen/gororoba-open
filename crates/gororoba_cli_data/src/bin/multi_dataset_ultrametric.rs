@@ -474,9 +474,18 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         return None;
     }
     let mut events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
-    // The sub-bursts of one event share its position and dispersion measure.
+    // The bursts of a repeater share its position and nearly its dispersion measure, and the sub-bursts of an event share
+    // both, so each source gives one row. Repeated rows alone raise the fraction above that of shuffled columns.
     let mut seen = std::collections::HashSet::new();
-    events.retain(|e| e.tns_name.is_empty() || seen.insert(e.tns_name.clone()));
+    events.retain(|e| {
+        let repeater = e.repeater_name.trim();
+        let source = if repeater.is_empty() || repeater == "-9999" {
+            &e.tns_name
+        } else {
+            &e.repeater_name
+        };
+        source.is_empty() || seen.insert(source.clone())
+    });
     let mut rows = Vec::new();
     for e in &events {
         if e.bonsai_dm.is_nan() || e.gl.is_nan() || e.gb.is_nan() {
