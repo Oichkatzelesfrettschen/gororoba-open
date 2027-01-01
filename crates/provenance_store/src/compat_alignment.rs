@@ -121,7 +121,8 @@ mod tests {
              ('C-1','s','Refuted','w','','new note','extra = 42\nstatus = \"Verified\"\nstatus_note = \"old note\"'),
              ('C-2','s','Verified','w','',NULL,'status = \"Verified\"\nstatus_note = \"cleared\"'),
              ('C-3','s','Verified','w','',NULL,'status = \"Verified\"'),
-             ('C-4','s','Verified','w','','note','');",
+             ('C-4','s','Verified','w','','note',''),
+             ('C-5','s','Verified','w','',NULL,'status = \"Verified\"\nstatus_note = 42');",
         )?;
         Ok(store)
     }
@@ -132,16 +133,18 @@ mod tests {
         let before = store.render_control_plane_compat_outputs()?.claims;
         assert_eq!(
             store.align_claim_compat_texts("worker", "stale copies")?,
-            ["C-1", "C-2"]
+            ["C-1", "C-2", "C-5"]
         );
         let first = cached(&store, "C-1")?;
         assert_eq!(first["status"].as_str(), Some("Refuted"));
         assert_eq!(first["status_note"].as_str(), Some("new note"));
         assert_eq!(first["extra"].as_integer(), Some(42));
-        assert!(!cached(&store, "C-2")?.contains_key("status_note"));
+        for cleared in ["C-2", "C-5"] {
+            assert!(!cached(&store, cleared)?.contains_key("status_note"));
+        }
         assert!(cached(&store, "C-4")?.is_empty());
         assert_eq!(store.render_control_plane_compat_outputs()?.claims, before);
-        assert_eq!(store.table_row_count("claim_revisions")?, 2);
+        assert_eq!(store.table_row_count("claim_revisions")?, 3);
         assert!(store.align_claim_compat_texts(" ", "no actor").is_err());
         assert!(store.align_claim_compat_texts("worker", "").is_err());
         assert!(
