@@ -202,7 +202,8 @@ pub fn codebook_baire_ultrametric_test(
         }
 
         let null_dists = lattice_baire_distance_matrix(&shuffled, prefix_len);
-        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
+        let null_frac =
+            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
         null_fracs.push(null_frac);
     }
 
@@ -325,7 +326,8 @@ pub fn codebook_baire_ultrametric_test_nd(
         }
 
         let null_dists = lattice_baire_distance_matrix_nd(&shuffled, prefix_len);
-        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
+        let null_frac =
+            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
         null_fracs.push(null_frac);
     }
 

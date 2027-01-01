@@ -218,7 +218,7 @@ impl GpuUltrametricEngine {
         let mut null_main_fracs = Vec::with_capacity(n_permutations);
         let mut null_curve_sums = vec![0.0_f64; n_eps];
 
-        for _ in 0..n_permutations {
+        for perm in 0..n_permutations {
             // Shuffle each column independently (breaks inter-attribute correlations)
             for col in 0..d {
                 let start = col * n;
@@ -226,7 +226,14 @@ impl GpuUltrametricEngine {
                 slice.shuffle(&mut rng);
             }
 
-            let null_fracs = self.fraction_multi_eps(data_f32, n, d, n_triples, seed, &epsilons)?;
+            let null_fracs = self.fraction_multi_eps(
+                data_f32,
+                n,
+                d,
+                n_triples,
+                seed + 2_000_000 + perm as u64,
+                &epsilons,
+            )?;
 
             null_main_fracs.push(null_fracs[4]);
             for (i, &nf) in null_fracs.iter().enumerate() {
