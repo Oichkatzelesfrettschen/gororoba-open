@@ -353,7 +353,9 @@ fn main() {
     let dm_pass = dm_result.p_value < 0.05;
 
     if frb_pass || combined_pass {
-        eprintln!("Two or more attributes exceed shuffled columns, as any dependence between them does");
+        eprintln!(
+            "Two or more attributes exceed shuffled columns, as any dependence between them does"
+        );
     } else if dm_pass {
         eprintln!("The dispersion measure alone exceeds its null; the attributes together do not");
     } else {
