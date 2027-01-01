@@ -60761,12 +60761,12 @@ claim_id = "C-1837"
 claim_refs = ["C-1837"]
 step_index = 1
 step_kind = "derivation_step"
-text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure."
-text_sha256 = "690a79dc5e4eab09a9c0f6ef18ad6dc7f075ca8909d02fcaf87cffddd12a6b1e"
+text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). At 1 um and 5 K the force of five Drude golds lies within 0.01 of the reduction factors of Pirozhenko, Lambrecht and Svetovoy (New J. Phys. 8, 238, 2006, table 2)."
+text_sha256 = "96811a248c0bba2d907f4f7dc00a55e85a53951892471c4c163acc25f7bfa59c"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.1", "1", "100", "16", "2", "200", "3", "300", "32", "64"]
-key_tokens = ["Gauss", "Legendre", "Lifshitz", "agree", "another", "call", "casimir_energy_density", "casimir_eta", "casimir_force_density", "casimir_lifshitz_energy", "dp", "energy", "eps", "equals", "falls", "formula", "frequency", "gold", "has", "its"]
+numeric_constants = ["0.01", "0.1", "1", "100", "16", "2", "200", "2006", "238", "3", "300", "32", "5", "64", "8"]
+key_tokens = ["Drude", "Gauss", "Lambrecht", "Legendre", "Lifshitz", "New", "Phys", "Pirozhenko", "Svetovoy", "agree", "casimir_lifshitz_energy", "dp", "energy", "eps", "equals", "factors", "falls", "five", "force", "formula"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -91401,12 +91401,12 @@ claim_id = "C-721"
 claim_refs = ["C-721"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Casimir ideal energy E_ideal = -pi^2*hbar*c/(720*d^3) gives 4.33e-7 J/m^2 at d=100 nm (T=0 perfect conductors). The material correction factor eta = E_actual/E_ideal captures finite conductivity and temperature effects. At T=300K with gold plates, eta can exceed 1.0 due to thermal contributions from low-n Matsubara terms."
-text_sha256 = "18c1bc00f7053a0bc30ac9f3c3c1cacfa8ec619a87a0eafd880e8ba1176554a3"
+text = "The ideal-mirror Casimir energy -pi^2*hbar*c/(720*d^3) is -4.33e-7 J/m^2 at d = 100 nm and T = 0. For two gold plates of the Drude-Lorentz model at 300 K the ratio eta of the Lifshitz energy to it is 0.497 at 100 nm. At 10 um eta is 2.29, since the zero-frequency term -k_B T zeta(3)/(16 pi d^2) falls more slowly than the ideal energy. The former text let eta exceed 1 at 100 nm; that came from a function with a wrong integrand, which is removed."
+text_sha256 = "4111cf23fe5027d4a6890c1a2f09f33aa9b9afa7c130ac83d1ac82ed7385deaf"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "1.0", "100", "2", "3", "4.33e-7", "720"]
-key_tokens = ["Casimir", "E_actual", "E_ideal", "Matsubara", "can", "captures", "conductivity", "conductors", "contributions", "correction", "due", "effects", "energy", "eta", "exceed", "factor", "finite", "gives", "gold", "hbar"]
+numeric_constants = ["0", "0.497", "1", "10", "100", "16", "2", "2.29", "3", "300", "4.33e-7", "720"]
+key_tokens = ["Casimir", "Drude", "Lifshitz", "Lorentz", "came", "energy", "eta", "exceed", "falls", "former", "frequency", "function", "gold", "hbar", "ideal", "integrand", "k_B", "let", "mirror", "model"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -93041,12 +93041,12 @@ claim_id = "C-749"
 claim_refs = ["C-749"]
 step_index = 1
 step_kind = "status_update"
-text = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() verified negative (attractive) at 100 nm and bounded above 1% of ideal. 9 unit tests pass. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
-text_sha256 = "bf5f1b7488c940a8866aaffc60a1a230199f48f7d6763a768f1ab19384468710"
+text = "Tabulated real-axis optical data (Johnson & Christy 1972, PRB 6 4370) for Au/Ag/Cu undergoes Kramers-Kronig transform to the imaginary-frequency axis via three-region integration: (1) trapezoidal over tabulated range 0.64-6.60 eV, (2) UV tail 1/omega^3 (Thomas-Reiche-Kuhn free-electron), analytical via partial fractions: eps2_max*omega_max^3/xi^2 * [1/omega_max - pi/(2*xi) + arctan(omega_max/xi)/xi], (3) IR Drude tail analytical: omega_p^2*gamma/(xi^2-gamma^2)*[arctan(omega_min/gamma)/gamma - arctan(omega_min/xi)/xi]. eps(i*xi) is verified monotone-decreasing, approaches 1 at xi >> omega_p (500 eV test), Au eps(i*xi_1) > 50 (metallic), Ag eps > Au eps at low xi (lower scattering rate gamma=0.021 vs 0.072 eV). Full Lifshitz formula via casimir_lifshitz_energy_tabulated() gives for gold at 100 nm and 300 K a ratio to the ideal-mirror energy within 0.06 of 0.55, the value of Lambrecht and Reynaud (Eur. Phys. J. D 8, 309, 2000) at T = 0. Physical properties table (Mohs, Debye T, bulk modulus, density, lattice constant) covers 22 materials."
+text_sha256 = "c57a4d33c51e4f801bf0a8a6e66c1be3868d2cb6e461a58b9da9fca7c683e4ad"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.021", "0.072", "0.64", "1", "100", "1972", "2", "22", "3", "4370", "50", "500", "6", "6.60", "9"]
-key_tokens = ["Ag", "Au", "Christy", "Cu", "Debye", "Drude", "Full", "IR", "Johnson", "Kramers", "Kronig", "Kuhn", "Lifshitz", "Mohs", "PRB", "Physical", "Reiche", "Tabulated", "Thomas", "UV"]
+numeric_constants = ["0", "0.021", "0.06", "0.072", "0.55", "0.64", "1", "100", "1972", "2", "2000", "22", "3", "300", "309", "4370", "50", "500", "6", "6.60", "8"]
+key_tokens = ["Ag", "Au", "Christy", "Cu", "Debye", "Drude", "Eur", "Full", "IR", "Johnson", "Kramers", "Kronig", "Kuhn", "Lambrecht", "Lifshitz", "Mohs", "PRB", "Phys", "Physical", "Reiche"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

@@ -139,11 +139,7 @@ pub use optical_database::{
     beryllium_drude,
     beryllium_drude_lorentz,
     casimir_drude_plasma_discrepancy,
-    casimir_energy_density,
     casimir_energy_ideal,
-    casimir_eta,
-    casimir_force_density,
-    // Casimir utilities (correct Lifshitz formula, Sprint 45)
     casimir_lifshitz_energy,
     casimir_lifshitz_eta,
     casimir_lifshitz_force,
@@ -167,8 +163,6 @@ pub use optical_database::{
     gold_drude_lorentz,
     gold_rakic_ld,
     latio3_optical,
-    // Casimir utilities (legacy)
-    lifshitz_integrand_te,
     linbo3_extraordinary_sellmeier,
     linbo3_ordinary_sellmeier,
     list_materials,
