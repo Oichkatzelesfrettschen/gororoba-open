@@ -60561,12 +60561,12 @@ claim_id = "C-1837"
 claim_refs = ["C-1837"]
 step_index = 1
 step_kind = "derivation_step"
-text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure."
-text_sha256 = "690a79dc5e4eab09a9c0f6ef18ad6dc7f075ca8909d02fcaf87cffddd12a6b1e"
+text = "casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). At 1 um and 5 K the force of five Drude golds lies within 0.01 of the reduction factors of Pirozhenko, Lambrecht and Svetovoy (New J. Phys. 8, 238, 2006, table 2)."
+text_sha256 = "96811a248c0bba2d907f4f7dc00a55e85a53951892471c4c163acc25f7bfa59c"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0.1", "1", "100", "16", "2", "200", "3", "300", "32", "64"]
-key_tokens = ["Gauss", "Legendre", "Lifshitz", "agree", "another", "call", "casimir_energy_density", "casimir_eta", "casimir_force_density", "casimir_lifshitz_energy", "dp", "energy", "eps", "equals", "falls", "formula", "frequency", "gold", "has", "its"]
+numeric_constants = ["0.01", "0.1", "1", "100", "16", "2", "200", "2006", "238", "3", "300", "32", "5", "64", "8"]
+key_tokens = ["Drude", "Gauss", "Lambrecht", "Legendre", "Lifshitz", "New", "Phys", "Pirozhenko", "Svetovoy", "agree", "casimir_lifshitz_energy", "dp", "energy", "eps", "equals", "factors", "falls", "five", "force", "formula"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0
@@ -91201,12 +91201,12 @@ claim_id = "C-721"
 claim_refs = ["C-721"]
 step_index = 1
 step_kind = "derivation_step"
-text = "Casimir ideal energy E_ideal = -pi^2*hbar*c/(720*d^3) gives 4.33e-7 J/m^2 at d=100 nm (T=0 perfect conductors). The material correction factor eta = E_actual/E_ideal captures finite conductivity and temperature effects. At T=300K with gold plates, eta can exceed 1.0 due to thermal contributions from low-n Matsubara terms."
-text_sha256 = "18c1bc00f7053a0bc30ac9f3c3c1cacfa8ec619a87a0eafd880e8ba1176554a3"
+text = "The ideal-mirror Casimir energy -pi^2*hbar*c/(720*d^3) is -4.33e-7 J/m^2 at d = 100 nm and T = 0. For two gold plates of the Drude-Lorentz model at 300 K the ratio eta of the Lifshitz energy to it is 0.497 at 100 nm. At 10 um eta is 2.29, since the zero-frequency term -k_B T zeta(3)/(16 pi d^2) falls more slowly than the ideal energy. The former text let eta exceed 1 at 100 nm; that came from a function with a wrong integrand, which is removed."
+text_sha256 = "4111cf23fe5027d4a6890c1a2f09f33aa9b9afa7c130ac83d1ac82ed7385deaf"
 equation_refs = []
 symbol_refs = []
-numeric_constants = ["0", "1.0", "100", "2", "3", "4.33e-7", "720"]
-key_tokens = ["Casimir", "E_actual", "E_ideal", "Matsubara", "can", "captures", "conductivity", "conductors", "contributions", "correction", "due", "effects", "energy", "eta", "exceed", "factor", "finite", "gives", "gold", "hbar"]
+numeric_constants = ["0", "0.497", "1", "10", "100", "16", "2", "2.29", "3", "300", "4.33e-7", "720"]
+key_tokens = ["Casimir", "Drude", "Lifshitz", "Lorentz", "came", "energy", "eta", "exceed", "falls", "former", "frequency", "function", "gold", "hbar", "ideal", "integrand", "k_B", "let", "mirror", "model"]
 depends_on_step_ids = []
 line_start = 0
 line_end = 0

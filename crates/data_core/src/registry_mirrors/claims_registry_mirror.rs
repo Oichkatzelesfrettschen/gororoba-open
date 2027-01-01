@@ -5772,8 +5772,8 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-02-17
-//! - Statement: Casimir ideal energy E_ideal = -pi^2*hbar*c/(720*d^3) gives 4.33e-7 J/m^2 at d=100 nm (T=0 perfect conductors). The material correction factor eta = E_actual/E_ideal captures finite conductivity and temperature effects. At T=300K with gold plates, eta can exceed 1.0 due to thermal contributions from low-n Matsubara terms.
-//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_ideal, casimir_eta, test_casimir_energy_ideal, test_casimir_gold_gold_eta)
+//! - Statement: The ideal-mirror Casimir energy -pi^2*hbar*c/(720*d^3) is -4.33e-7 J/m^2 at d = 100 nm and T = 0. For two gold plates of the Drude-Lorentz model at 300 K the ratio eta of the Lifshitz energy to it is 0.497 at 100 nm. At 10 um eta is 2.29, since the zero-frequency term -k_B T zeta(3)/(16 pi d^2) falls more slowly than the ideal energy. The former text let eta exceed 1 at 100 nm; that came from a function with a wrong integrand, which is removed.
+//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_energy_ideal, casimir_lifshitz_eta, test_casimir_energy_ideal, test_casimir_gold_gold_eta)
 //! - What would verify/refute it:
 //!
 //! ## C-722
@@ -13204,6 +13204,6 @@
 //!
 //! - Status: `Verified`
 //! - Last verified: 2026-12-31
-//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). The older casimir_energy_density, which casimir_eta and casimir_force_density call, has another root and measure.
-//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor)
+//! - Statement: casimir_lifshitz_energy sums the Lifshitz formula with s = sqrt(p^2 + eps - 1), the measure p dp and Gauss-Legendre nodes. For silica plates at 300 K the energy at 100 nm is negative, its magnitude falls to 200 nm, and 32 and 64 nodes agree to 0.1 percent. For gold the zero-frequency term equals -k_B T zeta(3)/(16 pi d^2). At 1 um and 5 K the force of five Drude golds lies within 0.01 of the reduction factors of Pirozhenko, Lambrecht and Svetovoy (New J. Phys. 8, 238, 2006, table 2).
+//! - Where stated: `crates/materials_core/src/optical_database.rs` (casimir_lifshitz_energy, casimir_lifshitz_force, test_lifshitz_energy_negative, test_lifshitz_energy_increases_with_separation, test_lifshitz_gl_convergence, test_lifshitz_drude_zero_mode_prefactor, test_casimir_force_matches_published_gold)
 //! - What would verify/refute it:
