@@ -7,7 +7,7 @@
 //! # Method
 //!
 //! For each repeater with >= min_bursts events:
-//! 1. Keep the first sub-burst of each event; the sub-bursts share one fluence
+//! 1. Keep the earliest sub-burst of each event; the sub-bursts share one fluence
 //! 2. Compute waiting-time statistics
 //! 3. Estimate Hurst exponent (persistence in temporal correlations)
 //! 4. Build distance matrix in (log_dt, log_energy) space
@@ -46,6 +46,10 @@ struct Cli {
     #[arg(long, default_value = "200")]
     n_permutations: usize,
 
+    /// Count each sub-burst as a burst of its own.
+    #[arg(long)]
+    keep_sub_bursts: bool,
+
     /// Output CSV path.
     #[arg(
         long,
@@ -61,19 +65,21 @@ fn main() {
     eprintln!("Input: {}", cli.input.display());
 
     // 1. Load CHIME Cat 2
-    let events = parse_chime_csv(&cli.input).unwrap_or_else(|e| {
+    let mut events = parse_chime_csv(&cli.input).unwrap_or_else(|e| {
         eprintln!("Failed to parse CHIME CSV: {}", e);
         std::process::exit(1);
     });
 
     eprintln!("Loaded {} total events", events.len());
 
-    // 2. Extract repeaters, one entry per event in order of time
+    // 2. Extract repeaters, one entry per named event in order of time
+    events.retain(|event| event.mjd_400.is_finite() && event.mjd_400 > 0.0);
     let mut repeaters = extract_repeaters(&events);
-    for (_, bursts) in &mut repeaters {
-        bursts.retain(|b| b.mjd_400 > 0.0);
-        let mut seen = HashSet::new();
-        bursts.retain(|b| seen.insert(b.tns_name.as_str()));
+    if !cli.keep_sub_bursts {
+        for (_, bursts) in &mut repeaters {
+            let mut seen = HashSet::new();
+            bursts.retain(|b| b.tns_name.is_empty() || seen.insert(b.tns_name.as_str()));
+        }
     }
     eprintln!("Found {} repeater sources", repeaters.len());
 
@@ -160,7 +166,9 @@ fn main() {
         ])
         .unwrap();
 
-        n_analyzed += 1;
+        if result.verdict != Verdict::Uncertain {
+            n_analyzed += 1;
+        }
 
         match result.verdict {
             Verdict::Pass => {

@@ -102,16 +102,23 @@ for 25. Its input had two more faults. CHIME lists the sub-bursts of an event as
 counted as a burst: 1170 rows are 875 events. And 120 rows without a fluence counted as 1.0.
 
 The null permutes the fluences against the waiting times now, with the sample of triples held fixed. frb-cascades keeps the
-first sub-burst of each event and gives no point to a burst without a fluence. Prediction, written before the run: at most 3
-sources below 0.05, where chance gives 1.7 of 34.
+earliest sub-burst of each event and gives no point to a burst without a fluence. Prediction, written before the run: at most
+3 sources below 0.05. Chance gives at most 1.7 of 34, less where a source has few points.
 
   rows                          sources   p < 0.05
   one per event                      34          1   (FRB20220912A, 0.040)
   sub-bursts kept                    40          3
 
-The program passes the claim when more than 10 percent of the sources do. C-438 is Refuted. C-438-permuted-fluence.csv holds
-the table of the first row, from the catalog with sha256
+So no link between fluence and waiting time shows. That does not refute C-438: a hierarchy of the waiting times by themselves
+is the same in the data and in each draw, and the order of the bursts does not enter. Two readers of this change pointed that
+out. The evidence of the claim is gone and no decisive test has replaced it, so C-438 is Provisional. A test that decides it
+needs a null for the sequence of times, such as a renewal process with the same waiting times.
+
+C-438-permuted-fluence.csv holds the first row and C-438-sub-bursts-kept.csv the second (--keep-sub-bursts). The catalog is
+data/output/audit/frb-inversion-null-sensitivity/historical/inputs/chime_frb_cat2.csv.gz; its content has the sha256
 5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48.
 
-Of 200 synthetic sources without a link 2 to 20 fall below 0.05, and 20 of 20 with two planted clusters do. A first form of
-that second test planted fluences that follow the waiting time on a line; the fraction does not see those.
+The tests ask that 2 to 20 of 200 synthetic sources without a link fall below 0.05 and more than 150 between 0.05 and 0.95,
+and that 20 of 20 with two planted clusters fall below 0.05. A first form of the second test planted fluences that follow the
+waiting time on a line; those lower the fraction, and the p-value reads the upper side alone. Serial correlation in both
+series makes the p-value too small.

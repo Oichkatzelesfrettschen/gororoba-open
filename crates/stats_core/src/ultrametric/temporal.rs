@@ -157,8 +157,10 @@ pub fn estimate_hurst(series: &[f64]) -> f64 {
 /// `n_permutations`: permutations of the energies against the waiting times.
 /// `seed`: RNG seed.
 ///
-/// The null holds both marginal distributions and breaks the link between energy and waiting time. With fewer than
-/// three points the p-value is NaN and the verdict `Uncertain`.
+/// The null holds both marginal distributions and breaks the link between energy and waiting time, so the test reads that
+/// link alone: a hierarchy of the waiting times by themselves is the same in the data and in each draw. The p-value holds
+/// its level when the energies are exchangeable; serial correlation in both series makes it too small. With fewer than
+/// three points it is NaN and the verdict `Uncertain`.
 pub fn analyze_temporal_cascade(
     source_id: &str,
     timestamps: &[f64],
@@ -170,6 +172,11 @@ pub fn analyze_temporal_cascade(
     let n = timestamps.len();
     assert!(n >= 3, "Need at least 3 bursts for cascade analysis");
     assert_eq!(energies.len(), n, "one energy entry for each burst");
+    assert!(timestamps.is_sorted(), "timestamps in ascending order");
+    assert!(
+        n_triples > 0 && n_permutations > 0,
+        "at least one triple and one permutation"
+    );
 
     // 1. Waiting time statistics
     let wt_stats = waiting_time_statistics(timestamps);
@@ -208,7 +215,7 @@ pub fn analyze_temporal_cascade(
     }
 
     // 4. Ultrametric fraction. One seed for the data and each permutation keeps the same triples, so the fraction is a
-    // fixed function of the points and the permutation p-value is exact.
+    // fixed function of the points.
     let fraction = |log_energy: &[f64]| {
         let mut dist_matrix = Vec::with_capacity(n_points * (n_points - 1) / 2);
         for i in 0..n_points {
@@ -221,7 +228,7 @@ pub fn analyze_temporal_cascade(
     let obs_frac = fraction(&log_energy);
 
     // 5. Null: permute the energies against the waiting times.
-    let mut rng = ChaCha8Rng::seed_from_u64(seed + 3_000_000);
+    let mut rng = ChaCha8Rng::seed_from_u64(seed.wrapping_add(3_000_000));
     let null_fracs: Vec<f64> = (0..n_permutations)
         .map(|_| {
             log_energy.shuffle(&mut rng);
@@ -332,22 +339,25 @@ mod tests {
         assert_eq!(result.verdict, Verdict::Uncertain);
     }
 
+    /// 30 bursts after gaps of two sizes. With `linked` the energy has the size of the gap before it, else any size.
     fn synthetic_p_value(seed: u64, linked: bool) -> f64 {
         let mut rng = ChaCha8Rng::seed_from_u64(seed);
-        let (mut time, mut timestamps, mut energies) = (0.0, Vec::new(), Vec::new());
+        let (mut time, mut timestamps, mut energies) = (0.0, vec![0.0], vec![None]);
         for _ in 0..30 {
             let level = if rng.random_bool(0.5) { 6.0 } else { -6.0 };
-            let dt = (level + rng.random_range(-0.5_f64..0.5)).exp();
-            time += dt;
+            time += (level + rng.random_range(-0.5_f64..0.5)).exp();
             timestamps.push(time);
-            let other = if rng.random_bool(0.5) { 6.0 } else { -6.0 };
-            let log_energy = if linked { level } else { other } + rng.random_range(-0.5_f64..0.5);
+            let log_energy: f64 = if linked {
+                level + rng.random_range(-0.5..0.5)
+            } else {
+                rng.random_range(-6.0..6.0)
+            };
             energies.push(Some(log_energy.exp()));
         }
         analyze_temporal_cascade("SYNTHETIC", &timestamps, &energies, 900, 99, seed).p_value
     }
 
-    /// A null that draws the data again gives 1/(n+1) or 1 alone.
+    /// A null that draws the data again gives 1/(n+1) or 1 alone, and one that draws energies of two sizes gives 1.
     #[test]
     fn test_cascade_p_value_is_calibrated() {
         let p: Vec<f64> = (0..200)
