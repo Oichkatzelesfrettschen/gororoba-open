@@ -15,10 +15,19 @@ pub struct LogicalGrid3d {
 
 impl LogicalGrid3d {
     /// Total number of logical cells in the domain.
+    ///
+    /// # Panics
+    /// Panics when the cell count exceeds `u64::MAX`.
     #[must_use]
     pub fn cell_count(self) -> u64 {
-        self.nx as u64 * self.ny as u64 * self.nz as u64
+        volume(self.nx, self.ny, self.nz)
     }
+}
+
+fn volume(x: u32, y: u32, z: u32) -> u64 {
+    (u64::from(x) * u64::from(y))
+        .checked_mul(u64::from(z))
+        .expect("sparse-grid cell or brick count exceeds u64")
 }
 
 /// Brick core and halo geometry in cells.
@@ -30,15 +39,29 @@ pub struct BrickShape3d {
 
 impl BrickShape3d {
     /// Number of core cells in one brick.
+    ///
+    /// # Panics
+    /// Panics when the core-cell count exceeds `u64::MAX`.
     #[must_use]
     pub fn core_cell_count(self) -> u64 {
-        self.core_edge_cells as u64 * self.core_edge_cells as u64 * self.core_edge_cells as u64
+        volume(
+            self.core_edge_cells,
+            self.core_edge_cells,
+            self.core_edge_cells,
+        )
     }
 
     /// Number of halo cells in one halo-expanded brick tile.
+    ///
+    /// # Panics
+    /// Panics when the halo-cell count exceeds `u64::MAX`.
     #[must_use]
     pub fn halo_cell_count(self) -> u64 {
-        self.halo_edge_cells as u64 * self.halo_edge_cells as u64 * self.halo_edge_cells as u64
+        volume(
+            self.halo_edge_cells,
+            self.halo_edge_cells,
+            self.halo_edge_cells,
+        )
     }
 }
 
@@ -67,9 +90,12 @@ impl BrickGrid3d {
     }
 
     /// Total number of logical bricks in the domain.
+    ///
+    /// # Panics
+    /// Panics when the brick count exceeds `u64::MAX`.
     #[must_use]
     pub fn total_bricks(self) -> u64 {
-        self.bricks_x as u64 * self.bricks_y as u64 * self.bricks_z as u64
+        volume(self.bricks_x, self.bricks_y, self.bricks_z)
     }
 }
 
@@ -102,7 +128,10 @@ impl OccupancyBitsetStats {
 ///
 /// Each bit represents one brick (1 = active, 0 = empty). The `total_bricks`
 /// parameter specifies how many bits are valid (remaining bits in the last
-/// word are ignored).
+/// word are ignored). Extra words are ignored.
+///
+/// # Panics
+/// Panics if the slice cannot hold all `total_bricks` bits.
 ///
 /// On x86-64, `count_ones()` compiles to the native POPCNT instruction
 /// (1 cycle throughput on modern cores). On GPU (SASS), POPC is 12 cycles.
@@ -112,8 +141,9 @@ impl OccupancyBitsetStats {
 /// on Ada Lovelace (SM 8.9).
 #[must_use]
 pub fn count_active_bricks_popcnt(bitset: &[u64], total_bricks: u64) -> OccupancyBitsetStats {
-    let full_words = (total_bricks / 64) as usize;
+    let required_words = bitset_prefix_len(bitset.len(), total_bricks, 64);
     let remainder_bits = (total_bricks % 64) as u32;
+    let full_words = required_words - usize::from(remainder_bits != 0);
 
     let mut active: u64 = 0;
 
@@ -123,7 +153,7 @@ pub fn count_active_bricks_popcnt(bitset: &[u64], total_bricks: u64) -> Occupanc
     }
 
     // Partial last word: mask off unused bits
-    if remainder_bits > 0 && full_words < bitset.len() {
+    if remainder_bits > 0 {
         let mask = (1u64 << remainder_bits) - 1;
         active += (bitset[full_words] & mask).count_ones() as u64;
     }
@@ -134,49 +164,44 @@ pub fn count_active_bricks_popcnt(bitset: &[u64], total_bricks: u64) -> Occupanc
     }
 }
 
+fn bitset_prefix_len(actual: usize, total_bricks: u64, bits_per_element: u64) -> usize {
+    let required = usize::try_from(total_bricks.div_ceil(bits_per_element))
+        .expect("sparse-grid bitset length exceeds usize");
+    assert!(
+        actual >= required,
+        "sparse-grid bitset is shorter than total_bricks"
+    );
+    required
+}
+
 /// Count active bricks from a byte-packed bitset (8 bricks per byte).
 ///
-/// Convenience wrapper for bitsets stored as `&[u8]` instead of `&[u64]`.
-/// Internally repacks to u64 words for POPCNT acceleration.
+/// The low bits in the final partial byte are valid. All padding bits and
+/// bytes past the logical extent are ignored, as in `count_active_bricks_popcnt`.
+///
+/// # Panics
+/// Panics if the slice cannot hold all `total_bricks` bits.
 #[must_use]
 pub fn count_active_bricks_bytes(bitset: &[u8], total_bricks: u64) -> OccupancyBitsetStats {
-    // Process 8 bytes at a time as u64 for POPCNT
-    let chunks = bitset.len() / 8;
-    let mut active: u64 = 0;
+    let required_bytes = bitset_prefix_len(bitset.len(), total_bricks, 8);
+    let remainder_bits = (total_bricks % 8) as u32;
+    let full_bytes = required_bytes - usize::from(remainder_bits != 0);
+    let mut chunks = bitset[..full_bytes].chunks_exact(8);
+    let mut active: u64 = chunks
+        .by_ref()
+        .map(|chunk| {
+            u64::from_le_bytes(chunk.try_into().expect("eight-byte chunk")).count_ones() as u64
+        })
+        .sum();
+    active += chunks
+        .remainder()
+        .iter()
+        .map(|byte| byte.count_ones() as u64)
+        .sum::<u64>();
 
-    for i in 0..chunks {
-        let word = u64::from_le_bytes([
-            bitset[i * 8],
-            bitset[i * 8 + 1],
-            bitset[i * 8 + 2],
-            bitset[i * 8 + 3],
-            bitset[i * 8 + 4],
-            bitset[i * 8 + 5],
-            bitset[i * 8 + 6],
-            bitset[i * 8 + 7],
-        ]);
-        active += word.count_ones() as u64;
-    }
-
-    // Remaining bytes
-    for &byte in &bitset[chunks * 8..] {
-        active += byte.count_ones() as u64;
-    }
-
-    // Mask out bits beyond total_bricks
-    let valid_bytes = total_bricks.div_ceil(8) as usize;
-    if valid_bytes < bitset.len() {
-        // Recount only valid bytes (conservative)
-        active = 0;
-        for &byte in &bitset[..valid_bytes] {
-            active += byte.count_ones() as u64;
-        }
-        let remainder = (total_bricks % 8) as u32;
-        if remainder > 0 {
-            let last_mask = (1u8 << remainder) - 1;
-            // Subtract overcounted bits in last byte
-            active -= (bitset[valid_bytes - 1] & !last_mask).count_ones() as u64;
-        }
+    if remainder_bits > 0 {
+        let mask = (1u8 << remainder_bits) - 1;
+        active += (bitset[full_bytes] & mask).count_ones() as u64;
     }
 
     OccupancyBitsetStats {
@@ -194,9 +219,14 @@ pub struct IndirectBrickTableShape {
 
 impl IndirectBrickTableShape {
     /// Encoded byte size of the full indirect table.
+    ///
+    /// # Panics
+    /// Panics when the byte count exceeds `u64::MAX`.
     #[must_use]
     pub fn byte_len(self) -> u64 {
-        self.entry_count * self.bytes_per_entry as u64
+        self.entry_count
+            .checked_mul(u64::from(self.bytes_per_entry))
+            .expect("sparse-grid indirect table byte count exceeds u64")
     }
 }
 
@@ -219,9 +249,15 @@ pub struct SparseMetadataFootprint {
 
 impl SparseMetadataFootprint {
     /// Total bytes across all metadata surfaces.
+    ///
+    /// # Panics
+    /// Panics when the total exceeds `u64::MAX`.
     #[must_use]
     pub fn total_bytes(self) -> u64 {
-        self.occupancy_bitset_bytes + self.indirect_table_bytes + self.active_brick_id_bytes
+        self.occupancy_bitset_bytes
+            .checked_add(self.indirect_table_bytes)
+            .and_then(|bytes| bytes.checked_add(self.active_brick_id_bytes))
+            .expect("sparse-grid metadata footprint exceeds u64")
     }
 }
 
@@ -236,6 +272,9 @@ pub struct SparseTilePlan {
 
 /// Estimate metadata-only sparse footprint from occupancy and indirect-table
 /// sizing choices.
+///
+/// # Panics
+/// Panics when a metadata component exceeds `u64::MAX`.
 #[must_use]
 pub fn estimate_metadata_footprint(
     occupancy: OccupancyBitsetStats,
@@ -245,7 +284,10 @@ pub fn estimate_metadata_footprint(
     SparseMetadataFootprint {
         occupancy_bitset_bytes: occupancy.bitset_bytes(),
         indirect_table_bytes: indirect_table.byte_len(),
-        active_brick_id_bytes: occupancy.active_bricks * active_brick_id_bytes_per_entry as u64,
+        active_brick_id_bytes: occupancy
+            .active_bricks
+            .checked_mul(u64::from(active_brick_id_bytes_per_entry))
+            .expect("sparse-grid active-brick identifier bytes exceed u64"),
     }
 }
 
@@ -337,5 +379,110 @@ mod tests {
         let bitset = [0xFF, 0xFF, 0x0F]; // 8+8+4 = 20 set bits
         let stats = super::count_active_bricks_bytes(&bitset, 20);
         assert_eq!(stats.active_bricks, 20);
+    }
+
+    #[test]
+    fn every_byte_masks_padding_at_exact_or_excess_length() {
+        for bits in 0..=8u64 {
+            for byte in 0..=u8::MAX {
+                let expected = (0..bits).filter(|&bit| byte & (1 << bit) != 0).count() as u64;
+                for data in [&[byte][..], &[byte, u8::MAX][..]] {
+                    assert_eq!(
+                        count_active_bricks_bytes(data, bits).active_bricks,
+                        expected
+                    );
+                }
+                assert_eq!(
+                    count_active_bricks_popcnt(&[u64::from(byte)], bits).active_bricks,
+                    expected
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn byte_and_word_count_agree_across_word_boundary() {
+        let bytes = [u8::MAX; 24];
+        let words = [u64::MAX; 3];
+        for total in 0..=192u64 {
+            let packed_len = total.div_ceil(8) as usize;
+            let word_len = total.div_ceil(64) as usize;
+            assert_eq!(
+                count_active_bricks_bytes(&bytes[..packed_len], total).active_bricks,
+                total
+            );
+            assert_eq!(
+                count_active_bricks_popcnt(&words[..word_len], total).active_bricks,
+                total
+            );
+        }
+        assert_eq!(
+            count_active_bricks_bytes(&[0xff, 0xff, 0xff], 20).active_bricks,
+            20
+        );
+    }
+
+    #[test]
+    fn incomplete_bitsets_are_rejected() {
+        for total in [1, 8, 9, 63, 64, 65, u64::MAX] {
+            assert!(std::panic::catch_unwind(|| count_active_bricks_bytes(&[], total)).is_err());
+            assert!(std::panic::catch_unwind(|| count_active_bricks_popcnt(&[], total)).is_err());
+        }
+        assert!(std::panic::catch_unwind(|| count_active_bricks_popcnt(&[u64::MAX], 65)).is_err());
+        assert!(std::panic::catch_unwind(|| count_active_bricks_bytes(&[u8::MAX], 9)).is_err());
+        assert_eq!(count_active_bricks_bytes(&[], 0).active_bricks, 0);
+        assert_eq!(count_active_bricks_popcnt(&[], 0).active_bricks, 0);
+    }
+
+    #[test]
+    fn geometry_and_footprint_overflow_are_rejected_in_all_profiles() {
+        let cap = u32::MAX;
+        let grid = LogicalGrid3d {
+            nx: cap,
+            ny: cap,
+            nz: 2,
+        };
+        let shape = BrickShape3d {
+            core_edge_cells: cap,
+            halo_edge_cells: cap,
+        };
+        assert!(std::panic::catch_unwind(|| grid.cell_count()).is_err());
+        assert!(std::panic::catch_unwind(|| shape.core_cell_count()).is_err());
+        assert!(std::panic::catch_unwind(|| shape.halo_cell_count()).is_err());
+        let unit = BrickShape3d {
+            core_edge_cells: 1,
+            halo_edge_cells: 1,
+        };
+        assert!(
+            std::panic::catch_unwind(|| BrickGrid3d::from_logical_grid(grid, unit).total_bricks())
+                .is_err()
+        );
+        let indirect = IndirectBrickTableShape {
+            entry_count: u64::MAX,
+            bytes_per_entry: 2,
+        };
+        assert!(std::panic::catch_unwind(|| indirect.byte_len()).is_err());
+        let metadata = SparseMetadataFootprint {
+            occupancy_bitset_bytes: u64::MAX,
+            indirect_table_bytes: 1,
+            active_brick_id_bytes: 0,
+        };
+        assert!(std::panic::catch_unwind(|| metadata.total_bytes()).is_err());
+        assert!(
+            std::panic::catch_unwind(|| estimate_metadata_footprint(
+                OccupancyBitsetStats {
+                    total_bricks: u64::MAX,
+                    active_bricks: u64::MAX
+                },
+                IndirectBrickTableShape {
+                    entry_count: 0,
+                    bytes_per_entry: 1
+                },
+                2
+            ))
+            .is_err()
+        );
+        assert_eq!(volume(cap, cap, 0), 0);
+        assert_eq!(volume(cap, cap, 1), u64::from(cap) * u64::from(cap));
     }
 }
