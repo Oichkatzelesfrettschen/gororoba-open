@@ -7,21 +7,21 @@
 //! # Method
 //!
 //! For each repeater with >= min_bursts events:
-//! 1. Extract burst timestamps and fluences
+//! 1. Keep the earliest sub-burst of each event; the sub-bursts share one fluence
 //! 2. Compute waiting-time statistics
 //! 3. Estimate Hurst exponent (persistence in temporal correlations)
 //! 4. Build distance matrix in (log_dt, log_energy) space
-//! 5. Run ultrametric fraction test
+//! 5. Run ultrametric fraction test against permuted fluences
 //! 6. Report per-source and aggregate results
 //!
 //! # Usage
 //!
 //! frb-cascades --input data/external/chime_frb_cat2.csv \
 //!              --min-bursts 5 \
-//!              --output data/csv/c071d_frb_cascades_ultrametric.csv
+//!              --output data/csv/c071d_frb_cascades_permuted_fluence.csv
 
 use clap::Parser;
-use std::path::PathBuf;
+use std::{collections::HashSet, path::PathBuf};
 
 use data_core::catalogs::chime::{extract_repeaters, parse_chime_csv};
 use stats_core::{claims_gates::Verdict, ultrametric::temporal::analyze_temporal_cascade};
@@ -46,8 +46,15 @@ struct Cli {
     #[arg(long, default_value = "200")]
     n_permutations: usize,
 
+    /// Count each sub-burst as a burst of its own.
+    #[arg(long)]
+    keep_sub_bursts: bool,
+
     /// Output CSV path.
-    #[arg(long, default_value = "data/csv/c071d_frb_cascades_ultrametric.csv")]
+    #[arg(
+        long,
+        default_value = "data/csv/c071d_frb_cascades_permuted_fluence.csv"
+    )]
     output: PathBuf,
 }
 
@@ -58,15 +65,22 @@ fn main() {
     eprintln!("Input: {}", cli.input.display());
 
     // 1. Load CHIME Cat 2
-    let events = parse_chime_csv(&cli.input).unwrap_or_else(|e| {
+    let mut events = parse_chime_csv(&cli.input).unwrap_or_else(|e| {
         eprintln!("Failed to parse CHIME CSV: {}", e);
         std::process::exit(1);
     });
 
     eprintln!("Loaded {} total events", events.len());
 
-    // 2. Extract repeaters
-    let repeaters = extract_repeaters(&events);
+    // 2. Extract repeaters, one entry per named event in order of time
+    events.retain(|event| event.mjd_400.is_finite() && event.mjd_400 > 0.0);
+    let mut repeaters = extract_repeaters(&events);
+    if !cli.keep_sub_bursts {
+        for (_, bursts) in &mut repeaters {
+            let mut seen = HashSet::new();
+            bursts.retain(|b| b.tns_name.is_empty() || seen.insert(b.tns_name.as_str()));
+        }
+    }
     eprintln!("Found {} repeater sources", repeaters.len());
 
     // Filter to repeaters with enough bursts
@@ -107,6 +121,7 @@ fn main() {
         "null_fraction_mean",
         "p_value",
         "verdict",
+        "n_with_fluence",
     ])
     .unwrap();
 
@@ -115,29 +130,13 @@ fn main() {
     let mut n_analyzed = 0;
 
     for (source_id, bursts) in &qualified {
-        // Extract sorted timestamps (MJD) and fluences
-        let mut timestamps: Vec<f64> = bursts
-            .iter()
-            .filter(|b| !b.mjd_400.is_nan() && b.mjd_400 > 0.0)
-            .map(|b| b.mjd_400)
-            .collect();
-
-        timestamps.sort_by(|a: &f64, b: &f64| a.partial_cmp(b).unwrap());
-
+        let timestamps: Vec<f64> = bursts.iter().map(|b| b.mjd_400).collect();
         if timestamps.len() < 3 {
             continue;
         }
-
-        let fluences: Vec<f64> = bursts
+        let fluences: Vec<Option<f64>> = bursts
             .iter()
-            .filter(|b| !b.mjd_400.is_nan() && b.mjd_400 > 0.0)
-            .map(|b| {
-                if b.fluence > 0.0 && !b.fluence.is_nan() {
-                    b.fluence
-                } else {
-                    1.0 // Default fluence if missing
-                }
-            })
+            .map(|b| (b.fluence > 0.0).then_some(b.fluence))
             .collect();
 
         let result = analyze_temporal_cascade(
@@ -163,10 +162,13 @@ fn main() {
             &format!("{:.4}", result.null_fraction_mean),
             &format!("{:.4}", result.p_value),
             &format!("{:?}", result.verdict),
+            &result.n_points.to_string(),
         ])
         .unwrap();
 
-        n_analyzed += 1;
+        if result.verdict != Verdict::Uncertain {
+            n_analyzed += 1;
+        }
 
         match result.verdict {
             Verdict::Pass => {
