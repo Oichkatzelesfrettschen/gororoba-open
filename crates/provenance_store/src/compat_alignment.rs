@@ -142,6 +142,8 @@ mod tests {
         assert!(cached(&store, "C-4")?.is_empty());
         assert_eq!(store.render_control_plane_compat_outputs()?.claims, before);
         assert_eq!(store.table_row_count("claim_revisions")?, 2);
+        assert!(store.align_claim_compat_texts(" ", "no actor").is_err());
+        assert!(store.align_claim_compat_texts("worker", "").is_err());
         assert!(
             store
                 .align_claim_compat_texts("worker", "again")?
@@ -158,6 +160,9 @@ mod tests {
         let row = cached(&store, "C-3")?;
         assert_eq!(row["status_note"].as_str(), Some("measured"));
         assert_eq!(row["formal_proof"].as_str(), Some("pending"));
+        // a touch writes no column and still repairs a stale copy
+        store.claim_update_status_note("C-1", "new note", "worker", None)?;
+        assert_eq!(cached(&store, "C-1")?["status"].as_str(), Some("Refuted"));
         Ok(())
     }
 

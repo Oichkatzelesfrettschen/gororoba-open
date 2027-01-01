@@ -35,9 +35,9 @@ const MIN_EIGENVALUES: usize = 30;
 /// Classification of spacing statistics.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SpacingVerdict {
-    /// Degenerate integrable: super-Poisson statistics from exact algebraic
-    /// symmetries forcing massive eigenvalue degeneracies (variance >> 1.0).
-    /// Hallmark of deterministic, highly symmetric graphs (Ramanujan-like).
+    /// Most spacings are zero, so the normalized variance is far above 1. Repeated
+    /// eigenvalues alone produce this verdict: L levels on two values have variance
+    /// L - 2 on any graph, and it says nothing about integrability or expansion.
     DegenerateIntegrable,
     /// Poisson-like: integrable, no level repulsion (q < 0.3, variance ~ 1.0).
     Poisson,
@@ -343,9 +343,8 @@ pub fn fit_brody_parameter(spacings: &[f64]) -> f64 {
 
 /// Classify spacing statistics from Brody parameter and normalized variance.
 ///
-/// Super-Poisson (variance >> 1.0) indicates exact algebraic degeneracies
-/// producing many zero spacings with intermittent large gaps. This is
-/// distinct from generic Poisson integrability (variance ~ 1.0).
+/// A variance far above 1 means many zero spacings beside a few large gaps, which
+/// repeated eigenvalues produce. It lies outside the range of the Brody family.
 fn classify_verdict(q: f64, normalized_variance: f64) -> SpacingVerdict {
     if q < 0.3 && normalized_variance > SUPER_POISSON_VARIANCE_THRESHOLD {
         SpacingVerdict::DegenerateIntegrable
@@ -876,7 +875,7 @@ mod tests {
         assert!(q < 0.15, "Poisson sample should give q < 0.15, got {q}");
     }
 
-    /// N levels on two values have N - 2 zero spacings and one spacing of the full range, so the
+    /// N levels on two values (N >= 4) have N - 2 zero spacings and one spacing of the full range, so the
     /// normalized variance is N - 2 whatever the graph is, and q = 0 is the end of the fit's range.
     #[test]
     fn brody_fit_cannot_tell_wide_spacing_sets_apart() {

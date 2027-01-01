@@ -1120,7 +1120,7 @@ path_refs = [
     "proofs/verified/C931_OrthoplexHeatKernel.v",
     "proofs/verified/C932_OrthoplexThawing.v",
 ]
-line_count = 378
+line_count = 416
 body_markdown = '''
 # Spectra of the Cayley-Dickson Zero-Divisor Graphs
 
@@ -1141,13 +1141,13 @@ orthoplex heat kernel is refuted by supernova data (C-932).
 What stands:
 
 1. The densest component is K_{2,2,...,2}, with an exact heat kernel (C-931).
-2. The spectral dimension d_s(t) of one component rises to one peak and falls
-   to 0 without a plateau (C-922), so the 2 -> 4 flow of Calcagni does not come
-   from one component (C-923 refuted).
+2. The spectral dimension d_s(t) of the densest component rises to one peak and
+   falls to 0 without a plateau (C-922), so the 2 -> 4 flow of Calcagni does not
+   come from that component (C-923 refuted). The sparser components are unmeasured.
 3. The binary entropy bridge has the ceiling ln(2)/(pi*sqrt(3)) for every input
    (C-928) and selects no Immirzi branch (C-925 refuted).
-4. The least gap ratio over the components of one N is 2/n for N = 32 to 256
-   (Section 4), so the graphs of one N are no expander family.
+4. The least gap ratio over the components of one N is 2/n for every N >= 32
+   (proof in Section 4), so the sparse components form no expander family.
 
 ## 1. Spectral Dimension: No Plateau (C-922, C-923)
 
@@ -1180,10 +1180,10 @@ component has the two positive Laplacian levels n - 2 and n, whose ratio tends t
 
 ### Consequence (C-923 FALSIFIED)
 
-The Calcagni 2 -> 4 spectral dimension flow does NOT emerge from individual
-cross-assessor ZD components. If this flow exists in CD algebras, it must arise
-from a hierarchical structure connecting components ACROSS dimensions (the
-doubling construction as an RG step), not from any single component.
+The Calcagni 2 -> 4 spectral dimension flow does not emerge from the densest
+cross-assessor component at any N measured. The sparser components and a graph
+that connects components across dimensions (the doubling construction as an RG
+step) are the places left to look.
 
 ## 2. Associator Entropy (C-924 refuted, C-927 provisional)
 
@@ -1284,8 +1284,46 @@ degree:
 
 The least ratio halves with each doubling. An expander family needs a constant
 lower bound at bounded degree; here the bound falls as 1/n and the largest degree
-grows as n - 2. The half-degree rule is measured for N <= 256. A proof for every N
-is open, and one class with another lambda_2 refutes it.
+grows as n - 2.
+
+### Proof of the Half-Degree Rule for Every N = 2^m >= 32
+
+Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its
+nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let S be
+the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal
+zero-product condition of i and k, pushed through one doubling, reads
+
+    S(i,k) S(i',k') S(i,k') S(i',k) = -1,    k not in {i, i'}.
+
+It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes
+with equal neighbors, and the class is a reduced graph G_N(s) on q - 1 pairs {i, i'}
+with each pair replaced by two nonadjacent nodes.
+
+Push the condition through one more doubling, from h to q, with S(s,k) S(s,s XOR k) = -1
+(left alternativity on basis elements). With + for the join, K_r for the complete
+graph on r nodes, and H[K_2] for H with each node replaced by two adjacent ones:
+
+- G_16(s) = K_3, and G_N(q) = K_{q-1};
+- G_N(s) = K_1 + G_{N/2}(s)[K_2] for s < q;
+- G_N(q + r) = K_1 + (complement of G_{N/2}(r))[K_2] for 1 <= r < q.
+
+Every G_N(s) has a node joined to all others, so the class is a join and lambda_max = n.
+A class whose label never takes the third rule at a level N >= 32 is complete
+multipartite: these are s <= 8 and the powers of two. For any other label, the third rule
+gives K_u + D with u = 1, where D is disconnected, has least degree 1 and q - 2 >= 6
+nodes. The second rule sends K_u + D to K_{2u+1} + D[K_2], which keeps D disconnected,
+its least degree equal to the new u and its size above it. After t such steps u = 2^(t+1) - 1, with t the count of
+leading zeros of s written in m - 1 bits.
+
+With each pair split, the class is the join of a cocktail-party graph on 2u nodes and a
+disconnected graph R of least degree 2u on more than 2u nodes. In a join, a vector that is
+constant on the parts of R and sums to zero has the eigenvalue 2u, and no positive
+eigenvalue is smaller. So lambda_2 = 2u, while the least degree is 2u + 2u. The labels
+s > q that are not powers of two have u = 1 and the ratio 2/n.
+
+A test compares the closed form with the computed spectra for N = 32 to 128, and a separate
+program that builds the sign table by doubling finds it in all 498 classes of N = 16 to 512.
+The proof is on paper; no proof assistant has checked it.
 
 ## 5. Level Statistics (C-929 and C-930 refuted)
 
@@ -1420,8 +1458,8 @@ The following theorems are candidates for kernel-checked Rocq proofs:
    Proof: any two antipodal vertices share a common neighbor.
 
 3. **Gap ratio**: (2k - 2)/(2k) on K_{2,...,2}, and 2/n on m octahedra that share
-   one axis (n = 4m + 2, m >= 2). The half-degree rule of Section 4 is the open
-   general statement.
+   one axis (n = 4m + 2, m >= 2). The recursion and the half-degree rule of
+   Section 4 are the general statement.
 
 4. **Immirzi ceiling**: gamma_max = ln(2)/(pi*sqrt(3)). Proof: calculus
    maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p=1/2.

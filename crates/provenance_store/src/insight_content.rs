@@ -2,6 +2,7 @@
 use super::entity_revisions::refuse_untyped_insight_update;
 use super::*;
 use serde::{Deserialize, Serialize};
+use text_policy::ensure_clean_text;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -44,6 +45,7 @@ impl ProvenanceStore {
                         && !matches!(character, '\n' | '\r' | '\t')),
                 "{name} contains a prohibited control character"
             );
+            ensure_clean_text(value, name)?;
         }
         anyhow::ensure!(
             description.is_some() || spec.expected_description.is_none(),
@@ -70,6 +72,12 @@ impl ProvenanceStore {
         anyhow::ensure!(
             title == spec.expected_title && stored == spec.expected_description,
             "stale insight content prestate for {}",
+            spec.insight_id
+        );
+        let cached_title = document.get("title").and_then(|value| value.as_str());
+        anyhow::ensure!(
+            cached_title.is_none_or(|cached| cached == title),
+            "the cached title of {} differs from its column",
             spec.insight_id
         );
         if !compat.trim().is_empty() {
@@ -168,6 +176,50 @@ mod tests {
                 .is_err()
         );
         assert_eq!(store.table_row_count("insight_revisions")?, 2);
+        Ok(())
+    }
+
+    #[test]
+    fn a_kept_title_is_a_touch_and_a_stale_description_is_refused() -> Result<()> {
+        let (mut store, mut spec) = fixture()?;
+        spec.title = spec.expected_title.clone();
+        let mut stale = spec.clone();
+        stale.expected_description = Some("text of another day".into());
+        for refused in [
+            store.correct_insight_content(&stale, "investigator", "stale description"),
+            store.correct_insight_content(&spec, " ", "no actor"),
+            store.correct_insight_content(&spec, "investigator", ""),
+        ] {
+            assert!(refused.is_err());
+        }
+        store.correct_insight_content(&spec, "investigator", "description alone")?;
+        let operations: Vec<(String, String)> = store
+            .conn
+            .prepare("SELECT field_name,operation FROM insight_revisions ORDER BY rowid")?
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+            .collect::<rusqlite::Result<_>>()?;
+        assert_eq!(
+            operations,
+            [
+                ("title".into(), "touch".into()),
+                ("description".into(), "update".into())
+            ]
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn correction_refuses_a_cached_title_that_left_its_column() -> Result<()> {
+        let (mut store, spec) = fixture()?;
+        store.conn.execute(
+            "UPDATE insights SET compat_toml_text=replace(compat_toml_text,'old title','third title')",
+            [],
+        )?;
+        let refused = store
+            .correct_insight_content(&spec, "investigator", "refuted claim")
+            .unwrap_err();
+        assert!(refused.to_string().contains("cached title"));
+        assert_eq!(store.table_row_count("insight_revisions")?, 0);
         Ok(())
     }
 

@@ -6,9 +6,9 @@
 //!
 //! # Physics
 //!
-//! The ZD graph components discovered in Cayley-Dickson algebras at dimension N
-//! have K_{2,2,...,2} topology with k = N/4 - 1 parts of size 2, giving n = 2k
-//! vertices. The Laplacian eigenvalues (L = D - A, degree = 2(k-1)) are:
+//! The densest zero-divisor graph components of the Cayley-Dickson algebra of
+//! dimension N are K_{2,2,...,2} with k = N/4 - 1 parts of size 2, giving n = 2k
+//! vertices; from N = 32 on, sparser components exist beside them. The Laplacian eigenvalues (L = D - A, degree = 2(k-1)) are:
 //!
 //! - mu_0 = 0          (multiplicity 1)
 //! - mu_1 = 2(k-1)     (multiplicity k)     -- from adj eigenvalue 0
@@ -31,7 +31,8 @@
 //! the universe expands.
 //!
 //! # References
-//! - Sprint 60 claims C-926, C-929, C-930 (ZD graph topology)
+//! - Claim C-931 (heat kernel of the densest component)
+//! - Claim C-932, refuted: no fit of this w(z) is preferred over Lambda-CDM
 //! - Calcagni (2010), PRL 104, 251301 (spectral dimension in quantum gravity)
 //! - DESI Collaboration (2025), arXiv:2503.14738 (dynamical dark energy)
 

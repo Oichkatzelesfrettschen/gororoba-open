@@ -113,7 +113,7 @@ SPDF/PDS-PPI -> data_core parsers -> OMNI-merged hourly CSV
 | GWTC-3 BH mass multimodality  | C-025       | `src/scripts/gwtc3_*.py`                | Active         |
 | CMB Planck constraints        | --          | `crates/cosmology_core/`                | Active         |
 | Orthoplex heat kernel         | C-931       | --                                      | Verified       |
-| Dark energy EOS (orthoplex)   | C-932       | --                                      | Verified/Toy   |
+| Dark energy EOS (orthoplex)   | C-932       | --                                      | Refuted        |
 
 **Exceptional cosmology status:**
 

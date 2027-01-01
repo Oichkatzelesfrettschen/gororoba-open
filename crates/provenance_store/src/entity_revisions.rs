@@ -72,9 +72,9 @@ impl ProvenanceStore {
                 "UPDATE claims SET status_note = ?2 WHERE id = ?1",
                 params![id, new_note],
             )?;
-            compat_alignment::align_claim_compat(&tx, id)?;
             "update"
         };
+        compat_alignment::align_claim_compat(&tx, id)?;
         tx.execute(
             "INSERT INTO claim_revisions
              (claim_id, field_name, prev_value_sha256, new_value_sha256,
@@ -348,11 +348,11 @@ impl ProvenanceStore {
             "touch"
         } else {
             tx.execute(&update_sql, params![id, new_value])?;
-            if table == "claims" {
-                compat_alignment::align_claim_compat(tx, id)?;
-            }
             "update"
         };
+        if table == "claims" {
+            compat_alignment::align_claim_compat(tx, id)?;
+        }
         tx.execute(
             &insert_sql,
             params![

@@ -2332,6 +2332,9 @@ predecessor_relation_kind = "narrows"
                 cached.get("status_note").and_then(toml::Value::as_str),
                 note
             );
+            let source = store.claim_by_id("C-1")?.context("source claim row")?;
+            let cached: toml::Value = toml::from_str(&source.compat_toml_text)?;
+            assert_eq!(cached["status"].as_str(), Some(source.status.as_str()));
 
             let export = crate::compat_render::render_claims_registry(&store.list_claims()?);
             let export: toml::Value = toml::from_str(&export)?;

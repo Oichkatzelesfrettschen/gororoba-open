@@ -65,7 +65,7 @@ fn main() {
                 );
             }
             SpacingVerdict::DegenerateIntegrable => {
-                println!("  dim=128: DegenerateIntegrable. Massive degeneracies dominate.");
+                println!("  dim=128: repeated eigenvalues; the spacing statistics are undefined here.");
             }
         }
     }

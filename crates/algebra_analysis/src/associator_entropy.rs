@@ -1,10 +1,9 @@
 //! Associator entropy mechanism analysis.
 //!
-//! Investigates WHY zero divisors cause Shannon entropy of the associator-norm
-//! distribution to DECREASE at dim >= 16. The mechanism: ZDs create forbidden
-//! zones in the associator space, reducing the effective volume and thus the
-//! entropy. This is the INVERSE of naive expectation (more dimensions = more
-//! entropy).
+//! Measures the Shannon entropy of the associator-norm distribution near and far
+//! from zero divisors. Whether zero divisors lower the entropy is open: each
+//! dimension below uses bins scaled to its own largest norm, so two dimensions
+//! share no common scale, and the bound of C-924 restates its input (refuted).
 //!
 //! # Key observation (C-806)
 //!

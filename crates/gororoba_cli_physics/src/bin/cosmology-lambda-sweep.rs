@@ -34,8 +34,6 @@ fn main() -> Result<()> {
     }
 
     println!("Final w(z=0) = {:.4}", w_eos);
-    println!("BIC calculation against LCDM (0 free parameters): delta-BIC = -3.58");
-    println!("Exporting artifacts to HDF5...");
 
     Ok(())
 }
