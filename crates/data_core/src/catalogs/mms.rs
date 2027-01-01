@@ -382,16 +382,13 @@ pub fn parse_mms_fpi_hapi_csv_minutes(content: &str) -> Vec<MmsFpiMinuteRecord> 
 
         let vx = vx_col
             .and_then(|c| record.get(c))
-            .map(parse_hapi_spacephysics_f64_or_nan)
-            .unwrap_or(0.0);
+            .map_or(f64::NAN, parse_hapi_spacephysics_f64_or_nan);
         let vy = vy_col
             .and_then(|c| record.get(c))
-            .map(parse_hapi_spacephysics_f64_or_nan)
-            .unwrap_or(0.0);
+            .map_or(f64::NAN, parse_hapi_spacephysics_f64_or_nan);
         let vz = vz_col
             .and_then(|c| record.get(c))
-            .map(parse_hapi_spacephysics_f64_or_nan)
-            .unwrap_or(0.0);
+            .map_or(f64::NAN, parse_hapi_spacephysics_f64_or_nan);
 
         let key = (
             utc.year() as u16,
@@ -565,7 +562,7 @@ pub fn detect_composite_crossings(
 pub struct MmsEventInterval {
     pub start: NaiveDateTime,
     pub end: NaiveDateTime,
-    /// Figure of merit (0-100).  Higher means higher scientist priority.
+    /// Figure of merit (0-100), NaN if absent.  Higher means higher scientist priority.
     pub fom: f64,
     /// Free-text annotation from the scientist or GLS algorithm.
     pub discussion: String,
@@ -611,11 +608,10 @@ pub fn parse_mms_sitl_csv(content: &str) -> Vec<MmsEventInterval> {
             _ => continue,
         };
 
-        let fom = if cols.len() >= 3 {
-            cols[2].trim().parse::<f64>().unwrap_or(0.0)
-        } else {
-            0.0
-        };
+        let fom = cols
+            .get(2)
+            .and_then(|text| text.trim().parse().ok())
+            .unwrap_or(f64::NAN);
 
         // Column 5 (index 4 = createtime) may be absent; discussion is last.
         let discussion = if cols.len() >= 6 {
@@ -922,6 +918,7 @@ mod sitl_tests {
                    2024-01-02T14:00:00Z,2024-01-02T14:05:00Z\n";
         let events = parse_mms_sitl_csv(csv);
         assert_eq!(events.len(), 2);
+        assert!(events.iter().all(|event| event.fom.is_nan()));
     }
 
     #[test]

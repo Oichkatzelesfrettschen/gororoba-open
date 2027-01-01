@@ -44,7 +44,7 @@ status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-31"
 where_stated = "`docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md`, `docs/SEDENION_FIELD_THEORY.md`"
-verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; C028 proves octonion embedding closure. Full group: gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, gives Aut(S) isomorphic to Aut(O) x S3. The basis map from cd_multiply to the tower is e_p to e_p, tested on all 256 basis pairs in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs. The same file tests that Brown's order-3 map psi is an automorphism and that the reflection e_8 -> -e_8 fixes the octonion span O and swaps psi(O) with psi^2(O), so S3 permutes O, psi(O) and psi^2(O). Open: Aut(O) as the Lie group G2. Supersedes C-1471."
+verification_rule = "Kernel-checked via Rocq 9.1: proofs/verified/C028_SedenionAutGroup.v | Proof scope per the gororoba-math claims ledger at commit a62384f64: partial; C028 proves octonion embedding closure. Full group: gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, gives Aut(S) isomorphic to Aut(O) x S3. The basis map from cd_multiply to the tower is e_p to e_p, tested on all 256 basis pairs in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs. The same file tests that Brown's order-3 map psi is an automorphism and that the map epsilon, a + b e_8 -> a - b e_8, fixes the octonion span O and swaps psi(O) with psi^2(O), so S3 permutes O, psi(O) and psi^2(O). Open: Aut(O) as the Lie group G2, which the G2 factor of this row needs. Supersedes C-1471."
 where_stated_refs = ["SEDENION_FIELD_THEORY.md", "docs/SEDENION_FIELD_THEORY.md", "docs/convos/pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md", "pdf_extract_3f6ee1e837d1_sedenion_valued_field_theories_action_principles_and_challenges.md"]
 verification_refs = ["crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs", "lean/GororobaMath/CayleyDickson/EakinSathaye.lean", "proofs/verified/C028_SedenionAutGroup.v", "sedenion_automorphisms.rs"]
 cross_refs = []
@@ -2917,6 +2917,20 @@ where_stated = "crates/optics_core/src/sfwm_source.rs::source_amplitudes,source_
 verification_rule = "Verification: All component reference gates and omission controls pass, abs(ratio-0.0477442355934858)<1e-14 and nominal ratio<0.05: verify nominal implementation conformance only.. Revision: A source-identity correction changes susceptibility, refractive index, wavelength or signed mismatch: preserve nominal evidence and register the corrected input scope.. Abandonment: An independently validated implementation yields nominal ratio>=0.05: abandon the nominal five-percent assertion for those fixed inputs.. Inconclusive: An admitted source-input envelope crosses 0.05: physical threshold robustness remains provisional.; Missing sample identity or reference provenance blocks physical source-reproduction promotion even when implementation tests pass."
 where_stated_refs = ["crates/optics_core/src/sfwm_source.rs", "crates/optics_core/tests/test_sfwm_source_reference.rs", "data/output/audit/2026-08-04/sfwm-p2c1-results/independent-mpmath-fixtures.csv", "independent-mpmath-fixtures.csv", "sfwm_source.rs", "test_sfwm_source_reference.rs"]
 verification_refs = []
+cross_refs = []
+
+[[atom]]
+id = "CLA-1543"
+claim_id = "C-846"
+statement = "Hadron v2/eccentricity vs d(ln R_AA)/d(ln pT) linear relation yields beta_hadrons = 0.94 +/- 0.15."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = ""
+where_stated = "crates/qgp_scaling/src/v2_relation.rs (fit_v2_relation, test_v2_relation_recovery_origin)"
+verification_rule = "beta = 0.021 +- 0.006 came from the statistical errors of v2, read as v2. With the columns read by name the same command gives -0.481 above 5 GeV, 0.796 above 6 and 0.607 above 10. The source makes another fit. See data/output/audit/claims-without-tests/README.txt."
+where_stated_refs = ["crates/qgp_scaling/src/v2_relation.rs", "v2_relation.rs"]
+verification_refs = ["README.txt", "data/output/audit/claims-without-tests/README.txt"]
 cross_refs = []
 
 [[atom]]

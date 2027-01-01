@@ -60,12 +60,22 @@ pub fn parse_hapi_spacephysics_f64_or_nan(s: &str) -> f64 {
     }
 }
 
-/// Parse a trimmed string to `f64`, returning 0.0 for unparseable values.
-///
-/// Used by GWTC parser where missing numeric fields default to zero
-/// (mass, spin, distance columns in GWOSC CSV).
-pub fn parse_f64_or_zero(s: &str) -> f64 {
-    s.trim().parse::<f64>().unwrap_or(0.0)
+/// Parse one field of a CSV record. An absent or unreadable field, or a number that is not finite, is an error.
+pub fn csv_field<T: std::str::FromStr>(
+    record: &csv::StringRecord,
+    column: usize,
+) -> Result<T, String> {
+    let line = record
+        .position()
+        .map_or(String::new(), |p| format!("line {}: ", p.line()));
+    let text = record
+        .get(column)
+        .ok_or_else(|| format!("{line}no column {column}"))?
+        .trim();
+    text.parse()
+        .ok()
+        .filter(|_| !text.parse::<f64>().is_ok_and(|number| !number.is_finite()))
+        .ok_or_else(|| format!("{line}column {column} holds {text:?}"))
 }
 
 fn sexagesimal_tokens(s: &str) -> Vec<f64> {
@@ -196,10 +206,12 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_f64_or_zero() {
-        assert!((parse_f64_or_zero("1.234") - 1.234).abs() < 1e-12);
-        assert!((parse_f64_or_zero("") - 0.0).abs() < 1e-12);
-        assert!((parse_f64_or_zero("abc") - 0.0).abs() < 1e-12);
+    fn test_csv_field_rejects_absent_and_unreadable() {
+        let record = csv::StringRecord::from(vec!["1.5", "", "n/a", "NaN", "inf"]);
+        assert_eq!(csv_field::<f64>(&record, 0), Ok(1.5));
+        for column in 1..6 {
+            assert!(csv_field::<f64>(&record, column).is_err());
+        }
     }
 
     #[test]

@@ -909,8 +909,8 @@ trivially.
 
 **C-846** (Hadron v2 Linear Relation):
 
-- beta_hadrons = 0.021, R^2 = -0.94
-- R^2 < 0 means the linear model is WORSE than a constant
+- beta_hadrons = 0.021 came from the statistical errors of v2, read as v2, and refutes nothing
+- With v2 itself beta follows the cut: -0.48 above 5 GeV, 0.61 above 10 GeV; the claim is Provisional
 
 **C-1103** (ETA_WAKE Gravitational Focusing):
 
