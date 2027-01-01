@@ -6,8 +6,7 @@ status: active
 
 # CI validation
 
-Root `AGENTS.md` states that GitHub Actions or a gate host owns repository
-validation. This document carries the hosted-job policies and the audit-lane table.
+Root `AGENTS.md` states where repository validation runs. This document carries the hosted-job policies and the audit-lane table.
 
 ## Hosted CPU policy and failure collection
 
