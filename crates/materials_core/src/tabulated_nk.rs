@@ -917,7 +917,7 @@ mod tests {
     }
 
     /// Lambrecht and Reynaud, Eur. Phys. J. D 8, 309 (2000), give 0.55 for the energy of gold at 100 nm and T = 0.
-    /// Other data and fits of gold move it by some percent, 300 K by one.
+    /// Other data and fits of gold lower it by some percent, and 300 K by one more.
     fn check_gold_eta_at_100_nm(energy: f64) {
         let eta = energy / crate::casimir_energy_ideal(100e-9);
         assert!((eta - 0.55).abs() < 0.06, "eta of gold is {eta}");

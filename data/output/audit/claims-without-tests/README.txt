@@ -91,4 +91,5 @@ with its own prediction, holds 0.79 for the force there where the one of 2000 ho
 
 casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a second copy of the sum with the same missing
 factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
-C-749 and C-756 state the sign of that energy and a ratio of two of them, which the factor leaves; they stay as they are.
+C-756 states the sign of that energy and a ratio of two of them, which the factor leaves. C-749 named a bound of 1 percent of
+the ideal energy that no test held; it states the value now.

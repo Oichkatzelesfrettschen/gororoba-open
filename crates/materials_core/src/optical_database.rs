@@ -1464,6 +1464,7 @@ pub(crate) fn lifshitz_energy(
     epsilon: impl Fn(f64) -> (f64, f64),
 ) -> f64 {
     assert!(temperature_k > 0.0, "the Matsubara sum needs T > 0");
+    assert!(separation_m > 0.0, "the plates need a gap");
     let (n_matsubara, n_gauss) = orders;
     let k_b_t_si = K_B_EV * temperature_k * E_CHARGE; // J
     let global_pref = k_b_t_si / (2.0 * PI);
@@ -4029,7 +4030,14 @@ mod tests {
         }
     }
 
-    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Gold is static there for TM and transparent for TE,
+    /// The series of a finite static permittivity against Li_3(1/2).
+    #[test]
+    fn test_casimir_zero_mode_of_a_dielectric() {
+        let trilogarithm = 0.537_213_193_608_040_2;
+        assert!((static_tm_zero_mode_integral(0.5) + trilogarithm).abs() < 1e-14);
+    }
+
+    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Gold is static there for TM, and TE adds 3e-4,
     /// so this term is twice the zero-frequency one with its weight of one half.
     #[test]
     fn test_casimir_energy_at_low_temperature() {
