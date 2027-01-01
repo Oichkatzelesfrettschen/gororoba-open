@@ -1,0 +1,47 @@
+Findings and dispositions
+
+Fixed
+- The reindex wrote claims, and its restore of preserved values wrote
+  formal_proof and status_note, outside the alignment. index_control_plane
+  aligns every claim after the restore; a test drops the key from the mirror.
+- A touch left a stale cached body. Both touch branches align.
+- correct-content compared no cached title and took unclean text. Both are
+  refused, each with a test (an emoji and a bidirectional override).
+- A second control-character check repeated text_policy. It is gone.
+- Mutants passed the tests: the source claim after a transition, a touch, a
+  title alone, a blank actor, a cached value that is no text. Each has a test.
+- The status note of I-102 pointed at text that the correction removed.
+- Other text argued for refuted claims: docs/NAVIGATOR.md,
+  cosmology-lambda-sweep.rs, quantum_chaos.rs, routon_chaos_crucible.rs,
+  orthoplex_diffusion.rs, associator_entropy.rs, insight I-103, and in
+  verified_core axiomatic_gates.rs and the monograph files theses.rs,
+  immirzi_derivation_deep.rs, mathematics.rs and tensor_holography.rs.
+- The half-degree rule was called open. One reader gave a proof from the
+  doubling rule; the narrative now holds it for every N = 2^m >= 32.
+- The first text of the proof stated the recursion without its derivation and
+  used a size bound that did not reach the least degree. It now derives the
+  three rules from the doubling formulas and uses that a disconnected graph of
+  least degree d has at least 2d + 2 nodes.
+
+Accepted
+- expected_title and expected_description are not checked for unclean text,
+  since they must equal stored text, which may predate the rule.
+- control_plane_runs gains one row for each export, a record of the run.
+- C-932 keeps its proof file, which proves properties of the formula and not
+  its fit to data; the narrative says so.
+- A mutant that aligns only restored claims in the reindex passes the tests.
+- backfill_claim_compat_from_snapshot fills an empty body without alignment;
+  the reindex and claim align-compat-text repair such a row.
+
+Left as they are
+- registry/project.toml (sprint log), docs/latex/arxiv (submitted copy),
+  registry/markdown_export, reports/ and data/output/audit (dated records), and
+  docs_theory_cayley_dickson_integrable_expanders.rs (static snapshot).
+- The statement of a refuted claim stays as written; its row carries REFUTED.
+
+Independent recomputations
+- DeepSeek: the closed form in all 498 classes of N = 16 to 512.
+- Andorra: the 243 rows of cd_motif_components_*d.csv, the three recursion
+  rules at h = 32 to 256, and the table comparison of the two databases.
+- The author: the three rules with their node correspondence for all 498
+  labels, on a sign table built from the doubling formulas of the proof.
