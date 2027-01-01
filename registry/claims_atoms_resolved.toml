@@ -591,6 +591,20 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
+id = "CLA-0050"
+claim_id = "C-050"
+statement = "Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence)."
+status_token = "CLOSED_SOURCE_INSUFFICIENT"
+status_detail = "Closed/Source-Insufficient"
+hypothesis_class = "closed_claim"
+last_verified = "2026-02-04"
+where_stated = "`docs/archive/reviews/recovered-claim-evidence/README.txt`"
+verification_rule = ""
+where_stated_refs = ["README.txt", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
+verification_refs = []
+cross_refs = []
+
+[[atom]]
 id = "CLA-0051"
 claim_id = "C-051"
 statement = "A Pareto frontier exists for Spaceplates trading Compression (R) vs Bandwidth (B) vs Angle."
@@ -755,6 +769,20 @@ last_verified = "2026-02-06"
 where_stated = "`crates/data_core/src/catalogs/fermi_gbm.rs`"
 verification_rule = ""
 where_stated_refs = ["crates/data_core/src/catalogs/fermi_gbm.rs", "fermi_gbm.rs"]
+verification_refs = []
+cross_refs = []
+
+[[atom]]
+id = "CLA-0065"
+claim_id = "C-065"
+statement = "CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated."
+status_token = "CLOSED_SOURCE_INSUFFICIENT"
+status_detail = "Closed/Source-Insufficient"
+hypothesis_class = "closed_claim"
+last_verified = "2026-01-31"
+where_stated = "`reports/claims_falsification_campaign.toml`"
+verification_rule = ""
+where_stated_refs = ["claims_falsification_campaign.toml", "reports/claims_falsification_campaign.toml"]
 verification_refs = []
 cross_refs = []
 

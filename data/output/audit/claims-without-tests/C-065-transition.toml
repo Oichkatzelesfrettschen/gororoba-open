@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2027-01-01T01:51:56Z"
+transition_key = "c-065-no-source"
+source_claim_id = "C-065"
+expected_prior_status = "Provisional"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Open what the claim cites. Observed: its number in a list or a note, and no statement, table or test."
+proposed_claim_status = "Closed/Source-Insufficient"
+rationale = "The two fetch scripts and their tests left the repository; no spectrum and no reader for one is in it."
+unresolved_assumptions = ["The removed files may have held the evidence; they were not restored."]
+actor = "registry-review"
+reason = "Close a claim whose sources left the repository."
+expected_source_state_sha256 = "e6b982cc01fbe0e8c981c9a4f6c8c406df0a7afec1ef21dc6122f530886404c0"
+expected_claim_id_max = 1837

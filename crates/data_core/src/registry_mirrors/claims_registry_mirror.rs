@@ -402,7 +402,7 @@
 //!
 //! ## C-050
 //!
-//! - Status: `Provisional`
+//! - Status: `Closed/Source-Insufficient`
 //! - Last verified: 2026-02-04
 //! - Statement: Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence).
 //! - Where stated: `docs/archive/reviews/recovered-claim-evidence/README.txt`
@@ -522,7 +522,7 @@
 //!
 //! ## C-065
 //!
-//! - Status: `Provisional`
+//! - Status: `Closed/Source-Insufficient`
 //! - Last verified: 2026-01-31
 //! - Statement: CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated.
 //! - Where stated: `reports/claims_falsification_campaign.toml`

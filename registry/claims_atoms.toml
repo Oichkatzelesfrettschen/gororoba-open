@@ -106,20 +106,6 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-0050"
-claim_id = "C-050"
-statement = "Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence)."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "toy_model"
-last_verified = "2026-02-04"
-where_stated = "`docs/archive/reviews/recovered-claim-evidence/README.txt`"
-verification_rule = ""
-where_stated_refs = ["README.txt", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
 id = "CLA-0052"
 claim_id = "C-052"
 statement = "MERA (Multi-scale Entanglement Renormalization) circuit produces logarithmic entropy scaling S ~ log(L)."
@@ -144,20 +130,6 @@ last_verified = "2026-01-31"
 where_stated = "`crates/lattice_filtration/src/lepton_ratio.rs` (test_pdg_constants_positive, test_pdg_ratios_consistent)"
 verification_rule = ""
 where_stated_refs = ["crates/lattice_filtration/src/lepton_ratio.rs", "lepton_ratio.rs"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
-id = "CLA-0065"
-claim_id = "C-065"
-statement = "CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "research_claim"
-last_verified = "2026-01-31"
-where_stated = "`reports/claims_falsification_campaign.toml`"
-verification_rule = ""
-where_stated_refs = ["claims_falsification_campaign.toml", "reports/claims_falsification_campaign.toml"]
 verification_refs = []
 cross_refs = []
 
