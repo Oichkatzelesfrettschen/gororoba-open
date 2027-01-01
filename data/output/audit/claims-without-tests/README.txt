@@ -188,8 +188,8 @@ and one change of the burst rate is seen at least as often, so a small p-value w
 written before the run: 0 to 4 sources at or below 0.05, 6 or more as the falsifier.
 
 Observed: 3 of 34 (chance: 1.7). The smallest is 0.003 for FRB20220912A, 373 bursts, about 0.10 after a correction for 34
-sources. No order beyond chance shows. Most sources have under 20 bursts, where the test sees a cascade less than one time
-in three, so weak structure is not excluded. C-438 stays Provisional. C-438-gap-order.csv holds the sources.
+sources. No order beyond chance shows. Most sources have under 20 bursts. With 17 bursts the test
+sees 17 of 100 simulated cascades, so the short sources exclude little. C-438 stays Provisional. C-438-gap-order.csv holds the sources.
 
 C-437, the CHIME rows
 
