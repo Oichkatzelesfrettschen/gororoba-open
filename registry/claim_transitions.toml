@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 358
+event_count = 359
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7600,4 +7600,23 @@ actor = "registry-review"
 reason = "Close a claim whose sources left the repository."
 transition_timestamp = "2027-01-01T01:51:56Z"
 transition_spec_sha256 = "a43f52dc13fe732eb3fdaf2366371a4bc5808bd5925d3d576b161e0a896030eb"
+successors = []
+
+[[transition]]
+event_id = 359
+transition_key = "c-438-test-without-null"
+source_claim_id = "C-438"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Permute the fluences against the waiting times, with one burst per event and no value for a missing fluence. Observed: 1 of 34 sources with p below 0.05, where chance gives 1.7; 3 of 40 with the sub-bursts kept."
+rationale = "The former null sorted the shuffled times again and so held the data; its p-values are 1/201 or 1 for all 40 sources. Against fluences permuted over the waiting times no more sources pass than by chance, and that test cannot see a hierarchy of the times alone."
+unresolved_assumptions = ["No test with a null for the sequence of burst times exists here."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "The test behind the claim had no null."
+transition_timestamp = "2027-01-01T03:42:54Z"
+transition_spec_sha256 = "7475907a88e055983926e5b837ae80d5f486b8ffe5bb32877ee82cbf4530def3"
 successors = []
