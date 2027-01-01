@@ -1,30 +1,28 @@
 //! # Foundations of Non-Associative Geometry
 //!
-//! This section elucidates the algebraic primitives of the project, focusing on
-//! Cayley-Dickson (CD) doubling and the emergence of zero divisors.
+//! ## 1. Cayley-Dickson doubling
 //!
-//! ## 1. Cayley-Dickson Doubling
+//! Let $A$ be an algebra with involution $x \mapsto \bar{x}$. The doubling $A \times A$ has
+//! the product
 //!
-//! Let $A$ be an algebra with involution $x \mapsto \bar{x}$. The CD doubling $A \times A$
-//! defines multiplication as:
+//! $$(a, b)(c, d) = (ac - \gamma \bar{d}b, da + b\bar{c}), \qquad \gamma \in \{-1, 1\}.$$
 //!
-//! $$(a, b)(c, d) = (ac - \gamma \bar{d}b, da + b\bar{c})$$
+//! - C-546 (Verified): every doubling with these signs is non-commutative from dimension 4
+//!   on.
 //!
-//! where $\gamma \in \{-1, 1\}$.
+//! ## 2. Sedenion zero divisors
 //!
-//! ### Theorem: Structural Non-Commutativity
-//! For all dimensions $d \ge 4$, CD algebras are non-commutative independent of $\gamma$.
-//! This is verified computationally across 28 standard signatures (C-546).
+//! At dimension 16 the norm no longer composes, and $xy = 0$ has solutions with
+//! $x, y \ne 0$.
 //!
-//! ## 2. Sedenion Zero Divisors (16D)
+//! - C-003 (Verified): 42 assessors in 7 box-kites organize the primitive zero divisors.
 //!
-//! At 16D, the norm composition law fails: $N(xy) \ne N(x)N(y)$.
-//! This permits zero divisors: $xy = 0$ for $x, y \ne 0$.
+//! ## 3. The ratio of pure to mixed triangles
 //!
-//! ### The 3:1 Universal Theorem
-//! In any sedenion zero-divisor motif, the ratio of pure to mixed triangles
-//! is constrained by the Anti-Diagonal Parity Theorem.
+//! Let $\eta(a,b) = \psi(\mathrm{lo}_a, \mathrm{hi}_b) \oplus \psi(\mathrm{hi}_a, \mathrm{lo}_b)$
+//! for an edge of a zero-divisor graph. A triangle is pure when $\eta$ is constant on its
+//! edges.
 //!
-//! Let $\eta(a,b) = \psi(\text{lo}_a, \text{hi}_b) \oplus \psi(\text{hi}_a, \text{lo}_b)$.
-//! A triangle is pure if $\eta$ is constant across all edges.
-//! The Klein-four invariant $F$ forces a 1:3 combinatorial ratio.
+//! - C-520 (Verified): this parity classifies the triangles.
+//! - C-570 (Verified): the ratio of pure to mixed triangles is 1:3 at every dimension from
+//!   16 to 256, by exhaustive count.

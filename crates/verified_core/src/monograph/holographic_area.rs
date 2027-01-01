@@ -1,44 +1,27 @@
-//! # Holographic Area Quantization and the 42 Eigenvalue
+//! # The Area Spectrum and the Number 42
 //!
-//! This section explores the discrete geometry of space emerging from the
-//! 42-node zero-divisor manifold and its link to the Loop Quantum Gravity (LQG)
-//! area spectrum.
+//! ## Standard results
 //!
-//! ## 1. The LQG Area Spectrum
+//! Loop quantum gravity gives the area of a surface crossed by spin network edges as
 //!
-//! The fundamental prediction of LQG is the quantization of area. The eigenvalues
-//! of the area operator are given by Equation (42) of Rovelli (1996):
+//! $$A = 8\pi\gamma \ell_P^2 \sum_i \sqrt{j_i(j_i+1)}$$
 //!
-//! $$A = 8\pi \gamma l_P^2 \sum_i \sqrt{j_i(j_i+1)}$$
+//! (Rovelli and Smolin 1995). An edge with $j = 6$ contributes $\sqrt{42}$, since
+//! $6 \cdot 7 = 42$.
 //!
-//! ## 2. The $\sqrt{42}$ Area Quantum
+//! In holographic codes a stabilizer code has an area operator that is a multiple of the
+//! identity on each block, so a state-dependent area needs resources outside the
+//! stabilizer formalism (Cao 2023).
 //!
-//! In the project's **42-Node Manifold Invariant**, the zero-divisor manifold is composed of 42
-//! fundamental basis-pair nodes.
+//! ## Registry claims
 //!
-//! Mathematically, if a spin network edge carries a spin of **$j=6$**, the resulting
-//! contribution to the area is:
+//! - C-1331 (Provisional): the number 42 appears in five algebraic contexts of the
+//!   Cayley-Dickson tower. The claim concerns algebra and states no area law.
+//! - C-925 (Refuted): the algebra selects a value of $\gamma$.
 //!
-//! $$\Delta A = 8\pi \gamma l_P^2 \sqrt{6(6+1)} = 8\pi \gamma l_P^2 \sqrt{42}$$
+//! ## Withdrawn
 //!
-//! This numerical coincidence suggests that the 42-node manifold in 16D sedenion
-//! algebra is the algebraic representation of a **$j=6$ spin-network excitation**.
-//!
-//! ## 3. Non-Associative "Magic" and Dynamic Area
-//!
-//! A known "no-go" theorem in holographic quantum error correction (HQEC) states
-//! that pure stabilizer codes (like the Steane code) cannot support a non-trivial
-//! area operator capable of responding to bulk matter (gravitational back-reaction).
-//!
-//! To circumvent this, the code must incorporate **"Quantum Magic"** (non-Clifford gates).
-//!
-//! **The Sedenion Solution:**
-//! The non-associativity of the Sedenion algebra acts as the required "Magic".
-//! The failure of the associator identity $[a, b, c] \neq 0$ breaks the rigid
-//! stabilizer structure, allowing for a dynamic, state-dependent area operator
-//! that satisfies the Ryu-Takayanagi formula.
-//!
-//! | QEC Regime | Area Operator | Physical Analogue |
-//! | :--- | :--- | :--- |
-//! | Associative (Stabilizer) | Trivial (Fixed Area) | Kinematic Background |
-//! | Non-Associative (Sedenion) | Non-Trivial (Dynamic) | General Relativity |
+//! - The 42 assessors as a spin-6 excitation. One number is a count of index pairs and the
+//!   other a product $j(j+1)$.
+//! - Non-associativity as the magic of a quantum code. Operators on a Hilbert space compose
+//!   associatively, so a product that does not associate defines no gate.

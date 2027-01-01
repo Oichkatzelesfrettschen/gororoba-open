@@ -1,41 +1,28 @@
-//! # Casimir Architecture and the Zero-Point Energy
+//! # The Casimir Force Model
 //!
-//! This section explores how the algebraic vacuum interacts with boundary conditions
-//! via the Casimir effect.
+//! ## Method
 //!
-//! ## 1. The Casimir Transistor
+//! `quantum_core::casimir` models a sphere-plate-sphere device after Xu et al. (2022).
+//! For a perfectly conducting sphere of radius $R$ at a distance $d \ll R$ from a plate,
+//! the proximity force approximation gives
 //!
-//! The `quantum_core::casimir` module models a three-terminal sphere-plate-sphere
-//! nano-mechanical transistor (based on Xu et al., 2022).
+//! $$F = -\frac{\pi^3 \hbar c R}{360\, d^3}.$$
 //!
-//! The standard Casimir force arises from the restriction of vacuum fluctuation
-//! modes between conductive boundaries. Under the Proximity Force Approximation (PFA),
-//! the force is proportional to the Casimir coefficient $C = \pi^3 \hbar c / 360$.
+//! `casimir_force_with_corrections` multiplies it by a factor for finite
+//! conductivity and one for temperature.
 //!
-//! ## 2. Algebraic Density of States
+//! ## Registry claims
 //!
-//! If the vacuum is a 16D non-associative Sedenion manifold rather than a standard
-//! $U(1)$ associative field, the density of zero-point states is fundamentally altered.
+//! - C-749 (Verified): tabulated optical data of gold, silver and copper pass through the
+//!   Kramers-Kronig transform to the imaginary frequency axis.
+//! - C-1535 (Closed/Negative-Result): no quadratic Casimir value or dimension of an
+//!   exceptional group matches the tested flux counts. The name is shared; the quantity
+//!   is unrelated to the force.
 //!
-//! Specifically, the 42-node zero-divisor manifold restricts the available spectrum
-//! of fluctuations. The vacuum energy $\frac{1}{2}\hbar\omega$ is "frustrated" by
-//! the $\phi = 3/8$ topological friction.
+//! ## Withdrawn
 //!
-//! ## 3. Predicted Casimir Deviation
-//!
-//! The "Topological Friction" model predicts a subtle, scale-dependent deviation
-//! from the standard Casimir force. As the gap $d$ approaches the characteristic
-//! length scale of the topological box-kites, the non-associative modes decouple
-//! from the electromagnetic boundaries.
-//!
-//! **Prediction:** The Casimir force will exhibit an anomalous weakening at
-//! ultra-short distances, independent of surface roughness or finite conductivity
-//! corrections, reflecting the transition into the dimensionally reduced ($D_{eff}=2$)
-//! Parisi-Sourlas regime.
-//!
-//! ## 4. Falsification Gate
-//!
-//! The `casimir_force_with_corrections` function provides the classical baseline
-//! (Drude, Thermal, finite-size). Any measured nano-mechanical oscillation
-//! (e.g., in the 3-body coupled dynamics) that falls outside these bounds will
-//! serve as empirical evidence for the algebraic suppression of the zero-point field.
+//! - A weakening of the force at short distance caused by sedenion zero divisors. No
+//!   coupling between the algebra and the field modes was given, so the statement
+//!   predicted no number.
+//! - A deviation from the corrected force as evidence for that model. A deviation first
+//!   measures the missing corrections.

@@ -14,6 +14,7 @@ cosmology_core = { path = "../cosmology_core" }
 gororoba_algebra = { path = "../gororoba_algebra" }
 gr_core = { path = "../gr_core" }
 optics_core = { path = "../optics_core" }
+repo_root = { workspace = true }
 
 [lints]
 workspace = true

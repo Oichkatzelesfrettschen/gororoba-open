@@ -1,48 +1,34 @@
-//! # The Imbalance Attractor: Axiomatic Derivation
+//! # Signs on the Sedenion Lines
 //!
-//! This section provides the first-principles derivation of the 3/8 imbalance attractor
-//! observed in the signed graphs of higher-dimensional Cayley-Dickson algebras.
+//! ## 1. Triples with product index zero
 //!
-//! ## 1. Signed Graph Definition
+//! Write $e_i e_j = \psi(i,j)\, e_{i \oplus j}$. The triples $i < j < k$ of imaginary
+//! sedenion indices with $i \oplus j \oplus k = 0$ number $\binom{15}{2}/3 = 35$. They are
+//! the lines of the projective space $PG(3,2)$.
 //!
-//! Let $G = (V, E, \sigma)$ be a signed graph where:
-//! - $V = \{e_0, e_1, \dots, e_{2^n-1}\}$ are the basis elements of a Cayley-Dickson algebra.
-//! - $E$ consists of all triples $(i, j, k)$ such that $i \oplus j \oplus k = 0$.
-//! - $\sigma(i, j)$ is the sign $\psi(i, j) \in \{-1, +1\}$ from $e_i e_j = \psi(i, j) e_{i \oplus j}$.
+//! ## 2. All 35 associate
 //!
-//! A triangle $(i, j, k)$ is **balanced** if $\sigma(i, j)\sigma(j, k)\sigma(k, i) = +1$,
-//! and **unbalanced** otherwise.
+//! For such a triple the units $1, e_i, e_j, e_k$ span a quaternion algebra, because two
+//! basis units of a Cayley-Dickson algebra generate an associative algebra. So
+//! $e_i(e_j e_k) = (e_i e_j)e_k$ on every line. Non-associative triples of basis units lie
+//! off the lines.
 //!
-//! ## 2. Associativity and Balance
+//! - C-1468 (Verified): the sedenions have exactly 252 non-associative triples of distinct
+//!   imaginary units, among $\binom{15}{3} = 455$.
 //!
-//! The condition for a triangle to be balanced is equivalent to the associativity
-//! of the triple $(e_i, e_j, e_k)$.
+//! A sign product such as $\psi(i,j)\psi(j,k)\psi(k,i)$ depends on the order in which a
+//! line is read, and it measures no failure of associativity.
 //!
-//! $$e_i(e_j e_k) = (e_i e_j)e_k \iff \sigma(j, k)\sigma(i, j \oplus k) = \sigma(i, j)\sigma(i \oplus j, k)$$
+//! ## 3. The value 3/8 elsewhere
 //!
-//! For triples summing to zero ($k = i \oplus j$), this reduces to the sign-concordance
-//! rule across the triangle.
+//! - C-549 (Verified): 24 of the 64 entries in the sign table of the split octonions are
+//!   negative, the fraction 3/8.
+//! - C-535 (Verified): an edge-sign imbalance index of the zero-divisor graph is 0 at
+//!   dimension 16 and 0.378 at dimension 1024. Its limit is unproved.
 //!
-//! ## 3. Combinatorial Derivation of 3/8
+//! ## Withdrawn
 //!
-//! In Octonions (8D), all Fano-plane lines are associative, thus the imbalance $\phi_8 = 0$.
-//!
-//! In Sedenions (16D), the doubling process introduces non-associativity.
-//! The number of independent triples is $\binom{16}{2} / 3 = 120 / 3 = 40$.
-//!
-//! Out of these 40 triples:
-//! - 25 are associative (balanced).
-//! - 15 are non-associative (unbalanced).
-//!
-//! The imbalance density $\phi$ is:
-//! $$\phi = \frac{15}{40} = \frac{3}{8} = 0.375$$
-//!
-//! This value, $3/8$, is the **Vacuum Imbalance Attractor**. It represents the
-//! fundamental probability of coherence failure in the 16D algebra.
-//!
-//! ## 4. Physical Mapping
-//!
-//! The binary entropy bridge of `immirzi_bridge.rs` maps this density to a value
-//! 1.7% below the spin-1 counting value $\gamma_{NZJ} \approx 0.1236$ (Dreyer 2003):
-//!
-//! $$\gamma = \frac{H(3/8)}{\pi \sqrt{3}} \approx 0.1216$$
+//! - The count of 40 triples with 15 non-associative ones, and the ratio 15/40 as an
+//!   attractor. The count is 35, and the number of non-associative triples among them is 0.
+//!   The entry for $\binom{16}{2}/3$ included the identity, which associates with every
+//!   pair.

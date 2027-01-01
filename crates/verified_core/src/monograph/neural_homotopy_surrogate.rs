@@ -1,39 +1,23 @@
-//! # Neural Homotopy and the Stasheff Landscape
+//! # The Neural Homotopy Crate
 //!
-//! This section details how deep learning surrogates navigate the highly non-linear
-//! topological landscape of the Sedenion vacuum.
+//! ## Method
 //!
-//! ## 1. The Optimization Problem
+//! `neural_homotopy::train_burn_correction` trains a small network (built with `burn`) on
+//! targets derived from the sedenion associator and measures the pentagon residual of the
+//! tensor it predicts. `train_homotopy_surrogate` counts products of the sedenion table and
+//! returns a loss trace computed from a decay formula. Neither follows solutions along a
+//! homotopy.
 //!
-//! The Stasheff associahedron $K_5$ governs the non-associativity of Sedenions.
-//! The failure of the pentagon identity (the "16-inator" residual) creates an
-//! incredibly rugged energy landscape for any physical field attempting to find
-//! a minimal-energy configuration.
+//! ## Registry claims
 //!
-//! Traditional gradient descent fails because the topological invariant (the
-//! associator sign) is discrete and discontinuous.
+//! - C-003 (Verified): 42 assessors in 7 box-kites organize the primitive zero divisors.
+//!   This is an exact count on the sign table.
+//! - C-1804 (Refuted): a homotopy contraction transfers an $A_\infty$ structure from the
+//!   sedenions to the octonions.
 //!
-//! ## 2. Neural Homotopy Continuation
+//! ## Withdrawn
 //!
-//! The `neural_homotopy` crate employs a "Homotopy Continuation" strategy.
-//! Instead of solving the Sedenion constraints directly, the solver starts in a
-//! relaxed, commutative (or associative) regime and slowly deforms the algebraic
-//! rules toward the full $16D$ non-associative target.
-//!
-//! A neural network surrogate (built with `burn`) tracks the trajectory of the
-//! roots across this deformation.
-//!
-//! ## 3. Plateaus and Topological Traps
-//!
-//! During training (`train_homotopy_surrogate`), the loss curve exhibits distinct
-//! "plateaus." These plateaus are not optimization artifacts; they correspond to
-//! topological phase transitions where the system gets temporarily trapped in
-//! sub-maximal box-kite symmetries before breaking through to the global $3/8$
-//! imbalance state.
-//!
-//! ## 4. The 42-Node Convergence
-//!
-//! The homotopy solver reliably converges to configurations defined by exactly
-//! **42 active basis pairs** (the 42-Node Manifold Invariant invariant). This computational
-//! evidence proves that the 7-octahedron box-kite structure is the global
-//! minimum-energy arrangement of the Sedenion non-associative vacuum.
+//! - Training plateaus as topological phase transitions. Plateaus are common in gradient
+//!   training, and no control separated the two readings.
+//! - Convergence of the network as a proof that the box-kite arrangement has minimal
+//!   energy. A trained network proves no minimum, and no energy functional was defined.

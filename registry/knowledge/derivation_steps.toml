@@ -248,8 +248,8 @@ symbol_refs = []
 numeric_constants = []
 key_tokens = ["data", "energy", "follows", "graph", "heat", "kernel", "reject", "step"]
 depends_on_step_ids = []
-line_start = 416
-line_end = 421
+line_start = 419
+line_end = 424
 
 [[step]]
 id = "DS-000013"
@@ -268,8 +268,8 @@ symbol_refs = []
 numeric_constants = ["2"]
 key_tokens = ["complete", "degree", "does", "graph", "measures", "property", "therefore", "well"]
 depends_on_step_ids = []
-line_start = 295
-line_end = 305
+line_start = 298
+line_end = 308
 
 [[step]]
 id = "DS-000014"
@@ -288,8 +288,8 @@ symbol_refs = []
 numeric_constants = []
 key_tokens = ["constraint", "foam", "models", "no", "places", "spin", "therefore"]
 depends_on_step_ids = []
-line_start = 313
-line_end = 318
+line_start = 316
+line_end = 321
 
 [[step]]
 id = "DS-000015"
@@ -309,7 +309,7 @@ numeric_constants = ["1", "2", "4"]
 key_tokens = ["Write", "class", "has", "its", "label"]
 depends_on_step_ids = []
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000016"
@@ -329,7 +329,7 @@ numeric_constants = ["1"]
 key_tokens = ["Let", "XOR", "are", "nodes", "other", "pair", "stands", "than"]
 depends_on_step_ids = ["DS-000015"]
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000017"
@@ -349,7 +349,7 @@ numeric_constants = []
 key_tokens = ["XOR", "algebra", "diagonal", "dimension", "sign", "table"]
 depends_on_step_ids = ["DS-000016"]
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000018"
@@ -369,7 +369,7 @@ numeric_constants = []
 key_tokens = ["condition", "doubling", "one", "product", "pushed", "reads", "through", "zero"]
 depends_on_step_ids = ["DS-000017"]
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000019"
@@ -389,7 +389,7 @@ numeric_constants = ["1"]
 key_tokens = ["not"]
 depends_on_step_ids = ["DS-000018"]
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000020"
@@ -409,7 +409,7 @@ numeric_constants = []
 key_tokens = ["So", "are", "nodes", "nonadjacent", "unchanged", "under"]
 depends_on_step_ids = ["DS-000019"]
 line_start = 165
-line_end = 224
+line_end = 227
 
 [[step]]
 id = "DS-000021"

@@ -1,45 +1,32 @@
 //! # Integral Octonions and the E8 Lattice
 //!
-//! This section explores the discrete structure of the octonionic vacuum
-//! and its identification with the $E_8$ root system.
+//! ## Standard results
 //!
-//! ## 1. The Cayley Integers (Octavians)
+//! A maximal order of the rational octonions has 240 units, and with the doubled norm it is
+//! the $E_8$ lattice (Coxeter 1946; Conway and Smith 2003).
 //!
-//! The set of octonions with integer coordinates is not closed under multiplication.
-//! To form a ring of integers, one must include specific half-integer points.
+//! Take the 7 Fano lines $\{i,j,k\}$ and their complements. The set of $\pm e_a$, of
+//! $\frac12(\pm 1 \pm e_i \pm e_j \pm e_k)$ over the lines, and of
+//! $\frac12(\pm e_p \pm e_q \pm e_r \pm e_s)$ over the complements has
+//! $16 + 112 + 112 = 240$ elements and is a root system of type $E_8$. It is not closed
+//! under multiplication: this is the error of Kirmse that Coxeter corrected. Exchange $1$
+//! with one fixed imaginary unit in every element, and the 240 elements become closed. The
+//! seven choices of the unit give the seven maximal orders.
 //!
-//! The **Cayley Integers** (or Octavian integers) consist of:
-//! - 16 roots of the form $\pm e_i$.
-//! - 112 roots of the form $\frac{1}{2}(\pm 1 \pm e_i \pm e_j \pm e_k)$ where $\{i, j, k\}$ is a Fano line.
-//! - 112 roots of the form $\frac{1}{2}(\pm e_p \pm e_q \pm e_r \pm e_s)$ where $\{p, q, r, s\}$ is a Fano complement.
+//! A direct count finds 43008 products outside the first set among $240^2$, and none
+//! outside the second.
 //!
-//! **Total: $16 + 112 + 112 = 240$ units.**
+//! ## Symmetry
 //!
-//! ## 2. The E8 Lattice Roots
+//! The automorphism group of the Fano plane is $GL(3,2) \cong PSL(2,7)$.
 //!
-//! These 240 units are precisely the 240 roots of the $E_8$ lattice, the unique
-//! even, unimodular lattice of rank 8.
+//! - C-1780 (Verified): this group has order 168.
+//! - C-004 (Refuted): an explicit action of 168 elements permutes the 7 box-kites as
+//!   labeled subgraphs.
 //!
-//! This provides the algebraic anchor for **E8 Unification**: the fundamental
-//! generators of the unified force (gauge bosons) are the shortest vectors
-//! in the integral octonionic vacuum.
+//! The automorphism group of a maximal order is $G_2(2)$, of order 12096.
 //!
-//! ## 3. Symmetry: The Kleinian Group $PSL(2,7)$
+//! ## Withdrawn
 //!
-//! The multiplication of Cayley integers is governed by the Fano plane. The
-//! automorphism group of the Fano plane is the **Kleinian group $PSL(2,7)$**
-//! (order 168).
-//!
-//! This symmetry group is the same group that organizes the 7 box-kites of
-//! the Sedenion vacuum.
-//!
-//! ## 4. Physical Implication: Discrete Area
-//!
-//! The identification of the $E_8$ lattice with the integral octonions suggests
-//! that the "Planckian pixels" of space are not random, but are discrete
-//! root-vectors of the $E_8$ symmetry.
-//!
-//! The transition from the 240 units of $E_8$ (Octonions) to the 42 nodes of
-//! the zero-divisor manifold (Sedenions) represents the physical process of
-//! **Symmetry Breaking** at the Planck scale, where the smooth gauge structure
-//! of $E_8$ collapses into the non-associative topological stabilizer vacuum.
+//! - Root vectors of $E_8$ as pixels of space or as gauge bosons, and a symmetry breaking
+//!   from 240 roots to 42 assessors. No dynamics connects the two sets.

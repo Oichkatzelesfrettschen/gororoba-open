@@ -1,40 +1,25 @@
 //! # Fast Radio Bursts and the Macquart Relation
 //!
-//! This section connects the algebraic topology of the universe to the
-//! large-scale structure observed via Fast Radio Bursts (FRBs).
+//! ## Standard result
 //!
-//! ## 1. The Macquart DM-Redshift Relation
+//! The mean cosmic dispersion measure of a burst at redshift $z$ is
 //!
-//! In cosmology, the dispersion measure (DM) of an FRB is correlated with its
-//! redshift $z$. The Macquart relation (Macquart et al., 2020) quantifies the
-//! cosmic baryon contribution to this dispersion:
+//! $$\langle DM_{cosmic}(z) \rangle = \int_0^z
+//! \frac{c\, \bar{n}_e(z')\, dz'}{H(z')(1+z')^2}$$
 //!
-//! $$DM_{cosmic}(z) = \int_0^z \frac{c \cdot f_{IGM} \cdot \Omega_b \rho_c (1+z')}{m_p H(z')} dz'$$
+//! with $\bar{n}_e$ the proper mean electron density (Macquart et al. 2020). Sight lines
+//! scatter about the mean, and the host galaxy adds its own share, so the inversion to a
+//! distance carries a wide error for a single burst.
 //!
-//! By inverting this relation, we map observed FRB dispersion measures to a
-//! distance distribution, constructing a 3D catalog of the intergalactic medium.
+//! ## Registry claims
 //!
-//! ## 2. Ultrametric Scaling in the Macquart Catalog
+//! - C-071 (Refuted): dispersion measures have ultrametric structure.
+//! - C-436 (Refuted): comoving positions have local ultrametric structure.
+//! - C-440 (Refuted): bursts and gravitational-wave events share a tree in comoving space.
+//! - C-438 (Provisional): cascades of repeating bursts have an ultrametric hierarchy in
+//!   time.
 //!
-//! Once mapped via the Macquart relation, the FRB point cloud is subjected to
-//! **Vietoris-Rips persistent homology** (as implemented in the `cosmology_core`
-//! and `lattice_filtration` crates).
+//! ## Withdrawn
 //!
-//! The spatial distribution exhibits a statistically significant **ultrametric fingerprint**.
-//! In an ultrametric space, the strong triangle inequality holds:
-//! $$d(x, z) \le \max(d(x, y), d(y, z))$$
-//!
-//! This implies a perfectly hierarchical, tree-like organization of matter.
-//!
-//! ## 3. Link to the Sedenion Vacuum
-//!
-//! Why is the universe hierarchical at large scales?
-//!
-//! According to the **Parisi-Sourlas dimensional reduction**, the random
-//! disorder introduced by the Sedenion algebraic imbalance ($\phi=3/8$)
-//! reduces the effective dimensionality of the system ($D \to 2$) at high energies.
-//!
-//! The "frozen" remnants of this 2D turbulent enstrophy cascade manifest today
-//! as the hierarchical (ultrametric) distribution of cosmic voids and filaments.
-//! The Macquart FRB catalog provides the primary falsifiable evidence for this
-//! algebraic-cosmological bridge.
+//! - A perfect tree of cosmic matter, and its origin in dimensional reduction by the
+//!   sedenions. The catalog tests refute the signal that the argument explained.

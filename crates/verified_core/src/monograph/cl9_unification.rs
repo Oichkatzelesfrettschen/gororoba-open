@@ -1,43 +1,25 @@
-//! # The Cl(9) Vacuum and E8 Unification
+//! # The Clifford Algebra Cl(9) and the Number 496
 //!
-//! This section derives the generators of the $E8 \times E8$ heterotic string
-//! symmetry from the 512-dimensional Cayley-Dickson / Clifford manifold.
+//! ## Standard results
 //!
-//! ## 1. Dimensional Decomposition
+//! - The real Clifford algebra on nine generators has dimension $2^9 = 512$, and the spin
+//!   representation of $Spin(9)$ has dimension 16.
+//! - $\dim(E_8 \times E_8) = 2 \cdot 248 = 496$, which is also $\dim SO(32)$. Anomaly
+//!   cancellation in ten-dimensional supergravity requires 496 gauge generators (Green
+//!   and Schwarz 1984).
 //!
-//! The 9th doubling of the Cayley-Dickson construction yields a 512-dimensional
-//! vector space ($2^9$). This matches the dimension of the real Clifford
-//! algebra **$Cl(9)$**.
+//! The Cayley-Dickson algebra of dimension 512 shares its dimension with the Clifford
+//! algebra and is a different algebra: Clifford algebras are associative.
 //!
-//! The irreducible spinor representation of $Cl(9)$ is **16-dimensional**.
+//! ## Registry claims
 //!
-//! ## 2. The E8 Generation Formula
+//! - C-1606 (Established): the repository enumerates the 240 roots of $E_8$.
+//! - C-1535 (Closed/Negative-Result): no exceptional group dimension matches the flux
+//!   counts of dimensions 128 to 1024.
 //!
-//! The Lie group $E8 \times E8$, a prime candidate for a "Theory of Everything",
-//! has a total dimension of:
-//! $$Dim(E8 \times E8) = 248 + 248 = 496$$
+//! ## Withdrawn
 //!
-//! We derive this dimension directly from the 512D manifold by subtracting
-//! the fermionic degrees of freedom represented by the spinors:
-//!
-//! $$Dim(Vacuum) - Dim(Spinor) = 512 - 16 = 496$$
-//!
-//! This identifies the **496 generators** of the heterotic string as the
-//! bosonic interactions emerging from the non-spinor subspace of the 512D
-//! ennea-nion vacuum.
-//!
-//! ## 3. Physical Correspondence
-//!
-//! | Dimension | Algebraic Object | Physical Map |
-//! | :--- | :--- | :--- |
-//! | 16 | $Cl(9)$ Spinors | Matter (3 Generations + Dark Matter) |
-//! | 496 | $Cl(9) \setminus Spinor$ | Gauge Fields ($E8 \times E8$) |
-//! | 512 | Ennea-nion Manifold | The Unitary Vacuum |
-//!
-//! ## 4. NANOGrav Resonance Correlation
-//!
-//! The 10.32% variance drop at **512D** in the project's SGWB audit confirms
-//! that gravitational waves are "sensing" the full complexity of this
-//! 512-dimensional unified space. The resonance peak signifies the point
-//! where the GW frequency matches the fundamental "ringing" mode of the
-//! $E8 \times E8$ vacuum structure.
+//! - The identity $512 - 16 = 496$ as a derivation of the heterotic gauge group. It
+//!   subtracts the dimension of a module from the dimension of an algebra, and no map
+//!   sends the remaining vectors to generators or preserves a bracket.
+//! - The reading of a pulsar timing statistic as a sign of $E_8 \times E_8$.

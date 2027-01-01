@@ -1,42 +1,25 @@
-//! # Warp Metrics and Algebraic Energy Conditions
+//! # Warp Metrics and Energy Conditions
 //!
-//! This section explores the application of the Sedenion vacuum to General Relativistic
-//! spacetime engineering, specifically the Alcubierre warp metric.
+//! ## Standard results
 //!
-//! ## 1. The Alcubierre Metric and the ADM Formalism
+//! - The Alcubierre metric (1994) has a negative energy density for Eulerian observers in the
+//!   wall of the bubble, so it violates the weak energy condition.
+//! - Quantum inequalities restrict the size and the duration of negative energy densities
+//!   (Ford and Roman 1995). Applied to the bubble, they force a wall near the Planck length
+//!   and an energy beyond any available source (Pfenning and Ford 1997).
 //!
-//! The Alcubierre metric allows superluminal travel by expanding space behind a ship
-//! and contracting space in front of it. In the ADM (Arnowitt-Deser-Misner) formalism,
-//! this metric requires a negative energy density:
+//! `quantum_inequalities` evaluates these bounds.
 //!
-//! $$T^{\mu\nu} u_\mu u_\nu < 0$$
+//! ## Registry claims
 //!
-//! This violates the Weak Energy Condition (WEC) and Null Energy Condition (NEC).
+//! - C-1723 (Provisional): the wall energy density of a bubble of 1 micrometer exceeds the
+//!   Casimir density at any gap above 10 nanometers by more than a factor of $10^{38}$.
+//! - C-400 (Verified): a metamaterial can emulate the metric for electromagnetic waves up to a
+//!   velocity of $c/4$. This is a theoretical model of an analog.
 //!
-//! ## 2. Quantum Inequalities
+//! ## Withdrawn
 //!
-//! Standard quantum field theory imposes limits on how long and how intense negative
-//! energy can be (Ford & Roman, 1996). The `quantum_inequalities` module evaluates
-//! these bounds, often rendering macroscopic warp bubbles physically unviable due to
-//! the staggering amount of negative energy required.
-//!
-//! ## 3. The Algebraic Bypass
-//!
-//! Can the Sedenion vacuum provide a loophole?
-//!
-//! The ADM algebra bridge (`adm_algebra_bridge.rs`) maps the geometric curvature
-//! parameters (extrinsic curvature $K_{ij}$) to the non-associative components
-//! of the 16D vacuum.
-//!
-//! **Thesis:** The topological friction caused by the Sedenion zero divisors acts
-//! as an effective "negative pressure" term. The violation of the WEC is not
-//! achieved by exotic matter fields, but by locally "unwinding" the non-associative
-//! frustration ($\phi = 3/8$) into a locally associative (octonionic) bubble.
-//!
-//! ## 4. Falsifiability
-//!
-//! If the warp bubble is constructed from an algebraic phase transition
-//! (Sedenion $\to$ Octonion), the boundary of the bubble will emit a specific
-//! spectrum of **Topological Gravitational Waves** corresponding to the 512D
-//! resonance (AVT radiation). This provides a distinct, observable signature
-//! for metric engineering based on algebraic phase transitions.
+//! - A negative pressure from the sedenions that replaces exotic matter.
+//!   `adm_algebra_bridge.rs` relabels extrinsic curvature components. A relabeling leaves the
+//!   Einstein tensor and the energy condition unchanged.
+//! - A gravitational-wave spectrum emitted by a change between algebras.

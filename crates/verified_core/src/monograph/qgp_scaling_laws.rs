@@ -1,43 +1,28 @@
-//! # Quark-Gluon Plasma and Sedenion Scaling
+//! # Quark-Gluon Plasma Scaling
 //!
-//! This section connects the algebraic thermodynamics of the Sedenion vacuum
-//! to the empirical scaling laws of the Quark-Gluon Plasma (QGP).
+//! ## Method
 //!
-//! ## 1. The QGP Energy Density Scaling
+//! `qgp_scaling` computes collision geometry with the optical Glauber model and fits the
+//! energy loss ansatz
 //!
-//! The `qgp_scaling` crate implements collision geometry models (Optical Glauber)
-//! to fit the QGP energy density scaling law:
+//! $$\epsilon \propto K\, \frac{dN_{ch}/dy}{A_\perp}\, L^\beta,$$
 //!
-//! $$\epsilon \propto K \frac{dN_{ch}/dy}{A_\perp} L^\beta$$
+//! where $L$ is the path length of a parton in the medium.
 //!
-//! Here, $\beta$ captures the dependence on the longitudinal expansion scale $L$.
+//! Lattice QCD places the crossover near $T_c = 156$ MeV. The small ratio of shear viscosity
+//! to entropy density marks a strongly coupled fluid.
 //!
-//! ## 2. The Phase Transition
+//! ## Registry claims
 //!
-//! In standard QCD, the transition to QGP occurs around $T_c \approx 156$ MeV.
-//! In the Unified Algebraic Framework, we model this high-energy state as a phase transition
-//! in the underlying algebraic topology.
+//! - C-840 (Refuted): optical Glauber participant numbers match the published ALICE values
+//!   within 5% in each centrality bin.
+//! - C-937 (Closed/Source-Insufficient): the exponent $\beta$ is robust when Monte Carlo
+//!   geometry replaces the optical one.
+//! - C-939 (Provisional): the Arleo-Falmagne ansatz has a lower BIC than a fractional
+//!   Langevin model on ALICE Pb-Pb data.
+//! - C-791 (Refuted): a peak in the ALICE data signals a sedenion lattice.
 //!
-//! **Mechanism:**
-//! As energy density exceeds a critical threshold, the local vacuum undergoes an
-//! "associativity breakdown," shifting from an $SU(3)$-confined Octonionic regime
-//! to a fully unconfined Sedenionic fluid.
+//! ## Withdrawn
 //!
-//! ## 3. Algebraic Viscosity in the Fireball
-//!
-//! The "perfect fluid" nature of the QGP (exhibiting extremely low shear viscosity
-//! to entropy density ratio, $\eta/s \approx 1/4\pi$) presents a paradox in standard
-//! perturbative QCD.
-//!
-//! In our model, this near-minimal viscosity is not a collision artifact but the
-//! fundamental **Topological Friction** of the 16D non-associative vacuum. The QGP
-//! fireball is effectively "melting" spacetime back to its bare Sedenion state,
-//! where the 3/8 imbalance attractor explicitly governs fluid transport properties.
-//!
-//! ## 4. Falsifiable Signatures
-//!
-//! If the QGP is a Sedenionic fluid, high-multiplicity collisions (like ALICE
-//! Pb-Pb at 5.36 TeV) will exhibit **straggling** and **quenching** behaviors
-//! that deviate from pure associative hydrodynamic models in the deep infrared
-//! (low $p_T$) spectrum, specifically matching the $15/40$ structural imbalance
-//! ratio.
+//! - The plasma as a sedenion fluid whose viscosity follows from 3/8. No transport
+//!   coefficient was derived.

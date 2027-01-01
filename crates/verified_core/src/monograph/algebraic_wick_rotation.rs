@@ -1,40 +1,25 @@
-//! # Algebraic Wick Rotation and the Emergence of Time
+//! # Octonions and Split Octonions
 //!
-//! This section details the theoretical framework for the emergence of time
-//! through the complexification and rotation of non-associative algebras.
+//! ## Standard results
 //!
-//! ## 1. The Euclidean Octonion Vacuum
+//! The octonion norm form on $\mathbb{R}^8$ is positive definite. The split octonions
+//! have a norm form of signature $(4,4)$: four squares enter with each sign. Spacetime
+//! has signature $(1,3)$, so neither form is Lorentzian on all eight coordinates. A
+//! Lorentzian form appears only on a chosen subspace. Both algebras have the same
+//! complexification.
 //!
-//! The standard octonions $\mathbb{O}$ possess a purely Euclidean signature
-//! $(+,+,+,+,+,+,+,+)$. In this state, the universe is a static, 8-dimensional
-//! Riemannian manifold without a temporal dimension.
+//! ## Registry claims
 //!
-//! ## 2. Algebraic Wick Rotation (The Twist)
+//! - C-547 (Verified): the imaginary units of the split octonions have signature
+//!   $(4,3)$, and the algebra has 128 two-blade zero products where the octonions have
+//!   none.
+//! - C-549 (Verified): the sign table of the split octonions has 24 negative entries
+//!   among 64; that of the standard sedenions has 120 among 256.
 //!
-//! Instead of a coordinate transformation $t \to it$, the project proposes
-//! an **Algebraic Wick Rotation**.
+//! ## Withdrawn
 //!
-//! This is achieved via a **Drinfeld twist** or a morphism that transforms
-//! the octonions into **Split-Octonions** $\mathbb{O}_s$.
-//!
-//! ## 3. Emergent Lorentzian Signature
-//!
-//! The split-octonions possess a Lorentzian/hyperbolic signature $(+,+,+,+,-,-,-,-)$.
-//!
-//! The introduction of the "minus" signs into the algebraic norm provides the
-//! necessary causal structure.
-//!
-//! - **The Split:** One set of coordinates becomes "spacelike," while the
-//!   antisymmetric counterparts become "timelike."
-//! - **Update Steps:** In this framework, time is not a fundamental dimension
-//!   but the cumulative "arc length" of non-associative update steps required
-//!   to synchronize the vacuum state space.
-//!
-//! ## 4. Physical Implication: The Dirac Equation
-//!
-//! The split-octonionic Dirac equation (Koeplinger & Gogberashvili) naturally
-//! incorporates the Lorentz boost generators as algebraic automorphisms.
-//!
-//! In the project's **Temporal Emergence Model**, the "flow of time" is physically modeled as
-//! the process of the non-associative degrees of freedom "associating" or
-//! decohering into the observable, 4D associative spacetime.
+//! - Time as the result of a passage from octonions to split octonions. The change
+//!   selects another real form of one complex algebra. It defines no dynamics and no
+//!   time coordinate.
+//! - A flow of time made of non-associative update steps. No model, observable or test
+//!   was stated.

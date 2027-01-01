@@ -6,7 +6,7 @@ updated = "deterministic"
 authoritative = true
 source_count = 28
 claim_atom_count = 1650
-equation_atom_count = 343
+equation_atom_count = 344
 proof_atom_count = 13
 
 [[source]]
@@ -397,11 +397,11 @@ source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 derivation_input = "registry_body_markdown"
 origin_path_state = "origin_path_absent"
-canonical_body_sha256 = "5ab4a1bf27a078b2be9a6e79fbd9261990b394a01829cbffcf004640c8d0b119"
+canonical_body_sha256 = "9e48f452cdb906b0947326ce0f79c5345620683fa55cf0172b07a72a7013fc45"
 title = "Spectra of the Cayley-Dickson Zero-Divisor Graphs"
-line_count = 437
+line_count = 440
 claim_atom_count = 0
-equation_atom_count = 70
+equation_atom_count = 71
 proof_atom_count = 5
 narrative_compaction_recommended = true
 reduction_stage = "structured_atoms_extracted"

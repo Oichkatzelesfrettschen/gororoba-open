@@ -91,8 +91,8 @@ conclusion = ""
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 416
-line_end = 421
+line_start = 419
+line_end = 424
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -109,8 +109,8 @@ conclusion = "degree is n - 2, and a complete graph does as well. The property t
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 295
-line_end = 305
+line_start = 298
+line_end = 308
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -127,8 +127,8 @@ conclusion = "therefore places no constraint on spin foam models."
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 313
-line_end = 318
+line_start = 316
+line_end = 321
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -146,7 +146,7 @@ source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 line_start = 165
-line_end = 224
+line_end = 227
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 

@@ -4,7 +4,7 @@
 [knowledge_equation_atoms]
 updated = "deterministic"
 authoritative = true
-atom_count = 343
+atom_count = 344
 
 [[atom]]
 id = "EQA-0001"
@@ -5285,7 +5285,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 228
+source_line = 231
 claim_refs = []
 
 [[atom]]
@@ -5304,7 +5304,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 231
+source_line = 234
 claim_refs = []
 
 [[atom]]
@@ -5323,7 +5323,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 233
+source_line = 236
 claim_refs = []
 
 [[atom]]
@@ -5342,7 +5342,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 237
+source_line = 240
 claim_refs = ["C-930"]
 
 [[atom]]
@@ -5361,7 +5361,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 262
+source_line = 265
 claim_refs = []
 
 [[atom]]
@@ -5380,7 +5380,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 269
+source_line = 272
 claim_refs = []
 
 [[atom]]
@@ -5399,7 +5399,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 270
+source_line = 273
 claim_refs = []
 
 [[atom]]
@@ -5418,7 +5418,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 282
+source_line = 285
 claim_refs = []
 
 [[atom]]
@@ -5437,7 +5437,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 283
+source_line = 286
 claim_refs = []
 
 [[atom]]
@@ -5456,7 +5456,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 284
+source_line = 287
 claim_refs = []
 
 [[atom]]
@@ -5475,7 +5475,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 286
+source_line = 289
 claim_refs = []
 
 [[atom]]
@@ -5494,7 +5494,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 291
+source_line = 294
 claim_refs = []
 
 [[atom]]
@@ -5513,7 +5513,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 315
+source_line = 318
 claim_refs = []
 
 [[atom]]
@@ -5532,7 +5532,7 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 351
+source_line = 354
 claim_refs = []
 
 [[atom]]
@@ -5551,30 +5551,49 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 354
+source_line = 357
 claim_refs = []
 
 [[atom]]
 id = "EQA-0293"
-expression = "one axis (n = 4m + 2, m >= 2). The recursion and the half-degree rule of"
+expression = "that share one axis (n = 4m + 2, m >= 2). The Lean module that Section 4 names"
 relation_operator = ">="
-lhs_expression = "one axis (n = 4m + 2, m"
-rhs_expression = "2). The recursion and the half-degree rule of"
+lhs_expression = "that share one axis (n = 4m + 2, m"
+rhs_expression = "2). The Lean module that Section 4 names"
 equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["The", "and", "axis", "degree", "half", "m", "n", "of", "one", "recursion", "rule", "the"]
-numeric_constants = ["2"]
+symbol_names = ["Lean", "Section", "The", "axis", "m", "module", "n", "names", "one", "share", "that"]
+numeric_constants = ["2", "4"]
 domain_hint = "general_relativity"
 section_title = "10. Formal Verification Targets (Rocq)"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 358
+source_line = 361
 claim_refs = []
 
 [[atom]]
 id = "EQA-0294"
+expression = "proves the recursion and the half-degree rule for every N >= 32."
+relation_operator = ">="
+lhs_expression = "proves the recursion and the half-degree rule for every N"
+rhs_expression = "32."
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["N", "and", "degree", "every", "for", "half", "proves", "recursion", "rule", "the"]
+numeric_constants = ["32"]
+domain_hint = "general_relativity"
+section_title = "10. Formal Verification Targets (Rocq)"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 362
+claim_refs = []
+
+[[atom]]
+id = "EQA-0295"
 expression = "4. **Immirzi ceiling**: gamma_max = ln(2)/(pi*sqrt(3)). Proof: calculus"
 relation_operator = "="
 lhs_expression = "4. **Immirzi ceiling**: gamma_max"
@@ -5589,11 +5608,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 361
+source_line = 364
 claim_refs = []
 
 [[atom]]
-id = "EQA-0295"
+id = "EQA-0296"
 expression = "maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p=1/2."
 relation_operator = "="
 lhs_expression = "maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p"
@@ -5608,11 +5627,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 362
+source_line = 365
 claim_refs = []
 
 [[atom]]
-id = "EQA-0296"
+id = "EQA-0297"
 expression = "Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are"
 relation_operator = "="
 lhs_expression = "Five properties of the formula w(z)"
@@ -5627,11 +5646,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 394
+source_line = 397
 claim_refs = []
 
 [[atom]]
-id = "EQA-0297"
+id = "EQA-0298"
 expression = "A fit with beta = 1.0 and four free parameters (omega_m, h0, alpha, t_0) to 1638 data"
 relation_operator = "="
 lhs_expression = "A fit with beta"
@@ -5646,11 +5665,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 410
+source_line = 413
 claim_refs = []
 
 [[atom]]
-id = "EQA-0298"
+id = "EQA-0299"
 expression = "points gave chi2 = 749.01 against 767.39 for LCDM, so delta-BIC = -3.58, and a free"
 relation_operator = "="
 lhs_expression = "points gave chi2"
@@ -5665,11 +5684,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 411
+source_line = 414
 claim_refs = []
 
 [[atom]]
-id = "EQA-0299"
+id = "EQA-0300"
 expression = "beta gave delta-BIC = +3.82. The rule fixed before the test counts delta-BIC > +10"
 relation_operator = "="
 lhs_expression = "beta gave delta-BIC"
@@ -5684,11 +5703,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 412
+source_line = 415
 claim_refs = []
 
 [[atom]]
-id = "EQA-0300"
+id = "EQA-0301"
 expression = "against the model. The later test against Pantheon+ gave delta-BIC = +705, and the"
 relation_operator = "="
 lhs_expression = "against the model. The later test against Pantheon+ gave delta-BIC"
@@ -5703,11 +5722,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 413
+source_line = 416
 claim_refs = []
 
 [[atom]]
-id = "EQA-0301"
+id = "EQA-0302"
 expression = "The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s >= 0 gives"
 relation_operator = ">="
 lhs_expression = "The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s"
@@ -5722,11 +5741,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 418
+source_line = 421
 claim_refs = []
 
 [[atom]]
-id = "EQA-0302"
+id = "EQA-0303"
 expression = "w >= -1, and beta = 0 or d_s = 0 gives w = -1. They state nothing on whether dark"
 relation_operator = ">="
 lhs_expression = "w"
@@ -5741,11 +5760,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 419
+source_line = 422
 claim_refs = []
 
 [[atom]]
-id = "EQA-0303"
+id = "EQA-0304"
 expression = "The DM-baryon cross-section `sigma_chi_b = 1e-42 cm^2` in `dm_force.rs` is a"
 relation_operator = "="
 lhs_expression = "The DM-baryon cross-section `sigma_chi_b"
@@ -5764,7 +5783,7 @@ source_line = 64
 claim_refs = []
 
 [[atom]]
-id = "EQA-0304"
+id = "EQA-0305"
 expression = "`ChaCha8Rng` with seed=42 produces a ~3-sigma low outlier in spin tomography"
 relation_operator = "="
 lhs_expression = "`ChaCha8Rng` with seed"
@@ -5783,7 +5802,7 @@ source_line = 74
 claim_refs = []
 
 [[atom]]
-id = "EQA-0305"
+id = "EQA-0306"
 expression = "v_circ(r) = v_nfw(r) * sqrt(1 + alpha_zd * SUM_{n=1}^{7} a_n * cos(k_n*r + phi_n) * exp(-r/r_s))"
 relation_operator = "="
 lhs_expression = "v_circ(r)"
@@ -5802,7 +5821,7 @@ source_line = 110
 claim_refs = []
 
 [[atom]]
-id = "EQA-0306"
+id = "EQA-0307"
 expression = "k_n = 2*pi*n / (7 * r_s) -- box-kite wavenumber"
 relation_operator = "="
 lhs_expression = "k_n"
@@ -5821,7 +5840,7 @@ source_line = 113
 claim_refs = []
 
 [[atom]]
-id = "EQA-0307"
+id = "EQA-0308"
 expression = "a_n = (42/84) * (1/n) -- amplitude from assessor fraction with 1/n falloff"
 relation_operator = "="
 lhs_expression = "a_n"
@@ -5840,7 +5859,7 @@ source_line = 114
 claim_refs = []
 
 [[atom]]
-id = "EQA-0308"
+id = "EQA-0309"
 expression = "phi_n = 2*pi*n / 7 -- strut-derived phase offset"
 relation_operator = "="
 lhs_expression = "phi_n"
@@ -5859,7 +5878,7 @@ source_line = 115
 claim_refs = []
 
 [[atom]]
-id = "EQA-0309"
+id = "EQA-0310"
 expression = "alpha_zd -- forcing strength (0 = standard NFW, typical 0.001-0.1)"
 relation_operator = "="
 lhs_expression = "alpha_zd -- forcing strength (0"
@@ -5878,7 +5897,7 @@ source_line = 116
 claim_refs = []
 
 [[atom]]
-id = "EQA-0310"
+id = "EQA-0311"
 expression = "At alpha_zd = 0, standard NFW is recovered **exactly**."
 relation_operator = "="
 lhs_expression = "At alpha_zd"
@@ -5897,7 +5916,7 @@ source_line = 118
 claim_refs = []
 
 [[atom]]
-id = "EQA-0311"
+id = "EQA-0312"
 expression = "gains a `halo_n_modes` field (default 7). At alpha_zd=0, the force field is"
 relation_operator = "="
 lhs_expression = "gains a `halo_n_modes` field (default 7). At alpha_zd"
@@ -5916,7 +5935,7 @@ source_line = 126
 claim_refs = []
 
 [[atom]]
-id = "EQA-0312"
+id = "EQA-0313"
 expression = "unchanged (modulation factor = 1.0 everywhere)."
 relation_operator = "="
 lhs_expression = "unchanged (modulation factor"
@@ -5935,7 +5954,7 @@ source_line = 127
 claim_refs = []
 
 [[atom]]
-id = "EQA-0313"
+id = "EQA-0314"
 expression = "wavenumbers k_n = 2*pi*n / (7 * r_s), it provides evidence for D=16 zero-divisor"
 relation_operator = "="
 lhs_expression = "wavenumbers k_n"
@@ -5954,7 +5973,7 @@ source_line = 135
 claim_refs = []
 
 [[atom]]
-id = "EQA-0314"
+id = "EQA-0315"
 expression = "The doubling construction R -> C -> H -> O -> S -> P -> ... generates a tower of increasingly pathological algebras. Each level loses an algebraic property:"
 relation_operator = "->"
 lhs_expression = "The doubling construction R"
@@ -5973,7 +5992,7 @@ source_line = 22
 claim_refs = []
 
 [[atom]]
-id = "EQA-0315"
+id = "EQA-0316"
 expression = "The zero-divisor graph has exactly dim/2 - 1 _missing_ edges; edge count = (dim^2 - 6*dim + 8)/2; defect density -> 1 - 2/dim (C-1141)."
 relation_operator = "->"
 lhs_expression = "The zero-divisor graph has exactly dim/2 - 1 _missing_ edges; edge count = (dim^2 - 6*dim + 8)/2; defect density"
@@ -5992,7 +6011,7 @@ source_line = 46
 claim_refs = ["C-1141"]
 
 [[atom]]
-id = "EQA-0316"
+id = "EQA-0317"
 expression = "Quantised gap theorem: for every involution pair (i, i \\oplus half), ||[e_i, e_k, e_{i\\oplushalf}]||^2 = 4 exactly (C-1137 dim=16, C-1140 dim=32)."
 relation_operator = "="
 lhs_expression = "Quantised gap theorem: for every involution pair (i, i \\oplus half), ||[e_i, e_k, e_{i\\oplushalf}]||^2"
@@ -6011,7 +6030,7 @@ source_line = 47
 claim_refs = ["C-1137", "C-1140"]
 
 [[atom]]
-id = "EQA-0317"
+id = "EQA-0318"
 expression = "F(\\theta) = F(0) * exp(-H * sin \\theta)"
 relation_operator = "="
 lhs_expression = "F(\\theta)"
@@ -6030,7 +6049,7 @@ source_line = 55
 claim_refs = []
 
 [[atom]]
-id = "EQA-0318"
+id = "EQA-0319"
 expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta=0) to Euclidean (\\theta=\\pi/2) time suppresses non-associativity-induced friction monotonically."
 relation_operator = "="
 lhs_expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta"
@@ -6049,7 +6068,7 @@ source_line = 57
 claim_refs = []
 
 [[atom]]
-id = "EQA-0319"
+id = "EQA-0320"
 expression = "a = (4 - D_f) * v^2 / (2r)"
 relation_operator = "="
 lhs_expression = "a"
@@ -6068,7 +6087,7 @@ source_line = 143
 claim_refs = []
 
 [[atom]]
-id = "EQA-0320"
+id = "EQA-0321"
 expression = "1. The sedenion algebra undergoes a sharp algebraic phase transition at dim=16 with quantised gap ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4."
 relation_operator = "="
 lhs_expression = "1. The sedenion algebra undergoes a sharp algebraic phase transition at dim"
@@ -6087,7 +6106,7 @@ source_line = 199
 claim_refs = []
 
 [[atom]]
-id = "EQA-0321"
+id = "EQA-0322"
 expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions ≥ 16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
 relation_operator = ">="
 lhs_expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions"
@@ -6106,7 +6125,7 @@ source_line = 208
 claim_refs = []
 
 [[atom]]
-id = "EQA-0322"
+id = "EQA-0323"
 expression = "The default crate is `gororoba_algebra`. Override with `CRATE=<name>`, e.g."
 relation_operator = "="
 lhs_expression = "The default crate is `gororoba_algebra`. Override with `CRATE"
@@ -6125,7 +6144,7 @@ source_line = 172
 claim_refs = []
 
 [[atom]]
-id = "EQA-0323"
+id = "EQA-0324"
 expression = "`make modules-tree CRATE=cd_kernel`."
 relation_operator = "="
 lhs_expression = "`make modules-tree CRATE"
@@ -6144,7 +6163,7 @@ source_line = 173
 claim_refs = []
 
 [[atom]]
-id = "EQA-0324"
+id = "EQA-0325"
 expression = "\\epsilon = C_2(26) / |\\Delta+(F4)| = 6/24 = 1/4 exactly."
 relation_operator = "="
 lhs_expression = "\\epsilon"
@@ -6163,7 +6182,7 @@ source_line = 39
 claim_refs = []
 
 [[atom]]
-id = "EQA-0325"
+id = "EQA-0326"
 expression = "This is a pure algebraic identity. It was proposed as structurally related to the Barbero-Immirzi parameter \\gamma ~= 0.2375 (loop quantum gravity) and the Gauss-Bonnet coupling constant 4\\lambda_GB."
 relation_operator = "="
 lhs_expression = "This is a pure algebraic identity. It was proposed as structurally related to the Barbero-Immirzi parameter \\gamma ~"
@@ -6182,7 +6201,7 @@ source_line = 41
 claim_refs = []
 
 [[atom]]
-id = "EQA-0326"
+id = "EQA-0327"
 expression = "The three quantities are numerically close (\\gamma ~= 0.2375, \\epsilon = 0.25, 4\\lambda_GB ~= 0.22-0.27) but the equality is not universal. A dedicated numerical coincidence audit established that:"
 relation_operator = "="
 lhs_expression = "The three quantities are numerically close (\\gamma ~"
@@ -6201,7 +6220,7 @@ source_line = 73
 claim_refs = []
 
 [[atom]]
-id = "EQA-0327"
+id = "EQA-0328"
 expression = "The qualitative D_s -> 2 short-scale limit is reproduced by the discrete model. This is not a prediction -- it confirms that the toy model is qualitatively consistent with the literature. The spectral dimension runs as:"
 relation_operator = "->"
 lhs_expression = "The qualitative D_s"
@@ -6220,7 +6239,7 @@ source_line = 105
 claim_refs = []
 
 [[atom]]
-id = "EQA-0328"
+id = "EQA-0329"
 expression = "D_s(t) ~= 4 / (1 + a*t^\\beta)"
 relation_operator = "="
 lhs_expression = "D_s(t) ~"
@@ -6239,7 +6258,7 @@ source_line = 107
 claim_refs = []
 
 [[atom]]
-id = "EQA-0329"
+id = "EQA-0330"
 expression = "2. **Dynamical mechanism for w_0:** The equation of state w_0 = -5/6 requires a Lagrangian whose stress-energy tensor gives this value. No such Lagrangian based on F4 twist sectors has been constructed."
 relation_operator = "="
 lhs_expression = "2. **Dynamical mechanism for w_0:** The equation of state w_0"
@@ -6258,7 +6277,7 @@ source_line = 156
 claim_refs = []
 
 [[atom]]
-id = "EQA-0330"
+id = "EQA-0331"
 expression = "3. **Barbero-Immirzi from first principles:** The LQG value \\gamma ~= 0.2375 should be derived from a computation in the exceptional framework, not inferred from proximity to 1/4."
 relation_operator = "="
 lhs_expression = "3. **Barbero-Immirzi from first principles:** The LQG value \\gamma ~"
@@ -6277,7 +6296,7 @@ source_line = 157
 claim_refs = []
 
 [[atom]]
-id = "EQA-0331"
+id = "EQA-0332"
 expression = "dP/dr = -(\\rho + P)(M + 4\\pir^3P) / (r(r - 2M))"
 relation_operator = "="
 lhs_expression = "dP/dr"
@@ -6296,7 +6315,7 @@ source_line = 23
 claim_refs = []
 
 [[atom]]
-id = "EQA-0332"
+id = "EQA-0333"
 expression = "[a, b, c] = (a*b)*c - a*(b*c)"
 relation_operator = "="
 lhs_expression = "[a, b, c]"
@@ -6315,7 +6334,7 @@ source_line = 35
 claim_refs = []
 
 [[atom]]
-id = "EQA-0333"
+id = "EQA-0334"
 expression = "\\Delta_coherence = ||[Φ, \\partial_r Φ, Φ]||^2"
 relation_operator = "="
 lhs_expression = "\\Delta_coherence"
@@ -6334,7 +6353,7 @@ source_line = 39
 claim_refs = []
 
 [[atom]]
-id = "EQA-0334"
+id = "EQA-0335"
 expression = "Gravastar compactness C = 2M/R ∈ [0.1, 0.9]"
 relation_operator = "="
 lhs_expression = "Gravastar compactness C"
@@ -6353,7 +6372,7 @@ source_line = 49
 claim_refs = []
 
 [[atom]]
-id = "EQA-0335"
+id = "EQA-0336"
 expression = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim=16 (Hurwitz theorem, C-031):"
 relation_operator = "="
 lhs_expression = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim"
@@ -6372,7 +6391,7 @@ source_line = 65
 claim_refs = ["C-031"]
 
 [[atom]]
-id = "EQA-0336"
+id = "EQA-0337"
 expression = "The gravastar-sedenion match occurs precisely at D_eff = -1.5, the same value that appears in the negative dimension dark energy model (C-012, Refuted). The coincidence is structural:"
 relation_operator = "="
 lhs_expression = "The gravastar-sedenion match occurs precisely at D_eff"
@@ -6391,7 +6410,7 @@ source_line = 97
 claim_refs = ["C-012"]
 
 [[atom]]
-id = "EQA-0337"
+id = "EQA-0338"
 expression = "The negative dimension model D_eff = -1.5 was refuted by cosmological data (it gives incorrect w_0, n_s, H_0 values)."
 relation_operator = "="
 lhs_expression = "The negative dimension model D_eff"
@@ -6410,7 +6429,7 @@ source_line = 99
 claim_refs = []
 
 [[atom]]
-id = "EQA-0338"
+id = "EQA-0339"
 expression = "The sedenion coherence-failure term at D_eff = -1.5 matches gravastar core pressures."
 relation_operator = "="
 lhs_expression = "The sedenion coherence-failure term at D_eff"
@@ -6429,7 +6448,7 @@ source_line = 100
 claim_refs = []
 
 [[atom]]
-id = "EQA-0339"
+id = "EQA-0340"
 expression = "[x] Quantised gap theorem at dim=16 and dim=32 (C-1137, C-1140)"
 relation_operator = "="
 lhs_expression = "[x] Quantised gap theorem at dim"
@@ -6448,7 +6467,7 @@ source_line = 25
 claim_refs = ["C-1137", "C-1140"]
 
 [[atom]]
-id = "EQA-0340"
+id = "EQA-0341"
 expression = "C-952 established \\alpha_chingon = universal; need PSL(2,7) spin-decomposition"
 relation_operator = "="
 lhs_expression = "C-952 established \\alpha_chingon"
@@ -6467,7 +6486,7 @@ source_line = 58
 claim_refs = ["C-952"]
 
 [[atom]]
-id = "EQA-0341"
+id = "EQA-0342"
 expression = "Key deliverable: phonon spectrum entropy comparison between dim=8 and dim=16 lattice"
 relation_operator = "="
 lhs_expression = "Key deliverable: phonon spectrum entropy comparison between dim"
@@ -6486,7 +6505,7 @@ source_line = 71
 claim_refs = []
 
 [[atom]]
-id = "EQA-0342"
+id = "EQA-0343"
 expression = "E-166 recovered D_f = 2.732 ± 0.034 from LBM galaxy simulations"
 relation_operator = "="
 lhs_expression = "E-166 recovered D_f"
@@ -6505,7 +6524,7 @@ source_line = 77
 claim_refs = []
 
 [[atom]]
-id = "EQA-0343"
+id = "EQA-0344"
 expression = "Rocq spot-checks planned for dim=64, dim=128, dim=256"
 relation_operator = "="
 lhs_expression = "Rocq spot-checks planned for dim"

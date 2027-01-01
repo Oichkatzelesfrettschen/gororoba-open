@@ -1,39 +1,27 @@
-//! # The Topology of 42: Octahedral Box-Kites
+//! # The 42 Assessors and the 7 Box-Kites
 //!
-//! This section elucidates the origin of the "42" invariant within the Sedenion
-//! vacuum and its link to the `[[7,1,3]]` Steane code.
+//! ## Registry claims
 //!
-//! ## 1. The Octahedral Component ($K_{2,2,2}$)
+//! - C-003 (Verified): 42 assessors in 7 box-kites organize the primitive sedenion zero
+//!   divisors.
+//! - C-468 (Verified): the emanation table of dimension 16 marks 84 cells, two for each
+//!   assessor.
+//! - C-444 (Verified): the 7 components correspond to the points of $PG(2,2)$.
 //!
-//! In the 16D Sedenion algebra, zero divisors are not distributed uniformly but
-//! cluster into 7 identical octahedral components, known as **Box-Kites**.
+//! Each box-kite is the octahedron graph $K_{2,2,2}$: 6 assessors, 12 edges, and each
+//! assessor joined to all others except its opposite. So
 //!
-//! Each Box-Kite is isomorphic to the complete tripartite graph $K_{2,2,2}$:
-//! - **Nodes:** 6 basis-pair combinations.
-//! - **Edges:** 12 zero-divisor interaction pairs.
-//! - **Structure:** Each node is connected to all other nodes except its diagonal antipodal.
+//! $$7 \times 6 = 42.$$
 //!
-//! ## 2. The Global Invariant $7 \times 6 = 42$
+//! The automorphism group of one octahedron graph has order 48.
 //!
-//! The total number of unique basis-pair nodes participating in the zero-divisor
-//! manifold across all 7 box-kites is:
+//! ## Relation to codes and groups
 //!
-//! $$N_{total} = N_{components} \times N_{nodes\_per\_component} = 7 \times 6 = 42$$
+//! - C-950 (Refuted): the graphs are an exact parity-check matrix.
+//! - C-004 (Refuted): a group of 168 elements permutes the box-kites as labeled subgraphs.
+//! - C-1331 (Provisional): the number 42 appears in five algebraic contexts of the tower.
 //!
-//! This provides the first-principles derivation for the project's **42-Node Manifold Invariant**.
-//! The 42 nodes define the "boundary" of the non-associative vacuum.
+//! ## Withdrawn
 //!
-//! ## 3. Symmetry and Quantum Mapping
-//!
-//! | Structural Element | Count | Mathematical Group | Quantum Analogue |
-//! | :--- | :---: | :--- | :--- |
-//! | Box-Kite Components | 7 | $PSL(2,7)$ | Steane Qubits / Fano Points |
-//! | Nodes per component | 6 | $S_4$ | Local Entanglement |
-//! | Total Basis-Pair Nodes | 42 | - | Universal Stabilizer Space |
-//!
-//! ## 4. Falsifiability: Box-Kite Parity Check
-//!
-//! The 42-node manifold is topologically protected by the $PSL(2,7)$ symmetry.
-//! Any "associativity error" introduced into the vacuum must flip syndromes
-//! across at least 3 nodes (code distance $d=3$), ensuring the structural
-//! integrity of spacetime at the 16D scale.
+//! - The 42 assessors as the boundary of a vacuum, and a code distance of 3 that protects
+//!   spacetime.

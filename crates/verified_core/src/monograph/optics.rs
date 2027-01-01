@@ -1,26 +1,29 @@
-//! # Perfect Metamaterial Absorbers and TMM
+//! # Perfect Metamaterial Absorbers and the Transfer Matrix Method
 //!
-//! This section details the implementation of the Landy 2008 Perfect Metamaterial Absorber (PMA).
+//! ## 1. Lorentz effective-medium model
 //!
-//! ## 1. Lorentz Effective-Medium Model
-//!
-//! We model effective permittivity $\epsilon_{eff}$ and permeability $\mu_{eff}$ using
-//! the Lorentz oscillator model:
+//! The permittivity and the permeability of the Landy absorber (Landy et al. 2008) follow
+//! Lorentz oscillators:
 //!
 //! $$\epsilon_{eff}(\omega) = \epsilon_{\infty} + \frac{\omega_{pe}^2}{\omega_{0e}^2 - \omega^2 - i\gamma_e\omega}$$
 //!
-//! Near-unity absorption is achieved when $Z = \sqrt{\mu/\epsilon} \approx Z_0$ at the resonance frequency.
+//! Absorption approaches one where $Z = \sqrt{\mu/\epsilon}$ meets $Z_0$ and the layer is
+//! lossy.
 //!
-//! ## 2. Transfer Matrix Method (TMM)
+//! ## 2. Transfer matrix
 //!
-//! For a layer of thickness $d$, the transfer matrix $M$ is:
+//! For a layer of thickness $d$ the matrix is
 //!
 //! $$M = \begin{pmatrix} \cos(nkd) & -\frac{iZ}{Z_0}\sin(nkd) \\ -i\frac{Z_0}{Z}\sin(nkd) & \cos(nkd) \end{pmatrix}$$
 //!
-//! where $n = \sqrt{\epsilon\mu}$ and $k = \omega/c$.
+//! with $n = \sqrt{\epsilon\mu}$ and $k = \omega/c$.
 //!
-//! ### Falsification Criteria
-//! The "Holographic Entropy Trap" (C-010) hypothesis implies that specific unit-cell
-//! couplings based on the sedenion ZD graph could improve bandwidth.
-//! This has been marked as `Closed/Negative-Result` in the primary claims registry,
-//! as local absorbers were insufficient without explicit non-local coupling.
+//! ## Registry claims
+//!
+//! - C-853 (Verified): the model reaches an absorption of at least 0.96 at 11.48 GHz.
+//! - C-855 (Verified): a two-layer stack exceeds 0.999 at resonance.
+//! - C-856 (Established): the effective-medium model gives no field distribution, angular
+//!   dependence or geometry dependence.
+//! - C-010 (Closed/Negative-Result): couplings after the sedenion zero-divisor graph could
+//!   give a mode-selective absorber. The graph has 7 separate components, so local
+//!   couplings do not suffice.
