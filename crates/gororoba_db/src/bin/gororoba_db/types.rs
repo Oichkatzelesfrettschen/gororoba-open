@@ -367,6 +367,14 @@ pub(crate) enum ClaimMutationAction {
         #[arg(long)]
         reason: String,
     },
+    /// Bring the status, formal_proof and status_note held in each claim's cached
+    /// compat TOML body in line with their columns, with a revision for each changed row.
+    AlignCompatText {
+        #[arg(long)]
+        actor: String,
+        #[arg(long)]
+        reason: String,
+    },
     /// Declare typed evidence and append a complete canonical revision.
     SetEvidence {
         #[arg(long)]
@@ -443,6 +451,15 @@ pub(crate) struct InsightMutationArgs {
 
 #[derive(Subcommand, Debug)]
 pub(crate) enum InsightMutationAction {
+    /// Correct title and description against exact prior values, with retained full prestate.
+    CorrectContent {
+        #[arg(long)]
+        spec: PathBuf,
+        #[arg(long)]
+        actor: String,
+        #[arg(long)]
+        reason: String,
+    },
     /// Admit predicate-scoped evidence and corrected insight content atomically.
     Admit {
         #[arg(long)]
@@ -586,6 +603,8 @@ pub(crate) enum TheoremIdentityAction {
 
 #[derive(Subcommand, Debug)]
 pub(crate) enum ArtifactAction {
+    /// Insert the link row of each URL that an artifact names and the links table lacks.
+    RestoreMissingLinks,
     /// Retain a first source observation with explicit absent prior expectations.
     RecordSourceObservation {
         #[arg(long)]

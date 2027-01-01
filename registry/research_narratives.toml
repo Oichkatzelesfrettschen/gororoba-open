@@ -1096,7 +1096,7 @@ id = "RN-036"
 source_markdown = "docs/theory/cayley_dickson_integrable_expanders.md"
 domain = "theory"
 slug = "cayley_dickson_integrable_expanders"
-title = "Cayley-Dickson Integrable Expanders"
+title = "Spectra of the Cayley-Dickson Zero-Divisor Graphs"
 status_token = "NARRATIVE"
 content_kind = "research_note"
 verification_level = "theoretical"
@@ -1120,96 +1120,99 @@ path_refs = [
     "proofs/verified/C931_OrthoplexHeatKernel.v",
     "proofs/verified/C932_OrthoplexThawing.v",
 ]
-line_count = 447
+line_count = 437
 body_markdown = '''
-# Cayley-Dickson Integrable Expanders
+# Spectra of the Cayley-Dickson Zero-Divisor Graphs
 
 ## Abstract
 
-We present computational evidence that the zero-divisor graphs of Cayley-Dickson
-algebras at dimensions N = 16, 32, 64, 128, 256, 512 form a family of
-**integrable expanders**: graphs that simultaneously exhibit maximal information
-spreading (spectral gap ratio > 0.6) and rigid crystalline symmetry
-(DegenerateIntegrable eigenvalue statistics with Brody q = 0). The densest motif
-class at each dimension is identified as the complete multipartite graph
-K_{2,2,...,2} -- the 1-skeleton of a high-dimensional orthoplex (cross-polytope).
-All motif classes share diameter 2, girth 3, and universal DegenerateIntegrable
-statistics regardless of edge-count topology.
+The cross-assessor zero-divisor graphs of the Cayley-Dickson algebras at
+N = 16, 32, 64, 128, 256 and 512 split into components of n = N/2 - 2 nodes. The
+densest class at each N is the complete multipartite graph K_{2,2,...,2}, the
+1-skeleton of the k-dimensional orthoplex (cross-polytope) with k = n/2. Its
+spectrum is exact and holds two positive Laplacian levels.
 
-These results arise from Sprint 60 of the gororoba-open project, synthesizing
-claims C-922 through C-930 into a cohesive theoretical framework. The key
-physical consequences are:
+An earlier reading called these graphs "integrable expanders". The registry
+refutes it. The spectral gap was measured on the densest class alone (C-926), the
+level statistics of a two-level spectrum are fixed by its size (C-929, C-930), and
+the entropy bound restates its input (C-924). The dark-energy model built on the
+orthoplex heat kernel is refuted by supernova data (C-932).
 
-1. CD zero-divisors do NOT form chaotic random networks; they form crystalline
-   hyper-octahedra.
-2. The Calcagni spectral dimension flow (2 -> 4) does NOT emerge from individual
-   ZD graph components.
-3. The binary entropy bridge from sign imbalance to the Immirzi parameter has an
-   absolute ceiling below the full counting value for every input.
-4. Associator entropy concentrates as 1/sqrt(N) under CD doubling.
+What stands:
+
+1. The densest component is K_{2,2,...,2}, with an exact heat kernel (C-931).
+2. The spectral dimension d_s(t) of the densest component rises to one peak and
+   falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2 -> 4 flow of Calcagni does not
+   come from that component (C-923 refuted). The sparser components are unmeasured.
+3. The binary entropy bridge has the ceiling ln(2)/(pi*sqrt(3)) for every input
+   (C-928) and selects no Immirzi branch (C-925 refuted).
+4. The least gap ratio over the components of one N is 2/n for every N >= 32
+   (proof in Section 4), so the sparse components form no expander family.
 
 ## 1. Spectral Dimension: No Plateau (C-922, C-923)
 
 ### Statement
 
-The spectral dimension d_s(t) of the graph Laplacian heat kernel on individual
-cross-assessor ZD components shows NO stable plateau at any Cayley-Dickson
-dimension from N = 16 to N = 512.
+The spectral dimension d_s(t) of the graph Laplacian heat kernel, with the zero
+mode included, shows no stable plateau on the first cross-assessor component at
+any N from 16 to 512.
 
 ### Data
 
-| CD dim | Nodes/comp | Non-zero eigs | d_s behavior         |
-|--------|-----------|---------------|----------------------|
-| 16     | 6         | 5             | Marginal (R^2=0.54)  |
-| 32     | 14        | 13            | Monotonic increase   |
-| 64     | 30        | 29            | Monotonic increase   |
-| 128    | 62        | 61            | Monotonic increase   |
-| 256    | 126       | 125           | Monotonic increase   |
-| 512    | 254       | 253           | Monotonic increase   |
+| CD dim | Nodes n | Positive levels (multiplicity) | Peak of d_s |
+|--------|---------|--------------------------------|-------------|
+| 16     | 6       | 4 (3), 6 (2)                   | 1.574       |
+| 32     | 14      | 12 (7), 14 (6)                 | 2.585       |
+| 64     | 30      | 28 (15), 30 (14)               | 3.567       |
+| 128    | 62      | 60 (31), 62 (30)               | 4.567       |
+| 256    | 126     | 124 (63), 126 (62)             | 5.597       |
+| 512    | 254     | 252 (127), 254 (126)           | 6.660       |
+
+Each curve rises to its peak and then falls to 0. An earlier census left the
+zero mode out and showed a monotonic increase; that shape came from the
+normalization.
 
 ### Root Cause
 
-The XOR-bucket necessity theorem proves that cross-assessor ZD components are
-provably disconnected near-complete graphs. Their eigenvalue structure is
-{lambda_max, 0 (degenerate), -2 (degenerate)} -- a uniform spectrum without
-multi-scale structure. The heat kernel P(t) decays exponentially with no
-intermediate time regime, preventing plateau formation.
+The XOR-bucket necessity theorem makes the components disconnected. The first
+component has the two positive Laplacian levels n - 2 and n, whose ratio tends to
+1, so its heat kernel has one time scale. A plateau needs a range of scales.
 
 ### Consequence (C-923 FALSIFIED)
 
-The Calcagni 2 -> 4 spectral dimension flow does NOT emerge from individual
-cross-assessor ZD components. If this flow exists in CD algebras, it must arise
-from a hierarchical structure connecting components ACROSS dimensions (the
-doubling construction as an RG step), not from any single component.
+The Calcagni 2 -> 4 spectral dimension flow does not emerge from the densest
+cross-assessor component at any N measured. The sparser components and a graph
+that connects components across dimensions (the doubling construction as an RG
+step) are the places left to look.
 
-## 2. Associator Entropy Concentration (C-924, C-927)
+## 2. Associator Entropy (C-924 refuted, C-927 provisional)
 
-### Statement
+### The Bound Restates Its Input
 
-The associator entropy H(dim) is bounded above by:
+C-924 stated H(N) <= H(8) - k * ln(m + 1), with m the count of zero-divisor
+components. The code solves k from the same H(N):
 
-    H(dim) <= H(8) - k * ln(n_ZD_components + 1)
+    k = (H(8) - H(N)) / ln(m + 1)
+    H(8) - k * ln(m + 1) = H(8) - (H(8) - H(N)) = H(N)
 
-where k is fit from the dim=16 data point. Zero divisors constrain the
-associator-norm distribution, reducing entropy.
+The bound equals the measurement at every N, so no data can violate it. The
+entropies also use bins scaled to the largest associator norm of each N, which
+gives the values of two dimensions no common scale. Whether zero divisors lower
+the associator entropy stays open. A test needs one bin scale for all N, a k fixed
+at N = 16, and the bound evaluated at N = 32 and above.
 
 ### Adaptive Threshold
 
-At higher CD dimensions, concentration of measure causes the fixed proximity
-threshold (1.3 rad) to saturate (near_frac = 1.0 at dim=32). The adaptive
-threshold:
+A fixed proximity threshold of 1.3 rad counts every sample as near a zero divisor
+at N = 32. The threshold
 
     epsilon(N) = 1.3 * sqrt(16/N)
 
-scales with the inverse square root of dimension, preventing saturation while
-preserving the entropy decomposition.
-
-### Physical Interpretation
-
-This 1/sqrt(N) concentration is the hallmark of high-dimensional geometry: as
-the algebra doubles, the fraction of elements "close to" zero-divisors grows,
-but the entropy per element decreases. The algebra becomes more constrained,
-not more chaotic.
+removes that saturation. C-927 stays provisional, because the statistic, an angle
+from the nearest coordinate 2-plane, concentrates near pi/2 with a deficit of order
+sqrt(ln N / N), while epsilon(N) shrinks toward 0. The near fraction then falls
+because the cut leaves the support of the data. A threshold measured from pi/2
+would follow the concentration.
 
 ## 3. Immirzi Bridge Ceiling (C-925, C-928)
 
@@ -1248,67 +1251,122 @@ The bridge selects no branch. The quaternion density 1/3 maps to 0.11698, and
 the densities of dimensions 8, 16 and 32 move from 0.1255 toward the ceiling,
 away from the spin-1 value 0.12364.
 
-## 4. Expander Property (C-926)
+## 4. Spectral Gap (C-926 refuted)
 
-### Statement
+### What Was Measured
 
-All ZD graph components are expanders at every measured CD dimension (16-512).
-The spectral gap ratio:
+C-926 stated gap_ratio = lambda_2 / lambda_max > 0.6 for every component. The
+census read the first component of each N, which belongs to the densest class.
+There the ratio is (n - 2)/n, from 0.667 at N = 16 to 0.992 at N = 512.
 
-    gap_ratio = lambda_2 / lambda_max > 0.6
+### The Sparse Classes
 
-universally, where lambda_2 is the second-smallest eigenvalue of the graph
-Laplacian (the Fiedler value) and lambda_max is the maximum eigenvalue.
+From N = 32 on, most components belong to sparser classes. The sparsest class has
+two nonadjacent nodes joined to all others, and the others form m = (n - 2)/4
+disjoint 4-cycles: m octahedra that share one axis. Its Laplacian spectrum follows
+from the join of the two parts. The eigenvalue n belongs to the vector that
+separates the parts; a vector constant on each 4-cycle with sum 0 has the
+eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and
 
-### Significance
+    gap_ratio = 2/n.
 
-Expander graphs are the discrete analog of fast scramblers in quantum
-information theory. They spread information across their diameter in O(log n)
-steps. The ZD graph components achieve this not through random structure (as
-in Erdos-Renyi or random regular graphs) but through rigid algebraic symmetry.
+The spectra of all components from N = 32 to 256, computed numerically, show the
+same rule in each class. Every component has lambda_max = n. The densest class has
+lambda_2 = n - 2, and every other class has lambda_2 equal to half its least
+degree:
 
-This raises the question: is the expansion chaotic (GOE eigenvalue statistics)
-or integrable (Poisson statistics)?
+| Least degree | lambda_2 | Ratio at N = 32 | N = 64 | N = 128 | N = 256 |
+|--------------|----------|-----------------|--------|---------|---------|
+| 4            | 2        | 0.1429          | 0.0667 | 0.0323  | 0.0159  |
+| 12           | 6        | -               | 0.2000 | 0.0968  | 0.0476  |
+| 28           | 14       | -               | -      | 0.2258  | 0.1111  |
+| 60           | 30       | -               | -      | -       | 0.2381  |
 
-## 5. Quantum Chaos Diagnosis: DegenerateIntegrable (C-929, C-930)
+The least ratio halves with each doubling. An expander family needs a constant
+lower bound at bounded degree; here the bound falls as 1/n and the largest degree
+grows as n - 2.
 
-### Method
+### Proof of the Half-Degree Rule for Every N = 2^m >= 32
 
-We apply Nearest-Neighbor Spacing Distribution (NNSD) analysis from Random
-Matrix Theory to the graph Laplacian eigenvalue spectra:
+Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its
+nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let S be
+the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal
+zero-product condition of i and k, pushed through one doubling, reads
 
-1. **Unfolding**: Gaussian KDE maps the empirical CDF to normalize mean
-   spacing to 1.0. Bandwidth sigma = 0.1 * (lambda_max - lambda_min).
-2. **Brody fitting**: Method-of-moments via bisection on the spacing variance.
-   The Brody parameter q interpolates:
-   - q = 0: Poisson P(s) = exp(-s) (integrable, no level repulsion)
-   - q = 1: GOE Wigner P(s) = (pi*s/2)*exp(-pi*s^2/4) (chaotic, level repulsion)
-3. **Kolmogorov-Smirnov tests**: Against both Poisson and GOE reference CDFs.
-4. **Variance diagnostic**: Spacing variance >> 1.0 indicates super-Poisson
-   statistics from exact algebraic degeneracies, distinct from generic Poisson
-   (variance = 1.0).
+    P(i,k) = S(i,k) S(i',k') S(i,k') S(i',k) = -1,    k not in {i, i'}.
 
-### Results
+It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes
+with equal neighbors, and the class is a reduced graph G_N(s) on q - 1 pairs {i, i'}
+with each pair replaced by two nonadjacent nodes. Write + for the join, K_r for the
+complete graph on r nodes, H^c for the complement, and H[K_2] for H with each node
+replaced by two adjacent ones. Then
 
-| CD dim | n_eigs | Brody q | Variance | Verdict              |
-|--------|--------|---------|----------|----------------------|
-| 128    | 61     | 0.0     | 59.0     | DegenerateIntegrable |
-| 256    | 125    | 0.0     | 123.0    | DegenerateIntegrable |
+- (a) G_N(q) = K_{q-1};
+- (b) G_N(s) = K_1 + G_{N/2}(s)[K_2] for s < q;
+- (c) G_N(q + r) = K_1 + (G_{N/2}(r)^c)[K_2] for 1 <= r < q,
 
-Both dimensions show q = 0.0 (maximally integrable) with variance far
-exceeding the Poisson expectation (variance = 1.0). This is super-Poisson:
-the massive exact degeneracies in the Laplacian spectrum produce zero
-spacings that cluster eigenvalues far beyond what generic integrability allows.
+and G_8(s) = K_1, which makes every G_16(s) equal to K_3.
 
-### Per-Motif-Class Universality
+Proof of the rules. Let T be the sign table of dimension q, and c(0) = 1, c(b) = -1 for
+b > 0. Doubling gives, for a, b < q,
 
-At dim=128, there are 8 distinct motif classes (by edge count). At dim=256,
-there are 16. ALL classes at BOTH dimensions return:
-- Brody q = 0.0
-- Verdict = DegenerateIntegrable
+    S(a,b) = T(a,b),   S(a,q+b) = T(b,a),   S(q+a,b) = c(b) T(a,b),   S(q+a,q+b) = -c(b) T(b,a).
 
-The degenerate integrable character is universal across ALL ZD graph motif
-topologies, independent of edge count.
+T(a,b) = -T(b,a) for distinct nonzero a, b, T(a,a) = -1 for a > 0, and the alternative
+laws on basis elements give T(s,a) T(s,a XOR s) = -1 and T(a,s) T(a XOR s,s) = -1.
+
+- (b) The halves of i and i' agree. In each of the four placements of i and k the factors c
+  cancel, and P is the same product over T. So two pairs keep their old adjacency. The low
+  and the high copy of one pair give T(a,a) T(a',a') T(a,a') T(a',a) = -1, adjacent. The new
+  pair {q, q+s} gives T(s,a) T(s,a') = -1 with every other pair, adjacent.
+- (a) With i' = q + i the product is -(T(a,b) T(b,a) c(b))^2 = -1 for all a, b.
+- (c) Each pair has one low node a in 1..q-1, and its partner is q + a' with a' = a XOR r. For
+  a, b other than r the product is minus that of T, so the adjacency of G_{N/2}(r) is
+  reversed. For b = a' it is -1, adjacent. For b = r it is T(a,r) T(a',r) = -1, adjacent, so the
+  pair of r is the node K_1.
+
+Every G_N(s) has a node joined to all others, so the class is a join and lambda_max = n.
+A class whose label never takes rule (c) at a level N >= 32 is complete multipartite:
+these are s <= 8 and the powers of two. For any other label, rule (c) gives K_1 + D, where
+each component of D holds an edge, D is disconnected and its least degree is 1. Indeed
+G_{N/2}(r) is a join K_1 + H, so its complement has an isolated node and at least one more.
+Rule (b) sends K_u + D, with D disconnected of least degree u, to K_{2u+1} + D[K_2], and
+D[K_2] is disconnected of least degree 2u + 1. After t such steps u = 2^(t+1) - 1, with t
+the count of leading zeros of s written in m - 1 bits.
+
+With each pair split, the class is the join of a cocktail-party graph A on 2u nodes and a
+disconnected graph R of least degree 2u. A disconnected graph of least degree d has at least
+2d + 2 nodes, so R has at least 4u + 2. The positive eigenvalues of a join are |R| plus those
+of A on vectors of sum 0, |A| plus those of R on vectors of sum 0, and n. A vector constant on
+the parts of R with sum 0 gives |A| = 2u, and |R| exceeds it, so lambda_2 = 2u. The least
+degree is 2u + 2u on R, against at least 2u - 2 + 4u + 2 = 6u on A. The labels s > q that are
+not powers of two have u = 1 and the ratio 2/n.
+
+A test compares the closed form with the computed spectra for N = 32 to 128, and a separate
+program that builds the sign table by doubling finds it in all 498 classes of N = 16 to 512.
+The proof is on paper; no proof assistant has checked it.
+
+## 5. Level Statistics (C-929 and C-930 refuted)
+
+C-929 read the level spacings of the first component as super-Poisson, with Brody
+parameter q = 0 and variance 59 at N = 128 and 123 at N = 256. Both numbers follow
+from the count of levels:
+
+- The L = n - 1 positive eigenvalues take two values. Of the L - 1 spacings, L - 2
+  are 0 and one spans the range, so the normalized variance is L - 2: 59 for
+  L = 61 and 123 for L = 125.
+- The Brody family has variances from 0.273 to 1. The fit returns q = 0 for every
+  variance of 1 or more, so q = 0 marks the end of its range.
+
+C-930 read q = 0 in all 8 classes at N = 128 and all 16 at N = 256 as a universal
+character. The fit returns the same value for any variance above 1, so equal
+outputs carry no comparison of the classes. Section 4 shows that their spectra
+differ.
+
+A spacing test needs one symmetry sector with many distinct levels. A two-level
+spectrum has one spacing between distinct levels, so the question of integrable or
+chaotic statistics has no answer on the densest class. The sparse classes, split
+into symmetry sectors, are untested.
 
 ## 6. Orthoplex Identification (Motif Census)
 
@@ -1325,15 +1383,19 @@ graph K_{2,2,...,2} with n/2 parts of 2 vertices each:
 
 ### Spectral Signature
 
-The K_{2,2,...,2} spectrum has exactly three distinct eigenvalues:
+With k = n/2 parts, the two matrices of K_{2,2,...,2} have these eigenvalues:
 
-    {n-2, 0 (multiplicity n/2-1), -2 (multiplicity n/2)}
+| Matrix    | Eigenvalues (multiplicity)          |
+|-----------|-------------------------------------|
+| Adjacency | n - 2 (1), 0 (k), -2 (k - 1)        |
+| Laplacian | 0 (1), n - 2 (k), n (k - 1)         |
 
-For dim=128 (n=62): {60.0, 0.0 x15, -0.0 x16, -2.0 x30}
-For dim=256 (n=126): {124.0, 0.0 x31, -0.0 x32, -2.0 x62}
+The adjacency values sum to n - 2 - 2(k - 1) = 0, as the trace requires. At N = 128
+(n = 62) they are 60 (1), 0 (31) and -2 (30).
 
-This 3-eigenvalue pattern is the hallmark of K_{2,2,...,2}. No other graph
-family produces this exact spectral structure.
+The spectrum determines the graph. A graph with this adjacency spectrum is regular
+of degree n - 2, so its complement is regular of degree 1, a perfect matching, and
+the graph is K_{2,2,...,2}.
 
 ### Geometric Identification
 
@@ -1350,69 +1412,27 @@ At CD dim=128, the densest motif is the 31-dimensional orthoplex:
 
 ### Non-Dense Motif Classes
 
-The remaining motif classes (7 at dim=128, 15 at dim=256) are NOT complete
-multipartite (k2_parts = 0) and NOT regular. However, they ALL share:
-- Diameter = 2
-- Girth = 3
-- DegenerateIntegrable eigenvalue statistics
+The remaining classes (7 at N = 128, 15 at N = 256) are neither complete multipartite
+nor regular. Each holds nodes of degree n - 2 beside its nodes of least degree, so it
+has diameter 2, and it contains triangles. Section 4 gives their spectral gaps.
 
-These non-K2 classes have richer spectral structure with more distinct
-eigenvalues, but the massive degeneracies at 0 and -2 remain dominant.
+## 7. Synthesis
 
-## 7. Synthesis: Integrable Expanders
+One graph per N, the orthoplex, has a gap ratio that tends to 1. It is dense: its
+degree is n - 2, and a complete graph does as well. The property therefore measures
+density. The other classes keep hub nodes of degree n - 2, which hold the diameter at
+2 while the gap ratio falls as 1/n. Diameter and spectral gap part ways here: the
+hubs give short paths, and the parts behind them stay weakly joined.
 
-### Definition
-
-An **integrable expander** is a graph that simultaneously satisfies:
-1. **Expander property**: gap_ratio = lambda_2/lambda_max > c for some
-   constant c > 0. (Here c > 0.6.)
-2. **Integrable statistics**: NNSD Brody parameter q near 0, indicating
-   Poisson or super-Poisson level spacing statistics.
-
-### The CD Integrable Expander Family
-
-The ZD graph components of Cayley-Dickson algebras at all measured dimensions
-(16-512) constitute a natural algebraic family of integrable expanders. They
-are not artificial constructions: they emerge inevitably from the CD
-multiplication table and the XOR-bucket structure of zero-divisors.
-
-### Contrast with Random Graphs
-
-| Property           | Random regular | CD ZD graph  |
-|--------------------|---------------|--------------|
-| Spectral gap       | O(1)          | O(n)         |
-| Gap ratio          | ~0.5-0.7      | >0.6         |
-| NNSD               | GOE (q ~ 1)   | q = 0        |
-| Spacing variance   | ~0.27         | >>1 (59-123) |
-| Regular?           | Yes           | Densest: Yes |
-| Diameter           | O(log n)      | 2            |
-| Verdict            | Chaotic       | DegenerateIntegrable |
-
-Random regular expanders achieve their expansion through chaos (random
-connections, level repulsion). CD zero-divisor expanders achieve equivalent
-expansion through rigid algebraic symmetry (exact degeneracies, no repulsion).
-
-### Ramanujan Analogy
-
-Ramanujan graphs are the optimal expanders: they achieve the largest possible
-spectral gap for their degree. The CD K_{2,2,...,2} components approach this
-bound because their spectrum {n-2, 0, -2} places lambda_2 at 0 (or 2 from
-the Laplacian perspective), yielding gap_ratio ~ (n-2)/n -> 1 as n -> inf.
-
-In the strict Alon-Boppana sense, these are NOT Ramanujan (they are complete
-multipartite, not sparse). But they share the defining feature: expansion
-from algebraic structure, not randomness.
+The comparison with Ramanujan graphs does not apply, since the Alon-Boppana bound
+concerns fixed degree and growing size.
 
 ## 8. Physical Implications
 
 ### For Holographic Scrambling
 
-The integrable expander property means: ZD graph components spread information
-maximally (diameter 2, gap_ratio > 0.6) but WITHOUT quantum chaos. If these
-graphs represent Planck-scale algebraic structure, they implement "fast
-scrambling without chaos" -- a regime not commonly considered in holographic
-theories, where fast scrambling is usually associated with maximal chaos
-(Maldacena-Shenker-Stanford bound).
+The spectra support no statement on fast scrambling. The gap that motivated it holds
+for the densest class alone, and the level statistics are undefined there.
 
 ### For Loop Quantum Gravity
 
@@ -1437,32 +1457,30 @@ Cayley-Dickson doubling as the RG step.
 | C-923 | Cross-dim d_s flow falsified               | Refuted    |
 | C-924 | Entropy upper bound via ZD count           | Refuted    |
 | C-925 | CD selects NZJ Immirzi branch              | Refuted    |
-| C-926 | All components are expanders (gap > 0.6)   | Refuted    |
+| C-926 | All components have gap ratio > 0.6         | Refuted    |
 | C-927 | Adaptive epsilon prevents saturation       | Provisional|
 | C-928 | Absolute ceiling gamma_max = 0.12738       | Verified   |
 | C-929 | DegenerateIntegrable at all feasible dims  | Refuted    |
 | C-930 | Universal across all motif classes          | Refuted    |
 | C-931 | Exact heat kernel P(t) and d_s(t) for K_{2,2,...,2} | Verified |
-| C-932 | Orthoplex w(z) = -1 + d_s: delta-BIC = -3.58 vs LCDM | Verified |
+| C-932 | Orthoplex w(z) = -1 + d_s preferred over LCDM | Refuted |
 
-C-931 and C-932 are kernel-checked via Rocq 9.1 (zero Admitted).
-Remaining "Pending" claims have been computationally verified but not yet
-formally proven in Rocq.
+Rocq 9.1 checks properties of the formulas of C-931 and of the equation of state of
+C-932 (Section 11). A proof about a formula leaves its fit to data open.
 
 ## 10. Formal Verification Targets (Rocq)
 
 The following theorems are candidates for kernel-checked Rocq proofs:
 
-1. **K_{2,2,...,2} spectrum theorem**: The Laplacian of K_{2,...,2} with k
-   parts has exactly eigenvalues {2k-2 (mult 1), 0 (mult k-1), -2 (mult k)}.
-   Proof: direct computation on the Laplacian matrix L = D - A.
+1. **K_{2,2,...,2} spectrum theorem**: with k parts, the Laplacian L = D - A has
+   the eigenvalues 0 (multiplicity 1), 2k - 2 (k) and 2k (k - 1).
 
 2. **Orthoplex diameter theorem**: diam(K_{2,...,2}) = 2 for k >= 2.
-   Proof: any two non-antipodal vertices share a common neighbor.
+   Proof: any two antipodal vertices share a common neighbor.
 
-3. **Expander gap bound**: For K_{2,...,2} with k parts, gap_ratio =
-   (2k-2)/(2k-2) = 1 (trivially maximal for the connected Laplacian).
-   Note: the actual gap_ratio uses the non-trivial second eigenvalue.
+3. **Gap ratio**: (2k - 2)/(2k) on K_{2,...,2}, and 2/n on m octahedra that share
+   one axis (n = 4m + 2, m >= 2). The recursion and the half-degree rule of
+   Section 4 are the general statement.
 
 4. **Immirzi ceiling**: gamma_max = ln(2)/(pi*sqrt(3)). Proof: calculus
    maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p=1/2.
@@ -1473,7 +1491,7 @@ The following theorems are candidates for kernel-checked Rocq proofs:
 6. **Heat kernel properties (COMPLETED)**: C-931, kernel-checked in
    `proofs/verified/C931_OrthoplexHeatKernel.v`. See Section 11.
 
-7. **Thawing EOS properties (COMPLETED)**: C-932, kernel-checked in
+7. **Thawing EOS properties (COMPLETED)**: the formula of C-932, kernel-checked in
    `proofs/verified/C932_OrthoplexThawing.v`. See Section 11.
 
 ## 11. Formal Verification of Heat Kernel and Thawing EOS
@@ -1490,68 +1508,40 @@ with zero Admitted:
 - **P(t) > 0 for all t >= 0** (positivity): the heat kernel remains strictly
   positive, guaranteeing a well-defined probability distribution at all times.
 - **d_s(t) >= 0** (non-negative spectral dimension): the spectral dimension
-  derived from -2*t*P'(t)/P(t) is non-negative, ensuring physically meaningful
-  dimensional flow.
+  derived from -2*t*P'(t)/P(t) is non-negative.
 
-### 11.2 Thawing EOS Verification (C-932)
+The proofs take P and d_s as the closed formulas. Their derivation from the graph
+Laplacian, the limits and the positive peak are open in Rocq.
 
-The dark energy equation of state w(z) = -1 + beta * d_s(t(z)) has been
-formally verified in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v`
+### 11.2 Properties of the Thawing Formula (C-932, refuted as a model)
+
+Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are
+checked in Rocq 9.1 via `proofs/verified/C932_OrthoplexThawing.v`
 (theory: `proofs/theories/DarkEnergyEOS.v`). Five theorems are kernel-checked:
 
 - **LCDM limit (beta = 0)**: when beta = 0, w = -1 identically, recovering the
   cosmological constant.
 - **LCDM limit (d_s = 0)**: when the spectral dimension vanishes, w = -1,
   recovering LCDM regardless of beta.
-- **Thawing direction**: w >= -1 for all beta >= 0 and d_s >= 0, guaranteeing
-  that the model respects the null energy condition.
-- **Boundedness**: w is bounded in [-1, beta * d_s_max - 1], preventing
-  unphysical divergences.
+- **Lower bound**: w >= -1 for all beta >= 0 and d_s >= 0.
+- **Boundedness**: w lies in [-1, beta * d_s_max - 1].
 - **Monotonicity in beta**: w is monotonically non-decreasing in beta at fixed
   d_s, meaning stronger coupling to spectral dimension always drives w further
   from -1.
 
-### 11.3 Observational Result
+### 11.3 Observational Result: Refuted
 
-With fixed beta = 1.0 (pure spectral dimension contribution), the 4-parameter
-orthoplex model (omega_m, h0, alpha, t_0) was fitted to 1638 data points:
+A fit with beta = 1.0 and four free parameters (omega_m, h0, alpha, t_0) to 1638 data
+points gave chi2 = 749.01 against 767.39 for LCDM, so delta-BIC = -3.58, and a free
+beta gave delta-BIC = +3.82. The rule fixed before the test counts delta-BIC > +10
+against the model. The later test against Pantheon+ gave delta-BIC = +705, and the
+registry holds C-932 as refuted. The data set stands; the verdict concerns the model.
 
-| Dataset                  | Points | Source                  |
-|--------------------------|--------|-------------------------|
-| Pantheon+ SN Ia          |   1578 | Scolnic+ 2022           |
-| DESI DR1 BAO             |     12 | DESI Collaboration 2024 |
-| Cosmic chronometers      |     31 | Various (H(z))          |
-| f*sigma8 RSD             |     16 | 6dFGS, BOSS, DESI DR1   |
-| CMB R shift              |      1 | Planck 2018             |
+### 11.4 What the Proofs Carry
 
-Results:
-
-- Orthoplex chi2 = 749.01, LCDM chi2 = 767.39
-- delta-AIC = -14.38 (strong AIC preference for orthoplex)
-- delta-BIC = -3.58 (positive Kass-Raftery evidence for orthoplex)
-- w(0) = -0.663, w(2) = -0.9999 (thawing quintessence-like profile)
-
-The fixed-beta model eliminates one free parameter compared to the free-beta
-5-parameter version (which yields delta-BIC = +3.82, weakly favoring LCDM).
-The physical motivation: beta = 1.0 means the spectral dimension d_s(t)
-enters the EOS without attenuation, directly linking microscopic graph
-geometry to macroscopic dark energy.
-
-### 11.4 Connection to Heat Kernel
-
-The formally verified mathematical properties from Section 11.1 guarantee
-physical consistency of the cosmological model:
-
-- **P(t) > 0** ensures d_s(t) is well-defined (no division by zero).
-- **d_s(t) >= 0** ensures w(z) >= -1 (null energy condition).
-- **d_s(0) = 0 and d_s(inf) = 0** ensure w approaches -1 at both early and
-  late times, recovering LCDM asymptotically.
-
-The heat kernel on K_{2,2,...,2} drives the spectral dimension that enters
-the thawing EOS. This chain -- from graph spectrum to heat kernel to spectral
-dimension to dark energy EOS -- is fully verified: the algebraic properties
-are kernel-checked in Rocq, and the numerical fit is validated against
-five independent cosmological datasets.
+The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s >= 0 gives
+w >= -1, and beta = 0 or d_s = 0 gives w = -1. They state nothing on whether dark
+energy follows the heat kernel of a graph, and the data reject that step.
 
 ## References
 

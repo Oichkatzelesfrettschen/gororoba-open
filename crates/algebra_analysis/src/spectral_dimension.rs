@@ -673,6 +673,40 @@ mod tests {
         assert!(extract_plateau(&data, -1.0).is_none());
     }
 
+    /// With s the bucket label without its top bit, a class is complete multipartite when s <= 8 or
+    /// s is a power of two. Any other class is the join of a cocktail-party graph on 2u nodes with a
+    /// disconnected graph of least degree 2u, for u = 2^(t+1) - 1 and t the leading zeros of s. So
+    /// lambda_2 = 2u is half the least degree, and the least gap ratio is 2/n.
+    #[test]
+    fn sparse_components_lose_the_gap_of_the_densest_class() {
+        for (dim, n) in [(32_usize, 14.0), (64, 30.0), (128, 62.0)] {
+            let mut least = f64::INFINITY;
+            for component in motif_components_for_cross_assessors(dim) {
+                let laplacian = build_laplacian_from_component(&component);
+                let degree = laplacian.diagonal().min();
+                let mut spectrum = DenseEigenSolver.eigenvalues(&laplacian);
+                clamp_zero_eigenvalues(&mut spectrum, 1e-9);
+                let lambda_2 = spectral_gap(&spectrum);
+                let lambda_max = spectrum.iter().copied().fold(0.0_f64, f64::max);
+                let &(low, high) = component.nodes.first().expect("a component has nodes");
+                let label = low ^ high ^ (dim / 2);
+                let expected = if label <= 8 || label.is_power_of_two() {
+                    assert_eq!(degree, n - 2.0);
+                    degree
+                } else {
+                    let zeros = (dim / 2).ilog2() - 1 - label.ilog2();
+                    let u = f64::from((1_u32 << (zeros + 1)) - 1);
+                    assert_eq!(degree, 4.0 * u);
+                    2.0 * u
+                };
+                assert!((lambda_max - n).abs() < 1e-9);
+                assert!((lambda_2 - expected).abs() < 1e-9);
+                least = least.min(lambda_2 / lambda_max);
+            }
+            assert!((least - 2.0 / n).abs() < 1e-9);
+        }
+    }
+
     #[test]
     fn representative_component_keeps_its_zero_mode() {
         let result = analyze_single_dimension(16, 0.01, 50.0, 100);
