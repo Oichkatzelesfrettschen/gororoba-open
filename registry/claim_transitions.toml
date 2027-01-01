@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 359
+event_count = 360
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7604,6 +7604,25 @@ successors = []
 
 [[transition]]
 event_id = 359
+transition_key = "c-438-test-without-null"
+source_claim_id = "C-438"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Permute the fluences against the waiting times, with one burst per event and no value for a missing fluence. Observed: 1 of 34 sources with p below 0.05, where chance gives 1.7; 3 of 40 with the sub-bursts kept."
+rationale = "The former null sorted the shuffled times again and so held the data; its p-values are 1/201 or 1 for all 40 sources. Against fluences permuted over the waiting times no more sources pass than by chance, and that test cannot see a hierarchy of the times alone."
+unresolved_assumptions = ["No test with a null for the sequence of burst times exists here."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "The test behind the claim had no null."
+transition_timestamp = "2027-01-01T04:19:35Z"
+transition_spec_sha256 = "c036ef1f3cded6e5269548c788a4a096d95da52a8da1edb6932a46a920ba9aa9"
+successors = []
+
+[[transition]]
+event_id = 360
 transition_key = "sedenion-automorphism-clause-reconciliation"
 source_claim_id = "C-1471"
 expected_prior_status = "Provisional"
@@ -7617,6 +7636,6 @@ evidence_artifact_ids = ["LOCAL-SEDENION-AUTOMORPHISM-CLAUSES"]
 experiment_ids = []
 actor = "claude"
 reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
-transition_timestamp = "2027-01-01T04:16:00Z"
-transition_spec_sha256 = "a13095711a0edf619650028651c0b9d36de9d500f06655886583549cfa5adbc0"
+transition_timestamp = "2027-01-01T05:50:03Z"
+transition_spec_sha256 = "7457a62866b1e81ab3890b1d4cb84d48a08385039cb114baa56504532848cbd6"
 successors = []

@@ -93,3 +93,32 @@ casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a sec
 factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
 C-756 states the sign of that energy and a ratio of two of them, which the factor leaves. C-749 named a bound of 1 percent of
 the ideal energy that no test held; it states the value now.
+
+C-438, ultrametric hierarchy of repeating fast radio bursts
+
+analyze_temporal_cascade shuffled the burst times and sorted them again, so each of its 200 null draws held the data, seen
+through one other sample of triples. The former table of frb-cascades holds two p-values alone: 1/201 for 15 sources and 1
+for 25. Its input had two more faults. CHIME lists the sub-bursts of an event as rows that share one fluence, and each row
+counted as a burst: 1170 rows are 875 events. And 120 rows without a fluence counted as 1.0.
+
+The null permutes the fluences against the waiting times now, with the sample of triples held fixed. frb-cascades keeps the
+earliest sub-burst of each event and gives no point to a burst without a fluence. Prediction, written before the run: at most
+3 sources below 0.05. Chance gives at most 1.7 of 34, less where a source has few points.
+
+  rows                          sources   p < 0.05
+  one per event                      34          1   (FRB20220912A, 0.040)
+  sub-bursts kept                    39          3   (a 40th has one fluence and no p-value)
+
+So no link between fluence and waiting time shows. That does not refute C-438: a hierarchy of the waiting times by themselves
+is the same in the data and in each draw, and the order of the bursts does not enter. Two readers of this change pointed that
+out. The evidence of the claim is gone and no decisive test has replaced it, so C-438 is Provisional. A test that decides it
+needs a null for the sequence of times, such as a renewal process with the same waiting times.
+
+C-438-permuted-fluence.csv holds the first row and C-438-sub-bursts-kept.csv the second (--keep-sub-bursts). The catalog is
+data/output/audit/frb-inversion-null-sensitivity/historical/inputs/chime_frb_cat2.csv.gz; its content has the sha256
+5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48.
+
+The tests ask that 2 to 20 of 200 synthetic sources without a link fall below 0.05 and more than 150 between 0.05 and 0.95,
+and that 20 of 20 with two planted clusters fall below 0.05. A first form of the second test planted fluences that follow the
+waiting time on a line; those lower the fraction, and the p-value reads the upper side alone. Serial correlation in both
+series makes the p-value too small.

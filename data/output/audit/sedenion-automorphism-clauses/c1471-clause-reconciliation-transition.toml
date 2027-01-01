@@ -11,8 +11,8 @@ rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and
 unresolved_assumptions = ["Aut(O) is isomorphic to the Lie group G2 (classical, not formalized).", "The calibration invariant counts of Wilmot arXiv 2512.07210v1 Theorem 3 are not recomputed.", "The claim that only cyclic sign variations give connected automorphisms is not established."]
 actor = "claude"
 reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
-transition_timestamp = "2027-01-01T04:16:00Z"
-expected_source_state_sha256 = "6029aba30cbed226d62fc26c663e7479ac1a95ba1911ea38461a2bf9c6b5b667"
+transition_timestamp = "2027-01-01T05:50:03Z"
+expected_source_state_sha256 = "0475e89ce0732b22ebac63c9bb210dd7633acacdcb22d225b1d8a58f89b75eec"
 expected_claim_id_max = 1837
 reserved_claim_ids = []
 

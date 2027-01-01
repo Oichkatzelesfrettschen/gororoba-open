@@ -13121,20 +13121,6 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-1135"
-claim_id = "C-438"
-statement = "Repeating FRB temporal cascades exhibit ultrametric hierarchy (C-071 follow-up, Direction 3)."
-status_token = "VERIFIED"
-status_detail = "Verified"
-hypothesis_class = "verified_claim"
-last_verified = "2026-02-06"
-where_stated = "`crates/gororoba_cli_data/src/bin/frb_cascades.rs`, `crates/stats_core/src/ultrametric/temporal.rs`, `data/csv/c071d_frb_cascades_ultrametric.csv`"
-verification_rule = ""
-where_stated_refs = ["c071d_frb_cascades_ultrametric.csv", "crates/gororoba_cli_data/src/bin/frb_cascades.rs", "crates/stats_core/src/ultrametric/temporal.rs", "data/csv/c071d_frb_cascades_ultrametric.csv", "frb_cascades.rs", "temporal.rs"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
 id = "CLA-1136"
 claim_id = "C-439"
 statement = "GW merger mass-ratio clustering exhibits ultrametric structure (C-071 follow-up, Direction 4)."

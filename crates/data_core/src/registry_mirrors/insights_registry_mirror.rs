@@ -876,7 +876,7 @@
 //!
 //! The Landy 2008 perfect absorber achieves A -> 1 by simultaneously driving R -> 0 (impedance matching Z = sqrt(mu/eps) = Z_0) and T -> 0 (resonant absorption over a lambda/35 slab). Independent Lorentz oscillators for epsilon and mu, with matched parameters (S_e = S_m, gamma_e = gamma_m, omega_0e = omega_0m), give eps(omega) = mu(omega) identically, so Z = 1 at ALL frequencies. The absorption then comes entirely from the imaginary part of n_eff = sqrt(eps*mu). This is the Born & Wolf effective-medium regime where homogenization is valid: unit cell << lambda (0.72 mm vs 26 mm). The Byrnes amplitude transfer matrix correctly handles lossy media where the original Born & Wolf characteristic matrix fails (cos/sin oscillate for Im(delta) != 0, while exp(+/-i*delta) properly decays). The key calibration insight: oscillator strength S = 0.40 balances impedance mismatch vs absorption depth for the 0.72 mm geometry.
 //!
-//! ## I-100: Imbalance-Entropy Bridge Connects Imbalance Attractor phi=3/8 to Immirzi Parameter gamma_NZJ
+//! ## I-100: Binary Entropy Bridge at phi = 3/8 Lies 1.7% Below the Spin-1 Immirzi Value, Without a Derivation
 //!
 //! - Date: 2026-02-19
 //! - Status: verified

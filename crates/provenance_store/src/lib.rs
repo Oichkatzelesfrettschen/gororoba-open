@@ -42,8 +42,11 @@ pub use artifact_retrieval::{
     ArtifactRetrievalSpec, DocumentIdentityStatus, RetrievalEvidenceFile, RetrievalRequestEvidence,
 };
 mod claim_content;
+mod compat_alignment;
 mod entity_revisions;
+mod insight_content;
 pub use claim_content::ClaimContentSpec;
+pub use insight_content::InsightContentSpec;
 mod experiment_operations;
 mod exports;
 mod queries;
@@ -919,6 +922,9 @@ impl ProvenanceStore {
             ],
         )?;
         restore_preserved_values(&tx, &preserved)?;
+        for claim in &claims {
+            compat_alignment::align_claim_compat(&tx, &claim.id)?;
+        }
         tx.execute("DELETE FROM claim_status_write_context WHERE id = 1", [])?;
         tx.commit()?;
 
@@ -3810,6 +3816,32 @@ mod tests {
             store.claim_formal_proof("C-001")?.as_deref(),
             Some("proofs/verified/C001_Test.v")
         );
+
+        // A mirror without the key keeps the SQLite value, in the column and in the cached body.
+        let export = store.control_plane_compat_text(ControlPlaneCompatKind::Claims)?;
+        let silent: Vec<&str> = export
+            .lines()
+            .filter(|line| !line.starts_with("formal_proof"))
+            .collect();
+        write_text(&fixture.claims, &silent.join("\n"))?;
+        store.reindex_control_plane_from_registries(
+            &fixture.root,
+            RegistryImportPaths {
+                claims: &fixture.claims,
+                insights: &fixture.insights,
+                experiments: &fixture.experiments,
+                binaries: &fixture.binaries,
+                proof_tree: &fixture.proof_tree,
+            },
+            ReimportOptions::destructive(&fixture.db),
+        )?;
+        let row = store.claim_by_id("C-001")?.context("claim row")?;
+        let cached: toml::Value = toml::from_str(&row.compat_toml_text)?;
+        assert_eq!(
+            cached["formal_proof"].as_str(),
+            Some("proofs/verified/C001_Test.v")
+        );
+        assert_eq!(row.formal_proof.as_deref(), cached["formal_proof"].as_str());
         Ok(())
     }
 
