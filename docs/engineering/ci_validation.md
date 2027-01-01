@@ -87,7 +87,8 @@ explain, and the new files stand in the artifact
 A dispatch on main and an explicit full dispatch cover everything.
 Documentation checks render the registry-backed mdBook. A separate workflow
 publishes the full default-feature Rust API and book site after a successful
-`ci.yml` run on main; Pages deployment requires that publication to pass. A
+`ci.yml` run on main, or when it is dispatched on main by hand; Pages deployment
+requires that publication to pass. A
 green book check does not prove full
 Rust API documentation freshness. Set `DOCS_FEATURE_FLAGS=--all-features` only
 on a host with the required SDKs.
