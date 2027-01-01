@@ -71,6 +71,8 @@
 # invoking Cargo workloads. Local commands retain each tool's automatic worker
 # detection instead of receiving a repository-defined limit.
 TRUSTED_GITHUB_ACTIONS := $(if $(and $(filter true,$(CI)),$(filter true,$(GITHUB_ACTIONS))),1,0)
+# A gate host runs the same targets with the automatic worker count.
+VALIDATION_AUTHORITY := $(if $(filter 1,$(TRUSTED_GITHUB_ACTIONS) $(GOROROBA_GATE_HOST)),1,0)
 CI_WORKER_BUDGET ?=
 ifeq ($(and $(filter 1,$(TRUSTED_GITHUB_ACTIONS)),$(strip $(CI_WORKER_BUDGET))),)
 override WORKER_BUDGET := automatic
@@ -119,8 +121,8 @@ CI_ONLY_VALIDATION_GOALS := test lint check smoke integrity integrity-rust \
                            studio-check cargo-cache-smoke
 REQUESTED_CI_ONLY_VALIDATION_GOALS := $(filter $(CI_ONLY_VALIDATION_GOALS),$(MAKECMDGOALS))
 ifneq ($(strip $(REQUESTED_CI_ONLY_VALIDATION_GOALS)),)
-ifneq ($(TRUSTED_GITHUB_ACTIONS),1)
-$(error repository validation target(s) $(REQUESTED_CI_ONLY_VALIDATION_GOALS) run only in GitHub Actions; push the branch to trigger CI)
+ifneq ($(VALIDATION_AUTHORITY),1)
+$(error repository validation target(s) $(REQUESTED_CI_ONLY_VALIDATION_GOALS) run in GitHub Actions or on a gate host (GOROROBA_GATE_HOST=1); push the branch to trigger CI)
 endif
 endif
 REPO_TMPDIR ?= $(or $(TMPDIR),/tmp)
@@ -227,14 +229,14 @@ fmt-check:
 	DPRINT_CACHE_DIR=$(DPRINT_CACHE_DIR) dprint check
 
 # ---- Validation and audit commands ----
-# Repository validation runs only in GitHub Actions. Developers may invoke a
-# focused Cargo command directly, but no Make validation target starts a local
-# compiler or test closure.
+# Repository validation runs in GitHub Actions or on a gate host, which sets
+# GOROROBA_GATE_HOST=1. Developers may invoke a focused Cargo command directly,
+# but no Make validation target starts a local compiler or test closure.
 
 require-ci-validation-authority:
-	@if [ "$(TRUSTED_GITHUB_ACTIONS)" != "1" ]; then \
-	    echo "ERROR: repository validation runs only in GitHub Actions." >&2; \
-	    echo "Push the branch to trigger CI. No local override is supported." >&2; \
+	@if [ "$(VALIDATION_AUTHORITY)" != "1" ]; then \
+	    echo "ERROR: repository validation runs in GitHub Actions or on a gate host." >&2; \
+	    echo "Push the branch to trigger CI. A gate host sets GOROROBA_GATE_HOST=1." >&2; \
 	    exit 2; \
 	fi
 
@@ -254,9 +256,11 @@ validation-resource-contract-authority:
 	if [ "$$local_config" != 'workers=automatic parallel_env=unset trusted_github_actions=0' ]; then echo "ERROR: local commands do not retain automatic worker selection." >&2; status=1; fi; \
 	ci_config="$$( $(MAKE) --no-print-directory -s print-validation-resource-config CI=true GITHUB_ACTIONS=true CI_WORKER_BUDGET=4 WORKER_BUDGET=99 CARGO_JOBS=99)" || status=1; \
 	if [ "$$ci_config" != 'workers=4 parallel_env=set trusted_github_actions=1' ]; then echo "ERROR: hosted worker configuration does not preserve the supplied count." >&2; status=1; fi; \
-	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=false >/dev/null 2>&1; then echo "ERROR: generic CI variable bypassed broad-validation authority." >&2; status=1; fi; \
-	if $(MAKE) --no-print-directory -s check CI=false GITHUB_ACTIONS=true >/dev/null 2>&1; then echo "ERROR: GitHub Actions marker bypassed CI-only validation authority." >&2; status=1; fi; \
-	$(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=true || status=1; \
+	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=false GOROROBA_GATE_HOST= >/dev/null 2>&1; then echo "ERROR: generic CI variable bypassed broad-validation authority." >&2; status=1; fi; \
+	if $(MAKE) --no-print-directory -s check CI=false GITHUB_ACTIONS=true GOROROBA_GATE_HOST= >/dev/null 2>&1; then echo "ERROR: GitHub Actions marker bypassed CI-only validation authority." >&2; status=1; fi; \
+	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=false GITHUB_ACTIONS=false GOROROBA_GATE_HOST=yes >/dev/null 2>&1; then echo "ERROR: a gate host is named by GOROROBA_GATE_HOST=1 alone." >&2; status=1; fi; \
+	$(MAKE) --no-print-directory -s require-ci-validation-authority CI=false GITHUB_ACTIONS=false GOROROBA_GATE_HOST=1 || status=1; \
+	$(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=true GOROROBA_GATE_HOST= || status=1; \
 	for contract in 'rust-clippy: require-ci-validation-authority' 'rust-regression: require-ci-validation-authority rust-clippy' 'check: require-ci-validation-authority'; do \
 	    if ! grep -Fq "$$contract" Makefile; then echo "ERROR: missing validation authority contract: $$contract" >&2; status=1; fi; \
 	done; \
@@ -475,7 +479,7 @@ CASIMIR_NATIVE_MANIFEST = data/output/audit/casimir-optics-discrimination/native
 # The digests of registry/knowledge_sources.toml against the Markdown files, without a build, so a pull request shows a
 # stale index or a file it does not list (data/output/ is outside the index). The nightly verify-knowledge-sources
 # compares every field.
-knowledge-source-digest-check: require-ci-validation-authority
+knowledge-source-digest-check:
 	@sums="$$(awk ' \
 	    /^\[\[/ { inside = ($$0 == "[[document]]"); entries += inside; path = ""; next } \
 	    inside && /^path = / { path = $$0; sub(/^path = "/, "", path); sub(/"$$/, "", path) } \
@@ -491,7 +495,7 @@ knowledge-source-digest-check: require-ci-validation-authority
 	    { echo "ERROR: registry/knowledge_sources.toml does not list:" >&2; printf '%s\n' "$$unlisted" >&2; echo "run make registry-knowledge and commit it." >&2; exit 1; }
 	@echo "OK: every Markdown digest of the knowledge source index matches."
 
-casimir-optics-discrimination-input-check: require-ci-validation-authority
+casimir-optics-discrimination-input-check:
 	@sums="$$(awk ' \
 	    /^\[\[/ { inside = ($$0 == "[[source_model_input]]"); entries += inside; path = ""; next } \
 	    inside && $$1 == "path" { path = $$3; gsub(/"/, "", path) } \

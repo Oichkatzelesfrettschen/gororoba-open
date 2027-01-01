@@ -1,13 +1,13 @@
 ---
 description: Hosted validation chain, CPU policy, sccache, failure collection, and audit lanes
-last_verified: 2026-12-25
+last_verified: 2027-01-01
 status: active
 ---
 
 # CI validation
 
-Root `AGENTS.md` states that GitHub Actions owns repository validation. This
-document carries the hosted-job policies and the audit-lane table.
+Root `AGENTS.md` states that GitHub Actions or a gate host owns repository
+validation. This document carries the hosted-job policies and the audit-lane table.
 
 ## Hosted CPU policy and failure collection
 
