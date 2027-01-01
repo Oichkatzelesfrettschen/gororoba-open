@@ -37,7 +37,9 @@ governs where the two differ.
 
 ## Validation boundary
 
-- GitHub Actions owns repository validation. Validation targets require
+- No hosted run holds a merge (owner, 2027-01-01): the checks of the changed
+  paths run on the compute workstation, or on a cloud machine that is stopped or
+  deleted after the run. GitHub Actions keeps the nightly validation, whose targets require
   `require-ci-validation-authority` and refuse to run locally; the repository
   installs no Git hooks. Push a branch to validate.
 - A local Cargo command is diagnosis evidence for its named surface only.
@@ -172,8 +174,8 @@ Full rules: `docs/engineering/research_epistemics.md` and
 
 - Each session edits in its own worktree under
   `~/worktrees/gororoba-open/<branch>`; the primary checkout stays on `main`.
-- `main` changes through a pull request whose GitHub Actions validation is
-  green, after the review its tier takes under the workspace guide
+- `main` changes through a pull request whose changed-path checks pass
+  ("Validation boundary"), after the review its tier takes under the workspace guide
   ("Reviews and merges"), the hosted Codex review included at T1 and above. No
   Copilot review is requested on any pull request (owner, 2026-11-17).
 - A pull request merges by squash, the method of #261, #263 and #265; a merge
