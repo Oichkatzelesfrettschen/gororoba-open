@@ -4,6 +4,8 @@
 //! producing the shadow silhouette in the observer's sky.
 
 use crate::pathion_shadow::pathion_deflection;
+use gr_core::shadow_boundary;
+use std::f64::consts::FRAC_PI_2;
 
 /// A point on the shadow boundary in the observer's sky.
 #[derive(Debug, Clone, Copy)]
@@ -23,89 +25,25 @@ pub struct ShadowPoint {
 /// The shadow boundary is the locus of impact parameters (xi, eta) where
 /// the deflection angle diverges (unstable circular photon orbits).
 ///
-/// For Kerr (in the real component), the critical curve is parametrized by
-/// the unstable orbit radius r_ph:
-///   xi(r) = (r^2 + a^2 - 2*M*r*a/(r - M)) * sign
-///   eta(r) = r^2 * (3*M/r - 1 - a^2*xi^2/r^4)  (simplified)
+/// The real component of the spin is that of a Kerr black hole, so the curve is
+/// `gr_core::shadow_boundary` for an observer at the equator, in units of the mass.
 ///
 /// # Arguments
 /// * `mass` - Black hole mass
 /// * `spin_0` - Real component of the spin (a/M)
-/// * `n_points` - Number of points on the boundary
+/// * `n_points` - Number of orbits; each gives a point above and one below the equator
 pub fn pathion_shadow_boundary(mass: f64, spin_0: f64, n_points: usize) -> Vec<ShadowPoint> {
-    let a = spin_0 * mass;
-
-    // Photon orbit radius range: from r_pro (prograde) to r_retro (retrograde)
-    // For Kerr: r_ph = 2M(1 + cos(2/3 * arccos(-a/M))) for prograde
-    let r_pro = 2.0 * mass * (1.0 + (2.0 / 3.0 * (-a / mass).acos()).cos());
-    let r_retro = 2.0 * mass * (1.0 + (2.0 / 3.0 * (a / mass).acos()).cos());
-
-    let r_min = r_pro.min(r_retro);
-    let r_max = r_pro.max(r_retro);
-
-    let mut boundary = Vec::with_capacity(n_points);
-
-    for k in 0..n_points {
-        let t = k as f64 / (n_points - 1).max(1) as f64;
-        let r = r_min + t * (r_max - r_min);
-
-        if r <= mass {
-            continue;
-        }
-
-        // Critical impact parameters from Bardeen (1973)
-        let r2 = r * r;
-        let delta = r2 - 2.0 * mass * r + a * a;
-
-        if delta.abs() < 1e-14 {
-            continue;
-        }
-
-        let xi = if a.abs() < 1e-14 {
-            // Schwarzschild limit: xi = r * sqrt(r / (r - 2M))
-            let f = r / (r - 2.0 * mass);
-            if f > 0.0 { r * f.sqrt() } else { continue }
-        } else {
-            (r2 * (r - 3.0 * mass) + a * a * (r + mass)) / (a * (r - mass))
-        };
-
-        let eta_num = r2 * (4.0 * mass * delta - r * (r - mass) * (r - mass));
-        let eta = eta_num / (a * a * (r - mass) * (r - mass)).max(1e-14);
-
-        // Celestial coordinates: alpha = -xi / sin(theta_obs), beta = sqrt(eta + a^2 cos^2(theta_obs) - xi^2 cot^2(theta_obs))
-        // For equatorial observer (theta_obs = pi/2):
-        let alpha = -xi;
-        let beta_sq = eta + a * a - xi * xi * 0.0; // cot(pi/2) = 0
-        let beta = if beta_sq >= 0.0 { beta_sq.sqrt() } else { 0.0 };
-
-        boundary.push(ShadowPoint {
-            alpha,
-            beta,
-            xi_0: xi,
-            eta_0: eta,
-        });
-
-        // Add the mirror point (negative beta for the other half)
-        if beta > 1e-10 {
-            boundary.push(ShadowPoint {
-                alpha,
-                beta: -beta,
-                xi_0: xi,
-                eta_0: eta,
-            });
-        }
-    }
-
-    // Sort by angle for a clean boundary curve
-    boundary.sort_by(|a, b| {
-        let angle_a = a.beta.atan2(a.alpha);
-        let angle_b = b.beta.atan2(b.alpha);
-        angle_a
-            .partial_cmp(&angle_b)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-
-    boundary
+    let (alpha, beta) = shadow_boundary(spin_0, n_points, FRAC_PI_2);
+    alpha
+        .iter()
+        .zip(&beta)
+        .map(|(alpha, beta)| ShadowPoint {
+            alpha: alpha * mass,
+            beta: beta * mass,
+            xi_0: -alpha * mass,
+            eta_0: (beta * mass).powi(2),
+        })
+        .collect()
 }
 
 /// Compute shadow boundary with full 32D Pathion deflection verification.
@@ -117,7 +55,8 @@ pub fn pathion_shadow_boundary_verified(
     spin_32d: &[f64; 32],
     n_points: usize,
 ) -> Vec<(ShadowPoint, f64)> {
-    let spin_0 = spin_32d[0];
+    // The deflection takes the spin as a length, the boundary as a/M.
+    let spin_0 = spin_32d[0] / mass;
     let boundary = pathion_shadow_boundary(mass, spin_0, n_points);
 
     boundary
@@ -140,6 +79,36 @@ pub fn pathion_shadow_boundary_verified(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn critical_photon_at_three_masses_has_eta_27() {
+        let mass = 2.0;
+        for point in pathion_shadow_boundary(mass, 0.9, 401) {
+            // At the equator beta^2 = eta, and the largest eta is 27 M^2, at r = 3 M.
+            assert!((point.beta.powi(2) - point.eta_0).abs() < 1e-9);
+            assert!(point.eta_0 < 27.0 * mass * mass + 1e-9);
+        }
+        let boundary = pathion_shadow_boundary(mass, 0.9, 401);
+        let top = boundary.iter().map(|p| p.beta).fold(0.0, f64::max);
+        assert!((top - 27.0_f64.sqrt() * mass).abs() < 1e-3, "top {top}");
+        let right = boundary.iter().map(|p| p.alpha).fold(0.0, f64::max);
+        assert!(
+            (right - 6.832 * mass).abs() < 1e-2,
+            "retrograde edge {right}"
+        );
+    }
+
+    #[test]
+    fn verified_boundary_takes_the_spin_as_a_length() {
+        let mut spin = [0.0; 32];
+        spin[0] = 1.8;
+        let verified = pathion_shadow_boundary_verified(2.0, &spin, 21);
+        let expected = pathion_shadow_boundary(2.0, 0.9, 21);
+        assert_eq!(verified.len(), expected.len());
+        for ((point, _), other) in verified.iter().zip(&expected) {
+            assert!((point.alpha - other.alpha).abs() < 1e-9);
+        }
+    }
 
     #[test]
     fn schwarzschild_shadow_is_circle() {
@@ -171,9 +140,9 @@ mod tests {
         let alpha_min = alphas.iter().cloned().fold(f64::INFINITY, f64::min);
         let alpha_max = alphas.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
 
-        // The prograde side (alpha < 0) should extend further than retrograde
+        // The retrograde side (alpha > 0) lies farther out than the prograde one.
         assert!(
-            alpha_max.abs() != alpha_min.abs(),
+            alpha_max > 2.0 * alpha_min.abs(),
             "Kerr shadow should be asymmetric: min={alpha_min}, max={alpha_max}"
         );
     }

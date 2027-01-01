@@ -99,33 +99,49 @@ pub fn impact_parameters(r_ph: f64, a: f64) -> (f64, f64) {
     (xi, eta)
 }
 
+/// The last point from `inside`, where `holds` is true, toward `outside` at which it still holds.
+fn bisect(inside: f64, outside: f64, holds: impl Fn(f64) -> bool) -> f64 {
+    if holds(outside) {
+        return outside;
+    }
+    let (mut good, mut bad) = (inside, outside);
+    for _ in 0..80 {
+        let middle = f64::midpoint(good, bad);
+        if holds(middle) {
+            good = middle;
+        } else {
+            bad = middle;
+        }
+    }
+    good
+}
+
 /// Compute the Kerr black hole shadow boundary (Bardeen curve).
 ///
 /// The shadow boundary is parametrized by the photon orbit radius r_ph
-/// ranging from the prograde to retrograde orbit. Each r_ph maps to
+/// over the orbits that the observer sees: all of them from the equator, and
+/// a part around the polar orbit from another inclination. Each r_ph maps to
 /// celestial coordinates (alpha, beta) via the critical impact parameters.
 ///
 /// # Arguments
 /// * `a` - Spin parameter (0 <= a < 1)
-/// * `n_points` - Number of points on the boundary
-/// * `theta_o` - Observer inclination (pi/2 = equatorial)
+/// * `n_points` - Number of points on each half of the boundary
+/// * `theta_o` - Observer inclination (0 = on the axis, pi/2 = equatorial)
 ///
 /// # Returns
 /// (alpha, beta) - Celestial coordinates (upper + lower halves)
 pub fn shadow_boundary(a: f64, n_points: usize, theta_o: f64) -> (Vec<f64>, Vec<f64>) {
+    let circle = |radius: f64| {
+        (0..2 * n_points)
+            .map(|i| {
+                let (sin, cos) = (PI * (i as f64) / n_points as f64).sin_cos();
+                (radius * cos, radius * sin)
+            })
+            .unzip()
+    };
     if a.abs() < 1e-6 {
         // Schwarzschild: circular shadow of radius sqrt(27)*M
-        let r_shadow = 27.0_f64.sqrt();
-        let mut alpha = Vec::with_capacity(2 * n_points);
-        let mut beta = Vec::with_capacity(2 * n_points);
-
-        for i in 0..2 * n_points {
-            let angle = 2.0 * PI * (i as f64) / (2 * n_points) as f64;
-            alpha.push(r_shadow * angle.cos());
-            beta.push(r_shadow * angle.sin());
-        }
-
-        return (alpha, beta);
+        return circle(27.0_f64.sqrt());
     }
 
     let (r_pro, r_retro) = photon_orbit_radius(a);
@@ -133,33 +149,33 @@ pub fn shadow_boundary(a: f64, n_points: usize, theta_o: f64) -> (Vec<f64>, Vec<
     let sin_o = theta_o.sin();
     let cos_o = theta_o.cos();
 
-    let mut alpha = Vec::with_capacity(2 * n_points);
-    let mut beta = Vec::with_capacity(2 * n_points);
-
-    // Upper half
-    for i in 0..n_points {
-        let r_ph = r_pro + (r_retro - r_pro) * (i as f64) / (n_points - 1) as f64;
-        let (xi, eta) = impact_parameters(r_ph, a);
-
-        let alpha_val = -xi / sin_o;
-        let beta_sq = eta + a * a * cos_o * cos_o - xi * xi * cos_o * cos_o / (sin_o * sin_o);
-        let beta_val = beta_sq.max(0.0).sqrt();
-
-        alpha.push(alpha_val);
-        beta.push(beta_val);
+    // beta^2 for the orbit at r; an inclined observer sees the orbits where it is not negative.
+    let beta_squared = |r: f64| {
+        let (xi, eta) = impact_parameters(r, a);
+        eta + cos_o * cos_o * (a * a - xi * xi / (sin_o * sin_o))
+    };
+    // The orbit through the poles has L = 0 and is seen from every inclination.
+    let prograde = impact_parameters(r_pro, a).0.signum();
+    let polar = bisect(r_pro, r_retro, |r| {
+        impact_parameters(r, a).0 * prograde > 0.0
+    });
+    // On the axis that orbit alone is seen, as a circle; there alpha is 0/0 in the curve below.
+    if sin_o.abs() < 1e-8 {
+        return circle((impact_parameters(polar, a).1 + a * a).sqrt());
     }
+    let inner = bisect(polar, r_pro, |r| beta_squared(r) >= 0.0);
+    let outer = bisect(polar, r_retro, |r| beta_squared(r) >= 0.0);
 
-    // Lower half (reversed for closed curve)
+    let upper = (0..n_points).map(|i| {
+        let r = inner + (outer - inner) * (i as f64) / (n_points - 1).max(1) as f64;
+        let alpha = -impact_parameters(r, a).0 / sin_o;
+        (alpha, beta_squared(r).max(0.0).sqrt())
+    });
+    let (mut alpha, mut beta): (Vec<f64>, Vec<f64>) = upper.unzip();
+    // The lower half runs back, so the points form a closed curve.
     for i in (0..n_points).rev() {
-        let r_ph = r_pro + (r_retro - r_pro) * (i as f64) / (n_points - 1) as f64;
-        let (xi, eta) = impact_parameters(r_ph, a);
-
-        let alpha_val = -xi / sin_o;
-        let beta_sq = eta + a * a * cos_o * cos_o - xi * xi * cos_o * cos_o / (sin_o * sin_o);
-        let beta_val = -beta_sq.max(0.0).sqrt();
-
-        alpha.push(alpha_val);
-        beta.push(beta_val);
+        alpha.push(alpha[i]);
+        beta.push(-beta[i]);
     }
 
     (alpha, beta)
@@ -185,7 +201,7 @@ pub fn geodesic_rhs(state: GeodesicState, a: f64, e: f64, l: f64, q: f64) -> [f6
 
     // Avoid coordinate singularity at poles
     let sin2 = (sin_th * sin_th).max(1e-30);
-    let sin3 = (sin_th.abs().powi(3)).max(1e-30);
+    let sin3 = (sin_th.abs().powi(3)).max(1e-30).copysign(sin_th);
 
     let t_val = e * (r * r + a * a) - a * l;
 
@@ -199,17 +215,17 @@ pub fn geodesic_rhs(state: GeodesicState, a: f64, e: f64, l: f64, q: f64) -> [f6
     let dr_dr = 4.0 * e * r * t_val - (2.0 * r - 2.0) * (q + (l - a * e).powi(2));
 
     // Polar acceleration: dv_theta/dlambda = (1/2) dTheta/dtheta
-    // Theta = Q - cos^2(th)*(a^2*(1-E^2) + L^2/sin^2(th))
-    // dTheta/dtheta = sin(2th)*a^2*(1-E^2) + 2*L^2*cos(th)/sin^3(th)
-    let dtheta_dth = (2.0 * theta).sin() * a * a * (1.0 - e * e) + 2.0 * l * l * cos_th / sin3;
+    // Theta = Q + cos^2(th)*(a^2*E^2 - L^2/sin^2(th)) for a photon
+    // dTheta/dtheta = 2*L^2*cos(th)/sin^3(th) - sin(2th)*a^2*E^2
+    let dtheta_dth = 2.0 * l * l * cos_th / sin3 - (2.0 * theta).sin() * a * a * e * e;
 
     [dt, v_r, v_theta, dphi, 0.5 * dr_dr, 0.5 * dtheta_dth]
 }
 
 /// Reduced ODE system for Kerr geodesic integration in regularized coordinates.
 ///
-/// Only the dynamical degrees of freedom are integrated: `[u, theta, v_u, v_theta]`
-/// where `u = 1/r`. The cyclic coordinates `t` and `phi` (which do not feed back
+/// Only the dynamical degrees of freedom are integrated: `[u, mu, v_u, v_mu]`
+/// where `u = 1/r` and `mu = cos(theta)`. The cyclic coordinates `t` and `phi` (which do not feed back
 /// into the equations of motion) are reconstructed by post-integration quadrature.
 /// This eliminates the scale mismatch between `dt/dlam ~ r^2` and `du/dlam ~ O(1)`
 /// that caused the adaptive integrator to reject every step.
@@ -217,9 +233,15 @@ pub fn geodesic_rhs(state: GeodesicState, a: f64, e: f64, l: f64, q: f64) -> [f6
 /// **Regularization**: `u = 1/r` compresses six orders of magnitude into an O(1)
 /// state vector. At r=500, u=0.002; at the horizon, u~0.5.
 ///
-/// The transformation from (r, v_r) to (u, v_u):
-///   v_u = du/dlam = -u^2 * v_r
-///   dv_u/dlam = 2*v_u^2/u - u^2 * (0.5 * dR/dr)
+/// The radial potential becomes a polynomial in u, with K = Q + (L - aE)^2:
+///   v_u^2 = U(u) = (E (1 + a^2 u^2) - a L u^2)^2 - K u^2 (1 - 2u + a^2 u^2)
+///   dv_u/dlam = U'(u) / 2
+/// This form does not cancel at large r. The transformed second-order equation
+/// 2 v_u^2/u - u^2 R'(r)/2 does: a relative error e at r shifts R by e r^4,
+/// which exceeds R near the horizon.
+///
+/// The polar potential is a polynomial in mu, so a ray close to the axis meets no pole:
+///   v_mu^2 = sin^2(theta) Theta = (1 - mu^2)(Q + a^2 E^2 mu^2) - L^2 mu^2
 struct KerrGeodesicReduced {
     a: f64,
     e: f64,
@@ -234,44 +256,27 @@ type State4 = SVector<f64, 4>;
 impl System<f64, State4> for KerrGeodesicReduced {
     fn system(&self, _lam: f64, y: &State4, dy: &mut State4) {
         let u = y[0]; // 1/r
-        let theta = y[1];
+        let mu = y[1]; // cos(theta)
         let v_u = y[2]; // du/dlam
-        let v_theta = y[3];
-
-        // Recover r from u for metric computation.
-        let r = if u.abs() > 1e-15 { 1.0 / u } else { 1e15 };
+        let v_mu = y[3];
 
         let a = self.a;
         let e = self.e;
         let l = self.l;
         let q = self.q;
-        let sin_th = theta.sin();
-        let cos_th = theta.cos();
-        let sin3 = (sin_th.abs().powi(3)).max(1e-30);
+        let k = q + (l - a * e).powi(2);
+        let p = e * (1.0 + a * a * u * u) - a * l * u * u;
+        let half_dp = u * a * (e * a - l);
+        let d = 1.0 - 2.0 * u + a * a * u * u;
+        let half_dd = a * a * u - 1.0;
+        let dv_u = 2.0 * p * half_dp - k * u * (d + u * half_dd);
 
-        let t_val = e * (r * r + a * a) - a * l;
-
-        // Radial acceleration in the original r-coordinate:
-        //   a_r = dv_r/dlam = 0.5 * dR/dr
-        let dr_dr = 4.0 * e * r * t_val - (2.0 * r - 2.0) * (q + (l - a * e).powi(2));
-        let a_r = 0.5 * dr_dr;
-
-        // Regularized acceleration:
-        //   dv_u/dlam = 2*v_u^2/u - u^2*a_r
-        let dv_u = if u.abs() > 1e-15 {
-            2.0 * v_u * v_u / u - u * u * a_r
-        } else {
-            0.0
-        };
-
-        // Polar acceleration (unchanged by radial regularization):
-        //   dv_theta/dlam = 0.5 * dTheta/dtheta
-        let dtheta_dth = (2.0 * theta).sin() * a * a * (1.0 - e * e) + 2.0 * l * l * cos_th / sin3;
+        let dv_mu = mu * (a * a * e * e * (1.0 - 2.0 * mu * mu) - q - l * l);
 
         dy[0] = v_u;
-        dy[1] = v_theta;
+        dy[1] = v_mu;
         dy[2] = dv_u;
-        dy[3] = 0.5 * dtheta_dth;
+        dy[3] = dv_mu;
     }
 
     fn solout(&mut self, _lam: f64, y: &State4, _dy: &State4) -> bool {
@@ -339,7 +344,7 @@ pub fn trace_null_geodesic(
     let sin_th0 = theta0.sin();
     let cos_th0 = theta0.cos();
     let sin2_0 = (sin_th0 * sin_th0).max(1e-30);
-    let theta_pot = q - cos_th0 * cos_th0 * (a * a * (1.0 - e * e) + l * l / sin2_0);
+    let theta_pot = q + cos_th0 * cos_th0 * (a * a * e * e - l * l / sin2_0);
 
     let v_r0 = sgn_r * r_pot.max(0.0).sqrt();
     let v_theta0 = sgn_theta * theta_pot.max(0.0).sqrt();
@@ -348,9 +353,9 @@ pub fn trace_null_geodesic(
     let u0 = 1.0 / r0;
     let v_u0 = -u0 * u0 * v_r0;
 
-    // Reduced state: [u, theta, v_u, v_theta] -- only dynamical variables.
+    // Reduced state: [u, mu, v_u, v_mu] -- only dynamical variables.
     // The cyclic coordinates (t, phi) are reconstructed by quadrature below.
-    let y0 = State4::new(u0, theta0, v_u0, v_theta0);
+    let y0 = State4::new(u0, cos_th0, v_u0, -sin_th0 * v_theta0);
 
     let r_horizon = event_horizon_radius(a);
     let r_escape = 5.0 * r0;
@@ -379,10 +384,11 @@ pub fn trace_null_geodesic(
         .iter()
         .map(|y| {
             let u = y[0];
-            if u.abs() > 1e-15 { 1.0 / u } else { 1e15 }
+            // A step can pass infinity, u = 0, before the halt sees it.
+            if u > 1e-15 { 1.0 / u } else { 1e15 }
         })
         .collect();
-    let theta_vec: Vec<f64> = y_out.iter().map(|y| y[1]).collect();
+    let theta_vec: Vec<f64> = y_out.iter().map(|y| y[1].clamp(-1.0, 1.0).acos()).collect();
     let lam_vec: Vec<f64> = x_out.to_vec();
 
     // Reconstruct cyclic coordinates (t, phi) by trapezoidal quadrature.
@@ -395,6 +401,7 @@ pub fn trace_null_geodesic(
         let (dt0, dphi0) = cyclic_derivatives(r_vec[0], theta_vec[0], a, e, l);
         let mut prev_dt = dt0;
         let mut prev_dphi = dphi0;
+        let mut last_v_mu = y_out[0][3];
 
         for i in 1..n_out {
             let dlam = lam_vec[i] - lam_vec[i - 1];
@@ -403,6 +410,15 @@ pub fn trace_null_geodesic(
             // Trapezoidal rule
             t_vec[i] = t_vec[i - 1] + 0.5 * (prev_dt + dt_i) * dlam;
             phi_vec[i] = phi_vec[i - 1] + 0.5 * (prev_dphi + dphi_i) * dlam;
+            // A ray with L = 0 runs through the axis: theta folds back and phi jumps by pi. v_mu changes its sign there;
+            // for Q < 0 it does so at the inner turning point of mu as well, which is no crossing.
+            let (mu, v_mu) = (y_out[i][1], y_out[i][3]);
+            if l == 0.0 && last_v_mu * v_mu < 0.0 && (q >= 0.0 || mu * last_v_mu > 0.0) {
+                phi_vec[i] += PI;
+            }
+            if v_mu != 0.0 {
+                last_v_mu = v_mu;
+            }
 
             prev_dt = dt_i;
             prev_dphi = dphi_i;
@@ -499,7 +515,9 @@ pub fn shadow_ray_traced(
     // With u=1/r regularization, we can integrate from arbitrarily large r_obs
     // without underflow. The Mino-time integration length scales with r_obs.
     let lam_max = 2.0 * r_obs;
-    let n_steps = 2000;
+    // The halt at the horizon looks at output points alone. A photon that crosses it may turn inside and come back out
+    // within a few tenths of Mino time, so the points stand 0.02 apart.
+    let n_steps = (lam_max / 0.02).ceil() as usize;
 
     // Build flat list of (i, j) pixel indices for parallel iteration.
     let pixels: Vec<(usize, usize)> = (0..n_alpha)
@@ -516,12 +534,11 @@ pub fn shadow_ray_traced(
             let l = -a_val * sin_o;
             let q = b_val * b_val + cos_o * cos_o * (a_val * a_val - a * a);
 
-            if q < 0.0 {
-                return (i, j, false);
-            }
-
-            let result =
-                trace_null_geodesic(a, 1.0, l, q, r_obs, theta_obs, lam_max, -1.0, 0.0, n_steps);
+            // The polar potential at the observer is beta^2; a ray from above goes toward smaller theta.
+            let sgn_theta = -b_val.signum();
+            let result = trace_null_geodesic(
+                a, 1.0, l, q, r_obs, theta_obs, lam_max, -1.0, sgn_theta, n_steps,
+            );
 
             let r_final = *result.r.last().unwrap_or(&f64::INFINITY);
             let in_shadow = r_final < r_horizon + 0.5;
@@ -1004,6 +1021,160 @@ mod tests {
         }
     }
 
+    /// The metric gives a photon the norm zero on its whole way, also off the equator.
+    #[test]
+    fn test_photon_off_the_equator_stays_null() {
+        // With alpha = 0.3 and a start toward the axis the ray passes within 0.2 rad of it.
+        for (e, alpha, sign) in [(1.0, 3.0, 1.0), (2.0, 3.0, 1.0), (1.0, 0.3, -1.0)] {
+            check_null_norm(e, alpha, sign);
+        }
+    }
+
+    fn check_null_norm(e: f64, alpha: f64, sign: f64) {
+        let (a, r0, theta0) = (0.9, 20.0, PI / 4.0);
+        let beta = 2.0;
+        let l = -alpha * theta0.sin() * e;
+        let q = (beta * beta + theta0.cos().powi(2) * (alpha * alpha - a * a)) * e * e;
+        let radial = (e * (r0 * r0 + a * a) - a * l).powi(2)
+            - kerr_metric_quantities(r0, theta0, a).1 * (q + (l - a * e).powi(2));
+        // For these constants of motion the polar speed at the start is beta E.
+        let mut y = [0.0, r0, theta0, 0.0, -radial.sqrt(), sign * beta * e];
+        let rhs = |y: &[f64; 6]| {
+            let state = GeodesicState {
+                t: y[0],
+                r: y[1],
+                theta: y[2],
+                phi: y[3],
+                v_r: y[4],
+                v_theta: y[5],
+            };
+            geodesic_rhs(state, a, e, l, q)
+        };
+        let traced = trace_null_geodesic(a, e, l, q, r0, theta0, 0.8 / e, -1.0, sign, 40);
+        let kerr = Kerr::new(1.0, a);
+        let (mut last, mut nearest_axis, mut farthest) = (0.0, f64::INFINITY, 0.0_f64);
+        for (i, &lam) in traced.lam.iter().enumerate() {
+            let h = (lam - last) / 400.0;
+            last = lam;
+            for _ in 0..400 {
+                let step = |k: &[f64; 6], s: f64| std::array::from_fn(|j| y[j] + s * k[j]);
+                let k1 = rhs(&y);
+                let k2 = rhs(&step(&k1, h / 2.0));
+                let k3 = rhs(&step(&k2, h / 2.0));
+                let k4 = rhs(&step(&k3, h));
+                y = std::array::from_fn(|j| {
+                    y[j] + h / 6.0 * (k1[j] + 2.0 * k2[j] + 2.0 * k3[j] + k4[j])
+                });
+            }
+            if y[1] < event_horizon_radius(a) + 0.3 {
+                break;
+            }
+            nearest_axis = nearest_axis.min(y[2].sin().abs());
+            farthest = farthest.max((y[2] - theta0).abs());
+            assert_relative_eq!(traced.r[i], y[1], epsilon = 1e-5);
+            assert_relative_eq!(traced.theta[i], y[2], epsilon = 1e-6);
+            // The velocities belong to the Mino time, so they carry a factor Sigma.
+            let g = kerr.metric_components(&[y[0], y[1], y[2], y[3]]);
+            let d = rhs(&y);
+            let v = [d[0], d[1], d[2], d[3]];
+            let terms = (0..4).flat_map(|m| (0..4).map(move |n| (m, n)));
+            let (mut norm, mut size) = (0.0, 0.0);
+            for (m, n) in terms {
+                let term = g[m][n] * v[m] * v[n];
+                norm += term;
+                size += f64::abs(term);
+            }
+            assert!(
+                norm.abs() < 1e-7 * size,
+                "norm {norm} of {size} at r = {}",
+                y[1]
+            );
+        }
+        assert!(farthest > 0.5, "the photon moves by {farthest} in theta");
+        assert!(
+            alpha > 1.0 || nearest_axis < 0.2,
+            "sin(theta) stays above {nearest_axis}"
+        );
+    }
+
+    /// In a plane through the axis of a Schwarzschild hole the angle runs on uniformly: theta0 - 2 lambda for Q = 4.
+    #[test]
+    fn test_ray_runs_through_the_axis() {
+        let traced = trace_null_geodesic(0.0, 1.0, 0.0, 4.0, 20.0, 0.2, 0.6, -1.0, -1.0, 60);
+        assert!(*traced.lam.last().unwrap() > 0.3);
+        for (i, lam) in traced.lam.iter().enumerate() {
+            let (theta, phi) = (traced.theta[i], traced.phi[i]);
+            let angle: f64 = 0.2 - 2.0 * lam;
+            assert_relative_eq!(theta.cos(), angle.cos(), epsilon = 1e-8);
+            assert_relative_eq!(theta.sin() * phi.cos(), angle.sin(), epsilon = 3e-5);
+        }
+        // For Q < 0 the ray turns between the axis and the equator: one crossing of the axis in each period.
+        let (a, q) = (0.9, -0.4);
+        let traced = trace_null_geodesic(a, 1.0, 0.0, q, 20.0, 0.1, 0.8, -1.0, -1.0, 80);
+        let steps = traced.phi.windows(2).filter(|w| w[1] - w[0] > 3.0).count();
+        assert_eq!(steps, 1);
+    }
+
+    /// A ray that grazes the axis falls in, and an observer on the axis sees a circle.
+    #[test]
+    fn test_rays_and_shadow_at_the_axis() {
+        for (theta_obs, alpha) in [(0.2, 1e-5), (0.5, 3e-6), (0.5, 0.0)] {
+            let pixel = |beta| {
+                let (x, y) = ((alpha, alpha), (beta, beta));
+                shadow_ray_traced(0.9, 500.0, theta_obs, 1, 1, x, y).shadow_mask[0]
+            };
+            assert!(pixel(4.5) && pixel(-4.5), "inside at {theta_obs}, {alpha}");
+            assert!(
+                !pixel(5.3) && !pixel(-5.3),
+                "outside at {theta_obs}, {alpha}"
+            );
+        }
+        for a in [1.0001e-6, 0.001, 0.9] {
+            for theta_o in [0.0, 1e-16, 1.9e-10, 2e-8, 1e-4, PI] {
+                let (alpha, beta) = shadow_boundary(a, 200, theta_o);
+                let radii = alpha.iter().zip(&beta).map(|(x, y)| x.hypot(*y));
+                let radius = if a > 0.5 { 4.916_063 } else { 27.0_f64.sqrt() };
+                for value in radii {
+                    assert!((value - radius).abs() < 1e-3, "{value} at {a}, {theta_o}");
+                }
+            }
+        }
+        assert_eq!(shadow_boundary(0.9, 1, PI / 2.0).0.len(), 2);
+    }
+
+    /// The analytic curve and the traced rays give one shadow for an observer at 45 degrees.
+    #[test]
+    fn test_shadow_agrees_with_rays_at_45_degrees() {
+        let (a, n) = (0.9, 41);
+        let (alpha, beta) = shadow_boundary(a, 2000, PI / 4.0);
+        let traced = shadow_ray_traced(a, 500.0, PI / 4.0, n, n, (-8.0, 8.0), (-8.0, 8.0));
+        let pixel = 16.0 / 40.0;
+        let mut inside_count = 0;
+        for i in 0..n {
+            for j in 0..n {
+                let (x, y) = (traced.alpha[i], traced.beta[j]);
+                let mut inside = false;
+                let mut nearest = f64::INFINITY;
+                for k in 0..alpha.len() {
+                    let m = (k + 1) % alpha.len();
+                    nearest = nearest.min((alpha[k] - x).hypot(beta[k] - y));
+                    if (beta[k] > y) != (beta[m] > y) {
+                        let cut =
+                            alpha[k] + (y - beta[k]) / (beta[m] - beta[k]) * (alpha[m] - alpha[k]);
+                        inside ^= x < cut;
+                    }
+                }
+                inside_count += usize::from(inside);
+                if nearest > 0.25 * pixel {
+                    assert_eq!(traced.shadow_mask[i * n + j], inside, "at ({x}, {y})");
+                }
+            }
+        }
+        assert!(inside_count > 400, "{inside_count} pixels");
+        // The curve meets the axis at its two ends and nowhere else.
+        assert_eq!(beta.iter().filter(|b| b.abs() < 1e-3).count(), 4);
+    }
+
     /// For a small spin the curve is the circle of radius sqrt(27) moved by 2a, and for a = 0.99 a D shape.
     #[test]
     fn test_shadow_boundary_from_small_to_high_spin() {
@@ -1193,7 +1364,7 @@ mod tests {
     /// either the ODE is wrong or the step-size control has failed.
     ///
     /// R(r) = T^2 - Delta*(Q + (L-aE)^2)  where T = E*(r^2+a^2) - aL
-    /// Theta(theta) = Q - cos^2(theta) * (a^2*(1-E^2) + L^2/sin^2(theta))
+    /// Theta(theta) = Q + cos^2(theta) * (a^2*E^2 - L^2/sin^2(theta))
     #[test]
     fn test_geodesic_potential_non_negativity() {
         // Use a moderately interesting orbit: a=0.7, L=2.5, Q=5.0, ingoing.
@@ -1226,7 +1397,7 @@ mod tests {
             let sin_th = thi.sin();
             let cos_th = thi.cos();
             let sin2 = (sin_th * sin_th).max(1e-30);
-            let theta_potential = q - cos_th * cos_th * (a * a * (1.0 - e * e) + l * l / sin2);
+            let theta_potential = q + cos_th * cos_th * (a * a * e * e - l * l / sin2);
 
             // Allow small negative values from numerical drift (1e-6 relative).
             let r_scale = t_val * t_val;

@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 356
+event_count = 358
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -6273,7 +6273,7 @@ source_claim_id = "C-065"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Closed/Source-Insufficient"
 exercised_falsifier = "No test was run; the cited files were looked up in the tree and the history."
 rationale = "None of the 4 cited files is in the tree or the history of the repository."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -6919,7 +6919,7 @@ source_claim_id = "C-050"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Closed/Source-Insufficient"
 exercised_falsifier = "The recovered script was run."
 rationale = "None of the five cited files is in the tree or the history. A copy of the script from the log of an earlier working session (sha256 196577fe45b0dd53a08c6a0ffa33ce849254417516c18f79d74b802b5bd258a3, not retained here) compares an optimum with the same optimum under new variable names, so its check cannot fail and does not test the statement."
 unresolved_assumptions = ["The statement may still hold; it was not recomputed."]
@@ -7562,4 +7562,42 @@ actor = "registry-review"
 reason = "An exact formula refutes the statement."
 transition_timestamp = "2026-12-31T14:38:18Z"
 transition_spec_sha256 = "b4aaf64b2b304c90e1fc2bbbfe2e3064c63c473ddd22d07b4746c143fb29716d"
+successors = []
+
+[[transition]]
+event_id = 357
+transition_key = "c-050-no-source"
+source_claim_id = "C-050"
+expected_prior_status = "Provisional"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Closed/Source-Insufficient"
+current_status = "Closed/Source-Insufficient"
+exercised_falsifier = "Open what the claim cites. Observed: its number in a list or a note, and no statement, table or test."
+rationale = "The script, the table and the two documents that the claim names left the repository; the record of the recovered evidence notes the removal and holds no equivalence."
+unresolved_assumptions = ["The removed files may have held the evidence; they were not restored."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Close a claim whose sources left the repository."
+transition_timestamp = "2027-01-01T01:51:56Z"
+transition_spec_sha256 = "d6537dee312a05d2e929eb1f96a4310d342d8fee296c8fac4a8c9dc99ee501c8"
+successors = []
+
+[[transition]]
+event_id = 358
+transition_key = "c-065-no-source"
+source_claim_id = "C-065"
+expected_prior_status = "Provisional"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Closed/Source-Insufficient"
+current_status = "Closed/Source-Insufficient"
+exercised_falsifier = "Open what the claim cites. Observed: its number in a list or a note, and no statement, table or test."
+rationale = "The two fetch scripts and their tests left the repository; no spectrum and no reader for one is in it."
+unresolved_assumptions = ["The removed files may have held the evidence; they were not restored."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "Close a claim whose sources left the repository."
+transition_timestamp = "2027-01-01T01:51:56Z"
+transition_spec_sha256 = "a43f52dc13fe732eb3fdaf2366371a4bc5808bd5925d3d576b161e0a896030eb"
 successors = []
