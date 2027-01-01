@@ -104,8 +104,8 @@ pub fn is_product_tripotent(p: &Sedenion, tol: f64) -> bool {
 /// The triple product {x, y, z} = ((x y*) z + (z y*) x) / 2.
 ///
 /// It satisfies the Jordan triple identity on the 8D (octonions) subalgebra and fails it on the
-/// 16D (sedenions) algebra; {x, x, x} = N(x) x at both. The module text states the subalgebras
-/// that satisfy the identity.
+/// 16D (sedenions) algebra; {x, x, x} = N(x) x at both. The identity holds on a subalgebra
+/// exactly when its product is alternative.
 pub fn triple_product(x: &Sedenion, y: &Sedenion, z: &Sedenion) -> Sedenion {
     let mut conj = *y;
     for c in conj.iter_mut().skip(1) {
