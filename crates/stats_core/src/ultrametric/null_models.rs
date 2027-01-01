@@ -65,6 +65,8 @@
 //! - Mezzadri (2007): How to generate random matrices from compact groups
 //! - Phipson & Smyth (2010): Permutation p-values should never be zero
 
+pub mod copula;
+
 use rand::prelude::*;
 use rand_chacha::ChaCha8Rng;
 
