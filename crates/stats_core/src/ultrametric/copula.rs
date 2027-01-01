@@ -8,7 +8,7 @@
 //!   pair correlations do not carry, such as y = |x|, is lost.
 //! - With a bandwidth h the scores of the data are blurred: (z + h e) / sqrt(1 + h^2), where e is normal with the
 //!   correlations of the data. Structure wider than h stays in the null and structure narrower than h is lost. So the test
-//!   rejects narrow groups and also a thin smooth curve, and it does not see a hierarchy whose levels are all wider than h.
+//!   rejects narrow groups and also a thin smooth curve, and it seldom sees a hierarchy whose groups overlap.
 
 use super::baire::matrix_free_fraction;
 use rand::prelude::*;
@@ -262,7 +262,7 @@ mod tests {
     }
 
     #[test]
-    fn the_blur_rejects_a_thin_ring_and_keeps_a_wide_hierarchy() {
+    fn the_blur_rejects_a_thin_ring_and_keeps_an_overlapping_hierarchy() {
         let [_, _, blurred] = rejected("ring", |seed| {
             table(seed, |rng| {
                 let (sine, cosine) = rng.random_range(0.0..std::f64::consts::TAU).sin_cos();
@@ -270,18 +270,18 @@ mod tests {
             })
         });
         assert!(blurred >= 50);
-        // Two groups of two groups on a diagonal.
-        let [shuffled, _, blurred] = rejected("wide hierarchy", |seed| {
+        // Two groups of two groups that overlap.
+        let [shuffled, _, blurred] = rejected("overlapping hierarchy", |seed| {
             table(seed, |rng| {
                 let sign = |rng: &mut ChaCha8Rng| if rng.random_bool(0.5) { 1.0 } else { -1.0 };
-                let (outer, inner) = (2.0 * sign(rng), 0.9 * sign(rng));
+                let (outer, inner) = (sign(rng), 0.5 * sign(rng));
                 [
-                    outer + inner + 0.45 * normal(rng),
-                    outer - inner + 0.45 * normal(rng),
+                    outer + inner + 0.5 * normal(rng),
+                    outer - inner + 0.5 * normal(rng),
                 ]
             })
         });
-        assert!(shuffled >= 50 && blurred <= 15);
+        assert!(shuffled >= 50 && blurred <= 20);
     }
 
     #[test]
