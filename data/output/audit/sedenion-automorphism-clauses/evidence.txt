@@ -6,13 +6,14 @@ cd_multiply and the Cayley-Dickson tower of gororoba-math share the doubling
 
 Computation in this repository
 crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs
-sha256 7476367c4df035418baf2b027afa897a103a2435c116e7c24d3c68f6770e721c
+sha256 4d6d9ee5d35cd051b18eee4d3b7678b82899c783c92fac59d10e5c55b1b50a59
 The tests check the basis map on all 256 basis pairs and that Brown's order-3 map
 psi (Brown 1967, Section 2, p. 417, beta = sqrt 3) is an automorphism of
 cd_multiply of order three that fixes e_0 and e_8. Reversing the rotation of one
 plane breaks multiplicativity. The map epsilon, a + b e_8 -> a - b e_8, is
 multiplicative on all 256 basis pairs and satisfies epsilon psi = psi^2 epsilon
-on all 16 basis elements. O, psi(O) and psi^2(O) are distinct, where O is the
+on all 16 basis elements. epsilon fixes O, and with psi^3 = id
+O, psi(O) and psi^2(O) are distinct, where O is the
 span of e_0, ..., e_7. psi and epsilon agree with gourlay_psi and
 gourlay_epsilon of cd_kernel on all 16 basis elements.
 Command: cargo nextest run -p gororoba_algebra --lib --cargo-profile validation

@@ -21,8 +21,8 @@ use crate::{construction::cayley_dickson::cd_multiply, physics::sedenion_field::
 
 /// Normalized measure of non-associativity: A(a,b,c) = ||(ab)c - a(bc)|| / (||a|| ||b|| ||c||).
 ///
-/// For nonzero arguments A = 0 exactly when (ab)c = a(bc). The function returns 0 when
-/// ||a|| ||b|| ||c|| < 1e-12, whatever the associator.
+/// For arguments with ||a|| ||b|| ||c|| >= 1e-12, A = 0 exactly when (ab)c = a(bc). The function
+/// returns 0 when ||a|| ||b|| ||c|| < 1e-12, whatever the associator.
 /// The basis triple (e_1, e_2, e_4) gives 2, the largest value on the 8D (octonions) subalgebra,
 /// whose norm is multiplicative. The supremum over 16D triples is 4: ||xy||^2 <= 2 ||x||^2 ||y||^2
 /// (`Tower.dot_mul_self_le` in the Lean module `MulNormBound` of gororoba-math) bounds each of

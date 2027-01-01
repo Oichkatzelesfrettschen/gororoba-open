@@ -146,7 +146,7 @@ fn brown_order_three_map_is_an_automorphism_of_order_three() {
 
 #[test]
 fn reversing_the_rotation_of_one_plane_breaks_multiplicativity() {
-    // The plane (e_1, e_9) turns by -120 degrees and the other six keep their sense.
+    // The plane (e_1, e_9) turns against the other six.
     let reversed = |p: usize| {
         let Surd(r, s) = twice_psi(p);
         let s = if p == 1 || p == 9 {
@@ -174,8 +174,12 @@ fn the_doubling_reflection_swaps_the_two_rotated_octonion_copies() {
         let reflected = integral(epsilon(&basis(p)));
         assert_eq!(apply(&twice_psi, &apply(&twice_psi, &reflected)), left);
     }
-    // O is the span of e_0, ..., e_7. psi(e_1) and psi^2(e_1) have a part outside O, so the
-    // images of O under the three powers of psi are three distinct subspaces.
+    // O is the span of e_0, ..., e_7, and epsilon fixes its basis.
+    for p in 0..8 {
+        assert_eq!(epsilon(&basis(p)), basis(p));
+    }
+    // psi(e_1) and psi^2(e_1) have a part outside O. With psi^3 = id, tested above, the images
+    // of O under the three powers of psi are three distinct subspaces.
     let once = twice_psi(1);
     let twice = apply(&twice_psi, &once);
     for image in [once, twice] {

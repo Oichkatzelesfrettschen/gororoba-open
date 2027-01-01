@@ -1169,7 +1169,7 @@ fn test_gourlay_gresnigt_zd_example() {
     println!("  [PASS] epsilon preserves zero-divisor structure");
 
     // Verify S_3 family symmetry (Gresnigt/Gourlay/Brown framework):
-    // NOTE: Wilmot argues Aut(S) = G_2 (Schafer), not G_2 x S_3.
+    // C-028: Aut(S) = Aut(O) x S_3, proved in Lean; C-1471 is refuted.
     // The S_3 generators psi (order 3) and epsilon (order 2) satisfy:
     //   epsilon * psi = psi^2 * epsilon
     // This is the defining relation of S_3 = <psi, epsilon | psi^3=1, epsilon^2=1, epsilon*psi=psi^2*epsilon>
