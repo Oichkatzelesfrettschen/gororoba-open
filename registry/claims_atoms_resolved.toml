@@ -13129,9 +13129,9 @@ status_detail = "Refuted"
 hypothesis_class = "refuted_claim"
 last_verified = "2026-02-06"
 where_stated = "`crates/gororoba_cli_physics/src/bin/cosmic_dendrogram.rs`, `data/csv/c071f_cosmic_dendrogram.csv`"
-verification_rule = ""
+verification_rule = "The former null renamed the points, which changes neither statistic, so its p-value tested nothing. With distances permuted among the directions of each catalog and one row per source (3609 bursts, 35 mergers) the cophenetic correlation has p 0.99 and the ultrametric fraction p 0.40. With every burst row kept the fraction has p 0.001, from repeated sources. See data/output/audit/claims-without-tests/README.txt."
 where_stated_refs = ["c071f_cosmic_dendrogram.csv", "cosmic_dendrogram.rs", "crates/gororoba_cli_physics/src/bin/cosmic_dendrogram.rs", "data/csv/c071f_cosmic_dendrogram.csv"]
-verification_refs = []
+verification_refs = ["README.txt", "data/output/audit/claims-without-tests/README.txt"]
 cross_refs = []
 
 [[atom]]
