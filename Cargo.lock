@@ -8247,6 +8247,7 @@ dependencies = [
  "algebra_experimental",
  "anyhow",
  "approx",
+ "gr_core",
  "num-complex",
  "rayon",
 ]

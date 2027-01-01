@@ -24,14 +24,14 @@ cross_refs = []
 [[atom]]
 id = "CLA-0024"
 claim_id = "C-024"
-statement = "C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance)."
+statement = "The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the repository, and no output of that comparison is retained. The Rust product of cd_kernel holds the same comparison between its scalar and its vector path."
 status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-28"
-where_stated = "`cpp/`, `cpp/tests/test_cd_algebra.cpp`, `cpp/benchmarks/bench_cd_multiply.cpp`"
+where_stated = "`crates/cd_kernel/src/cayley_dickson/tests.rs` (test_simd_matches_scalar), `proofs/verified/C024_NormMultiplicativeAnchor.v`"
 verification_rule = "gororoba-math claims ledger a62384f64 records no proof owed for empirical parity. The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8. See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds."
-where_stated_refs = ["cpp/", "cpp/benchmarks/bench_cd_multiply.cpp", "cpp/tests/test_cd_algebra.cpp"]
+where_stated_refs = ["crates/cd_kernel/src/cayley_dickson/tests.rs", "proofs/verified/C024_NormMultiplicativeAnchor.v", "tests.rs"]
 verification_refs = ["c-024-parity-provenance.txt", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v"]
 cross_refs = []
 
@@ -106,20 +106,6 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
-id = "CLA-0050"
-claim_id = "C-050"
-statement = "Toy equivalence: spaceplate delay allocation can be cast as multi-flavor flow allocation under variable renaming (LP equivalence)."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "toy_model"
-last_verified = "2026-02-04"
-where_stated = "`docs/theory/WARP_FLOW_ALLOCATION.md`, `docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md`, `src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py`, `data/csv/c050_spaceplate_flow_isomorphism_toy.csv`, `tests/test_c050_spaceplate_flow_isomorphism_toy.py`"
-verification_rule = ""
-where_stated_refs = ["C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "WARP_FLOW_ALLOCATION.md", "c050_spaceplate_flow_isomorphism_toy.csv", "c050_spaceplate_flow_isomorphism_toy.py", "data/csv/c050_spaceplate_flow_isomorphism_toy.csv", "docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "docs/theory/WARP_FLOW_ALLOCATION.md", "src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py", "test_c050_spaceplate_flow_isomorphism_toy.py", "tests/test_c050_spaceplate_flow_isomorphism_toy.py"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
 id = "CLA-0052"
 claim_id = "C-052"
 statement = "MERA (Multi-scale Entanglement Renormalization) circuit produces logarithmic entropy scaling S ~ log(L)."
@@ -136,56 +122,42 @@ cross_refs = []
 [[atom]]
 id = "CLA-0056"
 claim_id = "C-056"
-statement = "PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs)."
+statement = "The electron, muon and tau masses of lepton_ratio.rs are constants after the Particle Data Group, and their ratios agree with the constants within 1e-6. The masses of the Z, W and Higgs bosons are compared with no table here."
 status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-31"
-where_stated = "`src/scripts/data/fetch_pdg_particle_data.py`, `tests/test_pdg_particle_data.py`, `tests/test_pdg_coupling_constants.py`, `docs/BIBLIOGRAPHY.md`"
+where_stated = "`crates/lattice_filtration/src/lepton_ratio.rs` (test_pdg_constants_positive, test_pdg_ratios_consistent)"
 verification_rule = ""
-where_stated_refs = ["BIBLIOGRAPHY.md", "docs/BIBLIOGRAPHY.md", "fetch_pdg_particle_data.py", "src/scripts/data/fetch_pdg_particle_data.py", "test_pdg_coupling_constants.py", "test_pdg_particle_data.py", "tests/test_pdg_coupling_constants.py", "tests/test_pdg_particle_data.py"]
-verification_refs = []
-cross_refs = []
-
-[[atom]]
-id = "CLA-0065"
-claim_id = "C-065"
-statement = "CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated."
-status_token = "PROVISIONAL"
-status_detail = "Provisional"
-hypothesis_class = "research_claim"
-last_verified = "2026-01-31"
-where_stated = "`src/scripts/data/fetch_cms_dimuon.py`, `src/scripts/data/fetch_cms_higgs_diphoton.py`, `tests/test_cms_dimuon.py`, `tests/test_cms_higgs_diphoton.py`"
-verification_rule = ""
-where_stated_refs = ["fetch_cms_dimuon.py", "fetch_cms_higgs_diphoton.py", "src/scripts/data/fetch_cms_dimuon.py", "src/scripts/data/fetch_cms_higgs_diphoton.py", "test_cms_dimuon.py", "test_cms_higgs_diphoton.py", "tests/test_cms_dimuon.py", "tests/test_cms_higgs_diphoton.py"]
+where_stated_refs = ["crates/lattice_filtration/src/lepton_ratio.rs", "lepton_ratio.rs"]
 verification_refs = []
 cross_refs = []
 
 [[atom]]
 id = "CLA-0066"
 claim_id = "C-066"
-statement = "Neutrino oscillation params + KATRIN upper limit integrated."
+statement = "The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published tables for normal ordering. A test compares the effective electron-neutrino mass of one model with the KATRIN limit of 0.45 eV; the limit is a constant of that test, not a retained data set."
 status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-31"
-where_stated = "`src/scripts/data/fetch_neutrino_params.py`, `tests/test_neutrino_params.py`"
+where_stated = "`crates/algebra_experimental/tests/nufit_reference_identity.rs` (complete_nufit60_source_rows_cp_targets_and_mass_ratio), `crates/algebra_experimental/src/neutrino_sector/tests/cp.rs` (test_effective_electron_neutrino_mass)"
 verification_rule = ""
-where_stated_refs = ["fetch_neutrino_params.py", "src/scripts/data/fetch_neutrino_params.py", "test_neutrino_params.py", "tests/test_neutrino_params.py"]
+where_stated_refs = ["cp.rs", "crates/algebra_experimental/src/neutrino_sector/tests/cp.rs", "crates/algebra_experimental/tests/nufit_reference_identity.rs", "nufit_reference_identity.rs"]
 verification_refs = []
 cross_refs = []
 
 [[atom]]
 id = "CLA-0067"
 claim_id = "C-067"
-statement = "AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated."
+statement = "data_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset, the absorber spectra and the baseline models of the claim have no test here."
 status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-01-31"
-where_stated = "`src/scripts/data/fetch_aflow_materials.py`, `src/scripts/data/fetch_materials_nomad_subset.py`, `tests/test_aflow_materials.py`, `tests/test_materials_nomad.py`, `tests/test_materials_baseline_models.py`"
+where_stated = "`crates/data_core/src/catalogs/aflow.rs` (test_parse_aflow_synthetic, test_parse_aflow_missing_fields), `docs/archive/reviews/recovered-claim-evidence/README.txt`"
 verification_rule = ""
-where_stated_refs = ["fetch_aflow_materials.py", "fetch_materials_nomad_subset.py", "src/scripts/data/fetch_aflow_materials.py", "src/scripts/data/fetch_materials_nomad_subset.py", "test_aflow_materials.py", "test_materials_baseline_models.py", "test_materials_nomad.py", "tests/test_aflow_materials.py", "tests/test_materials_baseline_models.py", "tests/test_materials_nomad.py"]
+where_stated_refs = ["README.txt", "aflow.rs", "crates/data_core/src/catalogs/aflow.rs", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
 verification_refs = []
 cross_refs = []
 
@@ -491,9 +463,9 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-03-11"
-where_stated = "crates/quantum_core/src/tight_binding.rs (test_time_reversal_symmetry)"
+where_stated = "`crates/quantum_core/src/magnonic_crystal.rs` (test_9band_time_reversal)"
 verification_rule = "Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Provisional, fleet finding partially_confirmed. DURABLE CHECK that would decide this claim: Restate as: E(k) = E(-k) holds for ALL InversionBreakingParams because every Hopping.amplitude is real. New test asserting E(k) == E(-k) WITH kaman_default breaking AND asserting model.hoppings.iter().all(|h| h.amplitude.im == 0.0), so the assertion fails loudly if a complex (Haldane-type) hopping is ever introduced. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml"
-where_stated_refs = ["crates/quantum_core/src/tight_binding.rs", "tight_binding.rs"]
+where_stated_refs = ["crates/quantum_core/src/magnonic_crystal.rs", "magnonic_crystal.rs"]
 verification_refs = ["claim-falsification-fleet-d-magnon.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml"]
 cross_refs = []
 
@@ -1079,7 +1051,7 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-03-23"
-where_stated = "crates/algebra_experimental/src/experimental_predictions.rs::test_juno_r_nu_within_3pct"
+where_stated = "`crates/algebra_experimental/src/experimental_predictions.rs` (test_juno_r_nu_within_three_percent)"
 verification_rule = "(status_note is NULL) | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Provisional, fleet finding partially_confirmed. DURABLE CHECK that would decide this claim: Rebuild nufit_r_nu from the Delta_m^2_21 and Delta_m^2_3l rows of v61.tbl-parameters.pdf (NO, with SK) with an explicit Delta_m^2_31 vs Delta_m^2_32 convention note, then run test_juno_r_nu_within_three_percent. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-k-pmns.toml"
 where_stated_refs = ["crates/algebra_experimental/src/experimental_predictions.rs", "experimental_predictions.rs"]
 verification_refs = ["claim-falsification-fleet-k-pmns.toml", "data/output/audit/2026-08-06/claim-falsification-fleet-k-pmns.toml"]
@@ -2647,9 +2619,9 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-02-06"
-where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/holography/maxflow.py`, `tests/test_holography_bit_threads.py`"
+where_stated = "`docs/latex/claims_appendix.tex`, `crates/quantum_core/src/holographic.rs` (test_min_cut_symmetry)"
 verification_rule = ""
-where_stated_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "maxflow.py", "src/holography/maxflow.py", "test_holography_bit_threads.py", "tests/test_holography_bit_threads.py"]
+where_stated_refs = ["crates/quantum_core/src/holographic.rs", "docs/latex/claims_appendix.tex", "holographic.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -2661,9 +2633,9 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-02-06"
-where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/theory/EMERGENCE_LAYERS_AXIOMS.md`, `src/quantum/open_systems/lindblad.py`, `tests/test_open_systems_lindblad.py`, `src/quantum/open_systems/redundancy.py`, `tests/test_open_systems_redundancy.py`"
+where_stated = "`crates/quantum_core/src/measurement_formalism.rs` (test_lindblad_dissipator)"
 verification_rule = ""
-where_stated_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "lindblad.py", "redundancy.py", "src/quantum/open_systems/lindblad.py", "src/quantum/open_systems/redundancy.py", "test_open_systems_lindblad.py", "test_open_systems_redundancy.py", "tests/test_open_systems_lindblad.py", "tests/test_open_systems_redundancy.py"]
+where_stated_refs = ["crates/quantum_core/src/measurement_formalism.rs", "measurement_formalism.rs"]
 verification_refs = []
 cross_refs = []
 
@@ -2689,9 +2661,9 @@ status_token = "PROVISIONAL"
 status_detail = "Provisional"
 hypothesis_class = "research_claim"
 last_verified = "2026-02-06"
-where_stated = "`docs/convos/CONVOS_CLAIMS_INBOX.md`, `docs/preregistered/TSCP_SKY_ALIGNMENT.md`, `reports/tscp_trial_factor_ledger.md`, `tests/test_tscp_alignment_offline.py`, `tests/test_tscp_embedding_sweep.py`, `src/verification/verify_tscp_prereg_trial_factors.py`"
+where_stated = "`registry/reports_narratives.toml`"
 verification_rule = ""
-where_stated_refs = ["CONVOS_CLAIMS_INBOX.md", "TSCP_SKY_ALIGNMENT.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/preregistered/TSCP_SKY_ALIGNMENT.md", "reports/tscp_trial_factor_ledger.md", "src/verification/verify_tscp_prereg_trial_factors.py", "test_tscp_alignment_offline.py", "test_tscp_embedding_sweep.py", "tests/test_tscp_alignment_offline.py", "tests/test_tscp_embedding_sweep.py", "tscp_trial_factor_ledger.md", "verify_tscp_prereg_trial_factors.py"]
+where_stated_refs = ["registry/reports_narratives.toml", "reports_narratives.toml"]
 verification_refs = []
 cross_refs = []
 

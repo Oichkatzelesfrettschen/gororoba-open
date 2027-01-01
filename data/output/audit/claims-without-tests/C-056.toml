@@ -1,0 +1,5 @@
+claim_id = "C-056"
+expected_statement = "PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs)."
+expected_where_stated = "`src/scripts/data/fetch_pdg_particle_data.py`, `tests/test_pdg_particle_data.py`, `tests/test_pdg_coupling_constants.py`, `docs/BIBLIOGRAPHY.md`"
+statement = "The electron, muon and tau masses of lepton_ratio.rs are constants after the Particle Data Group, and their ratios agree with the constants within 1e-6. The masses of the Z, W and Higgs bosons are compared with no table here."
+where_stated = "`crates/lattice_filtration/src/lepton_ratio.rs` (test_pdg_constants_positive, test_pdg_ratios_consistent)"

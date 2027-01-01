@@ -1,0 +1,5 @@
+claim_id = "C-1532"
+expected_statement = "Phase C JUNO overlay (evid H): JUNO r_nu observable from the project scorecard is within 3% of NuFit 6.0 baseline. JUNO sensitivity covers mass ordering and precision oscillation inputs (theta_12, Delta_m_21^2); it does NOT directly constrain delta_CP. JUNO began data taking 2025-08-26. r_nu is not a directly measured JUNO quantity; the overlay uses the JUNO-accessible parameter space as context only."
+expected_where_stated = "crates/algebra_experimental/src/experimental_predictions.rs::test_juno_r_nu_within_3pct"
+statement = "Phase C JUNO overlay (evid H): JUNO r_nu observable from the project scorecard is within 3% of NuFit 6.0 baseline. JUNO sensitivity covers mass ordering and precision oscillation inputs (theta_12, Delta_m_21^2); it does NOT directly constrain delta_CP. JUNO began data taking 2025-08-26. r_nu is not a directly measured JUNO quantity; the overlay uses the JUNO-accessible parameter space as context only."
+where_stated = "`crates/algebra_experimental/src/experimental_predictions.rs` (test_juno_r_nu_within_three_percent)"

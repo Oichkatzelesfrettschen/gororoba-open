@@ -551,7 +551,7 @@ id = "PRS-00031"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-024"
 claim_id = "C-024"
-assumptions = ["C++ acceleration kernels reproduce Python CD multiplication results exactly (within float64 tolerance)."]
+assumptions = ["The C++ kernels of the Cayley-Dickson product and the Python code they were compared with left the repository, and no output of that comparison is retained. The Rust product of cd_kernel holds the same comparison between its scalar and its vector path."]
 obligations = ["Establish evidence-backed status for C-024."]
 derivation_steps = ["gororoba-math claims ledger a62384f64 records no proof owed for empirical parity", "The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8", "See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds"]
 decision_rule = "gororoba-math claims ledger a62384f64 records no proof owed for empirical parity. The algebraic anchor is `proofs/verified/C024_NormMultiplicativeAnchor.v` and establishes norm multiplicativity at dimensions 2, 4 and 8. See `data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt` for the pinned Python code, unrecovered C++ fixtures and distinct thresholds."
@@ -562,7 +562,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-024"]
-evidence_refs = ["c-024-parity-provenance.txt", "cpp/", "cpp/benchmarks/bench_cd_multiply.cpp", "cpp/tests/test_cd_algebra.cpp", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v"]
+evidence_refs = ["c-024-parity-provenance.txt", "crates/cd_kernel/src/cayley_dickson/tests.rs", "data/output/audit/claims-without-retained-evidence/c-024-parity-provenance.txt", "proofs/verified/C024_NormMultiplicativeAnchor.v", "tests.rs"]
 
 [[skeleton]]
 id = "PRS-00032"
@@ -1041,14 +1041,14 @@ assumptions = ["Toy equivalence: spaceplate delay allocation can be cast as mult
 obligations = ["Establish evidence-backed status for C-050."]
 derivation_steps = []
 decision_rule = ""
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "CLOSED_SOURCE_INSUFFICIENT: Closed/Source-Insufficient"
 source_uid = "C-050"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-050"]
-evidence_refs = ["C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "WARP_FLOW_ALLOCATION.md", "c050_spaceplate_flow_isomorphism_toy.csv", "c050_spaceplate_flow_isomorphism_toy.py", "data/csv/c050_spaceplate_flow_isomorphism_toy.csv", "docs/C050_SPACEPLATE_FLOW_ISOMORPHISM.md", "docs/theory/WARP_FLOW_ALLOCATION.md", "src/scripts/analysis/c050_spaceplate_flow_isomorphism_toy.py", "test_c050_spaceplate_flow_isomorphism_toy.py", "tests/test_c050_spaceplate_flow_isomorphism_toy.py"]
+evidence_refs = ["README.txt", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
 
 [[skeleton]]
 id = "PRS-00059"
@@ -1145,7 +1145,7 @@ id = "PRS-00064"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-056"
 claim_id = "C-056"
-assumptions = ["PDG lepton/boson masses verified against experiment (electron, muon, Z, W, Higgs)."]
+assumptions = ["The electron, muon and tau masses of lepton_ratio.rs are constants after the Particle Data Group, and their ratios agree with the constants within 1e-6. The masses of the Z, W and Higgs bosons are compared with no table here."]
 obligations = ["Establish evidence-backed status for C-056."]
 derivation_steps = []
 decision_rule = ""
@@ -1156,7 +1156,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-056"]
-evidence_refs = ["BIBLIOGRAPHY.md", "docs/BIBLIOGRAPHY.md", "fetch_pdg_particle_data.py", "src/scripts/data/fetch_pdg_particle_data.py", "test_pdg_coupling_constants.py", "test_pdg_particle_data.py", "tests/test_pdg_coupling_constants.py", "tests/test_pdg_particle_data.py"]
+evidence_refs = ["crates/lattice_filtration/src/lepton_ratio.rs", "lepton_ratio.rs"]
 
 [[skeleton]]
 id = "PRS-00065"
@@ -1311,21 +1311,21 @@ assumptions = ["CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integra
 obligations = ["Establish evidence-backed status for C-065."]
 derivation_steps = []
 decision_rule = ""
-conclusion = "PROVISIONAL: Provisional"
+conclusion = "CLOSED_SOURCE_INSUFFICIENT: Closed/Source-Insufficient"
 source_uid = "C-065"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-065"]
-evidence_refs = ["fetch_cms_dimuon.py", "fetch_cms_higgs_diphoton.py", "src/scripts/data/fetch_cms_dimuon.py", "src/scripts/data/fetch_cms_higgs_diphoton.py", "test_cms_dimuon.py", "test_cms_higgs_diphoton.py", "tests/test_cms_dimuon.py", "tests/test_cms_higgs_diphoton.py"]
+evidence_refs = ["claims_falsification_campaign.toml", "reports/claims_falsification_campaign.toml"]
 
 [[skeleton]]
 id = "PRS-00074"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-066"
 claim_id = "C-066"
-assumptions = ["Neutrino oscillation params + KATRIN upper limit integrated."]
+assumptions = ["The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published tables for normal ordering. A test compares the effective electron-neutrino mass of one model with the KATRIN limit of 0.45 eV; the limit is a constant of that test, not a retained data set."]
 obligations = ["Establish evidence-backed status for C-066."]
 derivation_steps = []
 decision_rule = ""
@@ -1336,14 +1336,14 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-066"]
-evidence_refs = ["fetch_neutrino_params.py", "src/scripts/data/fetch_neutrino_params.py", "test_neutrino_params.py", "tests/test_neutrino_params.py"]
+evidence_refs = ["cp.rs", "crates/algebra_experimental/src/neutrino_sector/tests/cp.rs", "crates/algebra_experimental/tests/nufit_reference_identity.rs", "nufit_reference_identity.rs"]
 
 [[skeleton]]
 id = "PRS-00075"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-067"
 claim_id = "C-067"
-assumptions = ["AFLOW 1000 + NOMAD materials + absorber experimental spectra integrated."]
+assumptions = ["data_core reads AFLOW records into a typed form, with a missing field kept apart. The NOMAD subset, the absorber spectra and the baseline models of the claim have no test here."]
 obligations = ["Establish evidence-backed status for C-067."]
 derivation_steps = []
 decision_rule = ""
@@ -1354,7 +1354,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-067"]
-evidence_refs = ["fetch_aflow_materials.py", "fetch_materials_nomad_subset.py", "src/scripts/data/fetch_aflow_materials.py", "src/scripts/data/fetch_materials_nomad_subset.py", "test_aflow_materials.py", "test_materials_baseline_models.py", "test_materials_nomad.py", "tests/test_aflow_materials.py", "tests/test_materials_baseline_models.py", "tests/test_materials_nomad.py"]
+evidence_refs = ["README.txt", "aflow.rs", "crates/data_core/src/catalogs/aflow.rs", "docs/archive/reviews/recovered-claim-evidence/README.txt"]
 
 [[skeleton]]
 id = "PRS-00076"
@@ -5170,7 +5170,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-1244"]
-evidence_refs = ["claim-falsification-fleet-d-magnon.toml", "crates/quantum_core/src/tight_binding.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml", "tight_binding.rs"]
+evidence_refs = ["claim-falsification-fleet-d-magnon.toml", "crates/quantum_core/src/magnonic_crystal.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-d-magnon.toml", "magnonic_crystal.rs"]
 
 [[skeleton]]
 id = "PRS-00288"
@@ -19984,7 +19984,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-404"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "maxflow.py", "src/holography/maxflow.py", "test_holography_bit_threads.py", "tests/test_holography_bit_threads.py"]
+evidence_refs = ["crates/quantum_core/src/holographic.rs", "docs/latex/claims_appendix.tex", "holographic.rs"]
 
 [[skeleton]]
 id = "PRS-01111"
@@ -20002,7 +20002,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-405"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "EMERGENCE_LAYERS_AXIOMS.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/theory/EMERGENCE_LAYERS_AXIOMS.md", "lindblad.py", "redundancy.py", "src/quantum/open_systems/lindblad.py", "src/quantum/open_systems/redundancy.py", "test_open_systems_lindblad.py", "test_open_systems_redundancy.py", "tests/test_open_systems_lindblad.py", "tests/test_open_systems_redundancy.py"]
+evidence_refs = ["crates/quantum_core/src/measurement_formalism.rs", "measurement_formalism.rs"]
 
 [[skeleton]]
 id = "PRS-01112"
@@ -20038,7 +20038,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-407"]
-evidence_refs = ["CONVOS_CLAIMS_INBOX.md", "TSCP_SKY_ALIGNMENT.md", "docs/convos/CONVOS_CLAIMS_INBOX.md", "docs/preregistered/TSCP_SKY_ALIGNMENT.md", "reports/tscp_trial_factor_ledger.md", "src/verification/verify_tscp_prereg_trial_factors.py", "test_tscp_alignment_offline.py", "test_tscp_embedding_sweep.py", "tests/test_tscp_alignment_offline.py", "tests/test_tscp_embedding_sweep.py", "tscp_trial_factor_ledger.md", "verify_tscp_prereg_trial_factors.py"]
+evidence_refs = ["registry/reports_narratives.toml", "reports_narratives.toml"]
 
 [[skeleton]]
 id = "PRS-01114"
@@ -20477,7 +20477,7 @@ id = "PRS-01138"
 skeleton_kind = "claim_decision_rule"
 theorem_label = "C-432"
 claim_id = "C-432"
-assumptions = ["The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for spins 0.1 to 0.99. Seen from the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a. The ray-traced shadow at spin 0 has the area pi 27 M^2 within 15 percent, and at spin 0.9 more than two thirds of it lie on the retrograde side. Other inclinations are not covered."]
+assumptions = ["The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for four spins from 0.1 to 0.99. The metric keeps a traced photon null off the equator at energies 1 and 2. The curve and the traced rays give one shadow at spin 0.9 and 45 degrees, within a quarter of a pixel of 0.4 M. From the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a."]
 obligations = ["Establish evidence-backed status for C-432."]
 derivation_steps = []
 decision_rule = ""

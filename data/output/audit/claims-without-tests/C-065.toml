@@ -1,0 +1,5 @@
+claim_id = "C-065"
+expected_statement = "CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated."
+expected_where_stated = "`src/scripts/data/fetch_cms_dimuon.py`, `src/scripts/data/fetch_cms_higgs_diphoton.py`, `tests/test_cms_dimuon.py`, `tests/test_cms_higgs_diphoton.py`"
+statement = "CMS dimuon + diphoton spectra (J/psi, Upsilon, Z, Higgs) integrated."
+where_stated = "`reports/claims_falsification_campaign.toml`"

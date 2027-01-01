@@ -1,0 +1,5 @@
+claim_id = "C-066"
+expected_statement = "Neutrino oscillation params + KATRIN upper limit integrated."
+expected_where_stated = "`src/scripts/data/fetch_neutrino_params.py`, `tests/test_neutrino_params.py`"
+statement = "The NuFIT 6.0 oscillation parameters are held as constants and compared with the two published tables for normal ordering. A test compares the effective electron-neutrino mass of one model with the KATRIN limit of 0.45 eV; the limit is a constant of that test, not a retained data set."
+where_stated = "`crates/algebra_experimental/tests/nufit_reference_identity.rs` (complete_nufit60_source_rows_cp_targets_and_mass_ratio), `crates/algebra_experimental/src/neutrino_sector/tests/cp.rs` (test_effective_electron_neutrino_mass)"
