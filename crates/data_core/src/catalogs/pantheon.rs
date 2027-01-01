@@ -38,6 +38,7 @@ pub struct Supernova {
 fn integer(field: Option<&&str>, name: &str, line: &str) -> Result<i32, FetchError> {
     field
         .and_then(|text| text.parse().ok())
+        .filter(|number| name != "IS_CALIBRATOR" || matches!(number, 0 | 1))
         .ok_or_else(|| FetchError::Validation(format!("no {name} in row: {line}")))
 }
 
@@ -104,7 +105,7 @@ pub fn parse_pantheon_dat(path: &Path) -> Result<Vec<Supernova>, FetchError> {
             // Fallback: first column is CID
             let cid = fields[0].to_string();
             // Minimal positional parsing if no header found
-            if header_indices.is_none() && fields.len() >= 10 {
+            if header_indices.is_none() && fields.len() >= 8 {
                 sne.push(Supernova {
                     cid,
                     z_cmb: parse_f64_or_nan(fields[1]),

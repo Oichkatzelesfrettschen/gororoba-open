@@ -462,9 +462,10 @@ pub fn run(cli: Cli) -> Result<()> {
         let filtered = filter_magnetopause_events(&fom_filtered);
 
         println!(
-            "  After FOM>={} filter: {} events; after MP keyword filter: {} events",
+            "  After FOM>={} filter: {} events, {} of them without a FOM; after MP keyword filter: {} events",
             cli.min_fom,
             fom_filtered.len(),
+            fom_filtered.iter().filter(|e| e.fom.is_nan()).count(),
             filtered.len()
         );
 

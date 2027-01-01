@@ -345,14 +345,14 @@ pub fn parse_things_galaxies(path: &Path) -> Result<Vec<ThingsGalaxy>, String> {
             sfr_str.parse().unwrap_or(f64::NAN)
         };
 
+        if !distance_mpc.is_finite() || distance_mpc <= 0.0 {
+            continue;
+        }
+
         // Morphological type: bytes 112-113
         let morph_type = get(111, 113)
             .parse()
             .map_err(|_| format!("no morphological type in row: {line}"))?;
-
-        if !distance_mpc.is_finite() || distance_mpc <= 0.0 {
-            continue;
-        }
 
         galaxies.push(ThingsGalaxy {
             name,
@@ -410,6 +410,10 @@ pub fn parse_things_hi_spectra(path: &Path) -> Result<Vec<ThingsHiSpectrum>, Str
             .parse()
             .unwrap_or(f64::NAN);
 
+        if !vel.is_finite() {
+            continue;
+        }
+
         // Flux: bytes 23-32 (0-indexed: 22..32)
         let flux: f64 = line
             .get(22..line.len().min(32))
@@ -417,10 +421,6 @@ pub fn parse_things_hi_spectra(path: &Path) -> Result<Vec<ThingsHiSpectrum>, Str
             .trim()
             .parse()
             .map_err(|_| format!("no flux in row: {line}"))?;
-
-        if !vel.is_finite() {
-            continue;
-        }
 
         if name != current_name {
             if !current_channels.is_empty() {

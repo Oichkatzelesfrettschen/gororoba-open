@@ -312,34 +312,43 @@ struct PtColumns {
 }
 
 impl PtColumns {
-    /// Find the columns by name. HEPData orders the errors after the value, and not each table gives bin edges.
+    /// Find the columns by name. HEPData puts the axis first, with its edges where it has bins, then the value and
+    /// its errors. The errors are "stat" and "sys"; a table with other error sources states no total and is refused.
     fn named(header: &csv::StringRecord, value_names: &[&str]) -> Result<Self, String> {
         let names: Vec<String> = header.iter().map(str::to_uppercase).collect();
-        let find = |from: usize, test: &dyn Fn(&str) -> bool| {
-            (from..names.len()).find(|&column| test(&names[column]))
-        };
         let missing = |what: &str| format!("no {what} column in {names:?}");
-        if !names[0].contains("PT") && !names[0].contains("P_{T}") {
+        let is_pt = |name: &str| {
+            let letters: String = name.chars().filter(char::is_ascii_alphanumeric).collect();
+            letters.starts_with("PT") || letters.starts_with("PRMT")
+        };
+        if !is_pt(&names[0]) {
             return Err(missing("leading pT"));
         }
-        let low = find(0, &|name| name.contains("LOW") || name.contains("PT_LO"));
-        let high = find(0, &|name| name.contains("HIGH") || name.contains("PT_HI"));
-        let value = find(1, &|name| value_names.iter().any(|v| name.contains(v)))
+        // A ratio of two R_AA holds the name too.
+        let value = (1..names.len())
+            .find(|&i| value_names.iter().any(|v| names[i].contains(v)) && !names[i].contains('/'))
             .ok_or_else(|| missing(value_names[0]))?;
-        let stat = find(value, &|name| name.starts_with("STAT"))
-            .ok_or_else(|| missing("statistical error"))?;
-        let syst_up = find(value, &|name| name.starts_with("SYS"))
-            .ok_or_else(|| missing("systematic error"))?;
-        let syst_down = names
-            .get(syst_up + 1)
-            .filter(|name| name.starts_with("SYS"))
-            .map_or(syst_up, |_| syst_up + 1);
+        let edge = |marks: [&str; 2]| {
+            (0..value).find(|&i| is_pt(&names[i]) && marks.iter().any(|m| names[i].contains(m)))
+        };
+        let errors = |kinds: &[&str]| -> Vec<usize> {
+            (value + 1..names.len())
+                .take_while(|&i| {
+                    ["STAT", "SYS", "NORM"]
+                        .iter()
+                        .any(|e| names[i].starts_with(e))
+                })
+                .filter(|&i| kinds.contains(&names[i].trim_end_matches([' ', '+', '-'])))
+                .collect()
+        };
+        let stat = errors(&["STAT"]);
+        let syst = errors(&["SYS", "SYST"]);
         Ok(Self {
-            edges: low.zip(high),
+            edges: edge(["LOW", "PT_LO"]).zip(edge(["HIGH", "PT_HI"])),
             value,
-            stat,
-            syst_up,
-            syst_down,
+            stat: *stat.first().ok_or_else(|| missing("statistical error"))?,
+            syst_up: *syst.first().ok_or_else(|| missing("systematic error"))?,
+            syst_down: syst[syst.len() - 1],
         })
     }
 
@@ -638,6 +647,16 @@ pT_lo,pT_hi,v2,stat,syst
         assert_eq!((p.v2, p.stat_err, p.syst_err), (0.0945, 0.0001, 0.0019));
     }
 
+    /// The edges of another axis are not those of pT.
+    #[test]
+    fn test_edges_belong_to_pt() {
+        let file = table(
+            "$p_{\\rm T}$ [GeV/c],centrality,centrality LOW,centrality HIGH,$v_{2}$,stat +,stat -,sys +,sys -\n\
+             1.1,5,0,10,0.0945,0.0001,-0.0001,0.0019,-0.0019\n",
+        );
+        assert_eq!(parse_v2_csv(file.path()).unwrap()[0].pt, 1.1);
+    }
+
     /// ATLAS lists the systematic errors first, and CMS quotes names that hold a comma.
     #[test]
     fn test_errors_are_read_by_name() {
@@ -659,6 +678,10 @@ pT_lo,pT_hi,v2,stat,syst
             "Centrality (%),Centrality (%) LOW,Centrality (%) HIGH,R_{AA},stat +,syst +\n5,0,10,0.3,0.1,0.1\n",
             "pT_lo,pT_hi,R_AA,stat+,stat-,syst+,syst-\n5.0,6.0,0.35,,-0.02,0.05,-0.05\n",
             "5.0,4.0,6.0,0.35,0.02,-0.02,0.05,-0.05\n",
+            "PT,PT LOW,PT HIGH,RAA,stat,sys_uncorr,sys_corr\n5.5,5.0,6.0,0.35,0.01,0.03,0.08\n",
+            "PT,PT LOW,PT HIGH,RAA,error,RAA (5-10%),stat,sys\n5.5,5.0,6.0,0.15,0.02,0.18,0.005,0.01\n",
+            "PT,PT LOW,PT HIGH,R_AA(5.02 TeV)/R_AA(2.76 TeV),stat,sys\n5.5,5.0,6.0,0.9,0.1,0.1\n",
+            "PT,RAA,stat,sys\nNaN,0.3,0.1,0.1\n5.5,NaN,0.1,0.1\n",
         ] {
             assert!(parse_raa_csv(table(text).path()).is_err(), "{text}");
         }

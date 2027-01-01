@@ -16,8 +16,8 @@ use data_core::catalogs::bl_filterbank::observation_file_path;
 #[cfg(feature = "hdf5-export")]
 use data_core::seti::doppler::DopplerSearchParams;
 use data_core::{
-    parse::csv_field,
     catalogs::bl_filterbank::{BlObservation, bl_6equj5_observations},
+    parse::csv_field,
     seti::{
         cadence::{CadenceEvent, ObservationHits, abacad_event_filter},
         doppler::DopplerHit,
@@ -145,7 +145,7 @@ fn write_hits_csv(hits: &[DopplerHit], path: &Path, obs: &BlObservation) -> std:
 fn parse_hits(content: &str) -> Result<Vec<DopplerHit>, String> {
     let mut hits = Vec::new();
     for line in content.lines() {
-        if line.starts_with('#') || line.starts_with("freq_mhz") || line.is_empty() {
+        if line.starts_with('#') || line.starts_with("freq_mhz") || line.trim().is_empty() {
             continue;
         }
         let record = csv::StringRecord::from(line.split(',').collect::<Vec<_>>());
