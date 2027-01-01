@@ -473,7 +473,10 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     if !path.exists() {
         return None;
     }
-    let events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
+    let mut events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
+    // The sub-bursts of one event share its position and dispersion measure.
+    let mut seen = std::collections::HashSet::new();
+    events.retain(|e| e.tns_name.is_empty() || seen.insert(e.tns_name.clone()));
     let mut rows = Vec::new();
     for e in &events {
         if e.bonsai_dm.is_nan() || e.gl.is_nan() || e.gb.is_nan() {
