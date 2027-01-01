@@ -11,9 +11,9 @@
 //! 2. Assign 3D comoving positions where possible
 //! 3. Build unified distance matrix (3D Euclidean in comoving Mpc)
 //! 4. Single-linkage hierarchical clustering -> dendrogram
-//! 5. Compute cophenetic correlation
-//! 6. Run ultrametric fraction test
-//! 7. Compare to Poisson process in same comoving volume
+//! 5. Compute the cophenetic correlation and the ultrametric fraction
+//! 6. Compare both with positions whose distances are permuted among the directions of the same catalog. Renaming the
+//!    points, the null of cosmic_dendrogram, leaves both statistics as they are.
 //!
 //! # Usage
 //!
@@ -25,12 +25,17 @@ use clap::Parser;
 use std::path::PathBuf;
 
 use cosmology_core::distances::{comoving_distance, planck2018, radec_to_cartesian};
-use data_core::catalogs::gwtc::parse_gwtc3_csv;
-use gororoba_cli_physics::frb_distances::{
-    DmExcessColumn, RELABELING_DIAGNOSTIC, load_frb_distances,
-};
+use data_core::catalogs::{chime::parse_chime_csv, gwtc::parse_gwtc3_csv};
+use gororoba_cli_physics::frb_distances::{DmExcessColumn, load_frb_distances};
+use rand::{RngExt, SeedableRng, seq::SliceRandom};
+use rand_chacha::ChaCha8Rng;
+use rayon::prelude::*;
 use stats_core::ultrametric::dendrogram::{
     euclidean_distance_matrix_3d, hierarchical_ultrametric_test,
+};
+use std::{
+    collections::{HashMap, HashSet, hash_map::DefaultHasher},
+    hash::{Hash, Hasher},
 };
 
 #[derive(Parser)]
@@ -54,11 +59,15 @@ struct Cli {
     dm_column: DmExcessColumn,
 
     /// Maximum number of points for dendrogram (O(n^2) memory).
-    #[arg(long, default_value = "300")]
+    #[arg(long, default_value = "5000")]
     max_points: usize,
 
+    /// Keep every burst row. By default a source gives its first row, since the bursts of a repeater form groups.
+    #[arg(long)]
+    every_burst: bool,
+
     /// Number of permutations for null distribution.
-    #[arg(long, default_value = "200")]
+    #[arg(long, default_value = "999")]
     n_permutations: usize,
 
     /// Output CSV path.
@@ -69,27 +78,116 @@ struct Cli {
     output: PathBuf,
 }
 
-/// Object with 3D comoving position and source catalog label.
-struct CosmicObject {
-    x: f64,
-    y: f64,
-    z: f64,
-    catalog: String,
-    _name: String,
-    redshift: f64,
+/// Direction on the sky and comoving distance of one object.
+#[derive(Clone, Copy)]
+struct Place {
+    direction: [f64; 3],
+    distance: f64,
+}
+
+/// Uniform point on the celestial sphere in degrees: equal steps of the sine of the declination hold equal areas.
+fn random_direction(rng: &mut ChaCha8Rng) -> (f64, f64) {
+    let ra = rng.random_range(0.0..360.0);
+    let sine: f64 = rng.random_range(-1.0..=1.0);
+    (ra, sine.asin().to_degrees())
+}
+
+/// Draw at most max objects, each catalog by its share of the total and at least one of each.
+fn sample_by_catalog(catalogs: &[Vec<Place>], max: usize, rng: &mut ChaCha8Rng) -> Vec<Vec<Place>> {
+    let total: usize = catalogs.iter().map(Vec::len).sum();
+    if total <= max {
+        return catalogs.to_vec();
+    }
+    assert!(max >= catalogs.len(), "one place for each catalog");
+    let mut quotas: Vec<usize> = catalogs
+        .iter()
+        .map(|c| (max * c.len() / total).max(usize::from(!c.is_empty())))
+        .collect();
+    while quotas.iter().sum::<usize>() > max {
+        *quotas.iter_mut().max().expect("a catalog") -= 1;
+    }
+    catalogs
+        .iter()
+        .zip(quotas)
+        .map(|(catalog, quota)| {
+            let mut drawn = catalog.clone();
+            drawn.shuffle(rng);
+            drawn.truncate(quota);
+            drawn
+        })
+        .collect()
+}
+
+/// Cophenetic correlation of the single-linkage tree, and ultrametric fraction.
+fn statistics(catalogs: &[Vec<Place>]) -> [f64; 2] {
+    let points: Vec<(f64, f64, f64)> = catalogs
+        .iter()
+        .flatten()
+        .map(|p| {
+            let [x, y, z] = p.direction.map(|v| v * p.distance);
+            (x, y, z)
+        })
+        .collect();
+    let result =
+        hierarchical_ultrametric_test(&euclidean_distance_matrix_3d(&points), points.len(), 0, 42);
+    [result.cophenetic_correlation, result.ultrametric_fraction]
+}
+
+/// The distances of each catalog in random order among its directions.
+fn permute_distances(catalogs: &[Vec<Place>], rng: &mut ChaCha8Rng) -> Vec<Vec<Place>> {
+    catalogs
+        .iter()
+        .map(|catalog| {
+            let mut distances: Vec<f64> = catalog.iter().map(|p| p.distance).collect();
+            distances.shuffle(rng);
+            let pairs = catalog.iter().zip(distances);
+            pairs
+                .map(|(p, distance)| Place { distance, ..*p })
+                .collect()
+        })
+        .collect()
+}
+
+struct Comparison {
+    value: f64,
+    null_mean: f64,
+    null_std: f64,
+    p_value: f64,
+}
+
+fn compare(catalogs: &[Vec<Place>], n_permutations: usize, seed: u64) -> [Comparison; 2] {
+    let observed = statistics(catalogs);
+    let nulls: Vec<[f64; 2]> = (0..n_permutations as u64)
+        .into_par_iter()
+        .map(|k| {
+            let mut rng = ChaCha8Rng::seed_from_u64(seed + 1 + k);
+            statistics(&permute_distances(catalogs, &mut rng))
+        })
+        .collect();
+    [0, 1].map(|s| {
+        let value = observed[s];
+        let count = n_permutations as f64;
+        let null_mean = nulls.iter().map(|n| n[s]).sum::<f64>() / count;
+        let variance = nulls
+            .iter()
+            .map(|n| (n[s] - null_mean).powi(2))
+            .sum::<f64>()
+            / count;
+        let reached = nulls.iter().filter(|n| n[s] >= value).count();
+        Comparison {
+            value,
+            null_mean,
+            null_std: variance.sqrt(),
+            p_value: (reached as f64 + 1.0) / (count + 1.0),
+        }
+    })
 }
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
-
+    anyhow::ensure!(cli.n_permutations > 0, "at least one permutation");
     eprintln!("=== Direction 5: Cross-Dataset Cosmic Dendrogram ===");
 
-    let omega_m = planck2018::OMEGA_M;
-    let h0 = planck2018::H0;
-
-    let mut objects: Vec<CosmicObject> = Vec::new();
-
-    eprintln!("Loading FRBs...");
     let sample = load_frb_distances(&cli.frbs, cli.dm_column, cli.dm_host)?;
     eprintln!(
         "DM column: {}; parsed positive-bonsai rows: {}; excluded excess: {}; excluded sky: {}; nonpositive cosmic DM: {}",
@@ -99,193 +197,161 @@ fn main() -> anyhow::Result<()> {
         sample.invalid_sky_position,
         sample.nonpositive_cosmic_dm
     );
+    let repeaters: HashMap<String, String> = parse_chime_csv(&cli.frbs)?
+        .into_iter()
+        .filter(|e| !matches!(e.repeater_name.trim(), "" | "-9999"))
+        .map(|e| (e.tns_name, e.repeater_name))
+        .collect();
+    let mut seen = HashSet::new();
+    let mut redshifts = Vec::new();
+    let mut frbs = Vec::new();
+    let burst_rows = sample.distances.len();
     for point in sample.distances {
-        objects.push(CosmicObject {
-            x: point.cartesian_mpc.0,
-            y: point.cartesian_mpc.1,
-            z: point.cartesian_mpc.2,
-            catalog: "FRB".into(),
-            _name: point.name,
-            redshift: point.redshift,
+        let source = repeaters.get(&point.name).unwrap_or(&point.name).trim();
+        if !cli.every_burst && !source.is_empty() && !seen.insert(source.to_owned()) {
+            continue;
+        }
+        let (x, y, z) = point.cartesian_mpc;
+        redshifts.push(point.redshift);
+        frbs.push(Place {
+            direction: [x, y, z].map(|v| v / point.comoving_mpc),
+            distance: point.comoving_mpc,
         });
     }
-    eprintln!("  FRBs with comoving positions: {}", objects.len());
+    eprintln!("  FRBs: {} of {burst_rows} burst rows", frbs.len());
 
-    // 2. Load GW events
-    // GWTC-3 does not include RA/Dec in the standard confident events release.
-    // We place GW events at comoving distance along random directions seeded
-    // deterministically from the event name. This preserves the radial
-    // distribution while acknowledging we lack sky localization.
-    let n_frbs = objects.len();
-    eprintln!("Loading GW events...");
+    // The table of confident events gives no sky position, so the name of an event seeds a random one.
     let gw_events = parse_gwtc3_csv(&cli.gws)?;
-    use rand::{RngExt, SeedableRng};
-    use rand_chacha::ChaCha8Rng;
-    use std::{
-        collections::hash_map::DefaultHasher,
-        hash::{Hash, Hasher},
-    };
-
+    let mut gws = Vec::new();
     for event in &gw_events {
         if event.redshift <= 0.0 || event.redshift.is_nan() {
             continue;
         }
-
-        let d_c = comoving_distance(event.redshift, omega_m, h0);
-
-        // Deterministic random sky position from event name
         let mut hasher = DefaultHasher::new();
         event.common_name.hash(&mut hasher);
-        let seed = hasher.finish();
-        let mut rng = ChaCha8Rng::seed_from_u64(seed);
-        let ra_deg: f64 = rng.random_range(0.0..360.0);
-        let dec_deg: f64 = rng.random_range(-90.0..90.0);
-
-        let (x, y, z_c) = radec_to_cartesian(ra_deg, dec_deg, d_c);
-
-        objects.push(CosmicObject {
-            x,
-            y,
-            z: z_c,
-            catalog: "GW".into(),
-            _name: event.common_name.clone(),
-            redshift: event.redshift,
+        let (ra, dec) = random_direction(&mut ChaCha8Rng::seed_from_u64(hasher.finish()));
+        let (x, y, z) = radec_to_cartesian(ra, dec, 1.0);
+        redshifts.push(event.redshift);
+        gws.push(Place {
+            direction: [x, y, z],
+            distance: comoving_distance(event.redshift, planck2018::OMEGA_M, planck2018::H0),
         });
     }
-    let n_gws = objects.len() - n_frbs;
     eprintln!(
-        "  GW events with comoving positions: {} (random sky positions); without a redshift: {}",
-        n_gws,
-        gw_events.len() - n_gws
+        "  GW events: {} (random sky positions); without a redshift: {}",
+        gws.len(),
+        gw_events.len() - gws.len()
+    );
+    anyhow::ensure!(
+        frbs.len() + gws.len() >= 10,
+        "too few objects for the analysis"
     );
 
-    eprintln!("Total objects: {}", objects.len());
+    let catalogs = sample_by_catalog(
+        &[frbs, gws],
+        cli.max_points,
+        &mut ChaCha8Rng::seed_from_u64(42),
+    );
+    let (n_frbs, n_gws) = (catalogs[0].len(), catalogs[1].len());
+    eprintln!("Analyzing {n_frbs} FRBs and {n_gws} GW events");
+    let results = compare(&catalogs, cli.n_permutations, 42);
 
-    if objects.len() < 10 {
-        eprintln!("Too few objects for analysis");
-        std::process::exit(1);
+    if let Some(parent) = cli.output.parent() {
+        std::fs::create_dir_all(parent)?;
     }
-
-    // 3. Subsample if needed
-    let coords: Vec<(f64, f64, f64)> = if objects.len() > cli.max_points {
-        eprintln!("Subsampling to {} points", cli.max_points);
-        let step = objects.len() / cli.max_points;
-        objects
-            .iter()
-            .step_by(step)
-            .take(cli.max_points)
-            .map(|o| (o.x, o.y, o.z))
-            .collect()
-    } else {
-        objects.iter().map(|o| (o.x, o.y, o.z)).collect()
-    };
-
-    let n = coords.len();
-    eprintln!("Analyzing {} objects", n);
-
-    // 4. Build distance matrix and run dendrogram test
-    eprintln!("\nBuilding distance matrix and running dendrogram analysis...");
-    let dist_matrix = euclidean_distance_matrix_3d(&coords);
-
-    let result = hierarchical_ultrametric_test(&dist_matrix, n, cli.n_permutations, 42);
-
-    eprintln!(
-        "Cophenetic correlation: {:.4} (null: {:.4} +/- {:.4})",
-        result.cophenetic_correlation, result.null_cophenetic_mean, result.null_cophenetic_std,
-    );
-    eprintln!("Ultrametric fraction: {:.4}", result.ultrametric_fraction);
-    eprintln!("P-value: {:.4}", result.p_value);
-    eprintln!("Diagnostic status: {RELABELING_DIAGNOSTIC}");
-
-    // 5. Catalog breakdown
-    let n_frb_final = objects.iter().filter(|o| o.catalog == "FRB").count();
-    let n_gw_final = objects.iter().filter(|o| o.catalog == "GW").count();
-
-    let z_range = objects
+    let mut wtr = csv::Writer::from_path(&cli.output)?;
+    wtr.write_record(["metric", "value", "null_mean", "null_std", "p_value"])?;
+    for (name, c) in ["cophenetic_correlation", "ultrametric_fraction"]
         .iter()
-        .map(|o| o.redshift)
-        .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), z| {
+        .zip(&results)
+    {
+        eprintln!(
+            "{name}: {:.4} (null {:.4} +/- {:.4}), p = {:.4}",
+            c.value, c.null_mean, c.null_std, c.p_value
+        );
+        let [value, mean, std, p] =
+            [c.value, c.null_mean, c.null_std, c.p_value].map(|v| format!("{v:.6}"));
+        wtr.write_record([name, value.as_str(), &mean, &std, &p])?;
+    }
+    for (name, count) in [("n_frbs", n_frbs), ("n_gw_events", n_gws)] {
+        wtr.write_record([name, &count.to_string(), "N/A", "N/A", "N/A"])?;
+    }
+    wtr.flush()?;
+    let (low, high) = redshifts
+        .iter()
+        .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), &z| {
             (lo.min(z), hi.max(z))
         });
+    eprintln!("Redshift range before the sample: [{low:.4}, {high:.4}]");
+    eprintln!("Results written to {}", cli.output.display());
+    Ok(())
+}
 
-    // 6. Write results
-    if let Some(parent) = cli.output.parent() {
-        std::fs::create_dir_all(parent).ok();
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn places(n: usize, seed: u64, distance: impl Fn(usize, &mut ChaCha8Rng) -> f64) -> Vec<Place> {
+        let mut rng = ChaCha8Rng::seed_from_u64(seed);
+        (0..n)
+            .map(|i| {
+                let (ra, dec) = random_direction(&mut rng);
+                let (x, y, z) = radec_to_cartesian(ra, dec, 1.0);
+                Place {
+                    direction: [x, y, z],
+                    distance: distance(i, &mut rng),
+                }
+            })
+            .collect()
     }
 
-    let mut wtr = csv::Writer::from_path(&cli.output).unwrap();
-    wtr.write_record([
-        "metric",
-        "value",
-        "null_mean",
-        "null_std",
-        "p_value",
-        "verdict",
-    ])
-    .unwrap();
+    #[test]
+    fn a_small_catalog_keeps_its_share_of_the_sample() {
+        let catalogs = [places(3000, 1, |_, _| 1.0), places(35, 2, |_, _| 2.0)];
+        let mut rng = ChaCha8Rng::seed_from_u64(3);
+        let counts = |max, rng: &mut _| {
+            let drawn = sample_by_catalog(&catalogs, max, rng);
+            (drawn[0].len(), drawn[1].len())
+        };
+        assert_eq!(counts(300, &mut rng), (296, 3));
+        assert_eq!(counts(20, &mut rng), (19, 1));
+        assert_eq!(counts(5000, &mut rng), (3000, 35));
+    }
 
-    wtr.write_record([
-        "cophenetic_correlation",
-        &format!("{:.6}", result.cophenetic_correlation),
-        &format!("{:.6}", result.null_cophenetic_mean),
-        &format!("{:.6}", result.null_cophenetic_std),
-        &format!("{:.6}", result.p_value),
-        RELABELING_DIAGNOSTIC,
-    ])
-    .unwrap();
+    #[test]
+    fn directions_fill_the_sphere_evenly() {
+        let mut rng = ChaCha8Rng::seed_from_u64(4);
+        let polar = (0..20_000)
+            .filter(|_| random_direction(&mut rng).1.abs() > 60.0)
+            .count() as f64;
+        // The caps above 60 degrees hold 1 - sin 60 = 0.134 of the sphere; a uniform declination gives 0.333.
+        assert!((polar / 20_000.0 - 0.134).abs() < 0.01, "{polar}");
+    }
 
-    wtr.write_record([
-        "ultrametric_fraction",
-        &format!("{:.6}", result.ultrametric_fraction),
-        "N/A",
-        "N/A",
-        "N/A",
-        "N/A",
-    ])
-    .unwrap();
-
-    wtr.write_record([
-        "n_frbs",
-        &n_frb_final.to_string(),
-        "N/A",
-        "N/A",
-        "N/A",
-        "N/A",
-    ])
-    .unwrap();
-
-    wtr.write_record([
-        "n_gw_events",
-        &n_gw_final.to_string(),
-        "N/A",
-        "N/A",
-        "N/A",
-        "N/A",
-    ])
-    .unwrap();
-
-    wtr.write_record([
-        "redshift_range",
-        &format!("[{:.4}, {:.4}]", z_range.0, z_range.1),
-        "N/A",
-        "N/A",
-        "N/A",
-        "N/A",
-    ])
-    .unwrap();
-
-    wtr.flush().unwrap();
-
-    eprintln!("\nResults written to {}", cli.output.display());
-
-    eprintln!("\n=== Summary ===");
-    eprintln!("FRBs: {}", n_frb_final);
-    eprintln!("GW events: {}", n_gw_final);
-    eprintln!("Redshift range: [{:.4}, {:.4}]", z_range.0, z_range.1);
-    eprintln!(
-        "Cophenetic correlation: {:.4}",
-        result.cophenetic_correlation
-    );
-    eprintln!("Geometry-relabeling diagnostic: {RELABELING_DIAGNOSTIC}");
-    Ok(())
+    #[test]
+    fn the_null_holds_without_groups_and_sees_groups() {
+        let p = |seed: u64, groups: bool| {
+            let mut places = places(120, seed, |_, rng| rng.random_range(0.5..1.5));
+            if groups {
+                for i in 0..120 {
+                    let center = places[i % 6];
+                    places[i] = Place {
+                        direction: center.direction,
+                        distance: center.distance + 0.002 * i as f64 / 6.0,
+                    };
+                }
+            }
+            compare(&[places], 39, 1000 * seed).map(|c| usize::from(c.p_value <= 0.05))
+        };
+        let count = |groups| {
+            (0..40).fold([0, 0], |n, seed| {
+                let hit = p(seed, groups);
+                [n[0] + hit[0], n[1] + hit[1]]
+            })
+        };
+        let (without, with) = (count(false), count(true));
+        println!("rejected of 40: {without:?} without groups, {with:?} with six groups");
+        assert!(without.iter().all(|&n| n <= 7));
+        assert!(with[1] >= 30);
+    }
 }

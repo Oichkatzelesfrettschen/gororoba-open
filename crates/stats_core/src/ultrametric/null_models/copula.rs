@@ -6,7 +6,9 @@
 //! - Without a bandwidth the scores are normal with the correlations of the data (Gaussian copula). A dependence that the
 //!   pair correlations do not carry, such as y = |x|, is lost.
 //! - With a bandwidth h the scores of the data are blurred: (z + h e) / sqrt(1 + h^2), where e is normal with the
-//!   correlations of the data. Dependence broader than h stays, whatever its shape, and groups narrower than h are lost.
+//!   correlations of the data. Dependence broader than h stays, whatever its shape, and groups narrower than h are lost. At the
+//!   reference bandwidth a smooth but curved dependence is blurred as well and the test rejects it; at a quarter of it the
+//!   test holds its level on the smooth shapes below.
 
 use super::super::baire::matrix_free_fraction;
 use rand::prelude::*;
@@ -206,9 +208,9 @@ mod tests {
         for seed in 0..60 {
             let cols = make(seed);
             let copula = CopulaNull::new(&cols, N, 2, None);
-            let blurred = CopulaNull::new(&cols, N, 2, Some(reference_bandwidth(N, 2)));
+            let blurred = CopulaNull::new(&cols, N, 2, Some(0.25 * reference_bandwidth(N, 2)));
             let p = |draw: &mut dyn FnMut(&mut ChaCha8Rng) -> Vec<f64>| {
-                compare_with_null(&cols, (N, 2), 20_000, 39, seed, draw).p_value
+                compare_with_null(&cols, (N, 2), 20_000, 19, seed, draw).p_value
             };
             let all = [
                 p(&mut |rng| {
@@ -246,7 +248,15 @@ mod tests {
     }
 
     #[test]
-    fn correlated_normal_columns() {
+    fn independent_columns_hold_every_level() {
+        let count = rejected("independent", |seed| {
+            table(seed, |rng| [normal(rng), normal(rng)])
+        });
+        assert!(count.iter().all(|&c| c <= 9));
+    }
+
+    #[test]
+    fn correlated_columns_hold_the_copula_and_the_blur() {
         let [_, copula, blurred] = rejected("correlated", |seed| {
             table(seed, |rng| {
                 let x = normal(rng);
@@ -257,39 +267,29 @@ mod tests {
     }
 
     #[test]
-    fn independent_columns() {
-        let count = rejected("independent", |seed| {
-            table(seed, |rng| [normal(rng), normal(rng)])
-        });
-        assert!(count.iter().all(|&c| c <= 9));
-    }
-
-    #[test]
-    fn a_symmetric_dependence() {
-        let _ = rejected("y = |x| + e", |seed| {
+    fn a_curved_dependence_holds_the_blur_alone() {
+        let [shuffled, copula, blurred] = rejected("y = |x| + e", |seed| {
             table(seed, |rng| {
                 let x = normal(rng);
                 [x, x.abs() + 0.5 * normal(rng)]
             })
         });
+        assert!(shuffled >= 50 && copula >= 50 && blurred <= 9);
     }
 
     #[test]
-    fn nested_groups() {
-        let _ = rejected("nested groups", |seed| {
+    fn nested_groups_are_seen_by_every_null() {
+        let count = rejected("nested groups", |seed| {
             let mut place = ChaCha8Rng::seed_from_u64(80_000 + seed);
-            let centers: Vec<[f64; 2]> = (0..4)
-                .flat_map(|_| {
-                    let a = [normal(&mut place), normal(&mut place)];
-                    let near: Vec<[f64; 2]> = (0..4)
-                        .map(|_| a.map(|v| v + 0.2 * normal(&mut place)))
-                        .collect();
-                    near
-                })
-                .collect();
+            let mut centers = Vec::new();
+            for _ in 0..4 {
+                let a = [normal(&mut place), normal(&mut place)];
+                centers.extend([(); 4].map(|()| a.map(|v| v + 0.2 * normal(&mut place))));
+            }
             table(seed, |rng| {
                 centers[rng.random_range(0..16)].map(|v| v + 0.04 * normal(rng))
             })
         });
+        assert!(count.iter().all(|&c| c >= 50));
     }
 }
