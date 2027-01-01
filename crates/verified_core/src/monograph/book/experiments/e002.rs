@@ -50,9 +50,9 @@
 //!
 //! The test separates attribute tables from their column-shuffled versions (I-011),
 //! which any dependence between two columns does. Repeated sources make the excess of
-//! the CHIME bursts. Against a null that keeps smooth dependence and removes narrow
-//! groups no catalog has a significant excess, so the excess marks no hierarchy
-//! (C-437, Refuted). Dispersion measures
+//! the CHIME bursts. Against a null that keeps structure wider than a small blur no
+//! catalog has a significant excess, so the sweep shows no narrow groups; that null
+//! also hides wide hierarchies, and C-437 stays Provisional. Dispersion measures
 //! alone show no ultrametric structure (C-071, Refuted), and neither do comoving
 //! positions (C-436, Refuted).
 //!

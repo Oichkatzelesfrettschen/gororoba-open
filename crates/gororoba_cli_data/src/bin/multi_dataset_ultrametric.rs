@@ -485,7 +485,7 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for e in &events {
-        if e.bonsai_dm.is_nan() || e.gl.is_nan() || e.gb.is_nan() {
+        if ![e.bonsai_dm, e.gl, e.gb].iter().all(|v| v.is_finite()) {
             continue;
         }
         if e.bonsai_dm <= 0.0 {
@@ -661,7 +661,7 @@ fn load_pantheon(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for s in &sne {
-        if s.z_cmb.is_nan() || s.mu.is_nan() || s.x1.is_nan() || s.c.is_nan() {
+        if ![s.z_cmb, s.mu, s.x1, s.c].iter().all(|v| v.is_finite()) {
             continue;
         }
         if s.z_cmb < 0.01 || !seen.insert(s.cid.trim()) {
@@ -1271,8 +1271,7 @@ fn run_standard(
     write_csv(&args.output, &results);
 }
 
-/// Share of the reference bandwidth at which smooth dependence holds the level of the test and nested groups do not
-/// (stats_core, null_models::copula, tests).
+/// Share of the reference bandwidth. The null keeps structure wider than the blur (stats_core, null_models::copula).
 const BLUR: f64 = 0.25;
 const DEPENDENCE_NULLS: [&str; 3] = ["shuffled", "copula", "blurred"];
 

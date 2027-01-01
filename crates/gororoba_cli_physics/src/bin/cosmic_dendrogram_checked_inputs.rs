@@ -103,6 +103,15 @@ fn sample_by_catalog(catalogs: &[Vec<Place>], max: usize, rng: &mut ChaCha8Rng) 
         .iter()
         .map(|c| (max * c.len() / total).max(usize::from(!c.is_empty())))
         .collect();
+    // The places that the division leaves go to the largest remainders.
+    let mut order: Vec<usize> = (0..catalogs.len())
+        .filter(|&i| quotas[i] < catalogs[i].len())
+        .collect();
+    order.sort_by_key(|&i| std::cmp::Reverse(max * catalogs[i].len() % total));
+    let left = max.saturating_sub(quotas.iter().sum());
+    for &i in order.iter().take(left) {
+        quotas[i] += 1;
+    }
     while quotas.iter().sum::<usize>() > max {
         *quotas.iter_mut().max().expect("a catalog") -= 1;
     }
@@ -224,7 +233,7 @@ fn main() -> anyhow::Result<()> {
     let gw_events = parse_gwtc3_csv(&cli.gws)?;
     let mut gws = Vec::new();
     for event in &gw_events {
-        if event.redshift <= 0.0 || event.redshift.is_nan() {
+        if !event.redshift.is_finite() || event.redshift <= 0.0 {
             continue;
         }
         let mut hasher = DefaultHasher::new();
@@ -313,7 +322,7 @@ mod tests {
             let drawn = sample_by_catalog(&catalogs, max, rng);
             (drawn[0].len(), drawn[1].len())
         };
-        assert_eq!(counts(300, &mut rng), (296, 3));
+        assert_eq!(counts(300, &mut rng), (297, 3));
         assert_eq!(counts(20, &mut rng), (19, 1));
         assert_eq!(counts(5000, &mut rng), (3000, 35));
     }

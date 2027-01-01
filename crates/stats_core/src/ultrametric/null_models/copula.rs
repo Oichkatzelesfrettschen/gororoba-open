@@ -7,9 +7,8 @@
 //! - Without a bandwidth the scores are normal with the correlations of the data (Gaussian copula). A dependence that the
 //!   pair correlations do not carry, such as y = |x|, is lost.
 //! - With a bandwidth h the scores of the data are blurred: (z + h e) / sqrt(1 + h^2), where e is normal with the
-//!   correlations of the data. Dependence broader than h stays, whatever its shape, and groups narrower than h are lost. At the
-//!   reference bandwidth a smooth but curved dependence is blurred as well and the test rejects it; at a quarter of it the
-//!   test holds its level on the smooth shapes below.
+//!   correlations of the data. Structure wider than h stays in the null and structure narrower than h is lost. So the test
+//!   rejects narrow groups and also a thin smooth curve, and it does not see a hierarchy whose levels are all wider than h.
 
 use super::super::baire::matrix_free_fraction;
 use rand::prelude::*;
@@ -74,6 +73,9 @@ impl CopulaNull {
             }
             sorted.extend(order.iter().map(|&row| col[row]));
             let column = &mut scores[c * n..(c + 1) * n];
+            // Shared scores can leave a mean other than zero.
+            let mean = column.iter().sum::<f64>() / n as f64;
+            column.iter_mut().for_each(|z| *z -= mean);
             let scale = (column.iter().map(|z| z * z).sum::<f64>() / n as f64).sqrt();
             if scale > 0.0 {
                 column.iter_mut().for_each(|z| *z /= scale);
@@ -162,6 +164,7 @@ pub fn compare_with_null(
         n_triples > 0 && n_permutations > 0,
         "triples and permutations"
     );
+    assert!(n >= 3 && cols.len() == n * d, "a table of n by d");
     let fraction = matrix_free_fraction(cols, n, d, n_triples, seed, 0.05);
     let mut rng = ChaCha8Rng::seed_from_u64(seed.wrapping_add(6_000_000));
     let nulls: Vec<f64> = (0..n_permutations)
