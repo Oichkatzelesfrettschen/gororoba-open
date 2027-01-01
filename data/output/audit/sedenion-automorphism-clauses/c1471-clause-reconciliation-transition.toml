@@ -7,11 +7,11 @@ evidence_artifact_ids = ["LOCAL-SEDENION-AUTOMORPHISM-CLAUSES"]
 experiment_ids = []
 exercised_falsifier = "Compare the full-group assertion with gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, and test Brown's order-3 map on all 256 sedenion basis pairs of cd_multiply in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs."
 proposed_claim_status = "Refuted"
-rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and the basis map from cd_multiply to the tower is e_p to e_p. The S3 factor alone makes the full-group clause Aut(S) = G2 false, since G2 is connected and has no quotient S3. C-028 states Aut(S) = G2 x S3, which also carries the surviving clause on the identity component, and supersedes this claim; both need the classical theorem that Aut(O) is the compact group G2."
+rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and the basis map from cd_multiply to the tower is e_p to e_p. The full-group clause Aut(S) = G2 is false. C-028 states Aut(S) = G2 x S3, which also carries the surviving clause on the identity component, and supersedes this claim. C-028 and the identity-component clause need Aut(O) = G2; the refutation does not. The factor S3 makes Aut(S) disconnected, and G2 is connected."
 unresolved_assumptions = ["Aut(O) is isomorphic to the Lie group G2 (classical, not formalized); C-028 and the identity-component clause rest on it, the refutation of the full-group clause does not.", "The calibration invariant counts of Wilmot arXiv 2512.07210v1 Theorem 3 are not recomputed.", "The claim that only cyclic sign variations give connected automorphisms is not established."]
-actor = "claude"
+actor = "claude-code"
 reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
-transition_timestamp = "2027-01-01T06:16:33Z"
+transition_timestamp = "2027-01-01T06:46:56Z"
 expected_source_state_sha256 = "0475e89ce0732b22ebac63c9bb210dd7633acacdcb22d225b1d8a58f89b75eec"
 expected_claim_id_max = 1837
 reserved_claim_ids = []

@@ -2012,7 +2012,7 @@ target_kind = "generic_reference"
 id = "CED-00287"
 claim_id = "C-028"
 edge_role = "verification_rule"
-target_ref = "proofs/verified/C028_SedenionAutGroup.v"
+target_ref = "rocq/open/verified/C028_SedenionAutGroup.v"
 target_kind = "generic_reference"
 
 [[edge]]
