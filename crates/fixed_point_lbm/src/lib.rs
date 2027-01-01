@@ -72,6 +72,9 @@ impl Q16_16 {
         Self(scaled as i32)
     }
 
+    /// Decode to the nearest representable f32. This is not a lossless raw
+    /// roundtrip: the highest raw values round to the excluded +32768.0
+    /// constructor boundary. Use `raw` and `from_raw` for exact preservation.
     #[inline]
     pub fn to_f32(self) -> f32 {
         self.0 as f32 * Self::INV_SCALE
@@ -181,6 +184,9 @@ impl Q32_32 {
         Self(scaled as i64)
     }
 
+    /// Decode to the nearest representable f64. This is not a lossless raw
+    /// roundtrip: the highest raw values round to the excluded +2^31
+    /// constructor boundary. Use `raw` and `from_raw` for exact preservation.
     #[inline]
     pub fn to_f64(self) -> f64 {
         self.0 as f64 * Self::INV_SCALE
@@ -195,6 +201,8 @@ impl Q32_32 {
         Self::from_f64(v as f64)
     }
 
+    /// Decode through f64 to f32, with additional rounding. The highest raw
+    /// values can round to the excluded +2^31 constructor boundary.
     #[inline]
     pub fn to_f32(self) -> f32 {
         self.to_f64() as f32
@@ -479,6 +487,32 @@ mod tests {
         for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
             assert!(std::panic::catch_unwind(|| Q16Lm::from_f32(value)).is_err());
         }
+    }
+
+    #[test]
+    fn floating_decode_is_not_a_lossless_raw_roundtrip() {
+        let max16 = Q16_16::from_raw(i32::MAX);
+        let min16 = Q16_16::from_raw(i32::MIN);
+        assert_eq!(max16.to_f32(), 32768.0);
+        assert!(std::panic::catch_unwind(|| Q16_16::from_f32(max16.to_f32())).is_err());
+        assert_eq!(Q16_16::from_f32(min16.to_f32()), min16);
+        assert_eq!(Q16_16::from_raw(max16.raw()), max16);
+
+        let max32 = Q32_32::from_raw(i64::MAX);
+        let min32 = Q32_32::from_raw(i64::MIN);
+        assert_eq!(max32.to_f64(), 2147483648.0);
+        assert_eq!(max32.to_f32(), 2147483648.0);
+        assert!(std::panic::catch_unwind(|| Q32_32::from_f64(max32.to_f64())).is_err());
+        assert!(std::panic::catch_unwind(|| Q32_32::from_f32(max32.to_f32())).is_err());
+        assert_eq!(Q32_32::from_f64(min32.to_f64()), min32);
+        assert_eq!(Q32_32::from_f32(min32.to_f32()), min32);
+        assert_eq!(Q32_32::from_raw(max32.raw()), max32);
+
+        // The neighboring admissible floating values remain accepted.
+        let upper16 = 32768.0_f32.next_down();
+        assert_eq!(Q16_16::from_f32(upper16).to_f32(), upper16);
+        let upper32 = 2147483648.0_f64.next_down();
+        assert_eq!(Q32_32::from_f64(upper32).to_f64(), upper32);
     }
 
     #[test]
