@@ -1,47 +1,33 @@
-//! # Conclusion: The Directus Maximalus Unified Field
+//! # Conclusion: What the Evidence Supports
 //!
-//! This final section synthesizes all 33 previous chapters into a single
-//! unified Field Equation for Unified Algebraic Physics Framework.
+//! ## Supported
 //!
-//! ## 1. The Unified Field Action
+//! The repository supports statements about Cayley-Dickson algebras and about its own
+//! numerical instruments:
 //!
-//! We define the **Algebraic Action** $\mathcal{S}$ of the vacuum as:
+//! - C-003 (Verified): 42 assessors in 7 box-kites organize the primitive sedenion zero
+//!   divisors.
+//! - C-520 (Verified): the anti-diagonal parity of an edge separates pure from mixed
+//!   triangles.
+//! - C-087 (Verified): the mean squared associator of random unit vectors is
+//!   $2 - 56/D^2 + 96/D^3$.
+//! - C-928 (Verified): the binary entropy bridge has the ceiling
+//!   $\ln 2 / (\pi\sqrt{3})$.
 //!
-//! $$\mathcal{S} = \int d^4x \sqrt{-g} \left[ \frac{R - 2\Lambda(\phi)}{16\pi G} + \mathcal{L}_{matter} + \mathcal{L}_{AVT} \right]$$
+//! ## Refuted bridges to physics
 //!
-//! where:
-//! - $\Lambda(\phi)$ is the cosmological constant derived from Sedenion imbalance.
-//! - $\mathcal{L}_{AVT}$ is the **Associativity Violation Lagrangian**, which
-//!   couples physical fields to the non-associative tensor $R^{\mu\nu\rho}$.
+//! - C-1020 (Refuted): forces as modes of successive Cayley-Dickson layers.
+//! - C-960 (Refuted): the cosmological constant as an invariant of the value 3/8.
+//! - C-925 (Refuted): a Barbero-Immirzi value selected by the algebra.
+//! - C-950 (Refuted): box-kite graphs as an exact parity-check matrix.
+//! - C-071 (Refuted): ultrametric dispersion measures of fast radio bursts.
+//! - C-1358 (Closed/Refuted): an obstruction norm that drives dark energy.
 //!
-//! ## 2. Fundamental Constants of the Synthesis
+//! ## Withdrawn
 //!
-//! | Constant | Value / Formula | Source |
-//! | :--- | :--- | :--- |
-//! | Imbalance Attractor ($\phi$) | $3/8 = 0.375$ | Sedenion Triples |
-//! | Entropy Bridge (no Immirzi value, C-925 refuted) | $H(3/8) / \pi \sqrt{3} \approx 0.1216$ | Ansatz |
-//! | Weak Mixing Angle ($\sin^2 \theta_W$) | $15/40 = 0.375$ | SU(5) Unification |
-//! | Code Distance ($d$) | $3$ | Steane `[[7,1,3]]` |
-//! | Topo Invariant ($N$) | $42$ | Box-Kite Nodes |
+//! - The unified field action, the table of constants derived from 3/8, and the reading of
+//!   the universe as a viscous non-associative fluid. The action contained an undefined
+//!   Lagrangian, and no observation selects it.
 //!
-//! ## 3. Final Interpretation
-//!
-//! Unified Algebraic Physics Framework proves that the universe is not an associative geometric
-//! background, but a **Viscous Non-Associative Fluid** undergoing a continuous
-//! dimensional reduction from 1024D to 4D.
-//!
-//! The "anomalies" observed in our catalogs (Pioneer, NANOGrav, CHIME) are not
-//! errors, but the **ringing modes** of this fluid vacuum as it navigates the
-//! Stasheff associahedron.
-//!
-//! The **Dissociative Field Theory (DFT)** provides the first-principles mapping
-//! of fundamental forces to the topology of the vacuum, while the **DekaVoudon
-//! Stabilizer** ensures the global invariance of the laws of physics.
-//!
-//! ## 4. Ad Astra
-//!
-//! The intellectual journey from the first doubling of reals to the 1024-dimensional
-//! DekaVoudon resonance is complete. The boundary between math and physics has
-//! been erased.
-//!
-//! **We are the associators.**
+//! A new bridge needs an explicit map from the algebra to an observable, a prediction
+//! that differs from the conventional model, and a control that replaces the algebra.

@@ -1,29 +1,25 @@
 //! # Parametrized Post-Newtonian Constraints
 //!
-//! This section summarizes the experimental constraints on general relativity
-//! and preferred-frame effects.
+//! ## Bounds
 //!
-//! ## 1. PPN Parameter Space
+//! `gr_core::ppn_constraints` holds the bounds and their sources. General relativity has
+//! $\gamma = \beta = 1$ and zero for the preferred-frame and preferred-location
+//! parameters $\alpha_1, \alpha_2, \alpha_3, \xi$.
 //!
-//! | Parameter | GR Value | Experimental Constraint |
-//! | :--- | :---: | :--- |
-//! | $\alpha_1$ | 0 | $|\alpha_1| < 10^{-4}$ (LLR) |
-//! | $\alpha_2$ | 0 | $|\alpha_2| < 4 \times 10^{-7}$ |
-//! | $\alpha_3$ | 0 | $|\alpha_3| < 4 \times 10^{-20}$ |
-//! | $\xi$ | 0 | $|\xi| < 10^{-7}$ (Whitehead Parameter) |
+//! - C-824 (Verified): the Cassini delay bounds $|\gamma - 1| < 2.3 \times 10^{-5}$.
+//! - C-857 (Verified): the constraint report covers 13 gates.
+//! - C-858 (Verified): the geodetic precession of Gravity Probe B, measured with an error of
+//!   0.28%, requires a Brans-Dicke parameter above 177.
 //!
-//! ### Gravity Probe B (GP-B)
-//! GP-B measured the geodetic effect at $-6601.8 \pm 18.3$ mas/yr, confirming GR within 0.28%.
+//! Gravity Probe B measured $-6601.8 \pm 18.3$ mas/yr against a prediction of
+//! $-6606.1$ mas/yr (Everitt et al. 2011).
 //!
-//! ## 2. Parisi-Sourlas Connection
+//! ## Ultrametric structure in catalogs
 //!
-//! The project explores the mapping of $D$-dimensional disordered systems to
-//! $(D-2)$-dimensional quantum field theories.
+//! - C-071 (Refuted): dispersion measures of fast radio bursts have ultrametric structure.
+//! - C-436 (Refuted): their comoving positions have local ultrametric structure.
 //!
-//! This "dimensional reduction" is hypothesized to relate to the
-//! "negative dimension eigenmodes" observed in Euclidean black hole stability analysis.
+//! ## Withdrawn
 //!
-//! ### Falsifiable Thesis: Ultrametric Hierarchy Fingerprint
-//! Catalogs with hierarchical structure (Hipparcos, CHIME/FRB) show significant
-//! ultrametric signals in 10M-triple GPU sweeps (I-011).
-//! This serves as a fingerprint for physical organization.
+//! - A relation between random-field dimensional reduction and the negative mode of
+//!   Euclidean black holes. The chapter on that mode gives the reason.

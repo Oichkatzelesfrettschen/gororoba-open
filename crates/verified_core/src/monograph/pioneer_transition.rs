@@ -1,39 +1,23 @@
-//! # The Pioneer Anomaly and the Conformal Boundary
+//! # The Pioneer Anomaly
 //!
-//! This section details the non-associative derivation of the Pioneer anomaly
-//! and its connection to the Uranus/Neptune boundary.
+//! ## Resolution
 //!
-//! ## 1. The Anomaly Formula
+//! Anderson et al. (2002) reported a sunward acceleration of
+//! $(8.74 \pm 1.33) \times 10^{-10}$ m/s². Turyshev et al. (2012) computed the recoil of the
+//! anisotropic thermal emission of the spacecraft from the design and the telemetry, and
+//! found that no significant anomaly remains.
 //!
-//! Non-associative gravity models (Castro, Smith) derive the sunward acceleration $a_p$
-//! as a local manifestation of cosmological expansion:
+//! ## Registry claims
 //!
-//! $$a_p = \beta \cdot c \cdot H_0$$
+//! - C-1673 (Provisional): the anomaly requires no non-gravitational explanation beyond the
+//!   thermal recoil.
+//! - C-1080 (Refuted): a fractal metric with $D_f \approx 2.7$ explains the Pioneer and the
+//!   flyby anomalies.
+//! - C-1672 (Provisional): that metric misses the Pioneer value by a factor above $10^4$.
 //!
-//! where:
-//! - $c$ is the speed of light.
-//! - $H_0$ is the Hubble constant.
-//! - $\beta$ is the **Geometric Stiffness** factor derived from the octonionic associator.
+//! ## Withdrawn
 //!
-//! ## 2. The 20 AU Phase Transition
-//!
-//! Observationally, the anomaly becomes statistically significant near the orbit of
-//! Uranus (~20 AU).
-//!
-//! **Mechanism: Conformal Freeze-out**
-//! At the ~20 AU scale, the "Conformal GraviPhoton" generators freeze out. The
-//! non-associativity of the underlying algebraic vacuum ensures that the transition
-//! from the local Schwarzschild metric to the global Conformal/Friedmann metric is
-//! discontinuous, resulting in a constant "restoring force" directed sunward.
-//!
-//! ## 3. Numerical Verification
-//!
-//! | Constant | Value |
-//! | :--- | :--- |
-//! | $H_0$ | $70 \text{ km/s/Mpc}$ |
-//! | $c H_0$ | $6.8 \times 10^{-10} \text{ m/s}^2$ |
-//! | $\beta$ (derived) | $\sqrt{1 + \phi} \approx 1.17$ (where $\phi = 3/8$) |
-//! | $a_p$ (predicted) | $7.95 \times 10^{-10} \text{ m/s}^2$ |
-//! | $a_p$ (observed) | $8.74 \pm 1.33 \times 10^{-10} \text{ m/s}^2$ |
-//!
-//! The prediction lies well within the $1\sigma$ observational bounds of Anderson et al. (2002).
+//! - The formula $a_p = \sqrt{1 + 3/8}\; c H_0$ and the phase transition at 20 AU. The
+//!   product $cH_0 = 6.8 \times 10^{-10}$ m/s² lies near the reported value already, the
+//!   factor 1.17 was chosen without a derivation, and the effect that it explains has a
+//!   thermal cause.

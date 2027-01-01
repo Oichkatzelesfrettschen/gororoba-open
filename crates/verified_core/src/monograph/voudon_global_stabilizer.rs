@@ -1,41 +1,22 @@
-//! # Voudons and the DekaVoudon Manifold
+//! # The Algebras of Dimension 256 and 1024
 //!
-//! This section explores the ultra-high-dimensional Cayley-Dickson algebras
-//! and their role in global cosmological homogeneity.
+//! ## Registry claims
 //!
-//! ## 1. Voudons (256D)
+//! - C-570 (Verified): the ratio of pure to mixed triangles is 1:3 at every dimension from 16
+//!   to 256.
+//! - C-535 (Verified): the zero-divisor graph of dimension 1024 has 511 components, and its
+//!   edge-sign imbalance index is 0.378.
+//! - C-087 (Verified): the mean squared associator of random unit vectors is
+//!   $2 - 56/D^2 + 96/D^3$.
+//! - C-932 (Refuted): a diffusion model built on a zero-divisor graph is preferred over
+//!   Lambda-CDM.
+//! - C-950 (Refuted): zero-divisor graphs give a stabilizer code.
 //!
-//! The 8th doubling yields the 256-dimensional **Voudon** algebra. At this scale,
-//! the algebraic frustration ($\phi$) approaches a global mean.
+//! `deka_voudon_qec.rs` holds numerical experiments on the tables of dimension 1024.
 //!
-//! **Thesis:** The Voudon layer is responsible for the large-scale homogeneity
-//! of the universe. The global mean frustration acts as a repulsive pressure,
-//! providing the algebraic source for **Dark Energy**.
+//! ## Withdrawn
 //!
-//! ## 2. DekaVoudons (1024D)
-//!
-//! The 10th doubling yields the 1024-dimensional **DekaVoudon** algebra.
-//!
-//! | Level | Dimension | Physical Mapping |
-//! | :--- | :---: | :--- |
-//! | Voudon | 256 | Dark Energy / Homogeneity |
-//! | DekaVoudon | 1024 | The "DekaVoudon" QEC Stabilizer |
-//!
-//! ## 3. The DekaVoudon QEC Stabilizer
-//!
-//! As implemented in `deka_voudon_qec.rs`, the DekaVoudon manifold acts as a
-//! generalized holographic stabilizer.
-//!
-//! Unlike the Steane code (which protects local 16D topology), the DekaVoudon
-//! code protects the **Global Information Content** of the universe. It treats
-//! the entire 4D spacetime as a single logical qubit, ensuring that the laws
-//! of physics (the algebraic action) remain invariant across cosmic time.
-//!
-//! ## 4. Falsifiability: 1024D Frustration
-//!
-//! The `nanograv-1024d-frustration.md` plan (now migrated to `verified_core`)
-//! predicts a secondary resonance in the SGWB at high frequencies.
-//!
-//! If detected, this 1024D "ringing" would confirm that the universe possesses
-//! a global quantum error correction layer, maintaining the stability of the
-//! physical constants against non-associative drift.
+//! - Dark energy and the homogeneity of the universe as effects of dimension 256.
+//! - A code of dimension 1024 that protects the laws of physics, and a second resonance in
+//!   the gravitational-wave background as its sign. Neither defined a code space, a check or a
+//!   frequency.

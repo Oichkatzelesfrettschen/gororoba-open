@@ -1,38 +1,19 @@
-//! # Axiomatic Synthesis: The Algebraic Unification Bridge
+//! # Synthesis: Bridges Tested So Far
 //!
-//! The ultimate goal of Unified Algebraic Physics Framework is to derive a unified axiomatic bridge
-//! between high-dimensional algebra and physical observables.
+//! Each proposed bridge from the algebra to physics is a registry claim, and its status
+//! decides how this text may use it.
 //!
-//! ## 1. Strongly Coupled Genesis Points
+//! | Proposed bridge | Registry status |
+//! | :--- | :--- |
+//! | Imbalance and the Barbero-Immirzi parameter | C-925 (Refuted) |
+//! | Vanishing stress-energy at 3/8 | C-878 (Superseded) |
+//! | Box-kites and the Steane code | C-950 (Refuted) |
+//! | Ultrametric catalogs and a hidden dimension | C-071 (Refuted) |
+//! | Forces as layers of the tower | C-1020 (Refuted) |
 //!
-//! 1. **CD-ZD Imbalance $\leftrightarrow$ Barbero-Immirzi Parameter:**
-//!    The structural imbalance density in sedenion zero divisors is hypothesized
-//!    to map to the Immirzi parameter $\gamma_{BI}$ via holographic entropy scaling.
+//! ## Withdrawn
 //!
-//! 2. **Box-Kite Topology $\leftrightarrow$ Quantum Error Correction:**
-//!    The $PSL(2,7)$ symmetry of the 7 box-kites corresponds to the symmetry
-//!    of the `[[7,1,3]]` Steane code, suggesting a link between CD algebra
-//!    and topological quantum memory.
-//!
-//! 3. **Ultrametricity $\leftrightarrow$ Effective Spacetime Dimension:**
-//!    The Parisi-Sourlas connection suggests that disordered spatial
-//!    distributions (observed via ultrametric fingerprints) reflect a
-//!    higher-order $(D+2)$ parent theory.
-//!
-//! 4. **PPN Parameters $\leftrightarrow$ Box-Kite Obstructions:**
-//!    Speculative Duality: The 7 PPN parameters that vanish in GR ($\xi, \alpha_1, \alpha_2, \alpha_3, \zeta_1, \zeta_2, \zeta_3$)
-//!    map to the 7 octahedral box-kites. Each box-kite represents a fundamental
-//!    algebraic obstruction to a specific gravitational conservation law.
-//!
-//! ## 2. Directus Maximalus Roadmap
-//!
-//! | Phase | Objective | Status |
-//! | :--- | :--- | :--- |
-//! | I | Burn down legacy Markdown mirrors | **Complete** |
-//! | II | Implement Landy TMM & PPN Gates | **In Progress** |
-//! | III | Synthesize "Immirzi Bridge" | **Planned** |
-//! | IV | arXiv Monograph Publication | **Done (V1)** |
-//!
-//! The "Immirzi Bridge" remains the most speculative open path, requiring
-//! exact calculation of the Barbero-Immirzi parameter from CD imbalance
-//! densities (C-878).
+//! - A duality between the 7 PPN parameters that vanish in general relativity and the 7
+//!   box-kites. The sets share their size, and no map from a graph to a conservation law was
+//!   given.
+//! - The roadmap table. Open work lives in the registry of next actions.

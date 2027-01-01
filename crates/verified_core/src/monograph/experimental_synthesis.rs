@@ -1,40 +1,20 @@
-//! # Grand Synthesis of Experimental Evidence
+//! # Status of the Experimental Lanes
 //!
-//! This section consolidates the cross-domain results from the project's
-//! experimental lanes (NANOGrav, Heliosphere, Reynolds Scaling).
+//! ## Registry claims
 //!
-//! ## 1. Summary of Confirmed Anomalies
+//! - C-1136 (Verified): a 512-dimensional feature reduces the spatial variance of the
+//!   NANOGrav 15-year residuals by 10.32% in sample and 5.73% under cross-validation. The
+//!   status covers the computed statistic. The value at one dimension of several is a
+//!   selected maximum, and a reduction of a fitted objective is no detection.
+//! - C-070 (Closed/Methodology-Insufficient): the associator power spectrum matches the
+//!   shape of the gravitational-wave background.
+//! - C-1618 (Superseded): an associator ratio precedes high-norm events in solar wind
+//!   data.
 //!
-//! | Domain | Signal | Confidence | Algebraic Match |
-//! | :--- | :--- | :---: | :--- |
-//! | Gravitational Waves | 512D AVT Resonance | $p < 0.01$ | Octonionic Chain / E8 |
-//! | Solar Wind | Delta-Associator Gain | AUROC +0.02 | Sedenion Imbalance |
-//! | Fluid Dynamics | Reynolds Divergence | Resolved | Betti-1 Topological Lifetime |
+//! ## Withdrawn
 //!
-//! ## 2. Topological Vacuum Friction (TVF)
-//!
-//! The "Grand Synthesis" identifies a single unified mechanism: **Topological Vacuum Friction**.
-//!
-//! **Mechanism:**
-//! 1. The 16D/512D vacuum possesses a non-zero **Associativity Violation Tensor (AVT)**.
-//! 2. The AVT acts as a source of non-conservative drag on physical fields.
-//! 3. In **Gravitational Waves**, this manifests as the 10.32% variance drop resonance at 512D.
-//! 4. In the **Solar Wind**, this manifests as the superior predictive gain of the "delta-associator" feature profile in the `heliosphere_falsification_audit`.
-//!
-//! ## 3. The Reynolds Scaling Duality
-//!
-//! The divergence detected in the `reynolds_scaling_analysis` report confirms that
-//! the vacuum is in a **viscous regime**.
-//!
-//! The Betti-1 persistence (vortex loops) tracks the structural integrity of this
-//! viscous flow. The emergence of 'Warp' features only at high resolution (64^3)
-//! suggest that the topological protection of the vacuum (Steane d=3) requires
-//! a minimum resolution density to manifest physical stability.
-//!
-//! ## 4. Falsification Gate Matrix
-//!
-//! | Gate ID | Target Result | Observed | Status |
-//! | :--- | :--- | :--- | :--- |
-//! | `NANOGRAV_512` | $\Delta Var > 10\%$ | 10.32% | **PASS** |
-//! | `HELIOS_MODERN` | `delta_assoc` > `raw` | AUROC 0.768 vs 0.766 | **PASS** |
-//! | `REYNOLDS_VISC` | $\alpha_{64} < \alpha_{8}$ | 2.48 vs 13.00 | **PASS** |
+//! - Topological vacuum friction as the common mechanism of pulsar timing, solar wind and
+//!   Reynolds scaling results. The three lanes share no variable.
+//! - The table of passed gates. A threshold of 10% met by 10.32% was set beside the
+//!   result. AUROC values of 0.768 and 0.766 differ by 0.002 without an interval. A fit
+//!   exponent that changes with resolution measures the grid.

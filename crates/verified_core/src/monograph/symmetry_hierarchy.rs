@@ -1,44 +1,29 @@
-//! # The Symmetry Hierarchy of Doubling
+//! # Automorphism Groups of the Tower
 //!
-//! This section summarizes the global symmetry groups governing each layer
-//! of the Cayley-Dickson construction and their physical mapping.
+//! ## Standard results
 //!
-//! ## 1. The Tower of Groups
+//! | Algebra | Dimension | Automorphism group over $\mathbb{R}$ |
+//! | :--- | :---: | :--- |
+//! | Complex numbers | 2 | $\mathbb{Z}/2$ |
+//! | Quaternions | 4 | $SO(3)$ |
+//! | Octonions | 8 | $G_2$ |
+//! | Sedenions | 16 | $G_2 \times S_3$ |
 //!
-//! As the dimension doubles, the automorphism group of the algebra evolves
-//! from simple rotations to exceptional Lie groups and finite simple groups.
+//! Each further doubling keeps the identity component $G_2$ and adds a finite factor $S_3$
+//! (Brown 1967; Eakin and Sathaye 1990).
 //!
-//! | Level | Dimension | Automorphism Group | Physical Sector |
-//! | :--- | :---: | :--- | :--- |
-//! | Complex | 2 | $U(1)$ | EM Phase / Temporal Flux |
-//! | Quaternion | 4 | $SO(3)$ | Spacial Rotation (GR) |
-//! | Octonion | 8 | $G_2$ | Strong Force (Color) |
-//! | Sedenion | 16 | $PSL(2,7) \times S_4$ | Weak Force / 42-Node Manifold |
-//! | Pathion | 32 | $PSL(2,15)$ (?) | Higgs / Sand Mandalas |
-//! | Voudon | 256 | $E_8 \times E_8$ | Unified Force / Dark Energy |
-//! | DekaVoudon | 1024 | Monster Group (Subsets) | Global QEC Stabilizer |
+//! ## Registry claims
 //!
-//! ## 2. Symmetry Breaking as Identity Loss
+//! - C-371 (Verified): the computed derivation algebras have dimension 0, 3 and 14 at
+//!   dimensions 2, 4 and 8.
+//! - C-1466 (Verified): an automorphism of order 3 and an involution of the sedenions satisfy
+//!   the relations of $S_3$.
+//! - C-1471 (Refuted): the automorphism group of the sedenions is $G_2$ alone.
+//! - C-543 (Refuted): legacy tables connect the tower with the Monster group.
 //!
-//! The "Dissociative" nature of the framework is the realization that
-//! symmetry breaking is the result of lost algebraic properties:
-//! - **$G_2$ (Octonions):** The limit of associativity.
-//! - **$PSL(2,7)$ (Sedenions):** The limit of alternativity.
+//! ## Withdrawn
 //!
-//! ## 3. The Monster Link (1024D)
-//!
-//! The 1024-dimensional **DekaVoudon** manifold is large enough to embed
-//! the sporadic **Monster Group** representations. This suggests that the
-//! ultimate stabilizer of the universe's information content is the largest
-//! of the sporadic simple groups.
-//!
-//! ## 4. Falsifiable Hierarchy
-//!
-//! The "hierarchy of groups" predicts that experimental anomalies should
-//! exhibit the symmetries of their respective algebraic layers.
-//! - The **512D NANOGrav resonance** must exhibit $E_8$ periodicity.
-//! - The **16D Sedenion solar wind defects** must exhibit $PSL(2,7)$ symmetry.
-//!
-//! Cross-layer interference (e.g., $G_2$ symmetries appearing in Sedenion data)
-//! provides the "Algebraic Unification Bridge" required to merge these sectors
-//! into a single Field Action.
+//! - The groups $PSL(2,7) \times S_4$, $PSL(2,15)$, $E_8 \times E_8$ and the Monster as
+//!   automorphism groups of the algebras of dimension 16, 32, 256 and 1024. The table above
+//!   holds the proved groups.
+//! - Symmetries of data sets predicted from that list.

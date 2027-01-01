@@ -928,6 +928,7 @@ dependencies = [
 name = "book_docs"
 version = "0.1.0"
 dependencies = [
+ "repo_root",
  "text_policy",
  "toml 1.1.2+spec-1.1.0",
 ]
@@ -12205,6 +12206,7 @@ dependencies = [
  "rand 0.10.1",
  "raw-cpuid",
  "rayon",
+ "repo_root",
 ]
 
 [[package]]

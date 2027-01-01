@@ -1,61 +1,42 @@
-//! # Advanced Mathematical Formalism
+//! # The Sign Function of the Tower
 //!
-//! This section deep-dives into the symbolic logic and combinatorial structures
-//! underlying the project's algebraic-physical synthesis.
+//! ## 1. The twist recursion
 //!
-//! ## 1. The Cayley-Dickson Twist Recursion
-//!
-//! The multiplication of basis elements $e_i e_j = (-1)^{f(i, j)} e_{i \oplus j}$
-//! is governed by the recursive bit-level function $f(i, j, n)$.
-//!
-//! For $i, j < 2^n$, let $h = 2^{n-1}$ be the high-bit threshold:
+//! The basis product is $e_i e_j = (-1)^{f(i,j)} e_{i \oplus j}$. For $i, j < 2^n$ and
+//! $h = 2^{n-1}$:
 //!
 //! - $f(i, j, n) = f(i, j, n-1)$ if $i, j < h$
 //! - $f(i, j, n) = f(j-h, i, n-1)$ if $i < h, j \ge h$
 //! - $f(i, j, n) = f(i-h, j, n-1) \oplus [j \ne 0]$ if $i \ge h, j < h$
 //! - $f(i, j, n) = f(j-h, i-h, n-1) \oplus [j-h = 0]$ if $i, j \ge h$
 //!
-//! The "associativity bit" for a triple $(i, j, k)$ is:
+//! A triple associates exactly when
+//!
 //! $$A(i, j, k) = f(i, j) \oplus f(i \oplus j, k) \oplus f(j, k) \oplus f(i, j \oplus k)$$
 //!
-//! ## 2. The Anti-Diagonal Parity Theorem
+//! vanishes.
 //!
-//! For 16D sedenions, zero divisors are pairs of diagonal 2-blades $(e_a \pm e_b)$.
-//! The interaction is governed by the invariant $\eta$:
+//! - C-527 (Verified): the sign function has algebraic degree $\log_2$ of the dimension at
+//!   every tested dimension.
 //!
-//! $$\eta(a, b) = f(\text{lo}_a, \text{hi}_b) \oplus f(\text{hi}_a, \text{lo}_b)$$
+//! ## 2. The anti-diagonal parity
 //!
-//! This invariant characterizes the "twist" introduced by the 4th doubling.
-//! A triangle of zero divisors is pure (all same sign edges) iff $\eta$ is constant.
+//! For the edges of a zero-divisor graph,
 //!
-//! ## 3. The 3/8 Ratio: Tang-Tang Unification
+//! $$\eta(a, b) = f(\mathrm{lo}_a, \mathrm{hi}_b) \oplus f(\mathrm{hi}_a, \mathrm{lo}_b).$$
 //!
-//! The **Vacuum Imbalance Attractor $\phi = 3/8$** arises from the unification
-//! of the 16 Sedenion basis elements with the 24 generators of the $SU(5)$ Grand
-//! Unified Theory (GUT).
+//! - C-520 (Verified): a triangle is pure exactly when $\eta$ is constant on its edges.
 //!
-//! Total operators: $16 + 24 = 40$.
-//! Non-associative imaginary units: $15$.
+//! ## 3. The value 3/8 in grand unification
 //!
-//! Imbalance Ratio: $\frac{15}{40} = \frac{3}{8} = 0.375$.
+//! In $SU(5)$ the relation $\sin^2\theta_W = 3/8$ holds at the unification scale. It follows
+//! from the trace of the charges over one multiplet (Georgi, Quinn and Weinberg 1974).
 //!
-//! This ratio matches the theoretical **Weak Mixing Angle** $\sin^2 \theta_W$
-//! at the GUT scale, linking the non-associative geometry of the vacuum
-//! directly to the strength of the electroweak interaction.
+//! - C-1458 (Verified): a ratio of associator fluxes gives 0.199, which misses the measured
+//!   0.231 by 14%.
 //!
-//! **Renormalization Group (RG) Running:**
-//! While the algebraic baseline is $3/8 = 0.375$, the observed value at the
-//! Z-boson mass scale ($\sim 91 \text{ GeV}$) is $\sim 0.231$. The mapping
-//! assumes that the Cayley-Dickson imbalance defines the structure of the
-//! unification scale vacuum.
+//! ## Withdrawn
 //!
-//! ## 4. The Barbero-Immirzi Entropy Bridge
-//!
-//! The Barbero-Immirzi parameter $\gamma$ fixes the quantum of area in LQG.
-//! The binary entropy bridge gives the imbalance attractor the value:
-//!
-//! $$\gamma_{Algebraic} = \frac{H(3/8)}{\pi \sqrt{3}} \approx 0.1216$$
-//!
-//! This value lies 1.7% below the spin-1 counting value ($\gamma \approx 0.1236$), which
-//! Dreyer (2003) derives from the quasinormal mode spectrum. The proximity is numerical;
-//! no derivation relates the two.
+//! - The quotient $15/(16 + 24) = 3/8$ as a link between the sedenions and $SU(5)$. It adds
+//!   the dimension of an algebra to the dimension of a group and divides the number of
+//!   imaginary units by the sum. Nothing in either structure selects that quotient.

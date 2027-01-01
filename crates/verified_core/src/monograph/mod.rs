@@ -1,52 +1,56 @@
-//! # Unified Algebraic Physics Framework: A Unified Axiomatic Monograph
+//! # Monograph: Cayley-Dickson Algebra and Its Proposed Bridges to Physics
 //!
-//! This module serves as the primary academic treatise for the `gororoba-open` project.
-//! It synthesizes the algebraic foundations of Cayley-Dickson structures with the
-//! physical implications of ultrametricity, general relativity, and metamaterial optics.
+//! Each chapter separates three kinds of text. A standard result names its source. A
+//! registry claim carries its identifier and its status as `C-123 (Status)`, and the status
+//! belongs to the sentence that follows, so a refuted sentence is false as stated. The
+//! section "Withdrawn" lists statements of earlier versions that no evidence carries, with
+//! the reason.
+//!
+//! `tests/monograph_claims.rs` compares every cited status with the registry.
 //!
 //! ## Table of Contents
 //! 1. [Foundations of Non-Associative Geometry](foundations)
-//! 2. [Perfect Metamaterial Absorbers and TMM](optics)
+//! 2. [Perfect Metamaterial Absorbers and the Transfer Matrix Method](optics)
 //! 3. [Parametrized Post-Newtonian Constraints](gr_cosmology)
-//! 4. [Axiomatic Synthesis: The Algebraic Unification Bridge](synthesis)
-//! 5. [The Imbalance Attractor: Axiomatic Derivation](imbalance_derivation)
-//! 6. [The Quantum Error Correction Duality](qec_duality)
+//! 4. [Synthesis: Bridges Tested So Far](synthesis)
+//! 5. [Signs on the Sedenion Lines](imbalance_derivation)
+//! 6. [The Steane Code and the Fano Plane](qec_duality)
 //! 7. [The Project Book](book)
-//! 8. [Advanced Mathematical Formalism](mathematics)
-//! 9. [The Viscous Vacuum and Dimensional Reduction](viscous_vacuum)
-//! 10. [Falsifiable Theses](theses)
-//! 11. [The Topology of 42: Octahedral Box-Kites](topology_42)
-//! 12. [The 512D Resonance and Algebraic Unification](nanograv_resonance)
-//! 13. [The Pioneer Anomaly and the Conformal Boundary](pioneer_transition)
-//! 14. [Grand Synthesis of Experimental Evidence](experimental_synthesis)
-//! 15. [Holographic Area Quantization and the 42 Eigenvalue](holographic_area)
-//! 16. [The Cl(9) Vacuum and E8 Unification](cl9_unification)
-//! 17. [Pathionic Resonance and the Higgs Mechanism](pathionic_resonance)
-//! 18. [Black Hole Stability and Negative Dimensions](black_hole_stability)
-//! 19. [Homotopical Algebra and the Stasheff Polytope](stasheff_homotopy)
-//! 20. [Persistent Homology of the Sedenion Vacuum](persistent_homology)
+//! 8. [The Sign Function of the Tower](mathematics)
+//! 9. [Two-Dimensional Turbulence and Dimensional Reduction](viscous_vacuum)
+//! 10. [Falsifiable Postulates and Their Outcomes](theses)
+//! 11. [The 42 Assessors and the 7 Box-Kites](topology_42)
+//! 12. [The 512-Dimensional Feature in Pulsar Timing Data](nanograv_resonance)
+//! 13. [The Pioneer Anomaly](pioneer_transition)
+//! 14. [Status of the Experimental Lanes](experimental_synthesis)
+//! 15. [The Area Spectrum and the Number 42](holographic_area)
+//! 16. [The Clifford Algebra Cl(9) and the Number 496](cl9_unification)
+//! 17. [Zero Divisors of the Pathions](pathionic_resonance)
+//! 18. [The Euclidean Schwarzschild Negative Mode](black_hole_stability)
+//! 19. [Associahedra and the Associator](stasheff_homotopy)
+//! 20. [Topology of the Sedenion Zero Divisors](persistent_homology)
 //! 21. [Fast Radio Bursts and the Macquart Relation](macquart_cosmology)
-//! 22. [Warp Metrics and Algebraic Energy Conditions](warp_algebra_bridge)
-//! 23. [Tensor Holography and Entanglement Entropy](tensor_holography)
-//! 24. [Neural Homotopy and the Stasheff Landscape](neural_homotopy_surrogate)
-//! 25. [The Algebraic LBM Substrate](algebraic_lbm_substrate)
-//! 26. [Nonlocal Optics and the Entropy Trap](nonlocal_optics)
-//! 27. [Casimir Architecture and the Zero-Point Energy](casimir_vacuum)
-//! 28. [Quark-Gluon Plasma and Sedenion Scaling](qgp_scaling_laws)
-//! 29. [Topological Rendering and the Event Horizon](topological_rendering)
+//! 22. [Warp Metrics and Energy Conditions](warp_algebra_bridge)
+//! 23. [Entanglement Entropy and MERA](tensor_holography)
+//! 24. [The Neural Homotopy Crate](neural_homotopy_surrogate)
+//! 25. [The D3Q19 Lattice Boltzmann Solver](algebraic_lbm_substrate)
+//! 26. [Spatial Dispersion and Absorber Bounds](nonlocal_optics)
+//! 27. [The Casimir Force Model](casimir_vacuum)
+//! 28. [Quark-Gluon Plasma Scaling](qgp_scaling_laws)
+//! 29. [Rendering Black Hole Spacetimes](topological_rendering)
 //! 30. [Integral Octonions and the E8 Lattice](integral_octonions_e8)
-//! 31. [Algebraic Wick Rotation and the Emergence of Time](algebraic_wick_rotation)
-//! 32. [The Cosmological Constant as a Topological Flux](cosmological_flux)
-//! 33. [Dissociative Field Theory (DFT)](dissociative_field_theory)
-//! 34. [The Banach-Tarski Resonance Law](banach_tarski_resonance)
-//! 35. [Voudons and the DekaVoudon Manifold](voudon_global_stabilizer)
-//! 36. [Detailed Derivation of the Algebraic Barbero-Immirzi Parameter](immirzi_derivation_deep)
-//! 37. [The Icosian Projection and Quasicrystalline Space](icosian_projection)
-//! 38. [Annihilator Dynamics and the Biss-Dugger-Isaksen Bound](annihilator_dynamics)
-//! 39. [Universal Coupler Manifolds: A Data-Driven Synthesis](coupler_manifold_synthesis)
-//! 40. [Non-Associative Ricci Flow and the Cosmological Constant](ricci_flow_synthesis)
-//! 41. [The Symmetry Hierarchy of Doubling](symmetry_hierarchy)
-//! 42. [Conclusion: The Directus Maximalus Unified Field](conclusion)
+//! 31. [Octonions and Split Octonions](algebraic_wick_rotation)
+//! 32. [Non-Geometric Flux and the Cosmological Constant](cosmological_flux)
+//! 33. [Dissociative Field Theory](dissociative_field_theory)
+//! 34. [The Banach-Tarski Theorem](banach_tarski_resonance)
+//! 35. [The Algebras of Dimension 256 and 1024](voudon_global_stabilizer)
+//! 36. [The Binary Entropy Bridge](immirzi_derivation_deep)
+//! 37. [Icosians, E8 and Quasicrystals](icosian_projection)
+//! 38. [Annihilators and the Biss-Dugger-Isaksen Bound](annihilator_dynamics)
+//! 39. [Cross-Catalog Synthesis](coupler_manifold_synthesis)
+//! 40. [Ricci Flow](ricci_flow_synthesis)
+//! 41. [Automorphism Groups of the Tower](symmetry_hierarchy)
+//! 42. [Conclusion: What the Evidence Supports](conclusion)
 
 pub mod algebraic_lbm_substrate;
 pub mod algebraic_wick_rotation;
