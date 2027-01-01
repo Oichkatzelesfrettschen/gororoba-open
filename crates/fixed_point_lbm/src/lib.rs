@@ -6,11 +6,10 @@
 //! By storing LBM distributions as fixed-point integers, momentum accumulation
 //! uses the 8.5x faster integer pipeline.
 //!
-//! On CPU (Rust), the advantage is smaller but still real: integer add/sub
-//! is exact (no rounding error), giving perfect mass conservation. The
-//! `Q16_16` type achieves ~1e-5 mass drift vs f32's ~1e-7, while `Q32_32`
-//! achieves zero mass drift (same as f64) at roughly half the compute cost
-//! of f64 on GPUs without FP64 hardware.
+//! Addition and subtraction are exact for representable raw integer sums.
+//! Conversion quantizes distributions and can change mass; the demonstration
+//! solver performs collision in f32, so storage precision alone does not
+//! establish exact mass conservation or GPU throughput.
 //!
 //! # Types
 //!
@@ -48,7 +47,7 @@ use std::{
 /// 32-bit fixed-point number with 16 fractional bits.
 ///
 /// Range: [-32768.0, 32767.99998] with resolution 1/65536 ~ 1.5e-5.
-/// Momentum accumulation uses native i32 add (exact, no rounding).
+/// Arithmetic is exact in range and panics on overflow instead of wrapping.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct Q16_16(pub i32);
 
@@ -58,9 +57,19 @@ impl Q16_16 {
     pub const INV_SCALE: f32 = 1.0 / 65536.0;
     pub const ZERO: Self = Self(0);
 
+    /// Quantize toward zero.
+    ///
+    /// # Panics
+    /// Panics if the input is nonfinite or the scaled value is out of range.
     #[inline]
     pub fn from_f32(v: f32) -> Self {
-        Self((v * Self::SCALE) as i32)
+        let scaled = v * Self::SCALE;
+        let limit = -(i32::MIN as f32);
+        assert!(
+            (-limit..limit).contains(&scaled),
+            "Q16.16 input is not representable"
+        );
+        Self(scaled as i32)
     }
 
     #[inline]
@@ -85,14 +94,18 @@ impl Add for Q16_16 {
     type Output = Self;
     #[inline]
     fn add(self, rhs: Self) -> Self {
-        Self(self.0.wrapping_add(rhs.0))
+        Self(
+            self.0
+                .checked_add(rhs.0)
+                .expect("fixed-point addition overflow"),
+        )
     }
 }
 
 impl AddAssign for Q16_16 {
     #[inline]
     fn add_assign(&mut self, rhs: Self) {
-        self.0 = self.0.wrapping_add(rhs.0);
+        *self = *self + rhs;
     }
 }
 
@@ -100,14 +113,18 @@ impl Sub for Q16_16 {
     type Output = Self;
     #[inline]
     fn sub(self, rhs: Self) -> Self {
-        Self(self.0.wrapping_sub(rhs.0))
+        Self(
+            self.0
+                .checked_sub(rhs.0)
+                .expect("fixed-point subtraction overflow"),
+        )
     }
 }
 
 impl SubAssign for Q16_16 {
     #[inline]
     fn sub_assign(&mut self, rhs: Self) {
-        self.0 = self.0.wrapping_sub(rhs.0);
+        *self = *self - rhs;
     }
 }
 
@@ -115,7 +132,7 @@ impl Neg for Q16_16 {
     type Output = Self;
     #[inline]
     fn neg(self) -> Self {
-        Self(self.0.wrapping_neg())
+        Self(self.0.checked_neg().expect("fixed-point negation overflow"))
     }
 }
 
@@ -137,10 +154,8 @@ impl fmt::Display for Q16_16 {
 
 /// 64-bit fixed-point number with 32 fractional bits.
 ///
-/// Range: [-2147483648.0, 2147483647.999] with resolution ~2.3e-10.
-/// On Ada gaming GPUs, INT64 ALU runs at ~2.57 cycles vs FP64 at ~66 cycles
-/// (64:1 FP64:FP32 throttling). Q32.32 achieves 1.88x the throughput of FP64
-/// with identical zero mass drift.
+/// Range: [-2^31, 2^31 - 2^-32], resolution 2^-32 (~2.3e-10).
+/// Arithmetic is exact in range and panics on overflow instead of wrapping.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct Q32_32(pub i64);
 
@@ -150,9 +165,20 @@ impl Q32_32 {
     pub const INV_SCALE: f64 = 1.0 / 4294967296.0;
     pub const ZERO: Self = Self(0);
 
+    /// Quantize toward zero.
+    ///
+    /// # Panics
+    /// Panics if the input is nonfinite or the scaled value is out of range.
     #[inline]
     pub fn from_f64(v: f64) -> Self {
-        Self((v * Self::SCALE) as i64)
+        let scaled = v * Self::SCALE;
+        // The floating representation of i64::MAX rounds to 2^63.
+        let limit = -(i64::MIN as f64);
+        assert!(
+            (-limit..limit).contains(&scaled),
+            "Q32.32 input is not representable"
+        );
+        Self(scaled as i64)
     }
 
     #[inline]
@@ -160,6 +186,10 @@ impl Q32_32 {
         self.0 as f64 * Self::INV_SCALE
     }
 
+    /// Quantize an f32 input using the Q32.32 conversion contract.
+    ///
+    /// # Panics
+    /// Panics if the input is nonfinite or out of range.
     #[inline]
     pub fn from_f32(v: f32) -> Self {
         Self::from_f64(v as f64)
@@ -185,14 +215,18 @@ impl Add for Q32_32 {
     type Output = Self;
     #[inline]
     fn add(self, rhs: Self) -> Self {
-        Self(self.0.wrapping_add(rhs.0))
+        Self(
+            self.0
+                .checked_add(rhs.0)
+                .expect("fixed-point addition overflow"),
+        )
     }
 }
 
 impl AddAssign for Q32_32 {
     #[inline]
     fn add_assign(&mut self, rhs: Self) {
-        self.0 = self.0.wrapping_add(rhs.0);
+        *self = *self + rhs;
     }
 }
 
@@ -200,14 +234,18 @@ impl Sub for Q32_32 {
     type Output = Self;
     #[inline]
     fn sub(self, rhs: Self) -> Self {
-        Self(self.0.wrapping_sub(rhs.0))
+        Self(
+            self.0
+                .checked_sub(rhs.0)
+                .expect("fixed-point subtraction overflow"),
+        )
     }
 }
 
 impl SubAssign for Q32_32 {
     #[inline]
     fn sub_assign(&mut self, rhs: Self) {
-        self.0 = self.0.wrapping_sub(rhs.0);
+        *self = *self - rhs;
     }
 }
 
@@ -215,7 +253,7 @@ impl Neg for Q32_32 {
     type Output = Self;
     #[inline]
     fn neg(self) -> Self {
-        Self(self.0.wrapping_neg())
+        Self(self.0.checked_neg().expect("fixed-point negation overflow"))
     }
 }
 
@@ -252,8 +290,13 @@ impl Q16Lm {
     pub const SCALE: f32 = 65535.0 / 0.50;
     pub const INV_SCALE: f32 = 0.50 / 65535.0;
 
+    /// Clamp finite inputs to the adaptive range and quantize toward zero.
+    ///
+    /// # Panics
+    /// Panics if the input is nonfinite.
     #[inline]
     pub fn from_f32(v: f32) -> Self {
+        assert!(v.is_finite(), "Q16Lm input must be finite");
         let s = ((v - Self::RANGE_MIN) * Self::SCALE).clamp(0.0, 65535.0);
         Self(s as u16)
     }
@@ -352,7 +395,7 @@ mod tests {
 
     #[test]
     fn q16_exact_sum() {
-        // D3Q19 at rest: sum of all f_i should be exactly rho
+        // Independently quantized D3Q19 populations approximate rho at rest.
         let w = d3q19::W;
         let rho = 1.0f32;
         let mut sum = Q16_16::ZERO;
@@ -384,7 +427,7 @@ mod tests {
 
     #[test]
     fn q32_perfect_rho_conservation() {
-        // Q32.32 should have near-zero rho drift after integer sum
+        // Integer accumulation retains the quantized populations exactly.
         let w = d3q19::W;
         let rho = 1.0f64;
         let mut sum = Q32_32::ZERO;
@@ -407,5 +450,64 @@ mod tests {
         assert!(lo.to_f32() >= Q16Lm::RANGE_MIN);
         let hi = Q16Lm::from_f32(99.0);
         assert!(hi.to_f32() <= Q16Lm::RANGE_MAX + 0.001);
+    }
+
+    #[test]
+    fn rejects_nonfinite_and_out_of_range_fixed_point_inputs() {
+        for value in [
+            f32::NAN,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            32768.0,
+            -32769.0,
+        ] {
+            assert!(std::panic::catch_unwind(|| Q16_16::from_f32(value)).is_err());
+        }
+        assert_eq!(Q16_16::from_f32(-32768.0).raw(), i32::MIN);
+        assert_eq!(Q16_16::from_f32(0.5 * Q16_16::INV_SCALE).raw(), 0);
+        for value in [
+            f64::NAN,
+            f64::INFINITY,
+            f64::NEG_INFINITY,
+            2147483648.0,
+            -2147483649.0,
+        ] {
+            assert!(std::panic::catch_unwind(|| Q32_32::from_f64(value)).is_err());
+        }
+        assert_eq!(Q32_32::from_f64(-2147483648.0).raw(), i64::MIN);
+        assert_eq!(Q32_32::from_f64(0.5 * Q32_32::INV_SCALE).raw(), 0);
+        for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert!(std::panic::catch_unwind(|| Q16Lm::from_f32(value)).is_err());
+        }
+    }
+
+    #[test]
+    fn integer_operators_reject_overflow() {
+        macro_rules! check {
+            ($q:ident, $raw:ty) => {{
+                let max = $q::from_raw(<$raw>::MAX);
+                let min = $q::from_raw(<$raw>::MIN);
+                let one = $q::from_raw(1);
+                assert!(std::panic::catch_unwind(|| max + one).is_err());
+                assert!(std::panic::catch_unwind(|| min - one).is_err());
+                assert!(std::panic::catch_unwind(|| -min).is_err());
+                assert!(std::panic::catch_unwind(|| {
+                    let mut n = max;
+                    n += one;
+                    n
+                })
+                .is_err());
+                assert!(std::panic::catch_unwind(|| {
+                    let mut n = min;
+                    n -= one;
+                    n
+                })
+                .is_err());
+                assert_eq!(((max - one) + one).raw(), <$raw>::MAX);
+                assert_eq!(((min + one) - one).raw(), <$raw>::MIN);
+            }};
+        }
+        check!(Q16_16, i32);
+        check!(Q32_32, i64);
     }
 }
