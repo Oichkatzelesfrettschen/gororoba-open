@@ -24,6 +24,24 @@ Root `AGENTS.md` carries the prohibitions; this file carries the procedure.
 3. Commit the SQLite delta and every file the target regenerated in one
    commit.
 
+## Source paths of converted documents
+
+`source_markdown` names the Markdown file that a row was converted from. It is a
+provenance record and the key that joins a document to its derived rows
+(`artifact_scrolls`, `book_docs`, `knowledge_atoms`, `semantic_atoms`), and the
+registry row holds the text. One rule covers every registry:
+
+- The value is a repository-relative path without `..`, unique within a document
+  list. It stays as recorded, so it is never cleared or repointed when the file
+  is gone.
+- The file need not exist, and no reader follows the value as a link. To cite the
+  document, name its registry ID.
+- An empty value marks an external-source dossier whose transcription moved out of
+  the repository.
+
+`crates/book_docs/tests/source_markdown_identity.rs` checks the form and the
+uniqueness.
+
 ## Open and resolved files
 
 Claims and lacunae export as TSV pairs. `registry/claims.tsv` holds the claims

@@ -1344,7 +1344,10 @@ not powers of two have u = 1 and the ratio 2/n.
 
 A test compares the closed form with the computed spectra for N = 32 to 128, and a separate
 program that builds the sign table by doubling finds it in all 498 classes of N = 16 to 512.
-The proof is on paper; no proof assistant has checked it.
+gororoba-math checks the rule in Lean 4, with real zero products as the adjacency:
+`Tower.crossGraph_spectrum` in `lean/GororobaMath/CayleyDickson/CrossAssessorGraph.lean`
+(commit c5c8291dad694f859b1afcf8209a11bea35608c4, sha256
+1b82000349cc9df0117e649604c5228c91aee518cf4e7d8c9b811990b94116ee).
 
 ## 5. Level Statistics (C-929 and C-930 refuted)
 
@@ -1478,9 +1481,9 @@ The following theorems are candidates for kernel-checked Rocq proofs:
 2. **Orthoplex diameter theorem**: diam(K_{2,...,2}) = 2 for k >= 2.
    Proof: any two antipodal vertices share a common neighbor.
 
-3. **Gap ratio**: (2k - 2)/(2k) on K_{2,...,2}, and 2/n on m octahedra that share
-   one axis (n = 4m + 2, m >= 2). The recursion and the half-degree rule of
-   Section 4 are the general statement.
+3. **Gap ratio (COMPLETED)**: (2k - 2)/(2k) on K_{2,...,2}, and 2/n on m octahedra
+   that share one axis (n = 4m + 2, m >= 2). The Lean module that Section 4 names
+   proves the recursion and the half-degree rule for every N >= 32.
 
 4. **Immirzi ceiling**: gamma_max = ln(2)/(pi*sqrt(3)). Proof: calculus
    maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p=1/2.
