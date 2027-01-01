@@ -1,7 +1,7 @@
 //! Integration test: LbmDomain<Q32_32> as TwoPhaseSystem backend.
 //!
 //! Demonstrates the cosmic scheduler driving a fixed-point LBM solver
-//! with zero mass drift (Q32.32 integer accumulation is exact).
+//! and checks mass drift against a finite tolerance over the measured cycles.
 //! Cross-pollinated from steinmarder CUDA kernel kernels_q32_soa.cu.
 
 use cosmic_scheduler::{ScheduleResult, TwoPhaseClockScheduler, TwoPhaseSystem};

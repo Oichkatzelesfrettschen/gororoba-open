@@ -2,8 +2,9 @@
 //!
 //! Demonstrates the Q16_16 and Q32_32 types from this crate in a
 //! complete (but small) lattice Boltzmann simulation. The key property:
-//! integer accumulation for density gives perfect mass conservation,
-//! which is the primary advantage over floating-point storage.
+//! fixed-point storage quantizes each distribution, while BGK collision
+//! computes the density and equilibrium in f32. The solver measures mass
+//! drift rather than asserting exact conservation.
 
 use crate::{d3q19, Q16_16, Q32_32};
 
@@ -22,6 +23,10 @@ pub struct LbmDomain<T> {
 pub trait LbmStorage: Copy + Default + std::ops::Add<Output = Self> {
     fn from_f32(v: f32) -> Self;
     fn to_f32(self) -> f32;
+    /// Decode a stored population for mass measurement.
+    fn to_f64(self) -> f64 {
+        f64::from(self.to_f32())
+    }
     fn zero() -> Self;
 }
 
@@ -31,6 +36,9 @@ impl LbmStorage for Q16_16 {
     }
     fn to_f32(self) -> f32 {
         self.to_f32()
+    }
+    fn to_f64(self) -> f64 {
+        f64::from(self.raw()) / f64::from(Q16_16::SCALE)
     }
     fn zero() -> Self {
         Q16_16::ZERO
@@ -43,6 +51,9 @@ impl LbmStorage for Q32_32 {
     }
     fn to_f32(self) -> f32 {
         self.to_f32()
+    }
+    fn to_f64(self) -> f64 {
+        self.to_f64()
     }
     fn zero() -> Self {
         Q32_32::ZERO
@@ -92,14 +103,14 @@ impl<T: LbmStorage> LbmDomain<T> {
         self.nx * self.ny * self.nz
     }
 
-    /// Compute total mass (sum of all rho).
+    /// Sum decoded stored populations in f64 without rounding them through f32.
     pub fn total_mass(&self) -> f64 {
-        // Sum f_i directly in the storage type's integer domain for exact mass.
+        // Collision still computes in f32 and quantizes; the diagnostic reads storage.
         let mut total = 0.0f64;
         for cell_f in &self.f {
             let mut rho_cell = 0.0f64;
             for fi in cell_f {
-                rho_cell += fi.to_f32() as f64;
+                rho_cell += fi.to_f64();
             }
             total += rho_cell;
         }
@@ -282,5 +293,13 @@ mod tests {
         let drift = ((final_mass - initial_mass) / initial_mass).abs();
         println!("f32: initial={initial_mass:.6}, final={final_mass:.6}, drift={drift:.2e}");
         assert!(drift < 1e-4, "f32 mass drift {drift} too large");
+    }
+
+    #[test]
+    fn mass_diagnostic_retains_q32_fraction_below_f32_resolution() {
+        let mut domain = LbmDomain::<Q32_32>::new(1, 1, 1, 0.6);
+        domain.f[0] = [Q32_32::ZERO; 19];
+        domain.f[0][0] = Q32_32::from_raw((1i64 << 32) + 1);
+        assert_eq!(domain.total_mass(), 1.0 + Q32_32::INV_SCALE);
     }
 }
