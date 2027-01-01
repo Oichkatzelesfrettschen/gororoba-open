@@ -107,7 +107,7 @@ earliest sub-burst of each event and gives no point to a burst without a fluence
 
   rows                          sources   p < 0.05
   one per event                      34          1   (FRB20220912A, 0.040)
-  sub-bursts kept                    40          3
+  sub-bursts kept                    39          3   (a 40th has two fluences and no p-value)
 
 So no link between fluence and waiting time shows. That does not refute C-438: a hierarchy of the waiting times by themselves
 is the same in the data and in each draw, and the order of the bursts does not enter. Two readers of this change pointed that
