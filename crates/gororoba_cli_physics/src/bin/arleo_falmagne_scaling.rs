@@ -20,13 +20,17 @@ use qgp_scaling::{
     competing_models::{self, MeasuredRaaPoint, arleo_falmagne_raa, compare_models},
     data_tables::{self, eccentricity_event_by_event},
     density_scaling::{DensityScalingPoint, fit_density_scaling, fit_density_scaling_multi_k},
+    directional_path::path_eccentricity,
     epsilon_fit::{RaaDataPoint, extract_epsilon, extract_epsilon_straggling},
-    glauber::{CentralityBinGeometry, SigmaNN, compute_centrality_bins, standard_centrality_edges},
+    glauber::{
+        CentralityBinGeometry, SigmaNN, compute_centrality_bins, directional_density_grid,
+        inelastic_probability, overlap_function, standard_centrality_edges,
+    },
     multiplicity,
     nucleus::NucleusParams,
     quenching::log_derivative_raa,
     straggling::{DEFAULT_KAPPA, StragglingGrid},
-    v2_relation::{V2SlopePoint, fit_v2_relation},
+    v2_relation::{LogRaaFit, V2SlopePoint, fit_v2_effective_variance, fit_v2_relation},
 };
 use std::path::PathBuf;
 
@@ -137,6 +141,21 @@ enum Commands {
         n_gl: usize,
     },
 
+    /// Beta from v2 and R_AA of one experiment in matched centrality classes.
+    V2Matched {
+        /// Data directory.
+        #[arg(long, default_value = "data/external")]
+        data_dir: String,
+
+        /// Minimum pT of both measurements (GeV).
+        #[arg(long, default_value = "10.0")]
+        pt_min: f64,
+
+        /// Degree of the polynomial in ln pT fitted to ln R_AA.
+        #[arg(long, default_value = "2")]
+        degree: usize,
+    },
+
     /// BIC comparison: Arleo-Falmagne vs CUJET3.0 vs fractional Langevin.
     BicCompare {
         /// Data directory.
@@ -190,6 +209,16 @@ fn main() {
             n_gl,
         } => {
             run_cross_validate(&data_dir, pt_min, n_gl);
+        }
+        Commands::V2Matched {
+            data_dir,
+            pt_min,
+            degree,
+        } => {
+            if let Err(error) = run_v2_matched(&data_dir, pt_min, degree) {
+                eprintln!("v2-matched: {error}");
+                std::process::exit(1);
+            }
         }
         Commands::BicCompare { data_dir, pt_min } => {
             if let Err(error) = competing_models::retained_bic_population_admission() {
@@ -1168,6 +1197,150 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         if z_score < 2.0 { "<" } else { ">=" },
     );
     eprintln!("  +--------------------------------------------------+");
+}
+
+/// Path eccentricity of one centrality class and its number of collisions, both summed over the impact parameter.
+fn class_path_eccentricity(
+    bin: &CentralityBinGeometry,
+    sigma: &SigmaNN,
+    nucleus: &NucleusParams,
+) -> Result<(f64, f64), String> {
+    const SAMPLES: usize = 8;
+    const CELLS: usize = 64;
+    let step = (bin.b_hi - bin.b_lo) / SAMPLES as f64;
+    let (mut eccentricity, mut collisions) = (0.0, 0.0);
+    for k in 0..SAMPLES {
+        let b = bin.b_lo + (k as f64 + 0.5) * step;
+        let grid = directional_density_grid(b, sigma, nucleus, nucleus, CELLS, CELLS)
+            .map_err(|e| e.to_string())?;
+        let along = |angle| grid.directional_moments(angle).map_err(|e| e.to_string());
+        let path = path_eccentricity(&along(0.0)?, &along(std::f64::consts::FRAC_PI_2)?)
+            .map_err(|e| e.to_string())?;
+        let weight = b
+            * inelastic_probability(b, sigma, nucleus, nucleus, 48)
+            * overlap_function(b, nucleus, nucleus, 48);
+        eccentricity += weight * path;
+        collisions += weight;
+    }
+    Ok((eccentricity / collisions, collisions * step))
+}
+
+/// Fit v2/e = (beta/2) d(ln R_AA)/d(ln pT) to CMS Pb-Pb data at 5.02 TeV.
+///
+/// The R_AA classes 10-30% and 30-50% each hold two v2 classes, which are averaged with the number of collisions as
+/// weight (arXiv:2411.13258). The 0-5% class is left out, as there.
+fn run_v2_matched(data_dir: &str, pt_min: f64, degree: usize) -> Result<(), String> {
+    let (nucleus, sigma) = (NucleusParams::pb208(), SigmaNN::lhc_5020());
+    let edges = [0.05, 0.10, 0.20, 0.30, 0.40, 0.50];
+    let bins = compute_centrality_bins(&edges, &sigma, &nucleus, 48, 300);
+    if bins.len() != edges.len() - 1 {
+        return Err("a centrality class has no impact parameter".into());
+    }
+    let directory = PathBuf::from(data_dir).join("hic_raa");
+    // Label, R_AA table, and the v2 tables with their places in the edges above.
+    let classes: [(&str, usize, &[(usize, usize)]); 3] = [
+        ("5-10%", 9, &[(2, 0)]),
+        ("10-30%", 10, &[(3, 1), (4, 2)]),
+        ("30-50%", 11, &[(5, 3), (6, 4)]),
+    ];
+    let mut points = Vec::new();
+    let mut systematic = Vec::new();
+    println!("class,pt_gev,path_eccentricity,v2,v2_stat,v2_syst,dln_raa_dln_pt,slope_err");
+    for (label, raa_table, parts) in classes {
+        let raa = hic_raa::parse_raa_csv(
+            &directory.join(format!("cms_pbpb_5020_raa_table{raa_table}.csv")),
+        )?;
+        let high: Vec<_> = raa.iter().filter(|p| p.pt >= pt_min).collect();
+        let column =
+            |f: fn(&hic_raa::RaaPoint) -> f64| high.iter().map(|p| f(p)).collect::<Vec<_>>();
+        let curve = LogRaaFit::new(
+            &column(|p| p.pt),
+            &column(|p| p.raa),
+            &column(|p| p.stat_err),
+            degree,
+        )
+        .ok_or_else(|| format!("no fit of R_AA in {label}"))?;
+        let mut tables = Vec::new();
+        for &(table, place) in parts {
+            let (eccentricity, collisions) =
+                class_path_eccentricity(&bins[place], &sigma, &nucleus)?;
+            eprintln!(
+                "v2 table {table}: path eccentricity {eccentricity:.4}, spatial {:.4}, N_coll weight {collisions:.3}",
+                bins[place].eccentricity
+            );
+            let rows = hic_raa::parse_v2_csv(
+                &directory.join(format!("cms_pbpb_5020_v2_table{table}.csv")),
+            )?;
+            tables.push((eccentricity, collisions, rows));
+        }
+        let total: f64 = tables.iter().map(|t| t.1).sum();
+        let eccentricity = tables.iter().map(|t| t.0 * t.1).sum::<f64>() / total;
+        if tables.iter().any(|t| t.2.len() != tables[0].2.len()) {
+            return Err(format!("the v2 tables of {label} differ in length"));
+        }
+        eprintln!(
+            "{label}: {} R_AA points, chi2/ndf of the curve {:.3}",
+            high.len(),
+            curve.chi2_per_ndf
+        );
+        for (row, first) in tables[0].2.iter().enumerate() {
+            if first.pt < pt_min {
+                continue;
+            }
+            let (mut v2, mut stat, mut syst) = (0.0, 0.0_f64, 0.0);
+            for (_, collisions, rows) in &tables {
+                let (point, share) = (&rows[row], collisions / total);
+                if (point.pt / first.pt - 1.0).abs() > 0.02 {
+                    return Err(format!("the v2 tables of {label} differ in pT"));
+                }
+                v2 += share * point.v2;
+                stat = stat.hypot(share * point.stat_err);
+                syst += share * point.syst_err;
+            }
+            let (slope, slope_err) = curve.slope(first.pt);
+            println!(
+                "{label},{},{eccentricity:.5},{v2:.5},{stat:.5},{syst:.5},{slope:.5},{slope_err:.5}",
+                first.pt
+            );
+            points.push(V2SlopePoint {
+                pt: first.pt,
+                v2_over_ecc: v2 / eccentricity,
+                v2_over_ecc_err: stat.hypot(syst) / eccentricity,
+                dln_raa_dln_pt: slope,
+                slope_err,
+                centrality: label.into(),
+            });
+            systematic.push(syst / eccentricity);
+        }
+    }
+    let report = |name: &str, data: &[V2SlopePoint]| {
+        let fit = fit_v2_effective_variance(data);
+        eprintln!(
+            "{name}: beta = {:.3} +/- {:.3}, chi2/ndf = {:.2} / {}",
+            fit.beta, fit.beta_err, fit.chi2, fit.ndf
+        );
+    };
+    report("all classes", &points);
+    for (label, _, _) in classes {
+        let one: Vec<_> = points
+            .iter()
+            .filter(|p| p.centrality == label)
+            .cloned()
+            .collect();
+        report(label, &one);
+    }
+    for (name, sign) in [("v2 up by its systematic error", 1.0), ("v2 down", -1.0)] {
+        let moved: Vec<_> = points
+            .iter()
+            .zip(&systematic)
+            .map(|(p, s)| V2SlopePoint {
+                v2_over_ecc: p.v2_over_ecc + sign * s,
+                ..p.clone()
+            })
+            .collect();
+        report(name, &moved);
+    }
+    Ok(())
 }
 
 fn run_full(
