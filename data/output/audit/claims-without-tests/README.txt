@@ -122,3 +122,39 @@ The tests ask that 2 to 20 of 200 synthetic sources without a link fall below 0.
 and that 20 of 20 with two planted clusters fall below 0.05. A first form of the second test planted fluences that follow the
 waiting time on a line; those lower the fraction, and the p-value reads the upper side alone. Serial correlation in both
 series makes the p-value too small.
+
+C-846, the exponent of the path length from v2
+
+The CMS tables of v2 (HEPData, INSPIRE ins1511868) list points: pT, v2, stat +, stat -, sys +, sys -. parse_v2_csv
+looked for bin edges in the header, found none and fell back to a layout by position. It read v2 as the upper edge of
+the bin, the statistical error as v2, and its negative as the error. At 1.1 GeV and 10 to 20 percent that is 0.0001 for
+0.0945. The columns are found by name now, and a table without them is an error.
+
+beta of v2 / e = (beta / 2) d ln R_AA / d ln pT from arleo-falmagne-scaling, optical eccentricity, through the origin:
+
+  pT above   former             corrected          chi2/ndf
+  5 GeV      0.021 +- 0.006    -0.481 +- 0.004     7085
+  6 GeV                         0.796 +- 0.005
+  8 GeV                         0.694 +- 0.004
+  10 GeV                        0.607 +- 0.005       44
+
+The former value is the evidence that refuted C-846. Prediction, written before the corrected run: beta between 0.3 and
+2. It failed at 5 GeV. R_AA has its minimum near 6 to 7 GeV, so the slope at 5.5 GeV is negative in each of the six
+classes used while v2 is positive, and the fit weights by the statistical error of v2 alone, which is smallest there.
+Both are needed: the same 30 points give 0.268 without weights and 0.273 with the systematic error included. The other
+cuts show the size of the effect and choose no cut. An independent Python fit of the same tables gives -0.4813 too.
+
+The corrected values do not decide the claim either. No cut gives the 0.94 +- 0.04 of the source (the error is of the
+fit alone; the claim states 0.15). Arleo and Falmagne (arXiv:2411.13258, arXiv:2212.01324) fit R_AA of CMS, use pT above
+about 10 GeV, leave the class 0-5 percent out and average the eccentricity over directional paths. The program takes
+differences between coarse ALICE bins, pairs the class 10-20 percent with 10-15, keeps 0-5 percent and uses spatial
+moments. C-846 is Provisional.
+
+C-936 compares beta with the one from the densities: z was 27.9, and is 74.6 above 5 GeV and 14.6 above 10. It stays
+Refuted. C-937 asks that two tables of eccentricity give beta within 0.2: the difference was 0.016, and is 0.37 above 5
+GeV and 0.47 above 10. One of the tables has no source, so its status stays; the limit is not met.
+
+data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml records 0.021 and puts the low exponents down to the
+power-law form of R_AA. It lists the pairing of classes, the errors of the fit and the class 0-5 percent as well. It
+stays as written. The fit that gives 0.021 takes no power law, and the wrong column is the cause of that value; the
+points it lists hold for the corrected values too.

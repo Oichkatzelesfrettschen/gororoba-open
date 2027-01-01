@@ -300,8 +300,6 @@ pub fn parse_things_galaxies(path: &Path) -> Result<Vec<ThingsGalaxy>, String> {
                 .unwrap_or(f64::NAN)
         };
 
-        let pi = |start: usize, end: usize| -> i32 { get(start, end).parse().unwrap_or(0) };
-
         // Name: bytes 1-8 (0-indexed: 0..8)
         let name = get(0, 8).to_string();
         if name.is_empty() {
@@ -347,12 +345,14 @@ pub fn parse_things_galaxies(path: &Path) -> Result<Vec<ThingsGalaxy>, String> {
             sfr_str.parse().unwrap_or(f64::NAN)
         };
 
-        // Morphological type: bytes 112-113
-        let morph_type = pi(111, 113);
-
         if !distance_mpc.is_finite() || distance_mpc <= 0.0 {
             continue;
         }
+
+        // Morphological type: bytes 112-113
+        let morph_type = get(111, 113)
+            .parse()
+            .map_err(|_| format!("no morphological type in row: {line}"))?;
 
         galaxies.push(ThingsGalaxy {
             name,
@@ -410,17 +410,17 @@ pub fn parse_things_hi_spectra(path: &Path) -> Result<Vec<ThingsHiSpectrum>, Str
             .parse()
             .unwrap_or(f64::NAN);
 
-        // Flux: bytes 23-32 (0-indexed: 22..32)
-        let flux: f64 = line
-            .get(22..32)
-            .unwrap_or("0")
-            .trim()
-            .parse()
-            .unwrap_or(0.0);
-
         if !vel.is_finite() {
             continue;
         }
+
+        // Flux: bytes 23-32 (0-indexed: 22..32)
+        let flux: f64 = line
+            .get(22..line.len().min(32))
+            .unwrap_or("")
+            .trim()
+            .parse()
+            .map_err(|_| format!("no flux in row: {line}"))?;
 
         if name != current_name {
             if !current_channels.is_empty() {
@@ -576,6 +576,13 @@ NGC 628       654.5   2.3456E-01
         assert_eq!(spectra[0].channels.len(), 4);
         assert_eq!(spectra[1].name, "NGC 628");
         assert_eq!(spectra[1].channels.len(), 2);
+    }
+
+    /// A row without a flux is not a channel without emission.
+    #[test]
+    fn test_hi_row_without_flux_is_an_error() {
+        let path = write_temp("DDO 154       447.3   n/a\n", ".dat");
+        assert!(parse_things_hi_spectra(Path::new(&path)).is_err());
     }
 
     #[test]

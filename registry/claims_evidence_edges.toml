@@ -4,7 +4,7 @@
 [claims_evidence_edges]
 updated = "deterministic"
 authoritative = true
-edge_count = 6678
+edge_count = 6682
 
 [[edge]]
 id = "CED-00001"
@@ -44075,14 +44075,14 @@ target_kind = "rust_source_path"
 id = "CED-06296"
 claim_id = "C-846"
 edge_role = "verification_rule"
-target_ref = "data/matching"
+target_ref = "README.txt"
 target_kind = "generic_reference"
 
 [[edge]]
 id = "CED-06297"
 claim_id = "C-846"
 edge_role = "verification_rule"
-target_ref = "v2/eccentricity"
+target_ref = "data/output/audit/claims-without-tests/README.txt"
 target_kind = "generic_reference"
 
 [[edge]]
@@ -46245,508 +46245,536 @@ target_kind = "rust_source_path"
 id = "CED-06606"
 claim_id = "C-936"
 edge_role = "verification_rule"
+target_ref = "README.txt"
+target_kind = "generic_reference"
+
+[[edge]]
+id = "CED-06607"
+claim_id = "C-936"
+edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06607"
+id = "CED-06608"
 claim_id = "C-936"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06608"
+id = "CED-06609"
+claim_id = "C-936"
+edge_role = "verification_rule"
+target_ref = "data/output/audit/claims-without-tests/README.txt"
+target_kind = "generic_reference"
+
+[[edge]]
+id = "CED-06610"
 claim_id = "C-936"
 edge_role = "where_stated"
 target_ref = "arleo_falmagne_scaling.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06609"
+id = "CED-06611"
 claim_id = "C-936"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06610"
+id = "CED-06612"
 claim_id = "C-937"
 edge_role = "verification_rule"
 target_ref = "Closed/Source-Insufficient"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06611"
+id = "CED-06613"
+claim_id = "C-937"
+edge_role = "verification_rule"
+target_ref = "README.txt"
+target_kind = "generic_reference"
+
+[[edge]]
+id = "CED-06614"
 claim_id = "C-937"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06612"
+id = "CED-06615"
 claim_id = "C-937"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06613"
+id = "CED-06616"
+claim_id = "C-937"
+edge_role = "verification_rule"
+target_ref = "data/output/audit/claims-without-tests/README.txt"
+target_kind = "generic_reference"
+
+[[edge]]
+id = "CED-06617"
 claim_id = "C-937"
 edge_role = "where_stated"
 target_ref = "arleo_falmagne_scaling.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06614"
+id = "CED-06618"
 claim_id = "C-937"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06615"
-claim_id = "C-938"
-edge_role = "verification_rule"
-target_ref = "claim-falsification-fleet-i-qgp.toml"
-target_kind = "toml_registry_path"
-
-[[edge]]
-id = "CED-06616"
-claim_id = "C-938"
-edge_role = "verification_rule"
-target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
-target_kind = "toml_registry_path"
-
-[[edge]]
-id = "CED-06617"
-claim_id = "C-938"
-edge_role = "where_stated"
-target_ref = "competing_models.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06618"
-claim_id = "C-938"
-edge_role = "where_stated"
-target_ref = "crates/qgp_scaling/src/competing_models.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
 id = "CED-06619"
-claim_id = "C-939"
+claim_id = "C-938"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
 id = "CED-06620"
-claim_id = "C-939"
+claim_id = "C-938"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
 id = "CED-06621"
-claim_id = "C-939"
+claim_id = "C-938"
 edge_role = "where_stated"
 target_ref = "competing_models.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06622"
-claim_id = "C-939"
+claim_id = "C-938"
 edge_role = "where_stated"
 target_ref = "crates/qgp_scaling/src/competing_models.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06623"
+claim_id = "C-939"
+edge_role = "verification_rule"
+target_ref = "claim-falsification-fleet-i-qgp.toml"
+target_kind = "toml_registry_path"
+
+[[edge]]
+id = "CED-06624"
+claim_id = "C-939"
+edge_role = "verification_rule"
+target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
+target_kind = "toml_registry_path"
+
+[[edge]]
+id = "CED-06625"
+claim_id = "C-939"
+edge_role = "where_stated"
+target_ref = "competing_models.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06626"
+claim_id = "C-939"
+edge_role = "where_stated"
+target_ref = "crates/qgp_scaling/src/competing_models.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06627"
 claim_id = "C-941"
 edge_role = "verification_rule"
 target_ref = "5/6"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06624"
+id = "CED-06628"
 claim_id = "C-941"
 edge_role = "where_stated"
 target_ref = "chingon_bivector_drag.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06625"
+id = "CED-06629"
 claim_id = "C-941"
 edge_role = "where_stated"
 target_ref = "crates/gr_core/src/forces/chingon_bivector_drag.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06626"
+id = "CED-06630"
 claim_id = "C-942"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06627"
+id = "CED-06631"
 claim_id = "C-942"
 edge_role = "where_stated"
 target_ref = "flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06628"
+id = "CED-06632"
 claim_id = "C-943"
 edge_role = "where_stated"
 target_ref = "angular_size.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06629"
+id = "CED-06633"
 claim_id = "C-943"
 edge_role = "where_stated"
 target_ref = "crates/pathion_ellip/src/angular_size.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06630"
+id = "CED-06634"
 claim_id = "C-944"
 edge_role = "where_stated"
 target_ref = "avt_entropy.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06631"
+id = "CED-06635"
 claim_id = "C-944"
 edge_role = "where_stated"
 target_ref = "crates/algebra_analysis/src/avt_entropy.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06632"
+id = "CED-06636"
 claim_id = "C-945"
 edge_role = "verification_rule"
 target_ref = "0.33/0.34"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06633"
-claim_id = "C-945"
-edge_role = "where_stated"
-target_ref = "crates/materials_core/src/e8_crystal_bridge.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06634"
-claim_id = "C-945"
-edge_role = "where_stated"
-target_ref = "e8_crystal_bridge.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06635"
-claim_id = "C-946"
-edge_role = "where_stated"
-target_ref = "crates/materials_core/src/e8_crystal_bridge.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
-id = "CED-06636"
-claim_id = "C-946"
-edge_role = "where_stated"
-target_ref = "e8_crystal_bridge.rs"
-target_kind = "rust_source_path"
-
-[[edge]]
 id = "CED-06637"
-claim_id = "C-947"
+claim_id = "C-945"
 edge_role = "where_stated"
 target_ref = "crates/materials_core/src/e8_crystal_bridge.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06638"
-claim_id = "C-947"
+claim_id = "C-945"
 edge_role = "where_stated"
 target_ref = "e8_crystal_bridge.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
 id = "CED-06639"
+claim_id = "C-946"
+edge_role = "where_stated"
+target_ref = "crates/materials_core/src/e8_crystal_bridge.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06640"
+claim_id = "C-946"
+edge_role = "where_stated"
+target_ref = "e8_crystal_bridge.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06641"
+claim_id = "C-947"
+edge_role = "where_stated"
+target_ref = "crates/materials_core/src/e8_crystal_bridge.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06642"
+claim_id = "C-947"
+edge_role = "where_stated"
+target_ref = "e8_crystal_bridge.rs"
+target_kind = "rust_source_path"
+
+[[edge]]
+id = "CED-06643"
 claim_id = "C-948"
 edge_role = "verification_rule"
 target_ref = "1/126"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06640"
+id = "CED-06644"
 claim_id = "C-948"
 edge_role = "where_stated"
 target_ref = "crates/cosmology_core/src/orthoplex_crystal.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06641"
+id = "CED-06645"
 claim_id = "C-948"
 edge_role = "where_stated"
 target_ref = "orthoplex_crystal.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06642"
+id = "CED-06646"
 claim_id = "C-949"
 edge_role = "where_stated"
 target_ref = "crates/materials_core/src/liquid_crystal.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06643"
+id = "CED-06647"
 claim_id = "C-949"
 edge_role = "where_stated"
 target_ref = "liquid_crystal.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06644"
+id = "CED-06648"
 claim_id = "C-950"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-j-zd-spectral.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06645"
+id = "CED-06649"
 claim_id = "C-950"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06646"
+id = "CED-06650"
 claim_id = "C-950"
 edge_role = "verification_rule"
 target_ref = "qec_boxkite.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06647"
+id = "CED-06651"
 claim_id = "C-950"
 edge_role = "where_stated"
 target_ref = "crates/quantum_core"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06648"
+id = "CED-06652"
 claim_id = "C-951"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06649"
+id = "CED-06653"
 claim_id = "C-951"
 edge_role = "where_stated"
 target_ref = "flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06650"
+id = "CED-06654"
 claim_id = "C-952"
 edge_role = "verification_rule"
 target_ref = "mm/s"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06651"
+id = "CED-06655"
 claim_id = "C-952"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/bin/flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06652"
+id = "CED-06656"
 claim_id = "C-952"
 edge_role = "where_stated"
 target_ref = "flyby_crucible.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06653"
+id = "CED-06657"
 claim_id = "C-953"
 edge_role = "verification_rule"
 target_ref = "0.33/0.34"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06654"
+id = "CED-06658"
 claim_id = "C-953"
 edge_role = "where_stated"
 target_ref = "crates/gororoba_cli_physics/src/ephemeris_loader.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06655"
+id = "CED-06659"
 claim_id = "C-953"
 edge_role = "where_stated"
 target_ref = "ephemeris_loader.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06656"
+id = "CED-06660"
 claim_id = "C-960"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-j-zd-spectral.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06657"
+id = "CED-06661"
 claim_id = "C-960"
 edge_role = "verification_rule"
 target_ref = "crates/cosmology_core"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06658"
+id = "CED-06662"
 claim_id = "C-960"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-j-zd-spectral.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06659"
+id = "CED-06663"
 claim_id = "C-960"
 edge_role = "verification_rule"
 target_ref = "docs_scope_guardrails.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06660"
+id = "CED-06664"
 claim_id = "C-960"
 edge_role = "where_stated"
 target_ref = "crates/cosmology_core"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06661"
+id = "CED-06665"
 claim_id = "C-970"
 edge_role = "verification_rule"
 target_ref = "Closed/Analogy"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06662"
+id = "CED-06666"
 claim_id = "C-970"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06663"
+id = "CED-06667"
 claim_id = "C-970"
 edge_role = "verification_rule"
 target_ref = "crates/gororoba_cli_warp/src/bin/warp-holography-sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06664"
+id = "CED-06668"
 claim_id = "C-970"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06665"
+id = "CED-06669"
 claim_id = "C-970"
 edge_role = "verification_rule"
 target_ref = "warp-holography-sweep.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06666"
+id = "CED-06670"
 claim_id = "C-970"
 edge_role = "where_stated"
 target_ref = "crates/gr_core"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06667"
+id = "CED-06671"
 claim_id = "C-980"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06668"
+id = "CED-06672"
 claim_id = "C-980"
 edge_role = "verification_rule"
 target_ref = "crates/pathion_ellip"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06669"
+id = "CED-06673"
 claim_id = "C-980"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06670"
+id = "CED-06674"
 claim_id = "C-980"
 edge_role = "where_stated"
 target_ref = "crates/pathion_ellip/src/pathion_shadow.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06671"
+id = "CED-06675"
 claim_id = "C-980"
 edge_role = "where_stated"
 target_ref = "pathion_shadow.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06672"
+id = "CED-06676"
 claim_id = "C-990"
 edge_role = "verification_rule"
 target_ref = "chingon_bivector_drag.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06673"
+id = "CED-06677"
 claim_id = "C-990"
 edge_role = "verification_rule"
 target_ref = "claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06674"
+id = "CED-06678"
 claim_id = "C-990"
 edge_role = "verification_rule"
 target_ref = "crates/gr_core"
 target_kind = "generic_reference"
 
 [[edge]]
-id = "CED-06675"
+id = "CED-06679"
 claim_id = "C-990"
 edge_role = "verification_rule"
 target_ref = "crates/gr_core/src/forces/chingon_bivector_drag.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06676"
+id = "CED-06680"
 claim_id = "C-990"
 edge_role = "verification_rule"
 target_ref = "data/output/audit/2026-08-06/claim-falsification-fleet-l-misc.toml"
 target_kind = "toml_registry_path"
 
 [[edge]]
-id = "CED-06677"
+id = "CED-06681"
 claim_id = "C-990"
 edge_role = "where_stated"
 target_ref = "chingon_drag.rs"
 target_kind = "rust_source_path"
 
 [[edge]]
-id = "CED-06678"
+id = "CED-06682"
 claim_id = "C-990"
 edge_role = "where_stated"
 target_ref = "crates/gr_core/src/forces/chingon_drag.rs"

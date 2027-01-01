@@ -18,6 +18,7 @@
 //! Reference: Hypothesis H1 from novel hypothesis plan.
 
 use clap::Parser;
+use data_core::parse::csv_field;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -73,14 +74,9 @@ fn load_stacked_csv(path: &std::path::Path) -> anyhow::Result<(Vec<f64>, Vec<f64
 
     for result in rdr.records() {
         let rec = result?;
-        x_grid.push(rec.get(x_idx).unwrap_or("0").parse::<f64>().unwrap_or(0.0));
-        delta.push(
-            rec.get(delta_idx)
-                .unwrap_or("0")
-                .parse::<f64>()
-                .unwrap_or(0.0),
-        );
-        n_contrib.push(rec.get(n_idx).unwrap_or("0").parse::<usize>().unwrap_or(0));
+        x_grid.push(csv_field(&rec, x_idx).map_err(anyhow::Error::msg)?);
+        delta.push(csv_field(&rec, delta_idx).map_err(anyhow::Error::msg)?);
+        n_contrib.push(csv_field(&rec, n_idx).map_err(anyhow::Error::msg)?);
     }
 
     Ok((x_grid, delta, n_contrib))
@@ -320,8 +316,8 @@ fn main() -> anyhow::Result<()> {
 
         for result in rdr.records() {
             let rec = result?;
-            let re: f64 = rec.get(1).unwrap_or("0").parse().unwrap_or(0.0);
-            let im: f64 = rec.get(2).unwrap_or("0").parse().unwrap_or(0.0);
+            let re: f64 = csv_field(&rec, 1).map_err(anyhow::Error::msg)?;
+            let im: f64 = csv_field(&rec, 2).map_err(anyhow::Error::msg)?;
             cd_coeffs.push((re, im));
         }
 

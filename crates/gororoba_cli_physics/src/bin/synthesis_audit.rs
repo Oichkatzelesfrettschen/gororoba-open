@@ -13,6 +13,7 @@
 //! Reference: Synthesis hypotheses S1 and S2 from hypothesis_synthesis_2026.md.
 
 use clap::Parser;
+use data_core::parse::csv_field;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -58,11 +59,11 @@ fn load_valid_bins(
 
     for result in rdr.records() {
         let rec = result?;
-        let nc: usize = rec.get(n_idx).unwrap_or("0").parse().unwrap_or(0);
+        let nc: usize = csv_field(&rec, n_idx).map_err(anyhow::Error::msg)?;
         if nc >= min_per_bin {
-            x.push(rec.get(x_idx).unwrap_or("0").parse::<f64>().unwrap_or(0.0));
-            delta.push(rec.get(d_idx).unwrap_or("0").parse::<f64>().unwrap_or(0.0));
-            err.push(rec.get(e_idx).unwrap_or("0").parse::<f64>().unwrap_or(0.0));
+            x.push(csv_field(&rec, x_idx).map_err(anyhow::Error::msg)?);
+            delta.push(csv_field(&rec, d_idx).map_err(anyhow::Error::msg)?);
+            err.push(csv_field(&rec, e_idx).map_err(anyhow::Error::msg)?);
         }
     }
 
@@ -106,8 +107,8 @@ fn main() -> anyhow::Result<()> {
 
     for result in rdr.records() {
         let rec = result?;
-        let re: f64 = rec.get(1).unwrap_or("0").parse().unwrap_or(0.0);
-        let im: f64 = rec.get(2).unwrap_or("0").parse().unwrap_or(0.0);
+        let re: f64 = csv_field(&rec, 1).map_err(anyhow::Error::msg)?;
+        let im: f64 = csv_field(&rec, 2).map_err(anyhow::Error::msg)?;
         cd_coeffs.push((re, im));
     }
 

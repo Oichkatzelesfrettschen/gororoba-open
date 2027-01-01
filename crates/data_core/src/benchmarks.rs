@@ -100,10 +100,10 @@ pub fn synthetic_gwtc_csv(n: usize) -> String {
 /// Generate synthetic Pantheon-like .dat with `n` rows.
 pub fn synthetic_pantheon_dat(n: usize) -> String {
     let mut buf = String::with_capacity(n * 120);
-    buf.push_str("CID zHD zHDERR m_b_corr m_b_corr_err_DIAG\n");
+    buf.push_str("CID zHD zHDERR m_b_corr m_b_corr_err_DIAG IDSURVEY IS_CALIBRATOR\n");
     for i in 0..n {
         buf.push_str(&format!(
-            "SN{:05} {:.4} 0.0010 {:.4} 0.15\n",
+            "SN{:05} {:.4} 0.0010 {:.4} 0.15 1 0\n",
             i,
             0.01 + i as f64 * 0.001,
             20.0 + 5.0 * (0.01 + i as f64 * 0.001).log10()

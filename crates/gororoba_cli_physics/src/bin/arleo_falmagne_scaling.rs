@@ -592,15 +592,18 @@ fn run_pt_sweep(data_dir: &str, n_gl: usize) {
         let mut data = Vec::new();
         for &t in tables {
             let path = alice_dir.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    data.push(RaaDataPoint {
-                        pt: p.pt,
-                        raa: p.raa,
-                        stat_err: p.stat_err,
-                        syst_err: p.syst_err_up,
-                    });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        data.push(RaaDataPoint {
+                            pt: p.pt,
+                            raa: p.raa,
+                            stat_err: p.stat_err,
+                            syst_err: p.syst_err_up,
+                        });
+                    }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         all_raa.push((*c_lo, *c_hi, data));
@@ -715,14 +718,20 @@ fn run_ecc_compare(data_dir: &str, pt_min: f64, n_gl: usize) {
                 let v2_path = v2_dir.join(cms_v2_tables[v2_table_idx - 1].filename);
                 let v2_data = match hic_raa::parse_v2_csv(&v2_path) {
                     Ok(d) => d,
-                    Err(_) => continue,
+                    Err(e) => {
+                        eprintln!("  [skip] {e}");
+                        continue;
+                    }
                 };
 
                 let raa_table = (c_lo * 20.0) as usize + 1;
                 let raa_path = alice_dir.join(format!("table_{}.csv", raa_table));
                 let raa_pts = match hic_raa::parse_raa_csv(&raa_path) {
                     Ok(d) => d,
-                    Err(_) => continue,
+                    Err(e) => {
+                        eprintln!("  [skip] {e}");
+                        continue;
+                    }
                 };
 
                 let raa_filtered: Vec<_> = raa_pts.iter().filter(|p| p.pt >= pt_min).collect();
@@ -888,17 +897,20 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let mut all_data = Vec::new();
         for &t in tables {
             let path = alice_dir.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    if p.pt >= pt_min {
-                        all_data.push(RaaDataPoint {
-                            pt: p.pt,
-                            raa: p.raa,
-                            stat_err: p.stat_err,
-                            syst_err: p.syst_err_up,
-                        });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        if p.pt >= pt_min {
+                            all_data.push(RaaDataPoint {
+                                pt: p.pt,
+                                raa: p.raa,
+                                stat_err: p.stat_err,
+                                syst_err: p.syst_err_up,
+                            });
+                        }
                     }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         if all_data.is_empty() {
@@ -944,7 +956,10 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let path = xexe_dir.join(format!("alice_xexe_raa_table{}.csv", table_idx));
         let raa_data = match hic_raa::parse_raa_csv(&path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
         let fit_data: Vec<RaaDataPoint> = raa_data
             .iter()
@@ -1023,14 +1038,20 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let v2_path = v2_dir.join(cms_v2_tables[v2_table_idx - 1].filename);
         let v2_data = match hic_raa::parse_v2_csv(&v2_path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
 
         let raa_table = (*c_lo * 20.0) as usize + 1;
         let raa_path = alice_dir.join(format!("table_{}.csv", raa_table));
         let raa_pts = match hic_raa::parse_raa_csv(&raa_path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
 
         let raa_filtered: Vec<_> = raa_pts.iter().filter(|p| p.pt >= pt_min).collect();
@@ -1042,11 +1063,14 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let raa_vals: Vec<f64> = raa_filtered.iter().map(|p| p.raa).collect();
         let slopes = log_derivative_raa(&raa_pt, &raa_vals);
 
-        let ecc = bins
+        let Some(bin) = bins
             .iter()
             .find(|b| (b.cent_lo - c_lo).abs() < 0.01 && (b.cent_hi - c_hi).abs() < 0.01)
-            .map(|b| b.eccentricity)
-            .unwrap_or(0.2);
+        else {
+            eprintln!("  [skip] no eccentricity for {c_lo}-{c_hi}");
+            continue;
+        };
+        let ecc = bin.eccentricity;
 
         for (i, slope) in slopes.iter().enumerate() {
             if slope.is_nan() || i >= raa_pt.len() {
@@ -1214,7 +1238,10 @@ fn run_full(
         let v2_path = v2_dir.join(cms_v2_tables[v2_table_idx - 1].filename);
         let v2_data = match hic_raa::parse_v2_csv(&v2_path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
 
         // Load R_AA for same centrality to compute d(ln R_AA)/d(ln pT)
@@ -1222,7 +1249,10 @@ fn run_full(
         let raa_path = alice_dir_full.join(format!("table_{}.csv", raa_table));
         let raa_pts = match hic_raa::parse_raa_csv(&raa_path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
 
         // Filter to pT >= pt_min
@@ -1236,11 +1266,14 @@ fn run_full(
         let slopes = log_derivative_raa(&raa_pt, &raa_vals);
 
         // Get eccentricity from Glauber
-        let ecc = bins_full
+        let Some(bin) = bins_full
             .iter()
             .find(|b| (b.cent_lo - c_lo).abs() < 0.01 && (b.cent_hi - c_hi).abs() < 0.01)
-            .map(|b| b.eccentricity)
-            .unwrap_or(0.2);
+        else {
+            eprintln!("  [skip] no eccentricity for {c_lo}-{c_hi}");
+            continue;
+        };
+        let ecc = bin.eccentricity;
 
         // Match v2 data to R_AA pT bins
         for (i, slope) in slopes.iter().enumerate() {
@@ -1310,17 +1343,20 @@ fn run_full(
         let mut all_data = Vec::new();
         for &t in tables {
             let path = alice_dir_ms.join(format!("table_{}.csv", t));
-            if let Ok(pts) = hic_raa::parse_raa_csv(&path) {
-                for p in pts {
-                    if p.pt >= pt_min {
-                        all_data.push(RaaDataPoint {
-                            pt: p.pt,
-                            raa: p.raa,
-                            stat_err: p.stat_err,
-                            syst_err: p.syst_err_up,
-                        });
+            match hic_raa::parse_raa_csv(&path) {
+                Ok(pts) => {
+                    for p in pts {
+                        if p.pt >= pt_min {
+                            all_data.push(RaaDataPoint {
+                                pt: p.pt,
+                                raa: p.raa,
+                                stat_err: p.stat_err,
+                                syst_err: p.syst_err_up,
+                            });
+                        }
                     }
                 }
+                Err(e) => eprintln!("  [skip] {e}"),
             }
         }
         if all_data.is_empty() {
@@ -1371,7 +1407,10 @@ fn run_full(
         let path = xexe_dir.join(format!("alice_xexe_raa_table{}.csv", table_idx));
         let raa_data = match hic_raa::parse_raa_csv(&path) {
             Ok(d) => d,
-            Err(_) => continue,
+            Err(e) => {
+                eprintln!("  [skip] {e}");
+                continue;
+            }
         };
         let fit_data: Vec<RaaDataPoint> = raa_data
             .iter()

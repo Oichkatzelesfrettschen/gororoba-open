@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 359
+event_count = 360
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7619,4 +7619,23 @@ actor = "registry-review"
 reason = "The test behind the claim had no null."
 transition_timestamp = "2027-01-01T04:19:35Z"
 transition_spec_sha256 = "c036ef1f3cded6e5269548c788a4a096d95da52a8da1edb6932a46a920ba9aa9"
+successors = []
+
+[[transition]]
+event_id = 360
+transition_key = "c-846-v2-read-from-the-wrong-column"
+source_claim_id = "C-846"
+expected_prior_status = "Refuted"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Repeat the fit with v2 read from the column of v2. Observed: beta = -0.481 +- 0.004 for pT above 5 GeV, 0.796 above 6 and 0.607 above 10, with chi2/ndf of 44 or more."
+rationale = "The refutation rests on beta = 0.021. That run read the statistical error of each CMS point as v2, and pT as the mean of pT and v2. The corrected value follows the cut and the weights, and the program does not do the fit of the source."
+unresolved_assumptions = ["The source fits CMS R_AA at pT above about 10 GeV, leaves the class 0-5% out and averages the eccentricity over directional paths. No run here does that."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "The run behind the refutation read the wrong columns."
+transition_timestamp = "2027-01-01T04:57:52Z"
+transition_spec_sha256 = "9a2746c59ad74351add75b05b8438d7af2b0a64987416e460137ca60a54c381b"
 successors = []

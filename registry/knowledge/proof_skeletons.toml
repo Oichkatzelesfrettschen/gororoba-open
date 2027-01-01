@@ -28003,16 +28003,16 @@ theorem_label = "C-846"
 claim_id = "C-846"
 assumptions = ["Hadron v2/eccentricity vs d(ln R_AA)/d(ln pT) linear relation yields beta_hadrons = 0.94 +/- 0.15."]
 obligations = ["Establish evidence-backed status for C-846."]
-derivation_steps = ["Sprint 69: FALSIFIED", "v2 relation fitted with 36 matched data points", "Result: beta_hadrons=0.021 +/- 0.006, R^2=-0.94", "R^2 < 0 means the linear model is worse than a constant", "The v2/eccentricity vs d(ln R_AA)/d(ln pT) relation does not hold in current data/matching procedure", "Possible causes: pT bin matching window too wide, Glauber eccentricity systematic bias at peripheral centralities", "Legacy status token: Falsified"]
-decision_rule = "Sprint 69: FALSIFIED. v2 relation fitted with 36 matched data points. Result: beta_hadrons=0.021 +/- 0.006, R^2=-0.94. R^2 < 0 means the linear model is worse than a constant. The v2/eccentricity vs d(ln R_AA)/d(ln pT) relation does not hold in current data/matching procedure. Possible causes: pT bin matching window too wide, Glauber eccentricity systematic bias at peripheral centralities. | Legacy status token: Falsified"
-conclusion = "REFUTED: Refuted"
+derivation_steps = ["beta = 0.021 +- 0.006 came from the statistical errors of v2, read as v2", "With the columns read by name the same command gives -0.481 above 5 GeV, 0.796 above 6 and 0.607 above 10", "The source makes another fit", "See data/output/audit/claims-without-tests/README.txt"]
+decision_rule = "beta = 0.021 +- 0.006 came from the statistical errors of v2, read as v2. With the columns read by name the same command gives -0.481 above 5 GeV, 0.796 above 6 and 0.607 above 10. The source makes another fit. See data/output/audit/claims-without-tests/README.txt."
+conclusion = "PROVISIONAL: Provisional"
 source_uid = "C-846"
 source_registry = "registry/canonical/control_plane.sqlite3"
 source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-846"]
-evidence_refs = ["crates/qgp_scaling/src/v2_relation.rs", "data/matching", "v2/eccentricity", "v2_relation.rs"]
+evidence_refs = ["README.txt", "crates/qgp_scaling/src/v2_relation.rs", "data/output/audit/claims-without-tests/README.txt", "v2_relation.rs"]
 
 [[skeleton]]
 id = "PRS-01557"
@@ -29569,8 +29569,8 @@ theorem_label = "C-936"
 claim_id = "C-936"
 assumptions = ["The Arleo-Falmagne path-length exponent beta extracted from density scaling (epsilon_bar = K * rho * L^beta) and from azimuthal anisotropy (v2/epsilon = (beta/2) * d(ln R_AA)/d(ln pT)) are statistically consistent (z-score < 2), confirming universality of the path-length dependence across independent observables."]
 obligations = ["Establish evidence-backed status for C-936."]
-derivation_steps = ["Phase A1 complete", "CrossValidate subcommand implemented", "Awaiting execution against real ALICE+CMS data", "Legacy status token: Pending", "ADJUDICATED 2026-08-06 by the claim falsification fleet: status Refuted, fleet finding refuted", "DURABLE CHECK that would decide this claim: cargo run --release -p gororoba_cli_physics --bin arleo-falmagne-scaling -- cross-validate --pt-min 5.0, asserting z < 2 AND that the centrality pairing is exact (v2 bin == R_AA bin) AND that CMS systematic uncertainty propagates into beta_azimuthal_err", "Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"]
-decision_rule = "Phase A1 complete. CrossValidate subcommand implemented. Awaiting execution against real ALICE+CMS data. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Refuted, fleet finding refuted. DURABLE CHECK that would decide this claim: cargo run --release -p gororoba_cli_physics --bin arleo-falmagne-scaling -- cross-validate --pt-min 5.0, asserting z < 2 AND that the centrality pairing is exact (v2 bin == R_AA bin) AND that CMS systematic uncertainty propagates into beta_azimuthal_err. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
+derivation_steps = ["CORRECTION: beta_azimuthal = 0.0214 and z = 27.9 below came from the statistical errors of v2, read as v2", "With v2 itself z = 74.6 above 5 GeV and 14.6 above 10, so the claim stays Refuted", "See data/output/audit/claims-without-tests/README.txt", "Phase A1 complete", "CrossValidate subcommand implemented", "Awaiting execution against real ALICE+CMS data", "Legacy status token: Pending", "ADJUDICATED 2026-08-06 by the claim falsification fleet: status Refuted, fleet finding refuted"]
+decision_rule = "CORRECTION: beta_azimuthal = 0.0214 and z = 27.9 below came from the statistical errors of v2, read as v2. With v2 itself z = 74.6 above 5 GeV and 14.6 above 10, so the claim stays Refuted. See data/output/audit/claims-without-tests/README.txt. | Phase A1 complete. CrossValidate subcommand implemented. Awaiting execution against real ALICE+CMS data. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Refuted, fleet finding refuted. DURABLE CHECK that would decide this claim: cargo run --release -p gororoba_cli_physics --bin arleo-falmagne-scaling -- cross-validate --pt-min 5.0, asserting z < 2 AND that the centrality pairing is exact (v2 bin == R_AA bin) AND that CMS systematic uncertainty propagates into beta_azimuthal_err. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
 conclusion = "REFUTED: Refuted"
 source_uid = "C-936"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -29578,7 +29578,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-936"]
-evidence_refs = ["arleo_falmagne_scaling.rs", "claim-falsification-fleet-i-qgp.toml", "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"]
+evidence_refs = ["README.txt", "arleo_falmagne_scaling.rs", "claim-falsification-fleet-i-qgp.toml", "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml", "data/output/audit/claims-without-tests/README.txt"]
 
 [[skeleton]]
 id = "PRS-01644"
@@ -29587,8 +29587,8 @@ theorem_label = "C-937"
 claim_id = "C-937"
 assumptions = ["The path-length exponent beta extracted from the v2/eccentricity relation is robust under replacement of optical Glauber eccentricity with MC Glauber epsilon_2{2}: |delta_beta| < 0.2 between the two eccentricity models for Pb-Pb 5.02 TeV centralities 0-50%."]
 obligations = ["Establish evidence-backed status for C-937."]
-derivation_steps = ["Phase A1 complete", "EccCompare subcommand implemented with optical Glauber and MC eps_2{2} from PRC 93 (2016)", "Awaiting execution against real data", "Legacy status token: Pending", "ADJUDICATED 2026-08-06 by the claim falsification fleet: status Closed/Source-Insufficient, fleet finding partially_confirmed", "DURABLE CHECK that would decide this claim: ecc-compare --pt-min 5.0 asserting", "delta_beta", "< 0.2, GATED on a provenance edge citing the publication reporting epsilon_2{2} = 0.029 for 0-5% Pb-Pb 5.02 TeV"]
-decision_rule = "Phase A1 complete. EccCompare subcommand implemented with optical Glauber and MC eps_2{2} from PRC 93 (2016). Awaiting execution against real data. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Closed/Source-Insufficient, fleet finding partially_confirmed. DURABLE CHECK that would decide this claim: ecc-compare --pt-min 5.0 asserting |delta_beta| < 0.2, GATED on a provenance edge citing the publication reporting epsilon_2{2} = 0.029 for 0-5% Pb-Pb 5.02 TeV; absent that citation the comparison is not the one the claim describes. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
+derivation_steps = ["CORRECTION:", "delta_beta", "= 0.016 in the retained finding came from the statistical errors of v2, read as v2", "With v2 itself it is 0.37 above 5 GeV and 0.47 above 10, over the limit of 0.2", "The table of epsilon_2{2} still has no source, so the status stays", "See data/output/audit/claims-without-tests/README.txt", "Phase A1 complete", "EccCompare subcommand implemented with optical Glauber and MC eps_2{2} from PRC 93 (2016)"]
+decision_rule = "CORRECTION: |delta_beta| = 0.016 in the retained finding came from the statistical errors of v2, read as v2. With v2 itself it is 0.37 above 5 GeV and 0.47 above 10, over the limit of 0.2. The table of epsilon_2{2} still has no source, so the status stays. See data/output/audit/claims-without-tests/README.txt. | Phase A1 complete. EccCompare subcommand implemented with optical Glauber and MC eps_2{2} from PRC 93 (2016). Awaiting execution against real data. | Legacy status token: Pending | ADJUDICATED 2026-08-06 by the claim falsification fleet: status Closed/Source-Insufficient, fleet finding partially_confirmed. DURABLE CHECK that would decide this claim: ecc-compare --pt-min 5.0 asserting |delta_beta| < 0.2, GATED on a provenance edge citing the publication reporting epsilon_2{2} = 0.029 for 0-5% Pb-Pb 5.02 TeV; absent that citation the comparison is not the one the claim describes. Retained finding: data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"
 conclusion = "CLOSED_SOURCE_INSUFFICIENT: Closed/Source-Insufficient"
 source_uid = "C-937"
 source_registry = "registry/canonical/control_plane.sqlite3"
@@ -29596,7 +29596,7 @@ source_path = "registry/canonical/control_plane.sqlite3"
 line_start = 0
 line_end = 0
 claim_refs = ["C-937"]
-evidence_refs = ["Closed/Source-Insufficient", "arleo_falmagne_scaling.rs", "claim-falsification-fleet-i-qgp.toml", "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml"]
+evidence_refs = ["Closed/Source-Insufficient", "README.txt", "arleo_falmagne_scaling.rs", "claim-falsification-fleet-i-qgp.toml", "crates/gororoba_cli_physics/src/bin/arleo_falmagne_scaling.rs", "data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml", "data/output/audit/claims-without-tests/README.txt"]
 
 [[skeleton]]
 id = "PRS-01645"
