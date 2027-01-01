@@ -20,7 +20,9 @@ fn toml_files(dir: &Path, out: &mut Vec<PathBuf>) {
 fn is_identity_path(value: &str) -> bool {
     !value.starts_with('/')
         && !value.contains('\\')
-        && value.split('/').all(|part| !part.is_empty() && part != "." && part != "..")
+        && value
+            .split('/')
+            .all(|part| !part.is_empty() && part != "." && part != "..")
         && (value.ends_with(".md") || value.ends_with(".csv"))
 }
 
@@ -78,7 +80,11 @@ fn every_source_markdown_is_an_identity_path() {
         violations(&registry, &mut found, &mut count);
         assert!(found.is_empty(), "{}: {found:?}", file.display());
         let repeated = repeated_documents(&registry);
-        assert!(repeated.is_empty(), "{}: repeated {repeated:?}", file.display());
+        assert!(
+            repeated.is_empty(),
+            "{}: repeated {repeated:?}",
+            file.display()
+        );
     }
     assert!(count > 100, "the scan read {count} fields");
 }

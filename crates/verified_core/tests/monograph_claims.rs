@@ -35,8 +35,10 @@ fn citations(text: &str) -> Vec<(String, Option<String>)> {
         if prose[..start].ends_with(|c: char| c.is_alphanumeric()) {
             continue;
         }
-        let digits: String =
-            prose[start + 2..].chars().take_while(char::is_ascii_digit).collect();
+        let digits: String = prose[start + 2..]
+            .chars()
+            .take_while(char::is_ascii_digit)
+            .collect();
         if digits.is_empty() {
             continue;
         }
@@ -85,7 +87,10 @@ fn a_citation_without_a_status_is_reported() {
     let text = "//! C-925 (Refuted) and C-010\n//! (Closed/Negative-Result), then C-3 alone.\n";
     let expected = [
         ("C-925".to_owned(), Some("Refuted".to_owned())),
-        ("C-010".to_owned(), Some("Closed/Negative-Result".to_owned())),
+        (
+            "C-010".to_owned(),
+            Some("Closed/Negative-Result".to_owned()),
+        ),
         ("C-3".to_owned(), None),
     ];
     assert_eq!(citations(text), expected);
@@ -160,7 +165,11 @@ fn exchange_of_one_unit_closes_the_octavian_units() {
             for signs in 0..16 {
                 let mut unit = [0; 8];
                 for (bit, &index) in support.iter().enumerate() {
-                    let index = if exchange && index < 2 { 1 - index } else { index };
+                    let index = if exchange && index < 2 {
+                        1 - index
+                    } else {
+                        index
+                    };
                     unit[index] = if signs >> bit & 1 == 1 { -1 } else { 1 };
                 }
                 set.insert(unit);

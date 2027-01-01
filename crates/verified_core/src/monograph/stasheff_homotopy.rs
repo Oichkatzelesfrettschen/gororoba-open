@@ -15,9 +15,9 @@
 //! of $m_2$ to associate. With $m_1 = 0$ the relations force $m_2$ to associate. So an
 //! octonion or a sedenion product with $m_1 = 0$ is no $A_\infty$ algebra, whatever $m_3$ is.
 //!
-//! The Teichmuller identity
+//! Write $(a,b,c) = (ab)c - a(bc)$ for the associator. The Teichmuller identity
 //!
-//! $$a[b,c,d] + [a,b,c]d = [ab,c,d] - [a,bc,d] + [a,b,cd]$$
+//! $$a(b,c,d) + (a,b,c)d = (ab,c,d) - (a,bc,d) + (a,b,cd)$$
 //!
 //! holds in every algebra with a bilinear product. It separates no level of the tower.
 //!
