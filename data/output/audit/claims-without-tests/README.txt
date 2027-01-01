@@ -125,10 +125,10 @@ series makes the p-value too small.
 
 C-846, the exponent of the path length from v2
 
-The CMS tables of v2 (HEPData, INSPIRE ins1511868) list points: pT, v2, stat +, stat -, sys +, sys -. parse_v2_csv looked
-for bin edges in the header, found none and fell back to a layout by position. It read v2 as the upper edge of the bin, the
-statistical error as v2, and its negative as the error. At 1.1 GeV and 10 to 20 percent that is 0.0001 for 0.0945. The
-columns are found by name now, and a table without them is an error.
+The CMS tables of v2 (HEPData, INSPIRE ins1511868) list points: pT, v2, stat +, stat -, sys +, sys -. parse_v2_csv
+looked for bin edges in the header, found none and fell back to a layout by position. It read v2 as the upper edge of
+the bin, the statistical error as v2, and its negative as the error. At 1.1 GeV and 10 to 20 percent that is 0.0001 for
+0.0945. The columns are found by name now, and a table without them is an error.
 
 beta of v2 / e = (beta / 2) d ln R_AA / d ln pT from arleo-falmagne-scaling, optical eccentricity, through the origin:
 
@@ -138,20 +138,20 @@ beta of v2 / e = (beta / 2) d ln R_AA / d ln pT from arleo-falmagne-scaling, opt
   8 GeV                         0.694 +- 0.004
   10 GeV                        0.607 +- 0.005       44
 
-The former value is the evidence that refuted C-846. Prediction, written before the corrected run: beta between 0.3 and 2. It
-failed at 5 GeV. R_AA has its minimum near 6 to 7 GeV, so the slope at 5.5 GeV is negative in each centrality class while v2
-is positive, and the fit weights by the statistical error of v2 alone, which is smallest there. Both are needed: the same 30
-points give 0.268 without weights and 0.273 with the systematic error included. The other cuts show the size of the effect
-and choose no cut. An independent Python fit of the same tables gives -0.4813 too.
+The former value is the evidence that refuted C-846. Prediction, written before the corrected run: beta between 0.3 and
+2. It failed at 5 GeV. R_AA has its minimum near 6 to 7 GeV, so the slope at 5.5 GeV is negative in each of the six
+classes used while v2 is positive, and the fit weights by the statistical error of v2 alone, which is smallest there.
+Both are needed: the same 30 points give 0.268 without weights and 0.273 with the systematic error included. The other
+cuts show the size of the effect and choose no cut. An independent Python fit of the same tables gives -0.4813 too.
 
-The corrected values do not decide the claim either. Arleo and Falmagne (arXiv:2411.13258, arXiv:2212.01324) fit R_AA of CMS,
-use pT above about 10 GeV, leave the class 0-5 percent out and average the eccentricity over directional paths. The program takes
-differences between coarse ALICE bins, pairs the class 10-20 percent with 10-15, keeps 0-5 percent and uses spatial moments.
-C-846 is Provisional.
+The corrected values do not decide the claim either, though 0.796 at 6 GeV lies within 0.94 +- 0.15. Arleo and Falmagne
+(arXiv:2411.13258, arXiv:2212.01324) fit R_AA of CMS, use pT above about 10 GeV, leave the class 0-5 percent out and
+average the eccentricity over directional paths. The program takes differences between coarse ALICE bins, pairs the
+class 10-20 percent with 10-15, keeps 0-5 percent and uses spatial moments. C-846 is Provisional.
 
-C-936 compares beta with the one from the densities: z was 27.9, and is 74.6 above 5 GeV and 14.6 above 10. It stays Refuted.
-C-937 asks that two tables of eccentricity give beta within 0.2: the difference was 0.016, and is 0.37 above 5 GeV and 0.47
-above 10. One of the tables has no source, so its status stays; the limit is not met.
+C-936 compares beta with the one from the densities: z was 27.9, and is 74.6 above 5 GeV and 14.6 above 10. It stays
+Refuted. C-937 asks that two tables of eccentricity give beta within 0.2: the difference was 0.016, and is 0.37 above 5
+GeV and 0.47 above 10. One of the tables has no source, so its status stays; the limit is not met.
 
-data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml explains 0.021 by the power law and the pairing of classes. It
-stays as written; the wrong column is the cause.
+data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml explains 0.021 by the power law and the pairing of
+classes. It stays as written; the wrong column is the cause.

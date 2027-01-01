@@ -1063,11 +1063,14 @@ fn run_cross_validate(data_dir: &str, pt_min: f64, n_gl: usize) {
         let raa_vals: Vec<f64> = raa_filtered.iter().map(|p| p.raa).collect();
         let slopes = log_derivative_raa(&raa_pt, &raa_vals);
 
-        let ecc = bins
+        let Some(bin) = bins
             .iter()
             .find(|b| (b.cent_lo - c_lo).abs() < 0.01 && (b.cent_hi - c_hi).abs() < 0.01)
-            .map(|b| b.eccentricity)
-            .unwrap_or(0.2);
+        else {
+            eprintln!("  [skip] no eccentricity for {c_lo}-{c_hi}");
+            continue;
+        };
+        let ecc = bin.eccentricity;
 
         for (i, slope) in slopes.iter().enumerate() {
             if slope.is_nan() || i >= raa_pt.len() {
@@ -1263,11 +1266,14 @@ fn run_full(
         let slopes = log_derivative_raa(&raa_pt, &raa_vals);
 
         // Get eccentricity from Glauber
-        let ecc = bins_full
+        let Some(bin) = bins_full
             .iter()
             .find(|b| (b.cent_lo - c_lo).abs() < 0.01 && (b.cent_hi - c_hi).abs() < 0.01)
-            .map(|b| b.eccentricity)
-            .unwrap_or(0.2);
+        else {
+            eprintln!("  [skip] no eccentricity for {c_lo}-{c_hi}");
+            continue;
+        };
+        let ecc = bin.eccentricity;
 
         // Match v2 data to R_AA pT bins
         for (i, slope) in slopes.iter().enumerate() {
