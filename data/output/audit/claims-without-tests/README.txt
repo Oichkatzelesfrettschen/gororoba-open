@@ -93,3 +93,25 @@ casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a sec
 factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
 C-756 states the sign of that energy and a ratio of two of them, which the factor leaves. C-749 named a bound of 1 percent of
 the ideal energy that no test held; it states the value now.
+
+C-438, ultrametric hierarchy of repeating fast radio bursts
+
+analyze_temporal_cascade shuffled the burst times and sorted them again, so each of its 200 null draws held the data, seen
+through one other sample of triples. The former table of frb-cascades holds two p-values alone: 1/201 for 15 sources and 1
+for 25. Its input had two more faults. CHIME lists the sub-bursts of an event as rows that share one fluence, and each row
+counted as a burst: 1170 rows are 875 events. And 120 rows without a fluence counted as 1.0.
+
+The null permutes the fluences against the waiting times now, with the sample of triples held fixed. frb-cascades keeps the
+first sub-burst of each event and gives no point to a burst without a fluence. Prediction, written before the run: at most 3
+sources below 0.05, where chance gives 1.7 of 34.
+
+  rows                          sources   p < 0.05
+  one per event                      34          1   (FRB20220912A, 0.040)
+  sub-bursts kept                    40          3
+
+The program passes the claim when more than 10 percent of the sources do. C-438 is Refuted. C-438-permuted-fluence.csv holds
+the table of the first row, from the catalog with sha256
+5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48.
+
+Of 200 synthetic sources without a link 2 to 20 fall below 0.05, and 20 of 20 with two planted clusters do. A first form of
+that second test planted fluences that follow the waiting time on a line; the fraction does not see those.
