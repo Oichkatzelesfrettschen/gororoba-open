@@ -161,8 +161,8 @@ pub struct GapOrder {
 /// Test the order of the gaps between bursts against random orders of the same gaps.
 ///
 /// On a line the merge heights of single linkage are the gaps, so a null that keeps the gaps reads their order alone. A
-/// renewal process gives a p-value that holds its level, and equal gaps or few bursts a larger one. Runs of short gaps give a small one, whether a cascade or a change of the
-/// burst rate makes them, so a small p-value does not name a hierarchy.
+/// renewal process gives a p-value that holds its level, and equal gaps or few bursts a larger one. Runs of short gaps give
+/// a small one, whether a cascade or a change of the burst rate makes them, so a small p-value does not name a hierarchy.
 pub fn gap_order_test(
     timestamps: &[f64],
     n_triples: usize,
@@ -468,19 +468,30 @@ mod tests {
     }
 
     /// Each level of a binary cascade scales all the gaps below it.
+    /// 2^levels gaps whose scales split in two at each level.
+    fn cascade_gaps(rng: &mut ChaCha8Rng, levels: u32) -> Vec<f64> {
+        let mut log_gaps = vec![0.0_f64; 1 << levels];
+        for level in 1..=levels {
+            for block in log_gaps.chunks_mut(1 << (levels - level)) {
+                let step = if rng.random_bool(0.5) { 1.0 } else { -1.0 };
+                block.iter_mut().for_each(|gap| *gap += step);
+            }
+        }
+        log_gaps.into_iter().map(f64::exp).collect()
+    }
+
     #[test]
     fn test_gap_order_sees_a_cascade() {
-        let rate = gap_order_rate(|rng| {
-            let mut log_gaps = vec![0.0_f64; 64];
-            for level in 1..=6 {
-                for block in log_gaps.chunks_mut(64 >> level) {
-                    let step = if rng.random_bool(0.5) { 1.0 } else { -1.0 };
-                    block.iter_mut().for_each(|gap| *gap += step);
-                }
-            }
-            log_gaps.into_iter().map(f64::exp).collect()
-        });
+        let rate = gap_order_rate(|rng| cascade_gaps(rng, 6));
         assert!(rate >= 50, "{rate} of 100");
+    }
+
+    /// Seventeen bursts hide most cascades, so a large p-value of a short source says little.
+    #[test]
+    fn test_gap_order_misses_most_cascades_of_a_short_source() {
+        let rate = gap_order_rate(|rng| cascade_gaps(rng, 4));
+        println!("cascades seen with 17 bursts: {rate} of 100");
+        assert!(rate < 50, "{rate} of 100");
     }
 
     /// One change of the burst rate is seen as well, so the test does not tell it from a cascade.
