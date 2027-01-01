@@ -99,6 +99,18 @@ mod tests {
     }
 
     #[test]
+    fn verified_boundary_takes_the_spin_as_a_length() {
+        let mut spin = [0.0; 32];
+        spin[0] = 1.8;
+        let verified = pathion_shadow_boundary_verified(2.0, &spin, 21);
+        let expected = pathion_shadow_boundary(2.0, 0.9, 21);
+        assert_eq!(verified.len(), expected.len());
+        for ((point, _), other) in verified.iter().zip(&expected) {
+            assert!((point.alpha - other.alpha).abs() < 1e-9);
+        }
+    }
+
+    #[test]
     fn schwarzschild_shadow_is_circle() {
         // For a=0, the shadow should be approximately circular with
         // radius = 3*sqrt(3)*M ~ 5.196*M

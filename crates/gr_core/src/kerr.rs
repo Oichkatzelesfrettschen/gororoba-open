@@ -1014,14 +1014,15 @@ mod tests {
     /// The metric gives a photon the norm zero on its whole way, also off the equator.
     #[test]
     fn test_photon_off_the_equator_stays_null() {
-        for e in [1.0, 2.0] {
-            check_null_norm(e);
+        // With alpha = 0.3 the ray passes within 0.2 rad of the axis.
+        for (e, alpha) in [(1.0, 3.0), (2.0, 3.0), (1.0, 0.3)] {
+            check_null_norm(e, alpha);
         }
     }
 
-    fn check_null_norm(e: f64) {
+    fn check_null_norm(e: f64, alpha: f64) {
         let (a, r0, theta0) = (0.9, 20.0, PI / 4.0);
-        let (alpha, beta) = (3.0, 2.0);
+        let beta = 2.0;
         let l = -alpha * theta0.sin() * e;
         let q = (beta * beta + theta0.cos().powi(2) * (alpha * alpha - a * a)) * e * e;
         let radial = (e * (r0 * r0 + a * a) - a * l).powi(2)
@@ -1041,7 +1042,7 @@ mod tests {
         };
         let traced = trace_null_geodesic(a, e, l, q, r0, theta0, 0.8 / e, -1.0, 1.0, 40);
         let kerr = Kerr::new(1.0, a);
-        let mut last = 0.0;
+        let (mut last, mut nearest_axis) = (0.0, f64::INFINITY);
         for (i, &lam) in traced.lam.iter().enumerate() {
             let h = (lam - last) / 400.0;
             last = lam;
@@ -1058,6 +1059,7 @@ mod tests {
             if y[1] < event_horizon_radius(a) + 0.3 {
                 break;
             }
+            nearest_axis = nearest_axis.min(y[2].sin().abs());
             assert_relative_eq!(traced.r[i], y[1], epsilon = 1e-5);
             assert_relative_eq!(traced.theta[i], y[2], epsilon = 1e-6);
             // The velocities belong to the Mino time, so they carry a factor Sigma.
@@ -1078,6 +1080,10 @@ mod tests {
             );
         }
         assert!((y[2] - theta0).abs() > 0.5, "the photon moves in theta");
+        assert!(
+            alpha > 1.0 || nearest_axis < 0.2,
+            "sin(theta) stays above {nearest_axis}"
+        );
     }
 
     /// A ray that grazes the axis falls in, and an observer on the axis sees a circle.
