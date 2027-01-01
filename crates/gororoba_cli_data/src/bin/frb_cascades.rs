@@ -12,7 +12,8 @@
 //! 3. Estimate Hurst exponent (persistence in temporal correlations)
 //! 4. Build distance matrix in (log_dt, log_energy) space
 //! 5. Run ultrametric fraction test against permuted fluences
-//! 6. Report per-source and aggregate results
+//! 6. Test the order of the gaps against random orders
+//! 7. Report per-source and aggregate results
 //!
 //! # Usage
 //!
@@ -24,7 +25,10 @@ use clap::Parser;
 use std::{collections::HashSet, path::PathBuf};
 
 use data_core::catalogs::chime::{extract_repeaters, parse_chime_csv};
-use stats_core::{claims_gates::Verdict, ultrametric::temporal::analyze_temporal_cascade};
+use stats_core::{
+    claims_gates::Verdict,
+    ultrametric::temporal::{analyze_temporal_cascade, gap_order_test},
+};
 
 #[derive(Parser)]
 #[command(name = "frb-cascades")]
@@ -122,12 +126,16 @@ fn main() {
         "p_value",
         "verdict",
         "n_with_fluence",
+        "gap_order_fraction",
+        "gap_order_null_mean",
+        "gap_order_p_value",
     ])
     .unwrap();
 
     let mut n_pass = 0;
     let mut n_fail = 0;
     let mut n_analyzed = 0;
+    let mut n_gap_order = 0;
 
     for (source_id, bursts) in &qualified {
         let timestamps: Vec<f64> = bursts.iter().map(|b| b.mjd_400).collect();
@@ -148,6 +156,9 @@ fn main() {
             42,
         );
 
+        let gap_order = gap_order_test(&timestamps, cli.n_triples, cli.n_permutations, 42);
+        n_gap_order += usize::from(gap_order.p_value <= 0.05);
+
         let wt = &result.waiting_time_stats;
 
         wtr.write_record([
@@ -163,6 +174,9 @@ fn main() {
             &format!("{:.4}", result.p_value),
             &format!("{:?}", result.verdict),
             &result.n_points.to_string(),
+            &format!("{:.4}", gap_order.fraction),
+            &format!("{:.4}", gap_order.null_fraction_mean),
+            &format!("{:.4}", gap_order.p_value),
         ])
         .unwrap();
 
@@ -206,6 +220,10 @@ fn main() {
     eprintln!("Repeaters analyzed: {}", n_analyzed);
     eprintln!("Pass (ultrametric signal): {}", n_pass);
     eprintln!("Fail (no signal): {}", n_fail);
+    eprintln!(
+        "Gap order at or below 0.05: {n_gap_order} of {}",
+        qualified.len()
+    );
     eprintln!(
         "Rate: {:.1}% ({}/{})",
         if n_analyzed > 0 {

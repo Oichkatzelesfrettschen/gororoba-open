@@ -147,6 +147,69 @@ pub fn estimate_hurst(series: &[f64]) -> f64 {
     }
 }
 
+/// Order of the gaps between the bursts of one source.
+#[derive(Debug, Clone, Copy)]
+pub struct GapOrder {
+    /// Ultrametric fraction of the burst times.
+    pub fraction: f64,
+    /// Mean fraction with the gaps in random order.
+    pub null_fraction_mean: f64,
+    /// One-sided p-value: the share of orders that reach the fraction. NaN with fewer than three bursts.
+    pub p_value: f64,
+}
+
+/// Test the order of the gaps between bursts against random orders of the same gaps.
+///
+/// On a line the merge heights of single linkage are the gaps, so a null that keeps the gaps reads their order alone. A
+/// renewal process gives a uniform p-value. Runs of short gaps give a small one, whether a cascade or a change of the
+/// burst rate makes them, so a small p-value does not name a hierarchy.
+pub fn gap_order_test(
+    timestamps: &[f64],
+    n_triples: usize,
+    n_permutations: usize,
+    seed: u64,
+) -> GapOrder {
+    assert!(timestamps.is_sorted(), "timestamps in ascending order");
+    assert!(
+        n_triples > 0 && n_permutations > 0,
+        "at least one triple and one permutation"
+    );
+    let n = timestamps.len();
+    if n < 3 {
+        return GapOrder {
+            fraction: f64::NAN,
+            null_fraction_mean: f64::NAN,
+            p_value: f64::NAN,
+        };
+    }
+    let mut gaps: Vec<f64> = timestamps.windows(2).map(|w| w[1] - w[0]).collect();
+    let fraction = |gaps: &[f64]| {
+        let mut distances = Vec::with_capacity(n * (n - 1) / 2);
+        for i in 0..gaps.len() {
+            let mut length = 0.0;
+            for gap in &gaps[i..] {
+                length += gap;
+                distances.push(length);
+            }
+        }
+        super::ultrametric_fraction_from_matrix(&distances, n, n_triples, seed)
+    };
+    let observed = fraction(&gaps);
+    let mut rng = ChaCha8Rng::seed_from_u64(seed.wrapping_add(4_000_000));
+    let (mut sum, mut reached) = (0.0, 0_usize);
+    for _ in 0..n_permutations {
+        gaps.shuffle(&mut rng);
+        let null = fraction(&gaps);
+        sum += null;
+        reached += usize::from(null >= observed);
+    }
+    GapOrder {
+        fraction: observed,
+        null_fraction_mean: sum / n_permutations as f64,
+        p_value: (reached as f64 + 1.0) / (n_permutations as f64 + 1.0),
+    }
+}
+
 /// Run the full temporal cascade analysis for a repeating source.
 ///
 /// `source_id`: identifier for the source (e.g., "FRB20220912A").
@@ -376,5 +439,63 @@ mod tests {
             let p = synthetic_p_value(seed, true);
             assert!(p < 0.05, "seed {seed}: {p}");
         }
+    }
+
+    /// Share of 100 synthetic sources with a gap-order p-value at or below 0.05.
+    fn gap_order_rate(gaps: impl Fn(&mut ChaCha8Rng) -> Vec<f64>) -> usize {
+        (0..100)
+            .filter(|&seed| {
+                let mut rng = ChaCha8Rng::seed_from_u64(seed);
+                let mut times = vec![0.0];
+                for gap in gaps(&mut rng) {
+                    times.push(times[times.len() - 1] + gap);
+                }
+                gap_order_test(&times, 1_000, 99, seed).p_value <= 0.05
+            })
+            .count()
+    }
+
+    fn exponential(rng: &mut ChaCha8Rng) -> f64 {
+        -(1.0 - rng.random_range(0.0..1.0_f64)).ln()
+    }
+
+    #[test]
+    fn test_gap_order_is_calibrated_on_renewal_gaps() {
+        let rate = gap_order_rate(|rng| (0..40).map(|_| exponential(rng)).collect());
+        assert!(rate <= 13, "{rate} of 100");
+        let rate = gap_order_rate(|rng| (0..40).map(|_| exponential(rng).powi(3)).collect());
+        assert!(rate <= 13, "{rate} of 100");
+    }
+
+    /// Each level of a binary cascade scales all the gaps below it.
+    #[test]
+    fn test_gap_order_sees_a_cascade() {
+        let rate = gap_order_rate(|rng| {
+            let mut log_gaps = vec![0.0_f64; 64];
+            for level in 1..=6 {
+                for block in log_gaps.chunks_mut(64 >> level) {
+                    let step = if rng.random_bool(0.5) { 1.0 } else { -1.0 };
+                    block.iter_mut().for_each(|gap| *gap += step);
+                }
+            }
+            log_gaps.into_iter().map(f64::exp).collect()
+        });
+        assert!(rate >= 50, "{rate} of 100");
+    }
+
+    /// One change of the burst rate is seen as well, so the test does not tell it from a cascade.
+    #[test]
+    fn test_gap_order_sees_a_rate_change() {
+        let rate = gap_order_rate(|rng| {
+            (0..60)
+                .map(|i| exponential(rng) * if i < 30 { 1.0 } else { 10.0 })
+                .collect()
+        });
+        assert!(rate >= 50, "{rate} of 100");
+    }
+
+    #[test]
+    fn test_gap_order_needs_three_bursts() {
+        assert!(gap_order_test(&[0.0, 1.0], 10, 10, 1).p_value.is_nan());
     }
 }
