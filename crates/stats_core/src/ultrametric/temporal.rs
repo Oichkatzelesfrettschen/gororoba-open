@@ -336,11 +336,13 @@ mod tests {
         let mut rng = ChaCha8Rng::seed_from_u64(seed);
         let (mut time, mut timestamps, mut energies) = (0.0, Vec::new(), Vec::new());
         for _ in 0..30 {
-            let dt = rng.random_range(-6.0_f64..6.0).exp();
+            let level = if rng.random_bool(0.5) { 6.0 } else { -6.0 };
+            let dt = (level + rng.random_range(-0.5_f64..0.5)).exp();
             time += dt;
             timestamps.push(time);
-            let energy = rng.random_range(-3.0_f64..3.0).exp();
-            energies.push(Some(if linked { dt } else { energy }));
+            let other = if rng.random_bool(0.5) { 6.0 } else { -6.0 };
+            let log_energy = if linked { level } else { other } + rng.random_range(-0.5_f64..0.5);
+            energies.push(Some(log_energy.exp()));
         }
         analyze_temporal_cascade("SYNTHETIC", &timestamps, &energies, 900, 99, seed).p_value
     }
@@ -357,13 +359,12 @@ mod tests {
         assert!(inner > 150, "{inner} of 200 between 0.05 and 0.95");
     }
 
-    /// Energies that follow the waiting time put the points on a line, where fewer triples are isosceles than in the null.
+    /// Weak bursts in quick succession and strong ones after long gaps: two clusters, which the permutation splits in four.
     #[test]
-    fn test_cascade_p_value_sees_a_link() {
-        let extreme = (0..20).filter(|seed| {
-            let p = synthetic_p_value(*seed, true);
-            !(0.05..=0.95).contains(&p)
-        });
-        assert!(extreme.count() >= 15);
+    fn test_cascade_p_value_sees_a_hierarchy() {
+        for seed in 0..20 {
+            let p = synthetic_p_value(seed, true);
+            assert!(p < 0.05, "seed {seed}: {p}");
+        }
     }
 }

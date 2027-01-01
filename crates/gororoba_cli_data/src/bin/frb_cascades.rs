@@ -18,7 +18,7 @@
 //!
 //! frb-cascades --input data/external/chime_frb_cat2.csv \
 //!              --min-bursts 5 \
-//!              --output data/csv/c071d_frb_cascades_ultrametric.csv
+//!              --output data/csv/c071d_frb_cascades_permuted_fluence.csv
 
 use clap::Parser;
 use std::{collections::HashSet, path::PathBuf};
@@ -47,7 +47,10 @@ struct Cli {
     n_permutations: usize,
 
     /// Output CSV path.
-    #[arg(long, default_value = "data/csv/c071d_frb_cascades_ultrametric.csv")]
+    #[arg(
+        long,
+        default_value = "data/csv/c071d_frb_cascades_permuted_fluence.csv"
+    )]
     output: PathBuf,
 }
 
