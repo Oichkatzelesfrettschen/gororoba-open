@@ -91,8 +91,8 @@ conclusion = ""
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 395
-line_end = 400
+line_start = 416
+line_end = 421
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -109,8 +109,8 @@ conclusion = "degree is n - 2, and a complete graph does as well. The property t
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 274
-line_end = 284
+line_start = 295
+line_end = 305
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -127,8 +127,8 @@ conclusion = "therefore places no constraint on spin foam models."
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-line_start = 292
-line_end = 297
+line_start = 313
+line_end = 318
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 
@@ -139,14 +139,14 @@ theorem_label = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
 claim_id = ""
 assumptions = []
 obligations = []
-derivation_steps = ["Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its || nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let S be || the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal || zero-product condition of i and k, pushed through one doubling, reads || S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}. || It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes"]
+derivation_steps = ["Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its || nodes are the i in 1..h-1 other than s; i stands for the pair (i, x XOR i). Let S be || the sign table of the algebra of dimension h, and i' = i XOR s. The diagonal || zero-product condition of i and k, pushed through one doubling, reads || P(i,k) = S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}. || It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes"]
 decision_rule = ""
 conclusion = ""
 source_uid = "RN-036"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 line_start = 165
-line_end = 203
+line_end = 224
 claim_refs = []
 evidence_refs = ["docs/theory/cayley_dickson_integrable_expanders.md", "registry/research_narratives.toml"]
 

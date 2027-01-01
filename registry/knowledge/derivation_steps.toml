@@ -248,8 +248,8 @@ symbol_refs = []
 numeric_constants = []
 key_tokens = ["data", "energy", "follows", "graph", "heat", "kernel", "reject", "step"]
 depends_on_step_ids = []
-line_start = 395
-line_end = 400
+line_start = 416
+line_end = 421
 
 [[step]]
 id = "DS-000013"
@@ -268,8 +268,8 @@ symbol_refs = []
 numeric_constants = ["2"]
 key_tokens = ["complete", "degree", "does", "graph", "measures", "property", "therefore", "well"]
 depends_on_step_ids = []
-line_start = 274
-line_end = 284
+line_start = 295
+line_end = 305
 
 [[step]]
 id = "DS-000014"
@@ -288,8 +288,8 @@ symbol_refs = []
 numeric_constants = []
 key_tokens = ["constraint", "foam", "models", "no", "places", "spin", "therefore"]
 depends_on_step_ids = []
-line_start = 292
-line_end = 297
+line_start = 313
+line_end = 318
 
 [[step]]
 id = "DS-000015"
@@ -309,7 +309,7 @@ numeric_constants = ["1", "2", "4"]
 key_tokens = ["Write", "class", "has", "its", "label"]
 depends_on_step_ids = []
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000016"
@@ -329,7 +329,7 @@ numeric_constants = ["1"]
 key_tokens = ["Let", "XOR", "are", "nodes", "other", "pair", "stands", "than"]
 depends_on_step_ids = ["DS-000015"]
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000017"
@@ -349,7 +349,7 @@ numeric_constants = []
 key_tokens = ["XOR", "algebra", "diagonal", "dimension", "sign", "table"]
 depends_on_step_ids = ["DS-000016"]
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000018"
@@ -369,7 +369,7 @@ numeric_constants = []
 key_tokens = ["condition", "doubling", "one", "product", "pushed", "reads", "through", "zero"]
 depends_on_step_ids = ["DS-000017"]
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000019"
@@ -381,15 +381,15 @@ claim_id = ""
 claim_refs = []
 step_index = 5
 step_kind = "derivation_step"
-text = "S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}."
-text_sha256 = "ec09eedf480a2a11a1b152c786064319552b78292c4868881a9ee4853f7fa917"
+text = "P(i,k) = S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}."
+text_sha256 = "4006631982d6ae26e7817a6e36e78547087ae469c206944201f12f800b752398"
 equation_refs = []
 symbol_refs = []
 numeric_constants = ["1"]
 key_tokens = ["not"]
 depends_on_step_ids = ["DS-000018"]
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000020"
@@ -409,7 +409,7 @@ numeric_constants = []
 key_tokens = ["So", "are", "nodes", "nonadjacent", "unchanged", "under"]
 depends_on_step_ids = ["DS-000019"]
 line_start = 165
-line_end = 203
+line_end = 224
 
 [[step]]
 id = "DS-000021"
