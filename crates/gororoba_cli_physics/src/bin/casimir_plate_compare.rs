@@ -7,9 +7,6 @@
 //! one when the finite-temperature zero mode dominates at large separation.
 //!
 //! Uses the Lifshitz formula with Gauss-Legendre quadrature.
-//! Two previously identified bugs in casimir_energy_density are fixed:
-//!   1. s_i = sqrt(p^2 + eps_i - 1), not sqrt(eps_i*p^2 + eps_i - 1)
-//!   2. Integration measure is p dp (not p^2 dp)
 //!
 //! Example usage:
 //! ```bash
