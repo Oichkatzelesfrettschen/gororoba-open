@@ -27,5 +27,7 @@ Readers:
   and record each finding, both done by 961b9b37a
 - hosted Codex, 5e131d175: one finding, two new modules without the SPDX header
   that AGENTS.md asks for; both carry it now
+- the Advisor again, 73f45853f: nothing in the change blocks it; the merge waits
+  for the hosted checks
 
 reconciliation.txt holds each finding and its disposition.
