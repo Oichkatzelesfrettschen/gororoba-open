@@ -114,46 +114,46 @@ fn main() -> anyhow::Result<()> {
     // distribution while acknowledging we lack sky localization.
     let n_frbs = objects.len();
     eprintln!("Loading GW events...");
-    let gw_events = parse_gwtc3_csv(&cli.gws)?;
-    use rand::{RngExt, SeedableRng};
-    use rand_chacha::ChaCha8Rng;
-    use std::{
-        collections::hash_map::DefaultHasher,
-        hash::{Hash, Hasher},
-    };
+    if let Ok(gw_events) = parse_gwtc3_csv(&cli.gws) {
+        use rand::{RngExt, SeedableRng};
+        use rand_chacha::ChaCha8Rng;
+        use std::{
+            collections::hash_map::DefaultHasher,
+            hash::{Hash, Hasher},
+        };
 
-    for event in &gw_events {
-        if event.redshift <= 0.0 || event.redshift.is_nan() {
-            continue;
+        for event in &gw_events {
+            if event.redshift <= 0.0 || event.redshift.is_nan() {
+                continue;
+            }
+
+            let d_c = comoving_distance(event.redshift, omega_m, h0);
+
+            // Deterministic random sky position from event name
+            let mut hasher = DefaultHasher::new();
+            event.common_name.hash(&mut hasher);
+            let seed = hasher.finish();
+            let mut rng = ChaCha8Rng::seed_from_u64(seed);
+            let ra_deg: f64 = rng.random_range(0.0..360.0);
+            let dec_deg: f64 = rng.random_range(-90.0..90.0);
+
+            let (x, y, z_c) = radec_to_cartesian(ra_deg, dec_deg, d_c);
+
+            objects.push(CosmicObject {
+                x,
+                y,
+                z: z_c,
+                catalog: "GW".into(),
+                _name: event.common_name.clone(),
+                redshift: event.redshift,
+            });
         }
-
-        let d_c = comoving_distance(event.redshift, omega_m, h0);
-
-        // Deterministic random sky position from event name
-        let mut hasher = DefaultHasher::new();
-        event.common_name.hash(&mut hasher);
-        let seed = hasher.finish();
-        let mut rng = ChaCha8Rng::seed_from_u64(seed);
-        let ra_deg: f64 = rng.random_range(0.0..360.0);
-        let dec_deg: f64 = rng.random_range(-90.0..90.0);
-
-        let (x, y, z_c) = radec_to_cartesian(ra_deg, dec_deg, d_c);
-
-        objects.push(CosmicObject {
-            x,
-            y,
-            z: z_c,
-            catalog: "GW".into(),
-            _name: event.common_name.clone(),
-            redshift: event.redshift,
-        });
+        let n_gws = objects.len() - n_frbs;
+        eprintln!(
+            "  GW events with comoving positions: {} (random sky positions)",
+            n_gws
+        );
     }
-    let n_gws = objects.len() - n_frbs;
-    eprintln!(
-        "  GW events with comoving positions: {} (random sky positions); without a redshift: {}",
-        n_gws,
-        gw_events.len() - n_gws
-    );
 
     eprintln!("Total objects: {}", objects.len());
 

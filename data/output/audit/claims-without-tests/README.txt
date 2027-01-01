@@ -144,14 +144,17 @@ classes used while v2 is positive, and the fit weights by the statistical error 
 Both are needed: the same 30 points give 0.268 without weights and 0.273 with the systematic error included. The other
 cuts show the size of the effect and choose no cut. An independent Python fit of the same tables gives -0.4813 too.
 
-The corrected values do not decide the claim either, though 0.796 at 6 GeV lies within 0.94 +- 0.15. Arleo and Falmagne
-(arXiv:2411.13258, arXiv:2212.01324) fit R_AA of CMS, use pT above about 10 GeV, leave the class 0-5 percent out and
-average the eccentricity over directional paths. The program takes differences between coarse ALICE bins, pairs the
-class 10-20 percent with 10-15, keeps 0-5 percent and uses spatial moments. C-846 is Provisional.
+The corrected values do not decide the claim either. No cut gives the 0.94 +- 0.04 of the source (the error is of the
+fit alone; the claim states 0.15). Arleo and Falmagne (arXiv:2411.13258, arXiv:2212.01324) fit R_AA of CMS, use pT above
+about 10 GeV, leave the class 0-5 percent out and average the eccentricity over directional paths. The program takes
+differences between coarse ALICE bins, pairs the class 10-20 percent with 10-15, keeps 0-5 percent and uses spatial
+moments. C-846 is Provisional.
 
 C-936 compares beta with the one from the densities: z was 27.9, and is 74.6 above 5 GeV and 14.6 above 10. It stays
 Refuted. C-937 asks that two tables of eccentricity give beta within 0.2: the difference was 0.016, and is 0.37 above 5
 GeV and 0.47 above 10. One of the tables has no source, so its status stays; the limit is not met.
 
-data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml explains 0.021 by the power law and the pairing of
-classes. It stays as written; the wrong column is the cause.
+data/output/audit/2026-08-06/claim-falsification-fleet-i-qgp.toml records 0.021 and puts the low exponents down to the
+power-law form of R_AA. It lists the pairing of classes, the errors of the fit and the class 0-5 percent as well. It
+stays as written. The fit that gives 0.021 takes no power law, and the wrong column is the cause of that value; the
+points it lists hold for the corrected values too.
