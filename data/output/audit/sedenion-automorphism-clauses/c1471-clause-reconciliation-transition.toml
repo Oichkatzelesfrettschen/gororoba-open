@@ -1,0 +1,22 @@
+[transition]
+transition_key = "sedenion-automorphism-clause-reconciliation"
+source_claim_id = "C-1471"
+expected_prior_status = "Provisional"
+experiment_verdict = "Falsifies"
+evidence_artifact_ids = ["LOCAL-BOOLEAN-PERMUTATION-EVIDENCE"]
+experiment_ids = []
+exercised_falsifier = "Compare the full-group assertion with gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, and test Brown's order-3 map on all 256 sedenion basis pairs of cd_multiply in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs."
+proposed_claim_status = "Provisional"
+rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and the basis map from cd_multiply to the tower is e_p to e_p. With the classical theorem that Aut(O) is the compact group G2, which is not formalized, the full-group clause Aut(S) = G2 is false. Brown (1967) Section 2 p. 417 gives the order-3 map, and it is an automorphism of cd_multiply. The identity-component clause survives, so the row stays Provisional."
+unresolved_assumptions = ["Aut(O) is isomorphic to the Lie group G2 (classical, not formalized).", "The calibration invariant counts of Wilmot arXiv 2512.07210v1 Theorem 3 are not recomputed.", "Successor claims for the surviving and unchecked clauses are not allocated."]
+actor = "claude"
+reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
+transition_timestamp = "2027-01-01T00:36:00Z"
+expected_source_state_sha256 = "6029aba30cbed226d62fc26c663e7479ac1a95ba1911ea38461a2bf9c6b5b667"
+expected_claim_id_max = 1837
+reserved_claim_ids = []
+
+[[existing_successor]]
+claim_id = "C-028"
+expected_status = "Provisional"
+predecessor_relation_kind = "refines"
