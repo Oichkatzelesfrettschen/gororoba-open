@@ -1184,21 +1184,36 @@ pub struct SparseExecutionPlan {
 }
 
 /// Estimate the raw sparse-memory footprint for a grid and active fraction.
+/// Full occupancy uses the exact brick count; fractional occupancy is a
+/// floating-point estimate, bounded by the total number of bricks.
+///
+/// # Panics
+/// Panics if the grid edge does not fit u32, or its logical or estimated
+/// active padded cell count does not fit u64.
 pub fn estimate_sparse_memory_plan(grid_size: usize, active_fraction: f64) -> SparseMemoryPlan {
     let brick_shape = BrickShape3d {
         core_edge_cells: 8,
         halo_edge_cells: 10,
     };
+    let edge = u32::try_from(grid_size).expect("sparse planner grid edge exceeds u32");
     let logical_grid = LogicalGrid3d {
-        nx: grid_size as u32,
-        ny: grid_size as u32,
-        nz: grid_size as u32,
+        nx: edge,
+        ny: edge,
+        nz: edge,
     };
     let brick_grid = BrickGrid3d::from_logical_grid(logical_grid, brick_shape);
     let active_fraction = active_fraction.clamp(0.001, 1.0);
-    let total_cells = logical_grid.cell_count();
+    // Check the logical extent before converting the brick grid to counts.
+    // This also bounds the brick count and metadata products.
+    let total_cells = u64::from(edge)
+        .checked_pow(3)
+        .expect("sparse planner logical cell count exceeds u64");
     let total_bricks = brick_grid.total_bricks();
-    let active_bricks = ((total_bricks as f64) * active_fraction).ceil() as u64;
+    let active_bricks = if active_fraction == 1.0 {
+        total_bricks
+    } else {
+        (((total_bricks as f64) * active_fraction).ceil() as u64).min(total_bricks)
+    };
     let occupancy = OccupancyBitsetStats {
         total_bricks,
         active_bricks,
@@ -1208,7 +1223,9 @@ pub fn estimate_sparse_memory_plan(grid_size: usize, active_fraction: f64) -> Sp
         bytes_per_entry: 4,
     };
     let metadata = estimate_metadata_footprint(occupancy, indirect_table, 4);
-    let active_core_cells = active_bricks * brick_shape.core_cell_count();
+    let active_core_cells = active_bricks
+        .checked_mul(brick_shape.core_cell_count())
+        .expect("sparse planner active padded cell count exceeds u64");
 
     let dense_fp32_pingpong_bytes = total_cells as f64 * 184.0;
     let dense_bf16_pingpong_bytes = total_cells as f64 * 108.0;
@@ -1248,6 +1265,10 @@ pub fn estimate_sparse_memory_plan(grid_size: usize, active_fraction: f64) -> Sp
 ///
 /// `temporal_tile_fraction` lets callers preserve the full cube artifact while
 /// estimating the peak per-tile footprint needed for sequential execution.
+///
+/// # Panics
+/// Panics if the grid or estimated active padded extent exceeds the
+/// representable bounds of [`estimate_sparse_memory_plan`].
 pub fn estimate_sparse_execution_plan(
     grid_size: usize,
     active_fraction: f64,
@@ -1688,6 +1709,31 @@ mod tests {
         assert_eq!(plan.shared_tile_bytes_bf16, 38_000);
         assert!(plan.dense_fp32_pingpong_gib > plan.sparse_fp32_aa_gib);
         assert!(plan.sparse_fp32_aa_gib > plan.sparse_bf16_aa_projected_gib);
+    }
+
+    #[test]
+    fn test_sparse_memory_plan_checked_extents() {
+        let largest_full = estimate_sparse_memory_plan(2_642_240, 1.0);
+        assert_eq!(largest_full.active_bricks, largest_full.total_bricks);
+        assert_eq!(largest_full.active_core_cells, largest_full.total_cells);
+        // This odd brick count is larger than the consecutive integer range
+        // of f64, so full occupancy must not go through f64.
+        let odd_full = estimate_sparse_memory_plan(2_642_232, 1.0);
+        assert_eq!(odd_full.active_bricks, 330_279_u64.pow(3));
+        assert_eq!(odd_full.active_core_cells, odd_full.total_cells);
+
+        // Logical cells fit u64, but padding the last partial brick can
+        // overflow only for large occupancy; sparse cases remain valid.
+        let sparse = estimate_sparse_memory_plan(2_642_241, 0.5);
+        assert_eq!(sparse.total_cells, 2_642_241_u64.pow(3));
+        assert_eq!(sparse.active_core_cells, sparse.active_bricks * 512);
+        assert!(std::panic::catch_unwind(|| estimate_sparse_memory_plan(2_642_241, 1.0)).is_err());
+        assert!(
+            std::panic::catch_unwind(|| estimate_sparse_memory_plan(2_642_246, 0.001)).is_err()
+        );
+        if let Ok(edge) = usize::try_from(u64::from(u32::MAX) + 1) {
+            assert!(std::panic::catch_unwind(|| estimate_sparse_memory_plan(edge, 1.0)).is_err());
+        }
     }
 
     #[test]
