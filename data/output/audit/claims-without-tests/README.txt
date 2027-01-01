@@ -69,6 +69,7 @@ The Casimir claims C-721 and C-1837
 casimir_energy_density, casimir_force_density and casimir_eta took s = sqrt(eps p^2 + eps - 1), the measure p^2 dp, a
 prefactor without a factor 2 pi, and a regularized term at 1e6 rad/s for the zero frequency.
 No program called them, only tests of their own file. They are removed, and their tests call the Lifshitz functions.
+lifshitz_integrand_te, which nothing called, let an evanescent wave oscillate; it is removed too.
 
 eta = E / E_ideal for gold_drude_lorentz at 300 K; "apart" is an adaptive quadrature written apart from the crate:
 
@@ -90,3 +91,4 @@ with its own prediction, holds 0.79 for the force there where the one of 2000 ho
 
 casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a second copy of the sum with the same missing
 factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
+C-749 and C-756 state the sign of that energy and a ratio of two of them, which the factor leaves; they stay as they are.

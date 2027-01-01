@@ -4029,13 +4029,14 @@ mod tests {
         }
     }
 
-    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Halving the step of the sum leaves the energy.
+    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Gold is static there for TM and transparent for TE,
+    /// so this term is twice the zero-frequency one with its weight of one half.
     #[test]
     fn test_casimir_energy_at_low_temperature() {
         let gold = gold_drude_lorentz();
-        let at = |t: f64, n| casimir_lifshitz_energy(&gold, &gold, 10e-9, t, n, 64);
-        let (one, two) = (at(1.0, 60_000), at(2.0, 30_000));
-        assert!((one / two - 1.0).abs() < 1e-4, "{one} against {two}");
+        let with_terms = |n| casimir_lifshitz_energy(&gold, &gold, 10e-9, 1.0, n, 64);
+        let ratio = with_terms(1) / with_terms(0);
+        assert!((ratio - 3.0).abs() < 0.03, "{ratio}");
     }
 
     #[test]
