@@ -16,6 +16,7 @@ use data_core::catalogs::bl_filterbank::observation_file_path;
 #[cfg(feature = "hdf5-export")]
 use data_core::seti::doppler::DopplerSearchParams;
 use data_core::{
+    parse::csv_field,
     catalogs::bl_filterbank::{BlObservation, bl_6equj5_observations},
     seti::{
         cadence::{CadenceEvent, ObservationHits, abacad_event_filter},
@@ -140,41 +141,40 @@ fn write_hits_csv(hits: &[DopplerHit], path: &Path, obs: &BlObservation) -> std:
     fs::write(path, &out)
 }
 
-/// Read hits from a CSV file produced by the scan subcommand.
-fn read_hits_csv(path: &Path) -> Vec<DopplerHit> {
-    let content = match fs::read_to_string(path) {
-        Ok(c) => c,
-        Err(_) => return Vec::new(),
-    };
-
+/// Parse the table that the scan subcommand writes. Each row holds seven numbers.
+fn parse_hits(content: &str) -> Result<Vec<DopplerHit>, String> {
     let mut hits = Vec::new();
     for line in content.lines() {
         if line.starts_with('#') || line.starts_with("freq_mhz") || line.is_empty() {
             continue;
         }
-        let fields: Vec<&str> = line.split(',').collect();
-        if fields.len() < 7 {
-            continue;
-        }
-        let freq_mhz: f64 = fields[0].trim().parse().unwrap_or(0.0);
-        let drift_rate_hz_s: f64 = fields[1].trim().parse().unwrap_or(0.0);
-        let snr: f64 = fields[2].trim().parse().unwrap_or(0.0);
-        let coarse_channel: u32 = fields[3].trim().parse().unwrap_or(0);
-        let uncorrected_freq: f64 = fields[4].trim().parse().unwrap_or(0.0);
-        let total_power: f64 = fields[5].trim().parse().unwrap_or(0.0);
-        let n_time_samples: usize = fields[6].trim().parse().unwrap_or(0);
-
+        let record = csv::StringRecord::from(line.split(',').collect::<Vec<_>>());
+        let of_line = |e: String| format!("{e} in {line:?}");
         hits.push(DopplerHit {
-            freq_mhz,
-            drift_rate_hz_s,
-            snr,
-            coarse_channel,
-            uncorrected_freq,
-            total_power,
-            n_time_samples,
+            freq_mhz: csv_field(&record, 0).map_err(of_line)?,
+            drift_rate_hz_s: csv_field(&record, 1).map_err(of_line)?,
+            snr: csv_field(&record, 2).map_err(of_line)?,
+            coarse_channel: csv_field(&record, 3).map_err(of_line)?,
+            uncorrected_freq: csv_field(&record, 4).map_err(of_line)?,
+            total_power: csv_field(&record, 5).map_err(of_line)?,
+            n_time_samples: csv_field(&record, 6).map_err(of_line)?,
         });
     }
-    hits
+    Ok(hits)
+}
+
+/// Read the hits of one observation. An observation that was not scanned has no file and no hits.
+fn read_hits_csv(path: &Path) -> Vec<DopplerHit> {
+    if !path.exists() {
+        return Vec::new();
+    }
+    fs::read_to_string(path)
+        .map_err(|e| e.to_string())
+        .and_then(|content| parse_hits(&content))
+        .unwrap_or_else(|e| {
+            eprintln!("ERROR: {}: {e}", path.display());
+            std::process::exit(1)
+        })
 }
 
 #[cfg(feature = "hdf5-export")]
@@ -553,5 +553,18 @@ fn main() {
             output,
             analysis_toml,
         } => run_export(&hits_dir, &output, &analysis_toml),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_unreadable_field_is_an_error() {
+        let hits = parse_hits("freq_mhz,x\n1420.4,0.1,12.5,3,1420.3,9.0,16\n").unwrap();
+        assert_eq!((hits[0].coarse_channel, hits[0].snr), (3, 12.5));
+        assert!(parse_hits("1420.4,0.1,,3,1420.3,9.0,16\n").is_err());
+        assert!(parse_hits("1420.4,0.1,12.5\n").is_err());
     }
 }

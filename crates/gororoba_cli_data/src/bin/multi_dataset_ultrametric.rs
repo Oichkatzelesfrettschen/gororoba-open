@@ -539,14 +539,6 @@ fn load_gwtc3(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     let events = data_core::catalogs::gwtc::parse_gwtc3_csv(&gwtc3_path).ok()?;
     let mut rows = Vec::new();
     for e in &events {
-        if e.chirp_mass_source.is_nan()
-            || e.redshift.is_nan()
-            || e.mass_1_source.is_nan()
-            || e.mass_2_source.is_nan()
-        {
-            continue;
-        }
-        // The parser writes 0 for an absent field, and no event has a redshift of 0.
         if [
             e.chirp_mass_source,
             e.mass_1_source,
@@ -554,7 +546,7 @@ fn load_gwtc3(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
             e.redshift,
         ]
         .iter()
-        .any(|value| *value <= 0.0)
+        .any(|value| value.is_nan() || *value <= 0.0)
         {
             continue;
         }

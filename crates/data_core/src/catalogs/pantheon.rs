@@ -34,6 +34,13 @@ pub struct Supernova {
     pub is_calibrator: bool,
 }
 
+/// Read a survey number or a calibrator flag. A fit leaves the calibrators out, so an absent flag is an error.
+fn integer(field: Option<&&str>, name: &str, line: &str) -> Result<i32, FetchError> {
+    field
+        .and_then(|text| text.parse().ok())
+        .ok_or_else(|| FetchError::Validation(format!("no {name} in row: {line}")))
+}
+
 /// Parse Pantheon+ SH0ES distance file (.dat format).
 ///
 /// The .dat file uses whitespace-delimited columns with a header line
@@ -76,6 +83,8 @@ pub fn parse_pantheon_dat(path: &Path) -> Result<Vec<Supernova>, FetchError> {
             })
         };
 
+        let field_of = |name: &str| get_idx(name).and_then(|i| fields.get(i));
+
         let get_field = |name: &str| -> f64 {
             get_idx(name)
                 .and_then(|i| fields.get(i))
@@ -95,7 +104,7 @@ pub fn parse_pantheon_dat(path: &Path) -> Result<Vec<Supernova>, FetchError> {
             // Fallback: first column is CID
             let cid = fields[0].to_string();
             // Minimal positional parsing if no header found
-            if header_indices.is_none() && fields.len() >= 8 {
+            if header_indices.is_none() && fields.len() >= 10 {
                 sne.push(Supernova {
                     cid,
                     z_cmb: parse_f64_or_nan(fields[1]),
@@ -105,8 +114,8 @@ pub fn parse_pantheon_dat(path: &Path) -> Result<Vec<Supernova>, FetchError> {
                     host_logmass: parse_f64_or_nan(fields.get(5).unwrap_or(&"")),
                     x1: parse_f64_or_nan(fields.get(6).unwrap_or(&"")),
                     c: parse_f64_or_nan(fields.get(7).unwrap_or(&"")),
-                    idsurvey: fields.get(8).and_then(|s| s.parse().ok()).unwrap_or(0),
-                    is_calibrator: fields.get(9).map(|s| *s == "1").unwrap_or(false),
+                    idsurvey: integer(fields.get(8), "IDSURVEY", line)?,
+                    is_calibrator: integer(fields.get(9), "IS_CALIBRATOR", line)? == 1,
                 });
             }
             continue;
@@ -145,8 +154,8 @@ pub fn parse_pantheon_dat(path: &Path) -> Result<Vec<Supernova>, FetchError> {
             host_logmass: get_field("HOST_LOGMASS"),
             x1: get_field("X1"),
             c: get_field("C"),
-            idsurvey: get_field("IDSURVEY") as i32,
-            is_calibrator: get_field("IS_CALIBRATOR") > 0.5,
+            idsurvey: integer(field_of("IDSURVEY"), "IDSURVEY", line)?,
+            is_calibrator: integer(field_of("IS_CALIBRATOR"), "IS_CALIBRATOR", line)? == 1,
         });
     }
 
@@ -292,13 +301,19 @@ SN_ZHD 0.035 0.036 35.0 0.18 10.8 0.2 -0.03 2 0
     #[test]
     fn test_parse_pantheon_skips_short_rows() {
         let dat = "\
-CID ZCMB ZHEL MU MUERR HOST_LOGMASS X1 C IDSURVEY
-SN_GOOD 0.05 0.051 36.5 0.2 10.0 0.1 -0.01 1
+CID ZCMB ZHEL MU MUERR HOST_LOGMASS X1 C IDSURVEY IS_CALIBRATOR
+SN_GOOD 0.05 0.051 36.5 0.2 10.0 0.1 -0.01 1 0
 TOO_SHORT 0.05 0.051 36.5
 ";
         let f = write_temp(dat);
         let sne = parse_pantheon_dat(f.path()).unwrap();
         assert_eq!(sne.len(), 1, "Should skip rows with <5 fields");
+    }
+
+    #[test]
+    fn test_parse_pantheon_needs_the_calibrator_flag() {
+        let f = write_temp("CID ZCMB ZHEL MU MUERR IDSURVEY\nSN_A 0.05 0.051 36.5 0.2 1\n");
+        assert!(parse_pantheon_dat(f.path()).is_err());
     }
 
     #[test]

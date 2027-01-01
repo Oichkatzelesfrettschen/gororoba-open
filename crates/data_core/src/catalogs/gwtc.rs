@@ -6,7 +6,7 @@
 //! Source: <https://gwosc.org/eventapi/json/GWTC-3-confident/>
 //! Reference: Abbott et al. (2023), PRX 13, 041039
 
-use crate::{fetcher::FetchError, parse::parse_f64_or_zero};
+use crate::{fetcher::FetchError, parse::parse_f64_or_nan};
 use std::path::Path;
 
 /// A gravitational wave event from GWTC-3.
@@ -99,8 +99,7 @@ pub fn parse_gwtc3_csv(path: &Path) -> Result<Vec<GwEvent>, FetchError> {
 
     let get_f64 = |record: &csv::StringRecord, idx: Option<usize>| -> f64 {
         idx.and_then(|i| record.get(i))
-            .map(parse_f64_or_zero)
-            .unwrap_or(0.0)
+            .map_or(f64::NAN, parse_f64_or_nan)
     };
 
     let mut events = Vec::new();
@@ -114,7 +113,7 @@ pub fn parse_gwtc3_csv(path: &Path) -> Result<Vec<GwEvent>, FetchError> {
         let z = get_f64(&record, idx_z);
 
         // Skip records with missing critical data
-        if m1 <= 0.0 || m2 <= 0.0 || dl <= 0.0 {
+        if [m1, m2, dl].iter().any(|v| v.is_nan() || *v <= 0.0) {
             continue;
         }
 
@@ -177,6 +176,18 @@ simple_provider! {
 mod tests {
     use super::*;
     use std::path::Path;
+
+    /// GWOSC lists events with masses and no effective spin.
+    #[test]
+    fn test_absent_fields_are_nan() {
+        let mut file = tempfile::NamedTempFile::new().unwrap();
+        let text = "name,mass_1_source,mass_2_source,luminosity_distance,redshift,chi_eff\n\
+                    A,30,20,400,0.09,\nB,,20,400,0.09,0.1\n";
+        std::io::Write::write_all(&mut file, text.as_bytes()).unwrap();
+        let events = parse_gwtc3_csv(file.path()).unwrap();
+        assert_eq!(events.len(), 1, "an event without a mass is left out");
+        assert!(events[0].chi_eff.is_nan() && events[0].p_astro.is_nan());
+    }
 
     #[test]
     fn test_parse_gwtc3_csv_if_available() {

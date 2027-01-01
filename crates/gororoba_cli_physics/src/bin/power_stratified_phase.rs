@@ -20,6 +20,7 @@
 //! Reference: Hypothesis P3 from practical ML engineer plan.
 
 use clap::Parser;
+use data_core::parse::csv_field;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -98,14 +99,14 @@ fn main() -> anyhow::Result<()> {
     for result in rdr.records() {
         let rec = result?;
         galaxies.push(Galaxy {
-            cd_re: rec.get(1).unwrap_or("0").parse().unwrap_or(0.0),
-            cd_im: rec.get(2).unwrap_or("0").parse().unwrap_or(0.0),
-            g2_re: rec.get(3).unwrap_or("0").parse().unwrap_or(0.0),
-            g2_im: rec.get(4).unwrap_or("0").parse().unwrap_or(0.0),
-            j3o_re: rec.get(5).unwrap_or("0").parse().unwrap_or(0.0),
-            j3o_im: rec.get(6).unwrap_or("0").parse().unwrap_or(0.0),
-            sl2_re: rec.get(7).unwrap_or("0").parse().unwrap_or(0.0),
-            sl2_im: rec.get(8).unwrap_or("0").parse().unwrap_or(0.0),
+            cd_re: csv_field(&rec, 1).map_err(anyhow::Error::msg)?,
+            cd_im: csv_field(&rec, 2).map_err(anyhow::Error::msg)?,
+            g2_re: csv_field(&rec, 3).map_err(anyhow::Error::msg)?,
+            g2_im: csv_field(&rec, 4).map_err(anyhow::Error::msg)?,
+            j3o_re: csv_field(&rec, 5).map_err(anyhow::Error::msg)?,
+            j3o_im: csv_field(&rec, 6).map_err(anyhow::Error::msg)?,
+            sl2_re: csv_field(&rec, 7).map_err(anyhow::Error::msg)?,
+            sl2_im: csv_field(&rec, 8).map_err(anyhow::Error::msg)?,
         });
     }
 

@@ -12,6 +12,7 @@
 //! Reference: Hypothesis H3 from novel hypothesis plan.
 
 use clap::Parser;
+use data_core::parse::csv_field;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -58,9 +59,9 @@ fn load_stacked_csv(path: &std::path::Path) -> anyhow::Result<(Vec<f64>, Vec<f64
 
     for result in rdr.records() {
         let rec = result?;
-        let x: f64 = rec.get(x_idx).unwrap_or("0").parse().unwrap_or(0.0);
-        let d: f64 = rec.get(delta_idx).unwrap_or("0").parse().unwrap_or(0.0);
-        let n: usize = rec.get(n_idx).unwrap_or("0").parse().unwrap_or(0);
+        let x: f64 = csv_field(&rec, x_idx).map_err(anyhow::Error::msg)?;
+        let d: f64 = csv_field(&rec, delta_idx).map_err(anyhow::Error::msg)?;
+        let n: usize = csv_field(&rec, n_idx).map_err(anyhow::Error::msg)?;
         x_grid.push(x);
         delta.push(d);
         n_contrib.push(n);

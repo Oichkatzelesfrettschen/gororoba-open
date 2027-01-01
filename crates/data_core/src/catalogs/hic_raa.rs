@@ -15,7 +15,7 @@
 //! - PHENIX Au-Au 200 GeV pi0 R_AA (INSPIRE ins1127262)
 //! - ALICE dNch/deta Pb-Pb 5.02 TeV (INSPIRE ins1507090)
 
-use crate::parse::parse_f64_or_nan;
+use crate::parse::csv_field;
 use std::path::Path;
 
 /// Parsed R_AA data point from HEPData CSV.
@@ -43,9 +43,9 @@ pub use super::hic_raa_fetch::HicRaaProvider;
 /// Parsed v2 data point from HEPData CSV.
 #[derive(Debug, Clone)]
 pub struct V2Point {
-    /// pT bin low edge (GeV).
+    /// pT bin low edge (GeV); equal to `pt` in a table of points.
     pub pt_lo: f64,
-    /// pT bin high edge (GeV).
+    /// pT bin high edge (GeV); equal to `pt` in a table of points.
     pub pt_hi: f64,
     /// pT bin center (GeV).
     pub pt: f64,
@@ -300,324 +300,161 @@ pub fn alice_xexe_5440_raa_tables() -> Vec<HepDataTable> {
 // Parsing
 // ============================================================================
 
-/// Column layout detected from CSV headers.
+/// Columns of a HEPData table that lists one quantity against pT.
 #[derive(Debug, Clone, Copy)]
-struct RaaColumnLayout {
-    /// Index of pT bin low edge.
-    col_pt_lo: usize,
-    /// Index of pT bin high edge.
-    col_pt_hi: usize,
-    /// Index of R_AA central value.
-    col_raa: usize,
-    /// Index of stat error (positive).
-    col_stat: usize,
-    /// Index of syst error (positive).
-    col_syst_up: usize,
-    /// Index of syst error (negative).
-    col_syst_down: usize,
+struct PtColumns {
+    /// Low and high edge of the bin; a table of points has its pT in column 0 alone.
+    edges: Option<(usize, usize)>,
+    value: usize,
+    stat: usize,
+    syst_up: usize,
+    syst_down: usize,
 }
 
-impl RaaColumnLayout {
-    /// 10-col HEPData ALICE format: center, LOW, HIGH, R_AA, stat+, stat-, syst+, syst-, norm+, norm-
-    const HEPDATA_10: Self = Self {
-        col_pt_lo: 1,
-        col_pt_hi: 2,
-        col_raa: 3,
-        col_stat: 4,
-        col_syst_up: 6,
-        col_syst_down: 7,
-    };
-
-    /// Simple 7-col format: pt_lo, pt_hi, R_AA, stat+, stat-, syst+, syst-
-    const SIMPLE_7: Self = Self {
-        col_pt_lo: 0,
-        col_pt_hi: 1,
-        col_raa: 2,
-        col_stat: 3,
-        col_syst_up: 5,
-        col_syst_down: 6,
-    };
-}
-
-/// Detect R_AA column layout from a CSV header line.
-///
-/// Scans comma-separated column names for keywords like LOW, HIGH,
-/// R_{AA}/RAA/R_AA to determine which field index holds each quantity.
-/// Falls back to positional heuristics based on column count.
-fn detect_raa_layout(header: &str) -> RaaColumnLayout {
-    let cols: Vec<String> = header.split(',').map(|s| s.trim().to_uppercase()).collect();
-
-    // Try keyword-based detection
-    let find_col = |keywords: &[&str]| -> Option<usize> {
-        cols.iter()
-            .position(|c| keywords.iter().any(|kw| c.contains(kw)))
-    };
-
-    let lo = find_col(&["LOW", "PT_LO", "PT_LOW"]);
-    let hi = find_col(&["HIGH", "PT_HI", "PT_HIGH"]);
-    let raa = find_col(&["R_{AA}", "R_AA", "RAA"]);
-
-    if let (Some(lo_i), Some(hi_i), Some(raa_i)) = (lo, hi, raa) {
-        // Find stat and syst columns relative to R_AA
-        let stat_i = raa_i + 1;
-        let syst_up_i = if cols.len() > raa_i + 3 {
-            raa_i + 3
-        } else {
-            raa_i + 2
+impl PtColumns {
+    /// Find the columns by name. HEPData orders the errors after the value, and not each table gives bin edges.
+    fn named(header: &csv::StringRecord, value_names: &[&str]) -> Result<Self, String> {
+        let names: Vec<String> = header.iter().map(str::to_uppercase).collect();
+        let find = |from: usize, test: &dyn Fn(&str) -> bool| {
+            (from..names.len()).find(|&column| test(&names[column]))
         };
-        let syst_down_i = if cols.len() > syst_up_i + 1 {
-            syst_up_i + 1
-        } else {
-            syst_up_i
-        };
-        return RaaColumnLayout {
-            col_pt_lo: lo_i,
-            col_pt_hi: hi_i,
-            col_raa: raa_i,
-            col_stat: stat_i,
-            col_syst_up: syst_up_i,
-            col_syst_down: syst_down_i,
-        };
+        let missing = |what: &str| format!("no {what} column in {names:?}");
+        if !names[0].contains("PT") && !names[0].contains("P_{T}") {
+            return Err(missing("leading pT"));
+        }
+        let low = find(0, &|name| name.contains("LOW") || name.contains("PT_LO"));
+        let high = find(0, &|name| name.contains("HIGH") || name.contains("PT_HI"));
+        let value = find(1, &|name| value_names.iter().any(|v| name.contains(v)))
+            .ok_or_else(|| missing(value_names[0]))?;
+        let stat = find(value, &|name| name.starts_with("STAT"))
+            .ok_or_else(|| missing("statistical error"))?;
+        let syst_up = find(value, &|name| name.starts_with("SYS"))
+            .ok_or_else(|| missing("systematic error"))?;
+        let syst_down = names
+            .get(syst_up + 1)
+            .filter(|name| name.starts_with("SYS"))
+            .map_or(syst_up, |_| syst_up + 1);
+        Ok(Self {
+            edges: low.zip(high),
+            value,
+            stat,
+            syst_up,
+            syst_down,
+        })
     }
 
-    // Fallback: use column count heuristic
-    if cols.len() >= 10 {
-        RaaColumnLayout::HEPDATA_10
-    } else {
-        RaaColumnLayout::SIMPLE_7
+    /// The two layouts of a table without a header: 10 columns from the bin center on, or 7 from the low edge on.
+    fn by_count(columns: usize) -> Result<Self, String> {
+        let first = match columns {
+            10 => 1,
+            7 => 0,
+            _ => return Err(format!("{columns} columns without a header")),
+        };
+        Ok(Self {
+            edges: Some((first, first + 1)),
+            value: first + 2,
+            stat: first + 3,
+            syst_up: first + 5,
+            syst_down: first + 6,
+        })
     }
 }
 
-/// Parse a HEPData CSV file for R_AA data.
-///
-/// Supports two common HEPData CSV layouts via header-sniffing:
-///
-/// - **10-col ALICE format**: center, LOW, HIGH, R_{AA}, stat+, stat-, syst+, syst-, norm+, norm-
-/// - **7-col simple format**: pT_low, pT_high, R_AA, stat+, stat-, syst+, syst-
-///
-/// The parser detects the layout from column header keywords (LOW, HIGH,
-/// R_{AA}/R_AA/RAA) when present, falling back to column-count heuristics.
+/// One row of such a table, with the errors as absolute values.
+struct PtRow {
+    pt_lo: f64,
+    pt_hi: f64,
+    pt: f64,
+    value: f64,
+    stat: f64,
+    syst_up: f64,
+    syst_down: f64,
+}
+
+/// Read the rows of a HEPData table. HEPData writes "-" for a bin without a value; each other field is a number.
+fn read_pt_table(path: &Path, value_names: &[&str]) -> Result<Vec<PtRow>, String> {
+    let fail = |what: String| format!("{}: {what}", path.display());
+    let mut reader = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .flexible(true)
+        .comment(Some(b'#'))
+        .trim(csv::Trim::All)
+        .from_path(path)
+        .map_err(|e| fail(e.to_string()))?;
+    let mut columns: Option<PtColumns> = None;
+    let mut rows = Vec::new();
+    for record in reader.records() {
+        let record = record.map_err(|e| fail(e.to_string()))?;
+        // Lines of text precede the header in some tables.
+        if record.len() < 3 || record[0].starts_with('*') {
+            continue;
+        }
+        let layout = match columns {
+            Some(layout) => layout,
+            None if record[0].parse::<f64>().is_err() => {
+                columns = Some(PtColumns::named(&record, value_names).map_err(fail)?);
+                continue;
+            }
+            None => *columns.insert(PtColumns::by_count(record.len()).map_err(fail)?),
+        };
+        if record.get(layout.value) == Some("-") {
+            continue;
+        }
+        let number = |column: usize| csv_field::<f64>(&record, column).map_err(fail);
+        let (pt_lo, pt_hi) = match layout.edges {
+            Some((low, high)) => (number(low)?, number(high)?),
+            None => (number(0)?, number(0)?),
+        };
+        rows.push(PtRow {
+            pt_lo,
+            pt_hi,
+            pt: 0.5 * (pt_lo + pt_hi),
+            value: number(layout.value)?,
+            stat: number(layout.stat)?.abs(),
+            syst_up: number(layout.syst_up)?.abs(),
+            syst_down: number(layout.syst_down)?.abs(),
+        });
+    }
+    if rows.is_empty() {
+        return Err(fail("no data rows".to_string()));
+    }
+    Ok(rows)
+}
+
+/// Parse a HEPData table of R_AA against pT. A table of another quantity is an error.
 pub fn parse_raa_csv(path: &Path) -> Result<Vec<RaaPoint>, String> {
-    let content = std::fs::read_to_string(path)
-        .map_err(|e| format!("Failed to read {}: {}", path.display(), e))?;
-
-    let mut points = Vec::new();
-    let mut layout: Option<RaaColumnLayout> = None;
-
-    for line in content.lines() {
-        let line = line.trim();
-
-        // Skip empty lines and comment-only lines
-        if line.is_empty() || line.starts_with('#') || line.starts_with('*') {
-            continue;
-        }
-
-        let fields: Vec<&str> = line.split(',').map(|s| s.trim()).collect();
-        if fields.len() < 3 {
-            continue;
-        }
-
-        // Header detection: if the first field does not parse as a number,
-        // this is the column-name header row.
-        if layout.is_none() {
-            if parse_f64_or_nan(fields[0]).is_nan() {
-                layout = Some(detect_raa_layout(line));
-                continue;
-            }
-            // No header row found -- use column count heuristic
-            layout = Some(if fields.len() >= 10 {
-                RaaColumnLayout::HEPDATA_10
-            } else {
-                RaaColumnLayout::SIMPLE_7
-            });
-        }
-
-        let lay = layout.unwrap();
-
-        let pt_lo = parse_f64_or_nan(fields.get(lay.col_pt_lo).unwrap_or(&""));
-        let pt_hi = parse_f64_or_nan(fields.get(lay.col_pt_hi).unwrap_or(&""));
-        let raa = parse_f64_or_nan(fields.get(lay.col_raa).unwrap_or(&""));
-
-        if pt_lo.is_nan() || pt_hi.is_nan() || raa.is_nan() {
-            continue;
-        }
-
-        let stat_err = fields
-            .get(lay.col_stat)
-            .map(|s| parse_f64_or_nan(s).abs())
-            .unwrap_or(0.0);
-
-        let syst_up = fields
-            .get(lay.col_syst_up)
-            .map(|s| parse_f64_or_nan(s).abs())
-            .unwrap_or(0.0);
-
-        let syst_down = fields
-            .get(lay.col_syst_down)
-            .map(|s| parse_f64_or_nan(s).abs())
-            .unwrap_or(syst_up);
-
-        points.push(RaaPoint {
-            pt_lo,
-            pt_hi,
-            pt: 0.5 * (pt_lo + pt_hi),
-            raa,
-            stat_err,
-            syst_err_up: syst_up,
-            syst_err_down: syst_down,
-        });
-    }
-
-    if points.is_empty() {
-        return Err(format!("No R_AA data points found in {}", path.display()));
-    }
-
-    Ok(points)
+    let rows = read_pt_table(
+        path,
+        &["R_{AA}", "R_AA", "RAA", "NUCLEAR MODIFICATION FACTOR"],
+    )?;
+    Ok(rows
+        .into_iter()
+        .map(|row| RaaPoint {
+            pt_lo: row.pt_lo,
+            pt_hi: row.pt_hi,
+            pt: row.pt,
+            raa: row.value,
+            stat_err: row.stat,
+            syst_err_up: row.syst_up,
+            syst_err_down: row.syst_down,
+        })
+        .collect())
 }
 
-/// Column layout for v2 CSVs.
-#[derive(Debug, Clone, Copy)]
-struct V2ColumnLayout {
-    col_pt_lo: usize,
-    col_pt_hi: usize,
-    col_v2: usize,
-    col_stat: usize,
-    col_syst: usize,
-}
-
-/// Detect v2 column layout from a CSV header line.
-fn detect_v2_layout(header: &str) -> V2ColumnLayout {
-    let cols: Vec<String> = header.split(',').map(|s| s.trim().to_uppercase()).collect();
-
-    let find_col = |keywords: &[&str]| -> Option<usize> {
-        cols.iter()
-            .position(|c| keywords.iter().any(|kw| c.contains(kw)))
-    };
-
-    let lo = find_col(&["LOW", "PT_LO", "PT_LOW"]);
-    let hi = find_col(&["HIGH", "PT_HI", "PT_HIGH"]);
-    let v2 = find_col(&["V2", "V_{2}"]);
-
-    if let (Some(lo_i), Some(hi_i), Some(v2_i)) = (lo, hi, v2) {
-        let stat_i = v2_i + 1;
-        let syst_i = if cols.len() > v2_i + 3 {
-            v2_i + 3
-        } else {
-            v2_i + 2
-        };
-        return V2ColumnLayout {
-            col_pt_lo: lo_i,
-            col_pt_hi: hi_i,
-            col_v2: v2_i,
-            col_stat: stat_i,
-            col_syst: syst_i,
-        };
-    }
-
-    // Fallback: column-count heuristic
-    if cols.len() >= 10 {
-        // 10-col: center, LOW, HIGH, v2, stat+, stat-, syst+, syst-, ...
-        V2ColumnLayout {
-            col_pt_lo: 1,
-            col_pt_hi: 2,
-            col_v2: 3,
-            col_stat: 4,
-            col_syst: 6,
-        }
-    } else {
-        // Simple: pt_lo, pt_hi, v2, stat, syst
-        V2ColumnLayout {
-            col_pt_lo: 0,
-            col_pt_hi: 1,
-            col_v2: 2,
-            col_stat: 3,
-            col_syst: 4,
-        }
-    }
-}
-
-/// Parse a HEPData CSV file for v2 data.
-///
-/// Uses the same header-sniffing approach as `parse_raa_csv` to detect
-/// column layout from header keywords (LOW, HIGH, V2/V_{2}).
+/// Parse a HEPData table of v2 against pT. A table of another quantity is an error.
 pub fn parse_v2_csv(path: &Path) -> Result<Vec<V2Point>, String> {
-    let content = std::fs::read_to_string(path)
-        .map_err(|e| format!("Failed to read {}: {}", path.display(), e))?;
-
-    let mut points = Vec::new();
-    let mut layout: Option<V2ColumnLayout> = None;
-
-    for line in content.lines() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with('#') || line.starts_with('*') {
-            continue;
-        }
-
-        let fields: Vec<&str> = line.split(',').map(|s| s.trim()).collect();
-        if fields.len() < 3 {
-            continue;
-        }
-
-        // Header detection
-        if layout.is_none() {
-            if parse_f64_or_nan(fields[0]).is_nan() {
-                layout = Some(detect_v2_layout(line));
-                continue;
-            }
-            layout = Some(if fields.len() >= 10 {
-                V2ColumnLayout {
-                    col_pt_lo: 1,
-                    col_pt_hi: 2,
-                    col_v2: 3,
-                    col_stat: 4,
-                    col_syst: 6,
-                }
-            } else {
-                V2ColumnLayout {
-                    col_pt_lo: 0,
-                    col_pt_hi: 1,
-                    col_v2: 2,
-                    col_stat: 3,
-                    col_syst: 4,
-                }
-            });
-        }
-
-        let lay = layout.unwrap();
-
-        let pt_lo = parse_f64_or_nan(fields.get(lay.col_pt_lo).unwrap_or(&""));
-        let pt_hi = parse_f64_or_nan(fields.get(lay.col_pt_hi).unwrap_or(&""));
-        let v2 = parse_f64_or_nan(fields.get(lay.col_v2).unwrap_or(&""));
-
-        if pt_lo.is_nan() || pt_hi.is_nan() || v2.is_nan() {
-            continue;
-        }
-
-        let stat_err = fields
-            .get(lay.col_stat)
-            .map(|s| parse_f64_or_nan(s).abs())
-            .unwrap_or(0.0);
-
-        let syst_err = fields
-            .get(lay.col_syst)
-            .map(|s| parse_f64_or_nan(s).abs())
-            .unwrap_or(0.0);
-
-        points.push(V2Point {
-            pt_lo,
-            pt_hi,
-            pt: 0.5 * (pt_lo + pt_hi),
-            v2,
-            stat_err,
-            syst_err,
-        });
-    }
-
-    if points.is_empty() {
-        return Err(format!("No v2 data points found in {}", path.display()));
-    }
-
-    Ok(points)
+    let rows = read_pt_table(path, &["V_{2}", "V2"])?;
+    Ok(rows
+        .into_iter()
+        .map(|row| V2Point {
+            pt_lo: row.pt_lo,
+            pt_hi: row.pt_hi,
+            pt: row.pt,
+            v2: row.value,
+            stat_err: row.stat,
+            syst_err: row.syst_up,
+        })
+        .collect())
 }
 
 #[cfg(test)]
@@ -780,5 +617,50 @@ pT_lo,pT_hi,v2,stat,syst
         let pts = parse_v2_csv(f.path()).unwrap();
         assert_eq!(pts.len(), 2);
         assert!((pts[0].v2 - 0.05).abs() < 1e-6);
+    }
+
+    fn table(text: &str) -> tempfile::NamedTempFile {
+        let mut file = tempfile::NamedTempFile::new().unwrap();
+        std::io::Write::write_all(&mut file, text.as_bytes()).unwrap();
+        file
+    }
+
+    /// The CMS tables of v2 (INSPIRE ins1511868) list points, not bins.
+    #[test]
+    fn test_parse_v2_csv_of_points() {
+        let file = table(
+            "#: name: Table 3\n$p_{T}$ [GEV/C],$v_{2}\\{SP\\}$,stat +,stat -,sys +,sys -\n\
+             1.1,0.0945,0.0001,-0.0001,0.0019,-0.0019\n",
+        );
+        let points = parse_v2_csv(file.path()).unwrap();
+        let p = &points[0];
+        assert_eq!((p.pt, p.pt_lo, p.pt_hi), (1.1, 1.1, 1.1));
+        assert_eq!((p.v2, p.stat_err, p.syst_err), (0.0945, 0.0001, 0.0019));
+    }
+
+    /// ATLAS lists the systematic errors first, and CMS quotes names that hold a comma.
+    #[test]
+    fn test_errors_are_read_by_name() {
+        let file = table(
+            "PT [GEV],PT [GEV] LOW,PT [GEV] HIGH,RAA,sys +,sys -,stat +,stat -,\"sys,lumi +\"\n\
+             45,40,50,0.5,0.03,-0.04,0.01,-0.01,0.2\n60,50,70,-,0,0,0,0,0\n",
+        );
+        let points = parse_raa_csv(file.path()).unwrap();
+        assert_eq!(points.len(), 1, "a bin without a value gives no point");
+        let p = &points[0];
+        assert_eq!((p.raa, p.stat_err), (0.5, 0.01));
+        assert_eq!((p.syst_err_up, p.syst_err_down), (0.03, 0.04));
+    }
+
+    #[test]
+    fn test_other_tables_are_errors() {
+        for text in [
+            "PT LOW,PT HIGH,SIGMA(PT RECO / PT TRUTH),stat +,stat -,sys +\n40,45,0.1,0.01,-0.01,0.1\n",
+            "Centrality (%),Centrality (%) LOW,Centrality (%) HIGH,R_{AA},stat +,syst +\n5,0,10,0.3,0.1,0.1\n",
+            "pT_lo,pT_hi,R_AA,stat+,stat-,syst+,syst-\n5.0,6.0,0.35,,-0.02,0.05,-0.05\n",
+            "5.0,4.0,6.0,0.35,0.02,-0.02,0.05,-0.05\n",
+        ] {
+            assert!(parse_raa_csv(table(text).path()).is_err(), "{text}");
+        }
     }
 }
