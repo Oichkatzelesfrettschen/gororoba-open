@@ -163,7 +163,6 @@ pub use optical_database::{
     gold_drude_lorentz,
     gold_rakic_ld,
     latio3_optical,
-    // Casimir utilities (legacy)
     linbo3_extraordinary_sellmeier,
     linbo3_ordinary_sellmeier,
     list_materials,

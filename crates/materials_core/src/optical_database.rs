@@ -1433,6 +1433,38 @@ pub fn casimir_lifshitz_energy(
     n_matsubara: usize,
     n_gauss: usize,
 ) -> f64 {
+    let static_tm_reflection = |material: &DrudeLorentzParams| {
+        match material.static_permittivity() {
+            StaticPermittivity::Finite(permittivity) => {
+                ((permittivity - 1.0) / (permittivity + 1.0)).clamp(-1.0, 1.0)
+            }
+            // A local Drude conductor has an infinite static permittivity,
+            // so its electrostatic TM reflection amplitude is exactly one.
+            StaticPermittivity::Conductor => 1.0,
+        }
+    };
+    lifshitz_energy(
+        separation_m,
+        temperature_k,
+        (n_matsubara, n_gauss),
+        static_tm_reflection(mat1) * static_tm_reflection(mat2),
+        |xi| (mat1.epsilon_imaginary(xi), mat2.epsilon_imaginary(xi)),
+    )
+}
+
+/// Lifshitz energy per unit area for any two permittivities at imaginary frequency.
+///
+/// `orders` holds the number of Matsubara terms and of Gauss-Legendre nodes, `static_tm` the product of the two static
+/// TM amplitudes, and `epsilon` gives both permittivities at the angular frequency xi.
+pub(crate) fn lifshitz_energy(
+    separation_m: f64,
+    temperature_k: f64,
+    orders: (usize, usize),
+    static_tm: f64,
+    epsilon: impl Fn(f64) -> (f64, f64),
+) -> f64 {
+    assert!(temperature_k > 0.0, "the Matsubara sum needs T > 0");
+    let (n_matsubara, n_gauss) = orders;
     let k_b_t_si = K_B_EV * temperature_k * E_CHARGE; // J
     let global_pref = k_b_t_si / (2.0 * PI);
     let xi_unit = 2.0 * PI * K_B_EV * temperature_k * EV_TO_RADS; // xi_1 in rad/s
@@ -1448,20 +1480,7 @@ pub fn casimir_lifshitz_energy(
     // Substitution: u = 2*k_perp*d, so k_perp dk_perp = u/(4d^2) du.
     // ------------------------------------------------------------------
     {
-        let static_tm_reflection = |material: &DrudeLorentzParams| {
-            match material.static_permittivity() {
-                StaticPermittivity::Finite(permittivity) => {
-                    ((permittivity - 1.0) / (permittivity + 1.0)).clamp(-1.0, 1.0)
-                }
-                // A local Drude conductor has an infinite static permittivity,
-                // so its electrostatic TM reflection amplitude is exactly one.
-                StaticPermittivity::Conductor => 1.0,
-            }
-        };
-        let r_tm1 = static_tm_reflection(mat1);
-        let r_tm2 = static_tm_reflection(mat2);
-        let r_prod = r_tm1 * r_tm2;
-        let n0_int = static_tm_zero_mode_integral(r_prod);
+        let n0_int = static_tm_zero_mode_integral(static_tm);
         // Factor: global_pref * (1/2) from n=0 half-weight * (1/(4d^2)) from substitution.
         energy += global_pref * 0.5 * n0_int / (4.0 * d * d);
     }
@@ -1477,10 +1496,10 @@ pub fn casimir_lifshitz_energy(
         if decay_1 > 100.0 {
             break;
         }
-        let eps1 = mat1.epsilon_imaginary(xi_n).max(1.0);
-        let eps2 = mat2.epsilon_imaginary(xi_n).max(1.0);
+        let (eps1, eps2) = epsilon(xi_n);
+        let (eps1, eps2) = (eps1.max(1.0), eps2.max(1.0));
         // Truncation: integrand exp(-decay_1*p) is < e^{-40} when p > 1 + 40/decay_1.
-        let p_max = (1.0 + 40.0 / decay_1.max(1e-10)).min(1.0e4_f64);
+        let p_max = 1.0 + 40.0 / decay_1;
         let pref_n = (xi_n / C) * (xi_n / C);
         let int_n = quad.integrate(1.0, p_max, |p| {
             let r_te1 = lf_r_te(p, eps1);
@@ -3936,17 +3955,7 @@ mod tests {
             e_ideal < 0.0,
             "Casimir energy should be negative (attractive)"
         );
-        // At 100 nm: E = -pi^2*hbar*c/(720*d^3) ~ -4.33e-7 J/m^2
-        assert!(
-            e_ideal.abs() > 1e-8,
-            "E_ideal at 100nm should be > 1e-8 J/m^2, got {}",
-            e_ideal
-        );
-        assert!(
-            e_ideal.abs() < 1e-5,
-            "E_ideal at 100nm should be < 1e-5 J/m^2, got {}",
-            e_ideal
-        );
+        assert!((e_ideal + 4.334e-7).abs() < 1e-10, "{e_ideal} J/m^2");
     }
 
     #[test]
@@ -3991,7 +4000,7 @@ mod tests {
         assert!((far - 2.2856).abs() < 1e-3, "eta of gold at 10 um is {far}");
     }
 
-    /// Force reduction factors of Pirozhenko, Lambrecht and Svetovoy, New J. Phys. 8, 238 (2006), table 3, at T = 0.
+    /// Force reduction factors of Pirozhenko, Lambrecht and Svetovoy, New J. Phys. 8, 238 (2006), table 2, at T = 0.
     /// At 1 um the interband part of gold is negligible, so the Drude term alone gives them; 5 K leaves 0.2 percent.
     #[test]
     fn test_casimir_force_matches_published_gold() {
@@ -4018,6 +4027,15 @@ mod tests {
                 "omega_p {omega_p_ev}: {eta} against {published}"
             );
         }
+    }
+
+    /// At 10 nm and 1 K the first Matsubara term reaches to p = 7e5. Halving the step of the sum leaves the energy.
+    #[test]
+    fn test_casimir_energy_at_low_temperature() {
+        let gold = gold_drude_lorentz();
+        let at = |t: f64, n| casimir_lifshitz_energy(&gold, &gold, 10e-9, t, n, 64);
+        let (one, two) = (at(1.0, 60_000), at(2.0, 30_000));
+        assert!((one / two - 1.0).abs() < 1e-4, "{one} against {two}");
     }
 
     #[test]

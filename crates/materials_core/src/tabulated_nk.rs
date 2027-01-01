@@ -30,10 +30,8 @@
 //!   Room temperature, 49 data points, 0.64-6.60 eV (1937-188 nm).
 //!   Retrieved from refractiveindex.info database (CC0 public domain).
 
-use crate::optical_database::{C, DrudeParams, E_CHARGE, EV_TO_RADS, K_B_EV};
-use gauss_quad::GaussLegendre;
-use rayon::prelude::*;
-use std::{f64::consts::PI, num::NonZeroUsize};
+use crate::optical_database::{DrudeParams, EV_TO_RADS, lifshitz_energy};
+use std::f64::consts::PI;
 use wide::f64x4;
 
 // n,k data arrays generated from data/nk/*.csv by materials_data/build.rs.
@@ -471,25 +469,6 @@ pub fn get_tabulated_nk(name: &str) -> Option<TabulatedNK> {
 // Lifshitz formula using tabulated KK data
 // ============================================================================
 
-/// Fresnel reflection coefficient r_TE for imaginary frequencies.
-///
-/// p is the rescaled lateral wavevector (p >= 1), eps is the dielectric function.
-/// s = sqrt(p^2 + eps - 1), r_TE = (p - s) / (p + s).
-#[inline]
-fn tab_r_te(p: f64, eps: f64) -> f64 {
-    let s = (p * p + eps - 1.0).max(0.0).sqrt();
-    (p - s) / (p + s)
-}
-
-/// Fresnel reflection coefficient r_TM for imaginary frequencies.
-///
-/// r_TM = (eps*p - s) / (eps*p + s).
-#[inline]
-fn tab_r_tm(p: f64, eps: f64) -> f64 {
-    let s = (p * p + eps - 1.0).max(0.0).sqrt();
-    (eps * p - s) / (eps * p + s)
-}
-
 /// Casimir energy per unit area using tabulated KK n,k data and the Lifshitz formula.
 ///
 /// Implements the full Lifshitz formula at finite temperature T using Matsubara
@@ -499,8 +478,8 @@ fn tab_r_tm(p: f64, eps: f64) -> f64 {
 /// of the tabulated real-axis n,k data, then fed into the Lifshitz p-integral.
 /// The n=0 quasi-static term uses the Drude convention (r_TE=0 at xi=0).
 ///
-/// This implementation mirrors `casimir_lifshitz_energy()` in optical_database.rs
-/// but replaces `DrudeLorentzParams::epsilon_imaginary()` with `TabulatedNK::epsilon_imaginary_kk()`.
+/// The sum and the integral are those of `casimir_lifshitz_energy`, with
+/// `TabulatedNK::epsilon_imaginary_kk()` as the permittivity.
 ///
 /// # Parameters
 ///
@@ -526,101 +505,23 @@ pub fn casimir_lifshitz_energy_tabulated(
     n_matsubara: usize,
     n_gauss: usize,
 ) -> f64 {
-    let d = separation_m;
-    // kT in Joules: kT[eV] * q[C/eV] = kT[J]
-    let k_b_t_si = K_B_EV * temperature_k * E_CHARGE;
-    let global_pref = k_b_t_si / (4.0 * PI * PI);
-    // xi_1 = 2*pi*kT/hbar in rad/s
-    let xi_unit = 2.0 * PI * K_B_EV * temperature_k * EV_TO_RADS;
-
-    let gl = GaussLegendre::new(
-        NonZeroUsize::new(n_gauss).expect("Gauss-Legendre degree must be non-zero"),
-    );
-    let mut energy = 0.0_f64;
-
-    // ------------------------------------------------------------------
-    // n=0 quasi-static term (Drude: r_TE=0, TM uses static permittivity)
-    // E_n0 = global_pref * (1/2) * (1/(4d^2)) * integral_0^{u_max} u * ln(1 - r_TM1*r_TM2*e^{-u}) du
-    // Variable u = 2*k_perp*d, k_perp dk_perp = u/(4d^2) du.
-    // ------------------------------------------------------------------
-    {
-        // xi_dc = 1 rad/s << any physical frequency (~10^14 rad/s for gamma_Au)
-        // gives eps(i*xi_dc) ~ eps_static (effectively the DC limit).
-        let xi_dc = 1.0_f64;
-        let eps1_dc = nk1.epsilon_imaginary_kk(xi_dc, drude_ir1);
-        let eps2_dc = nk2.epsilon_imaginary_kk(xi_dc, drude_ir2);
-        // Static TM: r_TM = (eps_s - 1)/(eps_s + 1). Metals: eps_s -> inf, r_TM -> 1.
-        let r_tm1 = ((eps1_dc - 1.0) / (eps1_dc + 1.0)).clamp(0.0, 1.0);
-        let r_tm2 = ((eps2_dc - 1.0) / (eps2_dc + 1.0)).clamp(0.0, 1.0);
-        let r_prod = r_tm1 * r_tm2;
-        let u_max = 40.0_f64;
-        let n0_int = gl.integrate(0.0, u_max, |u| {
-            let g = 1.0 - r_prod * (-u).exp();
-            if g > 0.0 { u * g.ln() } else { 0.0 }
-        });
-        // n=0 gets weight 1/2 in the Matsubara sum (prime notation).
-        energy += global_pref * 0.5 * n0_int / (4.0 * d * d);
-    }
-
-    // ------------------------------------------------------------------
-    // n >= 1 Matsubara terms -- parallelized over n with rayon.
-    // I_n = (xi_n/c)^2 * integral_1^{p_max} p * [f_TE + f_TM] dp
-    //
-    // WHY parallel: each Matsubara term is fully independent (no shared mutable
-    // state). For typical n_matsubara=500 at room temperature, the active range
-    // before the exp(-100) cutoff is ~40-60 terms on the first call but can be
-    // up to n_matsubara at low T / small d. Rayon's work-stealing scheduler
-    // handles uneven workloads gracefully.
-    //
-    // WHY pre-compute cutoff: rayon's into_par_iter() does not support break.
-    // We find n_cutoff = min(n_matsubara, last n with decay_1 <= 100.0) first,
-    // then parallelize only the live range.
-    // ------------------------------------------------------------------
-    let n_cutoff = {
-        let mut cut = 0usize;
-        for n in 1..=n_matsubara {
-            let xi_n = n as f64 * xi_unit;
-            if 2.0 * xi_n * d / C > 100.0 {
-                break;
-            }
-            cut = n;
-        }
-        cut
+    // At 1 rad/s, far below any resonance, eps is the static permittivity.
+    let static_tm = |nk: &TabulatedNK, drude_ir| {
+        let eps = nk.epsilon_imaginary_kk(1.0, drude_ir);
+        ((eps - 1.0) / (eps + 1.0)).clamp(0.0, 1.0)
     };
-
-    let par_sum: f64 = (1..=n_cutoff)
-        .into_par_iter()
-        .map(|n| {
-            let xi_n = n as f64 * xi_unit;
-            let decay_1 = 2.0 * xi_n * d / C;
-            let eps1 = nk1.epsilon_imaginary_kk(xi_n, drude_ir1).max(1.0);
-            let eps2 = nk2.epsilon_imaginary_kk(xi_n, drude_ir2).max(1.0);
-            // Truncate p-integral: integrand ~ exp(-decay_1*p) < e^{-40} when p > 1 + 40/decay_1.
-            let p_max = (1.0 + 40.0 / decay_1.max(1e-10)).min(1.0e4_f64);
-            let pref_n = (xi_n / C) * (xi_n / C);
-            // GaussLegendre::new is cheap (node/weight computation for n_gauss points).
-            // Constructing it per-thread avoids requiring GaussLegendre: Sync.
-            let gl_n = GaussLegendre::new(
-                NonZeroUsize::new(n_gauss).expect("Gauss-Legendre degree must be non-zero"),
-            );
-            let int_n = gl_n.integrate(1.0, p_max, |p| {
-                let r_te1 = tab_r_te(p, eps1);
-                let r_te2 = tab_r_te(p, eps2);
-                let r_tm1 = tab_r_tm(p, eps1);
-                let r_tm2 = tab_r_tm(p, eps2);
-                let decay = (-decay_1 * p).exp();
-                let g_te = 1.0 - r_te1 * r_te2 * decay;
-                let g_tm = 1.0 - r_tm1 * r_tm2 * decay;
-                let f_te = if g_te > 0.0 { g_te.ln() } else { 0.0 };
-                let f_tm = if g_tm > 0.0 { g_tm.ln() } else { 0.0 };
-                p * (f_te + f_tm)
-            });
-            global_pref * pref_n * int_n
-        })
-        .sum();
-    energy += par_sum;
-
-    energy
+    lifshitz_energy(
+        separation_m,
+        temperature_k,
+        (n_matsubara, n_gauss),
+        static_tm(nk1, drude_ir1) * static_tm(nk2, drude_ir2),
+        |xi| {
+            (
+                nk1.epsilon_imaginary_kk(xi, drude_ir1),
+                nk2.epsilon_imaginary_kk(xi, drude_ir2),
+            )
+        },
+    )
 }
 
 /// Casimir force on a sphere of radius R near a flat plate (Proximity Force Approximation).
@@ -1015,6 +916,13 @@ mod tests {
         assert!((mid2 - 25.0).abs() < 1e-10, "second midpoint");
     }
 
+    /// Lambrecht and Reynaud, Eur. Phys. J. D 8, 309 (2000), give 0.55 for the energy of gold at 100 nm and T = 0.
+    /// Other data and fits of gold move it by some percent, 300 K by one.
+    fn check_gold_eta_at_100_nm(energy: f64) {
+        let eta = energy / crate::casimir_energy_ideal(100e-9);
+        assert!((eta - 0.55).abs() < 0.06, "eta of gold is {eta}");
+    }
+
     #[test]
     fn test_casimir_jc_au_negative_and_finite() {
         // Casimir energy should be negative (attractive) and physically reasonable
@@ -1034,8 +942,7 @@ mod tests {
             e < 0.0,
             "Casimir energy must be attractive (negative), got {e:.3e}"
         );
-        // Ideal: -hbar*c*pi^2/(720*d^3) ~ -1.3e-3 J/m^2 at 100 nm
-        assert!(e > -1.0e-2, "Should not exceed 10x ideal, got {e:.3e}");
+        check_gold_eta_at_100_nm(e);
     }
 
     #[test]
@@ -1207,7 +1114,7 @@ mod tests {
             e < 0.0,
             "Casimir energy (spliced Au) must be attractive, got {e:.3e}"
         );
-        assert!(e > -1.0e-2, "Should not exceed 10x ideal, got {e:.3e}");
+        check_gold_eta_at_100_nm(e);
         // Cross-check: spliced result should be within 25% of J&C+Drude result
         let au_jc = gold_jc_nk();
         let e_jc = casimir_lifshitz_energy_tabulated(
@@ -1414,6 +1321,7 @@ mod tests {
             e_henke < 0.0,
             "Casimir (Au Henke) must be attractive, got {e_henke:.3e}"
         );
+        check_gold_eta_at_100_nm(e_henke);
         let rel = (e_henke - e_jc).abs() / e_jc.abs();
         assert!(
             rel < 0.30,

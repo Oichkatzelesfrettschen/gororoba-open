@@ -181,8 +181,8 @@ fn main() {
     }
 
     eprintln!("Lifshitz formula using dimensionless variable p = kappa*c/xi_n.");
-    eprintln!("s_i = sqrt(p^2 + eps_i - 1)  [corrected from old sqrt(eps_i*p^2+eps_i-1)]");
-    eprintln!("Integration measure: p dp  [corrected from old p^2 dp]");
+    eprintln!("s_i = sqrt(p^2 + eps_i - 1)");
+    eprintln!("Integration measure: p dp");
     eprintln!("n=0 quasi-static: Drude convention, r_TE=0, r_TM=(eps_s-1)/(eps_s+1).");
     eprintln!(
         "Physics note: 2*PI*kT/hbar = {:.3e} rad/s at {:.0} K (thermal coherence).",

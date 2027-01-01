@@ -66,7 +66,8 @@ they were judged by, so the names stay as record.
 
 The Casimir claims C-721 and C-1837
 
-casimir_energy_density, casimir_force_density and casimir_eta took s = sqrt(eps p^2 + eps - 1) and the measure p^2 dp.
+casimir_energy_density, casimir_force_density and casimir_eta took s = sqrt(eps p^2 + eps - 1), the measure p^2 dp, a
+prefactor without a factor 2 pi, and a regularized term at 1e6 rad/s for the zero frequency.
 No program called them, only tests of their own file. They are removed, and their tests call the Lifshitz functions.
 
 eta = E / E_ideal for gold_drude_lorentz at 300 K; "apart" is an adaptive quadrature written apart from the crate:
@@ -80,9 +81,12 @@ eta = E / E_ideal for gold_drude_lorentz at 300 K; "apart" is an adaptive quadra
 
 Published values for gold at T = 0. Lambrecht and Reynaud, Eur. Phys. J. D 8, 309 (2000): eta_E 0.55, 0.85 and 0.97 at 0.1,
 0.5 and 3 um; the Drude term alone (9.0 eV, 35 meV) gives 0.517, 0.834 and 0.958. Their later table, Pirozhenko, Lambrecht and
-Svetovoy, New J. Phys. 8, 238 (2006), table 3, lists the force by Drude parameters: 0.85, 0.88, 0.87, 0.84 and 0.88 at 1 um,
-where the quadrature gives 0.847, 0.876, 0.873, 0.845 and 0.878. At 0.1 um the Drude term alone lies 0.03 to 0.05 below the
+Svetovoy, New J. Phys. 8, 238 (2006), table 2, lists the force by Drude parameters: 0.85, 0.88, 0.87, 0.84 and 0.88 at 1 um,
+where the quadrature at T = 0 gives 0.847, 0.876, 0.873, 0.845 and 0.878, and the function at 5 K 0.001 less. At 0.1 um the Drude term alone lies 0.03 to 0.05 below the
 table, which holds the interband part.
 
-A tolerance of 0.015 set before the run failed on the value of 2000 at 0.5 um by 0.0015. The table of 2006, taken after that
+A tolerance of 0.015 set before the run failed on the energy of 2000 at 0.5 um by 0.0015 (0.8335 for 0.85). The table of 2006, taken after that
 with its own prediction, holds 0.79 for the force there where the one of 2000 holds 0.81; the quadrature gives 0.791.
+
+casimir_lifshitz_energy_tabulated, and casimir_pfa_tabulated with it, held a second copy of the sum with the same missing
+factor 2 pi. Only tests called them, with a bound of 0.01 J/m^2 where the energy is 2e-7. Both functions share one sum now.
