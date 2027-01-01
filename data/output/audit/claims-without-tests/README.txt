@@ -227,58 +227,60 @@ C-437 and C-440 against nulls that keep the other structure of the data
 C-437, every catalog
 
 Shuffled columns are independent, so a test against them rejects any dependence. Two more nulls keep part of it, and every
-column keeps its own values in each (stats_core, null_models/copula.rs). The copula draws normal scores with the
-correlations of the data. The blur adds normal noise of a quarter of the reference bandwidth to the scores of the data, which
-keeps smooth dependence of any shape and removes groups narrower than the noise. The share was fixed on synthetic tables:
-four smooth shapes (y = |x| + noise, a dense plane, a ring, two broad groups) are rejected at about the level at 400, 4000
-and 40000 rows, and nested groups nearly always. At the full bandwidth the smooth shapes are rejected as well. The copula
-rejects y = |x| + noise every time, so an excess over it names no hierarchy.
+column keeps its own values in each (stats_core, null_models/copula.rs). The copula draws normal scores with the correlations
+of the data. It rejects y = |x| + noise, which has no hierarchy. The blur adds normal noise of a quarter of the reference
+bandwidth to the scores of the data: structure wider than the noise stays in the null, and narrower structure is lost. So the
+blur rejects narrow groups, and thin smooth curves too, and it does not see a hierarchy whose levels are all wider.
 
-Names repeat in Pantheon+ alone (1701 rows, 1543 supernovae), and in CHIME as above; each object gives one row now.
+Names repeat in Pantheon+ (1701 rows, 1543 supernovae) and in CHIME, as above; each object gives one row now.
 
 Prediction, written before the run: an excess over shuffled columns in Hipparcos, Gaia and ATNF, one over the copula in
-Hipparcos or ATNF, and none of 0.002 or more over the blur in Hipparcos or Gaia. C-437 is refuted when no catalog has a
-significant excess of 0.002 over the blur. Run: 1 million triples, 199 draws, 192 subsets
-(multi-dataset-ultrametric --dependence-nulls --no-gpu). C-437-three-nulls.csv holds all of them.
+Hipparcos or ATNF, and none of 0.002 or more over the blur in Hipparcos or Gaia. The rule called C-437 refuted when no catalog
+has a significant excess of 0.002 over the blur. Run: multi-dataset-ultrametric --dependence-nulls --no-gpu --n-triples 1000000
+--n-permutations 199, 192 subsets. C-437-three-nulls.csv holds all of them.
 
-  largest excess (subset)     shuffled   copula    blur      standard deviation under the blur
-  Hipparcos, 113710 stars     0.0053     0.0053    0.0010    0.0003
-  Gaia, 49481 stars           0.0043     0.0042    0.0008    0.0003
-  ATNF, 4233 pulsars          0.0098     0.0099    0.0007    0.0005
-  GWOSC, 173 events           0.0131     0.0137    0.0024    0.0015
-  Pantheon+, 1470             0.0016     0.0016    0.0005    0.0003
-  SDSS, 49997 quasars         0.0011     0.0035    0.0004    0.0003
-  Fermi, 4221 bursts          0.0005     0.0032    0.0009    0.0003
-  CHIME, 3615 sources         0.0008     0.0009    0.0008    0.0004
-  McGill, 25 magnetars        0.0206     0.0301    0.0175    0.0112
+  largest excess of a subset  shuffled   copula    blur      standard deviation under the blur
+  Hipparcos, 113710 stars   0.0053     0.0053    0.0010    0.0003
+  Gaia, 49481 stars         0.0043     0.0042    0.0008    0.0003
+  ATNF, 4233 pulsars        0.0098     0.0099    0.0007    0.0005
+  GWOSC, 173 events         0.0131     0.0137    0.0024    0.0015
+  Pantheon+, 1470           0.0016     0.0016    0.0005    0.0003
+  SDSS, 49997 quasars       0.0011     0.0035    0.0004    0.0003
+  Fermi, 4221 bursts        0.0005     0.0032    0.0009    0.0003
+  CHIME, 3615 sources       0.0008     0.0009    0.0008    0.0004
+  McGill, 25 magnetars      0.0206     0.0301    0.0175    0.0112
 
 Of 192 subsets 15 reach the smallest p-value of 199 draws, 0.005, over shuffled columns, 32 over the copula and none over the
-blur. Over the blur 12 have p at or below 0.05, where chance gives 10, and the smallest is 0.010. 199 draws are too few for
-an adjusted p-value to fall below 0.05 unless 20 subsets reach 0.005, so the blurred_adj_p column alone could not have shown one
-strong subset. The size of the excess can: the largest over the blur is 3.0 standard deviations, which for a normal null is
-p = 0.001 and about 0.2 after the correction for 192 subsets, so more draws would not make it significant. The observed fraction carries the error of one sample of triples, 0.0004.
+blur. Over the blur 12 have p at or below 0.05, where chance gives 10; the smallest is 0.010, and the smallest adjusted one 0.64.
+One strong subset among 192 cannot reach an adjusted 0.05 with 199 draws, so the excess counts too: 0.002 or more over the blur
+stands in catalogs of 25 and 173 objects alone, with p above 0.05.
 
-A second program, in Python with its own loaders and random numbers, repeats Hipparcos, Gaia, ATNF and Pantheon+ (129
-subsets, 40 draws, the observed fraction from ten samples of triples). The excesses differ by 0.0004 in the root mean square
-and 0.0011 at most, and its largest excess over the blur is 0.0004.
+The condition of the rule is met, and the rule is wrong: it takes the blur for a null of smooth dependence. A second rule,
+written before its run, asks whether a hierarchy can have an excess of 0.004 over shuffled columns and less than 0.002 over the
+blur. Each of 90 cases averages three random trees of 3 to 8 levels with 2 or 3 branches in 2 or 3 columns. Each level
+steps by 0.3, 0.5 or 0.7 of the level above, and the tree is filled to 4000 or 50000 points (C-437-blur-trees.csv). 15 cases
+are hidden in this way, among them 7 of the 8 whose excess over shuffled columns is 0.004 to 0.011, as in Hipparcos, Gaia
+and ATNF. So the run excludes narrow nested groups
+in the large catalogs and no wide hierarchy. C-437 stays Provisional: the excess over shuffled columns is there, and neither null
+tells a wide hierarchy from a smooth dependence.
 
-By the rule written before the run C-437 becomes Refuted. A smooth dependence between the attributes accounts for the excess of the large catalogs, within 0.001 for Hipparcos, Gaia and
-ATNF. The test reads triples of the whole catalog: groups that hold a small share of the objects, such as the pulsars of a
-globular cluster, can stay below it. The 25 magnetars and 173 events exclude little.
+A second program in Python, with its own loaders and random numbers, repeats Hipparcos, Gaia, ATNF and Pantheon+ (129 subsets, 40
+draws, the observed fraction from ten samples of triples; C-437-python-recomputation.csv). Its excesses differ by 0.0004 in the
+root mean square and 0.0012 at most, which is the error of a sample of triples, and its largest over the blur is 0.0004.
 
 C-440, bursts and mergers in comoving space
 
-The null of cosmic_dendrogram renames the points, which changes neither statistic, so its p-value of 0.91 tested nothing. Its
-sample took every k-th object of the joined list, and it drew declinations uniform in angle. The successor
-cosmic-dendrogram-checked-inputs permutes the distances among the directions of each catalog, draws directions uniform on the
-sphere, samples each catalog by its share, and gives one row to each source. In its control six groups of 120 objects are
-found in 40 of 40 trials by the fraction, and objects without groups are rejected in 2 of 40.
+The null of cosmic_dendrogram renames the points, which changes neither statistic, so its p-value of 0.91
+(data/csv/c071f_cosmic_dendrogram.csv) tested nothing. Its sample took every k-th object of the joined list, and it drew
+declinations uniform in angle. The successor cosmic-dendrogram-checked-inputs permutes the distances among the directions of each
+catalog, draws directions uniform on the sphere, samples each catalog by its share, and gives one row to each source. Its test
+finds six groups of 20 objects by the fraction in at least 30 of 40 trials, and rejects objects without groups in 7 of 40 at most.
 
 Prediction, written before the run: both p-values above 0.05, and at least one at or below it when every burst row is kept.
 
   999 permutations                     cophenetic correlation      ultrametric fraction
   3609 bursts, 35 mergers, by source   0.707 (null 0.729) p 0.99   0.1452 (null 0.1450) p 0.41
-  4965 burst rows, 34 mergers          0.742 (null 0.731) p 0.16   0.1791 (null 0.1671) p 0.001
+  4965 burst rows, 35 mergers          0.742 (null 0.731) p 0.16   0.1785 (null 0.1670) p 0.001
 
-Both parts held. C-440 stays Refuted, now on a test that can reject. The mergers have no measured position in this table, so
-the run says little about them.
+The second run draws 5000 of 5031 objects. Both parts held (C-440-permuted-distances.csv, C-440-every-burst.csv). C-440 stays
+Refuted, now on a test that can reject. The mergers have no measured position in this table, so the run says little about them.

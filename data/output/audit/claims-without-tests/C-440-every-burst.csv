@@ -1,5 +1,5 @@
 metric,value,null_mean,null_std,p_value
-cophenetic_correlation,0.741582,0.730963,0.011161,0.159000
-ultrametric_fraction,0.179080,0.167086,0.001219,0.001000
+cophenetic_correlation,0.741588,0.730950,0.011170,0.156000
+ultrametric_fraction,0.178520,0.166979,0.001156,0.001000
 n_frbs,4965,N/A,N/A,N/A
-n_gw_events,34,N/A,N/A,N/A
+n_gw_events,35,N/A,N/A,N/A
