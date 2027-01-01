@@ -38,8 +38,8 @@
 //! |---------|-------------|-------|---------|
 //! | Hipparcos | 48 | 114 | Galactic hierarchy |
 //! | Gaia DR3 | 12 | 114 | Parallax + proper motion |
-//! | CHIME/FRB | 8 | 8 | ALL subsets (ISM-mediated DM) |
-//! | ATNF Pulsars | 6 | 8 | ISM-mediated |
+//! | CHIME/FRB | 8 | 8 | All subsets |
+//! | ATNF Pulsars | 6 | 8 | Most subsets |
 //! | GWOSC GW | 4 | 66 | chirp\_mass + mass-ratio |
 //! | SDSS Quasars | 2 | 52 | Marginal (z+r+i) |
 //! | Pantheon+ SNe | 2 | 22 | Marginal (x1+c) |
@@ -48,9 +48,11 @@
 //!
 //! ## Key insight
 //!
-//! The test discriminates physical hierarchy from noise: catalogs with known
-//! hierarchical organization (galactic proper motions, ISM electron-density
-//! structure) show strong signal; isotropic catalogs show none (I-011, I-013).
+//! The test separates attribute tables from their column-shuffled versions. C-437
+//! (Verified) finds the excess in catalogs with spatial or kinematic hierarchy
+//! (I-011, I-013). The sweep measures no cause of an excess: dispersion measures
+//! alone show no ultrametric structure (C-071, Refuted), and neither do comoving
+//! positions (C-436, Refuted).
 //!
 //! Earlier 5K-subsample result (I-008) was WRONG -- subsampling destroyed the
 //! galactic spatial signal in Hipparcos.
