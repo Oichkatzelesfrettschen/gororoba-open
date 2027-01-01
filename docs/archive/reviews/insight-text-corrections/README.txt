@@ -23,6 +23,7 @@ Readers:
 - DeepSeek V4.1 Flash high, 2df0b13cd: fix first
 - Mistral 5 Flash max, 2df0b13cd: fix first
 - Andorra, 2df0b13cd: proceed
-- the Advisor, last, on every disposition
+- the Advisor, last, on 7d9290ae2 and every disposition: compile the last test
+  and record each finding, both done by 961b9b37a
 
 reconciliation.txt holds each finding and its disposition.
