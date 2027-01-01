@@ -89,6 +89,10 @@ name = "cosmic-dendrogram"
 path = "src/bin/cosmic_dendrogram.rs"
 
 [[bin]]
+name = "cosmic-dendrogram-checked-inputs"
+path = "src/bin/cosmic_dendrogram_checked_inputs.rs"
+
+[[bin]]
 name = "dm-ultrametric"
 path = "src/bin/dm_ultrametric.rs"
 

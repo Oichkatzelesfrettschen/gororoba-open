@@ -20,7 +20,7 @@ sha256 = "c0864e4045ce7847ebe68e13423671c7007fbbe77d8b10ad5f5bacb8a1601ab3"
 
 [[source_model_input]]
 path = "crates/gororoba_cli_physics/Cargo.toml"
-sha256 = "ab01d7f6ac97484b2070dfac341d4a34ed76c1684ecac49d3e46210acd54c094"
+sha256 = "8de6b4adaebadd973ee1dd0ddb9e2719ffd6b1a29f8dfd327ce1cd986265ef5d"
 
 [[source_model_input]]
 path = "crates/gororoba_cli_physics/src/bin/casimir_optics_discrimination_audit.rs"
