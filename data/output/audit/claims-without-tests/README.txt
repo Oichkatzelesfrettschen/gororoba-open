@@ -55,9 +55,11 @@ states it. C-429 stays limited to the equator.
 
 The 11 Provisional claims that cited a lost test
 
-C-1244 and C-1532 name the test under its present name. C-024, C-056, C-066 and C-067 are narrowed to the part that a
-test holds. C-404 and C-405 name the nearest test, which holds one instance and not the claim. C-050, C-065 and C-407 have
-no test; they name the record that is left. All 11 stay Provisional.
+C-1244 and C-1532 name the test that holds the statement; the names they cited stood in no Rust file. C-024, C-056, C-066
+and C-067 are narrowed to the part that a test holds. C-404 and C-405 name the nearest test, which holds one instance and
+not the claim. C-407 has no test; it names the ledger of trial factors, which counts the box-kite embeddings and defers the
+smoothing scale and the catalog cuts. These nine stay Provisional. C-050 and C-065 become Closed/Source-Insufficient: the
+record that is left holds their number and no evidence.
 
 registry/cited_tests_missing.tsv keeps the names that Refuted, Superseded and Closed claims cite. These claims keep the text
 they were judged by, so the names stay as record.
