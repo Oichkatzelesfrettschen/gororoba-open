@@ -40,13 +40,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "agents.toml"
-sha256 = "154fd45597b9506c8c24ac29fa2244fb7cb40aa854b9728658b1c4b6422a6653"
-size_bytes = 13795
+sha256 = "050174978b5b75d81fac831f6fe7e703dc200b84ffd1a079b3f5db599773383d"
+size_bytes = 13827
 line_count = 191
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 122
+link_count = 123
 link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/pr.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
@@ -59,13 +59,13 @@ generated = false
 status = "active"
 migration_priority = "medium"
 toml_backing = "registry/entrypoint_docs.toml"
-sha256 = "154fd45597b9506c8c24ac29fa2244fb7cb40aa854b9728658b1c4b6422a6653"
-size_bytes = 13795
+sha256 = "050174978b5b75d81fac831f6fe7e703dc200b84ffd1a079b3f5db599773383d"
+size_bytes = 13827
 line_count = 191
 claim_ref_count = 2
 insight_ref_count = 1
 experiment_ref_count = 1
-link_count = 122
+link_count = 123
 link_sample = ["*.md", "*_registry_mirror.rs", "...", ".github/workflows/pr.yml", ".gitignore", ".py", ".sh", "0.0"]
 
 [[document]]
@@ -637,9 +637,9 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "89590cced22ce263359de8066a3e0f38d3c2e513d7ac29d308c0819bcbd9294b"
-size_bytes = 6740
-line_count = 107
+sha256 = "e5346bb47abec80b31a19a25fa6a3a84f0f890ba406510110a797bab73a6d8e9"
+size_bytes = 6726
+line_count = 106
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
@@ -1264,13 +1264,13 @@ generated = false
 status = "active"
 migration_priority = "high"
 toml_backing = "registry/research_narratives.toml"
-sha256 = "0205237960d53901b110034ecd399fa5a73d650b39bcc852acebfe5306019ef0"
-size_bytes = 23790
+sha256 = "ca6510c4a3973f680db5107f03ff75e35e027ba626bee5650190f2bfe5bae6d7"
+size_bytes = 23804
 line_count = 411
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 134
+link_count = 135
 link_sample = ["$(REPO_CARGO_TARGET_DIR)/validation-tools/", ".cache/gate-target", "/var/tmp/open_gororoba-validation-20260802/", "AGENTS.md", "agents.toml", "ci.yml", "crates/gororoba_cli_data/src/bin/claims_verify.rs", "crates/gororoba_cli_data/src/bin/evidence_provenance.rs"]
 
 [[document]]

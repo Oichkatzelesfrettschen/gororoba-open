@@ -3498,7 +3498,7 @@
 //!
 //! ## C-437
 //!
-//! - Status: `Verified`
+//! - Status: `Provisional`
 //! - Last verified: 2026-02-06
 //! - Statement: Multi-attribute parameter spaces exhibit ultrametric structure under Euclidean distances in astrophysical catalogs with hierarchical spatial or kinematic structure (C-071 follow-up, Direction 2).
 //! - Where stated: `crates/gororoba_cli_data/src/bin/multi_dataset_ultrametric.rs`, `crates/stats_core/src/ultrametric/baire.rs`, `crates/stats_core/src/ultrametric/gpu.rs`, `data/csv/c071g_exploration_gpu_10M_1000perm.csv`

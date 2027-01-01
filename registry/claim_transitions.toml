@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 361
+event_count = 362
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -7657,4 +7657,23 @@ actor = "claude-code"
 reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
 transition_timestamp = "2027-01-01T07:10:08Z"
 transition_spec_sha256 = "2ae86f45087c5747f1c34f9729691e250c825768613e0e86b69a70409d92544e"
+successors = []
+
+[[transition]]
+event_id = 362
+transition_key = "c-437-repeated-sources"
+source_claim_id = "C-437"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+proposed_claim_status = "Provisional"
+current_status = "Provisional"
+exercised_falsifier = "Keep one row for each CHIME source. Observed: the four excesses of the fraction over its null fall from 0.016 to 0.021 down to 0.0013 or less, while a random choice of as many events keeps 0.012 to 0.017."
+rationale = "Repeated sources make the CHIME rows, the largest excess of the retained sweep. The null shuffles each attribute by itself, so it rejects any dependence between two attributes and does not single out a hierarchy."
+unresolved_assumptions = ["The other catalogs were not tested for repeated objects.", "No run here compares them with a null that keeps the dependence between attributes."]
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+experiment_ids = []
+actor = "registry-review"
+reason = "The largest excess behind the claim comes from repeated sources."
+transition_timestamp = "2027-01-01T18:25:56Z"
+transition_spec_sha256 = "15a0e7b3f60cebdd3438f8d679abba555bc65b95fafd4d80a81fa509c104b213"
 successors = []
