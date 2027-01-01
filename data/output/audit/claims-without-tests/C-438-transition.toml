@@ -1,5 +1,5 @@
 [transition]
-transition_timestamp = "2027-01-01T03:42:54Z"
+transition_timestamp = "2027-01-01T04:19:35Z"
 transition_key = "c-438-test-without-null"
 source_claim_id = "C-438"
 expected_prior_status = "Verified"
