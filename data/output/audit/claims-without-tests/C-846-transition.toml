@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2027-01-01T04:57:52Z"
+transition_key = "c-846-v2-read-from-the-wrong-column"
+source_claim_id = "C-846"
+expected_prior_status = "Refuted"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Repeat the fit with v2 read from the column of v2. Observed: beta = -0.481 +- 0.004 for pT above 5 GeV, 0.796 above 6 and 0.607 above 10, with chi2/ndf of 44 or more."
+proposed_claim_status = "Provisional"
+rationale = "The refutation rests on beta = 0.021. That run read the statistical error of each CMS point as v2, and pT as the mean of pT and v2. The corrected value follows the cut and the weights, and the program does not do the fit of the source."
+unresolved_assumptions = ["The source fits CMS R_AA at pT above about 10 GeV, leaves the class 0-5% out and averages the eccentricity over directional paths. No run here does that."]
+actor = "registry-review"
+reason = "The run behind the refutation read the wrong columns."
+expected_source_state_sha256 = "f2093799915c5215e671b6979c76496748adc292cd4cf61a41df9f461c8ee9a2"
+expected_claim_id_max = 1837

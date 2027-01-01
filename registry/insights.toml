@@ -2182,6 +2182,7 @@ date = "2026-02-17"
 id = "I-081"
 related_claims = ["C-736", "C-737", "C-738"]
 sprint = 44
+status_note = "Item 4 names casimir_energy_density(), which is removed. casimir_lifshitz_energy() holds the Fresnel coefficients in its sum over imaginary frequencies; reflection_te and reflection_tm give them at real frequencies, and no test compares the two."
 title = "Surface plasmon physics from Drude-Lorentz models: parameterization vs reality"
 
 [[insight]]

@@ -2934,6 +2934,20 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
+id = "CLA-1543"
+claim_id = "C-846"
+statement = "Hadron v2/eccentricity vs d(ln R_AA)/d(ln pT) linear relation yields beta_hadrons = 0.94 +/- 0.15."
+status_token = "PROVISIONAL"
+status_detail = "Provisional"
+hypothesis_class = "research_claim"
+last_verified = ""
+where_stated = "crates/qgp_scaling/src/v2_relation.rs (fit_v2_relation, test_v2_relation_recovery_origin)"
+verification_rule = "beta = 0.021 +- 0.006 came from the statistical errors of v2, read as v2. With the columns read by name the same command gives -0.481 above 5 GeV, 0.796 above 6 and 0.607 above 10. The source makes another fit. See data/output/audit/claims-without-tests/README.txt."
+where_stated_refs = ["crates/qgp_scaling/src/v2_relation.rs", "v2_relation.rs"]
+verification_refs = ["README.txt", "data/output/audit/claims-without-tests/README.txt"]
+cross_refs = []
+
+[[atom]]
 id = "CLA-1566"
 claim_id = "C-869"
 statement = "At the center of the implemented nacelle shift, the shape-function derivative is below 0.01 in magnitude (test_shape_derivative_zero_at_center), the logistic gating function is below 0.01 at the tested interior radius (test_gating_interior_is_zero), and the default-parameter York time satisfies |theta| < 0.1 (test_york_time_zero_at_center). The Rocq theorem C869_interior_flat gives the exact zero of the shape-function derivative at the center of the Rocq model, and C869_gating_suppressed bounds its gating function below 1/2 at rho = 0 under the hypothesis delta < rho_0 (with kappa > 0 and rho_0 > 0). test_center_extrinsic_curvature_is_zero asserts the exact center values at default parameters: every K_ij component and every component of its trace-free part equals 0.0, and the ADM York time and nacelle_york_time(0,0,0) equal 0.0 (a signed zero -0.0 compares equal). Flatness on an interior region (a constant shift and vanishing tidal forces away from the center) is not established: the logistic gate and nearly uniform modulation do not certify it."

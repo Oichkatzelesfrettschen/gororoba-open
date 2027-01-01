@@ -6770,7 +6770,7 @@
 //!
 //! ## C-846
 //!
-//! - Status: `Refuted`
+//! - Status: `Provisional`
 //! - Last verified:
 //! - Statement: Hadron v2/eccentricity vs d(ln R_AA)/d(ln pT) linear relation yields beta_hadrons = 0.94 +/- 0.15.
 //! - Where stated: crates/qgp_scaling/src/v2_relation.rs (fit_v2_relation, test_v2_relation_recovery_origin)
