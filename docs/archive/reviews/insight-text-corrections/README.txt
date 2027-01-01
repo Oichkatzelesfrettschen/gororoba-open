@@ -25,5 +25,7 @@ Readers:
 - Andorra, 2df0b13cd: proceed
 - the Advisor, last, on 7d9290ae2 and every disposition: compile the last test
   and record each finding, both done by 961b9b37a
+- hosted Codex, 5e131d175: one finding, two new modules without the SPDX header
+  that AGENTS.md asks for; both carry it now
 
 reconciliation.txt holds each finding and its disposition.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The cached compatibility body of a claim repeats three columns: status, formal_proof and
 //! status_note. Each writer of a column calls `align_claim_compat` in its own transaction, so the
 //! copy follows the column, and `align_claim_compat_texts` repairs rows written before that rule.

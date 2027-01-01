@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Optimistic correction of an insight's title and description, retaining the complete prestate.
 use super::entity_revisions::refuse_untyped_insight_update;
 use super::*;
