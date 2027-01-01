@@ -1,0 +1,30 @@
+Review of pull request 461: range of the Jordan identity, supremum of the associator, sedenion automorphism claims
+Tier T3. Public material. Readers in order: agy (gemini-4-neon-high) on b6d30b704; opencode (deepseek-v4.1-flash, high),
+vibe (mistral-5-0-flash) and andorra on dea8763ce; the Advisor on the registry decisions.
+
+Changed after a finding
+- Advisor: C-1471 with verdict Falsifies stays no Provisional claim. It is Refuted, superseded by C-028, and cites an
+  artifact that holds the evidence (event 361).
+- agy: the comment of twice_psi_of had a wrong scale; the tests read one component of a product; the reflection was not
+  tested as an automorphism; the distinct copies were not tested; no control could fail; the map was not compared with
+  gourlay_psi and gourlay_epsilon of cd_kernel. Each has its repair in sedenion_automorphisms.rs.
+- agy: the factor S3 alone refutes Aut(S) = G2, so the refutation no longer rests on Aut(O) = G2.
+- opencode: the note of C-028 named a proof file that this repository does not hold. vibe located it in gororoba-math,
+  where it proves the closure of the lower half alone; the note says so.
+- opencode: the note of C-028 names Theorem 8 of version 4 of arXiv 2512.07210, and a stale comment on Aut(S) is gone.
+- vibe: A = 0 holds exactly at associating arguments above the cut 1e-12 alone; spelling of the actor; signed angles
+  without a stated orientation are gone.
+
+- Codex on 5f45f24b0: the new Rust file lacked the SPDX line.
+
+Kept
+- andorra: the tested map is the inverse of the one in gororoba-math. Refuted: orderThree sends e_1 to
+  (-e_1 - sqrt(3) e_9)/2 there and here.
+- opencode: docs/physics/sedenion_standard_model.md still states Aut(S) = G2 in several passages. The registry pins its
+  bytes, so it changes through a successor.
+- agy: C-1466 calls Aut(S) "not universally settled". Its statement is not changed here.
+- vibe: Brown's parameter values were not read on the page by that reader. The test does not rest on them.
+
+Checks on 524726856, on a Linux x86-64 workstation: clippy of the touched crates and data_core, nextest of the touched
+crates (1375 passed, 14 skipped), registry export and registry-verify-mirrors exit 0. Hosted checks: not run, since
+GitHub starts no job for the account (billing lock).

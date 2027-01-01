@@ -10658,7 +10658,7 @@
 //!
 //! ## C-1471
 //!
-//! - Status: `Provisional`
+//! - Status: `Refuted`
 //! - Last verified: 2026-03-21
 //! - Statement: Wilmot (2512.07210) Aut(S) = G_2 (Schafer confirmed). Brown's sigma' transformation changes e_{1234567} of Phi_O, invalidating it as automorphism. Only Phi_O^{C(1)} (cyclic sign variations) provides connected G_2 automorphisms in 15 dimensions. 105 primary invariants x 4 sign variations = 420 total.
 //! - Where stated: crates/algebra_experimental/src/sedenion_subalgebras.rs::test_wilmot_aut_s_equals_g2

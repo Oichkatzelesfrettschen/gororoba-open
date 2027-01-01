@@ -6359,6 +6359,20 @@ verification_refs = []
 cross_refs = []
 
 [[atom]]
+id = "CLA-0526"
+claim_id = "C-1471"
+statement = "Wilmot (2512.07210) Aut(S) = G_2 (Schafer confirmed). Brown's sigma' transformation changes e_{1234567} of Phi_O, invalidating it as automorphism. Only Phi_O^{C(1)} (cyclic sign variations) provides connected G_2 automorphisms in 15 dimensions. 105 primary invariants x 4 sign variations = 420 total."
+status_token = "REFUTED"
+status_detail = "Refuted"
+hypothesis_class = "refuted_claim"
+last_verified = "2026-03-21"
+where_stated = "crates/algebra_experimental/src/sedenion_subalgebras.rs::test_wilmot_aut_s_equals_g2"
+verification_rule = "Clause reconciliation; C-028 carries the full group and supersedes this row. (1) Aut(S) = G2 as the full group: refuted, proved in Lean by gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, which gives Aut(O) x S3; the S3 factor alone refutes the clause, since G2 is connected. Schafer (1954) Theorem 4 p. 445 is a derivation-algebra result and states no automorphism group. (2) The identity component is G2: holds by the same decomposition with Aut(O) = G2 (classical, not formalized), since S3 is finite; derived, not machine-checked. (3) Brown's sigma' is no automorphism: refuted as worded. Wilmot arXiv 2512.07210v1 p. 11 accepts sigma' (the diagonal lift) and rejects the order-3 map; that map (Brown 1967 p. 417, beta = sqrt 3) is an automorphism of cd_multiply on all 256 basis pairs, has order 3 and fixes e_0 and e_8 (crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs). (4) Only cyclic sign variations give connected automorphisms: Wilmot v1 pp. 11-17 read, not computed, not established; v4 of the paper states a different sedenion theorem. (5) 105 x 4 = 420: Wilmot v1 p. 12 counts invariants of a calibration; the count is not recomputed, and test_wilmot_aut_s_equals_g2 asserts the product 105 * 4 alone. C-301 retains the independently computed dimension-14 sedenion derivation result. Primary-source pages, PDF identities and an explicit fixed-unit/discrete-sign falsifier are recorded in data/output/audit/boolean-permutation-evidence/provenance-port.txt."
+where_stated_refs = ["crates/algebra_experimental/src/sedenion_subalgebras.rs", "sedenion_subalgebras.rs"]
+verification_refs = ["crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs", "data/output/audit/boolean-permutation-evidence/provenance-port.txt", "fixed-unit/discrete-sign", "lean/GororobaMath/CayleyDickson/EakinSathaye.lean", "provenance-port.txt", "sedenion_automorphisms.rs"]
+cross_refs = ["C-028", "C-301"]
+
+[[atom]]
 id = "CLA-0527"
 claim_id = "C-1472"
 statement = "Wilmot (2512.07210) Fano Volume: 35 quaternions in 15 Fano planes, each quaternion shared by exactly 3 planes, each plane has 7 quaternions. Double counting: 35*3 = 15*7 = 105. Tesseract (Z_2^4) projection visualizes all 15 planes."

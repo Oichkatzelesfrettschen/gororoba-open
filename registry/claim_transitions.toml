@@ -4,7 +4,7 @@
 # Compatibility export lane: claim_transitions
 [meta]
 surface = "canonical claim transition events"
-event_count = 360
+event_count = 361
 history_policy = "append-only events retain prior status, verdict, evidence, assumptions, and successor IDs"
 
 [[transition]]
@@ -4693,7 +4693,7 @@ source_claim_id = "C-1471"
 expected_prior_status = "Verified"
 experiment_verdict = "Inconclusive"
 proposed_claim_status = "Provisional"
-current_status = "Provisional"
+current_status = "Refuted"
 exercised_falsifier = "Audit the purported formal certificate against its actual homogeneity declarations and compare the full-group assertion with Schafer1954 Theorem4 and Brown1967 Section2/Theorem1, including Brown epsilon(a+bu)=a-bu and the identity-component fixed-unit consequence of the derivation theorem."
 rationale = "C1471_HigherCDTrilinearity.v proves first-slot scalar homogeneity rather than an automorphism-group classification. Schafer1954 proves a derivation-algebra result of type g2; Brown1967 treats full automorphism groups and includes a finite factor, whereas Wilmot2025 Section4 disputes Brown through calibration stabilizers. The original source assertion needs an explicit full-group versus identity-component reconciliation. The transition preserves its original statement and prior status in canonical history."
 unresolved_assumptions = ["Relate the calibration-stabilizer restriction to algebra automorphisms including disconnected elements.", "Check Brown epsilon and psi under the repository multiplication convention and standard real doubling parameters.", "Separate full Aut(S), its identity component, and the derivation Lie algebra.", "A new source-bound formal certificate for the full automorphism claim remains outstanding."]
@@ -7638,4 +7638,23 @@ actor = "registry-review"
 reason = "The run behind the refutation read the wrong columns."
 transition_timestamp = "2027-01-01T04:57:52Z"
 transition_spec_sha256 = "9a2746c59ad74351add75b05b8438d7af2b0a64987416e460137ca60a54c381b"
+successors = []
+
+[[transition]]
+event_id = 361
+transition_key = "sedenion-automorphism-clause-reconciliation"
+source_claim_id = "C-1471"
+expected_prior_status = "Provisional"
+experiment_verdict = "Falsifies"
+proposed_claim_status = "Refuted"
+current_status = "Refuted"
+exercised_falsifier = "Compare the full-group assertion with gororoba-math lean/GororobaMath/CayleyDickson/EakinSathaye.lean (sha256 c05bc5c40889d8ce23b93d43a4f7cd8b8563a8b13e3111af5a3cebfb73ccaedb at commit 950cb12f201d58f65dbf5e79e0e5544b19c0f627), theorem CayleyDickson.Tower.Coordinates.sedenion_automorphisms, and test Brown's order-3 map on all 256 sedenion basis pairs of cd_multiply in crates/gororoba_algebra/src/construction/sedenion_automorphisms.rs."
+rationale = "Lean gives Aut(S) isomorphic to Aut(O) x S3 for the real tower, and the basis map from cd_multiply to the tower is e_p to e_p. The full-group clause Aut(S) = G2 is false. C-028 states Aut(S) = G2 x S3, which also carries the surviving clause on the identity component, and supersedes this claim. C-028 and the identity-component clause need Aut(O) = G2; the refutation does not. The factor S3 makes Aut(S) disconnected, and G2 is connected."
+unresolved_assumptions = ["Aut(O) is isomorphic to the Lie group G2 (classical, not formalized); C-028 and the identity-component clause rest on it, the refutation of the full-group clause does not.", "The calibration invariant counts of Wilmot arXiv 2512.07210v1 Theorem 3 are not recomputed.", "The claim that only cyclic sign variations give connected automorphisms is not established."]
+evidence_artifact_ids = ["LOCAL-SEDENION-AUTOMORPHISM-CLAUSES"]
+experiment_ids = []
+actor = "claude-code"
+reason = "Reconcile the full automorphism group, its identity component and the multiplication convention"
+transition_timestamp = "2027-01-01T07:10:08Z"
+transition_spec_sha256 = "2ae86f45087c5747f1c34f9729691e250c825768613e0e86b69a70409d92544e"
 successors = []

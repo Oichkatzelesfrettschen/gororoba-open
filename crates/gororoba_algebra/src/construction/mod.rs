@@ -31,6 +31,8 @@ pub mod octonion_geometry;
 pub mod octonion_integers;
 pub mod padic;
 pub mod real_part_projection;
+#[cfg(test)]
+mod sedenion_automorphisms;
 pub mod signature_observables;
 #[cfg(all(feature = "analysis", feature = "physics"))]
 pub mod species_audit;

@@ -1,4 +1,4 @@
-//! Topological-Algebraic Bridge Theory.
+//! Associator measure and tripotent tests on the 16D (sedenions) algebra.
 //!
 //! Holds the normalized associator of three 16D (sedenions) elements, its sampled supremum on
 //! the span of two, the strata that threshold it, and two tripotent tests.
@@ -10,18 +10,25 @@
 //! fixes. The triple product satisfies the Jordan triple identity
 //! {a, b, {x, y, z}} = {{a, b, x}, y, z} - {x, {b, a, y}, z} + {x, y, {a, b, z}} on the 8D
 //! (octonions) subalgebra spanned by e_0, ..., e_7 and fails it on the 16D (sedenions) algebra.
-//!
-//! Distilled from advanced theoretical frameworks regarding quantum foam and
-//! exceptional symmetries.
+//! Over the reals, a subalgebra of the Cayley-Dickson tower satisfies the identity exactly when
+//! its product is alternative: theorem `Tower.jordanTripleOn_iff_isAlternative` in
+//! gororoba-math, `lean/GororobaMath/CayleyDickson/JordanTripleIdentity.lean`, sha256
+//! `05321902737a48ec34a6feae4bed7bb0a8c81f075562ba9912b4427a7bd61a1e` at commit
+//! `950cb12f201d58f65dbf5e79e0e5544b19c0f627`. The other Lean modules cited in this file are read at
+//! the same commit.
 
 use crate::{construction::cayley_dickson::cd_multiply, physics::sedenion_field::Sedenion};
 
 /// Normalized measure of non-associativity: A(a,b,c) = ||(ab)c - a(bc)|| / (||a|| ||b|| ||c||).
 ///
-/// A = 0 exactly when (ab)c = a(bc). The value can exceed 1: the basis triple (e_1, e_2, e_4)
-/// gives 2, the largest value on the 8D (octonions) subalgebra, whose norm is multiplicative, and
-/// a 16D triple can exceed 2. The flexible law (xy)x = x(yx) gives A(p, x, p) = 0 for every p
-/// and x (`Tower.mul_mul_self_eq'` in the Lean module `FlexibleLaw` of gororoba-math).
+/// For arguments with ||a|| ||b|| ||c|| >= 1e-12, A = 0 exactly when (ab)c = a(bc). The function
+/// returns 0 when ||a|| ||b|| ||c|| < 1e-12, whatever the associator.
+/// The basis triple (e_1, e_2, e_4) gives 2, the largest value on the 8D (octonions) subalgebra,
+/// whose norm is multiplicative. The supremum over 16D triples is 4: ||xy||^2 <= 2 ||x||^2 ||y||^2
+/// (`Tower.dot_mul_self_le` in the Lean module `MulNormBound` of gororoba-math) bounds each of
+/// (ab)c and a(bc) by 2 ||a|| ||b|| ||c||, and (e_1 + e_10, e_4 + e_15, e_2 - e_9) attains 4.
+/// The flexible law (xy)x = x(yx) gives A(p, x, p) = 0 for every
+/// nonzero p and x (`Tower.mul_mul_self_eq'` in the Lean module `FlexibleLaw` of gororoba-math).
 pub fn fractional_associativity(a: &Sedenion, b: &Sedenion, c: &Sedenion) -> f64 {
     let ab = cd_multiply(a, b);
     let bc = cd_multiply(b, c);
@@ -46,11 +53,12 @@ pub fn fractional_associativity(a: &Sedenion, b: &Sedenion, c: &Sedenion) -> f64
     }
 }
 
-/// Computes the stability transition function T(x, y).
+/// Returns a sampled lower bound of T(x, y) = sup { A(a,b,c) | a,b,c in span{x,y} }.
 ///
-/// T(x, y) = sup { A(a,b,c) | a,b,c in span{x,y} }.
-/// This implementation approximates the supremum by random sampling
-/// the 2D subspace spanned by x and y.
+/// It takes the largest A over `samples` triples drawn from the span with a fixed seed, and
+/// returns 0 for `samples` = 0. A sampled triple below the 1e-12 cut of
+/// [`fractional_associativity`] counts as 0, so the zero span x = y = 0 and vectors of norm 1e-5
+/// or less return 0.
 pub fn stability_transition(x: &Sedenion, y: &Sedenion, samples: usize) -> f64 {
     use rand::prelude::*;
     let mut rng = StdRng::seed_from_u64(42);
@@ -100,7 +108,8 @@ pub fn is_product_tripotent(p: &Sedenion, tol: f64) -> bool {
 /// The triple product {x, y, z} = ((x y*) z + (z y*) x) / 2.
 ///
 /// It satisfies the Jordan triple identity on the 8D (octonions) subalgebra and fails it on the
-/// 16D (sedenions) algebra; {x, x, x} = N(x) x at both.
+/// 16D (sedenions) algebra; {x, x, x} = N(x) x at both. The identity holds on a real subalgebra
+/// exactly when its product is alternative.
 pub fn triple_product(x: &Sedenion, y: &Sedenion, z: &Sedenion) -> Sedenion {
     let mut conj = *y;
     for c in conj.iter_mut().skip(1) {
@@ -137,10 +146,10 @@ pub fn is_tripotent(p: &Sedenion, tol: f64) -> bool {
     is_triple_tripotent(p, tol)
 }
 
-/// Classifies an element into stability strata based on its local associativity domain.
+/// The strata that [`classify_stability`] assigns to a triple by its measure A.
 ///
-/// S0 (Perfect): A = 0
-/// S1 (Near): 0 < A <= eps
+/// S0 (Perfect): A <= 1e-12
+/// S1 (Near): 1e-12 < A <= eps
 /// S2 (Flux): eps < A <= delta
 /// S3 (Chaos): A > delta
 pub enum StabilityStratum {
@@ -184,7 +193,8 @@ mod tests {
             assert!(is_product_tripotent(&scalar(c), 1e-12));
         }
         assert!(!is_product_tripotent(&scalar(0.5), 1e-12));
-        // A unit has e^3 = -e, and (1 + e)/2 and the zero divisor e_1 + e_10 are no tripotents either.
+        // An imaginary unit has e^3 = -e, and (1 + e)/2 and the zero divisor e_1 + e_10 are no
+        // tripotents either.
         let mut unit = [0.0; 16];
         unit[1] = 1.0;
         assert!(!is_product_tripotent(&unit, 1e-12));
@@ -359,9 +369,41 @@ mod tests {
     }
 
     #[test]
+    fn stability_transition_separates_a_quaternion_span_from_a_zero_divisor_span() {
+        // e_1 and e_2 lie in an associative quaternion subalgebra.
+        assert!(stability_transition(&basis(1), &basis(2), 64) < 1e-12);
+        let mut divisor = basis(1);
+        divisor[10] = 1.0;
+        assert!(stability_transition(&divisor, &basis(4), 64) > 0.5);
+        assert!(stability_transition(&[0.0; 16], &[0.0; 16], 64) <= 0.0);
+    }
+
+    #[test]
+    fn classify_stability_places_the_borders_in_the_lower_stratum() {
+        // The basis triple (e_1, e_2, e_4) has A = 2.
+        let at = |eps, delta| classify_stability(&basis(1), &basis(2), &basis(4), eps, delta);
+        assert!(matches!(at(2.0, 3.0), StabilityStratum::Near));
+        assert!(matches!(at(1.0, 2.0), StabilityStratum::Flux));
+        assert!(matches!(at(0.5, 1.5), StabilityStratum::Chaos));
+        let associative = classify_stability(&basis(1), &basis(2), &basis(3), 1.0, 2.0);
+        assert!(matches!(associative, StabilityStratum::Perfect));
+    }
+
+    #[test]
     fn associator_measure_of_a_basis_triple_is_two() {
         let a = fractional_associativity(&basis(1), &basis(2), &basis(4));
         assert!((a - 2.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn a_zero_divisor_triple_attains_four() {
+        let pair = |i: usize, j: usize, sign: f64| {
+            let mut x = basis(i);
+            x[j] = sign;
+            x
+        };
+        let a = fractional_associativity(&pair(1, 10, 1.0), &pair(4, 15, 1.0), &pair(2, 9, -1.0));
+        assert!((a - 4.0).abs() < 1e-12);
     }
 
     #[test]

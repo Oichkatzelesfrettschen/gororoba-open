@@ -1169,7 +1169,7 @@ fn test_gourlay_gresnigt_zd_example() {
     println!("  [PASS] epsilon preserves zero-divisor structure");
 
     // Verify S_3 family symmetry (Gresnigt/Gourlay/Brown framework):
-    // NOTE: Wilmot argues Aut(S) = G_2 (Schafer), not G_2 x S_3.
+    // C-028: Aut(S) = Aut(O) x S_3, proved in Lean; C-1471 is refuted.
     // The S_3 generators psi (order 3) and epsilon (order 2) satisfy:
     //   epsilon * psi = psi^2 * epsilon
     // This is the defining relation of S_3 = <psi, epsilon | psi^3=1, epsilon^2=1, epsilon*psi=psi^2*epsilon>
@@ -1808,52 +1808,20 @@ fn test_wilmot_252_decomposition_8o_plus_7p4() {
     println!("  Sedenions embed: 8 O + 7 P_4 = 15 octonion-like");
 }
 
-/// Wilmot (2512.07210) Section 4 + Conclusion: Aut(S) = G_2.
+/// The product 105 * 4 = 420 of arXiv 2512.07210v1 p. 12.
 ///
-/// This paper resolves the Schafer vs Brown discrepancy:
-/// - Schafer (1954): Aut(A_n) = G_2 for all n > 2
-/// - Brown (1967): Aut(A_n) = Aut(A_{n-1}) x S_3
-///
-/// Wilmot shows Brown's sigma' transformation (eq. 11) changes the
-/// e_{1234567} term of Phi_O, so it is NOT an automorphism.
-/// The calibration analysis via Spin#(15) finds only one embedding
-/// of G_2 as automorphisms: Phi_O^{C(1)} (cyclic sign variations).
-///
-/// Gresnigt's S_3 from Cl(8) is a DIFFERENT structure -- it acts on
-/// generation labels, not as algebra automorphisms.
+/// The count 105 is taken from the paper and is not recomputed here. Claim C-028 of the
+/// registry holds the full automorphism group of the sedenions. The function name is the locator of
+/// claim C-1471; the test checks the product alone.
 #[test]
 fn test_wilmot_aut_s_equals_g2() {
-    println!("--- WILMOT 2512.07210: Aut(S) = G_2 ---");
-
-    // The key argument: Brown's three transformations for Aut(A_n)
-    // are (eq. 11):
-    //   sigma': a + b*o_n -> a*sigma + (b*sigma)*o_n
-    //
-    // But any single rotation from e_{1234567} to e_{9ABCDEF}
-    // changes the e_{1234567} term of Phi_O to an inconsistent term,
-    // so sigma' cannot be an automorphism.
-
-    // Wilmot's resolution: only Phi_O^{C(1)} provides G_2 automorphisms.
-    // The 420 invariants decompose as:
-    //   Phi_A: sign variations of Phi_A terms (not Theta invariants)
-    //   Phi_O^C: cyclic sign variations -> 21 invariants -> G_2
-    //   Phi_P^C: cyclic sign variations -> separate domain
-    //   Phi^M: mixed variations -> separate domain
-    //
-    // These three domains are disconnected under the Lie product,
-    // confirming Aut(S) = G_2 (one connected component).
-
-    // Verify: 105 primary invariants from 7-form/8-form maps
+    // Invariant counts of arXiv 2512.07210v1 p. 12: 105 primary, four sign variations each.
     let primary_invariants = 105_u32;
-    // Quadrupled by sign variations: 105 * 4 = 420
     let total_invariants = primary_invariants * 4;
     assert_eq!(total_invariants, 420);
 
-    println!("  105 primary invariants x 4 sign variations = 420 total");
-    println!("  Only Phi_O^{{C(1)}} provides connected G_2 automorphisms");
-    println!("  => Aut(S) = G_2 (Schafer confirmed, Brown's S_3 excluded)");
-    println!("  Note: Gresnigt's S_3 from Cl(8) is generation symmetry,");
-    println!("  not algebra automorphism -- compatible with Aut(S) = G_2");
+    println!("105 * 4 = 420 (arXiv 2512.07210v1 p. 12, not recomputed)");
+    println!("Full automorphism group of the sedenions: claim C-028");
 }
 
 /// Wilmot (2512.07210) Fano Volume: 15 Fano planes in sedenions.
