@@ -7,7 +7,7 @@
 .PHONY: heavy test-inventory
 .PHONY: rust-test rust-clippy rust-semver-check rust-smoke rust-regression miri-cd-kernel dep-audit cargo-deny-check mcp-smoke e027-validate studio-run studio-check profile-tensor-avt x87-strategy-bench x87-strategy-perf x87-strategy-hyperfine x87-strategy-flamegraph x87-givens-microbench x87-givens-microbench-perf jacobi-backend-sweep jacobi-backend-perf jacobi-backend-flamegraph jacobi-backend-samply jacobi-backend-samply-compare gpu-bench gpu-bench-ncu gpu-bench-nsys
 .PHONY: cpu-bench cpu-bench-perf cpu-bench-cachegrind cpu-bench-flamegraph parity-bench parity-report
-.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check casimir-optics-discrimination-input-check casimir-optics-discrimination-input-refresh casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
+.PHONY: submodule-sync validate-ci validate-ci-registry validate-ci-rust validate-repository validate-repository-fast validate-governance validation-tools registry-validation-tools validation-tools-clean validation-tools-rebuild validation-tools-check-paths validation-resource-contract validation-resource-contract-authority validation-resource-contract-local-absence validation-resource-contract-registry validation-resource-contract-workers validation-resource-contract-collectors print-validation-resource-config require-ci-validation-authority casimir-optics-discrimination-audit-check knowledge-source-digest-check casimir-optics-discrimination-input-check casimir-optics-discrimination-input-refresh casimir-optics-discrimination-output-check casimir-optics-discrimination-frontier-check casimir-optics-discrimination-experiment-output-check casimir-optics-discrimination-e043-output-check casimir-optics-discrimination-e044-output-check data-core-pure-check
 .PHONY: gate-ci-registry gate-ci-rust gate-audit gate-audit-fast
 .PHONY: cache-status cache-sweep cache-sweep-soft cache-purge-exp cache-check cache-check-force
 .PHONY: v6-branch-transport-artifacts pathion-control-artifacts pathion-resonance-artifacts
@@ -72,7 +72,11 @@
 # detection instead of receiving a repository-defined limit.
 TRUSTED_GITHUB_ACTIONS := $(if $(and $(filter true,$(CI)),$(filter true,$(GITHUB_ACTIONS))),1,0)
 # A gate host runs the same targets with the automatic worker count.
-VALIDATION_AUTHORITY := $(if $(filter 1,$(TRUSTED_GITHUB_ACTIONS) $(GOROROBA_GATE_HOST)),1,0)
+ifeq ($(GOROROBA_GATE_HOST),1)
+VALIDATION_AUTHORITY := 1
+else
+VALIDATION_AUTHORITY := $(TRUSTED_GITHUB_ACTIONS)
+endif
 CI_WORKER_BUDGET ?=
 ifeq ($(and $(filter 1,$(TRUSTED_GITHUB_ACTIONS)),$(strip $(CI_WORKER_BUDGET))),)
 override WORKER_BUDGET := automatic
@@ -258,7 +262,7 @@ validation-resource-contract-authority:
 	if [ "$$ci_config" != 'workers=4 parallel_env=set trusted_github_actions=1' ]; then echo "ERROR: hosted worker configuration does not preserve the supplied count." >&2; status=1; fi; \
 	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=false GOROROBA_GATE_HOST= >/dev/null 2>&1; then echo "ERROR: generic CI variable bypassed broad-validation authority." >&2; status=1; fi; \
 	if $(MAKE) --no-print-directory -s check CI=false GITHUB_ACTIONS=true GOROROBA_GATE_HOST= >/dev/null 2>&1; then echo "ERROR: GitHub Actions marker bypassed CI-only validation authority." >&2; status=1; fi; \
-	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=false GITHUB_ACTIONS=false GOROROBA_GATE_HOST=yes >/dev/null 2>&1; then echo "ERROR: a gate host is named by GOROROBA_GATE_HOST=1 alone." >&2; status=1; fi; \
+	if $(MAKE) --no-print-directory -s require-ci-validation-authority CI=false GITHUB_ACTIONS=false GOROROBA_GATE_HOST="0 1" >/dev/null 2>&1; then echo "ERROR: a gate host is named by GOROROBA_GATE_HOST=1 alone." >&2; status=1; fi; \
 	$(MAKE) --no-print-directory -s require-ci-validation-authority CI=false GITHUB_ACTIONS=false GOROROBA_GATE_HOST=1 || status=1; \
 	$(MAKE) --no-print-directory -s require-ci-validation-authority CI=true GITHUB_ACTIONS=true GOROROBA_GATE_HOST= || status=1; \
 	for contract in 'rust-clippy: require-ci-validation-authority' 'rust-regression: require-ci-validation-authority rust-clippy' 'check: require-ci-validation-authority'; do \

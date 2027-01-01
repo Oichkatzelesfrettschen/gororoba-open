@@ -175,7 +175,9 @@ through the origin holds the errors of both variables, with the systematic error
 Prediction, written before the run: beta between 0.6 and 1.3 at 10 GeV and a change below 0.3 between 8 and 15 GeV. Both
 failed. The relation holds to first order at large pT, and the fit at 10 GeV is poor. Above 15 GeV, where the source
 draws its v2 points, the fit is good; moving all v2 by their systematic errors there gives 1.02 to 1.32, so 0.94 lies
-about 1.5 errors away. The run has one energy and no class 50-60 percent; the source also fits 2.76 TeV. C-846 stays
+about 1.5 errors away. The nine slopes of a class come from one curve, with the
+statistical errors of R_AA alone, and the fit takes them as independent, so its errors are too small. The run has one energy
+and no class 50-60 percent; the source also fits 2.76 TeV. C-846 stays
 Provisional. C-846-v2-matched.csv holds the 27 points above 10 GeV.
 
 C-438, second test: the order of the gaps
@@ -205,10 +207,15 @@ separates them. The sweep also leaves out rows without a position or a positive 
 The first column is the retained run (10 million triples, 1000 shuffles), the others have 1 million and 199. The column
 "first" was exploratory; the prediction for "last", each within 0.002 and no adjusted p below 0.01, was written before it
 and held. The position alone keeps an excess of 0.001 (adjusted p 0.02) there. So the CHIME rows of
-data/csv/c071g_exploration_gpu_10M_1000perm.csv come from repeated sources. The sweep keeps one row for each source now.
-The rows of the other catalogs were not tested for this, and C-437 keeps its status on them.
+data/csv/c071g_exploration_gpu_10M_1000perm.csv come from repeated sources. The sweep keeps one row for each source now. A random
+choice of 3615 of the 4509 events keeps the excess (0.012 to 0.017), so the smaller number of rows is not the cause.
+
+C-437 goes from Verified to Provisional. CHIME held its largest excess. The rows of the other catalogs were not tested for
+repeated objects, and the 1701 rows of Pantheon+ name 1543 supernovae. The shuffle of the columns also rejects any dependence
+between two attributes, such as pulsars that crowd to the Galactic plane, and that is not a hierarchy by itself.
 C-437-chime-one-row-per-source.csv holds the last three columns.
 
-The data and the nulls draw separate samples of triples in this sweep. Shuffled columns have
-the distribution of independent ones, so the p-value holds its level up to the small difference in how the triples of two
-samples overlap (test_p_value_is_calibrated_on_independent_columns).
+The data and the nulls of the CPU tests drew separate samples of triples. Under the null that rotates the points every null
+equals the data, and the test then rejected 102 of 200 random sets at 0.05. Both use one sample now
+(test_an_isometry_as_null_never_rejects). Under shuffled columns, the null of this sweep, both forms hold their level at 60
+rows and 200 triples, so the tables above stand.

@@ -24,7 +24,7 @@ use qgp_scaling::{
     epsilon_fit::{RaaDataPoint, extract_epsilon, extract_epsilon_straggling},
     glauber::{
         CentralityBinGeometry, SigmaNN, compute_centrality_bins, directional_density_grid,
-        inelastic_probability, overlap_function, standard_centrality_edges,
+        overlap_function, standard_centrality_edges,
     },
     multiplicity,
     nucleus::NucleusParams,
@@ -1216,9 +1216,8 @@ fn class_path_eccentricity(
         let along = |angle| grid.directional_moments(angle).map_err(|e| e.to_string());
         let path = path_eccentricity(&along(0.0)?, &along(std::f64::consts::FRAC_PI_2)?)
             .map_err(|e| e.to_string())?;
-        let weight = b
-            * inelastic_probability(b, sigma, nucleus, nucleus, 48)
-            * overlap_function(b, nucleus, nucleus, 48);
+        // Collisions per event times events cancels the inelastic probability.
+        let weight = b * overlap_function(b, nucleus, nucleus, 48);
         eccentricity += weight * path;
         collisions += weight;
     }

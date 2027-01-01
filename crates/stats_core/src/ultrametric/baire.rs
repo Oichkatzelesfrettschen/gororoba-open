@@ -260,8 +260,7 @@ pub fn euclidean_ultrametric_test(
         }
 
         let null_dists = euclidean_distance_matrix(encoder, &shuffled_data);
-        let null_frac =
-            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
+        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
         null_fracs.push(null_frac);
     }
 
@@ -330,8 +329,7 @@ pub fn baire_ultrametric_test(
         }
 
         let null_dists = baire_distance_matrix(encoder, &shuffled_data);
-        let null_frac =
-            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 2_000_000);
+        let null_frac = super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed);
         null_fracs.push(null_frac);
     }
 
@@ -543,8 +541,7 @@ pub fn matrix_free_ultrametric_test_with_null(
     for _ in 0..n_permutations {
         shuffled_cols.copy_from_slice(&cols);
         apply_null_column_major(&mut shuffled_cols, n, d, null_model, &mut rng);
-        let null_frac =
-            matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed + 2_000_000, 0.05);
+        let null_frac = matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed, 0.05);
         null_fracs.push(null_frac);
     }
 
@@ -636,8 +633,7 @@ pub fn matrix_free_tolerance_curve_with_null(
         shuffled_cols.copy_from_slice(&cols);
         apply_null_column_major(&mut shuffled_cols, n, d, null_model, &mut rng);
         for (ei, &eps) in epsilons.iter().enumerate() {
-            let null_frac =
-                matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed + 2_000_000, eps);
+            let null_frac = matrix_free_fraction(&shuffled_cols, n, d, n_triples, seed, eps);
             null_means[ei] += null_frac;
         }
     }
@@ -1032,8 +1028,7 @@ mod tests {
         );
     }
 
-    /// Shuffled columns have the distribution of independent ones, so separate samples of triples keep the level up to the
-    /// small difference in how the triples of two samples overlap.
+    /// Shuffled columns have the distribution of independent ones, so the p-value holds its level.
     #[test]
     fn test_p_value_is_calibrated_on_independent_columns() {
         let spec = |name: &str| AttributeSpec {
@@ -1055,5 +1050,28 @@ mod tests {
         }
         assert!((2..=20).contains(&low), "{low} of 200 at or below 0.05");
         assert!((2..=20).contains(&high), "{high} of 200 above 0.95");
+    }
+
+    /// A rotation keeps every distance, so each null equals the data. With a second sample of triples for the nulls half of
+    /// these sources fall below 0.05.
+    #[test]
+    fn test_an_isometry_as_null_never_rejects() {
+        let spec = |name: &str| AttributeSpec {
+            name: name.into(),
+            min: 0.0,
+            max: 1.0,
+            log_scale: false,
+        };
+        let encoder = BaireEncoder::new(vec![spec("x"), spec("y")], 10, 3);
+        for seed in 0..40 {
+            let mut rng = ChaCha8Rng::seed_from_u64(60_000 + seed);
+            let data: Vec<Vec<f64>> = (0..60)
+                .map(|_| vec![rng.random_range(0.0..1.0), rng.random_range(0.0..1.0)])
+                .collect();
+            let null = NullModel::RandomRotation;
+            let p = matrix_free_ultrametric_test_with_null(&encoder, &data, 200, 19, seed, null)
+                .p_value;
+            assert!(p > 0.05, "seed {seed}: {p}");
+        }
     }
 }

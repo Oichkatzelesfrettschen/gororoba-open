@@ -161,7 +161,7 @@ pub struct GapOrder {
 /// Test the order of the gaps between bursts against random orders of the same gaps.
 ///
 /// On a line the merge heights of single linkage are the gaps, so a null that keeps the gaps reads their order alone. A
-/// renewal process gives a uniform p-value. Runs of short gaps give a small one, whether a cascade or a change of the
+/// renewal process gives a p-value that holds its level, and equal gaps or few bursts a larger one. Runs of short gaps give a small one, whether a cascade or a change of the
 /// burst rate makes them, so a small p-value does not name a hierarchy.
 pub fn gap_order_test(
     timestamps: &[f64],

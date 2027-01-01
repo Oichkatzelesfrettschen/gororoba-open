@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Direction 5: Cross-Dataset Cosmic Dendrogram
 //!
 //! Tests whether the combined 3D positions of objects from multiple
