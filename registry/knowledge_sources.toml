@@ -2683,14 +2683,14 @@ authoring_mode = "manual"
 generated = false
 status = "active"
 migration_priority = "medium"
-sha256 = "d4c84d03539a181a651012d79a6942e7bc33d043dd8413e82d959a7024058b5f"
-size_bytes = 3910
-line_count = 73
+sha256 = "01787d21c34486a33ec70586e38893d5ff3341c3afdc1186d36465640acdc84a"
+size_bytes = 4725
+line_count = 91
 claim_ref_count = 0
 insight_ref_count = 0
 experiment_ref_count = 0
-link_count = 46
-link_sample = [".staged", "<name>.toml", "<name>_resolved.toml", "AGENTS.md", "Closed/", "crates/gororoba_db/", "crates/provenance_store/src/reimport_guard.rs", "docs/engineering/registry_canonical_architecture.md"]
+link_count = 53
+link_sample = ["..", ".staged", "<name>.toml", "<name>_resolved.toml", "AGENTS.md", "Closed/", "crates/book_docs/tests/source_markdown_identity.rs", "crates/gororoba_db/"]
 
 [[document]]
 id = "DOC-0145"

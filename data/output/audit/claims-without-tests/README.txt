@@ -213,10 +213,10 @@ choice of 3615 of the 4509 events keeps the excess (0.012 to 0.017), so the smal
 C-437 goes from Verified to Provisional. CHIME held its largest excess. The rows of the other catalogs were not tested for
 repeated objects, and the 1701 rows of Pantheon+ name 1543 supernovae. The shuffle of the columns also rejects any dependence
 between two attributes, such as pulsars that crowd to the Galactic plane, and that is not a hierarchy by itself.
-C-437-chime-one-row-per-source.csv holds the last three columns.
+C-437-chime-one-row-per-source.csv holds the last three columns. The column "first" is
+the output of the sweep as it stands now; the other two were made with separate samples of triples (below).
 
-The data and the nulls of the CPU tests drew separate samples of triples. Under the null that rotates the points every null
-equals the data, and the test then rejected 102 of 200 random sets at 0.05. Both use one sample now
-(test_an_isometry_as_null_never_rejects). Under shuffled columns, the null of this sweep, both forms hold their level at 60
-rows and 200 triples. The table was made with separate samples; a rerun of the column "first" with the shared one gives the
-same fractions and nulls that differ by at most 0.0001.
+The data and the nulls of the CPU tests drew separate samples of triples, and all nulls shared theirs. Under the null that
+rotates the points every null equals the data, and the test then rejected 92 of 200 random sets at 0.05. Both use one sample
+now (test_an_isometry_as_null_never_rejects). The GPU test behind the retained sweep draws a new sample for the data and for
+each shuffle. The draws then stay exchangeable when the rows are independent, so its p-values keep their level.

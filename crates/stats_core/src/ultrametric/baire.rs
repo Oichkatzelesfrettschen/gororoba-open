@@ -1028,7 +1028,8 @@ mod tests {
         );
     }
 
-    /// Shuffled columns have the distribution of independent ones, so the p-value holds its level.
+    /// With rows drawn independently, shuffled columns have the distribution of independent ones, so the p-value holds its
+    /// level. Rows that follow a common block structure fall outside this null.
     #[test]
     fn test_p_value_is_calibrated_on_independent_columns() {
         let spec = |name: &str| AttributeSpec {
@@ -1052,8 +1053,8 @@ mod tests {
         assert!((2..=20).contains(&high), "{high} of 200 above 0.95");
     }
 
-    /// A rotation keeps every distance, so each null equals the data. With a second sample of triples for the nulls half of
-    /// these sources fall below 0.05.
+    /// A rotation keeps every distance, so each null equals the data and no p-value is small. A second sample of triples for
+    /// the nulls breaks this.
     #[test]
     fn test_an_isometry_as_null_never_rejects() {
         let spec = |name: &str| AttributeSpec {
