@@ -60,6 +60,8 @@ pub struct CascadeAnalysis {
     pub source_id: String,
     /// Number of bursts analyzed.
     pub n_bursts: usize,
+    /// Number of bursts with a measured energy, each one point of the distance matrix.
+    pub n_points: usize,
     /// Waiting time statistics.
     pub waiting_time_stats: WaitingTimeStats,
     /// Hurst exponent from R/S analysis of waiting times.
@@ -69,7 +71,7 @@ pub struct CascadeAnalysis {
     pub hurst_exponent: f64,
     /// Ultrametric fraction in (log_dt, log_energy) space.
     pub ultrametric_fraction: f64,
-    /// Null ultrametric fraction (shuffled timestamps).
+    /// Mean ultrametric fraction with the energies permuted against the waiting times.
     pub null_fraction_mean: f64,
     /// P-value for ultrametric test.
     pub p_value: f64,
@@ -149,21 +151,25 @@ pub fn estimate_hurst(series: &[f64]) -> f64 {
 ///
 /// `source_id`: identifier for the source (e.g., "FRB20220912A").
 /// `timestamps`: sorted burst arrival times (MJD or seconds).
-/// `energies`: burst energies or fluences (same order as timestamps).
-///             If empty or wrong length, only temporal analysis is performed.
+/// `energies`: burst energies or fluences in the order of `timestamps`; `None` where none was measured.
+///             Such a burst counts for the waiting times and gives no point.
 /// `n_triples`: number of triples for ultrametric test.
-/// `n_permutations`: permutations for null distribution.
+/// `n_permutations`: permutations of the energies against the waiting times.
 /// `seed`: RNG seed.
+///
+/// The null holds both marginal distributions and breaks the link between energy and waiting time. With fewer than
+/// three points the p-value is NaN and the verdict `Uncertain`.
 pub fn analyze_temporal_cascade(
     source_id: &str,
     timestamps: &[f64],
-    energies: &[f64],
+    energies: &[Option<f64>],
     n_triples: usize,
     n_permutations: usize,
     seed: u64,
 ) -> CascadeAnalysis {
     let n = timestamps.len();
     assert!(n >= 3, "Need at least 3 bursts for cascade analysis");
+    assert_eq!(energies.len(), n, "one energy entry for each burst");
 
     // 1. Waiting time statistics
     let wt_stats = waiting_time_statistics(timestamps);
@@ -177,91 +183,51 @@ pub fn analyze_temporal_cascade(
     let hurst_exp = estimate_hurst(&waiting_times);
 
     // 3. Build distance matrix in (log_dt, log_energy) space
-    // Each burst i is represented by (log(dt_before), log(energy_i))
+    // Each burst i with an energy is represented by (log(dt_before), log(energy_i))
     // For the first burst, use dt_after instead of dt_before
-    let has_energies = energies.len() == n;
-
-    let points: Vec<(f64, f64)> = (0..n)
-        .map(|i| {
-            let log_dt = if i == 0 {
-                if n > 1 {
-                    (timestamps[1] - timestamps[0]).max(1e-10).ln()
-                } else {
-                    0.0
-                }
-            } else {
-                (timestamps[i] - timestamps[i - 1]).max(1e-10).ln()
-            };
-
-            let log_e = if has_energies && energies[i] > 0.0 {
-                energies[i].ln()
-            } else {
-                0.0
-            };
-
-            (log_dt, log_e)
+    let (log_dt, mut log_energy): (Vec<f64>, Vec<f64>) = (0..n)
+        .filter_map(|i| {
+            let energy = energies[i].filter(|e| e.is_finite() && *e > 0.0)?;
+            let dt = timestamps[i.max(1)] - timestamps[i.max(1) - 1];
+            Some((dt.max(1e-10).ln(), energy.ln()))
         })
-        .collect();
-
-    // Compute pairwise distances in (log_dt, log_energy) space
-    let n_pairs = n * (n - 1) / 2;
-    let mut dist_matrix = Vec::with_capacity(n_pairs);
-    for i in 0..n {
-        for j in (i + 1)..n {
-            let ddt = points[i].0 - points[j].0;
-            let de = points[i].1 - points[j].1;
-            dist_matrix.push((ddt * ddt + de * de).sqrt());
-        }
+        .unzip();
+    let n_points = log_dt.len();
+    if n_points < 3 {
+        return CascadeAnalysis {
+            source_id: source_id.to_string(),
+            n_bursts: n,
+            n_points,
+            waiting_time_stats: wt_stats,
+            hurst_exponent: hurst_exp,
+            ultrametric_fraction: f64::NAN,
+            null_fraction_mean: f64::NAN,
+            p_value: f64::NAN,
+            verdict: Verdict::Uncertain,
+        };
     }
 
-    // 4. Ultrametric fraction test
-    let obs_frac = super::ultrametric_fraction_from_matrix(&dist_matrix, n, n_triples, seed);
-
-    // 5. Null: shuffle timestamps (preserving energy associations)
-    let mut rng = ChaCha8Rng::seed_from_u64(seed + 3_000_000);
-    let mut null_fracs = Vec::with_capacity(n_permutations);
-    let mut shuffled_ts = timestamps.to_vec();
-
-    for _ in 0..n_permutations {
-        shuffled_ts.shuffle(&mut rng);
-        shuffled_ts.sort_by(|a, b| a.partial_cmp(b).unwrap());
-
-        // Recompute points with shuffled timestamps
-        let null_points: Vec<(f64, f64)> = (0..n)
-            .map(|i| {
-                let log_dt = if i == 0 {
-                    if n > 1 {
-                        (shuffled_ts[1] - shuffled_ts[0]).max(1e-10).ln()
-                    } else {
-                        0.0
-                    }
-                } else {
-                    (shuffled_ts[i] - shuffled_ts[i - 1]).max(1e-10).ln()
-                };
-
-                let log_e = if has_energies && energies[i] > 0.0 {
-                    energies[i].ln()
-                } else {
-                    0.0
-                };
-
-                (log_dt, log_e)
-            })
-            .collect();
-
-        let mut null_dists = Vec::with_capacity(n_pairs);
-        for i in 0..n {
-            for j in (i + 1)..n {
-                let ddt = null_points[i].0 - null_points[j].0;
-                let de = null_points[i].1 - null_points[j].1;
-                null_dists.push((ddt * ddt + de * de).sqrt());
+    // 4. Ultrametric fraction. One seed for the data and each permutation keeps the same triples, so the fraction is a
+    // fixed function of the points and the permutation p-value is exact.
+    let fraction = |log_energy: &[f64]| {
+        let mut dist_matrix = Vec::with_capacity(n_points * (n_points - 1) / 2);
+        for i in 0..n_points {
+            for j in (i + 1)..n_points {
+                dist_matrix.push((log_dt[i] - log_dt[j]).hypot(log_energy[i] - log_energy[j]));
             }
         }
+        super::ultrametric_fraction_from_matrix(&dist_matrix, n_points, n_triples, seed)
+    };
+    let obs_frac = fraction(&log_energy);
 
-        let null_frac =
-            super::ultrametric_fraction_from_matrix(&null_dists, n, n_triples, seed + 4_000_000);
-        null_fracs.push(null_frac);
-    }
+    // 5. Null: permute the energies against the waiting times.
+    let mut rng = ChaCha8Rng::seed_from_u64(seed + 3_000_000);
+    let null_fracs: Vec<f64> = (0..n_permutations)
+        .map(|_| {
+            log_energy.shuffle(&mut rng);
+            fraction(&log_energy)
+        })
+        .collect();
 
     let null_mean = null_fracs.iter().sum::<f64>() / n_permutations as f64;
 
@@ -278,6 +244,7 @@ pub fn analyze_temporal_cascade(
     CascadeAnalysis {
         source_id: source_id.to_string(),
         n_bursts: n,
+        n_points,
         waiting_time_stats: wt_stats,
         hurst_exponent: hurst_exp,
         ultrametric_fraction: obs_frac,
@@ -336,7 +303,7 @@ mod tests {
     fn test_cascade_analysis_smoke() {
         // Synthetic repeating source with regular intervals
         let timestamps: Vec<f64> = (0..20).map(|i| i as f64 * 1.0).collect();
-        let energies: Vec<f64> = (0..20).map(|i| (i as f64 + 1.0) * 10.0).collect();
+        let energies: Vec<Option<f64>> = (0..20).map(|i| Some((i as f64 + 1.0) * 10.0)).collect();
 
         let result = analyze_temporal_cascade(
             "TEST_SOURCE",
@@ -355,19 +322,48 @@ mod tests {
 
     #[test]
     fn test_cascade_no_energies() {
-        // Should work without energy data
         let timestamps: Vec<f64> = (0..10).map(|i| i as f64 * 2.0).collect();
+        let mut energies = vec![None; 10];
+        energies[3] = Some(1.0);
+        energies[4] = Some(f64::NAN);
+        let result = analyze_temporal_cascade("NO_ENERGY", &timestamps, &energies, 500, 10, 42);
+        assert_eq!((result.n_bursts, result.n_points), (10, 1));
+        assert!(result.p_value.is_nan());
+        assert_eq!(result.verdict, Verdict::Uncertain);
+    }
 
-        let result = analyze_temporal_cascade(
-            "NO_ENERGY",
-            &timestamps,
-            &[], // No energies
-            500,
-            10,
-            42,
-        );
+    fn synthetic_p_value(seed: u64, linked: bool) -> f64 {
+        let mut rng = ChaCha8Rng::seed_from_u64(seed);
+        let (mut time, mut timestamps, mut energies) = (0.0, Vec::new(), Vec::new());
+        for _ in 0..30 {
+            let dt = rng.random_range(-6.0_f64..6.0).exp();
+            time += dt;
+            timestamps.push(time);
+            let energy = rng.random_range(-3.0_f64..3.0).exp();
+            energies.push(Some(if linked { dt } else { energy }));
+        }
+        analyze_temporal_cascade("SYNTHETIC", &timestamps, &energies, 900, 99, seed).p_value
+    }
 
-        assert_eq!(result.n_bursts, 10);
-        assert!(result.ultrametric_fraction >= 0.0);
+    /// A null that draws the data again gives 1/(n+1) or 1 alone.
+    #[test]
+    fn test_cascade_p_value_is_calibrated() {
+        let p: Vec<f64> = (0..200)
+            .map(|seed| synthetic_p_value(seed, false))
+            .collect();
+        let low = p.iter().filter(|p| **p < 0.05).count();
+        assert!((2..=20).contains(&low), "{low} of 200 below 0.05");
+        let inner = p.iter().filter(|p| **p > 0.05 && **p < 0.95).count();
+        assert!(inner > 150, "{inner} of 200 between 0.05 and 0.95");
+    }
+
+    /// Energies that follow the waiting time put the points on a line, where fewer triples are isosceles than in the null.
+    #[test]
+    fn test_cascade_p_value_sees_a_link() {
+        let extreme = (0..20).filter(|seed| {
+            let p = synthetic_p_value(*seed, true);
+            !(0.05..=0.95).contains(&p)
+        });
+        assert!(extreme.count() >= 15);
     }
 }

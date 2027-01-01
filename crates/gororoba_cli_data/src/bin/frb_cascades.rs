@@ -7,11 +7,11 @@
 //! # Method
 //!
 //! For each repeater with >= min_bursts events:
-//! 1. Extract burst timestamps and fluences
+//! 1. Keep the first sub-burst of each event; the sub-bursts share one fluence
 //! 2. Compute waiting-time statistics
 //! 3. Estimate Hurst exponent (persistence in temporal correlations)
 //! 4. Build distance matrix in (log_dt, log_energy) space
-//! 5. Run ultrametric fraction test
+//! 5. Run ultrametric fraction test against permuted fluences
 //! 6. Report per-source and aggregate results
 //!
 //! # Usage
@@ -21,7 +21,7 @@
 //!              --output data/csv/c071d_frb_cascades_ultrametric.csv
 
 use clap::Parser;
-use std::path::PathBuf;
+use std::{collections::HashSet, path::PathBuf};
 
 use data_core::catalogs::chime::{extract_repeaters, parse_chime_csv};
 use stats_core::{claims_gates::Verdict, ultrametric::temporal::analyze_temporal_cascade};
@@ -65,8 +65,13 @@ fn main() {
 
     eprintln!("Loaded {} total events", events.len());
 
-    // 2. Extract repeaters
-    let repeaters = extract_repeaters(&events);
+    // 2. Extract repeaters, one entry per event in order of time
+    let mut repeaters = extract_repeaters(&events);
+    for (_, bursts) in &mut repeaters {
+        bursts.retain(|b| b.mjd_400 > 0.0);
+        let mut seen = HashSet::new();
+        bursts.retain(|b| seen.insert(b.tns_name.as_str()));
+    }
     eprintln!("Found {} repeater sources", repeaters.len());
 
     // Filter to repeaters with enough bursts
@@ -107,6 +112,7 @@ fn main() {
         "null_fraction_mean",
         "p_value",
         "verdict",
+        "n_with_fluence",
     ])
     .unwrap();
 
@@ -115,29 +121,13 @@ fn main() {
     let mut n_analyzed = 0;
 
     for (source_id, bursts) in &qualified {
-        // Extract sorted timestamps (MJD) and fluences
-        let mut timestamps: Vec<f64> = bursts
-            .iter()
-            .filter(|b| !b.mjd_400.is_nan() && b.mjd_400 > 0.0)
-            .map(|b| b.mjd_400)
-            .collect();
-
-        timestamps.sort_by(|a: &f64, b: &f64| a.partial_cmp(b).unwrap());
-
+        let timestamps: Vec<f64> = bursts.iter().map(|b| b.mjd_400).collect();
         if timestamps.len() < 3 {
             continue;
         }
-
-        let fluences: Vec<f64> = bursts
+        let fluences: Vec<Option<f64>> = bursts
             .iter()
-            .filter(|b| !b.mjd_400.is_nan() && b.mjd_400 > 0.0)
-            .map(|b| {
-                if b.fluence > 0.0 && !b.fluence.is_nan() {
-                    b.fluence
-                } else {
-                    1.0 // Default fluence if missing
-                }
-            })
+            .map(|b| (b.fluence > 0.0).then_some(b.fluence))
             .collect();
 
         let result = analyze_temporal_cascade(
@@ -163,6 +153,7 @@ fn main() {
             &format!("{:.4}", result.null_fraction_mean),
             &format!("{:.4}", result.p_value),
             &format!("{:?}", result.verdict),
+            &result.n_points.to_string(),
         ])
         .unwrap();
 
