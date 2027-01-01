@@ -841,7 +841,7 @@ phase = "lqg-imbalance"
 sprint = 56
 status = "verified"
 summary = "The binary entropy H(phi) = -phi*ln(phi) - (1-phi)*ln(1-phi), put in place of the logarithm of the state count in gamma = H/(pi*sqrt(3)), maps phi = 3/8 to gamma = 0.12158, which is 1.7% below the spin-1 counting value 0.12364 (Dreyer 2003). At phi = 1/2 the bridge gives its maximum ln(2)/(pi*sqrt(3)) = 0.12738, the spin-1/2 counting value (Ashtekar, Baez, Corichi and Krasnov 1998). The full state counting gives 0.23753 (Meissner 2004), above that maximum, so no phi maps to it. The proximity at 3/8 is numerical: no derivation relates the bridge to either counting, and the bound holds for every phi, algebraic or not."
-title = "Imbalance-Entropy Bridge Connects Imbalance Attractor phi=3/8 to Immirzi Parameter gamma_NZJ"
+title = "Binary Entropy Bridge at phi = 3/8 Lies 1.7% Below the Spin-1 Immirzi Value, Without a Derivation"
 
 [[insight]]
 claims = ["C-857", "C-858"]

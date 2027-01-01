@@ -1353,6 +1353,10 @@ fn cmd_claim_mutation(
                 print_revision_summary("claim", &revision);
             }
         }
+        ClaimMutationAction::AlignCompatText { actor, reason } => {
+            let changed = store.align_claim_compat_texts(actor, reason)?;
+            println!("aligned {} claims: {}", changed.len(), changed.join(" "));
+        }
         ClaimMutationAction::SetEvidence {
             spec,
             actor,
@@ -1478,6 +1482,19 @@ fn cmd_insight_mutation(
     args: &InsightMutationArgs,
 ) -> Result<()> {
     match &args.action {
+        InsightMutationAction::CorrectContent {
+            spec,
+            actor,
+            reason,
+        } => {
+            let path = resolve_cli_path(repo_root, spec);
+            let text = fs::read_to_string(&path)
+                .with_context(|| format!("read insight content correction {}", path.display()))?;
+            let spec = ProvenanceStore::parse_insight_content_spec(&text)?;
+            for revision in store.correct_insight_content(&spec, actor, reason)? {
+                print_revision_summary("insight", &revision);
+            }
+        }
         InsightMutationAction::Admit {
             spec,
             actor,
@@ -1809,6 +1826,10 @@ fn cmd_artifact_mutation(
     args: &ArtifactArgs,
 ) -> Result<()> {
     match &args.action {
+        ArtifactAction::RestoreMissingLinks => {
+            let restored = store.restore_missing_links()?;
+            println!("restored {} links: {}", restored.len(), restored.join(" "));
+        }
         ArtifactAction::RecordSourceObservation { spec } => {
             let specification: provenance_store::SourceObservationSpec =
                 toml::from_str(&fs::read_to_string(repo_root.join(spec))?)?;

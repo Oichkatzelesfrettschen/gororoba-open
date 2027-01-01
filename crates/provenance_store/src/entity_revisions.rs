@@ -1,6 +1,9 @@
 use super::*;
 
-fn refuse_untyped_insight_update(connection: &Connection, insight_id: &str) -> Result<()> {
+pub(super) fn refuse_untyped_insight_update(
+    connection: &Connection,
+    insight_id: &str,
+) -> Result<()> {
     let admitted: bool = connection.query_row(
         "SELECT EXISTS(SELECT 1 FROM insight_evidence WHERE insight_id=?1)",
         [insight_id],
@@ -71,6 +74,7 @@ impl ProvenanceStore {
             )?;
             "update"
         };
+        compat_alignment::align_claim_compat(&tx, id)?;
         tx.execute(
             "INSERT INTO claim_revisions
              (claim_id, field_name, prev_value_sha256, new_value_sha256,
@@ -346,6 +350,9 @@ impl ProvenanceStore {
             tx.execute(&update_sql, params![id, new_value])?;
             "update"
         };
+        if table == "claims" {
+            compat_alignment::align_claim_compat(tx, id)?;
+        }
         tx.execute(
             &insert_sql,
             params![

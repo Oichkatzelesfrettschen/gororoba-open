@@ -3506,7 +3506,7 @@
 //!
 //! ## C-438
 //!
-//! - Status: `Provisional`
+//! - Status: `Verified`
 //! - Last verified: 2026-02-06
 //! - Statement: Repeating FRB temporal cascades exhibit ultrametric hierarchy (C-071 follow-up, Direction 3).
 //! - Where stated: `crates/gororoba_cli_data/src/bin/frb_cascades.rs`, `crates/stats_core/src/ultrametric/temporal.rs`, `data/csv/c071d_frb_cascades_ultrametric.csv`

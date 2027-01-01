@@ -235,9 +235,9 @@ pub(crate) fn render_experiment_row(row: &ExperimentCompatRecord) -> String {
 /// `compat_toml_text` is the verbatim TOML body that was captured when the row
 /// was originally bootstrapped into SQLite. The canonical mutation surface
 /// (`gororoba-db claim/insight/experiment update-*`) writes new values to the
-/// dedicated SQLite columns but does NOT rewrite `compat_toml_text`. Without
-/// re-projecting those live columns into the emitted compat TOML, mutations
-/// would be invisible to every consumer that reads `registry/*.toml`.
+/// dedicated SQLite columns; `align_claim_compat` carries a claim's change into
+/// this text, and an insight or experiment row keeps its captured text. The
+/// projection of the live columns below keeps the export right for all three.
 ///
 /// Each `(key, value)` pair is applied as follows:
 /// - `Some(v)`: insert the key with that value, replacing any existing value.

@@ -4,9 +4,9 @@
 [conflict_markers]
 updated = "deterministic"
 authoritative = true
-marker_count = 94
+marker_count = 96
 high_severity_count = 83
-medium_severity_count = 11
+medium_severity_count = 13
 low_severity_count = 0
 kind_count = 2
 
@@ -1528,20 +1528,54 @@ id = "CM-0090"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
-claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
+claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-928", "C-929", "C-930", "C-931", "C-932"]
 source_registry = "registry/research_narratives.toml"
 source_document = "docs/theory/cayley_dickson_integrable_expanders.md"
-section_label = "9. Experimental Evidence Summary"
-line_start = 308
-line_end = 327
-positive_evidence = ["verified"]
+section_label = "Abstract"
+line_start = 3
+line_end = 27
+positive_evidence = ["holds"]
 negative_evidence = ["refuted"]
-source_content_sha256 = "04021acf12387ff01d67ef9dab40c87e6f272858952bee4da0a08661ae302982"
+source_content_sha256 = "4b151da32a93cf3c206ce2f82ed59b40c8ed220373df0efcae085f1be78c6ed4"
 jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
 id = "CM-0091"
+marker_kind = "section_polarity_conflict"
+severity = "medium"
+status = "open"
+claim_refs = ["C-922", "C-923", "C-924", "C-925", "C-926", "C-927", "C-928", "C-929", "C-930", "C-931", "C-932"]
+source_registry = "registry/research_narratives.toml"
+source_document = "docs/theory/cayley_dickson_integrable_expanders.md"
+section_label = "9. Experimental Evidence Summary"
+line_start = 328
+line_end = 346
+positive_evidence = ["verified"]
+negative_evidence = ["refuted"]
+source_content_sha256 = "b39c0e8d1518b14e8afc58c92ae5f87aa6dbe7e08c4b6fc53185cdb8a94c4aca"
+jaccard_overlap = 0.000000
+notes = "Section contains both positive and negative validation language."
+
+[[marker]]
+id = "CM-0092"
+marker_kind = "section_polarity_conflict"
+severity = "medium"
+status = "open"
+claim_refs = ["C-932"]
+source_registry = "registry/research_narratives.toml"
+source_document = "docs/theory/cayley_dickson_integrable_expanders.md"
+section_label = "11.3 Observational Result: Refuted"
+line_start = 408
+line_end = 415
+positive_evidence = ["holds"]
+negative_evidence = ["refuted"]
+source_content_sha256 = "8ce69f5fcc75fadeb953be567b65c2aec2a10afe61861fde688f497b3209dd45"
+jaccard_overlap = 0.000000
+notes = "Section contains both positive and negative validation language."
+
+[[marker]]
+id = "CM-0093"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1558,7 +1592,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0092"
+id = "CM-0094"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1575,7 +1609,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0093"
+id = "CM-0095"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"
@@ -1592,7 +1626,7 @@ jaccard_overlap = 0.000000
 notes = "Section contains both positive and negative validation language."
 
 [[marker]]
-id = "CM-0094"
+id = "CM-0096"
 marker_kind = "section_polarity_conflict"
 severity = "medium"
 status = "open"

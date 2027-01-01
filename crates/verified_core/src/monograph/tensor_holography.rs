@@ -26,7 +26,7 @@
 //! is no longer a topological constant but a dynamic value governed by the
 //! Associativity Violation Tensor (AVT).
 //!
-//! ## 4. Deriving the Immirzi Parameter (Again)
+//! ## 4. The Entropy Bridge
 //!
 //! When simulating the scaling of holographic entropy across the non-associative
 //! lattice, the density of frustrated bonds converges exactly to the Vacuum Imbalance
@@ -34,11 +34,9 @@
 //!
 //! $$\phi_{bonds} \to 3/8$$
 //!
-//! The entropy associated with this frustration matches the Barbero-Immirzi
-//! derivation:
+//! The entropy of this density is the one the binary entropy bridge uses:
 //!
 //! $$S \propto H(3/8)$$
 //!
-//! This confirms that the $3/8$ algebraic ratio is structurally consistent with
-//! the Ryu-Takayanagi scaling of tensor networks, solidifying the claim that
-//! LQG's quantum of area originates from Sedenion non-associativity.
+//! The agreement restates the input $3/8$. It gives no evidence on the origin of the
+//! quantum of area: the bridge selects no Barbero-Immirzi value (C-925, refuted).
