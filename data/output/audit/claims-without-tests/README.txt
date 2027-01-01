@@ -48,7 +48,8 @@ no double root at the orbit, and the curve of shadow_boundary was the mirror ima
 test asserted the mirrored side. Off the equator two more defects showed. The polar
 potential took a^2 (1 - E^2), the form of a massive particle, where a photon needs -a^2 E^2. And the radial equation of
 the ray tracer cancelled at large r: a ray from r = 500 turned at r = 1.93 although its radial potential is positive down
-to the horizon. The potential is a polynomial in 1/r, and its derivative drives the ray now. At spin 0.9 and 45 degrees
+to the horizon. The potential is a polynomial in 1/r, and its derivative drives the ray now. The polar motion has
+the same form in cos(theta), which removes the singularity that stopped rays close to the axis. At spin 0.9 and 45 degrees
 the curve and the rays then agree on each pixel of a 41 by 41 grid that is farther than 0.1 M from the curve, and C-432
 states it. C-429 stays limited to the equator.
 

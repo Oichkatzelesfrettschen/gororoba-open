@@ -55,7 +55,8 @@ pub fn pathion_shadow_boundary_verified(
     spin_32d: &[f64; 32],
     n_points: usize,
 ) -> Vec<(ShadowPoint, f64)> {
-    let spin_0 = spin_32d[0];
+    // The deflection takes the spin as a length, the boundary as a/M.
+    let spin_0 = spin_32d[0] / mass;
     let boundary = pathion_shadow_boundary(mass, spin_0, n_points);
 
     boundary
