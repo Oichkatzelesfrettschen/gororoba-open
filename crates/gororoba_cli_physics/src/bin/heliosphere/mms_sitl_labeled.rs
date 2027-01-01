@@ -28,7 +28,7 @@
 //!   cargo run --release -p gororoba_cli_physics --bin heliosphere -- mms-sitl-labeled \
 //!     --sitl-csv data/external/mms/mms_sitl_20240101_20240107.csv
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, ensure};
 use chrono::{Datelike, NaiveDate, NaiveDateTime};
 use clap::Args;
 use data_core::{
@@ -71,7 +71,7 @@ pub struct Cli {
     #[arg(long)]
     fpi_dir: Option<PathBuf>,
 
-    /// Only include SITL events with FOM at or above this threshold.
+    /// Leave out SITL events with a FOM below this threshold; an event without a FOM stays.
     /// Range 0-100; default 10 keeps most scientist selections.
     #[arg(long, default_value_t = 10.0)]
     min_fom: f64,
@@ -450,11 +450,13 @@ pub fn run(cli: Cli) -> Result<()> {
         };
 
         let all_sitl = parse_mms_sitl_csv(&sitl_content);
+        // The SDC answers a closed route with a line of text and status 200.
+        ensure!(!all_sitl.is_empty(), "the SITL catalog holds no event");
         println!("  Parsed {} SITL events total", all_sitl.len());
 
         let fom_filtered: Vec<MmsEventInterval> = all_sitl
             .iter()
-            .filter(|e| e.fom >= cli.min_fom)
+            .filter(|e| e.fom.is_nan() || e.fom >= cli.min_fom)
             .cloned()
             .collect();
         let filtered = filter_magnetopause_events(&fom_filtered);
