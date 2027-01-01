@@ -12,8 +12,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use text_policy::ensure_clean_text;
 
 use crate::{
-    CLI_APPLICATION_ID, ProvenanceStore, migrations::CANONICAL_CLAIM_STATUSES, scalar_count,
-    sha256_hex,
+    CLI_APPLICATION_ID, ProvenanceStore, compat_alignment, migrations::CANONICAL_CLAIM_STATUSES,
+    scalar_count, sha256_hex,
 };
 
 pub const CLAIM_EXPERIMENT_VERDICTS: &[&str] = &[
@@ -905,6 +905,7 @@ fn update_source_claim_status(
             spec.transition.proposed_claim_status
         ],
     )?;
+    compat_alignment::align_claim_compat(tx, &spec.transition.source_claim_id)?;
     tx.execute(
         "INSERT INTO claim_revisions (
             claim_id, field_name, prev_value_sha256, new_value_sha256,
@@ -2331,6 +2332,9 @@ predecessor_relation_kind = "narrows"
                 cached.get("status_note").and_then(toml::Value::as_str),
                 note
             );
+            let source = store.claim_by_id("C-1")?.context("source claim row")?;
+            let cached: toml::Value = toml::from_str(&source.compat_toml_text)?;
+            assert_eq!(cached["status"].as_str(), Some(source.status.as_str()));
 
             let export = crate::compat_render::render_claims_registry(&store.list_claims()?);
             let export: toml::Value = toml::from_str(&export)?;

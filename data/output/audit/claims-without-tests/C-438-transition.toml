@@ -1,0 +1,15 @@
+[transition]
+transition_timestamp = "2027-01-01T04:19:35Z"
+transition_key = "c-438-test-without-null"
+source_claim_id = "C-438"
+expected_prior_status = "Verified"
+experiment_verdict = "Inconclusive"
+evidence_artifact_ids = ["LOCAL-CLAIMS-WITHOUT-TESTS"]
+exercised_falsifier = "Permute the fluences against the waiting times, with one burst per event and no value for a missing fluence. Observed: 1 of 34 sources with p below 0.05, where chance gives 1.7; 3 of 40 with the sub-bursts kept."
+proposed_claim_status = "Provisional"
+rationale = "The former null sorted the shuffled times again and so held the data; its p-values are 1/201 or 1 for all 40 sources. Against fluences permuted over the waiting times no more sources pass than by chance, and that test cannot see a hierarchy of the times alone."
+unresolved_assumptions = ["No test with a null for the sequence of burst times exists here."]
+actor = "registry-review"
+reason = "The test behind the claim had no null."
+expected_source_state_sha256 = "37cfc4bdcd7b85897a2da3217aefef434a2924ba40f4c05b3ea17a428213ba25"
+expected_claim_id_max = 1837

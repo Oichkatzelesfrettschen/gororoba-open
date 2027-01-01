@@ -52,7 +52,7 @@
 //! ## 4. The Barbero-Immirzi Entropy Bridge
 //!
 //! The Barbero-Immirzi parameter $\gamma$ fixes the quantum of area in LQG.
-//! We derive $\gamma$ from the binary entropy of the imbalance attractor:
+//! The binary entropy bridge gives the imbalance attractor the value:
 //!
 //! $$\gamma_{Algebraic} = \frac{H(3/8)}{\pi \sqrt{3}} \approx 0.1216$$
 //!

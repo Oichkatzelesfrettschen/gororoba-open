@@ -4,7 +4,7 @@
 [knowledge_equation_atoms]
 updated = "deterministic"
 authoritative = true
-atom_count = 318
+atom_count = 343
 
 [[atom]]
 id = "EQA-0001"
@@ -4416,33 +4416,52 @@ claim_refs = []
 
 [[atom]]
 id = "EQA-0233"
-expression = "(DegenerateIntegrable eigenvalue statistics with Brody q = 0). The densest motif"
+expression = "N = 16, 32, 64, 128, 256 and 512 split into components of n = N/2 - 2 nodes. The"
 relation_operator = "="
-lhs_expression = "(DegenerateIntegrable eigenvalue statistics with Brody q"
-rhs_expression = "0). The densest motif"
+lhs_expression = "N"
+rhs_expression = "16, 32, 64, 128, 256 and 512 split into components of n = N/2 - 2 nodes. The"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Brody", "DegenerateIntegrable", "The", "densest", "eigenvalue", "motif", "q", "statistics", "with"]
-numeric_constants = ["0"]
+symbol_names = ["N", "The", "and", "components", "into", "n", "nodes", "of", "split"]
+numeric_constants = ["128", "16", "2", "256", "32", "512", "64"]
 domain_hint = "general_relativity"
 section_title = "Abstract"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 9
+source_line = 6
 claim_refs = []
 
 [[atom]]
 id = "EQA-0234"
-expression = "2. The Calcagni spectral dimension flow (2 -> 4) does NOT emerge from individual"
+expression = "1-skeleton of the k-dimensional orthoplex (cross-polytope) with k = n/2. Its"
+relation_operator = "="
+lhs_expression = "1-skeleton of the k-dimensional orthoplex (cross-polytope) with k"
+rhs_expression = "n/2. Its"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Its", "cross", "dimensional", "k", "n", "of", "orthoplex", "polytope", "skeleton", "the", "with"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "Abstract"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 8
+claim_refs = []
+
+[[atom]]
+id = "EQA-0235"
+expression = "falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2 -> 4 flow of Calcagni does not"
 relation_operator = "->"
-lhs_expression = "2. The Calcagni spectral dimension flow (2"
-rhs_expression = "4) does NOT emerge from individual"
+lhs_expression = "falls to 0 without a plateau (C-922, Partial: one time grid, N up to 512), so the 2"
+rhs_expression = "4 flow of Calcagni does not"
 equation_kind = "mapping_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Calcagni", "NOT", "The", "dimension", "does", "emerge", "flow", "from", "individual", "spectral"]
-numeric_constants = ["2", "4"]
+symbol_names = ["C", "Calcagni", "N", "Partial", "a", "does", "falls", "flow", "grid", "not", "of", "one", "plateau", "so", "the", "time", "to", "up", "without"]
+numeric_constants = ["0", "2", "4", "512", "922"]
 domain_hint = "general_relativity"
 section_title = "Abstract"
 source_uid = "RN-036"
@@ -4450,36 +4469,36 @@ source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 source_line = 21
-claim_refs = []
+claim_refs = ["C-922"]
 
 [[atom]]
-id = "EQA-0235"
-expression = "dimension from N = 16 to N = 512."
-relation_operator = "="
-lhs_expression = "dimension from N"
-rhs_expression = "16 to N = 512."
-equation_kind = "algebraic_relation"
+id = "EQA-0236"
+expression = "4. The least gap ratio over the components of one N is 2/n for every N >= 32"
+relation_operator = ">="
+lhs_expression = "4. The least gap ratio over the components of one N is 2/n for every N"
+rhs_expression = "32"
+equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["N", "dimension", "from", "to"]
-numeric_constants = ["16", "512"]
+symbol_names = ["N", "The", "components", "every", "for", "gap", "is", "least", "n", "of", "one", "over", "ratio", "the"]
+numeric_constants = ["2", "32", "4"]
 domain_hint = "general_relativity"
-section_title = "Statement"
+section_title = "Abstract"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 33
+source_line = 25
 claim_refs = []
 
 [[atom]]
-id = "EQA-0236"
-expression = "The Calcagni 2 -> 4 spectral dimension flow does NOT emerge from individual"
+id = "EQA-0237"
+expression = "The Calcagni 2 -> 4 spectral dimension flow does not emerge from the densest"
 relation_operator = "->"
 lhs_expression = "The Calcagni 2"
-rhs_expression = "4 spectral dimension flow does NOT emerge from individual"
+rhs_expression = "4 spectral dimension flow does not emerge from the densest"
 equation_kind = "mapping_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Calcagni", "NOT", "The", "dimension", "does", "emerge", "flow", "from", "individual", "spectral"]
+symbol_names = ["Calcagni", "The", "densest", "dimension", "does", "emerge", "flow", "from", "not", "spectral", "the"]
 numeric_constants = ["2", "4"]
 domain_hint = "general_relativity"
 section_title = "Consequence (C-923 FALSIFIED)"
@@ -4487,49 +4506,87 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 56
-claim_refs = []
-
-[[atom]]
-id = "EQA-0237"
-expression = "H(dim) <= H(8) - k * ln(n_ZD_components + 1)"
-relation_operator = "<="
-lhs_expression = "H(dim)"
-rhs_expression = "H(8) - k * ln(n_ZD_components + 1)"
-equation_kind = "inequality_or_constraint"
-extraction_kind = "equation_like_line"
-symbol_names = ["H", "dim", "k", "ln", "n_ZD_components"]
-numeric_constants = ["1", "8"]
-domain_hint = "general_relativity"
-section_title = "Statement"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 67
+source_line = 59
 claim_refs = []
 
 [[atom]]
 id = "EQA-0238"
-expression = "threshold (1.3 rad) to saturate (near_frac = 1.0 at dim=32). The adaptive"
-relation_operator = "="
-lhs_expression = "threshold (1.3 rad) to saturate (near_frac"
-rhs_expression = "1.0 at dim=32). The adaptive"
-equation_kind = "algebraic_relation"
+expression = "C-924 stated H(N) <= H(8) - k * ln(m + 1), with m the count of zero-divisor"
+relation_operator = "<="
+lhs_expression = "C-924 stated H(N)"
+rhs_expression = "H(8) - k * ln(m + 1), with m the count of zero-divisor"
+equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["The", "adaptive", "at", "dim", "near_frac", "rad", "saturate", "threshold", "to"]
-numeric_constants = ["1.0", "1.3", "32"]
+symbol_names = ["C", "H", "N", "count", "divisor", "k", "ln", "m", "of", "stated", "the", "with", "zero"]
+numeric_constants = ["1", "8", "924"]
 domain_hint = "general_relativity"
-section_title = "Adaptive Threshold"
+section_title = "The Bound Restates Its Input"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 75
-claim_refs = []
+source_line = 68
+claim_refs = ["C-924"]
 
 [[atom]]
 id = "EQA-0239"
+expression = "k = (H(8) - H(N)) / ln(m + 1)"
+relation_operator = "="
+lhs_expression = "k"
+rhs_expression = "(H(8) - H(N)) / ln(m + 1)"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["H", "N", "k", "ln", "m"]
+numeric_constants = ["1", "8"]
+domain_hint = "general_relativity"
+section_title = "The Bound Restates Its Input"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 71
+claim_refs = []
+
+[[atom]]
+id = "EQA-0240"
+expression = "H(8) - k * ln(m + 1) = H(8) - (H(8) - H(N)) = H(N)"
+relation_operator = "="
+lhs_expression = "H(8) - k * ln(m + 1)"
+rhs_expression = "H(8) - (H(8) - H(N)) = H(N)"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["H", "N", "k", "ln", "m"]
+numeric_constants = ["1", "8"]
+domain_hint = "general_relativity"
+section_title = "The Bound Restates Its Input"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 72
+claim_refs = []
+
+[[atom]]
+id = "EQA-0241"
+expression = "at N = 16, and the bound evaluated at N = 32 and above."
+relation_operator = "="
+lhs_expression = "at N"
+rhs_expression = "16, and the bound evaluated at N = 32 and above."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["N", "above", "and", "at", "bound", "evaluated", "the"]
+numeric_constants = ["16", "32"]
+domain_hint = "general_relativity"
+section_title = "The Bound Restates Its Input"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 78
+claim_refs = []
+
+[[atom]]
+id = "EQA-0242"
 expression = "epsilon(N) = 1.3 * sqrt(16/N)"
 relation_operator = "="
 lhs_expression = "epsilon(N)"
@@ -4544,11 +4601,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 78
+source_line = 85
 claim_refs = []
 
 [[atom]]
-id = "EQA-0240"
+id = "EQA-0243"
 expression = "gamma(phi) = -[phi*ln(phi) + (1-phi)*ln(1-phi)] / (pi*sqrt(3))"
 relation_operator = "="
 lhs_expression = "gamma(phi)"
@@ -4563,11 +4620,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 97
+source_line = 100
 claim_refs = []
 
 [[atom]]
-id = "EQA-0241"
+id = "EQA-0244"
 expression = "gamma_max = ln(2) / (pi*sqrt(3)) = 0.12738..."
 relation_operator = "="
 lhs_expression = "gamma_max"
@@ -4582,11 +4639,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 101
+source_line = 104
 claim_refs = []
 
 [[atom]]
-id = "EQA-0242"
+id = "EQA-0245"
 expression = "achieved at phi = 1/2."
 relation_operator = "="
 lhs_expression = "achieved at phi"
@@ -4601,11 +4658,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 103
+source_line = 106
 claim_refs = []
 
 [[atom]]
-id = "EQA-0243"
+id = "EQA-0246"
 expression = "Since gamma_BG = 0.2375 > gamma_max = 0.12738, no CD imbalance density can"
 relation_operator = "="
 lhs_expression = "Since gamma_BG"
@@ -4620,11 +4677,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 116
+source_line = 119
 claim_refs = []
 
 [[atom]]
-id = "EQA-0244"
+id = "EQA-0247"
 expression = "spin-1/2 counting value, and H(phi) <= ln(2) holds for every phi, so the"
 relation_operator = "<="
 lhs_expression = "spin-1/2 counting value, and H(phi)"
@@ -4639,116 +4696,192 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 118
+source_line = 121
 claim_refs = []
 
 [[atom]]
-id = "EQA-0245"
-expression = "gap_ratio = lambda_2 / lambda_max > 0.6"
+id = "EQA-0248"
+expression = "C-926 stated gap_ratio = lambda_2 / lambda_max > 0.6 for every component. The"
 relation_operator = "="
-lhs_expression = "gap_ratio"
-rhs_expression = "lambda_2 / lambda_max > 0.6"
+lhs_expression = "C-926 stated gap_ratio"
+rhs_expression = "lambda_2 / lambda_max > 0.6 for every component. The"
 equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["gap_ratio", "lambda_2", "lambda_max"]
-numeric_constants = ["0.6"]
+symbol_names = ["C", "The", "component", "every", "for", "gap_ratio", "lambda_2", "lambda_max", "stated"]
+numeric_constants = ["0.6", "926"]
 domain_hint = "general_relativity"
-section_title = "Statement"
+section_title = "What Was Measured"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
 source_line = 134
-claim_refs = []
-
-[[atom]]
-id = "EQA-0246"
-expression = "spacing to 1.0. Bandwidth sigma = 0.1 * (lambda_max - lambda_min)."
-relation_operator = "="
-lhs_expression = "spacing to 1.0. Bandwidth sigma"
-rhs_expression = "0.1 * (lambda_max - lambda_min)."
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["Bandwidth", "lambda_max", "lambda_min", "sigma", "spacing", "to"]
-numeric_constants = ["0.1", "1.0"]
-domain_hint = "general_relativity"
-section_title = "Method"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 157
-claim_refs = []
-
-[[atom]]
-id = "EQA-0247"
-expression = "q = 0: Poisson P(s) = exp(-s) (integrable, no level repulsion)"
-relation_operator = "="
-lhs_expression = "q"
-rhs_expression = "0: Poisson P(s) = exp(-s) (integrable, no level repulsion)"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["P", "Poisson", "exp", "integrable", "level", "no", "q", "repulsion", "s"]
-numeric_constants = ["0"]
-domain_hint = "general_relativity"
-section_title = "Method"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 160
-claim_refs = []
-
-[[atom]]
-id = "EQA-0248"
-expression = "q = 1: GOE Wigner P(s) = (pi*s/2)*exp(-pi*s^2/4) (chaotic, level repulsion)"
-relation_operator = "="
-lhs_expression = "q"
-rhs_expression = "1: GOE Wigner P(s) = (pi*s/2)*exp(-pi*s^2/4) (chaotic, level repulsion)"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["GOE", "P", "Wigner", "chaotic", "exp", "level", "pi", "q", "repulsion", "s"]
-numeric_constants = ["1", "2", "4"]
-domain_hint = "general_relativity"
-section_title = "Method"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 161
-claim_refs = []
+claim_refs = ["C-926"]
 
 [[atom]]
 id = "EQA-0249"
-expression = "(variance = 1.0)."
+expression = "There the ratio is (n - 2)/n, from 0.667 at N = 16 to 0.992 at N = 512."
 relation_operator = "="
-lhs_expression = "(variance"
-rhs_expression = "1.0)."
+lhs_expression = "There the ratio is (n - 2)/n, from 0.667 at N"
+rhs_expression = "16 to 0.992 at N = 512."
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["variance"]
-numeric_constants = ["1.0"]
+symbol_names = ["N", "There", "at", "from", "is", "n", "ratio", "the", "to"]
+numeric_constants = ["0.667", "0.992", "16", "2", "512"]
 domain_hint = "general_relativity"
-section_title = "Method"
+section_title = "What Was Measured"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 165
+source_line = 136
 claim_refs = []
 
 [[atom]]
 id = "EQA-0250"
-expression = "Both dimensions show q = 0.0 (maximally integrable) with variance far"
+expression = "two nonadjacent nodes joined to all others, and the others form m = (n - 2)/4"
 relation_operator = "="
-lhs_expression = "Both dimensions show q"
-rhs_expression = "0.0 (maximally integrable) with variance far"
+lhs_expression = "two nonadjacent nodes joined to all others, and the others form m"
+rhs_expression = "(n - 2)/4"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Both", "dimensions", "far", "integrable", "maximally", "q", "show", "variance", "with"]
-numeric_constants = ["0.0"]
+symbol_names = ["all", "and", "form", "joined", "m", "n", "nodes", "nonadjacent", "others", "the", "to", "two"]
+numeric_constants = ["2", "4"]
 domain_hint = "general_relativity"
-section_title = "Results"
+section_title = "The Sparse Classes"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 141
+claim_refs = []
+
+[[atom]]
+id = "EQA-0251"
+expression = "eigenvalue 0 + 2. Hence lambda_2 = 2, lambda_max = n and"
+relation_operator = "="
+lhs_expression = "eigenvalue 0 + 2. Hence lambda_2"
+rhs_expression = "2, lambda_max = n and"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Hence", "and", "eigenvalue", "lambda_2", "lambda_max", "n"]
+numeric_constants = ["0", "2"]
+domain_hint = "general_relativity"
+section_title = "The Sparse Classes"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 145
+claim_refs = []
+
+[[atom]]
+id = "EQA-0252"
+expression = "gap_ratio = 2/n."
+relation_operator = "="
+lhs_expression = "gap_ratio"
+rhs_expression = "2/n."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["gap_ratio", "n"]
+numeric_constants = ["2"]
+domain_hint = "general_relativity"
+section_title = "The Sparse Classes"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 147
+claim_refs = []
+
+[[atom]]
+id = "EQA-0253"
+expression = "same rule in each class. Every component has lambda_max = n. The densest class has"
+relation_operator = "="
+lhs_expression = "same rule in each class. Every component has lambda_max"
+rhs_expression = "n. The densest class has"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Every", "The", "class", "component", "densest", "each", "has", "in", "lambda_max", "n", "rule", "same"]
+numeric_constants = []
+domain_hint = "general_relativity"
+section_title = "The Sparse Classes"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 150
+claim_refs = []
+
+[[atom]]
+id = "EQA-0254"
+expression = "lambda_2 = n - 2, and every other class has lambda_2 equal to half its least"
+relation_operator = "="
+lhs_expression = "lambda_2"
+rhs_expression = "n - 2, and every other class has lambda_2 equal to half its least"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["and", "class", "equal", "every", "half", "has", "its", "lambda_2", "least", "n", "other", "to"]
+numeric_constants = ["2"]
+domain_hint = "general_relativity"
+section_title = "The Sparse Classes"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 151
+claim_refs = []
+
+[[atom]]
+id = "EQA-0255"
+expression = "Write h = N/2 and q = N/4. A class has the label x = h + s with 1 <= s < h, and its"
+relation_operator = "<="
+lhs_expression = "Write h = N/2 and q = N/4. A class has the label x = h + s with 1"
+rhs_expression = "s < h, and its"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["A", "N", "Write", "and", "class", "h", "has", "its", "label", "q", "s", "the", "with", "x"]
+numeric_constants = ["1", "2", "4"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 167
+claim_refs = []
+
+[[atom]]
+id = "EQA-0256"
+expression = "P(i,k) = S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}."
+relation_operator = "="
+lhs_expression = "P(i,k)"
+rhs_expression = "S(i,k) S(i',k') S(i,k') S(i',k) = -1, k not in {i, i'}."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["P", "S", "i", "in", "k", "not"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 172
+claim_refs = []
+
+[[atom]]
+id = "EQA-0257"
+expression = "It is unchanged under i <-> i' and under k <-> k'. So i and i' are nonadjacent nodes"
+relation_operator = "->"
+lhs_expression = "It is unchanged under i <"
+rhs_expression = "i' and under k <-> k'. So i and i' are nonadjacent nodes"
+equation_kind = "mapping_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["It", "So", "and", "are", "i", "is", "k", "nodes", "nonadjacent", "unchanged", "under"]
+numeric_constants = []
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
@@ -4757,36 +4890,36 @@ source_line = 174
 claim_refs = []
 
 [[atom]]
-id = "EQA-0251"
-expression = "exceeding the Poisson expectation (variance = 1.0). This is super-Poisson:"
+id = "EQA-0258"
+expression = "(a) G_N(q) = K_{q-1};"
 relation_operator = "="
-lhs_expression = "exceeding the Poisson expectation (variance"
-rhs_expression = "1.0). This is super-Poisson:"
+lhs_expression = "(a) G_N(q)"
+rhs_expression = "K_{q-1};"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["Poisson", "This", "exceeding", "expectation", "is", "super", "the", "variance"]
-numeric_constants = ["1.0"]
+symbol_names = ["G_N", "K_", "a", "q"]
+numeric_constants = ["1"]
 domain_hint = "general_relativity"
-section_title = "Results"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 175
+source_line = 180
 claim_refs = []
 
 [[atom]]
-id = "EQA-0252"
-expression = "At dim=128, there are 8 distinct motif classes (by edge count). At dim=256,"
+id = "EQA-0259"
+expression = "(b) G_N(s) = K_1 + G_{N/2}(s)[K_2] for s < q;"
 relation_operator = "="
-lhs_expression = "At dim"
-rhs_expression = "128, there are 8 distinct motif classes (by edge count). At dim=256,"
-equation_kind = "algebraic_relation"
+lhs_expression = "(b) G_N(s)"
+rhs_expression = "K_1 + G_{N/2}(s)[K_2] for s < q;"
+equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["At", "are", "by", "classes", "count", "dim", "distinct", "edge", "motif", "there"]
-numeric_constants = ["128", "256", "8"]
+symbol_names = ["G_", "G_N", "K_1", "K_2", "N", "b", "for", "q", "s"]
+numeric_constants = ["2"]
 domain_hint = "general_relativity"
-section_title = "Per-Motif-Class Universality"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
@@ -4795,45 +4928,482 @@ source_line = 181
 claim_refs = []
 
 [[atom]]
-id = "EQA-0253"
-expression = "For dim=128 (n=62): {60.0, 0.0 x15, -0.0 x16, -2.0 x30}"
+id = "EQA-0260"
+expression = "(c) G_N(q + r) = K_1 + (G_{N/2}(r)^c)[K_2] for 1 <= r < q,"
+relation_operator = "<="
+lhs_expression = "(c) G_N(q + r) = K_1 + (G_{N/2}(r)^c)[K_2] for 1"
+rhs_expression = "r < q,"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["G_", "G_N", "K_1", "K_2", "N", "c", "for", "q", "r"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 182
+claim_refs = []
+
+[[atom]]
+id = "EQA-0261"
+expression = "and G_8(s) = K_1, which makes every G_16(s) equal to K_3."
 relation_operator = "="
-lhs_expression = "For dim"
-rhs_expression = "128 (n=62): {60.0, 0.0 x15, -0.0 x16, -2.0 x30}"
+lhs_expression = "and G_8(s)"
+rhs_expression = "K_1, which makes every G_16(s) equal to K_3."
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["For", "dim", "n", "x15", "x16", "x30"]
-numeric_constants = ["0.0", "128", "2.0", "60.0", "62"]
+symbol_names = ["G_16", "G_8", "K_1", "K_3", "and", "equal", "every", "makes", "s", "to", "which"]
+numeric_constants = []
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 184
+claim_refs = []
+
+[[atom]]
+id = "EQA-0262"
+expression = "Proof of the rules. Let T be the sign table of dimension q, and c(0) = 1, c(b) = -1 for"
+relation_operator = "="
+lhs_expression = "Proof of the rules. Let T be the sign table of dimension q, and c(0)"
+rhs_expression = "1, c(b) = -1 for"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Let", "Proof", "T", "and", "b", "be", "c", "dimension", "for", "of", "q", "rules", "sign", "table", "the"]
+numeric_constants = ["0", "1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 186
+claim_refs = []
+
+[[atom]]
+id = "EQA-0263"
+expression = "S(a,b) = T(a,b), S(a,q+b) = T(b,a), S(q+a,b) = c(b) T(a,b), S(q+a,q+b) = -c(b) T(b,a)."
+relation_operator = "="
+lhs_expression = "S(a,b)"
+rhs_expression = "T(a,b), S(a,q+b) = T(b,a), S(q+a,b) = c(b) T(a,b), S(q+a,q+b) = -c(b) T(b,a)."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["S", "T", "a", "b", "c", "q"]
+numeric_constants = []
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 189
+claim_refs = []
+
+[[atom]]
+id = "EQA-0264"
+expression = "T(a,b) = -T(b,a) for distinct nonzero a, b, T(a,a) = -1 for a > 0, and the alternative"
+relation_operator = "="
+lhs_expression = "T(a,b)"
+rhs_expression = "-T(b,a) for distinct nonzero a, b, T(a,a) = -1 for a > 0, and the alternative"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["T", "a", "alternative", "and", "b", "distinct", "for", "nonzero", "the"]
+numeric_constants = ["0", "1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 191
+claim_refs = []
+
+[[atom]]
+id = "EQA-0265"
+expression = "laws on basis elements give T(s,a) T(s,a XOR s) = -1 and T(a,s) T(a XOR s,s) = -1."
+relation_operator = "="
+lhs_expression = "laws on basis elements give T(s,a) T(s,a XOR s)"
+rhs_expression = "-1 and T(a,s) T(a XOR s,s) = -1."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["T", "XOR", "a", "and", "basis", "elements", "give", "laws", "on", "s"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 192
+claim_refs = []
+
+[[atom]]
+id = "EQA-0266"
+expression = "and the high copy of one pair give T(a,a) T(a',a') T(a,a') T(a',a) = -1, adjacent. The new"
+relation_operator = "="
+lhs_expression = "and the high copy of one pair give T(a,a) T(a',a') T(a,a') T(a',a)"
+rhs_expression = "-1, adjacent. The new"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["T", "The", "a", "adjacent", "and", "copy", "give", "high", "new", "of", "one", "pair", "the"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 196
+claim_refs = []
+
+[[atom]]
+id = "EQA-0267"
+expression = "pair {q, q+s} gives T(s,a) T(s,a') = -1 with every other pair, adjacent."
+relation_operator = "="
+lhs_expression = "pair {q, q+s} gives T(s,a) T(s,a')"
+rhs_expression = "-1 with every other pair, adjacent."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["T", "a", "adjacent", "every", "gives", "other", "pair", "q", "s", "with"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 197
+claim_refs = []
+
+[[atom]]
+id = "EQA-0268"
+expression = "(a) With i' = q + i the product is -(T(a,b) T(b,a) c(b))^2 = -1 for all a, b."
+relation_operator = "="
+lhs_expression = "(a) With i'"
+rhs_expression = "q + i the product is -(T(a,b) T(b,a) c(b))^2 = -1 for all a, b."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["T", "With", "a", "all", "b", "c", "for", "i", "is", "product", "q", "the"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 198
+claim_refs = []
+
+[[atom]]
+id = "EQA-0269"
+expression = "(c) Each pair has one low node a in 1..q-1, and its partner is q + a' with a' = a XOR r. For"
+relation_operator = "="
+lhs_expression = "(c) Each pair has one low node a in 1..q-1, and its partner is q + a' with a'"
+rhs_expression = "a XOR r. For"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Each", "For", "XOR", "a", "and", "c", "has", "in", "is", "its", "low", "node", "one", "pair", "partner", "q", "r", "with"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 199
+claim_refs = []
+
+[[atom]]
+id = "EQA-0270"
+expression = "reversed. For b = a' it is -1, adjacent. For b = r it is T(a,r) T(a',r) = -1, adjacent, so the"
+relation_operator = "="
+lhs_expression = "reversed. For b"
+rhs_expression = "a' it is -1, adjacent. For b = r it is T(a,r) T(a',r) = -1, adjacent, so the"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["For", "T", "a", "adjacent", "b", "is", "it", "r", "reversed", "so", "the"]
+numeric_constants = ["1"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 201
+claim_refs = []
+
+[[atom]]
+id = "EQA-0271"
+expression = "Every G_N(s) has a node joined to all others, so the class is a join and lambda_max = n."
+relation_operator = "="
+lhs_expression = "Every G_N(s) has a node joined to all others, so the class is a join and lambda_max"
+rhs_expression = "n."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Every", "G_N", "a", "all", "and", "class", "has", "is", "join", "joined", "lambda_max", "n", "node", "others", "s", "so", "the", "to"]
+numeric_constants = []
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 204
+claim_refs = []
+
+[[atom]]
+id = "EQA-0272"
+expression = "A class whose label never takes rule (c) at a level N >= 32 is complete multipartite:"
+relation_operator = ">="
+lhs_expression = "A class whose label never takes rule (c) at a level N"
+rhs_expression = "32 is complete multipartite:"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["A", "N", "a", "at", "c", "class", "complete", "is", "label", "level", "multipartite", "never", "rule", "takes", "whose"]
+numeric_constants = ["32"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 205
+claim_refs = []
+
+[[atom]]
+id = "EQA-0273"
+expression = "these are s <= 8 and the powers of two. For any other label, rule (c) gives K_1 + D, where"
+relation_operator = "<="
+lhs_expression = "these are s"
+rhs_expression = "8 and the powers of two. For any other label, rule (c) gives K_1 + D, where"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["D", "For", "K_1", "and", "any", "are", "c", "gives", "label", "of", "other", "powers", "rule", "s", "the", "these", "two", "where"]
+numeric_constants = ["8"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 206
+claim_refs = []
+
+[[atom]]
+id = "EQA-0274"
+expression = "D[K_2] is disconnected of least degree 2u + 1. After t such steps u = 2^(t+1) - 1, with t"
+relation_operator = "="
+lhs_expression = "D[K_2] is disconnected of least degree 2u + 1. After t such steps u"
+rhs_expression = "2^(t+1) - 1, with t"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["After", "D", "K_2", "degree", "disconnected", "is", "least", "of", "steps", "such", "t", "u", "with"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 210
+claim_refs = []
+
+[[atom]]
+id = "EQA-0275"
+expression = "the parts of R with sum 0 gives |A| = 2u, and |R| exceeds it, so lambda_2 = 2u. The least"
+relation_operator = "="
+lhs_expression = "the parts of R with sum 0 gives |A|"
+rhs_expression = "2u, and |R| exceeds it, so lambda_2 = 2u. The least"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["A", "R", "The", "and", "exceeds", "gives", "it", "lambda_2", "least", "of", "parts", "so", "sum", "the", "with"]
+numeric_constants = ["0"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 217
+claim_refs = []
+
+[[atom]]
+id = "EQA-0276"
+expression = "degree is 2u + 2u on R, against at least 2u - 2 + 4u + 2 = 6u on A. The labels s > q that are"
+relation_operator = "="
+lhs_expression = "degree is 2u + 2u on R, against at least 2u - 2 + 4u + 2"
+rhs_expression = "6u on A. The labels s > q that are"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["A", "R", "The", "against", "are", "at", "degree", "is", "labels", "least", "on", "q", "s", "that"]
+numeric_constants = ["2"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 218
+claim_refs = []
+
+[[atom]]
+id = "EQA-0277"
+expression = "not powers of two have u = 1 and the ratio 2/n."
+relation_operator = "="
+lhs_expression = "not powers of two have u"
+rhs_expression = "1 and the ratio 2/n."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["and", "have", "n", "not", "of", "powers", "ratio", "the", "two", "u"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "Proof of the Half-Degree Rule for Every N = 2^m >= 32"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 219
+claim_refs = []
+
+[[atom]]
+id = "EQA-0278"
+expression = "parameter q = 0 and variance 59 at N = 128 and 123 at N = 256. Both numbers follow"
+relation_operator = "="
+lhs_expression = "parameter q"
+rhs_expression = "0 and variance 59 at N = 128 and 123 at N = 256. Both numbers follow"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["Both", "N", "and", "at", "follow", "numbers", "parameter", "q", "variance"]
+numeric_constants = ["0", "123", "128", "256", "59"]
+domain_hint = "general_relativity"
+section_title = "5. Level Statistics (C-929 and C-930 refuted)"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 228
+claim_refs = []
+
+[[atom]]
+id = "EQA-0279"
+expression = "The L = n - 1 positive eigenvalues take two values. Of the L - 1 spacings, L - 2"
+relation_operator = "="
+lhs_expression = "The L"
+rhs_expression = "n - 1 positive eigenvalues take two values. Of the L - 1 spacings, L - 2"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["L", "Of", "The", "eigenvalues", "n", "positive", "spacings", "take", "the", "two", "values"]
+numeric_constants = ["1", "2"]
+domain_hint = "general_relativity"
+section_title = "5. Level Statistics (C-929 and C-930 refuted)"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 231
+claim_refs = []
+
+[[atom]]
+id = "EQA-0280"
+expression = "L = 61 and 123 for L = 125."
+relation_operator = "="
+lhs_expression = "L"
+rhs_expression = "61 and 123 for L = 125."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["L", "and", "for"]
+numeric_constants = ["123", "125", "61"]
+domain_hint = "general_relativity"
+section_title = "5. Level Statistics (C-929 and C-930 refuted)"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 233
+claim_refs = []
+
+[[atom]]
+id = "EQA-0281"
+expression = "C-930 read q = 0 in all 8 classes at N = 128 and all 16 at N = 256 as a universal"
+relation_operator = "="
+lhs_expression = "C-930 read q"
+rhs_expression = "0 in all 8 classes at N = 128 and all 16 at N = 256 as a universal"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["C", "N", "a", "all", "and", "as", "at", "classes", "in", "q", "read", "universal"]
+numeric_constants = ["0", "128", "16", "256", "8", "930"]
+domain_hint = "general_relativity"
+section_title = "5. Level Statistics (C-929 and C-930 refuted)"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 237
+claim_refs = ["C-930"]
+
+[[atom]]
+id = "EQA-0282"
+expression = "With k = n/2 parts, the two matrices of K_{2,2,...,2} have these eigenvalues:"
+relation_operator = "="
+lhs_expression = "With k"
+rhs_expression = "n/2 parts, the two matrices of K_{2,2,...,2} have these eigenvalues:"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["K_", "With", "eigenvalues", "have", "k", "matrices", "n", "of", "parts", "the", "these", "two"]
+numeric_constants = ["2"]
 domain_hint = "general_relativity"
 section_title = "Spectral Signature"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 208
+source_line = 262
 claim_refs = []
 
 [[atom]]
-id = "EQA-0254"
-expression = "For dim=256 (n=126): {124.0, 0.0 x31, -0.0 x32, -2.0 x62}"
+id = "EQA-0283"
+expression = "The adjacency values sum to n - 2 - 2(k - 1) = 0, as the trace requires. At N = 128"
 relation_operator = "="
-lhs_expression = "For dim"
-rhs_expression = "256 (n=126): {124.0, 0.0 x31, -0.0 x32, -2.0 x62}"
+lhs_expression = "The adjacency values sum to n - 2 - 2(k - 1)"
+rhs_expression = "0, as the trace requires. At N = 128"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["For", "dim", "n", "x31", "x32", "x62"]
-numeric_constants = ["0.0", "124.0", "126", "2.0", "256"]
+symbol_names = ["At", "N", "The", "adjacency", "as", "k", "n", "requires", "sum", "the", "to", "trace", "values"]
+numeric_constants = ["0", "1", "128", "2"]
 domain_hint = "general_relativity"
 section_title = "Spectral Signature"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 209
+source_line = 269
 claim_refs = []
 
 [[atom]]
-id = "EQA-0255"
+id = "EQA-0284"
+expression = "(n = 62) they are 60 (1), 0 (31) and -2 (30)."
+relation_operator = "="
+lhs_expression = "(n"
+rhs_expression = "62) they are 60 (1), 0 (31) and -2 (30)."
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["and", "are", "n", "they"]
+numeric_constants = ["0", "1", "2", "30", "31", "60", "62"]
+domain_hint = "general_relativity"
+section_title = "Spectral Signature"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 270
+claim_refs = []
+
+[[atom]]
+id = "EQA-0285"
 expression = "3D orthoplex = octahedron (K_{2,2,2}, 6 vertices, 12 edges)"
 relation_operator = "="
 lhs_expression = "3D orthoplex"
@@ -4848,11 +5418,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 220
+source_line = 282
 claim_refs = []
 
 [[atom]]
-id = "EQA-0256"
+id = "EQA-0286"
 expression = "4D orthoplex = 16-cell (K_{2,2,2,2}, 8 vertices, 24 edges)"
 relation_operator = "="
 lhs_expression = "4D orthoplex"
@@ -4867,11 +5437,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 221
+source_line = 283
 claim_refs = []
 
 [[atom]]
-id = "EQA-0257"
+id = "EQA-0287"
 expression = "k-dimensional orthoplex = K_{2,...,2} with 2k vertices, 2k(k-1) edges"
 relation_operator = "="
 lhs_expression = "k-dimensional orthoplex"
@@ -4886,11 +5456,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 222
+source_line = 284
 claim_refs = []
 
 [[atom]]
-id = "EQA-0258"
+id = "EQA-0288"
 expression = "At CD dim=128, the densest motif is the 31-dimensional orthoplex:"
 relation_operator = "="
 lhs_expression = "At CD dim"
@@ -4905,18 +5475,18 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 224
+source_line = 286
 claim_refs = []
 
 [[atom]]
-id = "EQA-0259"
-expression = "The remaining motif classes (7 at dim=128, 15 at dim=256) are NOT complete"
+id = "EQA-0289"
+expression = "The remaining classes (7 at N = 128, 15 at N = 256) are neither complete multipartite"
 relation_operator = "="
-lhs_expression = "The remaining motif classes (7 at dim"
-rhs_expression = "128, 15 at dim=256) are NOT complete"
+lhs_expression = "The remaining classes (7 at N"
+rhs_expression = "128, 15 at N = 256) are neither complete multipartite"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["NOT", "The", "are", "at", "classes", "complete", "dim", "motif", "remaining"]
+symbol_names = ["N", "The", "are", "at", "classes", "complete", "multipartite", "neither", "remaining"]
 numeric_constants = ["128", "15", "256", "7"]
 domain_hint = "general_relativity"
 section_title = "Non-Dense Motif Classes"
@@ -4924,68 +5494,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 229
+source_line = 291
 claim_refs = []
 
 [[atom]]
-id = "EQA-0260"
-expression = "multipartite (k2_parts = 0) and NOT regular. However, they ALL share:"
-relation_operator = "="
-lhs_expression = "multipartite (k2_parts"
-rhs_expression = "0) and NOT regular. However, they ALL share:"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["ALL", "However", "NOT", "and", "k2_parts", "multipartite", "regular", "share", "they"]
-numeric_constants = ["0"]
-domain_hint = "general_relativity"
-section_title = "Non-Dense Motif Classes"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 230
-claim_refs = []
-
-[[atom]]
-id = "EQA-0261"
-expression = "1. **Expander property**: gap_ratio = lambda_2/lambda_max > c for some"
-relation_operator = "="
-lhs_expression = "1. **Expander property**: gap_ratio"
-rhs_expression = "lambda_2/lambda_max > c for some"
-equation_kind = "inequality_or_constraint"
-extraction_kind = "equation_like_line"
-symbol_names = ["Expander", "c", "for", "gap_ratio", "lambda_2", "lambda_max", "property", "some"]
-numeric_constants = ["1"]
-domain_hint = "general_relativity"
-section_title = "Definition"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 243
-claim_refs = []
-
-[[atom]]
-id = "EQA-0262"
-expression = "the Laplacian perspective), yielding gap_ratio ~ (n-2)/n -> 1 as n -> inf."
-relation_operator = "->"
-lhs_expression = "the Laplacian perspective), yielding gap_ratio ~ (n-2)/n"
-rhs_expression = "1 as n -> inf."
-equation_kind = "mapping_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["Laplacian", "as", "gap_ratio", "inf", "n", "perspective", "the", "yielding"]
-numeric_constants = ["1", "2"]
-domain_hint = "general_relativity"
-section_title = "Ramanujan Analogy"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 276
-claim_refs = []
-
-[[atom]]
-id = "EQA-0263"
+id = "EQA-0290"
 expression = "The Immirzi ceiling (gamma_max = 0.12738) selects no branch: it is the"
 relation_operator = "="
 lhs_expression = "The Immirzi ceiling (gamma_max"
@@ -5000,30 +5513,30 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 295
+source_line = 315
 claim_refs = []
 
 [[atom]]
-id = "EQA-0264"
-expression = "Proof: direct computation on the Laplacian matrix L = D - A."
+id = "EQA-0291"
+expression = "1. **K_{2,2,...,2} spectrum theorem**: with k parts, the Laplacian L = D - A has"
 relation_operator = "="
-lhs_expression = "Proof: direct computation on the Laplacian matrix L"
-rhs_expression = "D - A."
+lhs_expression = "1. **K_{2,2,...,2} spectrum theorem**: with k parts, the Laplacian L"
+rhs_expression = "D - A has"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["A", "D", "L", "Laplacian", "Proof", "computation", "direct", "matrix", "on", "the"]
-numeric_constants = []
+symbol_names = ["A", "D", "K_", "L", "Laplacian", "has", "k", "parts", "spectrum", "the", "theorem", "with"]
+numeric_constants = ["1", "2"]
 domain_hint = "general_relativity"
 section_title = "10. Formal Verification Targets (Rocq)"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 334
+source_line = 351
 claim_refs = []
 
 [[atom]]
-id = "EQA-0265"
+id = "EQA-0292"
 expression = "2. **Orthoplex diameter theorem**: diam(K_{2,...,2}) = 2 for k >= 2."
 relation_operator = ">="
 lhs_expression = "2. **Orthoplex diameter theorem**: diam(K_{2,...,2}) = 2 for k"
@@ -5038,49 +5551,30 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 336
+source_line = 354
 claim_refs = []
 
 [[atom]]
-id = "EQA-0266"
-expression = "3. **Expander gap bound**: For K_{2,...,2} with k parts, gap_ratio ="
-relation_operator = "="
-lhs_expression = "3. **Expander gap bound**: For K_{2,...,2} with k parts, gap_ratio"
-rhs_expression = ""
-equation_kind = "algebraic_relation"
+id = "EQA-0293"
+expression = "one axis (n = 4m + 2, m >= 2). The recursion and the half-degree rule of"
+relation_operator = ">="
+lhs_expression = "one axis (n = 4m + 2, m"
+rhs_expression = "2). The recursion and the half-degree rule of"
+equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["Expander", "For", "K_", "bound", "gap", "gap_ratio", "k", "parts", "with"]
-numeric_constants = ["2", "3"]
+symbol_names = ["The", "and", "axis", "degree", "half", "m", "n", "of", "one", "recursion", "rule", "the"]
+numeric_constants = ["2"]
 domain_hint = "general_relativity"
 section_title = "10. Formal Verification Targets (Rocq)"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 339
+source_line = 358
 claim_refs = []
 
 [[atom]]
-id = "EQA-0267"
-expression = "(2k-2)/(2k-2) = 1 (trivially maximal for the connected Laplacian)."
-relation_operator = "="
-lhs_expression = "(2k-2)/(2k-2)"
-rhs_expression = "1 (trivially maximal for the connected Laplacian)."
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["Laplacian", "connected", "for", "maximal", "the", "trivially"]
-numeric_constants = ["1", "2"]
-domain_hint = "general_relativity"
-section_title = "10. Formal Verification Targets (Rocq)"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 340
-claim_refs = []
-
-[[atom]]
-id = "EQA-0268"
+id = "EQA-0294"
 expression = "4. **Immirzi ceiling**: gamma_max = ln(2)/(pi*sqrt(3)). Proof: calculus"
 relation_operator = "="
 lhs_expression = "4. **Immirzi ceiling**: gamma_max"
@@ -5095,11 +5589,11 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 343
+source_line = 361
 claim_refs = []
 
 [[atom]]
-id = "EQA-0269"
+id = "EQA-0295"
 expression = "maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p=1/2."
 relation_operator = "="
 lhs_expression = "maximum of -[p*ln(p)+(1-p)*ln(1-p)]/(pi*sqrt(3)) at p"
@@ -5114,135 +5608,59 @@ source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 344
+source_line = 362
 claim_refs = []
 
 [[atom]]
-id = "EQA-0270"
-expression = "The dark energy equation of state w(z) = -1 + beta * d_s(t(z)) has been"
+id = "EQA-0296"
+expression = "Five properties of the formula w(z) = -1 + beta * d_s(t(z)) are"
 relation_operator = "="
-lhs_expression = "The dark energy equation of state w(z)"
-rhs_expression = "-1 + beta * d_s(t(z)) has been"
+lhs_expression = "Five properties of the formula w(z)"
+rhs_expression = "-1 + beta * d_s(t(z)) are"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["The", "been", "beta", "d_s", "dark", "energy", "equation", "has", "of", "state", "t", "w", "z"]
+symbol_names = ["Five", "are", "beta", "d_s", "formula", "of", "properties", "t", "the", "w", "z"]
 numeric_constants = ["1"]
 domain_hint = "general_relativity"
-section_title = "11.2 Thawing EOS Verification (C-932)"
+section_title = "11.2 Properties of the Thawing Formula (C-932, refuted as a model)"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 374
+source_line = 394
 claim_refs = []
 
 [[atom]]
-id = "EQA-0271"
-expression = "With fixed beta = 1.0 (pure spectral dimension contribution), the 4-parameter"
+id = "EQA-0297"
+expression = "A fit with beta = 1.0 and four free parameters (omega_m, h0, alpha, t_0) to 1638 data"
 relation_operator = "="
-lhs_expression = "With fixed beta"
-rhs_expression = "1.0 (pure spectral dimension contribution), the 4-parameter"
+lhs_expression = "A fit with beta"
+rhs_expression = "1.0 and four free parameters (omega_m, h0, alpha, t_0) to 1638 data"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["With", "beta", "contribution", "dimension", "fixed", "parameter", "pure", "spectral", "the"]
-numeric_constants = ["1.0", "4"]
+symbol_names = ["A", "alpha", "and", "beta", "data", "fit", "four", "free", "h0", "omega_m", "parameters", "t_0", "to", "with"]
+numeric_constants = ["1.0", "1638"]
 domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
+section_title = "11.3 Observational Result: Refuted"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
 source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 392
+source_line = 410
 claim_refs = []
 
 [[atom]]
-id = "EQA-0272"
-expression = "Orthoplex chi2 = 749.01, LCDM chi2 = 767.39"
+id = "EQA-0298"
+expression = "points gave chi2 = 749.01 against 767.39 for LCDM, so delta-BIC = -3.58, and a free"
 relation_operator = "="
-lhs_expression = "Orthoplex chi2"
-rhs_expression = "749.01, LCDM chi2 = 767.39"
+lhs_expression = "points gave chi2"
+rhs_expression = "749.01 against 767.39 for LCDM, so delta-BIC = -3.58, and a free"
 equation_kind = "algebraic_relation"
 extraction_kind = "equation_like_line"
-symbol_names = ["LCDM", "Orthoplex", "chi2"]
-numeric_constants = ["749.01", "767.39"]
+symbol_names = ["BIC", "LCDM", "a", "against", "and", "chi2", "delta", "for", "free", "gave", "points", "so"]
+numeric_constants = ["3.58", "749.01", "767.39"]
 domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 405
-claim_refs = []
-
-[[atom]]
-id = "EQA-0273"
-expression = "delta-AIC = -14.38 (strong AIC preference for orthoplex)"
-relation_operator = "="
-lhs_expression = "delta-AIC"
-rhs_expression = "-14.38 (strong AIC preference for orthoplex)"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["AIC", "delta", "for", "orthoplex", "preference", "strong"]
-numeric_constants = ["14.38"]
-domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 406
-claim_refs = []
-
-[[atom]]
-id = "EQA-0274"
-expression = "delta-BIC = -3.58 (positive Kass-Raftery evidence for orthoplex)"
-relation_operator = "="
-lhs_expression = "delta-BIC"
-rhs_expression = "-3.58 (positive Kass-Raftery evidence for orthoplex)"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["BIC", "Kass", "Raftery", "delta", "evidence", "for", "orthoplex", "positive"]
-numeric_constants = ["3.58"]
-domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 407
-claim_refs = []
-
-[[atom]]
-id = "EQA-0275"
-expression = "w(0) = -0.663, w(2) = -0.9999 (thawing quintessence-like profile)"
-relation_operator = "="
-lhs_expression = "w(0)"
-rhs_expression = "-0.663, w(2) = -0.9999 (thawing quintessence-like profile)"
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["like", "profile", "quintessence", "thawing", "w"]
-numeric_constants = ["0", "0.663", "0.9999", "2"]
-domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
-source_uid = "RN-036"
-source_group = "research_narrative"
-source_registry = "registry/research_narratives.toml"
-source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
-source_line = 408
-claim_refs = []
-
-[[atom]]
-id = "EQA-0276"
-expression = "5-parameter version (which yields delta-BIC = +3.82, weakly favoring LCDM)."
-relation_operator = "="
-lhs_expression = "5-parameter version (which yields delta-BIC"
-rhs_expression = "+3.82, weakly favoring LCDM)."
-equation_kind = "algebraic_relation"
-extraction_kind = "equation_like_line"
-symbol_names = ["BIC", "LCDM", "delta", "favoring", "parameter", "version", "weakly", "which", "yields"]
-numeric_constants = ["3.82", "5"]
-domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
+section_title = "11.3 Observational Result: Refuted"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
@@ -5251,17 +5669,17 @@ source_line = 411
 claim_refs = []
 
 [[atom]]
-id = "EQA-0277"
-expression = "The physical motivation: beta = 1.0 means the spectral dimension d_s(t)"
+id = "EQA-0299"
+expression = "beta gave delta-BIC = +3.82. The rule fixed before the test counts delta-BIC > +10"
 relation_operator = "="
-lhs_expression = "The physical motivation: beta"
-rhs_expression = "1.0 means the spectral dimension d_s(t)"
-equation_kind = "algebraic_relation"
+lhs_expression = "beta gave delta-BIC"
+rhs_expression = "+3.82. The rule fixed before the test counts delta-BIC > +10"
+equation_kind = "inequality_or_constraint"
 extraction_kind = "equation_like_line"
-symbol_names = ["The", "beta", "d_s", "dimension", "means", "motivation", "physical", "spectral", "t", "the"]
-numeric_constants = ["1.0"]
+symbol_names = ["BIC", "The", "before", "beta", "counts", "delta", "fixed", "gave", "rule", "test", "the"]
+numeric_constants = ["10", "3.82"]
 domain_hint = "general_relativity"
-section_title = "11.3 Observational Result"
+section_title = "11.3 Observational Result: Refuted"
 source_uid = "RN-036"
 source_group = "research_narrative"
 source_registry = "registry/research_narratives.toml"
@@ -5270,7 +5688,64 @@ source_line = 412
 claim_refs = []
 
 [[atom]]
-id = "EQA-0278"
+id = "EQA-0300"
+expression = "against the model. The later test against Pantheon+ gave delta-BIC = +705, and the"
+relation_operator = "="
+lhs_expression = "against the model. The later test against Pantheon+ gave delta-BIC"
+rhs_expression = "+705, and the"
+equation_kind = "algebraic_relation"
+extraction_kind = "equation_like_line"
+symbol_names = ["BIC", "Pantheon", "The", "against", "and", "delta", "gave", "later", "model", "test", "the"]
+numeric_constants = ["705"]
+domain_hint = "general_relativity"
+section_title = "11.3 Observational Result: Refuted"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 413
+claim_refs = []
+
+[[atom]]
+id = "EQA-0301"
+expression = "The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s >= 0 gives"
+relation_operator = ">="
+lhs_expression = "The Rocq theorems hold for the formulas: P(t) > 0 keeps d_s defined, d_s"
+rhs_expression = "0 gives"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["P", "Rocq", "The", "d_s", "defined", "for", "formulas", "gives", "hold", "keeps", "t", "the", "theorems"]
+numeric_constants = ["0"]
+domain_hint = "general_relativity"
+section_title = "11.4 What the Proofs Carry"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 418
+claim_refs = []
+
+[[atom]]
+id = "EQA-0302"
+expression = "w >= -1, and beta = 0 or d_s = 0 gives w = -1. They state nothing on whether dark"
+relation_operator = ">="
+lhs_expression = "w"
+rhs_expression = "-1, and beta = 0 or d_s = 0 gives w = -1. They state nothing on whether dark"
+equation_kind = "inequality_or_constraint"
+extraction_kind = "equation_like_line"
+symbol_names = ["They", "and", "beta", "d_s", "dark", "gives", "nothing", "on", "or", "state", "w", "whether"]
+numeric_constants = ["0", "1"]
+domain_hint = "general_relativity"
+section_title = "11.4 What the Proofs Carry"
+source_uid = "RN-036"
+source_group = "research_narrative"
+source_registry = "registry/research_narratives.toml"
+source_path = "docs/theory/cayley_dickson_integrable_expanders.md"
+source_line = 419
+claim_refs = []
+
+[[atom]]
+id = "EQA-0303"
 expression = "The DM-baryon cross-section `sigma_chi_b = 1e-42 cm^2` in `dm_force.rs` is a"
 relation_operator = "="
 lhs_expression = "The DM-baryon cross-section `sigma_chi_b"
@@ -5289,7 +5764,7 @@ source_line = 64
 claim_refs = []
 
 [[atom]]
-id = "EQA-0279"
+id = "EQA-0304"
 expression = "`ChaCha8Rng` with seed=42 produces a ~3-sigma low outlier in spin tomography"
 relation_operator = "="
 lhs_expression = "`ChaCha8Rng` with seed"
@@ -5308,7 +5783,7 @@ source_line = 74
 claim_refs = []
 
 [[atom]]
-id = "EQA-0280"
+id = "EQA-0305"
 expression = "v_circ(r) = v_nfw(r) * sqrt(1 + alpha_zd * SUM_{n=1}^{7} a_n * cos(k_n*r + phi_n) * exp(-r/r_s))"
 relation_operator = "="
 lhs_expression = "v_circ(r)"
@@ -5327,7 +5802,7 @@ source_line = 110
 claim_refs = []
 
 [[atom]]
-id = "EQA-0281"
+id = "EQA-0306"
 expression = "k_n = 2*pi*n / (7 * r_s) -- box-kite wavenumber"
 relation_operator = "="
 lhs_expression = "k_n"
@@ -5346,7 +5821,7 @@ source_line = 113
 claim_refs = []
 
 [[atom]]
-id = "EQA-0282"
+id = "EQA-0307"
 expression = "a_n = (42/84) * (1/n) -- amplitude from assessor fraction with 1/n falloff"
 relation_operator = "="
 lhs_expression = "a_n"
@@ -5365,7 +5840,7 @@ source_line = 114
 claim_refs = []
 
 [[atom]]
-id = "EQA-0283"
+id = "EQA-0308"
 expression = "phi_n = 2*pi*n / 7 -- strut-derived phase offset"
 relation_operator = "="
 lhs_expression = "phi_n"
@@ -5384,7 +5859,7 @@ source_line = 115
 claim_refs = []
 
 [[atom]]
-id = "EQA-0284"
+id = "EQA-0309"
 expression = "alpha_zd -- forcing strength (0 = standard NFW, typical 0.001-0.1)"
 relation_operator = "="
 lhs_expression = "alpha_zd -- forcing strength (0"
@@ -5403,7 +5878,7 @@ source_line = 116
 claim_refs = []
 
 [[atom]]
-id = "EQA-0285"
+id = "EQA-0310"
 expression = "At alpha_zd = 0, standard NFW is recovered **exactly**."
 relation_operator = "="
 lhs_expression = "At alpha_zd"
@@ -5422,7 +5897,7 @@ source_line = 118
 claim_refs = []
 
 [[atom]]
-id = "EQA-0286"
+id = "EQA-0311"
 expression = "gains a `halo_n_modes` field (default 7). At alpha_zd=0, the force field is"
 relation_operator = "="
 lhs_expression = "gains a `halo_n_modes` field (default 7). At alpha_zd"
@@ -5441,7 +5916,7 @@ source_line = 126
 claim_refs = []
 
 [[atom]]
-id = "EQA-0287"
+id = "EQA-0312"
 expression = "unchanged (modulation factor = 1.0 everywhere)."
 relation_operator = "="
 lhs_expression = "unchanged (modulation factor"
@@ -5460,7 +5935,7 @@ source_line = 127
 claim_refs = []
 
 [[atom]]
-id = "EQA-0288"
+id = "EQA-0313"
 expression = "wavenumbers k_n = 2*pi*n / (7 * r_s), it provides evidence for D=16 zero-divisor"
 relation_operator = "="
 lhs_expression = "wavenumbers k_n"
@@ -5479,7 +5954,7 @@ source_line = 135
 claim_refs = []
 
 [[atom]]
-id = "EQA-0289"
+id = "EQA-0314"
 expression = "The doubling construction R -> C -> H -> O -> S -> P -> ... generates a tower of increasingly pathological algebras. Each level loses an algebraic property:"
 relation_operator = "->"
 lhs_expression = "The doubling construction R"
@@ -5498,7 +5973,7 @@ source_line = 22
 claim_refs = []
 
 [[atom]]
-id = "EQA-0290"
+id = "EQA-0315"
 expression = "The zero-divisor graph has exactly dim/2 - 1 _missing_ edges; edge count = (dim^2 - 6*dim + 8)/2; defect density -> 1 - 2/dim (C-1141)."
 relation_operator = "->"
 lhs_expression = "The zero-divisor graph has exactly dim/2 - 1 _missing_ edges; edge count = (dim^2 - 6*dim + 8)/2; defect density"
@@ -5517,7 +5992,7 @@ source_line = 46
 claim_refs = ["C-1141"]
 
 [[atom]]
-id = "EQA-0291"
+id = "EQA-0316"
 expression = "Quantised gap theorem: for every involution pair (i, i \\oplus half), ||[e_i, e_k, e_{i\\oplushalf}]||^2 = 4 exactly (C-1137 dim=16, C-1140 dim=32)."
 relation_operator = "="
 lhs_expression = "Quantised gap theorem: for every involution pair (i, i \\oplus half), ||[e_i, e_k, e_{i\\oplushalf}]||^2"
@@ -5536,7 +6011,7 @@ source_line = 47
 claim_refs = ["C-1137", "C-1140"]
 
 [[atom]]
-id = "EQA-0292"
+id = "EQA-0317"
 expression = "F(\\theta) = F(0) * exp(-H * sin \\theta)"
 relation_operator = "="
 lhs_expression = "F(\\theta)"
@@ -5555,7 +6030,7 @@ source_line = 55
 claim_refs = []
 
 [[atom]]
-id = "EQA-0293"
+id = "EQA-0318"
 expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta=0) to Euclidean (\\theta=\\pi/2) time suppresses non-associativity-induced friction monotonically."
 relation_operator = "="
 lhs_expression = "holds for Wick angle \\theta ∈ [0, \\pi/2] and friction H > 0. Rotating from Lorentzian (\\theta"
@@ -5574,7 +6049,7 @@ source_line = 57
 claim_refs = []
 
 [[atom]]
-id = "EQA-0294"
+id = "EQA-0319"
 expression = "a = (4 - D_f) * v^2 / (2r)"
 relation_operator = "="
 lhs_expression = "a"
@@ -5593,7 +6068,7 @@ source_line = 143
 claim_refs = []
 
 [[atom]]
-id = "EQA-0295"
+id = "EQA-0320"
 expression = "1. The sedenion algebra undergoes a sharp algebraic phase transition at dim=16 with quantised gap ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4."
 relation_operator = "="
 lhs_expression = "1. The sedenion algebra undergoes a sharp algebraic phase transition at dim"
@@ -5612,7 +6087,7 @@ source_line = 199
 claim_refs = []
 
 [[atom]]
-id = "EQA-0296"
+id = "EQA-0321"
 expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions ≥ 16. Testable by extending Rocq proofs or `phase_transition_crucible` benchmarks to dims 64/128/256."
 relation_operator = ">="
 lhs_expression = "1. **Gap universality:** ||[e_i,e_k,e_{i\\oplushalf}]||^2 = 4 holds at all CD dimensions"
@@ -5631,7 +6106,7 @@ source_line = 208
 claim_refs = []
 
 [[atom]]
-id = "EQA-0297"
+id = "EQA-0322"
 expression = "The default crate is `gororoba_algebra`. Override with `CRATE=<name>`, e.g."
 relation_operator = "="
 lhs_expression = "The default crate is `gororoba_algebra`. Override with `CRATE"
@@ -5650,7 +6125,7 @@ source_line = 172
 claim_refs = []
 
 [[atom]]
-id = "EQA-0298"
+id = "EQA-0323"
 expression = "`make modules-tree CRATE=cd_kernel`."
 relation_operator = "="
 lhs_expression = "`make modules-tree CRATE"
@@ -5669,7 +6144,7 @@ source_line = 173
 claim_refs = []
 
 [[atom]]
-id = "EQA-0299"
+id = "EQA-0324"
 expression = "\\epsilon = C_2(26) / |\\Delta+(F4)| = 6/24 = 1/4 exactly."
 relation_operator = "="
 lhs_expression = "\\epsilon"
@@ -5688,7 +6163,7 @@ source_line = 39
 claim_refs = []
 
 [[atom]]
-id = "EQA-0300"
+id = "EQA-0325"
 expression = "This is a pure algebraic identity. It was proposed as structurally related to the Barbero-Immirzi parameter \\gamma ~= 0.2375 (loop quantum gravity) and the Gauss-Bonnet coupling constant 4\\lambda_GB."
 relation_operator = "="
 lhs_expression = "This is a pure algebraic identity. It was proposed as structurally related to the Barbero-Immirzi parameter \\gamma ~"
@@ -5707,7 +6182,7 @@ source_line = 41
 claim_refs = []
 
 [[atom]]
-id = "EQA-0301"
+id = "EQA-0326"
 expression = "The three quantities are numerically close (\\gamma ~= 0.2375, \\epsilon = 0.25, 4\\lambda_GB ~= 0.22-0.27) but the equality is not universal. A dedicated numerical coincidence audit established that:"
 relation_operator = "="
 lhs_expression = "The three quantities are numerically close (\\gamma ~"
@@ -5726,7 +6201,7 @@ source_line = 73
 claim_refs = []
 
 [[atom]]
-id = "EQA-0302"
+id = "EQA-0327"
 expression = "The qualitative D_s -> 2 short-scale limit is reproduced by the discrete model. This is not a prediction -- it confirms that the toy model is qualitatively consistent with the literature. The spectral dimension runs as:"
 relation_operator = "->"
 lhs_expression = "The qualitative D_s"
@@ -5745,7 +6220,7 @@ source_line = 105
 claim_refs = []
 
 [[atom]]
-id = "EQA-0303"
+id = "EQA-0328"
 expression = "D_s(t) ~= 4 / (1 + a*t^\\beta)"
 relation_operator = "="
 lhs_expression = "D_s(t) ~"
@@ -5764,7 +6239,7 @@ source_line = 107
 claim_refs = []
 
 [[atom]]
-id = "EQA-0304"
+id = "EQA-0329"
 expression = "2. **Dynamical mechanism for w_0:** The equation of state w_0 = -5/6 requires a Lagrangian whose stress-energy tensor gives this value. No such Lagrangian based on F4 twist sectors has been constructed."
 relation_operator = "="
 lhs_expression = "2. **Dynamical mechanism for w_0:** The equation of state w_0"
@@ -5783,7 +6258,7 @@ source_line = 156
 claim_refs = []
 
 [[atom]]
-id = "EQA-0305"
+id = "EQA-0330"
 expression = "3. **Barbero-Immirzi from first principles:** The LQG value \\gamma ~= 0.2375 should be derived from a computation in the exceptional framework, not inferred from proximity to 1/4."
 relation_operator = "="
 lhs_expression = "3. **Barbero-Immirzi from first principles:** The LQG value \\gamma ~"
@@ -5802,7 +6277,7 @@ source_line = 157
 claim_refs = []
 
 [[atom]]
-id = "EQA-0306"
+id = "EQA-0331"
 expression = "dP/dr = -(\\rho + P)(M + 4\\pir^3P) / (r(r - 2M))"
 relation_operator = "="
 lhs_expression = "dP/dr"
@@ -5821,7 +6296,7 @@ source_line = 23
 claim_refs = []
 
 [[atom]]
-id = "EQA-0307"
+id = "EQA-0332"
 expression = "[a, b, c] = (a*b)*c - a*(b*c)"
 relation_operator = "="
 lhs_expression = "[a, b, c]"
@@ -5840,7 +6315,7 @@ source_line = 35
 claim_refs = []
 
 [[atom]]
-id = "EQA-0308"
+id = "EQA-0333"
 expression = "\\Delta_coherence = ||[Φ, \\partial_r Φ, Φ]||^2"
 relation_operator = "="
 lhs_expression = "\\Delta_coherence"
@@ -5859,7 +6334,7 @@ source_line = 39
 claim_refs = []
 
 [[atom]]
-id = "EQA-0309"
+id = "EQA-0334"
 expression = "Gravastar compactness C = 2M/R ∈ [0.1, 0.9]"
 relation_operator = "="
 lhs_expression = "Gravastar compactness C"
@@ -5878,7 +6353,7 @@ source_line = 49
 claim_refs = []
 
 [[atom]]
-id = "EQA-0310"
+id = "EQA-0335"
 expression = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim=16 (Hurwitz theorem, C-031):"
 relation_operator = "="
 lhs_expression = "Sedenion algebra is not representable as operators on a Hilbert space. The norm composition property fails at dim"
@@ -5897,7 +6372,7 @@ source_line = 65
 claim_refs = ["C-031"]
 
 [[atom]]
-id = "EQA-0311"
+id = "EQA-0336"
 expression = "The gravastar-sedenion match occurs precisely at D_eff = -1.5, the same value that appears in the negative dimension dark energy model (C-012, Refuted). The coincidence is structural:"
 relation_operator = "="
 lhs_expression = "The gravastar-sedenion match occurs precisely at D_eff"
@@ -5916,7 +6391,7 @@ source_line = 97
 claim_refs = ["C-012"]
 
 [[atom]]
-id = "EQA-0312"
+id = "EQA-0337"
 expression = "The negative dimension model D_eff = -1.5 was refuted by cosmological data (it gives incorrect w_0, n_s, H_0 values)."
 relation_operator = "="
 lhs_expression = "The negative dimension model D_eff"
@@ -5935,7 +6410,7 @@ source_line = 99
 claim_refs = []
 
 [[atom]]
-id = "EQA-0313"
+id = "EQA-0338"
 expression = "The sedenion coherence-failure term at D_eff = -1.5 matches gravastar core pressures."
 relation_operator = "="
 lhs_expression = "The sedenion coherence-failure term at D_eff"
@@ -5954,7 +6429,7 @@ source_line = 100
 claim_refs = []
 
 [[atom]]
-id = "EQA-0314"
+id = "EQA-0339"
 expression = "[x] Quantised gap theorem at dim=16 and dim=32 (C-1137, C-1140)"
 relation_operator = "="
 lhs_expression = "[x] Quantised gap theorem at dim"
@@ -5973,7 +6448,7 @@ source_line = 25
 claim_refs = ["C-1137", "C-1140"]
 
 [[atom]]
-id = "EQA-0315"
+id = "EQA-0340"
 expression = "C-952 established \\alpha_chingon = universal; need PSL(2,7) spin-decomposition"
 relation_operator = "="
 lhs_expression = "C-952 established \\alpha_chingon"
@@ -5992,7 +6467,7 @@ source_line = 58
 claim_refs = ["C-952"]
 
 [[atom]]
-id = "EQA-0316"
+id = "EQA-0341"
 expression = "Key deliverable: phonon spectrum entropy comparison between dim=8 and dim=16 lattice"
 relation_operator = "="
 lhs_expression = "Key deliverable: phonon spectrum entropy comparison between dim"
@@ -6011,7 +6486,7 @@ source_line = 71
 claim_refs = []
 
 [[atom]]
-id = "EQA-0317"
+id = "EQA-0342"
 expression = "E-166 recovered D_f = 2.732 ± 0.034 from LBM galaxy simulations"
 relation_operator = "="
 lhs_expression = "E-166 recovered D_f"
@@ -6030,7 +6505,7 @@ source_line = 77
 claim_refs = []
 
 [[atom]]
-id = "EQA-0318"
+id = "EQA-0343"
 expression = "Rocq spot-checks planned for dim=64, dim=128, dim=256"
 relation_operator = "="
 lhs_expression = "Rocq spot-checks planned for dim"
