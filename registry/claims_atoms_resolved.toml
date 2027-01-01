@@ -13025,12 +13025,12 @@ cross_refs = []
 [[atom]]
 id = "CLA-1129"
 claim_id = "C-432"
-statement = "The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for spins 0.1 to 0.99. Seen from the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a. The ray-traced shadow at spin 0 has the area pi 27 M^2 within 15 percent, and at spin 0.9 more than two thirds of it lie on the retrograde side. Other inclinations are not covered."
+statement = "The critical impact parameters of kerr.rs make the radial potential and its derivative vanish at the photon orbit for four spins from 0.1 to 0.99. The metric keeps a traced photon null off the equator at energies 1 and 2. The curve and the traced rays give one shadow at spin 0.9 and 45 degrees, within a quarter of a pixel of 0.4 M. From the equator, the shadow at spin 0.001 is a circle of radius sqrt(27) M within 1e-5, moved by 2a."
 status_token = "VERIFIED"
 status_detail = "Verified"
 hypothesis_class = "verified_claim"
 last_verified = "2026-02-04"
-where_stated = "`crates/gr_core/src/kerr.rs` (test_impact_parameters_give_a_double_root, test_shadow_boundary_from_small_to_high_spin, test_photon_orbit_schwarzschild, test_shadow_ray_traced_schwarzschild, test_shadow_ray_traced_kerr_asymmetric)"
+where_stated = "`crates/gr_core/src/kerr.rs` (test_impact_parameters_give_a_double_root, test_photon_off_the_equator_stays_null, test_shadow_agrees_with_rays_at_45_degrees, test_rays_and_shadow_at_the_axis, test_shadow_boundary_from_small_to_high_spin, test_shadow_ray_traced_schwarzschild)"
 verification_rule = ""
 where_stated_refs = ["crates/gr_core/src/kerr.rs", "kerr.rs"]
 verification_refs = []
