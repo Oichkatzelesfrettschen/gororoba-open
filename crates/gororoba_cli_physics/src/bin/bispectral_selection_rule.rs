@@ -75,9 +75,7 @@ fn load_stacked_csv(path: &std::path::Path) -> anyhow::Result<(Vec<f64>, Vec<f64
     for result in rdr.records() {
         let rec = result?;
         x_grid.push(csv_field(&rec, x_idx).map_err(anyhow::Error::msg)?);
-        delta.push(
-            csv_field(&rec, delta_idx).map_err(anyhow::Error::msg)?,
-        );
+        delta.push(csv_field(&rec, delta_idx).map_err(anyhow::Error::msg)?);
         n_contrib.push(csv_field(&rec, n_idx).map_err(anyhow::Error::msg)?);
     }
 
