@@ -49,7 +49,7 @@
 //! Permutation-tested hypotheses with Benjamini-Hochberg FDR correction.
 //!
 //! **Examples:**
-//! - Ultrametric hierarchy fingerprint across 9 catalogs (I-011, I-013)
+//! - Ultrametric fraction across 9 catalogs against shuffled columns (I-011)
 //! - GWTC-3 mass distribution multimodality (E-008)
 //! - Temporal cascade analysis for FRB repeaters (C-438)
 //!

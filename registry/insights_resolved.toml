@@ -74,6 +74,7 @@ date = "2026-02-07"
 id = "I-011"
 sprint = 7
 status = "verified"
+status_note = "The 82 tests reject independent columns, and the CHIME rows come from repeated sources. Against a null that keeps structure wider than a small blur none of 192 subsets is significant. See data/output/audit/claims-without-tests/README.txt."
 summary = "10M triples x 1000 permutations x RTX 4070 Ti via cudarc 0.19. 82/472 tests significant at BH-FDR<0.05 across 7/9 catalogs. Hipparcos: 48/114 (galactic hierarchy), CHIME/FRB: 8/8 (ALL subsets), GWOSC GW: 4/66 (chirp_mass+q). Supersedes I-008 (5K subsampling bias)."
 title = "GPU Ultrametric Sweep (9 catalogs)"
 
@@ -99,6 +100,7 @@ date = "2026-02-07"
 id = "I-013"
 sprint = 7
 status = "verified"
+status_note = "The fraction over shuffled columns is no fingerprint of hierarchy: y = |x| + noise, which has none, is rejected in 58 of 60 trials. The CHIME excess comes from repeated sources. See data/output/audit/claims-without-tests/README.txt."
 summary = "Ultrametric fraction test is a genuine hierarchy fingerprint: catalogs with known hierarchical structure (Hipparcos proper motions, CHIME DM) show strong signal, while isotropic catalogs (Fermi GBM GRBs) show no signal. The test discriminates physical hierarchy from noise."
 title = "The Hierarchy Fingerprint Theorem"
 

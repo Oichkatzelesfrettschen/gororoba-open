@@ -353,10 +353,12 @@ fn main() {
     let dm_pass = dm_result.p_value < 0.05;
 
     if frb_pass || combined_pass {
-        eprintln!("C-437: PASS -- multi-attribute space shows ultrametric structure");
+        eprintln!(
+            "Two or more attributes exceed shuffled columns, as any dependence between them does"
+        );
     } else if dm_pass {
-        eprintln!("C-437: MARGINAL -- DM-only shows signal but multi-attribute does not");
+        eprintln!("The dispersion measure alone exceeds its null; the attributes together do not");
     } else {
-        eprintln!("C-437: FAIL -- no ultrametric signal in multi-attribute space");
+        eprintln!("No set of attributes exceeds its null");
     }
 }

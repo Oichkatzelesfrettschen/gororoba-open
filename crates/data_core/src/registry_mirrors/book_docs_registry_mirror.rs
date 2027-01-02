@@ -136,8 +136,8 @@
 //! - Source markdown: `docs/book/src/experiments/e002.md`
 //! - Section: `experiments`
 //! - Slug: `docs_book_src_experiments_e002`
-//! - Line count: 61
-//! - Claim refs (6): C-071, C-436, C-440, C-441, C-444, C-449
+//! - Line count: 63
+//! - Claim refs (7): C-071, C-436, C-437, C-440, C-441, C-444, C-449
 //!
 //! ### BOOK-012: E-003: Real Cosmological Fit (Pantheon+ / DESI BAO)
 //!

@@ -38,13 +38,12 @@ use stats_core::ultrametric::{
     baire::{
         AttributeSpec, BaireEncoder, BaireTestResult, euclidean_distance_matrix,
         euclidean_ultrametric_test, matrix_free_tolerance_curve, matrix_free_ultrametric_test,
+        normalize_data_column_major,
     },
     benjamini_hochberg,
+    copula::{CopulaNull, NullComparison, compare_with_null, reference_bandwidth},
     dendrogram::multi_linkage_test,
 };
-// normalize_data_column_major and the GPU engine are only used in the GPU path.
-#[cfg(feature = "gpu")]
-use stats_core::ultrametric::baire::normalize_data_column_major;
 // GPU types are only available when the `gpu` feature (and therefore stats_core/gpu) is compiled in.
 #[cfg(feature = "gpu")]
 use stats_core::ultrametric::gpu::{GpuUltrametricEngine, to_f32_column_major};
@@ -109,6 +108,12 @@ struct Args {
     /// the repeats.
     #[arg(long, conflicts_with = "explore")]
     distinct_rows: bool,
+
+    /// Compare every attribute subset with three nulls on the CPU: shuffled columns, a Gaussian copula, and the normal
+    /// scores of the data blurred at a quarter of the reference bandwidth. The last one keeps structure wider
+    /// than the blur: narrow groups and thin curves exceed it, and a hierarchy of overlapping groups seldom does.
+    #[arg(long, conflicts_with_all = ["explore", "json", "distinct_rows", "catalog_cube_json"])]
+    dependence_nulls: bool,
 
     /// Disable GPU acceleration (force CPU-only mode).
     #[arg(long)]
@@ -473,14 +478,22 @@ fn load_chime_frb(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
     if !path.exists() {
         return None;
     }
-    let events = data_core::catalogs::chime::parse_chime_csv(&path).ok()?;
+    let events = data_core::catalogs::chime::parse_chime_csv_with_required_columns(
+        &path,
+        &["tns_name", "repeater_name"],
+    )
+    .expect("a burst table with the names of its sources");
     // The bursts of a repeater share its position and nearly its dispersion measure, and the sub-bursts of an event share
     // both, so each source gives its first complete row. Repeated rows alone raise the fraction above that of shuffled
     // columns.
+    assert!(
+        events.iter().all(|e| !e.tns_name.trim().is_empty()),
+        "a burst without a name"
+    );
     let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for e in &events {
-        if e.bonsai_dm.is_nan() || e.gl.is_nan() || e.gb.is_nan() {
+        if ![e.bonsai_dm, e.gl, e.gb].iter().all(|v| v.is_finite()) {
             continue;
         }
         if e.bonsai_dm <= 0.0 {
@@ -652,12 +665,15 @@ fn load_pantheon(dir: &Path) -> Option<(Vec<Vec<f64>>, Vec<AttributeSpec>)> {
         return None;
     }
     let sne = data_core::catalogs::pantheon::parse_pantheon_dat(&path).ok()?;
+    // The light curves of one supernova from several surveys are rows of their own; the first complete one stands.
+    let mut seen = std::collections::HashSet::new();
     let mut rows = Vec::new();
     for s in &sne {
-        if s.z_cmb.is_nan() || s.mu.is_nan() || s.x1.is_nan() || s.c.is_nan() {
+        if ![s.z_cmb, s.mu, s.x1, s.c].iter().all(|v| v.is_finite()) {
             continue;
         }
-        if s.z_cmb < 0.01 {
+        assert!(!s.cid.trim().is_empty(), "a supernova without a name");
+        if s.z_cmb < 0.01 || !seen.insert(s.cid.trim()) {
             continue;
         }
         rows.push(vec![s.z_cmb, s.mu, s.x1, s.c]);
@@ -1181,7 +1197,9 @@ fn main() {
         ("Hipparcos Stars", Box::new(load_hipparcos)),
     ];
 
-    if args.explore {
+    if args.dependence_nulls {
+        run_dependence_nulls(&args, n_triples, dir, &loaders);
+    } else if args.explore {
         run_exploration(
             &args,
             n_triples,
@@ -1260,6 +1278,77 @@ fn run_standard(
     }
 
     write_csv(&args.output, &results);
+}
+
+/// Share of the reference bandwidth. The null keeps structure wider than the blur (stats_core, copula).
+const BLUR: f64 = 0.25;
+const DEPENDENCE_NULLS: [&str; 3] = ["shuffled", "copula", "blurred"];
+
+fn run_dependence_nulls(args: &Args, n_triples: usize, dir: &Path, loaders: &[(&str, LoaderFn)]) {
+    let mut rows: Vec<(String, String, usize, [NullComparison; 3])> = Vec::new();
+    for (name, loader) in loaders {
+        if !dataset_selected(name, &args.dataset_filter) {
+            continue;
+        }
+        let Some((data, specs)) = loader(dir) else {
+            eprintln!("  {name} -- data not available, skipping");
+            continue;
+        };
+        eprintln!("  {name}: {} objects", data.len());
+        let subsets = attribute_subsets(specs.len(), 2);
+        rows.par_extend(subsets.par_iter().enumerate().map(|(index, subset)| {
+            let (data, specs) = project_data(&data, &specs, subset);
+            let label: Vec<&str> = specs.iter().map(|s| s.name.as_str()).collect();
+            let label = label.join("+");
+            let encoder = BaireEncoder::new(specs, 10, 4);
+            let (cols, n, d) = normalize_data_column_major(&encoder, &data);
+            let seed = 12345 + index as u64 * 10_000;
+            let compare = |draw: &(dyn Fn(&mut rand_chacha::ChaCha8Rng) -> Vec<f64> + Sync)| {
+                compare_with_null(&cols, (n, d), n_triples, args.n_permutations, seed, draw)
+            };
+            let copula = CopulaNull::new(&cols, n, d, None);
+            let blurred = CopulaNull::new(&cols, n, d, Some(BLUR * reference_bandwidth(n, d)));
+            let results = [
+                compare(&|rng| {
+                    let mut table = cols.clone();
+                    table.chunks_exact_mut(n).for_each(|col| col.shuffle(rng));
+                    table
+                }),
+                compare(&|rng| copula.sample(rng)),
+                compare(&|rng| blurred.sample(rng)),
+            ];
+            (name.to_string(), label, n, results)
+        }));
+    }
+    let corrected: Vec<_> = (0..DEPENDENCE_NULLS.len())
+        .map(|k| {
+            let p: Vec<f64> = rows.iter().map(|row| row.3[k].p_value).collect();
+            benjamini_hochberg(&p, 0.05)
+        })
+        .collect();
+    let mut text = String::from("dataset,subset,n_objects,fraction");
+    for null in DEPENDENCE_NULLS {
+        text += &format!(",{null}_excess,{null}_std,{null}_p,{null}_adj_p");
+    }
+    text.push('\n');
+    for (i, (name, subset, n, results)) in rows.iter().enumerate() {
+        text += &format!("{name},{subset},{n},{:.6}", results[0].fraction);
+        for (k, c) in results.iter().enumerate() {
+            text += &format!(
+                ",{:.6},{:.6},{:.6},{:.6}",
+                c.fraction - c.null_mean,
+                c.null_std,
+                c.p_value,
+                corrected[k].adjusted_p_values[i]
+            );
+        }
+        text.push('\n');
+    }
+    if let Some(parent) = args.output.parent() {
+        fs::create_dir_all(parent).expect("create the directory of the output");
+    }
+    fs::write(&args.output, text).expect("write the table of the three nulls");
+    eprintln!("Results written to {}", args.output.display());
 }
 
 fn run_exploration(
